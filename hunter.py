@@ -1322,6 +1322,7 @@ def groq_json(prompt, model=None):
 
 _EYE_DOWN = set()
 _EYE_LAST = {"provider": "groq"}
+_EYE_ROT = {"i": 0}
 EYE_ERRORS = {}
 _EYE_REST_UNTIL = {}
 _EYE_STRIKES = {}
@@ -1398,6 +1399,18 @@ def eye_json(prompt):
     if not providers:
         raise RuntimeError(
             "no eye key (GROQ_API_KEY/GEMINI_API_KEY) — the eye is off")
+    # Rodizio preventivo (2026-11-29): em vez de martelar um
+    # modelo ate ele bater no limite (429, strike, descanso),
+    # cada chamada COMECA pelo proximo modelo da fila — os
+    # baldes drenam juntos e o 429 vira excecao, nao rotina.
+    groq_lenses = [p for p in providers if p[0].startswith("groq")]
+    other_lenses = [p for p in providers
+                    if not p[0].startswith("groq")]
+    if len(groq_lenses) > 1:
+        k = _EYE_ROT["i"] % len(groq_lenses)
+        _EYE_ROT["i"] += 1
+        groq_lenses = groq_lenses[k:] + groq_lenses[:k]
+    providers = groq_lenses + other_lenses
     last_err = None
     for _pass in range(2):
         for name, fn in providers:
@@ -1455,9 +1468,11 @@ def eye_json(prompt):
 
 
 def eye_pace():
-    """Free-tier pace between eye calls: Groq is fast (3s is gentle);
-    Gemini free is ~5 calls/minute, so 13s when Gemini served last."""
-    time.sleep(13 if _EYE_LAST["provider"] == "gemini" else 3)
+    """Free-tier pace between eye calls: Groq is fast (3s is gentle,
+    e o rodizio espalha os modelos); Gemini Flash-Lite gratis e
+    ~10 chamadas/minuto, entao 7s quando o Gemini serviu por ultimo
+    (eram 13s, da era do Flash cheio a ~5/min)."""
+    time.sleep(7 if _EYE_LAST["provider"] == "gemini" else 3)
 
 
 def eye_plan(want):
@@ -2746,14 +2761,31 @@ def main():
     for want in active:
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
         kind = want.get("kind")
-        if kind == "fato":
-            results = hunt_fact(want)
-        elif kind == "prazo":
-            results = hunt_deadline(want)
-        elif kind == "vigia":
-            results = hunt_watch(want)
-        else:
-            results = hunt(want)
+        # Um QUERO quebrado NAO mata a rodada (2026-11-29): sem
+        # esta rede, uma excecao num want derrubava a fila inteira
+        # e — com o passo de gravar dependente do sucesso — a
+        # entrega de TODOS os wants ja lidos se perdia.
+        try:
+            if kind == "fato":
+                results = hunt_fact(want)
+            elif kind == "prazo":
+                results = hunt_deadline(want)
+            elif kind == "vigia":
+                results = hunt_watch(want)
+            else:
+                results = hunt(want)
+        except Exception as e:
+            log(f"QUERO Nº {want.get('number')}: FALHOU "
+                f"({type(e).__name__}: {str(e)[:140]}) "
+                "— a fila continua")
+            results = {
+                "kind": kind or "?", "want_number": want.get("number"),
+                "want_what": want.get("what"),
+                "swept_at": datetime.now(JST).isoformat(
+                    timespec="seconds"),
+                "eye_error": True,
+                "error": f"{type(e).__name__}: {str(e)[:200]}",
+                "places": [], "fits": [], "fits_total": 0}
         if results.get("shout"):
             shouts.extend(results["shout"])
         elif results.get("fits_total"):
