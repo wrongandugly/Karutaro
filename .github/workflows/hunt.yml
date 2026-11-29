@@ -7,7 +7,7 @@ on:
       - 'wants.json'
   workflow_dispatch:
   schedule:
-    - cron: '15 */6 * * *'
+    - cron: '15 * * * *'  # turno de 1h (rede de seguranca; o porteiro acorda na hora)
 permissions:
   contents: write
   issues: write
@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+      - name: Cache do navegador (nao baixar o Chromium todo turno)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-v1
       - run: pip install playwright
       - run: playwright install --with-deps chromium
       - name: Scrapling (resgate final furtivo)
