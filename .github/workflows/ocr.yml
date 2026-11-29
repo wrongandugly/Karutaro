@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Instala o OCR (rapidocr-onnxruntime, Apache-2.0)
-        run: pip install rapidocr-onnxruntime
+      - name: Instala o OCR (rapidocr v3 japones + reserva onnxruntime)
+        run: pip install rapidocr onnxruntime rapidocr-onnxruntime
       - name: Le a imagem
         run: python3 ocr.py
       - name: Grava o resultado (sempre — falha tambem se grava)
