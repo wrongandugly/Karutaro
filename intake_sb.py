@@ -129,8 +129,13 @@ def main():
 
     WANTS_FILE.write_text(json.dumps(wants, ensure_ascii=False, indent=1),
                           encoding="utf-8")
-    log(f"{len(novos)} pedidos novos: {criados} viraram QUERO, "
-        f"{arquivados} duplicados arquivados, {entregues} entregues marcados")
+    resumo = (f"{len(novos)} pedidos novos: {criados} viraram QUERO, "
+              f"{arquivados} duplicados arquivados, {entregues} entregues "
+              "marcados")
+    if novos or entregues:
+        log(resumo)  # com novidade, fica no caderno
+    else:
+        print(f"intake_sb: {resumo}")  # turno vazio: so no log do Actions
     return 0
 
 
