@@ -131,12 +131,33 @@ def main():
            "gerado_em": datetime.now(JST).isoformat(timespec="seconds")}
     try:
         caminho = _baixa(req["imagem"])
+        # Dois leitores, fica o melhor (2026-11-29): leitura
+        # FRACA do motor principal (poucas linhas ou confianca
+        # media baixa) chama a reserva — e a entrega leva a
+        # leitura com MAIS linhas das duas.
+        linhas, modelo = [], None
         try:
-            resultado = _ler_v3(caminho)
-            out["modelo_rec"] = "rapidocr v3 (japones)"
+            linhas = _linhas(_ler_v3(caminho))
+            modelo = "rapidocr v3 (japones)"
         except Exception:
-            resultado = _ler_antigo(caminho, out)
-        linhas = _linhas(resultado)
+            linhas, modelo = [], None
+        fraca = len(linhas) < 2 or (
+            linhas and sum(l["confianca"] for l in linhas)
+            / len(linhas) < 0.6)
+        if fraca:
+            alt_out = {}
+            try:
+                linhas_alt = _linhas(_ler_antigo(caminho, alt_out))
+            except Exception:
+                linhas_alt = []
+            if len(linhas_alt) > len(linhas):
+                linhas = linhas_alt
+                modelo = alt_out.get("modelo_rec",
+                                     "reserva (onnxruntime)")
+            elif modelo is None:
+                modelo = alt_out.get("modelo_rec",
+                                     "reserva (onnxruntime)")
+        out["modelo_rec"] = modelo or "desconhecido"
         out["linhas"] = linhas
         out["texto"] = "\n".join(l["texto"] for l in linhas)
         _log("ocr: %d linhas de %s" % (len(linhas), req["imagem"]))
