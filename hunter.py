@@ -1290,7 +1290,8 @@ def hunt(want):
     what = want["what"]
     details = want.get("details") or ""
     ceiling = want.get("ceiling")
-    queries = [what] + ([details] if details else [])
+    queries = (_prod_queries_for(want) + [what]
+               + ([details] if details else []))
     what_toks = tokens_of(what)
     phrase = norm(what)
     profile = fitment_profile_for(want)
@@ -2644,6 +2645,58 @@ def eye_read_image(page_url, html, criteria):
                 "resto desta rodada (a leitura de texto continua)")
             break
     return out
+
+
+def eye_plan_product(want):
+    """One eye call: turn the PT product want into JP shop searches.
+    As lojinhas japonesas (Off Mall, Treasure Factory) casam a palavra
+    EXATA em japones; o texto cru em portugues volta vazio delas --
+    nao e parede, e idioma. Yahoo/Rakuten aguentam o portugues, mas
+    a regra da frota manda: toda fonte recebe as buscas em japones
+    primeiro, o texto cru vai junto no fim da fila."""
+    prompt = (
+        "Você é o planejador de buscas do Karutaro. O usuário procura "
+        "um PRODUTO usado no Japão.\n"
+        f"Procura: \"{want.get('what')}\"\n"
+        f"Detalhes: \"{want.get('details') or ''}\"\n"
+        "Responda SOMENTE um JSON assim: "
+        '{"queries": ["...","...","..."]}\n'
+        "- queries: 3 buscas em JAPONÊS, do jeito que as lojas de "
+        "usados do Japão escrevem (substantivo do produto em japonês, "
+        "marca como a loja escreve, tamanho/número junto quando "
+        "houver — ex.: 29 vira 29cm). Nada de português, nada de "
+        "frase completa: palavras de busca de loja."
+    )
+    plan = eye_json(prompt)
+    return [q for q in plan.get("queries", []) if q][:3]
+
+
+def _prod_queries_for(want):
+    """JP sweep queries for a product want, planned ONCE and cached
+    in plans.json (same doctrine as _plan_for). Eye failure = empty
+    list and the hunt falls back to the raw queries, as before."""
+    key = (f"prod:{want.get('number')}|{want.get('what')}|"
+           f"{want.get('details') or ''}")
+    try:
+        plans = json.loads(PLANS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        plans = {}
+    if key in plans:
+        return plans[key].get("queries", [])
+    try:
+        queries = eye_plan_product(want)
+    except Exception as e:
+        log(f"product plan failed ({type(e).__name__}) - raw queries")
+        return []
+    if queries:
+        plans[key] = {"queries": queries}
+        try:
+            PLANS_FILE.write_text(json.dumps(plans, ensure_ascii=False,
+                                  indent=1), encoding="utf-8")
+        except Exception:
+            pass
+        log(f"product queries (JP): {queries}")
+    return queries
 
 
 def _plan_for(want):
