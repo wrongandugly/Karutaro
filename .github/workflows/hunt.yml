@@ -41,6 +41,10 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: python3 intake.py
+      - name: Intake do banco (Supabase -> wants.json)
+        env:
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 intake_sb.py
       - name: A cacada
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
