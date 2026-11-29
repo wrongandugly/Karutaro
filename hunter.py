@@ -31,9 +31,34 @@ TRACK_FILE = BASE / "track.json"
 GABARITO_FILE = BASE / "gabarito.json"
 SELFTEST_FILE = BASE / "selftest.json"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# Cadeia de modelos Gemini (2026-11-29, varredura de olhos): no
+# gratis, o Flash "cheio" encolheu pra ~20 leituras/dia e o
+# Flash-Lite ficou com ~500/dia (e le imagem igual). A cadeia
+# tenta o Lite primeiro; modelo que responder 404 sai da cadeia
+# e o seguinte assume — auto-cura dentro da mesma rodada.
+GEMINI_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODELS",
+    "gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.8-flash"
+    ).split(",") if m.strip()]
+if os.environ.get("GEMINI_MODEL"):
+    GEMINI_MODELS = [os.environ["GEMINI_MODEL"]] + [
+        m for m in GEMINI_MODELS if m != os.environ["GEMINI_MODEL"]]
+GEMINI_MODEL = GEMINI_MODELS[0]
+_GEMINI_DEAD = set()
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+# Rodizio de modelos Groq (2026-11-29, varredura de olhos): no
+# Groq gratis o limite e POR MODELO (8 mil tok/min e 200 mil
+# tok/dia, por modelo) — tres modelos na mesma conta sao tres
+# baldes. Ordem: o leitor provado no gabarito (120b), o melhor
+# em japones (qwen3.8-27b, preview) e o rapido (20b). Cada um
+# descansa e sai de cena pelas regras de sempre, sozinho.
+GROQ_MODELS = [m.strip() for m in os.environ.get(
+    "GROQ_MODELS",
+    "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b"
+    ).split(",") if m.strip()]
+if GROQ_MODEL not in GROQ_MODELS:
+    GROQ_MODELS.insert(0, GROQ_MODEL)
 # Plugs that sleep until their key exists in the vault (same pattern
 # as JINA_API_KEY): Tavily search, OpenRouter 3rd lens, eBay arm,
 # Rakuten new-price ruler. No key = the feature is simply off.
@@ -1238,29 +1263,45 @@ def html_to_text(html):
 def gemini_json(prompt):
     if not GEMINI_KEY:
         raise RuntimeError("GEMINI_API_KEY missing — the eye is off")
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-           + GEMINI_MODEL + ":generateContent")
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.1,
                              "responseMimeType": "application/json"},
     }
-    req = urllib.request.Request(
-        url, data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json",
-                 "User-Agent": UA,
-                 "x-goog-api-key": GEMINI_KEY})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.loads(r.read().decode("utf-8", "replace"))
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    last = None
+    for model in GEMINI_MODELS:
+        if model in _GEMINI_DEAD:
+            continue
+        url = ("https://generativelanguage.googleapis.com/v1beta/"
+               "models/" + model + ":generateContent")
+        req = urllib.request.Request(
+            url, data=json.dumps(payload).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json",
+                     "User-Agent": UA,
+                     "x-goog-api-key": GEMINI_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except Exception as e:
+            if getattr(e, "code", None) == 404:
+                _GEMINI_DEAD.add(model)
+                log(f"eye: modelo gemini {model} nao existe (404) "
+                    "— fora da cadeia nesta rodada")
+                last = e
+                continue
+            raise
+    if last is not None:
+        raise last
+    raise RuntimeError("gemini: nenhum modelo da cadeia respondeu")
 
 
-def groq_json(prompt):
+def groq_json(prompt, model=None):
     if not GROQ_KEY:
         raise RuntimeError("GROQ_API_KEY missing — the Groq lens is off")
     payload = {
-        "model": GROQ_MODEL,
+        "model": model or GROQ_MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
         "response_format": {"type": "json_object"},
@@ -1331,15 +1372,25 @@ def openrouter_json(prompt):
 
 
 def eye_json(prompt):
-    """The eye, with two lenses (Fabricio's call, 2026-11-25): Groq
-    reads first; when its free quota ends, Gemini takes over. A lens
-    that hits its PER-MINUTE free limit rests (65s, then 5 min) and
-    comes back — the other lens keeps working meanwhile. Only a
+    """The eye (Fabricio's call, 2026-11-25; rodizio 2026-11-29):
+    Groq reads first — as a ROTATION of models, because the free
+    limit is per model: gpt-oss-120b, qwen3.8-27b and gpt-oss-20b
+    are three separate buckets on the same account, each resting
+    and sitting out on its own strikes. Gemini (Flash-Lite chain)
+    is the second lens; OpenRouter, when keyed, the third. A lens
+    that hits its PER-MINUTE free limit rests (65s, then 5 min)
+    and comes back — the others keep working meanwhile. Only a
     lens that hits the limit 3 times sits out the rest of the run.
     The queue never stops."""
     providers = []
     if GROQ_KEY:
-        providers.append(("groq", groq_json))
+        rotulos = {"openai/gpt-oss-120b": "groq-120b",
+                   "qwen/qwen3.8-27b": "groq-qwen",
+                   "openai/gpt-oss-20b": "groq-20b"}
+        for m in GROQ_MODELS:
+            nome = rotulos.get(m, "groq-" + m.rsplit("/", 1)[-1])
+            providers.append(
+                (nome, lambda p, modelo=m: groq_json(p, modelo)))
     if GEMINI_KEY:
         providers.append(("gemini", gemini_json))
     if OR_KEY:
@@ -2126,16 +2177,30 @@ def gemini_vision_read(img_bytes, mime, criteria):
         "generationConfig": {"temperature": 0.1,
                              "responseMimeType": "application/json"},
     }
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-           + GEMINI_MODEL + ":generateContent")
-    req = urllib.request.Request(
-        url, data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json",
-                 "User-Agent": UA, "x-goog-api-key": GEMINI_KEY})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.loads(r.read().decode("utf-8", "replace"))
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    last = None
+    for model in GEMINI_MODELS:
+        if model in _GEMINI_DEAD:
+            continue
+        url = ("https://generativelanguage.googleapis.com/v1beta/"
+               "models/" + model + ":generateContent")
+        req = urllib.request.Request(
+            url, data=json.dumps(payload).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json",
+                     "User-Agent": UA, "x-goog-api-key": GEMINI_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except Exception as e:
+            if getattr(e, "code", None) == 404:
+                _GEMINI_DEAD.add(model)
+                last = e
+                continue
+            raise
+    if last is not None:
+        raise last
+    raise RuntimeError("gemini vision: nenhum modelo da cadeia")
 
 
 def eye_read_image(page_url, html, criteria):
