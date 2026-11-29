@@ -120,14 +120,21 @@ def fetch_via_scrapling(url):
     is not installed this rescue does not exist and the ladder
     simply ends at Jina."""
     from scrapling.fetchers import StealthyFetcher
+    page = StealthyFetcher.fetch(url, **_stealth_kwargs())
+    html = getattr(page, "html_content", "") or ""
+    if html:
+        return html_to_text(html)
+    return page.get_all_text() or ""
+
+
+def _stealth_kwargs():
+    """Os ajustes do navegador furtivo (Scrapling), compartilhados
+    pela leitura de fatos e pela busca das lojas. Round-15: o
+    chromium proprio do fetcher pode faltar no cache mesmo com o
+    install dizendo sucesso — aponta pra qualquer chromium de
+    verdade instalado (o do Playwright serve)."""
     kwargs = dict(headless=True, network_idle=True,
                   solve_cloudflare=True, timeout=60000)
-    # Round-15 diagnosis: the fetcher's OWN chromium build was
-    # missing from the cache (Executable doesn't exist at
-    # chromium-1248/...) even though the install step reported
-    # success. Fallback: point it at ANY chromium actually
-    # installed in the cache (the workflow installs one for
-    # Playwright) instead of dying on the missing default.
     import glob as _glob
     import os as _os
     for pat in ("~/.cache/ms-playwright/chromium-*/"
@@ -140,11 +147,16 @@ def fetch_via_scrapling(url):
             kwargs["executable_path"] = hits[-1]
             log(f"furtivo: usando o chromium {hits[-1]}")
             break
-    page = StealthyFetcher.fetch(url, **kwargs)
-    html = getattr(page, "html_content", "") or ""
-    if html:
-        return html_to_text(html)
-    return page.get_all_text() or ""
+    return kwargs
+
+
+def _scrapling_raw(url):
+    """O navegador furtivo devolvendo o HTML CRU (a versao de
+    leitura, fetch_via_scrapling, devolve texto limpo; as LOJAS
+    precisam do HTML pra pescar os cartoes)."""
+    from scrapling.fetchers import StealthyFetcher
+    page = StealthyFetcher.fetch(url, **_stealth_kwargs())
+    return getattr(page, "html_content", "") or ""
 
 
 def fetch_via_curlcffi(url):
@@ -174,30 +186,58 @@ def _cffi_raw(url):
     return r.text or ""
 
 
-def fetch2(url):
-    """A busca das LOJAS com o disfarce de reserva — regra do
+def fetch2(url, ok=None):
+    """A busca das LOJAS com a escada de resgate — regra do
     Fabricio (2026-11-30): o que vale pra uma fonte vale pra
-    todas. Toda varredura de produto passa por aqui: tenta a
-    busca comum; se a parede barrar (erro ou pagina vazia),
-    tenta de novo com a conexao disfarçada de Chrome antes de
-    a fonte desistir. Sem o disfarce instalado, vale a busca
-    comum (e o erro dela e o que a fonte registra)."""
+    todas. Degraus: busca comum -> conexao disfarçada de Chrome
+    (curl_cffi) -> navegador furtivo (Scrapling). O validador
+    `ok` (quando a fonte passa o seu) diz se a pagina serve de
+    verdade: tem loja que devolve pagina VAZIA com cara de
+    sucesso (200 sem nenhum cartao) — sem o validador, a escada
+    nem era tentada. O furtivo e lento: no maximo UMA tentativa
+    por site em cada turno (memoria em _FURTIVO_HOSTS)."""
+    def _good(h):
+        return bool(h) and (ok is None or ok(h))
+
+    plain_err, best = None, ""
     try:
         html = fetch(url)
-        if html:
+        if _good(html):
             return html
-    except Exception:
-        pass
+        best = html or ""
+    except Exception as e:
+        plain_err = e
     try:
         html = _cffi_raw(url)
-        if html:
+        if _good(html):
             log(f"fetch2 via curl_cffi (disfarce): {url[:80]}")
             return html
+        if html and not best:
+            best = html
     except Exception as e:
         log(f"fetch2: disfarce falhou ({type(e).__name__}: "
             f"{str(e)[:80]})")
+    host = urllib.parse.urlparse(url).netloc
+    if ok is not None and host not in _FURTIVO_HOSTS:
+        _FURTIVO_HOSTS.add(host)
+        try:
+            html = _scrapling_raw(url)
+            if _good(html):
+                log(f"fetch2 via scrapling (furtivo): {url[:80]}")
+                return html
+            if html and not best:
+                best = html
+        except Exception as e:
+            log(f"fetch2: furtivo falhou ({type(e).__name__}: "
+                f"{str(e)[:80]})")
+    if best:
+        return best
+    if plain_err is not None:
+        raise plain_err
     return fetch(url)
 
+
+_FURTIVO_HOSTS = set()
 
 def fetch_via_wayback(url):
     """The time machine (archive.org Wayback API, free, no key,
@@ -518,7 +558,7 @@ def sweep_yahoo_furima(queries):
     for q in queries[:3]:
         url = ("https://paypayfleamarket.yahoo.co.jp/search/"
                + urllib.parse.quote(q, safe=""))
-        html = fetch2(url)
+        html = fetch2(url, ok=lambda h: 'href="/item/' in h)
         anchors = re.findall(r'<a[^>]+href="/item/([a-z0-9]+)"[^>]*>(.*?)</a>',
                              html, re.S)
         if not anchors:
@@ -553,7 +593,7 @@ def sweep_rakuten(queries):
     items, seen = [], set()
     for q in queries[:3]:
         url = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(q) + "/"
-        html = fetch2(url)
+        html = fetch2(url, ok=lambda h: "item.rakuten.co.jp" in h)
         if "item.rakuten.co.jp" not in html:
             raise RuntimeError("no item links in response (bot wall or empty shell)")
         for m in re.finditer(
@@ -791,7 +831,7 @@ def sweep_offmall(queries):
     for q in queries[:3]:
         url = ("https://netmall.hardoff.co.jp/search/?q="
                + urllib.parse.quote(q))
-        html = fetch2(url)
+        html = fetch2(url, ok=lambda h: "netmall.hardoff.co.jp/product/" in h)
         cards = re.findall(
             r'href="https://netmall\.hardoff\.co\.jp/product/(\d+)/"'
             r'(.*?)</a>', html, re.S)
@@ -840,7 +880,7 @@ def sweep_trefak(queries):
     for q in queries[:3]:
         url = ("https://ec.treasure-f.com/search?word="
                + urllib.parse.quote(q) + "&step=1")
-        html = fetch2(url)
+        html = fetch2(url, ok=lambda h: 'href="/item/' in h)
         cards = re.findall(r'href="/item/(\d+)"(.*?)</a>', html, re.S)
         if not cards:
             raise RuntimeError(
