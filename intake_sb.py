@@ -97,11 +97,13 @@ def main():
         kind = "fato" if tipo in ("fato", "lugar") else "produto"
         if not what:
             continue
-        if any(w.get("active") and w.get("kind") == kind
-               and _norm(w.get("what")) == _norm(what) for w in wants):
+        dup = next((w for w in wants if w.get("active")
+                    and w.get("kind") == kind
+                    and _norm(w.get("what")) == _norm(what)), None)
+        if dup is not None:
             try:
                 sb("PATCH", f"/rest/v1/pedidos?id=eq.{p['id']}",
-                   {"status": "arquivado"})
+                   {"status": "arquivado", "numero": dup.get("number")})
                 arquivados += 1
             except Exception as e:
                 log(f"falha ao arquivar duplicado {p['id']}: {e}")
@@ -122,7 +124,7 @@ def main():
         })
         try:
             sb("PATCH", f"/rest/v1/pedidos?id=eq.{p['id']}",
-               {"status": "cacando"})
+               {"status": "cacando", "numero": number})
         except Exception as e:
             log(f"QUERO {number} criado mas falha ao marcar cacando: {e}")
         criados += 1
