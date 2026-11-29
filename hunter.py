@@ -857,6 +857,7 @@ def sweep_offmall(queries):
     primeira, com precos). Do datacenter a loja barra o endereco
     (403 ate disfarçado) — o degrau que abre e o leitor Jina."""
     items, seen = [], set()
+    respondeu = False
     for q in queries[:3]:
         url = ("https://netmall.hardoff.co.jp/search/?q="
                + urllib.parse.quote(q))
@@ -873,9 +874,12 @@ def sweep_offmall(queries):
                 cod = getattr(e, "code", "")
                 log(f"offmall via jina falhou ({type(e).__name__} {cod})")
             if not jina_items:
-                raise RuntimeError(
-                    "no Off Mall cards in response "
-                    "(bot wall or layout change)")
+                # busca vazia nesta query NAO e parede: estoque usado
+                # e raro; tenta a proxima antes de desistir da fonte
+                log(f"offmall: busca vazia ({q})")
+                time.sleep(SLEEP_BETWEEN)
+                continue
+            respondeu = True
             for it in jina_items:
                 if it["item_id"] in seen:
                     continue
@@ -883,6 +887,7 @@ def sweep_offmall(queries):
                 items.append(it)
             time.sleep(SLEEP_BETWEEN)
             continue
+        respondeu = True
         for iid, body in cards:
             if iid in seen:
                 continue
@@ -911,6 +916,10 @@ def sweep_offmall(queries):
                 "item_id": iid,
             })
         time.sleep(SLEEP_BETWEEN)
+    if not items and not respondeu:
+        raise RuntimeError(
+            "no Off Mall cards in response "
+            "(bot wall or layout change)")
     return items
 
 def sweep_trefak(queries):
@@ -921,15 +930,18 @@ def sweep_trefak(queries):
     .cm-itemlist_price (￥X,XXX). Ensinado e provado ao vivo em
     2026-11-30."""
     items, seen = [], set()
+    respondeu = False
     for q in queries[:3]:
         url = ("https://ec.treasure-f.com/search?word="
                + urllib.parse.quote(q) + "&step=1")
         html = fetch2(url, ok=lambda h: 'href="/item/' in h)
+        if html:
+            respondeu = True
         cards = re.findall(r'href="/item/(\d+)"(.*?)</a>', html, re.S)
         if not cards:
-            raise RuntimeError(
-                "no Treasure Factory cards in response "
-                "(bot wall or layout change)")
+            log(f"trefak: busca vazia ({q})")
+            time.sleep(SLEEP_BETWEEN)
+            continue
         for iid, body in cards:
             if iid in seen:
                 continue
@@ -956,6 +968,10 @@ def sweep_trefak(queries):
                 "item_id": iid,
             })
         time.sleep(SLEEP_BETWEEN)
+    if not items and not respondeu:
+        raise RuntimeError(
+            "no Treasure Factory cards in response "
+            "(bot wall or layout change)")
     return items
 
 
@@ -2662,10 +2678,13 @@ def eye_plan_product(want):
         "Responda SOMENTE um JSON assim: "
         '{"queries": ["...","...","..."]}\n'
         "- queries: 3 buscas em JAPONÊS, do jeito que as lojas de "
-        "usados do Japão escrevem (substantivo do produto em japonês, "
-        "marca como a loja escreve, tamanho/número junto quando "
-        "houver — ex.: 29 vira 29cm). Nada de português, nada de "
-        "frase completa: palavras de busca de loja."
+        "usados do Japão escrevem. A PRIMEIRA é só o substantivo "
+        "exato do produto, sem tamanho e sem marca (estoque usado é "
+        "raro: busca estreita volta vazia). Mantenha o TIPO exato: "
+        "snowboard é スノーボードブーツ — não troque por スノーブーツ "
+        "nem スキーブーツ. As outras duas podem juntar tamanho "
+        "(29 vira 29cm) e marca como a loja escreve. Nada de "
+        "português, nada de frase completa: palavras de busca de loja."
     )
     plan = eye_json(prompt)
     return [q for q in plan.get("queries", []) if q][:3]
@@ -2675,7 +2694,7 @@ def _prod_queries_for(want):
     """JP sweep queries for a product want, planned ONCE and cached
     in plans.json (same doctrine as _plan_for). Eye failure = empty
     list and the hunt falls back to the raw queries, as before."""
-    key = (f"prod:{want.get('number')}|{want.get('what')}|"
+    key = (f"prod2:{want.get('number')}|{want.get('what')}|"
            f"{want.get('details') or ''}")
     try:
         plans = json.loads(PLANS_FILE.read_text(encoding="utf-8"))
