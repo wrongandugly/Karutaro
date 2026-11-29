@@ -43,6 +43,29 @@ def _conta_firms(key, fonte):
     return list(csv.DictReader(io.StringIO(raw)))
 
 
+def _conf_firms(v):
+    if v is None:
+        return "n"
+    v = str(v).strip().lower()
+    if v in ("l", "n", "h"):
+        return v
+    try:
+        n = float(v)
+    except Exception:
+        return "n"
+    return "h" if n >= 80 else ("n" if n >= 30 else "l")
+
+
+def _hora_firms(r):
+    try:
+        dt = datetime.strptime((r.get("acq_date") or "") + " "
+                               + (r.get("acq_time") or "").zfill(4),
+                               "%Y-%m-%d %H%M").replace(tzinfo=timezone.utc)
+        return int(dt.timestamp() * 1000)
+    except Exception:
+        return None
+
+
 def fogos(key):
     """NASA FIRMS: tenta SNPP, NOAA20 e MODIS; usa a primeira fonte com dados."""
     rows = None
@@ -60,6 +83,8 @@ def fogos(key):
         raise ValueError("FIRMS nao respondeu em nenhuma fonte")
     mundo = len(rows)
     japao = 0
+    pts = []
+    maior = None
     for r in rows:
         try:
             la, lo = float(r["latitude"]), float(r["longitude"])
@@ -67,15 +92,17 @@ def fogos(key):
             continue
         if JP_BOX[0] <= la <= JP_BOX[1] and JP_BOX[2] <= lo <= JP_BOX[3]:
             japao += 1
-    pts = []
-    for r in rows:
         try:
-            pts.append([round(float(r["latitude"]), 2), round(float(r["longitude"]), 2)])
+            frp = float(r.get("frp") or 0)
         except Exception:
-            continue
-        if len(pts) >= 4000:
-            break
-    return {"mundo": mundo, "japao": japao, "pontos": pts,
+            frp = 0.0
+        if maior is None or frp > maior["frp"]:
+            maior = {"frp": round(frp, 1), "lat": round(la, 2), "lon": round(lo, 2)}
+        pts.append([round(la, 2), round(lo, 2), round(frp, 1),
+                    _conf_firms(r.get("confidence")), _hora_firms(r)])
+    pts.sort(key=lambda p: -p[2])
+    pts = pts[:4000]
+    return {"mundo": mundo, "japao": japao, "pontos": pts, "maior_frp": maior,
             "fonte": "NASA FIRMS · VIIRS · ultimas 24h"}
 
 
@@ -88,7 +115,10 @@ def avioes():
         out["mundo"] = sum(1 for s in st if s[8] is False)
         out["pontos"] = [[round(s[6], 2), round(s[5], 2),
                           int(s[10]) if s[10] is not None else 0,
-                          int(s[9]) if s[9] is not None else 0] for s in st
+                          int(round(s[9] * 3.6)) if s[9] is not None else 0,
+                          int(round(s[13])) if s[13] is not None else (int(round(s[7])) if s[7] is not None else 0),
+                          (s[1] or "").strip(), s[2] or "",
+                          round(s[11], 1) if s[11] is not None else 0] for s in st
                          if s[8] is False and s[5] is not None and s[6] is not None][:6000]
     except Exception as e:
         out["nota_mundo"] = type(e).__name__
@@ -112,7 +142,8 @@ def sismo():
     m = max(fs, key=lambda f: f["properties"]["mag"])
     pts = [{"lat": f["geometry"]["coordinates"][1], "lon": f["geometry"]["coordinates"][0],
             "mag": f["properties"]["mag"], "local": f["properties"].get("place"),
-            "hora": f["properties"].get("time")} for f in fs]
+            "hora": f["properties"].get("time"),
+            "prof": round(f["geometry"]["coordinates"][2]) if len(f["geometry"]["coordinates"]) > 2 else None} for f in fs]
     return {"n": len(fs), "maior_mag": m["properties"]["mag"],
             "maior_local": m["properties"].get("place"), "pontos": pts,
             "fonte": "USGS · M4.5+ · 24h"}
