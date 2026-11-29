@@ -870,7 +870,8 @@ def sweep_offmall(queries):
             try:
                 jina_items = _offmall_jina_items(fetch_via_jina(url))
             except Exception as e:
-                log(f"offmall via jina falhou ({type(e).__name__})")
+                cod = getattr(e, "code", "")
+                log(f"offmall via jina falhou ({type(e).__name__} {cod})")
             if not jina_items:
                 raise RuntimeError(
                     "no Off Mall cards in response "
@@ -3251,6 +3252,8 @@ def hunt_fact(want):
 
 
 def main():
+    log(f"jina: chave {'presente' if JINA_KEY else 'AUSENTE'} "
+        f"({len(JINA_KEY)} caracteres)")
     wants = []
     if WANTS_FILE.exists():
         wants = json.loads(WANTS_FILE.read_text(encoding="utf-8"))
