@@ -1209,6 +1209,9 @@ def hunt(want):
 # in the fetched page text is downgraded to "nao_diz". AI perceives,
 # the algorithm decides — the eye never invents.
 
+SOCIAL_HOSTS = ("instagram.com", "x.com", "twitter.com",
+                "youtube.com", "facebook.com", "tiktok.com")
+
 AGGREGATOR_HOSTS = (
     "jalan.net", "rakuten.co.jp", "tripadvisor", "jtb.co.jp",
     "booking.com", "expedia", "hotels.com", "ikyu.com", "agoda",
@@ -1739,7 +1742,15 @@ def eye_read_page(url, page_text, criteria):
         "um banheiro) NÃO é fechamento: verdict \"nao\" e quote "
         "com o trecho da obra. (2) Havendo tabela de preços, a "
         "quote do critério de preço leva o valor principal "
-        "(ex.: 一般 500円).\n"
+        "(ex.: 一般 500円); se o preço for faixa ou 'a partir "
+        "de' (〜・時期によって異なる), a quote leva a faixa "
+        "inteira. (3) LUGAR CERTO: responda SOMENTE sobre o "
+        "lugar perguntado; se a página for de OUTRO lugar ou "
+        "loja (mesmo da mesma marca/rede), TODOS os verdicts "
+        "= \"nao_diz\". (4) LEGENDA não prova nada: listas que "
+        "explicam ícones/símbolos do site (ピクトグラムの説明 "
+        "etc.) só dizem o que o símbolo significa — facilidade "
+        "só conta se atribuída a ESTE lugar.\n"
         f"Perguntas:\n{qs}\n"
         "Responda SOMENTE um JSON: {\"place_name\": \"nome do lugar "
         "dono desta página\", \"answers\": [{\"id\": \"...\", "
@@ -1773,7 +1784,8 @@ def eye_read_page(url, page_text, criteria):
 RULE_LINK_WORDS = ("よくある質問", "faq", "ご利用案内", "利用案内",
                    "ご利用について", "入浴", "注意事項", "お願い",
                    "ルール", "規則", "施設案内", "営業案内",
-                   "annai", "guide", "rules")
+                   "チケット", "料金", "アクセス", "交通", "駐車場",
+                   "annai", "guide", "rules", "tickets", "access")
 
 # Rotulos de link de OPERADOR: a instalacao (onsen, RV park,
 # camping) costuma ter site proprio, noutro dominio — e ele
@@ -1804,17 +1816,17 @@ def follow_rule_links(page_url, page_html, cache):
         p = urllib.parse.urlparse(full)
         clean = full.split("#")[0]
         if p.netloc.lower() != host:
-            if len(found) < 3 and clean not in found \
+            if len(found) < 4 and clean not in found \
                     and clean != page_url.split("#")[0] \
                     and any(w in label for w in OPERATOR_WORDS):
                 found.append(clean)
             continue
         hay = label + " " + p.path.lower()
-        if same < 2 and any(w in hay for w in RULE_LINK_WORDS):
+        if same < 3 and any(w in hay for w in RULE_LINK_WORDS):
             if clean != page_url.split("#")[0] and clean not in found:
                 found.append(clean)
                 same += 1
-        if len(found) >= 3:
+        if len(found) >= 4:
             break
     def _score(u):
         p = urllib.parse.urlparse(u).path.lower()
@@ -2499,7 +2511,9 @@ def _rodada_povo(want, places):
             for hit in web_search(q, limit=8):
                 host = urllib.parse.urlparse(
                     hit["url"]).netloc.lower()
-                if host in vistos or host in AGGREGATOR_HOSTS:
+                if host in vistos \
+                        or any(a in host for a in AGGREGATOR_HOSTS) \
+                        or any(s in host for s in SOCIAL_HOSTS):
                     continue
                 cheiro = ((hit.get("title") or "") + " "
                           + hit["url"]).lower()
@@ -2652,6 +2666,9 @@ def hunt_fact(want):
         for r in web_search(q):
             host = urllib.parse.urlparse(r["url"]).netloc.lower()
             if any(a in host for a in AGGREGATOR_HOSTS):
+                skipped += 1
+                continue
+            if any(s in host for s in SOCIAL_HOSTS):
                 skipped += 1
                 continue
             if host in seen_hosts:
