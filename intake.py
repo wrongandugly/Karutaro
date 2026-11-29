@@ -38,6 +38,22 @@ kind = "fato" if ("fato" in tipo or "lugar" in tipo) else "produto"
 wants = []
 if WANTS_FILE.exists():
     wants = json.loads(WANTS_FILE.read_text(encoding="utf-8"))
+
+
+def _norm(s):
+    return re.sub(r"\s+", "", (s or "")).lower()
+
+
+# Guarda de duplicado (2026-11-29): o mesmo pedido enviado duas
+# vezes (formulario repetido, issue reaberta) virava DOIS QUEROs
+# ativos cacando a mesma coisa pra sempre. Pedido igual a um
+# ativo, do mesmo tipo = nao registra de novo.
+if any(w.get("active") and w.get("kind") == kind
+       and _norm(w.get("what")) == _norm(what) for w in wants):
+    print(f"duplicado: ja existe um QUERO ativo igual ({what}) "
+          "— intake ignorado")
+    raise SystemExit(0)
+
 number = max([w.get("number", 0) for w in wants], default=0) + 1
 want = {
     "number": number,
