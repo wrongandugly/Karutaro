@@ -1601,7 +1601,13 @@ def web_search(query, limit=10):
 def _squash(s):
     import unicodedata
     s = unicodedata.normalize("NFKC", s or "")
-    return re.sub(r"\s+", "", s).lower()
+    s = re.sub(r"\s+", "", s).lower()
+    # Coleira v3 (2026-11-29): pontuacao nao e conteudo — a
+    # pagina escreve 、e 。 onde o olho copia sem, ou com
+    # virgula. Tirar a pontuacao dos DOIS lados recupera
+    # citacoes verdadeiras sem afrouxar a prova: as palavras
+    # continuam tendo de estar la, na ordem.
+    return re.sub(r"[、。・,.:;!?:：；！？「」『』（）()【】\[\]\"'“”‘’]", "", s)
 
 
 def _quote_ok(quote, squashed_text):
