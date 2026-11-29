@@ -51,7 +51,17 @@ def pdf_texto(b):
             return out.stdout.decode("utf-8", "ignore")
     except Exception:
         pass
-    # caminho 2: pypdf (pip, BSD-3)
+    # caminho 2: pdfplumber (pip, MIT) — texto mais limpo que o pypdf
+    try:
+        import io
+        import pdfplumber
+        with pdfplumber.open(io.BytesIO(b)) as pdf:
+            t = "\n".join((p.extract_text() or "") for p in pdf.pages)
+        if len(t) > 500:
+            return t
+    except Exception:
+        pass
+    # caminho 3: pypdf (pip, BSD-3)
     import io
     from pypdf import PdfReader
     r = PdfReader(io.BytesIO(b))
@@ -81,7 +91,53 @@ def le_arroz():
 
 
 # ---------- COMBUSTIVEL (ANRE) ----------
+def xlsx_saitama_openpyxl(b):
+    # caminho novo (varredura 8): openpyxl (MIT) le a planilha de verdade
+    import io
+    from openpyxl import load_workbook
+    wb = load_workbook(io.BytesIO(b), read_only=True, data_only=True)
+    for ws in wb.worksheets:
+        linhas = []
+        for i, row in enumerate(ws.iter_rows(values_only=True)):
+            linhas.append(row)
+            if i > 60:
+                break
+        for row in linhas:
+            if row is None or len(row) < 10:
+                continue
+            nome_pref = squash(str(row[1] or "")).replace(" ", "")
+            if nome_pref == "埼玉":
+                datas = linhas[5] if len(linhas) > 5 else ()
+                bruto = None
+                for cand in (datas[5] if len(datas) > 5 else None,
+                             datas[7] if len(datas) > 7 else None):
+                    if cand not in (None, ""):
+                        bruto = cand
+                        break
+                if hasattr(bruto, "strftime"):
+                    levantamento = bruto.strftime("%Y-%m-%d")
+                elif isinstance(bruto, (int, float)):
+                    levantamento = (datetime(1899, 12, 30) +
+                                    timedelta(days=int(float(bruto)))).strftime("%Y-%m-%d")
+                else:
+                    levantamento = str(bruto or "")
+                return {
+                    "gasolina_l": float(row[5]), "diesel_l": float(row[7]),
+                    "lampiao_18l": float(row[9]),
+                    "levantamento": levantamento,
+                    "fonte": "資源エネルギー庁 石油製品価格調査（埼玉県・週次）",
+                }
+    raise ValueError("linha de Saitama nao encontrada no Excel (openpyxl)")
+
+
 def xlsx_saitama(b):
+    try:
+        return xlsx_saitama_openpyxl(b)
+    except Exception:
+        return xlsx_saitama_std(b)
+
+
+def xlsx_saitama_std(b):
     M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     ns = {"m": M}
     z = zipfile.ZipFile(__import__("io").BytesIO(b))
