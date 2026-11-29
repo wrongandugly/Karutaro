@@ -160,6 +160,45 @@ def fetch_via_curlcffi(url):
     return html_to_text(r.text or "")
 
 
+def _cffi_raw(url):
+    """O disfarce leve devolvendo o HTML CRU (a versao do fetch_
+    via_curlcffi devolve texto limpo, que serve pra LEITURA de
+    fatos; as LOJAS precisam do HTML pra pescar os cartoes)."""
+    from curl_cffi import requests as creq
+    r = creq.get(url, impersonate="chrome",
+                 headers={"User-Agent": UA,
+                          "Accept-Language": "ja,en;q=0.8"},
+                 timeout=30)
+    if r.status_code >= 400:
+        raise RuntimeError(f"curl_cffi HTTP {r.status_code}")
+    return r.text or ""
+
+
+def fetch2(url):
+    """A busca das LOJAS com o disfarce de reserva — regra do
+    Fabricio (2026-11-30): o que vale pra uma fonte vale pra
+    todas. Toda varredura de produto passa por aqui: tenta a
+    busca comum; se a parede barrar (erro ou pagina vazia),
+    tenta de novo com a conexao disfarçada de Chrome antes de
+    a fonte desistir. Sem o disfarce instalado, vale a busca
+    comum (e o erro dela e o que a fonte registra)."""
+    try:
+        html = fetch(url)
+        if html:
+            return html
+    except Exception:
+        pass
+    try:
+        html = _cffi_raw(url)
+        if html:
+            log(f"fetch2 via curl_cffi (disfarce): {url[:80]}")
+            return html
+    except Exception as e:
+        log(f"fetch2: disfarce falhou ({type(e).__name__}: "
+            f"{str(e)[:80]})")
+    return fetch(url)
+
+
 def fetch_via_wayback(url):
     """The time machine (archive.org Wayback API, free, no key,
     plugged 2026-11-28): when a page is dead or gone, read its
@@ -261,7 +300,7 @@ def sweep_yahoo(queries):
     items, seen = [], set()
     for q in queries[:3]:
         url = "https://auctions.yahoo.co.jp/search/search?p=" + urllib.parse.quote(q)
-        html = fetch(url)
+        html = fetch2(url)
         m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
                       html, re.S)
         if not m:
@@ -323,7 +362,7 @@ def sweep_jimoty(queries):
     for kw in kws[:3]:
         url = "https://jmty.jp/all/sale-kw-" + urllib.parse.quote(kw)
         try:
-            html = fetch(url)
+            html = fetch2(url)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 continue  # keyword not indexed by Jimoty — skip, keep going
@@ -376,8 +415,12 @@ def sweep_upgarage(queries):
             "Accept": "application/json",
             "Accept-Language": "ja,en;q=0.8",
         })
-        with urllib.request.urlopen(req, timeout=REQ_TIMEOUT) as r:
-            data = json.loads(r.read().decode("utf-8", "replace"))
+        try:
+            with urllib.request.urlopen(req, timeout=REQ_TIMEOUT) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+        except Exception:
+            # o disfarce de reserva (a mesma regra das outras fontes)
+            data = json.loads(_cffi_raw(url))
         for it in data.get("resources", []):
             iid = str(it.get("id") or "")
             if not iid or iid in seen:
@@ -475,7 +518,7 @@ def sweep_yahoo_furima(queries):
     for q in queries[:3]:
         url = ("https://paypayfleamarket.yahoo.co.jp/search/"
                + urllib.parse.quote(q, safe=""))
-        html = fetch(url)
+        html = fetch2(url)
         anchors = re.findall(r'<a[^>]+href="/item/([a-z0-9]+)"[^>]*>(.*?)</a>',
                              html, re.S)
         if not anchors:
@@ -510,7 +553,7 @@ def sweep_rakuten(queries):
     items, seen = [], set()
     for q in queries[:3]:
         url = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(q) + "/"
-        html = fetch(url)
+        html = fetch2(url)
         if "item.rakuten.co.jp" not in html:
             raise RuntimeError("no item links in response (bot wall or empty shell)")
         for m in re.finditer(
@@ -748,7 +791,7 @@ def sweep_offmall(queries):
     for q in queries[:3]:
         url = ("https://netmall.hardoff.co.jp/search/?q="
                + urllib.parse.quote(q))
-        html = fetch(url)
+        html = fetch2(url)
         cards = re.findall(
             r'href="https://netmall\.hardoff\.co\.jp/product/(\d+)/"'
             r'(.*?)</a>', html, re.S)
@@ -797,7 +840,7 @@ def sweep_trefak(queries):
     for q in queries[:3]:
         url = ("https://ec.treasure-f.com/search?word="
                + urllib.parse.quote(q) + "&step=1")
-        html = fetch(url)
+        html = fetch2(url)
         cards = re.findall(r'href="/item/(\d+)"(.*?)</a>', html, re.S)
         if not cards:
             raise RuntimeError(
