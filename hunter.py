@@ -736,11 +736,109 @@ def rakuten_new_price_note(queries):
         return ""
 
 
+def sweep_offmall(queries):
+    """Off Mall (netmall.hardoff.co.jp) — a vitrine oficial do grupo
+    Hard Off: estoque das lojas fisicas de todo o Japao, 1 ponto por
+    item. Busca server-rendered em /search/?q=<kw>; o cartao traz
+    /product/<id>/, marca (.item-brand-name), nome (.item-name),
+    codigo (.item-code) e preco (.item-price-en). Ensinado e provado
+    ao vivo em 2026-11-30 (busca de botas de snow respondeu de
+    primeira, com precos)."""
+    items, seen = [], set()
+    for q in queries[:3]:
+        url = ("https://netmall.hardoff.co.jp/search/?q="
+               + urllib.parse.quote(q))
+        html = fetch(url)
+        cards = re.findall(
+            r'href="https://netmall\.hardoff\.co\.jp/product/(\d+)/"'
+            r'(.*?)</a>', html, re.S)
+        if not cards:
+            raise RuntimeError(
+                "no Off Mall cards in response (bot wall or layout change)")
+        for iid, body in cards:
+            if iid in seen:
+                continue
+            seen.add(iid)
+
+            def _div(cls):
+                m = re.search(cls + r'">(.*?)</div>', body, re.S)
+                if not m:
+                    return ""
+                return unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+
+            title = " ".join(p for p in (_div("item-brand-name"),
+                                         _div("item-name"),
+                                         _div("item-code")) if p)
+            if not title:
+                continue
+            pm = re.search(r'item-price-en">\s*([\d,]+)', body)
+            img = re.search(r'<img[^>]+src="(https://[^"]+)"', body)
+            items.append({
+                "title": title,
+                "price": int(pm.group(1).replace(",", "")) if pm else None,
+                "url": f"https://netmall.hardoff.co.jp/product/{iid}/",
+                "image": img.group(1) if img else None,
+                "source": "Off Mall (Hard Off)",
+                "kind": "shop",
+                "item_id": iid,
+            })
+        time.sleep(SLEEP_BETWEEN)
+    return items
+
+
+def sweep_trefak(queries):
+    """Treasure Factory EC (ec.treasure-f.com) — a loja online da
+    rede de brechos Treasure Factory. Busca em /search?word=<kw>
+    &step=1; o cartao /item/<id> traz a descricao completa (marca,
+    item, tamanho, estado) no alt da foto e o preco em
+    .cm-itemlist_price (￥X,XXX). Ensinado e provado ao vivo em
+    2026-11-30."""
+    items, seen = [], set()
+    for q in queries[:3]:
+        url = ("https://ec.treasure-f.com/search?word="
+               + urllib.parse.quote(q) + "&step=1")
+        html = fetch(url)
+        cards = re.findall(r'href="/item/(\d+)"(.*?)</a>', html, re.S)
+        if not cards:
+            raise RuntimeError(
+                "no Treasure Factory cards in response "
+                "(bot wall or layout change)")
+        for iid, body in cards:
+            if iid in seen:
+                continue
+            seen.add(iid)
+            alt = re.search(r'<img[^>]+alt="([^"]+)"', body)
+            title = unescape(alt.group(1)).strip() if alt else ""
+            if not title:
+                continue
+            pm = re.search(r'cm-itemlist_price[^>]*>\s*[￥¥]\s*([\d,]+)',
+                           body)
+            img = re.search(r'<img[^>]+src="([^"]+)"', body)
+            image = None
+            if img:
+                image = img.group(1)
+                if image.startswith("/"):
+                    image = "https://ec.treasure-f.com" + image
+            items.append({
+                "title": title,
+                "price": int(pm.group(1).replace(",", "")) if pm else None,
+                "url": f"https://ec.treasure-f.com/item/{iid}",
+                "image": image,
+                "source": "Treasure Factory",
+                "kind": "shop",
+                "item_id": iid,
+            })
+        time.sleep(SLEEP_BETWEEN)
+    return items
+
+
 SOURCES = [
     ("Yahoo! Auctions", sweep_yahoo),
     ("Yahoo!フリマ", sweep_yahoo_furima),
     ("Jimoty", sweep_jimoty),
     ("Up Garage", sweep_upgarage),
+    ("Off Mall (Hard Off)", sweep_offmall),
+    ("Treasure Factory", sweep_trefak),
     ("Mercari", sweep_mercari),
     ("Rakuten", sweep_rakuten),
     ("eBay", sweep_ebay),
