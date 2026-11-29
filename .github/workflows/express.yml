@@ -1,0 +1,57 @@
+name: Karutaro expresso (pista dos pedidos)
+
+# A pista expressa: so pega pedidos novos do banco e entrega.
+# Fila PROPRIA (concurrency karutaro-express) — nao espera o
+# turno completo (hunt.yml). Quem acorda: o porteiro (dispatch)
+# ou um push neste arquivo (expresso.txt).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'expresso.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-express
+  cancel-in-progress: false
+
+jobs:
+  corrida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Cache do navegador (nao baixar o Chromium todo turno)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-v1
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Resgates opcionais (se falhar, a corrida continua)
+        continue-on-error: true
+        run: |
+          pip install "scrapling[fetchers]" trafilatura curl_cffi
+          python -m scrapling install
+      - name: A corrida (so pedidos do banco)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 corrida.py
+      - name: Grava o caderno
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          git add -A
+          git commit -m "corrida expressa: entrega de pedido" || echo "sem mudancas"
+          ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "ENTREGA NAO GRAVADA apos 4 tentativas"; exit 1; }
