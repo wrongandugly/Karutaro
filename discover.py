@@ -23,6 +23,7 @@ The request shape (Karutaro UA + Accept: application/json) is the
 one proven live: without the Accept header the server answers 406.
 """
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -158,6 +159,23 @@ def discover_cc(req):
     return items, "commoncrawl"
 
 
+def _dedupe(items):
+    """O mesmo lugar vem do mapa duas vezes (o ponto E o
+    contorno) e lugar sem nome nao serve de candidato.
+    Deduplica por nome+coordenada e descarta os sem nome
+    (2026-11-29)."""
+    vistos, out = set(), []
+    for it in items:
+        chave = (re.sub(r"\s+", "", (it.get("nome") or "").lower()),
+                 round(it.get("lat") or 0, 3),
+                 round(it.get("lon") or 0, 3))
+        if not chave[0] or chave in vistos:
+            continue
+        vistos.add(chave)
+        out.append(it)
+    return out
+
+
 def main():
     req = json.loads((BASE / "discover-request.json").read_text(
         encoding="utf-8"))
@@ -167,8 +185,10 @@ def main():
     try:
         if modo == "osm":
             items, fonte = discover_osm(req)
+            items = _dedupe(items)
         elif modo == "pet":
             items, fonte = discover_pet(req)
+            items = _dedupe(items)
         else:
             items, fonte = discover_cc(req)
         out["itens"] = items
