@@ -3252,8 +3252,11 @@ def hunt_fact(want):
 
 
 def main():
+    import hashlib
+    _h = hashlib.sha256(JINA_KEY.encode()).hexdigest()[:8] if JINA_KEY else "-"
     log(f"jina: chave {'presente' if JINA_KEY else 'AUSENTE'} "
-        f"({len(JINA_KEY)} caracteres)")
+        f"({len(JINA_KEY)} caracteres, impressão digital {_h}, "
+        f"começa com jina_: {JINA_KEY.startswith('jina_')})")
     wants = []
     if WANTS_FILE.exists():
         wants = json.loads(WANTS_FILE.read_text(encoding="utf-8"))
