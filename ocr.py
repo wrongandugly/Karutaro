@@ -4,7 +4,10 @@
 Reads text from an IMAGE - the case the eye cannot handle today:
 price tables published as photos/scans on official pages (pet
 clinics and salons do this a lot). Offline, no quota, no key:
-RapidOCR (Apache-2.0) running PP-OCR ONNX models.
+RapidOCR running PP-OCR ONNX models. Preferred engine: the v3
+package (rapidocr) with the Japanese recognition model — proven
+2026-11-29 reading a price table perfectly; the older
+rapidocr-onnxruntime engine stays as fallback.
 
 Reads ocr-request.json {"imagem": "<url ou caminho>"},
 writes ocr-result.json (ALWAYS - on failure it carries the error)
@@ -69,34 +72,70 @@ def _linhas(resultado):
     return saida
 
 
+def _triplas(resultado):
+    """Normaliza a saida dos dois motores pro formato [caixa, texto, nota]
+    que _linhas espera. O v3 devolve um objeto com .boxes/.txts/.scores;
+    o antigo devolve (lista_de_triplas, tempo)."""
+    if resultado is None:
+        return []
+    txts = getattr(resultado, "txts", None)
+    if txts is not None:
+        boxes = getattr(resultado, "boxes", None)
+        scores = getattr(resultado, "scores", None)
+        saida = []
+        for i, t in enumerate(txts):
+            box = boxes[i] if boxes is not None else [[0, 0], [0, 0], [0, 0], [0, 0]]
+            nota = scores[i] if scores is not None else 0.0
+            saida.append([[[float(x), float(y)] for x, y in box], t, float(nota)])
+        return saida
+    if isinstance(resultado, (list, tuple)):
+        return list(resultado)
+    return []
+
+
+def _ler_v3(caminho):
+    """Motor preferido: pacote rapidocr v3 com modelo japones.
+    PROVADO local em 2026-11-29 (venv ocrvenv3): leu a tabela de precos
+    de teste perfeita, palavra por palavra, confianca 0,98-1,0."""
+    from rapidocr import RapidOCR
+    engine = RapidOCR(params={"Rec.lang_type": "japan"})
+    return _triplas(engine(str(caminho)))
+
+
+def _ler_antigo(caminho, out):
+    """Reserva: rapidocr-onnxruntime. Se existir
+    models/japan_PP-OCRv4_rec_infer.onnx (altura 48), ele e usado; senao
+    o padrao chines (le numeros/precos certo, embaralha kana/kanji).
+    (O modelo japones v1/CRNN, altura 32, NAO serve aqui — testado.)"""
+    from rapidocr_onnxruntime import RapidOCR
+    rec = BASE / "models" / "japan_PP-OCRv4_rec_infer.onnx"
+    dic = BASE / "models" / "japan_dict.txt"
+    if rec.exists() and dic.exists():
+        try:
+            engine = RapidOCR(rec_model_path=str(rec),
+                              rec_char_dict_path=str(dic))
+            resultado, _ = engine(str(caminho))
+            out["modelo_rec"] = "japan_PP-OCRv4 (onnxruntime)"
+            return resultado
+        except Exception:
+            pass
+    engine = RapidOCR()
+    resultado, _ = engine(str(caminho))
+    out["modelo_rec"] = "padrao (chines, onnxruntime)"
+    return resultado
+
+
 def main():
     req = json.loads((BASE / "ocr-request.json").read_text(encoding="utf-8"))
     out = {"pedido": req,
            "gerado_em": datetime.now(JST).isoformat(timespec="seconds")}
     try:
-        from rapidocr_onnxruntime import RapidOCR
         caminho = _baixa(req["imagem"])
-        # Se um dia existir models/japan_PP-OCRv4_rec_infer.onnx (o modelo
-        # de reconhecimento japones compativel, altura 48), ele e usado;
-        # se ele falhar, cai pro modelo padrao em vez de quebrar a leitura.
-        # (O modelo japones v1/CRNN, altura 32, NAO serve nesta biblioteca —
-        # testado 2026-11-29. O padrao chines le numeros/precos certo e
-        # embaralha parte dos kana/kanji.)
-        rec = BASE / "models" / "japan_PP-OCRv4_rec_infer.onnx"
-        dic = BASE / "models" / "japan_dict.txt"
-        resultado = None
-        if rec.exists() and dic.exists():
-            try:
-                engine = RapidOCR(rec_model_path=str(rec),
-                                  rec_char_dict_path=str(dic))
-                resultado, _ = engine(str(caminho))
-                out["modelo_rec"] = "japan_PP-OCRv4"
-            except Exception:
-                resultado = None
-        if resultado is None:
-            engine = RapidOCR()
-            resultado, _ = engine(str(caminho))
-            out["modelo_rec"] = "padrao (chines)"
+        try:
+            resultado = _ler_v3(caminho)
+            out["modelo_rec"] = "rapidocr v3 (japones)"
+        except Exception:
+            resultado = _ler_antigo(caminho, out)
         linhas = _linhas(resultado)
         out["linhas"] = linhas
         out["texto"] = "\n".join(l["texto"] for l in linhas)
