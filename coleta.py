@@ -49,6 +49,7 @@ def log(msg):
 
 def coletar_alvo(hunter, alvo):
     vistos = {}
+    lidos = set()
     for busca in alvo["buscas"]:
         try:
             achados = hunter.web_search(busca)
@@ -61,6 +62,9 @@ def coletar_alvo(hunter, alvo):
             if any(d in u for d in alvo["dominios"]) and u not in urls:
                 urls.append(u)
         for url in urls[: alvo["max_paginas"]]:
+            if url in lidos:
+                continue  # a mesma pagina em duas buscas le UMA vez
+            lidos.add(url)
             try:
                 texto = hunter.rescue_text(url, "")
             except Exception as e:
@@ -69,12 +73,24 @@ def coletar_alvo(hunter, alvo):
             if not texto or len(texto) < 400:
                 log(f"pagina vazia ou bloqueada: {url[:60]}")
                 continue
-            try:
-                r = hunter.eye_json(
-                    PROMPT + "\n\nPAGINA:\n" + texto[:11000])
-            except Exception as e:
-                log(f"olho falhou em {url[:50]}: {type(e).__name__}")
-                continue
+            # Extracao vazia numa pagina cheia ganha UMA segunda
+            # leitura (2026-11-29): o rodizio do olho faz a
+            # retentativa cair noutro modelo — pagina de anuncio
+            # e irregular, um modelo tropeça onde outro nao.
+            r = None
+            for tentativa in (1, 2):
+                try:
+                    r = hunter.eye_json(
+                        PROMPT + "\n\nPAGINA:\n" + texto[:11000])
+                except Exception as e:
+                    log(f"olho falhou em {url[:50]}: "
+                        f"{type(e).__name__}")
+                    r = None
+                    break
+                if (r or {}).get("anuncios") or tentativa == 2:
+                    break
+                log(f"extracao vazia em {url[:50]} — "
+                    "segunda leitura, outro modelo")
             for an in (r or {}).get("anuncios", []):
                 try:
                     ano = int(an["ano"])
