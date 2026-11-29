@@ -1,0 +1,40 @@
+name: karutaro-coleta-estat
+
+on:
+  schedule:
+    - cron: "15 1 27 * *"
+  push:
+    paths:
+      - coleta-estat-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-coleta-estat
+  cancel-in-progress: false
+
+jobs:
+  coleta-estat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: O selo oficial mensal (e-Stat)
+        env:
+          ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
+        run: python3 coleta-estat.py
+      - name: Grava o caderno (sempre)
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.github.io"
+          for f in indice-estat.json coleta-estat.log; do
+            [ -e "$f" ] && git add "$f"
+          done
+          git diff --cached --quiet || git commit -m "e-stat: selo mensal do CPI"
+          ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "ENTREGA NAO GRAVADA apos 4 tentativas"; exit 1; }
