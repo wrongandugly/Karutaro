@@ -119,6 +119,18 @@
   footer .fm{font-weight:900; color:var(--ink); letter-spacing:1.5px; text-transform:uppercase; font-size:11px}
   .clearbtn{background:none; border:none; color:var(--grey); font-size:11px; font-weight:700;
     letter-spacing:1px; text-transform:uppercase; cursor:pointer; text-decoration:underline; padding:4px 0}
+  /* ---------- suas procuras ---------- */
+  .mine{padding:22px 20px 4px}
+  .mine-head{border-top:3px solid var(--ink); padding-top:14px; margin-bottom:4px}
+  .mine-head h2{font-size:19px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .mine-head .sub{font-size:12.5px; color:var(--grey); margin-top:4px; line-height:1.5}
+  .mycard{border:3px solid var(--ink); padding:14px; margin:14px 0}
+  .mycard .mq{font-size:19px; font-weight:900; line-height:1.2; letter-spacing:-.3px}
+  .mycard .mmeta{font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:4px}
+  .mystat{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .mycard .mdelivery{margin-top:6px}
+  .vitrine-tag{margin:22px 20px 0; font-size:11px; font-weight:900; letter-spacing:2px;
+    text-transform:uppercase; color:var(--grey); border-top:1px solid #d8d8d4; padding-top:14px}
 </style>
 </head>
 <body>
@@ -143,7 +155,7 @@
   <!-- ============ TALK TO THE ROBOT ============ -->
   <section class="talk">
     <h2>Falar com o Karutaro</h2>
-    <p>Diga uma vez o que você quer — comprar um produto ou descobrir um fato. O KARUTARO varre os classificados e leilões do Japão a cada 6 horas e, nas procuras de fato, lê as páginas oficiais dos lugares. A entrega cai aqui — você não precisa ficar procurando.</p>
+    <p>Diga uma vez o que você quer — comprar um produto ou descobrir um fato. O KARUTARO sai pra caçar na hora que você pede, varre os classificados e leilões do Japão e, nas procuras de fato, lê as páginas oficiais dos lugares. A entrega cai aqui embaixo, nas suas procuras — você não precisa ficar procurando.</p>
     <form id="want-form">
       <div class="field"><div class="lab">O que você quer</div>
         <input id="f-what" type="text" placeholder="ex.: Nintendo Switch, rodas 225/65R17…" required></div>
@@ -163,6 +175,17 @@
     <div class="ok" id="form-ok">✔ Pedido anotado! O Karutaro pega na próxima ronda — a entrega cai aqui.</div>
     <div class="fine">Grátis · Nenhuma compra acontece aqui — o quadro só acha; você negocia fora, direto com o vendedor.</div>
   </section>
+
+  <!-- ============ SUAS PROCURAS ============ -->
+  <section class="mine" id="mine" style="display:none">
+    <div class="mine-head">
+      <h2>Suas procuras</h2>
+      <div class="sub">Guardadas neste aparelho. O Karutaro atualiza o andamento sozinho — pode deixar a página aberta, a entrega aparece aqui.</div>
+    </div>
+    <div id="mine-list"></div>
+  </section>
+
+  <div class="vitrine-tag" id="vitrine-tag" style="display:none">Vitrine — a última entrega do Karutaro</div>
 
   <!-- ============ CURRENT WANT POSTER ============ -->
   <section class="hunt" id="poster" style="display:none">
@@ -185,7 +208,7 @@
   <section class="delivery" id="virgin">
     <div class="empty">
       <div class="big">Nenhuma procura — fale com o Karutaro.</div>
-      <div class="small">O quadro está virgem. Escreva ali em cima o que você quer comprar e o KARUTARO começa a caçar sozinho, a cada 6 horas.</div>
+      <div class="small">O quadro está virgem. Escreva ali em cima o que você quer e o KARUTARO sai pra caçar na hora.</div>
     </div>
   </section>
 
@@ -193,7 +216,7 @@
     <div class="fm">KARUTARO. — Você pede. Ele caça.</div>
     Quadro do Karutaro · Wrong and Ugly.<br>
     Ele só lê páginas públicas — nunca compra, nunca fala com vendedor.<br>
-    Fontes varridas: Yahoo! Auctions · Jimoty · Up Garage · Rakuten.
+    Fontes varridas: Yahoo! Auctions · Yahoo!フリマ · Mercari · Rakuten · Jimoty · Up Garage · Hard Off · Treasure Factory · eBay.
   </footer>
 
 </div>
@@ -246,6 +269,7 @@ function render(st){
   const want = st.want, res = st.results;
   const has = want && want.active && want.what;
   $("virgin").style.display = has ? "none" : "block";
+  $("vitrine-tag").style.display = has ? "block" : "none";
   $("poster").style.display = has ? "block" : "none";
   $("delivery").style.display = has ? "block" : "none";
   if(!has){
@@ -259,7 +283,7 @@ function render(st){
   if(!res || !res.swept_at) setPose("cacando", "Caçando: " + curto(want.what) + "…");
   else if((res.fits && res.fits.length) || (res.kind === "fato" && res.answered > 0)) setPose("achou", "Achei: " + curto(want.what) + " 👇");
   else setPose("vigiando");
-  $("poster-kicker").textContent = "Quero Nº " + pad(want.number || 1) + " — sua procura";
+  $("poster-kicker").textContent = "Quero Nº " + pad(want.number || 1);
   $("poster-what").textContent = want.what;
   let spec = "";
   if(want.details) spec += want.details + " ";
@@ -270,17 +294,20 @@ function render(st){
     : "<small>SEM TETO DEFINIDO</small>";
   $("poster-chips").innerHTML =
     '<span class="chip red">Caçando</span>' +
-    '<span class="chip">Varredura a cada 6h</span>' +
+    '<span class="chip">Ronda completa a cada hora</span>' +
     '<span class="chip solid">Postada ' + fmtDate(want.posted_at) + '</span>';
   // delivery
   const body = $("delivery-body");
   if(!res || !res.swept_at){
     $("delivery-when").textContent = "";
     body.innerHTML = '<div class="empty"><div class="big">O Karutaro ainda não varreu.</div>' +
-      '<div class="small">A primeira entrega aparece depois da próxima varredura (a cada 6 horas). Segue vigiando.</div></div>';
+      '<div class="small">A primeira entrega aparece na próxima ronda — ele sai na hora quando pedem, e a ronda completa roda a cada hora. Segue vigiando.</div></div>';
     return;
   }
   $("delivery-when").textContent = "Última varredura " + fmtDate(res.swept_at);
+  body.innerHTML = deliveryHtml(res);
+}
+function deliveryHtml(res){
   let h = '';
   if(res.verdict && res.verdict.length){
     h += '<div class="verdict"><div class="v-head">Resumo do Karutaro</div>' +
@@ -289,8 +316,7 @@ function render(st){
   }
   if(res.kind === "fato"){
     h += factHtml(res);
-    body.innerHTML = h;
-    return;
+    return h;
   }
   h += '<p class="counts">O Karutaro olhou <b>' + res.swept + ' anúncios</b>, descartou <b>' +
     res.rejected + '</b> (acima do teto, fora da procura ou repetidos) e guardou <b>' +
@@ -355,7 +381,7 @@ function render(st){
       "<b>" + s.name + "</b> " + (s.status === "ok" ? "(" + s.found + " vistos)" : "(não respondeu)")
     ).join(" · ") + '</p>';
   }
-  body.innerHTML = h;
+  return h;
 }
 function factHtml(res){
   let h = "";
@@ -405,25 +431,32 @@ $("want-form").addEventListener("submit", async ev => {
   const prazo = $("f-deadline").value || "";
   const fim = ok => {
     $("form-ok").textContent = ok
-      ? "✔ Pedido anotado! O Karutaro pega na próxima ronda — a entrega cai aqui."
+      ? "✔ Pedido anotado! Acompanhe a sua procura logo aqui embaixo — ela se atualiza sozinha."
       : "✔ Falta um toque: confirme a procura na tela do GitHub que abriu. A entrega cai aqui em alguns minutos.";
     $("form-ok").style.display = "block";
     $("want-form").reset();
     setPose("cacando");
     $("robot-state").textContent = "● procura enviada — o Karutaro já saiu pra caçar";
     if(btn){ btn.disabled = false; btn.textContent = "Mandar o Karutaro caçar"; }
+    if(ok){ const m = $("mine"); if(m) m.scrollIntoView({behavior: "smooth", block: "start"}); }
   };
   if(btn){ btn.disabled = true; btn.textContent = "Anotando…"; }
+  const pid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16); });
   try{
     const r = await fetch(SB_URL + "/rest/v1/pedidos", {
       method: "POST",
       headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
                 "Content-Type": "application/json", "Prefer": "return=minimal"},
-      body: JSON.stringify({o_que: what, tipo: kind,
+      body: JSON.stringify({id: pid, o_que: what, tipo: kind,
         teto_yen: isNaN(teto) ? null : teto,
         detalhes: det || null, prazo: prazo || null, origem: "site"})
     });
     if(!r.ok) throw new Error("sb " + r.status);
+    saveMine({id: pid, what: what, kind: kind,
+      ceiling: isNaN(teto) ? null : teto, at: Date.now()});
     fim(true);
     // acorda o robo na hora (porteiro); se ele falhar, o turno de 1h pega
     fetch(SB_URL + "/functions/v1/acorda-karutaro", {method: "POST",
@@ -442,8 +475,107 @@ $("want-form").addEventListener("submit", async ev => {
   }
 });
 
+/* ---------- suas procuras: guardadas neste aparelho, status ao vivo ---------- */
+const MINE_KEY = "karutaroMeusPedidos";
+const mineState = {}; // id -> {status, numero, delivery}
+function loadMine(){
+  try{ return JSON.parse(localStorage.getItem(MINE_KEY)) || []; }catch(e){ return []; }
+}
+function saveMineList(l){
+  try{ localStorage.setItem(MINE_KEY, JSON.stringify(l.slice(0, 10))); }catch(e){}
+}
+function saveMine(p){
+  const l = loadMine().filter(x => x.id !== p.id);
+  l.unshift(p);
+  saveMineList(l);
+  renderMine();
+  pollMine();
+}
+function forgetMine(id){
+  delete mineState[id];
+  saveMineList(loadMine().filter(x => x.id !== id));
+  renderMine();
+}
+async function fetchPedido(id){
+  const r = await fetch(SB_URL + "/rest/v1/rpc/pedido_status", {
+    method: "POST",
+    headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+              "Content-Type": "application/json"},
+    body: JSON.stringify({p_id: id})
+  });
+  if(!r.ok) return null;
+  const rows = await r.json();
+  return rows && rows.length ? rows[0] : null;
+}
+async function fetchDelivery(numero){
+  try{
+    const r = await fetch("results-" + numero + ".json", {cache: "no-store"});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+function mineStatusHtml(p, st){
+  const s = st ? st.status : "novo";
+  const num = st && st.numero ? st.numero : null;
+  const nchip = num ? '<span class="chip">Quero Nº ' + pad(num) + '</span>' : '';
+  if(s === "entregue") return '<span class="chip red">Entregue</span>' + nchip;
+  if(s === "cacando") return '<span class="chip red">Caçando</span>' + nchip +
+    '<span class="chip">Atualiza sozinho</span>';
+  if(s === "arquivado") return '<span class="chip solid">Essa procura já estava caçando</span>' + nchip;
+  return '<span class="chip">Anotado — o Karutaro pega em instantes</span>';
+}
+function renderMine(){
+  const l = loadMine();
+  $("mine").style.display = l.length ? "block" : "none";
+  if(!l.length) return;
+  $("mine-list").innerHTML = l.map(p => {
+    const st = mineState[p.id];
+    const del = st && st.delivery;
+    let h = '<div class="mycard"><div class="mq">' + escapeHtml(p.what) + '</div>' +
+      '<div class="mmeta">' + (p.ceiling ? yen(p.ceiling) + ' de teto · ' : '') +
+      'pedido em ' + fmtDate(new Date(p.at).toISOString()) + '</div>' +
+      '<div class="mystat">' + mineStatusHtml(p, st) + '</div>';
+    if(del) h += '<div class="mdelivery">' + deliveryHtml(del) + '</div>';
+    else if(st && st.status === "cacando")
+      h += '<p class="counts">O Karutaro está nas lojas agora. A entrega aparece aqui sozinha — pode deixar a página aberta.</p>';
+    h += '<button class="clearbtn" onclick="forgetMine(\'' + p.id + '\')">esquecer esta procura</button></div>';
+    return h;
+  }).join("");
+}
+async function pollMine(){
+  const l = loadMine();
+  if(!l.length) return;
+  let changed = false;
+  for(const p of l){
+    let row = null;
+    try{ row = await fetchPedido(p.id); }catch(e){}
+    if(!row) continue;
+    const prev = mineState[p.id] || {};
+    const st = {status: row.status, numero: row.numero, delivery: prev.delivery};
+    if(row.numero && row.status !== "novo"){
+      const d = await fetchDelivery(row.numero);
+      if(d) st.delivery = d;
+    }
+    if(st.status !== prev.status || st.numero !== prev.numero ||
+       (st.delivery && (!prev.delivery || st.delivery.swept_at !== prev.delivery.swept_at)))
+      changed = true;
+    mineState[p.id] = st;
+  }
+  if(changed) renderMine();
+  // a pose do Karutaro reflete a procura mais recente DESTE aparelho
+  const first = l[0], fst = mineState[first.id];
+  if(fst){
+    if(fst.status === "entregue") setPose("achou", "Achei: " + curto(first.what) + " 👇");
+    else if(fst.status === "cacando" || fst.status === "arquivado")
+      setPose("cacando", "Caçando: " + curto(first.what) + "…");
+  }
+}
+
 loadState();
 setInterval(loadState, 60000);
+renderMine();
+pollMine();
+setInterval(pollMine, 30000);
 </script>
 </body>
 </html>
