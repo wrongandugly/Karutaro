@@ -889,5 +889,58 @@
     ]
    }
   ]
+ },
+ "105|道の駅 上州おにし (群馬県藤岡市)|Onda do robô (teste vigiado) — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=4 — e siga os links até o site próprio da estação, se houver.|": {
+  "queries": [
+   "上州おにし 道の駅 公式",
+   "上州おにし 道の駅 利用案内",
+   "上州おにし 道の駅 公式 よくある質問"
+  ],
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen? Quanto custa?",
+    "ask_jp": "この駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Permite pernoitar no carro?",
+    "ask_jp": "車中泊や宿泊に関する規則はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "規則",
+     "利用案内"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar? Tem dog run?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "ペット",
+     "ドッグラン",
+     "入場"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Estação está fechada ou em reforma?",
+    "ask_jp": "現在、駅は営業していますか？閉鎖やリフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "閉鎖",
+     "リフォーム",
+     "休業"
+    ]
+   }
+  ]
  }
 }
