@@ -340,5 +340,58 @@
     ]
    }
   ]
+ },
+ "104|道の駅 おのこ (群馬県渋川市)|Onda do robô (teste vigiado) — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=3 — e siga os links até o site próprio da estação, se houver.|": {
+  "queries": [
+   "道の駅 おのこ 公式サイト",
+   "道の駅 おのこ 利用案内",
+   "道の駅 おのこ 公式情報"
+  ],
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Banho ou onsen e preço",
+    "ask_jp": "温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温",
+     "泉",
+     ",",
+     "入"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車",
+     "中",
+     "泊",
+     ","
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar? Dog run?",
+    "ask_jp": "ペットの入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペ",
+     "ッ",
+     "ト",
+     ","
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Estação fechada ou em reforma?",
+    "ask_jp": "現在、休業中または工事中ですか？",
+    "keywords": [
+     "休",
+     "業",
+     ",",
+     "工"
+    ]
+   }
+  ]
  }
 }
