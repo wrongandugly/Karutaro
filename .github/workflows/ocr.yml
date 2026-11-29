@@ -1,0 +1,30 @@
+name: karutaro-ocr
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ocr-request.json'
+permissions:
+  contents: write
+concurrency: karutaro-ocr
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instala o OCR (rapidocr-onnxruntime, Apache-2.0)
+        run: pip install rapidocr-onnxruntime
+      - name: Le a imagem
+        run: python3 ocr.py
+      - name: Grava o resultado (sempre — falha tambem se grava)
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          for f in ocr-result.json ocr.log; do [ -e "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "ocr: leitura de imagem"
+          ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "ENTREGA NAO GRAVADA apos 4 tentativas"; exit 1; }
