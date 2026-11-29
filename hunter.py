@@ -2041,6 +2041,17 @@ def _heartbeat():
 VISION_HINTS = ("料金", "案内", "利用", "施設", "営業", "時間",
                 "マップ", "price", "guide", "info", "menu", "map")
 
+# Dieta da visao (2026-11-29): a cacada nº 2 de Gunma morreu porque a
+# visao gastou a cota lendo enfeite (logo, botao de menu, placeholder).
+# Nome de arquivo com cara de enfeite NUNCA vira candidato a visao.
+VISION_JUNK = ("logo", "hnav", "gnav", "nav_", "_nav", "-nav", "btn",
+               "button", "placeholder", "spacer", "icon", "loading",
+               "loding", "banner", "header", "footer", "facebook",
+               "instagram", "twitter", "share", "sns_", "_sns")
+# Disjuntor da visao: uma falha (429/timeout/503) desliga a visao pelo
+# resto da rodada — visao e bonus; o texto continua sem ela.
+_vision_state = {"broken": False}
+
 
 def _page_images(html, base_url):
     """Images of an official page that might carry the facts:
@@ -2056,7 +2067,15 @@ def _page_images(html, base_url):
         if src.startswith("data:") or src.lower().endswith(
                 (".svg", ".gif", ".ico")):
             continue
+        nome = src.rsplit("/", 1)[-1].lower()
+        if any(j in nome for j in VISION_JUNK):
+            continue
         score = sum(1 for h in VISION_HINTS if h in tag)
+        if score < 1:
+            # sem nenhuma pista de conteudo na tag, e enfeite:
+            # NAO entra (antes as 2 primeiras da pagina entravam
+            # por padrao — foi assim que logo/menu viraram leitura)
+            continue
         scored.append((score, urllib.parse.urljoin(base_url, src)))
     scored.sort(key=lambda x: -x[0])
     seen, urls = set(), []
@@ -2125,6 +2144,8 @@ def eye_read_image(page_url, html, criteria):
     upgrade a nao_diz). No Gemini key = no vision, silently."""
     if not GEMINI_KEY:
         return []
+    if _vision_state["broken"]:
+        return []
     labels = {c["id"]: c["label"] for c in criteria}
     out = []
     for img_url in _page_images(html, page_url):
@@ -2153,6 +2174,10 @@ def eye_read_image(page_url, html, criteria):
         except Exception as e:
             log(f"vision failed {img_url}: {type(e).__name__}: "
                 f"{str(e)[:120]}")
+            _vision_state["broken"] = True
+            log("vision: disjuntor aberto — visao desligada pelo "
+                "resto desta rodada (a leitura de texto continua)")
+            break
     return out
 
 
@@ -2295,7 +2320,14 @@ def hunt_fact(want):
             prev = json.loads(prev_file.read_text(encoding="utf-8"))
             age_h = (datetime.now(JST) - datetime.fromisoformat(
                 prev["swept_at"])).total_seconds() / 3600
-            if prev.get("kind") == "fato" and prev.get("eye") == "on" and age_h < 20:
+            # Frescor so vale pra leitura de verdade: entrega com
+            # eye_error ou sem nenhum lugar lido NAO e fresca — e
+            # falha, e falha se rele (armadilha de 2026-11-29: a
+            # cacada nº 2 carimbou as 12 de Gunma como "lidas" sem
+            # ler nenhuma, e a nº 3 pularia todas por "frescor").
+            if prev.get("kind") == "fato" and prev.get("eye") == "on" \
+                    and age_h < 20 and not prev.get("eye_error") \
+                    and prev.get("places"):
                 log(f"fact delivery still fresh ({age_h:.1f}h) — "
                     "facts change slowly; skipping the re-read")
                 return prev
@@ -2574,6 +2606,33 @@ def main():
         log("no active wants — robot idle")
         _shout(shouts)
         return 0
+    # Prioridade de fila (2026-11-29): fato NUNCA lido (ou cuja
+    # ultima entrega falhou) vai PRIMEIRO — e a onda da vez; fato
+    # vencido ja lido vai depois dos demais; fato fresco vai por
+    # ultimo (ele se resolve num instante, pela guarda de frescor).
+    # Sem isso, os trabalhos velhos da casa gastavam as lentes
+    # antes da vez da onda (Gunma, cacada nº 2: zero leituras).
+    def _fila_key(w):
+        if w.get("kind") != "fato":
+            return 1
+        pf = BASE / f"results-{w.get('number')}.json"
+        prev = None
+        if pf.exists():
+            try:
+                prev = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                prev = None
+        if not prev or prev.get("eye_error") or not prev.get("places"):
+            return 0
+        try:
+            age_h = (datetime.now(JST) - datetime.fromisoformat(
+                prev["swept_at"])).total_seconds() / 3600
+        except Exception:
+            return 0
+        return 3 if age_h < 20 else 2
+    active = sorted(active, key=_fila_key)
+    log("fila desta rodada: " + ", ".join(
+        f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
     for want in active:
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
