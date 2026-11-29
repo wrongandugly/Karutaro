@@ -24,9 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instala o leitor de PDF (pypdf, BSD-3)
+      - name: Instala os leitores (pypdf BSD-3, pdfplumber MIT, openpyxl MIT)
         continue-on-error: true
-        run: pip install pypdf
+        run: pip install pypdf pdfplumber openpyxl
       - name: A foto semanal da cesta
         run: python3 coleta-vida.py
       - name: Grava o caderno
@@ -38,4 +38,4 @@ jobs:
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet || git commit -m "cesta da vida: foto semanal"
-          git push
+          ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "ENTREGA NAO GRAVADA apos 4 tentativas"; exit 1; }
