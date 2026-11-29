@@ -1477,6 +1477,10 @@ def eye_plan(want):
         "- As buscas miram lugares INDIVIDUAIS (um banho, um parque), "
         "nunca matérias sobre o tema — artigos aparecem sozinhos nos "
         "resultados e viram contexto, sem selo.\n"
+        "- Se os detalhes perguntarem onde DORMIR (車中泊・宿泊・"
+        "pernoite), uma das buscas mira o OPERADOR da instalação "
+        "(RVパーク・温泉・キャンプ場 + 公式): a página da estação "
+        "costuma silenciar, e quem responde é o site de quem opera.\n"
         "- criteria: UMA pergunta por critério citado nos detalhes. "
         "id = palavra curta sem espaços; label = a pergunta em português, "
         "curta (ex.: \"Pode tatuagem?\"); ask_jp = a mesma pergunta em "
@@ -1637,6 +1641,23 @@ def _excerpts(text, criteria, budget=11000):
             spans.append((max(0, i - 700),
                           min(len(text), i + len(w) + 700)))
             start = i + len(w)
+    # Varredura de preco (QA Gunma 2026-11-29): quando um
+    # criterio pede preco, a tabela escapa da janela comum —
+    # ancoras proprias nas palavras de tabela, com janela
+    # larga PRA FRENTE (a tabela vem depois do titulo dela).
+    if any(w in ("料金", "価格", "値段") for w in words) or any(
+            "preç" in (c.get("label") or "").lower()
+            or "custa" in (c.get("label") or "").lower()
+            for c in criteria):
+        for w in ("料金表", "入浴料", "入浴料金", "利用料金", "料金"):
+            start = 0
+            for _ in range(4):
+                i = text.find(w, start)
+                if i < 0:
+                    break
+                spans.append((max(0, i - 200),
+                              min(len(text), i + len(w) + 1500)))
+                start = i + len(w)
     if not spans:
         return text[:6000]
     spans.sort()
@@ -1666,6 +1687,14 @@ def eye_read_page(url, page_text, criteria):
         "responda às perguntas SOMENTE com o que a página diz. Nunca "
         "invente: se a página não disser, verdict = \"nao_diz\" e "
         "quote = \"\".\n"
+        "REGRAS DE ESCOPO: (1) fechamento/reforma \"sim\" SOMENTE "
+        "se o lugar INTEIRO estiver fechado (全館休業・休館・"
+        "閉館・リニューアル休業). Obra parcial numa instalação "
+        "só (一部工事・部分工事・改修中 de um mirante, um bloco, "
+        "um banheiro) NÃO é fechamento: verdict \"nao\" e quote "
+        "com o trecho da obra. (2) Havendo tabela de preços, a "
+        "quote do critério de preço leva o valor principal "
+        "(ex.: 一般 500円).\n"
         f"Perguntas:\n{qs}\n"
         "Responda SOMENTE um JSON: {\"place_name\": \"nome do lugar "
         "dono desta página\", \"answers\": [{\"id\": \"...\", "
@@ -1701,14 +1730,24 @@ RULE_LINK_WORDS = ("よくある質問", "faq", "ご利用案内", "利用案内
                    "ルール", "規則", "施設案内", "営業案内",
                    "annai", "guide", "rules")
 
+# Rotulos de link de OPERADOR: a instalacao (onsen, RV park,
+# camping) costuma ter site proprio, noutro dominio — e ele
+# quem responde o que a pagina da estacao silencia.
+OPERATOR_WORDS = ("rvパーク", "rv park", "温泉", "日帰り",
+                  "キャンプ場", "オートキャンプ")
+
 
 def follow_rule_links(page_url, page_html, cache):
     """Teach the feet: from a site's front page, follow up to 2
     same-host links that smell like rules (FAQ / usage guide) and
     bring their text back — that is where tattoo/children rules
-    live, never on the front page. Returns (text, [urls])."""
+    live, never on the front page. PLUS one cross-host OPERATOR
+    link (onsen / RV park / camping run by someone else): the
+    operator answers what the station page keeps silent about
+    (QA Gunma 2026-11-29). Returns (text, [urls])."""
     host = urllib.parse.urlparse(page_url).netloc.lower()
     found = []
+    same = 0
     for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',
                          page_html, re.S | re.I):
         href = unescape(m.group(1)).strip()
@@ -1718,14 +1757,19 @@ def follow_rule_links(page_url, page_html, cache):
             continue
         full = urllib.parse.urljoin(page_url, href)
         p = urllib.parse.urlparse(full)
+        clean = full.split("#")[0]
         if p.netloc.lower() != host:
+            if len(found) < 3 and clean not in found \
+                    and clean != page_url.split("#")[0] \
+                    and any(w in label for w in OPERATOR_WORDS):
+                found.append(clean)
             continue
         hay = label + " " + p.path.lower()
-        if any(w in hay for w in RULE_LINK_WORDS):
-            clean = full.split("#")[0]
+        if same < 2 and any(w in hay for w in RULE_LINK_WORDS):
             if clean != page_url.split("#")[0] and clean not in found:
                 found.append(clean)
-        if len(found) >= 2:
+                same += 1
+        if len(found) >= 3:
             break
     def _score(u):
         p = urllib.parse.urlparse(u).path.lower()
