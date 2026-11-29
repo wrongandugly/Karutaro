@@ -819,6 +819,34 @@ def rakuten_new_price_note(queries):
         return ""
 
 
+def _offmall_jina_items(text):
+    """Os cartoes do Off Mall no texto do leitor Jina (markdown):
+    cada item vira UMA linha '[![Image: nome|MARCA](foto) MARCA
+    nome * selos PRECO 円](.../product/<id>/)'. E o degrau que
+    abriu a loja em 2026-11-30: o leitor busca a pagina a partir
+    da infraestrutura DELE (outro endereco, fora do datacenter)."""
+    items = []
+    pat = re.compile(
+        r"\[!\[Image \d+: [^\]]+\]\((https://[^)]+)\)\s*"
+        r"(.*?)\s*([\d,]+)\s*円\]"
+        r"\(https://netmall\.hardoff\.co\.jp/product/(\d+)/\)")
+    for img, titulo, preco, iid in pat.findall(text or ""):
+        titulo = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", titulo)
+        titulo = unescape(re.sub(r"\s+", " ", titulo)).strip(" *")
+        if not titulo:
+            continue
+        items.append({
+            "title": titulo,
+            "price": int(preco.replace(",", "")),
+            "url": f"https://netmall.hardoff.co.jp/product/{iid}/",
+            "image": img,
+            "source": "Off Mall (Hard Off)",
+            "kind": "shop",
+            "item_id": iid,
+        })
+    return items
+
+
 def sweep_offmall(queries):
     """Off Mall (netmall.hardoff.co.jp) — a vitrine oficial do grupo
     Hard Off: estoque das lojas fisicas de todo o Japao, 1 ponto por
@@ -826,7 +854,8 @@ def sweep_offmall(queries):
     /product/<id>/, marca (.item-brand-name), nome (.item-name),
     codigo (.item-code) e preco (.item-price-en). Ensinado e provado
     ao vivo em 2026-11-30 (busca de botas de snow respondeu de
-    primeira, com precos)."""
+    primeira, com precos). Do datacenter a loja barra o endereco
+    (403 ate disfarçado) — o degrau que abre e o leitor Jina."""
     items, seen = [], set()
     for q in queries[:3]:
         url = ("https://netmall.hardoff.co.jp/search/?q="
@@ -836,8 +865,23 @@ def sweep_offmall(queries):
             r'href="https://netmall\.hardoff\.co\.jp/product/(\d+)/"'
             r'(.*?)</a>', html, re.S)
         if not cards:
-            raise RuntimeError(
-                "no Off Mall cards in response (bot wall or layout change)")
+            # degrau Jina: outro endereco, pagina renderizada
+            jina_items = []
+            try:
+                jina_items = _offmall_jina_items(fetch_via_jina(url))
+            except Exception as e:
+                log(f"offmall via jina falhou ({type(e).__name__})")
+            if not jina_items:
+                raise RuntimeError(
+                    "no Off Mall cards in response "
+                    "(bot wall or layout change)")
+            for it in jina_items:
+                if it["item_id"] in seen:
+                    continue
+                seen.add(it["item_id"])
+                items.append(it)
+            time.sleep(SLEEP_BETWEEN)
+            continue
         for iid, body in cards:
             if iid in seen:
                 continue
@@ -867,7 +911,6 @@ def sweep_offmall(queries):
             })
         time.sleep(SLEEP_BETWEEN)
     return items
-
 
 def sweep_trefak(queries):
     """Treasure Factory EC (ec.treasure-f.com) — a loja online da
