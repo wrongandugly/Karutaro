@@ -1,0 +1,41 @@
+name: karutaro-coleta-vida
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  push:
+    paths:
+      - coleta-vida-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-coleta-vida
+  cancel-in-progress: false
+
+jobs:
+  coleta-vida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instala o leitor de PDF (pypdf, BSD-3)
+        continue-on-error: true
+        run: pip install pypdf
+      - name: A foto semanal da cesta
+        run: python3 coleta-vida.py
+      - name: Grava o caderno
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.github.io"
+          for f in indice-vida.json coleta-vida.log; do
+            [ -e "$f" ] && git add "$f"
+          done
+          git diff --cached --quiet || git commit -m "cesta da vida: foto semanal"
+          git push
