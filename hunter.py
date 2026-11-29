@@ -1644,6 +1644,30 @@ def _excerpts(text, criteria, budget=11000):
         for k in c.get("keywords") or []:
             if k and k not in words:
                 words.append(k)
+    # Expansao por tema (2026-11-29): o plano da 2-4 palavras
+    # por criterio, mas a pagina usa o vocabulario DELA —
+    # sinonimos fixos por tema dao mais ganchos pro Ctrl+F,
+    # sem gastar nenhuma chamada do olho. Vale tambem pros
+    # planos ja em cache (a expansao e do lado da leitura).
+    THEMES = (
+        (("温泉", "入浴", "風呂", "banho", "onsen", "bath"),
+         ("料金表", "入浴料", "営業時間", "定休日", "浴場")),
+        (("車中泊", "宿泊", "pernoit", "dormir", "shachuhaku"),
+         ("RVパーク", "駐車場", "仮眠", "キャンプ場", "駐車")),
+        (("ペット", "犬", "cachorro", "dog", "pet"),
+         ("ドッグラン", "同伴", "リード", "ペット可", "愛犬")),
+        (("休館", "閉館", "fechad", "reforma", "工事"),
+         ("全館休業", "臨時休業", "改修", "部分工事", "休業")),
+    )
+    for c in criteria:
+        hay = " ".join([c.get("id") or "", c.get("label") or "",
+                        c.get("ask_jp") or ""]
+                       + list(c.get("keywords") or [])).lower()
+        for marks, extras in THEMES:
+            if any(m in hay for m in marks):
+                for w in extras:
+                    if w not in words:
+                        words.append(w)
     if not words or not text:
         return text[:6000]
     spans = []
@@ -2564,6 +2588,34 @@ def hunt_fact(want):
                         else:
                             merged.append(a)
                     answers = merged
+            # Segunda leitura da duvida (2026-11-29): pagina
+            # grande que respondeu NADA ganha uma segunda chance
+            # com o recorte maior — e o rodizio preventivo faz a
+            # releitura cair noutro modelo. So camada oficial, so
+            # uma vez. E aqui que morava o preco do Kuni: a
+            # pagina tinha a tabela; a primeira leitura nao viu.
+            if layer == "oficial" and len(full_text) >= 4000 and all(
+                    a["verdict"] == "nao_diz" for a in answers):
+                try:
+                    name2, answers2 = eye_read_page(
+                        cand["url"],
+                        _excerpts(full_text, criteria, budget=11500),
+                        criteria)
+                    ganhou = [a for a in answers2
+                              if a["verdict"] != "nao_diz"]
+                    if ganhou:
+                        by_id = {a["criterion"]: a for a in answers2}
+                        answers = [
+                            by_id.get(a["criterion"], a)
+                            if a["verdict"] == "nao_diz" else a
+                            for a in answers]
+                        name = name or name2
+                        log(f"segunda leitura rendeu {len(ganhou)} "
+                            f"resposta(s): {cand['url']}")
+                    eye_pace()
+                except Exception as e:
+                    log(f"segunda leitura falhou {cand['url']}: "
+                        f"{type(e).__name__}")
             places.append({
                 "layer": candidate_layer(cand),
                 "name": name or cand["title"], "url": cand["url"],
