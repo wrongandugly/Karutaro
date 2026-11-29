@@ -93,5 +93,45 @@
    "tatuagem": "nao_diz",
    "crianca": "nao_diz"
   }
+ },
+ {
+  "name": "Kuni (103) — preco do onsen esta na pagina da estacao (QA 2026-11-29: o recorte perdia a tabela)",
+  "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+  "criteria": [
+   {
+    "id": "banho",
+    "label": "Tem banho ou onsen? Quanto custa?",
+    "ask_jp": "温泉・入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "くつろぎの湯"
+    ]
+   }
+  ],
+  "expect": {
+   "banho": "sim"
+  }
+ },
+ {
+  "name": "Onoko (104) — dia de folga regular NAO e fechamento (regra de escopo, QA 2026-11-29)",
+  "url": "https://www.city.shibukawa.lg.jp/kankou-site/kankou/000397/000400/p000317.html",
+  "criteria": [
+   {
+    "id": "fechamento",
+    "label": "Estação fechada ou em reforma?",
+    "ask_jp": "この道の駅は閉館・休館していますか？全面改修工事中ですか？",
+    "keywords": [
+     "定休日",
+     "休館",
+     "閉館",
+     "工事"
+    ]
+   }
+  ],
+  "expect": {
+   "fechamento": "nao"
+  }
  }
 ]
