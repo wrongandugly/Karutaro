@@ -160,7 +160,7 @@
         <input id="f-deadline" type="date"></div>
       <button class="postbtn" type="submit">Mandar o Karutaro caçar</button>
     </form>
-    <div class="ok" id="form-ok">✔ Falta um toque: confirme a procura na tela do GitHub que abriu. A entrega cai aqui em alguns minutos.</div>
+    <div class="ok" id="form-ok">✔ Pedido anotado! O Karutaro pega na próxima ronda — a entrega cai aqui.</div>
     <div class="fine">Grátis · Nenhuma compra acontece aqui — o quadro só acha; você negocia fora, direto com o vendedor.</div>
   </section>
 
@@ -391,22 +391,50 @@ function factHtml(res){
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-$("want-form").addEventListener("submit", ev => {
+const SB_URL = "https://epfntdlcewejocymrmxh.supabase.co";
+const SB_KEY = "sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI";
+$("want-form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const what = $("f-what").value.trim();
   if(!what) return;
-  const body = "O quê: " + what + "\n" +
-    "Tipo: " + $("f-kind").value + "\n" +
-    "Teto (¥): " + ($("f-ceiling").value || "") + "\n" +
-    "Detalhes: " + ($("f-details").value.trim() || "") + "\n" +
-    "Prazo: " + ($("f-deadline").value || "") + "\n\n<!-- karutaro:quero -->";
-  const url = "https://github.com/wrongandugly/karutaro/issues/new?title=" +
-    encodeURIComponent("QUERO: " + what) + "&body=" + encodeURIComponent(body);
-  window.open(url, "_blank");
-  $("form-ok").style.display = "block";
-  $("want-form").reset();
-  setPose("cacando");
-  $("robot-state").textContent = "● procura enviada — o Karutaro já saiu pra caçar";
+  const btn = $("want-form").querySelector("button[type=submit]");
+  const kind = $("f-kind").value;
+  const teto = parseInt($("f-ceiling").value, 10);
+  const det = $("f-details").value.trim();
+  const prazo = $("f-deadline").value || "";
+  const fim = ok => {
+    $("form-ok").textContent = ok
+      ? "✔ Pedido anotado! O Karutaro pega na próxima ronda — a entrega cai aqui."
+      : "✔ Falta um toque: confirme a procura na tela do GitHub que abriu. A entrega cai aqui em alguns minutos.";
+    $("form-ok").style.display = "block";
+    $("want-form").reset();
+    setPose("cacando");
+    $("robot-state").textContent = "● procura enviada — o Karutaro já saiu pra caçar";
+    if(btn){ btn.disabled = false; btn.textContent = "Mandar o Karutaro caçar"; }
+  };
+  if(btn){ btn.disabled = true; btn.textContent = "Anotando…"; }
+  try{
+    const r = await fetch(SB_URL + "/rest/v1/pedidos", {
+      method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                "Content-Type": "application/json", "Prefer": "return=minimal"},
+      body: JSON.stringify({o_que: what, tipo: kind,
+        teto_yen: isNaN(teto) ? null : teto,
+        detalhes: det || null, prazo: prazo || null, origem: "site"})
+    });
+    if(!r.ok) throw new Error("sb " + r.status);
+    fim(true);
+  }catch(e){
+    const body = "O quê: " + what + "\n" +
+      "Tipo: " + kind + "\n" +
+      "Teto (¥): " + ($("f-ceiling").value || "") + "\n" +
+      "Detalhes: " + det + "\n" +
+      "Prazo: " + prazo + "\n\n<!-- karutaro:quero -->";
+    const url = "https://github.com/wrongandugly/karutaro/issues/new?title=" +
+      encodeURIComponent("QUERO: " + what) + "&body=" + encodeURIComponent(body);
+    window.open(url, "_blank");
+    fim(false);
+  }
 });
 
 loadState();
