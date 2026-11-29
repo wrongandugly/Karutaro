@@ -424,6 +424,10 @@ $("want-form").addEventListener("submit", async ev => {
     });
     if(!r.ok) throw new Error("sb " + r.status);
     fim(true);
+    // acorda o robo na hora (porteiro); se ele falhar, o turno de 1h pega
+    fetch(SB_URL + "/functions/v1/acorda-karutaro", {method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY}
+    }).catch(() => {});
   }catch(e){
     const body = "O quê: " + what + "\n" +
       "Tipo: " + kind + "\n" +
