@@ -76,8 +76,27 @@ def main():
     try:
         from rapidocr_onnxruntime import RapidOCR
         caminho = _baixa(req["imagem"])
-        engine = RapidOCR()
-        resultado, _ = engine(str(caminho))
+        # Se um dia existir models/japan_PP-OCRv4_rec_infer.onnx (o modelo
+        # de reconhecimento japones compativel, altura 48), ele e usado;
+        # se ele falhar, cai pro modelo padrao em vez de quebrar a leitura.
+        # (O modelo japones v1/CRNN, altura 32, NAO serve nesta biblioteca —
+        # testado 2026-11-29. O padrao chines le numeros/precos certo e
+        # embaralha parte dos kana/kanji.)
+        rec = BASE / "models" / "japan_PP-OCRv4_rec_infer.onnx"
+        dic = BASE / "models" / "japan_dict.txt"
+        resultado = None
+        if rec.exists() and dic.exists():
+            try:
+                engine = RapidOCR(rec_model_path=str(rec),
+                                  rec_char_dict_path=str(dic))
+                resultado, _ = engine(str(caminho))
+                out["modelo_rec"] = "japan_PP-OCRv4"
+            except Exception:
+                resultado = None
+        if resultado is None:
+            engine = RapidOCR()
+            resultado, _ = engine(str(caminho))
+            out["modelo_rec"] = "padrao (chines)"
         linhas = _linhas(resultado)
         out["linhas"] = linhas
         out["texto"] = "\n".join(l["texto"] for l in linhas)
