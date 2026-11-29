@@ -67,20 +67,19 @@ def _hora_firms(r):
 
 
 def fogos(key):
-    """NASA FIRMS: tenta SNPP, NOAA20 e MODIS; usa a primeira fonte com dados."""
-    rows = None
+    """NASA FIRMS: le SNPP, NOAA20 e MODIS; usa a fonte com MAIS dados (arquivo parcial nao engana)."""
+    tentativas = []
     for fonte in ("VIIRS_SNPP_NRT", "VIIRS_NOAA20_NRT", "MODIS_NRT"):
         try:
             r = _conta_firms(key, fonte)
         except Exception:
             continue
         if r:
-            rows = r
-            break
-        if rows is None:
-            rows = r
-    if rows is None:
+            tentativas.append((fonte, r))
+    if not tentativas:
         raise ValueError("FIRMS nao respondeu em nenhuma fonte")
+    fonte_usada, rows = max(tentativas, key=lambda t: len(t[1]))
+    sensor = "MODIS" if fonte_usada.startswith("MODIS") else "VIIRS"
     mundo = len(rows)
     japao = 0
     pts = []
@@ -103,7 +102,7 @@ def fogos(key):
     pts.sort(key=lambda p: -p[2])
     pts = pts[:4000]
     return {"mundo": mundo, "japao": japao, "pontos": pts, "maior_frp": maior,
-            "fonte": "NASA FIRMS · VIIRS · ultimas 24h"}
+            "fonte": "NASA FIRMS · %s · ultimas 24h" % sensor, "sensor": sensor}
 
 
 def avioes():
@@ -183,10 +182,10 @@ def main():
             data["fogos"] = fogos(key)
         except Exception as e:
             data["fogos"] = {"mundo": None, "japao": None, "nota": type(e).__name__,
-                             "fonte": "NASA FIRMS · VIIRS · ultimas 24h"}
+                             "fonte": "NASA FIRMS · ultimas 24h"}
     else:
         data["fogos"] = {"mundo": None, "japao": None, "nota": "sem chave no cofre",
-                         "fonte": "NASA FIRMS · VIIRS · ultimas 24h"}
+                         "fonte": "NASA FIRMS · ultimas 24h"}
     for nome, fn in (("avioes", avioes), ("sismo", sismo), ("iss", iss)):
         try:
             data[nome] = fn()
