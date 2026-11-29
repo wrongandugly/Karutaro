@@ -27,6 +27,7 @@ MAX_PEDIDOS = 3
 
 
 def main():
+    hunter.log(f"jina: chave {'presente' if hunter.JINA_KEY else 'AUSENTE'} ({len(hunter.JINA_KEY)} caracteres)")
     # 1) pega os pedidos novos do banco (e marca entregues antigos)
     try:
         intake_sb.main()
