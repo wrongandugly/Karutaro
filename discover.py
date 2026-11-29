@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Karutaro DISCOVER tool (plugged 2026-11-28, Fabricio's pick).
+"""Karutaro DISCOVER tool (plugged 2026-11-28; FIXED 2026-11-29, passo 9).
 
 Two discovery arms, both free and keyless:
 - "osm": OpenStreetMap via the Overpass API - every mapped place
@@ -9,8 +9,22 @@ Two discovery arms, both free and keyless:
   domain, so a whole directory can be inventoried at once.
 
 Reads discover-request.json, writes discover-result.json.
+
+FIX (2026-11-29): the 2026-11-28 test run FAILED silently - the
+workflow's commit step only ran on success and the tool kept no
+log, so the failure left no trace. The Overpass query itself was
+proven correct (20 baths in Nagano city). Now:
+- Overpass is tried across 3 mirrors with retries (GitHub's shared
+  IPs get throttled by the main server);
+- the result file is ALWAYS written - on failure it carries the
+  error instead of items - and discover.log records every run;
+- the workflow commits with if: always().
+The request shape (Karutaro UA + Accept: application/json) is the
+one proven live: without the Accept header the server answers 406.
 """
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -20,6 +34,17 @@ BASE = Path(__file__).resolve().parent
 JST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Karutaro/1.0 (hobby research robot)",
       "Accept": "application/json"}
+MIRRORS = ["https://overpass-api.de/api/interpreter",
+           "https://overpass.kumi.systems/api/interpreter",
+           "https://overpass.nchc.org.tw/api/interpreter"]
+LOG = BASE / "discover.log"
+
+
+def _log(msg):
+    line = "[%s] %s" % (datetime.now(JST).strftime("%Y-%m-%d %H:%M JST"), msg)
+    print(line, flush=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 
 def _get(url, timeout=60):
@@ -35,6 +60,25 @@ def _post(url, data, timeout=90):
         return r.read().decode("utf-8", "replace")
 
 
+def _overpass(ql):
+    """Try each mirror twice; throttle/transient errors back off."""
+    last = None
+    for mirror in MIRRORS:
+        for attempt, wait in ((1, 0), (2, 20)):
+            if wait:
+                time.sleep(wait)
+            try:
+                raw = _post(mirror, {"data": ql})
+                return raw, mirror
+            except urllib.error.HTTPError as e:
+                last = "HTTP %s em %s" % (e.code, mirror)
+                if e.code not in (429, 500, 502, 503, 504):
+                    break  # erro de formato: nao adianta repetir
+            except Exception as e:  # timeout, rede
+                last = "%s em %s" % (type(e).__name__, mirror)
+    raise RuntimeError("Overpass nao respondeu: %s" % last)
+
+
 def discover_osm(req):
     area = req.get("area", "")
     tipo = req.get("tipo", "public_bath")
@@ -43,8 +87,7 @@ def discover_osm(req):
           f'(node["amenity"="{tipo}"](area.a);'
           f'way["amenity"="{tipo}"](area.a););'
           f'out center tags {limite};')
-    raw = _post("https://overpass-api.de/api/interpreter",
-                {"data": ql})
+    raw, mirror = _overpass(ql)
     items = []
     for el in json.loads(raw).get("elements", []):
         tags = el.get("tags", {})
@@ -55,7 +98,39 @@ def discover_osm(req):
             "site": tags.get("website") or
                     tags.get("contact:website", ""),
             "lat": lat, "lon": lon})
-    return items
+    return items, mirror
+
+
+def discover_pet(req):
+    """Pet mode (sweep 8, plugged 2026-11-29): every mapped place
+    in the area that is a dog park or carries a dog=yes/leashed
+    tag on a leisure/amenity/tourism feature. Candidate factory
+    for the pet room - the eye then reads the official pages."""
+    area = req.get("area", "")
+    limite = int(req.get("limite", 80))
+    ql = (f'[out:json][timeout:50];area[name="{area}"]->.a;'
+          f'(nwr["leisure"="dog_park"](area.a);'
+          f'nwr["dog"~"^(yes|leashed)$"]["leisure"](area.a);'
+          f'nwr["dog"~"^(yes|leashed)$"]["amenity"](area.a);'
+          f'nwr["dog"~"^(yes|leashed)$"]["tourism"](area.a););'
+          f'out center tags {limite};')
+    raw, mirror = _overpass(ql)
+    items = []
+    for el in json.loads(raw).get("elements", []):
+        tags = el.get("tags", {})
+        lat = el.get("lat") or (el.get("center") or {}).get("lat")
+        lon = el.get("lon") or (el.get("center") or {}).get("lon")
+        classe = (tags.get("leisure") or tags.get("amenity")
+                  or tags.get("tourism") or "")
+        items.append({
+            "nome": tags.get("name", ""),
+            "site": tags.get("website") or
+                    tags.get("contact:website", ""),
+            "lat": lat, "lon": lon,
+            "classe": classe,
+            "cachorro": tags.get("dog", "") or
+                        ("dog_park" if classe == "dog_park" else "")})
+    return items, mirror
 
 
 def discover_cc(req):
@@ -73,21 +148,34 @@ def discover_cc(req):
             items.append({"url": d.get("url", ""),
                           "arquivado_em": d.get("timestamp", ""),
                           "status": d.get("status", "")})
-    return items
+    return items, "commoncrawl"
 
 
 def main():
     req = json.loads((BASE / "discover-request.json").read_text(
         encoding="utf-8"))
     modo = req.get("modo", "osm")
-    items = discover_osm(req) if modo == "osm" else discover_cc(req)
-    out = {"modo": modo, "pedido": req, "itens": items,
+    out = {"modo": modo, "pedido": req,
            "gerado_em": datetime.now(JST).isoformat(timespec="seconds")}
+    try:
+        if modo == "osm":
+            items, fonte = discover_osm(req)
+        elif modo == "pet":
+            items, fonte = discover_pet(req)
+        else:
+            items, fonte = discover_cc(req)
+        out["itens"] = items
+        out["fonte"] = fonte
+        _log("discover[%s]: %d itens via %s" % (modo, len(items), fonte))
+    except Exception as e:
+        out["itens"] = []
+        out["erro"] = "%s: %s" % (type(e).__name__, e)
+        _log("discover[%s] FALHOU: %s" % (modo, out["erro"]))
     (BASE / "discover-result.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1),
         encoding="utf-8")
-    print(f"discover[{modo}]: {len(items)} itens")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
