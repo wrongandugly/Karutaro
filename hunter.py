@@ -3073,6 +3073,7 @@ def main():
     log("fila desta rodada: " + ", ".join(
         f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
+    run_start = datetime.now(JST)
     for want in active:
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
         kind = want.get("kind")
@@ -3111,7 +3112,28 @@ def main():
         out = BASE / f"results-{want.get('number')}.json"
         out.write_text(json.dumps(results, ensure_ascii=False, indent=1),
                        encoding="utf-8")
-        board_want, board_results = want, results
+        # O quadro mostra a ENTREGA NOVA mais recente — nao o ultimo
+        # da fila. Um fato "fresco" so ecoa a entrega velha (swept_at
+        # antigo) e enterrava a entrega nova de produto da mesma
+        # rodada (bug visto 2026-11-30: a entrega do QUERO 115 nao
+        # aparecia; o quadro ficou no 112 de 29/11).
+        if not results.get("eye_error"):
+            try:
+                sw = datetime.fromisoformat(results.get("swept_at", ""))
+                if sw >= run_start - timedelta(minutes=5) and (
+                        board_results is None or sw >= datetime.fromisoformat(
+                            board_results.get("swept_at", ""))):
+                    board_want, board_results = want, results
+            except Exception:
+                pass
+    if board_want is None:
+        # Nada novo nesta rodada: mantem o quadro anterior.
+        try:
+            _prev_board = json.loads(BOARD_FILE.read_text(encoding="utf-8"))
+            board_want = _prev_board.get("want")
+            board_results = _prev_board.get("results")
+        except Exception:
+            pass
     board = {"want": board_want, "results": board_results,
              "wants": wants, "changes": changes}
     _shout(shouts)
