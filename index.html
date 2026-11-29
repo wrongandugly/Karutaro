@@ -213,13 +213,14 @@ const CAPTIONS = {
   achou: "Achei! Olha a entrega 👇",
   vigiando: "De vigia — nada novo por enquanto."
 };
-function setPose(state){
+function setPose(state, cap){
   const img = $("karu-img");
   if(!img) return;
   if(POSES[state]) img.src = POSES[state];
   img.className = "st-" + state;
-  $("karu-cap").textContent = CAPTIONS[state] || "";
+  $("karu-cap").textContent = cap || CAPTIONS[state] || "";
 }
+const curto = w => { w = (w || "").trim(); return w.length > 46 ? w.slice(0, 46) + "…" : w; };
 function kindLabel(f){
   if(f.kind !== "auction") return "";
   return f.buyout ? " · leilão — compra imediata" : " · lance atual";
@@ -255,8 +256,8 @@ function render(st){
   $("robot-state").textContent = res && res.swept_at
     ? "● última varredura " + fmtDate(res.swept_at)
     : "● procura registrada — primeira varredura em breve";
-  if(!res || !res.swept_at) setPose("cacando");
-  else if((res.fits && res.fits.length) || (res.kind === "fato" && res.answered > 0)) setPose("achou");
+  if(!res || !res.swept_at) setPose("cacando", "Caçando: " + curto(want.what) + "…");
+  else if((res.fits && res.fits.length) || (res.kind === "fato" && res.answered > 0)) setPose("achou", "Achei: " + curto(want.what) + " 👇");
   else setPose("vigiando");
   $("poster-kicker").textContent = "Quero Nº " + pad(want.number || 1) + " — sua procura";
   $("poster-what").textContent = want.what;
