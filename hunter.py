@@ -2457,6 +2457,137 @@ def selftest():
     return 0
 
 
+POVO_CRITERIA = [{"id": "povo", "label": "Relato de visita",
+                  "ask_jp": "訪問者の体験談・口コミ",
+                  "keywords": ["混雑", "空いて", "所要時間", "おすすめ",
+                               "朝一", "注意", "予約", "チケット"]}]
+POVO_MARKS = ("口コミ", "体験談", "レビュー", "行ってきた", "レポ",
+              "ブログ", "感想", "混雑", "blog", "note.com", "ameblo")
+
+
+def _rodada_povo(want, places):
+    """A rodada do povo (2026-11-29, pedido do Fabricio): depois
+    das paginas oficiais, ler relatos de quem FOI (口コミ・
+    体験談) e formar a OPINIAO DO POVO — sempre rotulada
+    (sem selo), nunca toca no veredito oficial. Ate 10 relatos
+    de dominios diferentes, com parada por saturacao: 3 relatos
+    seguidos sem nada novo encerram a rodada. So roda quando o
+    QUERO pede (campo "povo": true, ou os detalhes pedem
+    opiniao/melhor horario) e a cacada nao e uma onda grande
+    (lugares ja lidos < 25)."""
+    detalhes = (want.get("details") or "").lower()
+    pede = want.get("povo") or any(
+        w in detalhes for w in ("melhor", "opini", "povo",
+                                "口コミ", "experiên", "experien",
+                                "vale a pena", "lotação", "lotacao"))
+    if not pede or len(places) >= 25:
+        return [], None
+    nome = ""
+    for p in places:
+        if p.get("layer") == "oficial" and p.get("name"):
+            nome = p["name"]
+            break
+    if not nome:
+        nome = (want.get("what") or "")[:60]
+    if not nome:
+        return [], None
+    vistos = {urllib.parse.urlparse(p["url"]).netloc.lower()
+              for p in places}
+    candidatos = []
+    for q in (f"{nome} 口コミ 体験談", f"{nome} 混雑 何時 おすすめ"):
+        try:
+            for hit in web_search(q, limit=8):
+                host = urllib.parse.urlparse(
+                    hit["url"]).netloc.lower()
+                if host in vistos or host in AGGREGATOR_HOSTS:
+                    continue
+                cheiro = ((hit.get("title") or "") + " "
+                          + hit["url"]).lower()
+                if not any(m in cheiro for m in POVO_MARKS):
+                    continue
+                vistos.add(host)
+                candidatos.append(hit)
+        except Exception as e:
+            log(f"povo: busca falhou ({type(e).__name__})")
+    extratos, fontes = [], []
+    vistos_txt, seca = set(), 0
+    for hit in candidatos:
+        if len(extratos) >= 10 or seca >= 3:
+            break
+        try:
+            texto = _read_url_text(hit["url"])
+            if len(texto) < 400:
+                continue
+            prompt = (
+                "Você é o leitor de relatos do Karutaro. O texto "
+                "abaixo é um relato/blog de quem visitou "
+                f"【{nome}】. Extraia SOMENTE o que o autor afirma "
+                "por experiência própria (não copie propaganda). "
+                "Responda SOMENTE JSON: {\"foi\": true/false — é "
+                "relato de visita real?, \"melhor_horario\": \"o "
+                "que ele diz de horário/lotação ('' se nada)\", "
+                "\"tempo_real\": \"quanto tempo a visita levou "
+                "('' se nada)\", \"dicas\": [\"dica prática\", "
+                "máx. 3], \"clima\": \"impressão geral, 1 frase\"}\n"
+                f"TEXTO:\n{_excerpts(texto, POVO_CRITERIA)[:9000]}")
+            r = eye_json(prompt)
+            eye_pace()
+        except Exception as e:
+            log(f"povo: leitura falhou {hit['url'][:60]}: "
+                f"{type(e).__name__}")
+            continue
+        if not r or not r.get("foi"):
+            continue
+        novo = 0
+        for campo in ("melhor_horario", "tempo_real"):
+            v = (r.get(campo) or "").strip()
+            if v and _squash(v)[:24] not in vistos_txt:
+                vistos_txt.add(_squash(v)[:24])
+                novo += 1
+        for d in (r.get("dicas") or [])[:3]:
+            chave = _squash(str(d))[:24]
+            if chave and chave not in vistos_txt:
+                vistos_txt.add(chave)
+                novo += 1
+        extratos.append({
+            "melhor_horario": r.get("melhor_horario") or "",
+            "tempo_real": r.get("tempo_real") or "",
+            "dicas": [str(d) for d in (r.get("dicas") or [])[:3]],
+            "clima": r.get("clima") or ""})
+        fontes.append(hit["url"])
+        seca = seca + 1 if novo == 0 else 0
+        log(f"povo: relato {len(extratos)} lido "
+            f"({novo} novidade(s)) — {hit['url'][:60]}")
+    if len(extratos) < 3:
+        if extratos:
+            log(f"povo: so {len(extratos)} relato(s) — pouco pra "
+                "formar opiniao; rodada sem conclusao")
+        return [], None
+    try:
+        sintese = eye_json(
+            "Você sintetiza relatos de visitantes para o Karutaro. "
+            "Abaixo, extratos de relatos REAIS sobre "
+            f"【{nome}】. Forme a opinião do povo: só afirmações "
+            "apoiadas por 2+ relatos (ou 1, se for fato muito "
+            "específico e prático). Responda SOMENTE JSON: "
+            "{\"consenso\": [\"afirmação (N relatos)\", máx. 4], "
+            "\"dicas\": [\"dica mais repetida\", máx. 3]}\n"
+            + json.dumps(extratos, ensure_ascii=False))
+    except Exception as e:
+        log(f"povo: sintese falhou ({type(e).__name__})")
+        return [], None
+    consenso = [str(x) for x in (sintese.get("consenso") or [])][:4]
+    dicas = [str(x) for x in (sintese.get("dicas") or [])][:3]
+    if not consenso and not dicas:
+        return [], None
+    linhas = [f"O QUE O POVO DIZ (sem selo — {len(extratos)} "
+              "relatos de visitantes; o oficial é quem manda no "
+              "veredito): " + " · ".join(consenso + dicas)]
+    povo = {"relatos": len(extratos), "fontes": fontes,
+            "consenso": consenso, "dicas": dicas}
+    return linhas, povo
+
+
 def hunt_fact(want):
     """Fact/place hunt: search official pages, read them with the eye,
     verify every quote, deliver per-place verdicts + the library."""
@@ -2676,6 +2807,10 @@ def hunt_fact(want):
         except Exception as e:
             log(f"stage2 failed for '{nm}': {type(e).__name__}")
 
+    povo_linhas, povo_dados = _rodada_povo(want, places)
+    if povo_dados:
+        base["povo"] = povo_dados
+
     off_places = [p for p in places if p.get("layer") == "oficial"]
     answered_places = [p for p in off_places
                        if any(a["verdict"] != "nao_diz" for a in p["answers"])]
@@ -2738,6 +2873,7 @@ def hunt_fact(want):
         verdict.append(f"Contexto (sem selo): 【{p['name']}】 {parts} — "
                        "dito por artigo/blog; a página oficial não "
                        "confirmou.")
+    verdict.extend(povo_linhas)
     base["verdict"] = verdict
     if full:
         base["shout"] = [
