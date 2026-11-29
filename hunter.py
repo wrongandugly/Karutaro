@@ -9,7 +9,7 @@ delivery with a rule-built verdict summary (the resuminho), and writes
 it all to results.json. No LLM calls. One source failing never
 kills the run.
 """
-import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from html import unescape
 from pathlib import Path
@@ -1739,8 +1739,12 @@ def eye_read_page(url, page_text, criteria):
         "se o lugar INTEIRO estiver fechado (全館休業・休館・"
         "閉館・リニューアル休業). Obra parcial numa instalação "
         "só (一部工事・部分工事・改修中 de um mirante, um bloco, "
-        "um banheiro) NÃO é fechamento: verdict \"nao\" e quote "
-        "com o trecho da obra. (2) Havendo tabela de preços, a "
+        "um banho) NÃO é fechamento: verdict \"nao\" e quote "
+        "com o trecho da obra. Horário de funcionamento (営業"
+        "時間), dias de folga (定休日) e 'aberto o ano todo' "
+        "(年中無休) provam que o lugar está ABERTO: num "
+        "critério de fechamento, a resposta é \"nao\" com essa "
+        "quote — NUNCA \"sim\". (2) Havendo tabela de preços, a "
         "quote do critério de preço leva o valor principal "
         "(ex.: 一般 500円); se o preço for faixa ou 'a partir "
         "de' (〜・時期によって異なる), a quote leva a faixa "
@@ -1776,9 +1780,79 @@ def eye_read_page(url, page_text, criteria):
                     "nao_diz - quote not found in the page: "
                     f"{(a['quote'] or '')[:120]}")
                 a = {"verdict": "nao_diz", "quote": ""}
+        a = _fechamento_guard(c, a)
         out.append({"criterion": c["id"], "label": c["label"],
                     "verdict": a["verdict"], "quote": a["quote"]})
     return (got.get("place_name") or "").strip(), out
+
+
+# --- Regua de fechamento deterministica (QA 2026-11-29/30) -----------
+# O olho (lente fraca da rotacao) respondeu "sim" pra "esta fechada?"
+# citando o HORARIO DE FUNCIONAMENTO em 3 das 4 releituras de Gunma —
+# estacao aberta marcada como fechada, o pior erro da casa. Regra de
+# prompt nao segurou; esta guarda e codigo: "sim" em criterio de
+# fechamento so sobrevive com a frase do fechamento TOTAL na citacao.
+FECHAMENTO_TOTAL = ("全館休業", "全館休館", "休館", "閉館", "閉店",
+                    "営業終了", "廃業", "臨時休業", "長期休業",
+                    "リニューアル休業", "休業のお知らせ", "休業します",
+                    "休業中", "閉鎖")
+FECHAMENTO_PARCIAL = ("一部", "部分")
+ABERTO_MARCAS = ("営業時間", "営業中", "営業日", "営業情報", "定休日",
+                 "年中無休", "無休", "オープン", "OPEN", "通常営業")
+
+
+def _criterio_fechamento(c):
+    alvo = (str(c.get("id", "")) + " " + str(c.get("label", "")) + " " +
+            str(c.get("ask_jp", "")) + " " +
+            str(c.get("criterion", ""))).lower()
+    return any(k in alvo for k in ("fechad", "closed", "status",
+                                   "休業", "閉館", "休館", "encerr"))
+
+
+def _fechamento_guard(c, a):
+    if a.get("verdict") != "sim" or not _criterio_fechamento(c):
+        return a
+    q = a.get("quote") or ""
+    total = any(m in q for m in FECHAMENTO_TOTAL)
+    parcial = any(m in q for m in FECHAMENTO_PARCIAL)
+    if total and not parcial:
+        return a
+    aberto = any(m in q for m in ABERTO_MARCAS)
+    novo = "nao" if (parcial or aberto) else "nao_diz"
+    log(f"regua de fechamento: 'sim' corrigido para '{novo}' — "
+        f"citacao sem fechamento total: {q[:100]}")
+    return {"verdict": novo, "quote": q if novo == "nao" else ""}
+
+
+# --- Filtro de assunto (QA 2026-11-29/30) ------------------------------
+# Paginas de OUTRO lugar (a vizinha Yoshioka nas 4 entregas; ate a
+# Dogo Onsen, de Ehime, na 109) responderam na camada oficial como
+# se fossem o alvo. Na montagem: pagina oficial cujo nome nao bate
+# com o alvo sai da camada oficial (vira registro, sem veredito).
+def _norm_nome(s):
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    for lixo in ("道の駅", " ", "　", "・", "「", "」", "（", "）",
+                 "(", ")", "【", "】"):
+        s = s.replace(lixo, "")
+    return s
+
+
+def _alvo_core(want):
+    """Nome-nucleo do alvo quando o QUERO e uma estacao (道の駅 …);
+    None pros outros fatos (Harry Potter, onsen) — sem filtro."""
+    m = re.search(r"道の駅\s*([^（(]+)", want.get("what") or "")
+    if not m:
+        return None
+    return _norm_nome(m.group(1)) or None
+
+
+def _bate_assunto(nome_lugar, core):
+    n = _norm_nome(nome_lugar)
+    if not n or not core:
+        return True
+    if n in core or core in n:
+        return True
+    return any(core[i:i + 2] in n for i in range(len(core) - 1))
 
 
 RULE_LINK_WORDS = ("よくある質問", "faq", "ご利用案内", "利用案内",
@@ -2823,6 +2897,36 @@ def hunt_fact(want):
                 break
         except Exception as e:
             log(f"stage2 failed for '{nm}': {type(e).__name__}")
+
+    # Guarda final da regua de fechamento: pega tambem as respostas
+    # que vieram da VISAO (a fusao de imagem acontece depois do
+    # eye_read_page e passaria direto sem esta varredura).
+    _crit = {c["id"]: c for c in criteria}
+    for p in places:
+        novas = []
+        for a in p["answers"]:
+            g = _fechamento_guard(_crit.get(a.get("criterion"), a), a)
+            b = dict(a)
+            b["verdict"] = g["verdict"]
+            b["quote"] = g["quote"]
+            novas.append(b)
+        p["answers"] = novas
+    # Filtro de assunto: pagina oficial de OUTRO lugar sai da
+    # camada oficial (fica no registro, sem veredito).
+    core = _alvo_core(want)
+    if core:
+        fora = 0
+        for p in places:
+            if p.get("layer") == "oficial" and not _bate_assunto(
+                    p.get("name"), core):
+                p["layer"] = "fora_do_assunto"
+                fora += 1
+                log(f"filtro de assunto: '{p.get('name')}' nao e o "
+                    f"alvo '{want.get('what')}' — fora da camada oficial")
+        if fora:
+            base["notes"].append(
+                f"{fora} página(s) sobre OUTRO lugar foram retiradas "
+                "da camada oficial: ficam no registro, sem veredito.")
 
     povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
