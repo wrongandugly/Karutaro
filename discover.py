@@ -36,7 +36,8 @@ UA = {"User-Agent": "Karutaro/1.0 (hobby research robot)",
       "Accept": "application/json"}
 MIRRORS = ["https://overpass-api.de/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter",
-           "https://overpass.nchc.org.tw/api/interpreter"]
+           "https://overpass.nchc.org.tw/api/interpreter",
+           "https://overpass.private.coffee/api/interpreter"]
 LOG = BASE / "discover.log"
 
 
@@ -60,34 +61,40 @@ def _post(url, data, timeout=90):
         return r.read().decode("utf-8", "replace")
 
 
-def _overpass(ql):
-    """Try each mirror twice; throttle/transient errors back off."""
-    last = None
-    for mirror in MIRRORS:
-        for attempt, wait in ((1, 0), (2, 20)):
+def _overpass(ql, timeout=110):
+    """Espelhos com paciencia e memoria: tenta todos, com esperas
+    crescentes (o IP compartilhado do GitHub vive esbarrando no
+    limite do servidor principal), e o erro final conta TODAS as
+    tentativas — a falha de 2026-11-29 so mostrava a ultima."""
+    erros = []
+    for idx, mirror in enumerate(MIRRORS):
+        esperas = (0, 25, 60) if idx == 0 else (0, 25)
+        for tent, wait in enumerate(esperas, 1):
             if wait:
                 time.sleep(wait)
             try:
-                raw = _post(mirror, {"data": ql})
+                raw = _post(mirror, {"data": ql}, timeout=timeout)
                 return raw, mirror
             except urllib.error.HTTPError as e:
-                last = "HTTP %s em %s" % (e.code, mirror)
+                erros.append("%s HTTP %s (tent. %d)"
+                             % (mirror.split("/")[2], e.code, tent))
                 if e.code not in (429, 500, 502, 503, 504):
-                    break  # erro de formato: nao adianta repetir
+                    break  # erro de formato: nao adianta repetir aqui
             except Exception as e:  # timeout, rede
-                last = "%s em %s" % (type(e).__name__, mirror)
-    raise RuntimeError("Overpass nao respondeu: %s" % last)
+                erros.append("%s %s (tent. %d)"
+                             % (mirror.split("/")[2], type(e).__name__, tent))
+    raise RuntimeError("Overpass nao respondeu — " + "; ".join(erros))
 
 
 def discover_osm(req):
     area = req.get("area", "")
     tipo = req.get("tipo", "public_bath")
     limite = int(req.get("limite", 40))
-    ql = (f'[out:json][timeout:50];area[name="{area}"]->.a;'
+    ql = (f'[out:json][timeout:60];area[name="{area}"]->.a;'
           f'(node["amenity"="{tipo}"](area.a);'
           f'way["amenity"="{tipo}"](area.a););'
           f'out center tags {limite};')
-    raw, mirror = _overpass(ql)
+    raw, mirror = _overpass(ql, timeout=100)
     items = []
     for el in json.loads(raw).get("elements", []):
         tags = el.get("tags", {})
@@ -108,13 +115,13 @@ def discover_pet(req):
     for the pet room - the eye then reads the official pages."""
     area = req.get("area", "")
     limite = int(req.get("limite", 80))
-    ql = (f'[out:json][timeout:50];area[name="{area}"]->.a;'
+    ql = (f'[out:json][timeout:90];area[name="{area}"]->.a;'
           f'(nwr["leisure"="dog_park"](area.a);'
           f'nwr["dog"~"^(yes|leashed)$"]["leisure"](area.a);'
           f'nwr["dog"~"^(yes|leashed)$"]["amenity"](area.a);'
           f'nwr["dog"~"^(yes|leashed)$"]["tourism"](area.a););'
           f'out center tags {limite};')
-    raw, mirror = _overpass(ql)
+    raw, mirror = _overpass(ql, timeout=130)
     items = []
     for el in json.loads(raw).get("elements", []):
         tags = el.get("tags", {})
