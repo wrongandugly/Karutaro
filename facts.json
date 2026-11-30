@@ -268,16 +268,16 @@
     "criterion": "tatuagem",
     "label": "Pode tatuagem?",
     "verdict": "sim",
-    "quote": "タトゥー、刺青がある方の入浴 ただし、指定のカバーシール8枚でタトゥー等が隠せる場合に限り、入浴可能です。カバーシールの寸法は、10 × 8センチです。受付でお買い求めください。"
+    "quote": "タトゥー、刺青がある方の入浴 ただし、指定のカバーシール8枚でタトゥー等が隠せる場合に限り、入浴可能です。カバーシールの寸法は、10 × 8センチです。"
    },
    {
     "criterion": "crianca",
     "label": "Pode crianças?",
     "verdict": "sim",
-    "quote": "子供（3歳～小学生）1,050円"
+    "quote": "日帰り入浴料金  4月～11月、年末年始（12/29～1/3）: 大人（中学生以上） 1,550円 子供（3歳～小学生）1,050円 12月～3月: 大人（中学生以上） 1,350円 子供（3歳～小学生） 800円"
    }
   ],
-  "read_at": "2026-11-28T13:48:18+09:00",
+  "read_at": "2026-12-01T02:49:12+09:00",
   "want_number": 2,
   "criteria": [
    {
@@ -688,15 +688,38 @@
     "quote": ""
    },
    {
-    "criterion": "tatuagem",
+    "criterion": "tattoo",
     "label": "Pode tatuagem?",
     "verdict": "nao_diz",
     "quote": ""
    }
   ],
-  "read_at": "2026-11-28T13:11:29+09:00",
+  "read_at": "2026-12-01T02:49:12+09:00",
   "layer": "oficial",
-  "want_number": 2
+  "want_number": 2,
+  "criteria": [
+   {
+    "id": "crianca",
+    "label": "Pode crianças?",
+    "ask_jp": "子供は利用できますか？",
+    "keywords": [
+     "子供",
+     "利用",
+     "年齢"
+    ]
+   },
+   {
+    "id": "tattoo",
+    "label": "Pode tatuagem?",
+    "ask_jp": "タトゥーは入れますか？",
+    "keywords": [
+     "タトゥー",
+     "刺青",
+     "入れ墨",
+     "禁止"
+    ]
+   }
+  ]
  },
  {
   "name": "nao_diz",
@@ -12653,20 +12676,19 @@
  },
  {
   "name": "道の駅おおた",
-  "url": "https://www.michi-no-eki.jp/stations/views/19101",
+  "url": "https://vanlifer.jp/michinoeki_ota/",
   "answers": [
    {
     "criterion": "onsen",
     "label": "Tem banho ou onsen?",
-    "verdict": "nao_diz",
-    "quote": "",
-    "armadilha": "numero_fora_da_citacao"
+    "verdict": "nao",
+    "quote": "近くの入浴施設 | 源泉 湯乃庵（車で15分・大人650円・小人400円・休館日第３月曜日。 | 尾島温泉 利根の湯（車で10分・大人500円・中学生まで300円・毎週火曜日休館） | さくら湯（車で9分・昔ながらの銭湯・薪で沸かしているらしい・大人¥400円、小学生までは¥180円・月曜定休）"
    },
    {
     "criterion": "shachuhaku",
     "label": "Pode dormir no carro?",
-    "verdict": "nao_diz",
-    "quote": ""
+    "verdict": "sim",
+    "quote": "広くてフラットで車中泊に◎。"
    },
    {
     "criterion": "dogrun",
@@ -12678,11 +12700,11 @@
     "criterion": "status",
     "label": "Está fechado ou em reforma?",
     "verdict": "nao",
-    "quote": "営業時間 9:00～19:00"
+    "quote": "広くてフラットで車中泊に◎。"
    }
   ],
-  "read_at": "2026-12-01T01:43:27+09:00",
-  "layer": "oficial",
+  "read_at": "2026-12-01T02:49:25+09:00",
+  "layer": "artigo",
   "criteria": [
    {
     "id": "onsen",
@@ -12758,7 +12780,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-01T01:43:27+09:00",
+  "read_at": "2026-12-01T02:49:25+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -12835,7 +12857,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-01T01:43:27+09:00",
+  "read_at": "2026-12-01T02:49:25+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -13202,5 +13224,82 @@
   "want_number": 154,
   "passada": "completa",
   "muni": "登米市"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://yutai.jafnavi.jp/facility-detail/101110X00293",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-12-01T02:49:25+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅おおたに温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅おおたで車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅おおたはペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅おおたは現在休館中や改装中ですか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 145,
+  "passada": "completa",
+  "muni": "太田市"
  }
 ]
