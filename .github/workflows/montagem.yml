@@ -1,20 +1,22 @@
 name: Karutaro montagem do diretorio
 
-# O montador do diretório michi-no-eki: a cada 3 horas (minuto :55,
-# fora do caminho da caça :15/:45 e do montador de ondas :40) remonta
-# a página do diretório a partir do próprio banco do robô (facts +
-# entregas + biblioteca de ondas + registro), gravando em diretorio/
-# só o que mudou (montagem.py é idempotente: sem mudança, sem commit).
-# O push em montagem.py/montagem.yml roda uma vez (prova e manutenção)
-# — mesmo padrão do montador de ondas.
-# CONTINUO: o push em facts.json/results-*.json (cada entrega da caça)
-# também dispara a montagem — leu, entregou, entrou no diretório, sem
-# esperar o lote das 3 horas (o cron fica como rede de segurança).
+# O montador do diretório michi-no-eki: remonta a página do diretório
+# a partir do próprio banco do robô (facts + entregas + biblioteca de
+# ondas + registro), gravando em diretorio/ só o que mudou
+# (montagem.py é idempotente: sem mudança, sem commit).
+# CONTINUO (leu -> diretorio, sem esperar lote): o relógio roda a cada
+# 15 min (:05/:20/:35/:50, fora do caminho da caça :15/:45 e do
+# montador de ondas :40) — é ele quem acorda a montagem pras entregas
+# do robô, porque push feito com o GITHUB_TOKEN NÃO dispara workflow
+# (regra do GitHub; provado em 30/11/2026: a entrega 7edaa9f917, com
+# facts.json + results-327/328, não gerou corrida nenhuma). O gatilho
+# de push em facts.json/results-*.json/montagem.py/montagem.yml fica
+# armado e vale pros pushes via PAT/API (ex.: manutenção do Jarbas).
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '55 */3 * * *'
+    - cron: '5,20,35,50 * * * *'
   push:
     paths:
       - 'montagem.py'
