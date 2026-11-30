@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 140,
  "want_what": "道の駅 赤城の恵 (群馬県前橋市)",
- "swept_at": "2026-11-30T17:36:38+09:00",
+ "swept_at": "2026-11-30T17:54:13+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -10,11 +10,13 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/11/2026."
  ],
  "sources": [
@@ -44,7 +46,6 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=503: HTTP Error 503: Service Unavailable",
  "armadilha": [
   {
    "lugar": "道の駅まえばし赤城",
@@ -52,12 +53,61 @@
    "pergunta": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
    "veredito_antigo": "sim",
    "veredito_novo": "sim",
-   "citacao": "【重要】 芝生エリアおよびドッグランの芝生養生作業延期のお知らせ",
+   "citacao": "【重要】 芝生エリアおよびドッグランの芝生養生作業実施のお知らせ",
    "tipo": "fragmento",
    "acao": "confirmado"
+  },
+  {
+   "lugar": "道の駅 赤城の恵",
+   "criterio": "onsen",
+   "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉複合施設「あいのやまの湯」",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅まえばし赤城",
+   "url": "https://maebashi-akagi.jp/",
+   "domain": "maebashi-akagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "sim",
+     "quote": "【重要】 芝生エリアおよびドッグランの芝生養生作業実施のお知らせ"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "【重要】 芝生エリアおよびドッグランの芝生養生作業実施のお知らせ"
+    }
+   ],
+   "read_at": "2026-11-30T17:54:13+09:00",
+   "read_pages": [
+    "https://maebashi-akagi.jp/",
+    "https://maebashi-akagi.jp/faq/",
+    "https://maebashi-akagi.jp/facilities/",
+    "https://maebashi-akagi.jp/access/"
+   ]
+  },
   {
    "layer": "fora_do_assunto",
    "name": "道の駅よしおか温泉",
@@ -89,7 +139,7 @@
      "quote": "11月の休館日  11日（水）・12日（木）"
     }
    ],
-   "read_at": "2026-11-30T17:36:38+09:00",
+   "read_at": "2026-11-30T17:54:13+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
     "http://www.yoshioka-onsen.jp/",
@@ -100,10 +150,10 @@
    "endereco": "埼玉県秩父郡小鹿野町両神薄2380番地"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://maebashi-akagi.jp/",
-   "domain": "maebashi-akagi.jp",
+   "layer": "fora_do_assunto",
+   "name": "nao_diz",
+   "url": "https://www.maebashi-cvb.com/spot/3003",
+   "domain": "www.maebashi-cvb.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -120,22 +170,19 @@
     {
      "criterion": "dog",
      "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "sim",
-     "quote": "【重要】 芝生エリアおよびドッグランの芝生養生作業延期のお知らせ"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "499台の駐車場を備え、観光やドライブ、日帰りのおでかけにも立ち寄りやすい、赤城山麓のゲートウェイです。"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-11-30T17:36:38+09:00",
+   "read_at": "2026-11-30T17:54:13+09:00",
    "read_pages": [
-    "https://maebashi-akagi.jp/",
-    "https://maebashi-akagi.jp/faq/",
-    "https://maebashi-akagi.jp/facilities/",
-    "https://maebashi-akagi.jp/access/"
+    "https://www.maebashi-cvb.com/spot/3003"
    ]
   },
   {
@@ -169,7 +216,7 @@
      "quote": "営業時間／あいのやまの湯　11：00～20：00　味菜　9：30～18：00　情報提供コーナー　10：00～17：00"
     }
    ],
-   "read_at": "2026-11-30T17:36:38+09:00",
+   "read_at": "2026-11-30T17:54:13+09:00",
    "read_pages": [
     "https://gunma-kanko.jp/spots/595",
     "https://gunma-kanko.jp/spots/251",
@@ -181,14 +228,15 @@
   {
    "layer": "oficial",
    "name": "道の駅 赤城の恵",
-   "url": "https://www.nap-camp.com/mag/spot/100110",
-   "domain": "www.nap-camp.com",
+   "url": "https://www.dan-b.com/sh_ajisai/page1_1.html",
+   "domain": "www.dan-b.com",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "あいのやまの湯入館料：大人（中学生以上）520円／小人（3歳〜小学生）310円／シルバー（65歳以上）310円"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "shachuhaku",
@@ -206,26 +254,21 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 ＼nあいのやまの湯（温泉）11:00〜20:00（最終入館19:30）／農産物直売所「味菜」9:30〜18:00"
+     "quote": "24時間利用可能なお手洗い"
     }
    ],
-   "read_at": "2026-11-30T17:36:38+09:00",
+   "read_at": "2026-11-30T17:54:13+09:00",
    "read_pages": [
-    "https://www.nap-camp.com/mag/spot/100110",
-    "https://www.nap-camp.com/faq",
-    "https://www.nap-camp.com/mag/38963"
-   ],
-   "endereco": "〒371-0001 群馬県前橋市荻窪町437-11"
+    "https://www.dan-b.com/sh_ajisai/page1_1.html"
+   ]
   }
  ],
  "answered": 2,
  "verdict": [
   "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
   "【道の駅まえばし赤城】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅 赤城の恵】 Tem banho ou onsen e quanto custa: PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "【道の駅 赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
- },
+ "eye_errors": {},
  "eye_calls": 6
 }
