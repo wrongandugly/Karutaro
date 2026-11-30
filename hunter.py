@@ -1670,6 +1670,11 @@ _EYE_DOWN = set()
 _EYE_LAST = {"provider": "groq"}
 _EYE_ROT = {"i": 0}
 EYE_ERRORS = {}
+# Contador de chamadas logicas ao olho (Pacote B, 2026-11-30):
+# uma chamada = uma invocacao de eye_json, qualquer que seja a
+# lente que atendeu. Serve pra MEDIR o custo de cada entrega
+# (base["eye_calls"]) sem instrumentacao temporaria.
+_EYE_CALLS = [0]
 _EYE_REST_UNTIL = {}
 _EYE_STRIKES = {}
 
@@ -1827,6 +1832,7 @@ def eye_json(prompt):
     and comes back — the others keep working meanwhile. Only a
     lens that hits the limit 3 times sits out the rest of the run.
     The queue never stops."""
+    _EYE_CALLS[0] += 1
     providers = []
     if GROQ_KEY and EYE_ONLY in ("", "groq"):
         rotulos = {"openai/gpt-oss-120b": "groq-120b",
@@ -3342,6 +3348,79 @@ def _grava_entrega(want, results):
     return True
 
 
+# --- Pacote B (2026-11-30, aprovado pelo Fabricio): passada LEVE -------
+# Primeira passada barata pras estacoes NUNCA lidas: no maximo 2
+# lugares (o site proprio do mapa de sites + a pagina do portal
+# regional do cadastro), SEM busca, com TODAS as guardas e
+# armadilhas de sempre — leve = menos lugares, nunca regra frouxa.
+# O que os 2 lugares nao responderem fica NAO DIZ, igual a hoje.
+# A entrega leve carimba "passada": "leve" (results + facts) e NAO
+# conta como leitura completa: quando o montador enfileira a
+# segunda passada (profundos.json), a guarda de frescor nao pula a
+# estacao e a leitura completa SUBSTITUI a leve (merge canonico).
+LEVE_FILE = BASE / "leve.json"
+PROFUNDOS_FILE = BASE / "profundos.json"
+
+
+def _fila_numeros(path):
+    """Numeros de uma fila JSON (leve.json/profundos.json): lista
+    simples de numeros de QUERO, na ordem. Tolera arquivo ausente
+    ou ilegivel (fila vazia) e o formato {"fila": [...]}."""
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if isinstance(d, dict):
+        d = d.get("fila", [])
+    out = []
+    for n in d if isinstance(d, list) else []:
+        try:
+            n = int(n)
+        except Exception:
+            continue
+        if n not in out:
+            out.append(n)
+    return out
+
+
+def _leve_numeros():
+    return _fila_numeros(LEVE_FILE)
+
+
+def _profundos_numeros():
+    return _fila_numeros(PROFUNDOS_FILE)
+
+
+def _fila_baixa(path, numero):
+    """Tira o numero da fila e grava — so se ele estava la."""
+    fila = _fila_numeros(path)
+    if numero in fila:
+        fila.remove(numero)
+        try:
+            path.write_text(json.dumps(fila, ensure_ascii=False),
+                            encoding="utf-8")
+        except Exception:
+            pass
+
+
+def _baixa_filas_apos_entrega(want, results):
+    """Pacote B: entrega BOA de fato paga a divida das filas leve
+    e profunda — o numero sai de leve.json e/ou profundos.json.
+    'Boa' = os criterios da guarda de frescor e da pista rapida:
+    lugares lidos, sem eye_error, nao parcial. Entrega vazia ou
+    com erro NAO paga: o numero fica na fila pra proxima passada
+    (a mesma regra da divida do releituras.json)."""
+    if results.get("kind") != "fato":
+        return
+    if results.get("eye_error") or results.get("parcial"):
+        return
+    if not results.get("places"):
+        return
+    n = want.get("number")
+    _fila_baixa(LEVE_FILE, n)
+    _fila_baixa(PROFUNDOS_FILE, n)
+
+
 # (9) Alarme de doenca ------------------------------------------------------
 # O estado mora no heartbeat.json — o workflow ja o grava todo
 # turno, nenhum arquivo novo pra lembrar. "Turno falhou" = excecao
@@ -4606,13 +4685,25 @@ def hunt_fact(want):
     """Fact/place hunt: search official pages, read them with the eye,
     verify every quote, deliver per-place verdicts + the library."""
     now = datetime.now(JST).isoformat(timespec="seconds")
+    # Pacote B: o numero esta na fila leve? Entao esta cacada e a
+    # passada LEVE (max. 2 lugares, sem busca, guardas iguais).
+    # Esta na fila profunda com ficha leve anterior? Entao e a
+    # SEGUNDA passada: leitura completa, que substitui a leve.
+    _numero = want.get("number")
+    leve_mode = _numero in _leve_numeros()
+    _profundos = _profundos_numeros()
+    _eye_ini = _EYE_CALLS[0]
     base = {
         "kind": "fato", "want_number": want.get("number"),
         "want_what": want.get("what"), "swept_at": now,
         "fits": [], "fits_total": 0, "near": [], "near_total": 0,
         "unconfirmed": [], "unconfirmed_total": 0, "examples": [],
         "swept": 0, "rejected": 0, "notes": [], "sources": [],
+        "passada": "leve" if leve_mode else "completa",
     }
+    if leve_mode:
+        log("passada LEVE (Pacote B): so o site proprio + a pagina "
+            "do portal, sem busca — guardas e armadilhas iguais")
     prev_file = BASE / f"results-{want.get('number')}.json"
     if prev_file.exists():
         try:
@@ -4627,9 +4718,26 @@ def hunt_fact(want):
             if prev.get("kind") == "fato" and prev.get("eye") == "on" \
                     and age_h < 20 and not prev.get("eye_error") \
                     and prev.get("places"):
-                log(f"fact delivery still fresh ({age_h:.1f}h) — "
-                    "facts change slowly; skipping the re-read")
-                return prev
+                # Pacote B: ficha LEVE nao segura a vaga da
+                # leitura completa. Se a segunda passada ja foi
+                # enfileirada (profundos.json), a guarda NAO pula:
+                # cai pra leitura completa, que substitui a leve.
+                # Sem o enfileiramento, a leve e a entrega em
+                # vigor e volta como esta.
+                if prev.get("passada") == "leve" and not leve_mode:
+                    if _numero in _profundos:
+                        log("ficha leve anterior + segunda passada "
+                            "enfileirada — leitura COMPLETA agora "
+                            "(a leve nao conta como entregue)")
+                    else:
+                        log("ficha de passada leve em vigor — a "
+                            "leitura completa ainda nao foi "
+                            "enfileirada; entrego a leve")
+                        return prev
+                else:
+                    log(f"fact delivery still fresh ({age_h:.1f}h) — "
+                        "facts change slowly; skipping the re-read")
+                    return prev
         except Exception:
             pass
     if not (GROQ_KEY or GEMINI_KEY):
@@ -4706,51 +4814,86 @@ def hunt_fact(want):
             pass
     log(f"fact queries: {queries}")
 
-    candidates, seen_hosts, skipped = [], set(), 0
-    for q in queries:
-        for r in web_search(q):
-            host = urllib.parse.urlparse(r["url"]).netloc.lower()
-            if any(a in host for a in AGGREGATOR_HOSTS):
-                skipped += 1
-                continue
-            if any(s in host for s in SOCIAL_HOSTS):
-                skipped += 1
-                continue
-            if host in seen_hosts:
-                continue
-            seen_hosts.add(host)
-            candidates.append(r)
-        time.sleep(SLEEP_BETWEEN)
-    officials, articles = [], []
-    for cand in candidates:
-        (officials if candidate_layer(cand) == "oficial"
-         else articles).append(cand)
-    officials, articles = officials[:6], articles[:3]
-    log(f"fact candidates: {len(officials)} official + "
-        f"{len(articles)} article pages "
-        f"({skipped} aggregator results skipped)")
-    # Mapa de sites oficiais (pacote velocidade A, item 1): se o
-    # portal regional ja revelou o site proprio desta estacao, a
-    # cacada COMECA por ele — vira o primeiro candidato oficial.
-    # A busca continua valendo pros demais candidatos (operadores
-    # de RV/onsen que a pagina da estacao nao cita).
-    if mapa_sites is not None:
-        try:
-            _mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
-                           want.get("what") or "")
-            _site = (mapa_sites.site_da_estacao(
-                _mm.group(1), _mm.group(2), base=str(BASE))
-                if _mm else None)
-            if _site and all(c["url"] != _site for c in officials):
-                officials.insert(0, {"url": _site,
-                                     "title": want.get("what")
-                                     or _site})
-                officials = officials[:6]
-                log(f"mapa de sites: comeco direto no site da "
-                    f"estacao: {_site}")
-        except Exception as e:
-            log(f"mapa de sites falhou ({type(e).__name__}) — "
-                "cacada segue pela busca")
+    if leve_mode:
+        # Pacote B — candidatos da passada LEVE: SOMENTE (a) o
+        # site proprio da estacao (mapa de sites) e (b) a pagina
+        # do portal regional (a URL do cadastro). Busca NAO entra;
+        # teto de 2 lugares. As guardas sao as do caminho normal.
+        skipped = 0
+        cands_leve = []
+        url_portal = _url_cadastro(want)
+        if url_portal:
+            cands_leve.append({"url": url_portal,
+                               "title": want.get("what") or url_portal})
+        if mapa_sites is not None:
+            try:
+                _mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                               want.get("what") or "")
+                _site = (mapa_sites.site_da_estacao(
+                    _mm.group(1), _mm.group(2), base=str(BASE))
+                    if _mm else None)
+                if _site and all(c["url"] != _site
+                                 for c in cands_leve):
+                    cands_leve.insert(
+                        0, {"url": _site,
+                            "title": want.get("what") or _site})
+                    log(f"passada leve: site proprio pelo mapa de "
+                        f"sites: {_site}")
+            except Exception as e:
+                log(f"passada leve: mapa de sites falhou "
+                    f"({type(e).__name__}) — sigo so com o portal")
+        officials, articles = [], []
+        for cand in cands_leve[:2]:
+            (officials if candidate_layer(cand) == "oficial"
+             else articles).append(cand)
+        log(f"passada leve: {len(officials) + len(articles)} "
+            f"candidato(s) (site proprio + portal; sem busca)")
+    else:
+        candidates, seen_hosts, skipped = [], set(), 0
+        for q in queries:
+            for r in web_search(q):
+                host = urllib.parse.urlparse(r["url"]).netloc.lower()
+                if any(a in host for a in AGGREGATOR_HOSTS):
+                    skipped += 1
+                    continue
+                if any(s in host for s in SOCIAL_HOSTS):
+                    skipped += 1
+                    continue
+                if host in seen_hosts:
+                    continue
+                seen_hosts.add(host)
+                candidates.append(r)
+            time.sleep(SLEEP_BETWEEN)
+        officials, articles = [], []
+        for cand in candidates:
+            (officials if candidate_layer(cand) == "oficial"
+             else articles).append(cand)
+        officials, articles = officials[:6], articles[:3]
+        log(f"fact candidates: {len(officials)} official + "
+            f"{len(articles)} article pages "
+            f"({skipped} aggregator results skipped)")
+        # Mapa de sites oficiais (pacote velocidade A, item 1): se o
+        # portal regional ja revelou o site proprio desta estacao, a
+        # cacada COMECA por ele — vira o primeiro candidato oficial.
+        # A busca continua valendo pros demais candidatos (operadores
+        # de RV/onsen que a pagina da estacao nao cita).
+        if mapa_sites is not None:
+            try:
+                _mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                               want.get("what") or "")
+                _site = (mapa_sites.site_da_estacao(
+                    _mm.group(1), _mm.group(2), base=str(BASE))
+                    if _mm else None)
+                if _site and all(c["url"] != _site for c in officials):
+                    officials.insert(0, {"url": _site,
+                                         "title": want.get("what")
+                                         or _site})
+                    officials = officials[:6]
+                    log(f"mapa de sites: comeco direto no site da "
+                        f"estacao: {_site}")
+            except Exception as e:
+                log(f"mapa de sites falhou ({type(e).__name__}) — "
+                    "cacada segue pela busca")
 
     places = []
     quota_abort = False   # proposta 3: a estacao abortou por cota
@@ -4968,6 +5111,10 @@ def hunt_fact(want):
 
     # stage 2 (the mix at work): article-layer pages NAME places -
     # hunt each name's OWN official page and read that instead.
+    # Pacote B: na passada leve o stage2 NAO roda — ele nasce de
+    # busca, e busca esta fora da passada leve por desenho.
+    if leve_mode:
+        log("passada leve: stage2 desligado (sem busca)")
     seen_hosts = {urllib.parse.urlparse(p["url"]).netloc.lower()
                   for p in places}
     named = []
@@ -4977,7 +5124,7 @@ def hunt_fact(want):
                 and not p["name"].endswith("県"):
             if p["name"] not in named:
                 named.append(p["name"])
-    for nm in named[:2]:
+    for nm in ([] if leve_mode else named[:2]):
         if quota_abort:
             log("stage2 pulado: a estacao foi abortada por cota")
             break
@@ -5086,7 +5233,12 @@ def hunt_fact(want):
     # so aquele criterio do molde).
     _molde_divergencias(want, places, base)
 
-    povo_linhas, povo_dados = _rodada_povo(want, places)
+    # Pacote B: a rodada do povo tambem nasce de busca e le
+    # lugares alem dos 2 da passada — na leve, nao roda.
+    if leve_mode:
+        povo_linhas, povo_dados = [], None
+    else:
+        povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
         base["povo"] = povo_dados
 
@@ -5137,6 +5289,13 @@ def hunt_fact(want):
             "citação é a legenda do portal + a marca da estação, "
             "e a resposta fica marcada como (molde-kanto) nas "
             "fichas. Preço e fechamento nunca vêm do molde.")
+    if leve_mode:
+        base["notes"].append(
+            "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o "
+            "site próprio da estação e a página dela no portal "
+            "regional, sem busca. O que essas páginas não "
+            "responderam ficou NÃO DIZ; a leitura completa vem "
+            "numa segunda passada.")
     base["notes"].append(
         "Cada veredito só vale com o trecho da página ao lado — sem "
         "trecho, o Karutaro marca NÃO DIZ. Leitura de " +
@@ -5191,6 +5350,7 @@ def hunt_fact(want):
                   "layer": p.get("layer", "oficial"),
                   "criteria": criteria,
                   "want_number": want.get("number"),
+                  "passada": base["passada"],
                   "muni": _local_do_want(want)[1]}
                  for p in places]
         FACTS_FILE.write_text(json.dumps(
@@ -5199,8 +5359,10 @@ def hunt_fact(want):
     except Exception as e:
         log(f"facts library write failed: {type(e).__name__}")
     base["eye_errors"] = dict(EYE_ERRORS)
+    base["eye_calls"] = _EYE_CALLS[0] - _eye_ini
     log(f"fact delivery ready: {len(places)} places read, "
-        f"{len(answered_places)} answered, {len(full)} full matches")
+        f"{len(answered_places)} answered, {len(full)} full matches, "
+        f"{base['eye_calls']} eye calls, passada {base['passada']}")
     return base
 
 
@@ -5247,6 +5409,14 @@ def main():
     # ultimo (ele se resolve num instante, pela guarda de frescor).
     # Sem isso, os trabalhos velhos da casa gastavam as lentes
     # antes da vez da onda (Gunma, cacada nº 2: zero leituras).
+    # Pacote B (2026-11-30): quem esta na fila LEVE vai antes de
+    # todos (e barato); ficha leve com a segunda passada ja
+    # enfileirada (profundos.json) tem prioridade de nunca-lido;
+    # ficha leve ainda sem segunda passada vai pro fim (a guarda
+    # de frescor devolve a leve num instante).
+    _leve_set = set(_leve_numeros())
+    _prof_set = set(_profundos_numeros())
+
     def _fila_key(w):
         if w.get("kind") != "fato":
             return 1
@@ -5259,13 +5429,16 @@ def main():
                 prev = None
         if not prev or prev.get("eye_error") or not prev.get("places"):
             return 0
+        if prev.get("passada") == "leve":
+            return 0 if w.get("number") in _prof_set else 3
         try:
             age_h = (datetime.now(JST) - datetime.fromisoformat(
                 prev["swept_at"])).total_seconds() / 3600
         except Exception:
             return 0
         return 3 if age_h < 20 else 2
-    active = sorted(active, key=_fila_key)
+    active = sorted(active, key=lambda w: (
+        0 if w.get("number") in _leve_set else 1, _fila_key(w)))
     log("fila desta rodada: " + ", ".join(
         f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
@@ -5325,6 +5498,10 @@ def main():
                 f"({want.get('what')}): {results['fits_total']} "
                 "fit(s) na entrega de agora")
         _grava_entrega(want, results)
+        # Pacote B: entrega boa paga a divida das filas leve e
+        # profunda (o numero sai da fila); entrega vazia/com erro
+        # nao paga — fica pra proxima passada.
+        _baixa_filas_apos_entrega(want, results)
         # O quadro mostra a ENTREGA NOVA mais recente — nao o ultimo
         # da fila. Um fato "fresco" so ecoa a entrega velha (swept_at
         # antigo) e enterrava a entrega nova de produto da mesma
