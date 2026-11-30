@@ -2066,6 +2066,154 @@ def _fechamento_guard(c, a):
     return {"verdict": novo, "quote": q if novo == "nao" else ""}
 
 
+# --- Armadilha da contradicao (QA 2026-11-30, aprovada pelo Fabricio) --
+# O QA a mao achou o pior padrao de erro da casa: a citacao certa ja
+# estava no arquivo e o veredito dizia o CONTRARIO dela (107: banho
+# "sim" citando "足湯 11月29日 クローズ"; 125: pernoite "sim" citando
+# "ご遠慮いただいております" e banho "nao" citando o anexo com onsen).
+# Esta passada roda no fim de TODA entrega de fato, so na camada
+# oficial (artigo e contexto, sem selo): procura briga entre o
+# veredito e a PROPRIA citacao. Suspeito ganha UM segundo olhar
+# barato (so o par pergunta+citacao, nada de reler a web); quem
+# discorda e corrigido, ambiguo rebaixa pra nao_diz, e olho fora do
+# ar NUNCA deixa o veredito contraditorio passar. Cada caso fica
+# registrado em base["armadilha"] — e a lista que o Jarbas amostra.
+NEGACAO_FORTE = ("クローズ", "閉鎖", "休業", "冬季休業", "ご遠慮",
+                 "禁止", "できません", "入れません", "不可",
+                 "休止中", "提供終了")
+AFIRMACAO_ANEXO = ("温泉に入ることができます", "入浴することができます",
+                   "温泉に入れます", "入浴できます",
+                   "温泉をご利用いただけます", "入浴いただけます")
+ARMADILHA_TETO = 12  # segundos olhares por entrega, no maximo
+
+
+def _suspeita_contradicao(a):
+    """Regras baratas: o veredito briga com a propria citacao?
+    'negacao' = sim x frase de negacao forte; 'afirmacao' = nao x
+    frase afirmando a coisa no local ou em predio anexo. Senao, None."""
+    v = a.get("verdict")
+    q = a.get("quote") or ""
+    if not q or v not in ("sim", "nao"):
+        return None
+    if v == "sim":
+        return "negacao" if any(m in q for m in NEGACAO_FORTE) else None
+    if (("隣接" in q or "併設" in q) and ("温泉" in q or "入浴" in q)):
+        return "afirmacao"
+    if any(m in q for m in AFIRMACAO_ANEXO):
+        return "afirmacao"
+    return None
+
+
+def _segundo_olhar(pergunta, quote, veredito):
+    """Um chamado ao olho, SO com o par (pergunta, citacao): qual
+    veredito o trecho sustenta? Devolve sim|nao|nao_diz, ou None
+    se o olho falhar/responder fora do formato."""
+    prompt = (
+        "Você é o CONFERENTE do Karutaro. Abaixo há UMA pergunta, "
+        "o veredito que foi dado e o trecho EXATO da página oficial "
+        "usado como prova. Sua única tarefa: dizer qual veredito o "
+        "TRECHO sustenta — julgue SÓ pelo trecho, sem conhecimento "
+        "de fora.\n"
+        f"Pergunta: {pergunta}\n"
+        f"Veredito dado: {veredito}\n"
+        f"Trecho da página: 「{quote}」\n"
+        "Regras: \"sim\" = o trecho AFIRMA que a coisa existe ou é "
+        "permitida neste lugar (vale prédio anexo do mesmo lugar: "
+        "隣接・併設). \"nao\" = o trecho NEGA (fechado, encerrado, "
+        "proibido, pede pra não fazer, não aceita). \"nao_diz\" = o "
+        "trecho não decide a pergunta: fala de outra instalação, de "
+        "outro assunto, ou é ambíguo.\n"
+        "Responda SOMENTE um JSON: "
+        "{\"veredito_correto\": \"sim|nao|nao_diz\"}"
+    )
+    try:
+        got = eye_json(prompt)
+    except Exception as e:
+        log(f"armadilha: segundo olhar falhou ({type(e).__name__})")
+        return None
+    v = (got or {}).get("veredito_correto")
+    return v if v in ("sim", "nao", "nao_diz") else None
+
+
+def _armadilha_contradicao(want, places, criteria, base):
+    """A passada da armadilha sobre as respostas da camada oficial.
+    Corrige/rebaixa no lugar (places e alterado) e registra os
+    casos em base['armadilha']. Criterio de fechamento fica fora:
+    ele ja tem a guarda propria (_fechamento_guard)."""
+    crit = {c["id"]: c for c in criteria}
+    casos = []
+    olhares = 0
+    for p in places:
+        if p.get("layer") != "oficial":
+            continue
+        for a in p["answers"]:
+            c = crit.get(a.get("criterion"), {})
+            if _criterio_fechamento(c):
+                continue
+            tipo = _suspeita_contradicao(a)
+            if not tipo:
+                continue
+            antigo = a["verdict"]
+            citacao = a.get("quote") or ""
+            caso = {"lugar": p.get("name"),
+                    "criterio": a.get("criterion"),
+                    "pergunta": c.get("ask_jp") or a.get("label") or "",
+                    "veredito_antigo": antigo,
+                    "veredito_novo": antigo,
+                    "citacao": citacao,
+                    "tipo": tipo,
+                    "acao": "confirmado"}
+            if olhares >= ARMADILHA_TETO:
+                a["verdict"] = "nao_diz"
+                a["quote"] = ""
+                a["armadilha"] = "rebaixado_sem_olho"
+                caso.update(veredito_novo="nao_diz",
+                            acao="rebaixado_sem_olho",
+                            motivo="teto de segundos olhares")
+                casos.append(caso)
+                log(f"armadilha: '{p.get('name')}' "
+                    f"{a.get('criterion')}: {antigo} -> nao_diz "
+                    "(teto de olhares)")
+                continue
+            olhares += 1
+            novo = _segundo_olhar(caso["pergunta"], citacao, antigo)
+            if olhares > 1:
+                eye_pace()
+            if novo is None:
+                a["verdict"] = "nao_diz"
+                a["quote"] = ""
+                a["armadilha"] = "rebaixado_sem_olho"
+                caso.update(veredito_novo="nao_diz",
+                            acao="rebaixado_sem_olho",
+                            motivo="olho indisponivel")
+            elif novo == antigo:
+                caso["acao"] = "confirmado"
+            elif novo == "nao_diz":
+                a["verdict"] = "nao_diz"
+                a["quote"] = ""
+                a["armadilha"] = "rebaixado"
+                caso.update(veredito_novo="nao_diz", acao="rebaixado")
+            else:
+                a["verdict"] = novo
+                a["armadilha"] = "corrigido"
+                caso.update(veredito_novo=novo, acao="corrigido")
+            casos.append(caso)
+            log(f"armadilha: '{p.get('name')}' "
+                f"{a.get('criterion')}: {antigo} -> "
+                f"{caso['veredito_novo']} ({caso['acao']}, "
+                f"suspeita de {tipo})")
+    if casos:
+        base["armadilha"] = casos
+        mexidos = [c for c in casos if c["acao"] != "confirmado"]
+        if mexidos:
+            base["notes"].append(
+                f"Armadilha da contradição: {len(mexidos)} "
+                "veredito(s) não combinavam com a própria citação "
+                "e foram corrigidos/rebaixados antes da entrega "
+                "(casos no campo 'armadilha').")
+    return casos
+
+
 # --- Filtro de assunto (QA 2026-11-29/30) ------------------------------
 # Paginas de OUTRO lugar (a vizinha Yoshioka nas 4 entregas; ate a
 # Dogo Onsen, de Ehime, na 109) responderam na camada oficial como
@@ -3224,6 +3372,11 @@ def hunt_fact(want):
             base["notes"].append(
                 f"{fora} página(s) sobre OUTRO lugar foram retiradas "
                 "da camada oficial: ficam no registro, sem veredito.")
+
+    # Armadilha da contradicao (2026-11-30): veredito x a propria
+    # citacao, na camada oficial, ANTES de montar o veredito, as
+    # contagens e a biblioteca — a correcao vale pra entrega toda.
+    _armadilha_contradicao(want, places, criteria, base)
 
     povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
