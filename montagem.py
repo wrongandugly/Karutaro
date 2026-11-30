@@ -743,6 +743,7 @@ def _pagina(estacoes, records, prov, relatos):
  <h1>Michi-no-eki</h1>
  <div class="meta">O painel das estações de estrada do Japão: onde fica, site oficial, pode dormir no carro? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
  <div class="pulse">hoje · <b>1.234 fichas</b> · <b>__N_SITES__ com site oficial</b> · <b>__N_LIDAS__ lidas a fundo pelo Karutaro</b> · registro oficial do ministério (set/2026) · camada verificada crescendo estação a estação</div>
+ <div class="meta" style="margin:10px 0">Preço da vida: <a href="../cesta/">QUANTO TÁ? — a cesta (arroz, gasolina, diesel, lampião) e quanto o povo diz que pagou →</a></div>
  <input id="busca" type="text" placeholder="Buscar estação pelo nome… (ex.: めぬま)" oninput="buscar(this.value)">
  <div id="resultados"></div>
  <h2>Províncias</h2>
