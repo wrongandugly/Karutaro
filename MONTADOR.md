@@ -7,15 +7,32 @@ Mantém a fila de caçadas de fatos das michi-no-eki (`wants.json`) alimentada
 
 A cada execução:
 
-1. Conta a **profundidade da fila**: QUEROs de fato ativos ainda não entregues
-   (sem `results-<n>.json` e sem lugar correspondente em `facts.json`).
+1. Conta a **profundidade da fila PROFUNDA**: QUEROs de fato ativos ainda não
+   entregues (sem `results-<n>.json` e sem lugar correspondente em
+   `facts.json`), fora os que estão na fila leve.
 2. Se a profundidade é **≥ 40**, não faz nada e sai limpo.
-3. Se é **< 40**, escolhe a **próxima província da ordem** que ainda tem
-   estações por ler e enfileira **todas** as estações não cobertas dela
+3. Se é **< 40**, escolhe a **próxima província da ordem** com estações
+   **nunca lidas** e enfileira **todas** elas na **passada leve**
+   (`leve.json`) — os QUEROs nascem em `wants.json` como sempre
    (numeração continua a partir do maior número existente).
+4. Se não resta província nunca lida na ordem **e** a fila leve está vazia,
+   faz a **segunda passada**: enfileira em `profundos.json` os números das
+   estações só-leves da província só-leve mais antiga da ordem.
 
 Uma província por execução. O commit do `wants.json` dispara o turno de caça
 (`hunt.yml`) sozinho — a onda começa a ser lida sem ninguém acordar o robô.
+
+## Pacote B: cobertura em dois níveis (2026-11-30)
+
+A cobertura tem **dois níveis**: **profunda** (leitura completa entregue, ou
+QUERO fundo ativo) e **leve** (passada leve entregue — carimbo
+`"passada": "leve"` em `results-<n>.json`/`facts.json` — ou QUERO enfileirado
+em `leve.json`). A passada leve lê no máximo 2 páginas (o site próprio da
+estação + a página dela no portal regional), sem busca e com todas as guardas
+da leitura completa; o que não responde fica NÃO DIZ. Ficha leve **não** conta
+como leitura completa: quando o número entra em `profundos.json`, o turno relê
+a estação inteira e a ficha vira `"passada": "completa"` (merge canônico, sem
+duplicar a biblioteca).
 
 ## Cobertura (quando uma estação conta como "já temos")
 
