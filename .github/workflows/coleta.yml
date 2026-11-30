@@ -39,8 +39,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.github.io"
-          for f in coleta-cx5-ke.json coleta.log; do
-            [ -e "$f" ] && git add "$f"
-          done
-          git diff --cached --quiet || git commit -m "coleta semanal de precos"
-          git push
+          python3 salva.py "coleta semanal de precos" coleta-cx5-ke.json coleta.log
