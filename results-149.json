@@ -1,0 +1,211 @@
+{
+ "kind": "fato",
+ "want_number": 149,
+ "want_what": "道の駅 あがつま峡 (群馬県吾妻郡東吾妻町)",
+ "swept_at": "2026-12-01T05:30:15+09:00",
+ "fits": [],
+ "fits_total": 2,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 3,
+ "rejected": 0,
+ "notes": [
+  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 3
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199065, Requested 1288. Please",
+ "armadilha": [
+  {
+   "lugar": "道の駅あがつま峡",
+   "criterio": "dog",
+   "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado_sem_olho"
+  },
+  {
+   "lugar": "道の駅 あがつま峡",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "道の駅に併設した日帰り温泉施設です。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅あがつま峡",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "施設内には日帰り天然温泉「天狗の湯」や農産物直売所「てんぐ」、お食事処「あがつま亭」のほか、足湯やドッグランなどを備えた「あがつまふれあい公園」があります。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅あがつま峡",
+   "url": "http://agatsumakyo.jp/",
+   "domain": "agatsumakyo.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado_sem_olho"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～21:00（最終受付は20:30まで）"
+    }
+   ],
+   "read_at": "2026-12-01T05:30:15+09:00",
+   "read_pages": [
+    "http://agatsumakyo.jp/",
+    "http://agatsumakyo.jp/outline/",
+    "http://agatsumakyo.jp/access/",
+    "http://agatsumakyo.jp/news/",
+    "https://www.instagram.com/p/DUammepE4zZ/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 あがつま峡",
+   "url": "https://agatsumakyo.jp/",
+   "domain": "agatsumakyo.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-01T05:30:15+09:00",
+   "read_pages": [
+    "https://agatsumakyo.jp/",
+    "https://agatsumakyo.jp/outline/",
+    "https://agatsumakyo.jp/access/",
+    "https://agatsumakyo.jp/news/",
+    "https://www.instagram.com/p/DUammepE4zZ/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅あがつま峡",
+   "url": "https://agakanren.com/tourism/280/",
+   "domain": "agakanren.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "足湯やドッグランなどを備えた「あがつまふれあい公園」があります。"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～21:00（最終受付は20:30まで）"
+    }
+   ],
+   "read_at": "2026-12-01T05:30:15+09:00",
+   "read_pages": [
+    "https://agakanren.com/tourism/280/"
+   ]
+  }
+ ],
+ "answered": 2,
+ "verdict": [
+  "Li 3 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅あがつま峡】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅あがつま峡】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 7
+}
