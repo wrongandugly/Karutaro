@@ -32,10 +32,14 @@
 <div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
 
  <h1>QUANTO TÁ?</h1>
- <div class="meta">A cesta da vida no Japão: quanto custa o arroz e o combustível — e quanto o povo diz que pagou. São <b>duas camadas que não se misturam</b>: a coleta do Karutaro, tirada de arquivos oficiais com fonte e data; e o relato de quem pagou, publicado <b>sem conferência</b>.</div>
+ <div class="meta">A cesta da vida no Japão: quanto custa o arroz e o combustível — e quanto o povo diz que pagou. São <b>três camadas que não se misturam</b>: a coleta do Karutaro, tirada de arquivos oficiais com fonte e data; o selo oficial do governo, o IPC mensal da e-Stat; e o relato de quem pagou, publicado <b>sem conferência</b>.</div>
 
  <div class="comment"><div class="who">NOSSA COLETA — KARUTARO</div>
   <div id="coleta"><div class="note">Carregando a coleta da semana…</div></div>
+ </div>
+
+ <div class="comment"><div class="who">SELO OFICIAL — GOVERNO DO JAPÃO · IPC MENSAL</div>
+  <div id="selo-oficial"><div class="note">Carregando o selo oficial…</div></div>
  </div>
 
  <div class="comment"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
@@ -329,7 +333,51 @@ $('qp-btn').onclick = async () => {
   }
 };
 
+// ---------- (e) SELO OFICIAL — e-Stat (IPC mensal) ----------
+// Codigo de tempo mensal da e-Stat (sistema oficial de codigos de tempo, documento
+// da propria e-Stat): [ano 4][tipo 1: 0 = ano civil][meio-periodo 1: 0 = sem recorte]
+// [periodo 4 = mes de inicio (2) + mes de fim (2)]. Num mes avulso, inicio == fim:
+// 0101 = janeiro, 0202 = fevereiro, ..., 1010 = outubro, 1212 = dezembro.
+// Ancora provada em producao: "2026001010" = outubro de 2026 (o coletor gravou esse
+// codigo na divulgacao do IPC de outubro, em 2026-11-27). Periodo com inicio != fim
+// (trimestre, semestre) ou codigo fora do padrao devolve null — nunca chutamos um mes.
+const MESES_PT = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function estatMes(cod){
+  if(!/^\d{10}$/.test(cod || '')) return null;
+  if(cod.charAt(4) !== '0' || cod.charAt(5) !== '0') return null; // so ano civil (tipo 0), sem recorte de semestre
+  const ano = Number(cod.slice(0, 4));
+  const ini = Number(cod.slice(6, 8));
+  const fim = Number(cod.slice(8, 10));
+  if(!ano || ini < 1 || ini > 12 || ini !== fim) return null;
+  return {ano: ano, mes: ini};
+}
+async function carregaSeloOficial(){
+  const box = $('selo-oficial');
+  try{
+    const r = await fetch('../indice-estat.json');
+    if(!r.ok) throw new Error('http ' + r.status);
+    const cad = await r.json();
+    const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
+    if(!e || e.cpi_total_yoy_pct === null || e.cpi_total_yoy_pct === undefined) throw new Error('vazio');
+    const ref = estatMes(e.mes);
+    if(!ref) throw new Error('mes?');
+    const yoy = Number(e.cpi_total_yoy_pct);
+    if(isNaN(yoy)) throw new Error('yoy?');
+    let h = '<div class="line"><span class="big">' + fmtPct(yoy) + '</span>' +
+      ' <span class="meta">— preços no Japão contra o mesmo mês do ano passado (índice de preços ao consumidor, IPC, país inteiro)</span>' +
+      '<br><span class="meta">mês de referência: <b>' + MESES_PT[ref.mes - 1] + ' de ' + ref.ano + '</b> （' + ref.ano + '年' + ref.mes + '月）</span></div>';
+    h += '<div class="note">Leitura simples: este é o termômetro oficial do governo — quanto os preços subiram (ou caíram) em 12 meses no Japão inteiro. Não é preço de prateleira: a prateleira é a NOSSA COLETA, logo acima. Cada camada no seu lugar, sem misturar.</div>';
+    if(e.fonte) h += '<div class="note">fonte: ' + esc(e.fonte) + '</div>';
+    if(e.coletado_em) h += '<div class="note">Coletado pelo Karutaro em ' + esc(e.coletado_em) + '.</div>';
+    if(e.credito) h += '<div class="note">' + esc(e.credito) + '</div>';
+    box.innerHTML = h;
+  }catch(err){
+    box.innerHTML = '<div class="note">Selo oficial indisponível no momento.</div>';
+  }
+}
+
 carregaColeta().then(() => carregaRelatos());
+carregaSeloOficial();
 atualizaForm();
 </script>
 </body></html>
