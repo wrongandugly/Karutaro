@@ -1,0 +1,150 @@
+name: prova-cloudflare (temporario — apagar ao fim)
+
+# PROVA DO GABARITO POR MODELO (2026-11-30): cada modelo
+# candidato da Cloudflare roda o selftest inteiro SOZINHO na
+# lente (EYE_ONLY=cloudflare + CLOUDFLARE_MODELS=<modelo>).
+# >= 4/5 entra na lista aprovada do hunter.py; o resto fica
+# fora. Sem GH_TOKEN no env: o _shout do selftest fica so no
+# log, nenhum issue de ruido nasce da prova. O heartbeat.json
+# volta gravado no fim: as chamadas da prova contam no
+# orcamento real do dia (35/dia) e nos neurons gratis da
+# conta (10 mil/dia UTC).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/prova-cf.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-prova-cf
+  cancel-in-progress: false
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prova 1 — @cf/qwen/qwen3-30b-a3b-fp8
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/qwen/qwen3-30b-a3b-fp8'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-1.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-1.json
+          cat prova-cf-1.json
+      - name: Prova 2 — @cf/qwen/qwen3.8-27b
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/qwen/qwen3.8-27b'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-2.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-2.json
+          cat prova-cf-2.json
+      - name: Prova 3 — @cf/openai/gpt-oss-120b
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/openai/gpt-oss-120b'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-3.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-3.json
+          cat prova-cf-3.json
+      - name: Prova 4 — @cf/meta/llama-3.3-70b-instruct-fp8-fast
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-4.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-4.json
+          cat prova-cf-4.json
+      - name: Prova 5 — @cf/meta/llama-4-scout-17b-16e-instruct
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/meta/llama-4-scout-17b-16e-instruct'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-5.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-5.json
+          cat prova-cf-5.json
+      - name: Prova 6 — @cf/google/gemma-4-26b-a4b-it
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/google/gemma-4-26b-a4b-it'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-6.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-6.json
+          cat prova-cf-6.json
+      - name: Prova 7 — @cf/zai-org/glm-4.7-flash
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EYE_ONLY: cloudflare
+          CLOUDFLARE_MODELS: '@cf/zai-org/glm-4.7-flash'
+        run: |
+          rm -f selftest.json
+          python3 hunter.py --selftest || true
+          cp selftest.json prova-cf-7.json || echo '{"erro":"selftest nao produziu arquivo"}' > prova-cf-7.json
+          cat prova-cf-7.json
+      - name: Consolida e grava os resultados
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json
+          modelos = {
+              "prova-cf-1.json": "@cf/qwen/qwen3-30b-a3b-fp8",
+              "prova-cf-2.json": "@cf/qwen/qwen3.8-27b",
+              "prova-cf-3.json": "@cf/openai/gpt-oss-120b",
+              "prova-cf-4.json": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+              "prova-cf-5.json": "@cf/meta/llama-4-scout-17b-16e-instruct",
+              "prova-cf-6.json": "@cf/google/gemma-4-26b-a4b-it",
+              "prova-cf-7.json": "@cf/zai-org/glm-4.7-flash",
+          }
+          out = {}
+          for f, modelo in modelos.items():
+              try:
+                  d = json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  d = {"erro": f"arquivo ilegivel: {e}"}
+              out[modelo] = d
+              print(modelo, "->", d.get("passed"), "/", d.get("total"),
+                    d.get("erro", ""))
+          json.dump(out, open("prova-cf-resultados.json", "w",
+                              encoding="utf-8"),
+                    ensure_ascii=False, indent=1)
+          EOF
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          for f in prova-cf-resultados.json heartbeat.json; do [ -e "$f" ] && git add "$f"; done
+          git commit -m "prova cloudflare: resultados do gabarito por modelo" || echo "sem mudancas"
+          ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "RESULTADO NAO GRAVADO apos 5 tentativas"; exit 1; }
