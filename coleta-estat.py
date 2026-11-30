@@ -20,6 +20,7 @@ CAD = "indice-estat.json"
 LOG = "coleta-estat.log"
 CREDITO = ("このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、"
            "サービスの内容は国によって保証されたものではありません。")
+ULTIMAS = {}  # path -> trecho da resposta bruta (depuracao; NUNCA contem a chave)
 
 
 def agora():
@@ -39,7 +40,9 @@ def api(path, params, appid):
     url = BASE + "/" + path + "?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"User-Agent": "Karutaro/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        d = json.loads(r.read().decode("utf-8"))
+        bruto = r.read().decode("utf-8")
+    ULTIMAS[path] = bruto[:6000]
+    d = json.loads(bruto)
     for raiz in d.values():
         res = raiz.get("RESULT", {})
         if res.get("STATUS") not in (0, "0"):
@@ -130,6 +133,12 @@ def main():
         cpi = le_cpi(appid, tabela)
     except Exception as e:
         log("e-Stat FALHOU: %s" % e)
+        try:
+            with open("coleta-estat-debug.txt", "w", encoding="utf-8") as f:
+                for pth, trecho in ULTIMAS.items():
+                    f.write("=== %s ===\n%s\n" % (pth, trecho))
+        except Exception:
+            pass
         return 1
     entrada = {"mes": cpi["mes"], "cpi_total_yoy_pct": cpi["cpi_total_yoy_pct"],
                "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
@@ -151,3 +160,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
