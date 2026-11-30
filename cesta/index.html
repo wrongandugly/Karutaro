@@ -78,8 +78,39 @@
  .vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:12px}
  .vcard{border:2px solid #E7D8AE;border-top:8px solid #F5B301;border-radius:12px;padding:10px 11px;background:#fff}
  @media (max-width:420px){ .heroi-num{font-size:46px} .cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} }
+ /* LEITURA DO ROBO — linha de veredito (so aparece com o campo 'leitura') */
+ .leitura{margin-top:10px;background:#FFF6DB;border-left:5px solid #B8860B;border-radius:8px;padding:8px 11px;font-size:14px}
+ #selo-leitura{margin:-8px 0 18px}
+ .heroi .leitura{background:rgba(255,255,255,.88);border-left-color:#000}
+ /* BOTOES DE SEGMENTO (lentes do grafico, modos e toggles) */
+ .segbtn{border:2px solid #000;background:#fff;color:#000;font-weight:bold;border-radius:999px;padding:5px 13px;font-size:13.5px;cursor:pointer;margin:2px}
+ .segbtn.on{background:#FFB703}
+ .graf-btns{margin:6px 0 2px}
+ #selo-grafico svg{display:block;width:100%}
+ /* PODER DE COMPRA */
+ .pc-in{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+ .pc-bloco{background:#FFF6DB;border:2px solid #E7D8AE;border-radius:12px;padding:10px 12px}
+ .pc-bloco .rot{font-size:11.5px;font-weight:bold;letter-spacing:1px;color:#8A6100}
+ .pc-bloco .val{font-size:29px;font-weight:900;line-height:1.12;margin:2px 0}
+ .lensrow{margin:10px 0}
+ .lensrow .topo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;align-items:center}
+ .lensbar{height:16px;border-radius:999px;background:#F1EAD2;margin-top:3px;overflow:hidden}
+ .lensbar i{display:block;height:100%;border-radius:999px}
+ /* O QUE MEU SALARIO FAZ */
+ .faz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:10px}
+ .faz-card{border:2px solid #E7D8AE;border-top:8px solid #F5B301;border-radius:12px;padding:10px 11px;background:#fff}
+ .faz-card .n{font-size:27px;font-weight:900;line-height:1.12;margin:2px 0}
+ /* COMPARADOR DE CIDADES */
+ .comp-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;flex-wrap:wrap}
+ .comp-row .nm{min-width:170px}
+ .comp-row .bar{flex:1;min-width:90px;height:15px;background:#F1EAD2;border-radius:999px;overflow:hidden}
+ .comp-row .bar i{display:block;height:100%;border-radius:999px}
+ .comp-row .vl{font-weight:900;white-space:nowrap}
+ .comp-row.ref{background:#FFF6DB;border:2px solid #000;border-radius:10px;padding:4px 7px}
+ @media (max-width:420px){ .pc-grid{grid-template-columns:1fr} .comp-row .nm{min-width:130px} }
 </style></head><body><!-- QUANTO TA? v2 — sala dourada (familia BOLSO) --><div class="wrap">
-<div class="mast">AGAINDEX</div><!-- v2.2: calculadora completa — perfis, foto dos precos, ovos/leite do mes, troca e cartao -->
+<div class="mast">AGAINDEX</div><!-- v2.3: poder de compra, o que meu salario faz, comparador de cidades, grafico de 10 anos e slots de leitura -->
 <div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
 
  <h1>QUANTO <span class="dourado">TÁ?</span></h1>
@@ -88,6 +119,7 @@
  <div class="heroi">
   <div id="heroi-corpo"><div class="note" style="color:#5c4a00">Carregando a cesta da semana…</div></div>
   <div class="carimbo-wrap" id="selo-carimbo"></div>
+  <div class="leitura" id="heroi-leitura" style="display:none"></div>
  </div>
 
  <div class="painel"><div class="who ouro">NOSSA COLETA — KARUTARO</div>
@@ -98,9 +130,19 @@
   <div id="selo-oficial"><div class="note">Carregando o selo oficial…</div></div>
  </div>
 
+ <div class="leitura" id="selo-leitura" style="display:none"></div>
+
  <div class="painel" id="painel-varejo" style="display:none"><div class="who ouro" id="varejo-who">PREÇO OFICIAL DO MÊS — GOVERNO DO JAPÃO · VAREJO MENSAL</div>
   <div id="preco-oficial"></div>
  </div>
+ <div class="painel" id="painel-comparador" style="display:none"><div class="who ouro">COMPARADOR DE CIDADES — A MESMA CESTA NO JAPÃO INTEIRO</div>
+  <div id="comparador"></div>
+ </div>
+
+ <div class="painel" id="painel-poder" style="display:none"><div class="who ouro">PODER DE COMPRA — SEU SALÁRIO × OS PREÇOS OFICIAIS</div>
+  <div id="poder"></div>
+ </div>
+
 
  <div class="painel mc"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
   <div class="note" style="padding:10px 14px 0">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. Tem perfis de partida, a <b>foto dos preços</b> da sua cesta (a sua história, neste aparelho) e o seu <b>cartão</b> para guardar ou postar. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
@@ -281,6 +323,7 @@ async function carregaColeta(){
     if(ultE.coletado_em) h += '<div class="note" style="padding:0 14px 12px">Coletado pelo Karutaro em ' + esc(ultE.coletado_em) + '.</div>';
     box.innerHTML = h;
     renderHeroi();
+    renderLeituraHeroi();
   }catch(err){
     CAD = null;
     box.innerHTML = '<div class="note pad">A coleta desta semana está indisponível no momento.</div>';
@@ -494,6 +537,7 @@ function renderMinhaCesta(){
   }
   h += '<br><button class="mapbtn" onclick="mcCartao()">Montar meu cartão</button> <button class="mapbtn" onclick="mcApagar()">Apagar minha cesta</button></div>';
   box.innerHTML = h;
+  atualizaPoderCestas();
 }
 // ---------- (b2) CARTAO DA MINHA CESTA — PNG 1080x1350 (4:5), so com numero real ----------
 function mcCartaoDados(){
@@ -710,12 +754,19 @@ async function carregaSeloOficial(){
         h += '</div>';
       }
     }
+    if(histValido(e.historico)) h += '<div class="selo-itens"><div class="meta"><b>O índice em 10 anos</b> — a linha longa oficial, mês a mês:</div><div id="selo-grafico"></div></div>';
     h += '<div class="note">Leitura simples: este é o termômetro oficial do governo — quanto os preços subiram (ou caíram) em 12 meses no Japão inteiro. Não é preço de prateleira: a prateleira é a NOSSA COLETA, logo acima. Cada camada no seu lugar, sem misturar.</div>';
     if(e.fonte) h += '<div class="note">fonte: ' + esc(e.fonte) + '</div>';
     if(e.coletado_em) h += '<div class="note">Coletado pelo Karutaro em ' + esc(e.coletado_em) + '.</div>';
     if(e.credito) h += '<div class="note">' + esc(e.credito) + '</div>';
     box.innerHTML = h;
+    ESTAT = e;
+    HIST = histValido(e.historico) ? e.historico : null;
+    renderGraficoSelo();
+    mostraLeitura($('selo-leitura'), e.leitura);
+    renderPoder();
   }catch(err){
+    ESTAT = null; HIST = null;
     box.innerHTML = '<div class="note">Selo oficial indisponível no momento.</div>';
   }
 }
@@ -773,12 +824,483 @@ async function carregaVarejo(){
     box.innerHTML = h;
     painel.style.display = '';
     if(CAD) renderMinhaCesta();
+    renderComparador();
   }catch(err){
     painel.style.display = 'none';
     VAR = null;
     if(CAD) renderMinhaCesta();
   }
 }
+
+
+// ---------- (g) LEITURA DO ROBO — slots de veredito (a Parte 3 preenche) ----------
+// Os slots so aparecem se o JSON trouxer o campo 'leitura' (string) na ultima
+// linha. Hoje nenhum arquivo traz — os slots ficam escondidos, sem texto falso.
+function mostraLeitura(el, txt){
+  if(!el) return;
+  if(typeof txt === 'string' && txt.trim()){
+    el.textContent = txt;
+    el.style.display = '';
+  }else{
+    el.style.display = 'none';
+  }
+}
+function renderLeituraHeroi(){
+  const ultE = CAD && CAD.length ? CAD[CAD.length - 1] : null;
+  mostraLeitura($('heroi-leitura'), ultE && ultE.leitura);
+}
+
+// ---------- (h) GRAFICO LONGO DO SELO — 120 meses do indice oficial ----------
+let ESTAT = null, HIST = null, seloCampoAtual = 'total';
+const SELO_CAMPOS = [
+ ['total', 'Total', '#B8860B'],
+ ['comida', 'Comida', '#E07B00'],
+ ['energia', 'Energia', '#2F5DA8'],
+ ['arroz', 'Arroz', '#1E7B34']
+];
+function histValido(h){
+  return Array.isArray(h) && h.length >= 2 && h.every(x => x && estatMes(x.mes));
+}
+function grafLinhaIPC(hist, campo, cor){
+  const pts = [];
+  hist.forEach(x => {
+    const v = Number(x[campo]);
+    if(!isNaN(v)) pts.push({v: v, ref: estatMes(x.mes)});
+  });
+  if(pts.length < 2) return '';
+  const W = 640, H = 230, PL = 8, PR = 8, PT = 26, PB = 30;
+  let mn = Math.min.apply(null, pts.map(p => p.v)), mx = Math.max.apply(null, pts.map(p => p.v));
+  const folga = (mx - mn) * 0.12 || 1; mn -= folga; mx += folga;
+  const X = i => PL + (W - PL - PR) * i / (pts.length - 1);
+  const Y = v => PT + (H - PT - PB) * (1 - (v - mn) / (mx - mn));
+  let linha = '', area = '';
+  pts.forEach((p, i) => {
+    const c = (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1) + ' ';
+    linha += c; area += c;
+  });
+  area += 'L' + X(pts.length - 1).toFixed(1) + ' ' + (H - PB) + ' L' + X(0).toFixed(1) + ' ' + (H - PB) + ' Z';
+  let iMn = 0, iMx = 0;
+  pts.forEach((p, i) => { if(p.v < pts[iMn].v) iMn = i; if(p.v > pts[iMx].v) iMx = i; });
+  const rot = p => MESES_PT[p.ref.mes - 1].slice(0, 3) + '/' + p.ref.ano;
+  const rotFull = p => MESES_PT[p.ref.mes - 1] + ' de ' + p.ref.ano;
+  function ponto(i, ancora, dy, txt){
+    const p = pts[i];
+    return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4" fill="' + cor + '" stroke="#fff" stroke-width="1.5"/>' +
+      '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.v) + dy).toFixed(1) + '" font-size="12" font-weight="bold" text-anchor="' + ancora + '" fill="#333">' + txt + '</text>';
+  }
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="índice de preços em 10 anos">';
+  s += '<path d="' + area + '" fill="' + cor + '" fill-opacity="0.18"/>';
+  s += '<path d="' + linha + '" fill="none" stroke="' + cor + '" stroke-width="2.5"/>';
+  s += ponto(0, 'start', -8, fmt(pts[0].v) + ' · ' + rot(pts[0]));
+  s += ponto(pts.length - 1, 'end', -8, fmt(pts[pts.length - 1].v) + ' · ' + rot(pts[pts.length - 1]));
+  if(iMx !== 0 && iMx !== pts.length - 1) s += ponto(iMx, 'middle', -8, 'máx ' + fmt(pts[iMx].v) + ' · ' + rot(pts[iMx]));
+  if(iMn !== 0 && iMn !== pts.length - 1) s += ponto(iMn, 'middle', 16, 'mín ' + fmt(pts[iMn].v) + ' · ' + rot(pts[iMn]));
+  s += '<text x="' + PL + '" y="' + (H - 8) + '" font-size="11" fill="#888">' + rotFull(pts[0]) + '</text>';
+  s += '<text x="' + (W - PR) + '" y="' + (H - 8) + '" font-size="11" text-anchor="end" fill="#888">' + rotFull(pts[pts.length - 1]) + '</text>';
+  return s + '</svg>';
+}
+function seloGrafCampo(c){
+  seloCampoAtual = c;
+  renderGraficoSelo();
+}
+function renderGraficoSelo(){
+  const box = $('selo-grafico');
+  if(!box) return;
+  if(!HIST){ box.innerHTML = ''; return; }
+  const cfg = SELO_CAMPOS.find(x => x[0] === seloCampoAtual) || SELO_CAMPOS[0];
+  let btns = '';
+  SELO_CAMPOS.forEach(c => {
+    btns += '<button class="segbtn' + (c[0] === seloCampoAtual ? ' on' : '') + '" onclick="seloGrafCampo(\'' + c[0] + '\')">' + c[1] + '</button>';
+  });
+  box.innerHTML = '<div class="graf-btns">' + btns + '</div>' + grafLinhaIPC(HIST, cfg[0], cfg[2]) +
+    '<div class="note">Índice de preços ao consumidor (' + cfg[1].toLowerCase() + '), mês a mês — 100 = média de 2025. As anotações (início, fim, mínimo e máximo) são calculadas da própria série.</div>';
+}
+
+// ---------- (i) PODER DE COMPRA — salario x indices oficiais (tudo neste aparelho) ----------
+const PC_KEY = 'poderCompra1';
+let pcMontado = false;
+function estatCod(ano, mes){
+  const m = ('0' + mes).slice(-2);
+  return String(ano) + '00' + m + m;
+}
+function pcEstadoSalvo(){
+  try{ return JSON.parse(localStorage.getItem(PC_KEY) || 'null') || {}; }catch(e){ return {}; }
+}
+function pcSalvar(st){
+  try{ localStorage.setItem(PC_KEY, JSON.stringify(st)); }catch(e){}
+}
+function pcAnos(){
+  const anos = [];
+  (HIST || []).forEach(x => {
+    const r = estatMes(x.mes);
+    if(r && anos.indexOf(r.ano) < 0) anos.push(r.ano);
+  });
+  return anos.sort((a, b) => a - b);
+}
+function pcMesesDoAno(ano){
+  const ms = [];
+  (HIST || []).forEach(x => {
+    const r = estatMes(x.mes);
+    if(r && r.ano === Number(ano)) ms.push(r.mes);
+  });
+  return ms.sort((a, b) => a - b);
+}
+function pcEstadoAtual(){
+  const salvo = pcEstadoSalvo();
+  const st = {modo: 'mes', salario: 300000, hora: 1500, horas: 160, ano: null, mes: null};
+  ['modo', 'salario', 'hora', 'horas', 'ano', 'mes'].forEach(k => {
+    if(salvo[k] !== undefined && salvo[k] !== null) st[k] = salvo[k];
+  });
+  if(!st.ano){
+    const anos = pcAnos();
+    if(anos.length){
+      const ultAno = anos[anos.length - 1];
+      st.ano = anos.indexOf(ultAno - 5) >= 0 ? ultAno - 5 : anos[0];
+      const ms = pcMesesDoAno(st.ano);
+      st.mes = ms[ms.length - 1];
+    }
+  }
+  return st;
+}
+// Total da Minha Cesta da pessoa; se ela nunca montou (ou zerou tudo), a cesta
+// padrao da pagina — e a tela diz que e a padrao.
+function pcTotalCesta(){
+  if(!CAD || !CAD.length) return null;
+  const q = mcQuantidades();
+  const precos = mcPrecosAtuais();
+  let total = 0, tem = false;
+  Object.keys(precos).forEach(id => { if(q[id]){ total += q[id] * precos[id]; tem = true; } });
+  let personalizada = false;
+  try{ personalizada = !!localStorage.getItem(MC_KEY); }catch(e){}
+  if(tem && total > 0) return {total: total, padrao: !personalizada};
+  total = 0; tem = false;
+  const ultE = CAD[CAD.length - 1];
+  SERIES.forEach(s => {
+    const v = s.valor(ultE);
+    if(s.mcDef && v !== null && v !== undefined && !isNaN(Number(v))){ total += s.mcDef * Number(v); tem = true; }
+  });
+  return tem && total > 0 ? {total: total, padrao: true} : null;
+}
+function pcCalc(st, hist, cesta){
+  if(!hist || !hist.length) return null;
+  const map = {};
+  hist.forEach(x => { map[x.mes] = x; });
+  const hojeE = hist[hist.length - 1];
+  const refE = map[estatCod(st.ano, st.mes)];
+  if(!hojeE || !refE) return null;
+  const S = st.modo === 'hora' ? (Number(st.hora) || 0) * (Number(st.horas) || 0) : (Number(st.salario) || 0);
+  if(!(S > 0)) return {semSalario: true, refE: refE, hojeE: hojeE};
+  if(refE.mes === hojeE.mes) return {mesmoMes: true, S: S, refE: refE, hojeE: hojeE};
+  const LENTES = [['total', 'Total'], ['comida', 'Comida'], ['energia', 'Energia'], ['arroz', 'Arroz']];
+  const lentes = LENTES.map(par => {
+    const k = par[0], ri = Number(refE[k]), hi = Number(hojeE[k]);
+    if(isNaN(ri) || isNaN(hi) || ri <= 0) return null;
+    return {k: k, nome: par[1], ref: ri, hoje: hi,
+      precisa: Math.round(S * hi / ri), vale: Math.round(S * ri / hi),
+      dPreco: (hi / ri - 1) * 100, dPoder: (ri / hi - 1) * 100};
+  }).filter(Boolean);
+  if(!lentes.length) return null;
+  const tot = lentes.find(l => l.k === 'total') || lentes[0];
+  const com = lentes.find(l => l.k === 'comida');
+  let cestas = null;
+  if(cesta && cesta.total > 0 && com){
+    const cestaEntao = cesta.total * (com.ref / com.hoje);
+    cestas = {hoje: S / cesta.total, entao: S / cestaEntao, cestaEntao: cestaEntao, padrao: cesta.padrao};
+  }
+  return {S: S, refE: refE, hojeE: hojeE, lentes: lentes, total: tot, cestas: cestas};
+}
+// ---------- (j) O QUE MEU SALARIO FAZ — traducoes com os precos de hoje ----------
+// Ancora 1: um CX-5 usado ≈ ¥458 mil — laudo QUANTO VALE (Againdex), 2026-11-28.
+// Ancora 2: casa mediana em Gyoda ¥13.000.000 — MLIT, imoveis residenciais 2023–2025.
+const PC_ANCORAS = {cx5: 458000, casa: 13000000};
+function pcFazCalc(S, precos){
+  const out = {};
+  if(precos.cestaTotal > 0) out.cestas = S / precos.cestaTotal;
+  if(precos.gasolinaL > 0) out.tanques = S / (50 * precos.gasolinaL);
+  if(precos.arroz5kg > 0) out.pacotes = S / precos.arroz5kg;
+  out.cx5 = PC_ANCORAS.cx5 / S;
+  out.casa = PC_ANCORAS.casa / S;
+  out.casaAnos = out.casa / 12;
+  return out;
+}
+function pcFazHtml(S, cesta){
+  const precos = mcPrecosAtuais();
+  const f = pcFazCalc(S, {cestaTotal: cesta ? cesta.total : null, gasolinaL: precos['gasolina'], arroz5kg: precos['arroz5kg']});
+  let cards = '';
+  if(f.cestas !== undefined){
+    const anos = Math.floor(f.cestas / 12), resto = Math.round(f.cestas - anos * 12);
+    const tempo = anos > 0 ? ' ≈ ' + anos + (anos === 1 ? ' ano' : ' anos') + (resto > 0 && resto < 12 ? ' e ' + resto + (resto === 1 ? ' mês' : ' meses') : '') + ' da sua cesta' : '';
+    cards += '<div class="faz-card"><div class="card-nome" style="color:#8A6100">Sua cesta do mês</div><div class="n">' + fmt(f.cestas) + '</div><div class="note">cestas suas com um salário' + tempo + '</div></div>';
+  }
+  if(f.tanques !== undefined) cards += '<div class="faz-card"><div class="card-nome" style="color:#E07B00">Gasolina</div><div class="n">' + fmt(f.tanques) + '</div><div class="note">tanques de 50 L, na gasolina da coleta (¥' + fmt(precos['gasolina']) + '/L)</div></div>';
+  if(f.pacotes !== undefined) cards += '<div class="faz-card"><div class="card-nome" style="color:#C9920A">Arroz</div><div class="n">' + fmt(f.pacotes) + '</div><div class="note">pacotes de 5 kg, no arroz da coleta (¥' + fmt(precos['arroz5kg']) + ')</div></div>';
+  cards += '<div class="faz-card"><div class="card-nome" style="color:#607D8B">Um CX-5 usado</div><div class="n">' + fmt(f.cx5) + '</div><div class="note">salário(s) por um CX-5 usado ≈ ¥458 mil — laudo QUANTO VALE (Againdex), 2026-11-28</div></div>';
+  cards += '<div class="faz-card"><div class="card-nome" style="color:#7C5CBF">Uma casa em Gyoda</div><div class="n">' + fmt(f.casa) + '</div><div class="note">salário(s) pela casa mediana de Gyoda, ¥13.000.000 ≈ ' + fmt(f.casaAnos) + ' anos de salário — MLIT, imóveis residenciais 2023–2025</div></div>';
+  return '<div class="meta" style="margin-top:14px"><b>O QUE MEU SALÁRIO FAZ</b> — o salário traduzido em coisa de verdade:</div>' +
+    '<div class="faz-grid">' + cards + '</div>' +
+    '<div class="note" style="margin-top:8px">É uma fotografia com os preços de hoje das nossas fontes — brincadeira de infográfico, não é conselho financeiro.</div>';
+}
+function renderPoder(){
+  const painel = $('painel-poder'), box = $('poder');
+  if(!painel || !box) return;
+  if(!HIST){ painel.style.display = 'none'; return; }
+  painel.style.display = '';
+  if(!pcMontado){ montaFormPoder(); pcMontado = true; }
+  renderPoderSaida();
+}
+function montaFormPoder(){
+  const box = $('poder');
+  if(!box) return;
+  const st = pcEstadoAtual();
+  const anos = pcAnos();
+  let optsAno = '';
+  anos.forEach(a => { optsAno += '<option value="' + a + '"' + (a === Number(st.ano) ? ' selected' : '') + '>' + a + '</option>'; });
+  const meses = pcMesesDoAno(st.ano);
+  let optsMes = '';
+  meses.forEach(m => { optsMes += '<option value="' + m + '"' + (m === Number(st.mes) ? ' selected' : '') + '>' + MESES_PT[m - 1] + '</option>'; });
+  box.innerHTML =
+    '<div class="pad">' +
+    '<div class="note">Quanto o seu salário comprava — e quanto compra hoje — nos índices oficiais de preços (IPC, e-Stat). <b>O salário não sai deste aparelho</b>: a conta é feita aqui, sem conta e sem cadastro.</div>' +
+    '<div class="prow" style="margin-top:10px"><button class="segbtn' + (st.modo === 'mes' ? ' on' : '') + '" id="pc-modo-mes" onclick="pcModo(\'mes\')">Salário mensal</button> ' +
+    '<button class="segbtn' + (st.modo === 'hora' ? ' on' : '') + '" id="pc-modo-hora" onclick="pcModo(\'hora\')">Valor/hora</button></div>' +
+    '<div class="prow" id="pc-wrap-salario"' + (st.modo === 'hora' ? ' style="display:none"' : '') + '>Salário: ¥ <input type="number" class="pc-in" id="pc-salario" min="0" step="any" inputmode="decimal" value="' + (st.salario || '') + '" onchange="pcLerForm()"></div>' +
+    '<div class="prow" id="pc-wrap-hora"' + (st.modo === 'mes' ? ' style="display:none"' : '') + '>Valor/hora: ¥ <input type="number" class="pc-in" id="pc-hora" min="0" step="any" inputmode="decimal" value="' + (st.hora || '') + '" onchange="pcLerForm()"> × <input type="number" class="pc-in" id="pc-horas" min="0" step="any" inputmode="decimal" value="' + (st.horas || '') + '" onchange="pcLerForm()" style="width:76px"> horas/mês</div>' +
+    '<div class="prow">Comparar com: <select class="pc-in" id="pc-mes" onchange="pcLerForm()">' + optsMes + '</select> de <select class="pc-in" id="pc-ano" onchange="pcAnoMudou()">' + optsAno + '</select></div>' +
+    '<div id="pc-saida"></div>' +
+    '</div>';
+}
+function pcModo(m){
+  const st = pcEstadoAtual();
+  st.modo = m;
+  pcSalvar(st);
+  montaFormPoder();
+  renderPoderSaida();
+}
+function pcAnoMudou(){
+  const st = pcEstadoAtual();
+  const a = $('pc-ano');
+  if(a) st.ano = Number(a.value);
+  const ms = pcMesesDoAno(st.ano);
+  if(ms.length) st.mes = ms[ms.length - 1];
+  pcSalvar(st);
+  montaFormPoder();
+  renderPoderSaida();
+}
+function pcLerForm(){
+  const st = pcEstadoAtual();
+  const s = $('pc-salario'), h = $('pc-hora'), hs = $('pc-horas'), a = $('pc-ano'), m = $('pc-mes');
+  if(s) st.salario = Number(s.value) || 0;
+  if(h) st.hora = Number(h.value) || 0;
+  if(hs) st.horas = Number(hs.value) || 0;
+  if(a) st.ano = Number(a.value);
+  if(m) st.mes = Number(m.value);
+  pcSalvar(st);
+  renderPoderSaida();
+}
+function renderPoderSaida(){
+  const out = $('pc-saida');
+  if(!out || !HIST) return;
+  const st = pcEstadoAtual();
+  const cesta = pcTotalCesta();
+  const r = pcCalc(st, HIST, cesta);
+  if(!r){ out.innerHTML = '<div class="note">Sem o histórico oficial no momento.</div>'; return; }
+  const refR = estatMes(r.refE.mes), hojeR = estatMes(r.hojeE.mes);
+  const refNome = MESES_PT[refR.mes - 1] + ' de ' + refR.ano;
+  const hojeNome = MESES_PT[hojeR.mes - 1] + ' de ' + hojeR.ano;
+  if(r.semSalario){ out.innerHTML = '<div class="note">Preencha o salário para ver a conta.</div>'; return; }
+  if(r.mesmoMes){ out.innerHTML = '<div class="note">Esse é o mês mais recente do índice — ainda não há passado para comparar. Escolha um ano mais antigo.</div>'; return; }
+  const t = r.total;
+  let h = '<div class="pc-grid">' +
+    '<div class="pc-bloco"><div class="rot">PRA TER HOJE O PODER DE COMPRA DE ' + refNome.toUpperCase() + '</div><div class="val">¥' + fmt(t.precisa) + '</div><div class="note">você precisaria ganhar isso hoje — o salário de referência é ¥' + fmt(r.S) + '</div></div>' +
+    '<div class="pc-bloco"><div class="rot">SEU SALÁRIO DE HOJE EM DINHEIRO DE ' + refR.ano + '</div><div class="val">¥' + fmt(t.vale) + '</div><div class="note">¥' + fmt(r.S) + ' de hoje valem isso em dinheiro de ' + refNome + '</div></div>' +
+    '</div>' +
+    '<div class="pc-bloco" style="margin:10px 0"><div class="rot">PODER DE COMPRA DE QUEM FICOU COM O MESMO SALÁRIO</div><div class="val">' + fmtPct(t.dPoder) + '</div><div class="note">os preços subiram ' + fmtPct(t.dPreco) + ' de ' + refNome + ' a ' + hojeNome + ' — salário parado compra isso a menos</div></div>';
+  const lentes = r.lentes.slice().sort((a, b) => b.dPreco - a.dPreco);
+  const mx = Math.max.apply(null, lentes.map(l => Math.abs(l.dPreco))) || 1;
+  const CORES = {total: '#B8860B', comida: '#E07B00', energia: '#2F5DA8', arroz: '#1E7B34'};
+  h += '<div class="meta" style="margin-top:12px"><b>Por lente</b> — onde o preço mais mexeu de ' + refNome + ' a ' + hojeNome + ':</div>';
+  lentes.forEach(l => {
+    const w = Math.max(3, Math.abs(l.dPreco) / mx * 100);
+    h += '<div class="lensrow"><div class="topo"><span><b>' + l.nome + '</b> <span class="note">índice ' + fmt(l.ref) + ' → ' + fmt(l.hoje) + '</span></span>' +
+      '<span class="chip ' + (l.dPreco > 0 ? 'sobe' : (l.dPreco < 0 ? 'cai' : '')) + '">' + fmtPct(l.dPreco) + '</span></div>' +
+      '<div class="lensbar"><i style="width:' + w.toFixed(1) + '%;background:' + CORES[l.k] + '"></i></div>' +
+      '<div class="note">nessa lente: precisaria ganhar ¥' + fmt(l.precisa) + ' · o salário vale ¥' + fmt(l.vale) + ' em dinheiro de ' + refR.ano + '</div></div>';
+  });
+  if(r.cestas){
+    h += '<div class="pc-bloco" style="margin-top:12px"><div class="rot">EM CESTAS — A SUA CESTA</div>' +
+      '<div class="val">' + fmt(r.cestas.entao) + ' → ' + fmt(r.cestas.hoje) + '</div>' +
+      '<div class="note">seu salário comprava <b>' + fmt(r.cestas.entao) + ' cestas</b> em ' + refNome + '; hoje compra <b>' + fmt(r.cestas.hoje) + '</b>. É a sua cesta de hoje (' + (r.cestas.padrao ? 'a padrão da página, ' : '') + '¥' + fmt(cesta.total) + '/mês) reprecificada pelo índice oficial de comida — a etiqueta é essa, sem disfarce.</div></div>';
+  }
+  h += pcFazHtml(r.S, cesta);
+  out.innerHTML = h;
+}
+function atualizaPoderCestas(){
+  if(pcMontado && HIST) renderPoderSaida();
+}
+
+// ---------- (k) COMPARADOR DE CIDADES — a mesma cesta no Japão inteiro ----------
+const COMP_KEY = 'comparadorCidades1';
+let compMontado = false;
+const COMP_GLOSS = {
+ '特別区部': 'Tóquio (23 distritos)', 'さいたま市': 'Saitama', '大阪市': 'Osaka', '名古屋市': 'Nagoya',
+ '福岡市': 'Fukuoka', '札幌市': 'Sapporo', '仙台市': 'Sendai', '広島市': 'Hiroshima', '京都市': 'Kyoto',
+ '神戸市': 'Kobe', '横浜市': 'Yokohama', '川崎市': 'Kawasaki', '千葉市': 'Chiba', '北九州市': 'Kitakyushu',
+ '新潟市': 'Niigata', '静岡市': 'Shizuoka', '浜松市': 'Hamamatsu', '岡山市': 'Okayama', '熊本市': 'Kumamoto',
+ '鹿児島市': 'Kagoshima', '松山市': 'Matsuyama', '宇都宮市': 'Utsunomiya', '前橋市': 'Maebashi', '水戸市': 'Mito',
+ '岐阜市': 'Gifu', '津市': 'Tsu', '大津市': 'Otsu', '奈良市': 'Nara', '和歌山市': 'Wakayama',
+ '金沢市': 'Kanazawa', '富山市': 'Toyama', '福井市': 'Fukui', '甲府市': 'Kofu', '長野市': 'Nagano',
+ '山形市': 'Yamagata', '福島市': 'Fukushima', '盛岡市': 'Morioka', '秋田市': 'Akita', '青森市': 'Aomori',
+ '那覇市': 'Naha', '高松市': 'Takamatsu', '高知市': 'Kochi', '徳島市': 'Tokushima', '山口市': 'Yamaguchi',
+ '鳥取市': 'Tottori', '松江市': 'Matsue', '佐賀市': 'Saga', '長崎市': 'Nagasaki', '大分市': 'Oita',
+ '宮崎市': 'Miyazaki', '相模原市': 'Sagamihara', '堺市': 'Sakai'
+};
+function rotuloCidade(n){
+  const g = COMP_GLOSS[n];
+  return g ? g + ' — ' + n : n;
+}
+function numOu(v, def){
+  const n = Number(v);
+  return isNaN(n) || n < 0 ? def : n;
+}
+function compEstadoSalvo(){
+  try{ return JSON.parse(localStorage.getItem(COMP_KEY) || 'null') || {}; }catch(e){ return {}; }
+}
+function compSalvar(st){
+  try{ localStorage.setItem(COMP_KEY, JSON.stringify(st)); }catch(e){}
+}
+function compEstado(){
+  const s = compEstadoSalvo();
+  const q = s.q || {};
+  return {arroz: s.arroz === 'comum' ? 'comum' : 'koshi',
+    q: {arroz: numOu(q.arroz, 1), gasolina: numOu(q.gasolina, 40), ovos: numOu(q.ovos, 2), leite: numOu(q.leite, 4)},
+    ref: s.ref || 'さいたま市'};
+}
+// As chaves dos itens sao os nomes verbatim do arquivo — resolvidas por trecho,
+// nunca por chute: se um dia o arquivo mudar o nome, o painel fica quieto.
+function compChaves(){
+  if(!VAR || !VAR.cidades) return null;
+  const nomes = Object.keys(VAR.cidades);
+  if(!nomes.length) return null;
+  // uniao das chaves de TODAS as cidades: se a primeira da lista um dia vier
+  // sem um item, a resolucao nao pode morrer por causa dela
+  const ks = [];
+  nomes.forEach(n => {
+    Object.keys(VAR.cidades[n] || {}).forEach(k => { if(ks.indexOf(k) < 0) ks.push(k); });
+  });
+  const find = pred => ks.find(pred);
+  const ch = {
+    koshi: find(k => k.indexOf('コシヒカリ') >= 0 && k.indexOf('以外') < 0),
+    comum: find(k => k.indexOf('コシヒカリ') >= 0 && k.indexOf('以外') >= 0),
+    gasolina: find(k => k.indexOf('ガソリン') >= 0),
+    ovos: find(k => k.indexOf('鶏卵') >= 0),
+    leite: find(k => k.indexOf('牛乳') >= 0)
+  };
+  return ch.koshi && ch.comum && ch.gasolina && ch.ovos && ch.leite ? ch : null;
+}
+function compPrecoCidade(itens, st, ch){
+  const linhas = [
+    [st.arroz === 'comum' ? ch.comum : ch.koshi, st.q.arroz],
+    [ch.gasolina, st.q.gasolina],
+    [ch.ovos, st.q.ovos],
+    [ch.leite, st.q.leite]
+  ];
+  let total = 0, faltam = 0;
+  linhas.forEach(par => {
+    const v = itens ? itens[par[0]] : null;
+    if(v === null || v === undefined || isNaN(Number(v))) faltam++;
+    else total += Number(v) * par[1];
+  });
+  return {total: total, faltam: faltam};
+}
+function compRanking(st, ch){
+  const rows = [];
+  Object.keys(VAR.cidades).forEach(nome => {
+    const r = compPrecoCidade(VAR.cidades[nome], st, ch);
+    rows.push({nome: nome, total: r.total, faltam: r.faltam});
+  });
+  rows.sort((a, b) => a.total - b.total);
+  return rows;
+}
+function renderComparador(){
+  const painel = $('painel-comparador'), box = $('comparador');
+  if(!painel || !box) return;
+  const ch = compChaves();
+  if(!VAR || !VAR.cidades || !ch){ painel.style.display = 'none'; return; }
+  painel.style.display = '';
+  if(!compMontado){ montaFormComparador(); compMontado = true; }
+  renderComparadorLista();
+}
+function montaFormComparador(){
+  const box = $('comparador');
+  if(!box) return;
+  const st = compEstado();
+  const nomes = Object.keys(VAR.cidades).sort();
+  let opts = '';
+  nomes.forEach(n => { opts += '<option value="' + esc(n) + '"' + (n === st.ref ? ' selected' : '') + '>' + esc(rotuloCidade(n)) + '</option>'; });
+  box.innerHTML = '<div class="pad">' +
+    '<div class="note">A mesma cesta básica, precificada com o <b>preço oficial do mês</b> em <b>' + nomes.length + ' cidades</b> — a pesquisa de varejo do governo cobre capitais e cidades-polo do Japão inteiro. Ajuste as quantidades e a cidade de referência.</div>' +
+    '<div class="prow" style="margin-top:8px">Arroz: <button class="segbtn' + (st.arroz === 'koshi' ? ' on' : '') + '" onclick="compArroz(\'koshi\')">Koshihikari</button> <button class="segbtn' + (st.arroz === 'comum' ? ' on' : '') + '" onclick="compArroz(\'comum\')">Comum</button></div>' +
+    '<div class="prow">Arroz 5 kg × <input type="number" class="pc-in" id="comp-q-arroz" min="0" step="any" inputmode="decimal" value="' + st.q.arroz + '" onchange="compLerForm()" style="width:64px"> · ' +
+    'Gasolina (L) × <input type="number" class="pc-in" id="comp-q-gasolina" min="0" step="any" inputmode="decimal" value="' + st.q.gasolina + '" onchange="compLerForm()" style="width:64px"> · ' +
+    'Ovos × <input type="number" class="pc-in" id="comp-q-ovos" min="0" step="any" inputmode="decimal" value="' + st.q.ovos + '" onchange="compLerForm()" style="width:64px"> · ' +
+    'Leite × <input type="number" class="pc-in" id="comp-q-leite" min="0" step="any" inputmode="decimal" value="' + st.q.leite + '" onchange="compLerForm()" style="width:64px"></div>' +
+    '<div class="prow">Cidade de referência: <select class="pc-in" id="comp-ref" onchange="compLerForm()">' + opts + '</select></div>' +
+    '<div id="comp-lista"></div>' +
+    '<div id="comp-fontes" style="margin-top:10px"></div>' +
+    '</div>';
+}
+function compArroz(t){
+  const st = compEstado();
+  st.arroz = t;
+  compSalvar(st);
+  montaFormComparador();
+  renderComparadorLista();
+}
+function compLerForm(){
+  const st = compEstado();
+  const qa = $('comp-q-arroz'), qg = $('comp-q-gasolina'), qo = $('comp-q-ovos'), ql = $('comp-q-leite'), rf = $('comp-ref');
+  if(qa) st.q.arroz = numOu(qa.value, 0);
+  if(qg) st.q.gasolina = numOu(qg.value, 0);
+  if(qo) st.q.ovos = numOu(qo.value, 0);
+  if(ql) st.q.leite = numOu(ql.value, 0);
+  if(rf) st.ref = rf.value;
+  compSalvar(st);
+  renderComparadorLista();
+}
+function renderComparadorLista(){
+  const box = $('comp-lista');
+  if(!box) return;
+  const ch = compChaves();
+  if(!ch){ box.innerHTML = ''; return; }
+  const st = compEstado();
+  const rows = compRanking(st, ch);
+  if(!rows.length){ box.innerHTML = ''; return; }
+  const refRow = rows.find(r => r.nome === st.ref) || rows[0];
+  const refPos = rows.indexOf(refRow) + 1;
+  const mx = Math.max.apply(null, rows.map(r => r.total)) || 1;
+  let h = '<div class="meta" style="margin:10px 0">Cesta de ' + esc(VAR.mes || '') + ' · ' + rows.length + ' cidades · mais barata: <b>' + esc(rotuloCidade(rows[0].nome)) + ' ¥' + fmt(rows[0].total) + '</b> · mais cara: <b>' + esc(rotuloCidade(rows[rows.length - 1].nome)) + ' ¥' + fmt(rows[rows.length - 1].total) + '</b><br>' +
+    'Referência: <b>' + esc(rotuloCidade(refRow.nome)) + '</b> está em <b>' + refPos + 'º de ' + rows.length + '</b>, com ¥' + fmt(refRow.total) + '/mês.</div>';
+  rows.forEach((r, i) => {
+    const w = Math.max(2, r.total / mx * 100);
+    const d = r.total - refRow.total;
+    const dp = refRow.total ? (r.total / refRow.total - 1) * 100 : 0;
+    const delta = r.nome === refRow.nome ? '<span class="note">referência</span>'
+      : '<span class="note">' + (d > 0 ? '+¥' : '−¥') + fmt(Math.abs(d)) + ' (' + fmtPct(dp) + ')</span>';
+    h += '<div class="comp-row' + (r.nome === refRow.nome ? ' ref' : '') + '"><span class="nm"><b>' + (i + 1) + 'º</b> ' + esc(rotuloCidade(r.nome)) + (r.faltam ? ' <span class="chip comeco">faltam itens</span>' : '') + '</span>' +
+      '<span class="bar"><i style="width:' + w.toFixed(1) + '%;background:' + (r.nome === refRow.nome ? '#B8860B' : '#F5B301') + '"></i></span>' +
+      '<span class="vl">¥' + fmt(r.total) + '</span>' + delta + '</div>';
+  });
+  box.innerHTML = h;
+  const f = $('comp-fontes');
+  if(f){
+    let fh = '';
+    if(VAR.fonte) fh += '<div class="note">fonte: ' + esc(VAR.fonte) + '</div>';
+    if(VAR.coletado_em) fh += '<div class="note">Coletado pelo Karutaro em ' + esc(VAR.coletado_em) + '.</div>';
+    if(VAR.credito) fh += '<div class="note">' + esc(VAR.credito) + '</div>';
+    f.innerHTML = fh;
+  }
+}
+
 
 carregaColeta().then(() => carregaRelatos());
 carregaSeloOficial();
