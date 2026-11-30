@@ -24,6 +24,18 @@ Idempotente: nunca renumera, nunca toca nos QUEROs existentes, nunca
 duplica estacao coberta. Uma provincia por execucao.
 
 Uso: python3 montador.py [--dry-run] [--base-dir DIR]
+
+Pacote B (2026-11-30, aprovado pelo Fabricio): a cobertura tem
+DOIS niveis — profunda (leitura completa, ou QUERO fundo ativo) e
+leve (passada leve entregue, ou QUERO enfileirado em leve.json).
+Quando a fila PROFUNDA cai abaixo de LIMITE_FILA, o montador
+enfileira a proxima provincia da ordem com estacoes NUNCA lidas
+na fila LEVE (leve.json) — os QUEROs nascem em wants.json como
+sempre, e os numeros vao pra leve.json. Quando nao resta
+provincia nunca lida na ordem E a fila leve esta vazia, ele faz
+a SEGUNDA passada: enfileira em profundos.json os numeros das
+estacoes so-leves da provincia so-leve mais antiga da ordem.
+Idempotente nos dois arquivos de fila.
 """
 import argparse
 import glob
@@ -122,6 +134,117 @@ def profundidade_fila(wants, facts, res_nums):
     ]
 
 
+def carregar_fila(base, nome):
+    """Numeros de uma fila JSON (leve.json/profundos.json): lista
+    simples; tolera arquivo ausente/ilegivel e {"fila": [...]}."""
+    path = os.path.join(base, nome)
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        return []
+    if isinstance(d, dict):
+        d = d.get("fila", [])
+    out = []
+    for n in d if isinstance(d, list) else []:
+        try:
+            n = int(n)
+        except (TypeError, ValueError):
+            continue
+        if n not in out:
+            out.append(n)
+    return out
+
+
+def profundidade_fila_profunda(wants, facts, res_nums, leve_set):
+    """A profundidade que dispara o montador no Pacote B: a fila
+    PROFUNDA = QUEROs de fato ativos sem entrega, FORA os que
+    estao na fila leve (esses sao da passada leve, nao da funda)."""
+    return [n for n in profundidade_fila(wants, facts, res_nums)
+            if n not in leve_set]
+
+
+def passadas_dos_resultados(base):
+    """{numero: passada} lido dos results-<n>.json gravados."""
+    out = {}
+    for p in glob.glob(os.path.join(base, "results-*.json")):
+        m = re.search(r"results-(\d+)\.json$", os.path.basename(p))
+        if not m:
+            continue
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            out[int(m.group(1))] = d.get("passada")
+        except Exception:
+            continue
+    return out
+
+
+def registros_cobertura_niveis(wants, facts, passadas_res, leve_set):
+    """Pacote B: os registros de cobertura separados por nivel.
+    (regs_profundas, regs_leves), cada um no formato de
+    registros_cobertura: (nome_norm, municipio_str).
+      - QUERO ativo na fila leve -> nivel leve; fora dela -> fundo.
+      - Lugar de facts.json: o carimbo 'passada' do proprio item
+        manda; sem carimbo (biblioteca antiga) -> fundo.
+      - results-<n>.json: o carimbo 'passada' da entrega manda,
+        resolvendo a estacao pelo QUERO dono (mesmo inativo)."""
+    por_numero = {w.get("number"): w for w in wants}
+    # Nivel da ENTREGA de cada QUERO (fundo vence leve): um QUERO
+    # ativo so cobre fundo se a entrega dele e funda ou se ele
+    # esta na fila funda sem entrega; QUERO com entrega LEVE
+    # cobre leve, mesmo fora de leve.json (a fila ja pagou).
+    nivel_entrega = {}
+    for p in facts:
+        if not isinstance(p, dict):
+            continue
+        try:
+            n = int(p.get("want_number"))
+        except (TypeError, ValueError):
+            continue
+        if p.get("passada") == "leve":
+            nivel_entrega.setdefault(n, "leve")
+        else:
+            nivel_entrega[n] = "profunda"
+    for numero, passada in passadas_res.items():
+        if passada == "leve":
+            nivel_entrega.setdefault(numero, "leve")
+        else:
+            nivel_entrega[numero] = "profunda"
+    prof, leve = [], []
+    for w in wants:
+        if w.get("kind") == "fato" and w.get("active"):
+            nome, suf = parse_what(w.get("what"))
+            if nome:
+                eh_leve = w.get("number") in leve_set \
+                    or nivel_entrega.get(w.get("number")) == "leve"
+                (leve if eh_leve else prof).append(
+                    (norm_nome(nome), suf))
+    for p in facts:
+        if not isinstance(p, dict):
+            continue
+        try:
+            dono = por_numero.get(int(p.get("want_number")))
+        except (TypeError, ValueError):
+            dono = None
+        suf = ""
+        if dono:
+            _, suf = parse_what(dono.get("what"))
+        reg = (norm_nome(p.get("name")), suf)
+        (leve if p.get("passada") == "leve" else prof).append(reg)
+    for numero, passada in passadas_res.items():
+        dono = por_numero.get(numero)
+        if not dono:
+            continue
+        nome, suf = parse_what(dono.get("what"))
+        if nome:
+            (leve if passada == "leve" else prof).append(
+                (norm_nome(nome), suf))
+    return prof, leve
+
+
 def registros_cobertura(wants, facts):
     """Registros (nome_norm, municipio_str) de tudo que ja cobre estacao:
     lugares de facts.json (municipio via QUERO dono) + QUEROs de fato
@@ -185,62 +308,147 @@ def montar(base, dry_run=False, limite=LIMITE_FILA):
         with open(facts_path, encoding="utf-8") as f:
             facts = json.load(f)
 
+    leve = carregar_fila(base, "leve.json")
+    profundos = carregar_fila(base, "profundos.json")
+    leve_set, prof_set = set(leve), set(profundos)
     res_nums = numeros_resultados(base)
-    fila = profundidade_fila(wants, facts, res_nums)
-    resumo = {"profundidade": len(fila), "provincia": None, "adicionados": 0, "ambiguas": []}
-    print(f"[montador] profundidade da fila: {len(fila)} (limite {limite})")
+    fila = profundidade_fila_profunda(wants, facts, res_nums, leve_set)
+    resumo = {"profundidade": len(fila), "provincia": None,
+              "adicionados": 0, "ambiguas": [], "modo": None,
+              "cobertas_profundas": 0, "cobertas_leves": 0,
+              "nunca_lidas": 0}
+    print(f"[montador] profundidade da fila PROFUNDA: {len(fila)} "
+          f"(limite {limite}; fila leve pendente: {len(leve)})")
     if len(fila) >= limite:
-        print("[montador] fila cheia — nada a montar.")
+        print("[montador] fila profunda cheia — nada a montar.")
         return resumo
 
-    regs = registros_cobertura(wants, facts)
-    cobertas, ambiguas = estacoes_cobertas(cadastro, regs)
+    passadas_res = passadas_dos_resultados(base)
+    regs_prof, regs_leve = registros_cobertura_niveis(
+        wants, facts, passadas_res, leve_set)
+    cobertas_prof, ambiguas = estacoes_cobertas(cadastro, regs_prof)
+    cobertas_leve, _amb_l = estacoes_cobertas(cadastro, regs_leve)
+    cobertas_leve -= cobertas_prof
     resumo["ambiguas"] = ambiguas
+    resumo["cobertas_profundas"] = len(cobertas_prof)
+    resumo["cobertas_leves"] = len(cobertas_leve)
+    resumo["nunca_lidas"] = len(cadastro) - len(cobertas_prof) \
+        - len(cobertas_leve)
+    print(f"[montador] cobertura: {len(cobertas_prof)} profundas + "
+          f"{len(cobertas_leve)} so-leves de {len(cadastro)} "
+          f"({resumo['nunca_lidas']} nunca lidas)")
     if ambiguas:
         print(f"[montador] {len(ambiguas)} estacoes ambiguas (nome bate, municipio sem prova) tratadas como cobertas:")
         for a in ambiguas:
             print(f"  ambigua: {a}")
 
+    # ---- Primeira passada: proxima provincia com estacoes
+    # NUNCA lidas -> QUEROs novos + numeros na fila LEVE.
     proxima = None
     faltam = []
     for pref in ORDEM:
-        faltam = [st for i, st in enumerate(cadastro) if st["pref"] == pref and i not in cobertas]
+        faltam = [st for i, st in enumerate(cadastro)
+                  if st["pref"] == pref and i not in cobertas_prof
+                  and i not in cobertas_leve]
         if faltam:
             proxima = pref
             break
-    if not proxima:
-        print("[montador] todas as provincias da ordem estao cobertas — nada a montar.")
+    if proxima:
+        numero = max((w.get("number") or 0 for w in wants), default=0)
+        novos = []
+        for st in faltam:
+            numero += 1
+            novos.append(
+                {
+                    "number": numero,
+                    "what": f"道の駅 {st['name']} ({st['pref']}{st['loc']})",
+                    "ceiling": None,
+                    "details": ROTEIRO.replace("{url}", st["url"]),
+                    "deadline": None,
+                    "posted_at": agora_jst(),
+                    "active": True,
+                    "kind": "fato",
+                    "note": f"onda-robo-auto · montador · {proxima} · passada leve (Pacote B)",
+                }
+            )
+        resumo["provincia"] = proxima
+        resumo["adicionados"] = len(novos)
+        resumo["modo"] = "leve"
+        print(f"[montador] provincia escolhida (passada LEVE): "
+              f"{proxima} — {len(novos)} QUEROs novos "
+              f"({novos[0]['number']} a {novos[-1]['number']})")
+        if dry_run:
+            print("[montador] dry-run: wants.json e leve.json NAO "
+                  "foram alterados.")
+            for w in novos:
+                print(f"  + {w['number']}: {w['what']}")
+            return resumo
+        wants.extend(novos)
+        with open(wants_path, "w", encoding="utf-8") as f:
+            json.dump(wants, f, ensure_ascii=False, indent=1)
+        leve.extend(w["number"] for w in novos)
+        with open(os.path.join(base, "leve.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(leve, f, ensure_ascii=False)
+        print(f"[montador] wants.json gravado com {len(wants)} "
+              f"QUEROs; leve.json com {len(leve)} numeros.")
         return resumo
 
-    numero = max((w.get("number") or 0 for w in wants), default=0)
-    novos = []
-    for st in faltam:
-        numero += 1
-        novos.append(
-            {
-                "number": numero,
-                "what": f"道の駅 {st['name']} ({st['pref']}{st['loc']})",
-                "ceiling": None,
-                "details": ROTEIRO.replace("{url}", st["url"]),
-                "deadline": None,
-                "posted_at": agora_jst(),
-                "active": True,
-                "kind": "fato",
-                "note": f"onda-robo-auto · montador · {proxima}",
-            }
-        )
-    resumo["provincia"] = proxima
-    resumo["adicionados"] = len(novos)
-    print(f"[montador] provincia escolhida: {proxima} — {len(novos)} QUEROs novos ({novos[0]['number']} a {novos[-1]['number']})")
-    if dry_run:
-        print("[montador] dry-run: wants.json NAO foi alterado.")
-        for w in novos:
-            print(f"  + {w['number']}: {w['what']}")
+    # ---- Segunda passada: nao resta provincia nunca lida na
+    # ordem. So com a fila leve VAZIA: enfileira em profundos.json
+    # os numeros das estacoes so-leves da provincia so-leve mais
+    # antiga da ordem (uma por execucao, idempotente).
+    print("[montador] nenhuma provincia nunca lida resta na ordem.")
+    if leve:
+        print(f"[montador] fila leve ainda tem {len(leve)} "
+              "pendente(s) — segunda passada espera ela esvaziar.")
         return resumo
-    wants.extend(novos)
-    with open(wants_path, "w", encoding="utf-8") as f:
-        json.dump(wants, f, ensure_ascii=False, indent=1)
-    print(f"[montador] wants.json gravado com {len(wants)} QUEROs no total.")
+    por_numero = {w.get("number"): w for w in wants}
+    for pref in ORDEM:
+        idxs = [i for i, st in enumerate(cadastro)
+                if st["pref"] == pref and i in cobertas_leve]
+        if not idxs:
+            continue
+        numeros = []
+        for i in idxs:
+            st = cadastro[i]
+            n_cad = norm_nome(st["name"])
+            for p in facts:
+                if not isinstance(p, dict) \
+                        or p.get("passada") != "leve":
+                    continue
+                try:
+                    dono_num = int(p.get("want_number"))
+                except (TypeError, ValueError):
+                    continue
+                if dono_num in prof_set or dono_num in numeros:
+                    continue
+                dono = por_numero.get(dono_num)
+                _, suf = parse_what(dono.get("what")) if dono \
+                    else (None, "")
+                if _nome_bate(norm_nome(p.get("name")), n_cad) \
+                        and muni_bate(st["loc"], suf) is True:
+                    numeros.append(dono_num)
+        if not numeros:
+            continue
+        resumo["provincia"] = pref
+        resumo["adicionados"] = len(numeros)
+        resumo["modo"] = "profunda"
+        print(f"[montador] segunda passada: {pref} — "
+              f"{len(numeros)} numeros pra fila profunda: {numeros}")
+        if dry_run:
+            print("[montador] dry-run: profundos.json NAO foi "
+                  "alterado.")
+            return resumo
+        profundos.extend(numeros)
+        with open(os.path.join(base, "profundos.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(profundos, f, ensure_ascii=False)
+        print(f"[montador] profundos.json gravado com "
+              f"{len(profundos)} numeros.")
+        return resumo
+    print("[montador] nada a montar: sem provincia nunca lida e "
+          "sem provincia so-leve pendente de segunda passada.")
     return resumo
 
 
