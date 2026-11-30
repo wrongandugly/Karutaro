@@ -21,34 +21,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 - <<'PYEOF'
-          import json, os, urllib.request, urllib.error
-          for model in ("openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct"):
-              payload = {"model": model,
-                         "messages": [{"role": "user", "content": "Responda SOMENTE o JSON {\"ok\": true}"}],
-                         "temperature": 0.1}
-              req = urllib.request.Request(
-                  "https://models.github.ai/inference/chat/completions",
-                  data=json.dumps(payload).encode(), method="POST",
-                  headers={"Content-Type": "application/json",
-                           "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]})
-              try:
-                  with urllib.request.urlopen(req, timeout=60) as r:
-                      body = r.read().decode("utf-8", "replace")
-                      print(model, "HTTP", r.status)
-                      for k, v in sorted(r.headers.items()):
-                          if "ratelimit" in k.lower():
-                              print("  ", k, "=", v)
-                      print("  body[:600]:", body[:600])
-              except urllib.error.HTTPError as e:
-                  print(model, "HTTPError", e.code)
-                  for k, v in sorted(e.headers.items()):
-                      if "ratelimit" in k.lower():
-                          print("  ", k, "=", v)
-                  print("  body[:600]:", e.read().decode("utf-8", "replace")[:600])
-              except Exception as e:
-                  print(model, "ERR", type(e).__name__, str(e)[:300])
-          PYEOF
+          echo "--- curl catalog ---"
+          curl -sS -i --max-time 30 https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/json" | head -30
+          echo "--- curl chat gpt-4o-mini ---"
+          curl -sS -i --max-time 60 -X POST https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"diga oi"}],"temperature":0.1}' | head -40
+          echo "--- curl chat azure legacy ---"
+          curl -sS -i --max-time 60 -X POST https://models.inference.ai.azure.com/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"diga oi"}],"temperature":0.1}' | head -40
       - name: Gabarito SO pelo GitHub Models (EYE_ONLY=ghmodels)
         env:
           EYE_ONLY: ghmodels
