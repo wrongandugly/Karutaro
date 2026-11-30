@@ -1,0 +1,36 @@
+name: karutaro-coleta-varejo
+
+on:
+  schedule:
+    - cron: "35 1 27 * *"
+  push:
+    paths:
+      - coleta-varejo-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-coleta-varejo
+  cancel-in-progress: false
+
+jobs:
+  coleta-varejo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Precos de varejo oficiais (e-Stat)
+        env:
+          ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
+        run: python3 coleta-varejo.py
+      - name: Grava o caderno (sempre)
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.github.io"
+          python3 salva.py "e-stat: precos de varejo" precos-varejo.json coleta-varejo.log coleta-varejo-debug.txt
