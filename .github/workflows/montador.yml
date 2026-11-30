@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          git add wants.json leve.json profundos.json
+          for f in wants.json leve.json profundos.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "sem mudancas — nada a gravar"; exit 0; fi
           git commit -m "montador de ondas - nova provincia enfileirada"
           ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main; then if git push; then ok=1; break; fi; elif python3 resolver_conflito.py; then GIT_EDITOR=true git rebase --continue || git rebase --abort; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "FILA NAO GRAVADA apos 5 tentativas"; exit 1; }
