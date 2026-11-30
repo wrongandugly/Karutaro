@@ -152,7 +152,7 @@ CF_ACCOUNT = "".join(os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").split())
 # Actions, 2026-11-30): so entra modelo com >= 4/5.
 # CLOUDFLARE_MODELS (env) troca a lista — e o que a prova usa
 # pra testar UM modelo por vez.
-CF_MODELS_PADRAO = []
+CF_MODELS_PADRAO = ["@cf/meta/llama-4-scout-17b-16e-instruct"]
 CF_MODELS = [m.strip() for m in os.environ.get(
     "CLOUDFLARE_MODELS", ",".join(CF_MODELS_PADRAO)
     ).split(",") if m.strip()]
