@@ -57,3 +57,33 @@ critério, guarda ou armadilha.
    (O helper de cobertura era: critério coberto = algum lugar
    oficial com answer de verdict != nao_diz E quote não-vazia,
    pra todo id de criteria.)
+
+## Adendo 2026-11-30 (tarde) — 4a religado como proposta aprovada
+
+O Fabricio aprovou a saída antecipada como PROPOSTA 1 da
+auditoria (mudança de comportamento assumida, não encanamento),
+junto do freio de visão (proposta 2) e do aborto barato de cota
+(proposta 3). O caminho que este documento pedia foi seguido:
+PRIMEIRO o contrato do teste parcial foi atualizado com o
+Jarbas, DEPOIS o código religou.
+
+- **Saída antecipada ENTRE LUGARES** (`_criterios_cobertos` +
+  break no loop de candidatos e guarda no stage 2): para de ler
+  candidatos quando TODO critério tem resposta oficial com
+  citação. É entre lugares — diferente da tentativa 4a, que era
+  por página. Contrato parcial intacto: a fixture do grupo
+  "parcial" agora tem 2 critérios e a 1ª página responde só 1
+  (cobertura incompleta → a caça segue → a morte da 2ª página
+  continua escapando e gerando o parcial de sempre). Teste
+  positivo novo: 1ª página com os 4 critérios → a 2ª nem é
+  buscada e a entrega sai completa, sem marca de parcial.
+- **Freio de visão**: imagens só nos 2 primeiros lugares
+  oficiais da estação, e nunca onde o texto já respondeu ≥3
+  critérios (de 4). Regras da visão intactas.
+- **Aborto de cota** (`EyeQuotaAbort`, code=429): todas as
+  lentes descansando/fora do turno com espera mínima >120s →
+  a estação aborta como eye_error (parcial já salvo) em vez de
+  dormir até 320s; o próximo turno/pista relê. Espera ≤120s
+  continua dormindo. Nas pistas expressas o efeito é só falhar
+  rápido: entrega com eye_error continua "não paga" e o número
+  fica na fila — comportamento estrutural idêntico ao de hoje.
