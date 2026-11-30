@@ -199,19 +199,42 @@
   "answers": [
    {
     "criterion": "criancas",
-    "label": "Pode crianças?",
+    "label": "Permite crianças?",
     "verdict": "nao_diz",
     "quote": ""
    },
    {
     "criterion": "tatuagem",
-    "label": "Pode tatuagem?",
+    "label": "Permite tatuagem?",
     "verdict": "nao_diz",
     "quote": ""
    }
   ],
-  "read_at": "2026-11-28T12:54:27+09:00",
-  "want_number": 2
+  "read_at": "2026-11-30T13:09:49+09:00",
+  "want_number": 2,
+  "criteria": [
+   {
+    "id": "criancas",
+    "label": "Permite crianças?",
+    "ask_jp": "子供は入れますか？",
+    "keywords": [
+     "子供",
+     "入場",
+     "利用"
+    ]
+   },
+   {
+    "id": "tatuagem",
+    "label": "Permite tatuagem?",
+    "ask_jp": "タトゥーは入れられますか？",
+    "keywords": [
+     "タトゥー",
+     "刺青",
+     "入れ墨",
+     "入場"
+    ]
+   }
+  ]
  },
  {
   "name": "星野温泉 トンボの湯",
@@ -369,20 +392,42 @@
   "url": "https://nagano-webtown.net/archives/5927",
   "answers": [
    {
-    "criterion": "child",
+    "criterion": "criancas",
     "label": "Pode crianças?",
-    "verdict": "sim",
-    "quote": "子連れのファミリーに嬉しい施設が多く、小さなお子さんから楽しめるプール付きの温泉や、キッズスペース完備の施設などが揃っています。"
+    "verdict": "nao_diz",
+    "quote": ""
    },
    {
-    "criterion": "tattoo",
+    "criterion": "tatuagem",
     "label": "Pode tatuagem?",
     "verdict": "nao_diz",
     "quote": ""
    }
   ],
-  "read_at": "2026-11-28T13:05:48+09:00",
-  "want_number": 2
+  "read_at": "2026-11-30T13:09:49+09:00",
+  "want_number": 2,
+  "criteria": [
+   {
+    "id": "criancas",
+    "label": "Pode crianças?",
+    "ask_jp": "子供は入れますか？",
+    "keywords": [
+     "子供",
+     "小学生",
+     "幼稚園"
+    ]
+   },
+   {
+    "id": "tatuagem",
+    "label": "Pode tatuagem?",
+    "ask_jp": "タトゥーは入れますか？",
+    "keywords": [
+     "タトゥー",
+     "刺青",
+     "入れ墨"
+    ]
+   }
+  ]
  },
  {
   "name": "白樺湖池の平リゾート 天然温泉 湖天の湯",
@@ -2442,7 +2487,7 @@
  },
  {
   "name": "道の駅よしおか温泉",
-  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=12",
   "answers": [
    {
     "criterion": "onsen",
@@ -2451,10 +2496,10 @@
     "quote": ""
    },
    {
-    "criterion": "car_sleep",
+    "criterion": "sleep",
     "label": "Pode dormir no carro?",
     "verdict": "sim",
-    "quote": "インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン  \n \n \n \n \n インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
    },
    {
     "criterion": "dog",
@@ -2466,30 +2511,32 @@
     "criterion": "status",
     "label": "Está fechado ou em reforma?",
     "verdict": "nao",
-    "quote": "＜営業時間＞8:30～17:00"
+    "quote": "営業時間 \n \n10:00～21:00 ＜レストラン「和」＞ 11:00～20:00"
    }
   ],
-  "read_at": "2026-11-30T00:40:10+09:00",
+  "read_at": "2026-11-30T13:10:09+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
     "id": "onsen",
     "label": "Tem onsen e quanto custa?",
-    "ask_jp": "駅内または隣接施設に温泉や入浴施設はありますか？料金はどのくらいですか？",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
     "keywords": [
      "温泉",
-     "入浴",
+     "浴室",
+     "入浴料",
      "料金"
     ]
    },
    {
-    "id": "car_sleep",
+    "id": "sleep",
     "label": "Pode dormir no carro?",
-    "ask_jp": "車中泊（車内で寝ること）は可能ですか？ルールはありますか？",
+    "ask_jp": "車中泊（車内での宿泊）は可能ですか？規則はありますか？",
     "keywords": [
      "車中泊",
-     "駐車",
-     "ルール"
+     "宿泊",
+     "規則",
+     "禁止"
     ]
    },
    {
@@ -2498,8 +2545,9 @@
     "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
     "keywords": [
      "犬",
-     "同伴",
-     "ドッグラン"
+     "ペット",
+     "ドッグラン",
+     "同伴"
     ]
    },
    {
@@ -2509,12 +2557,13 @@
     "keywords": [
      "休館",
      "改装",
-     "営業"
+     "営業",
+     "閉鎖"
     ]
    }
   ],
-  "want_number": 109,
-  "muni": ""
+  "want_number": 133,
+  "muni": "利根郡みなかみ町"
  },
  {
   "name": "田園プラザ川場ONLINE STORE",
@@ -2755,20 +2804,20 @@
   "want_number": 106
  },
  {
-  "name": "全国キャンプ場地図 | Mapmates",
+  "name": "くるま旅施設",
   "url": "https://syachuhaku.fxtec.info/index.php?%E8%BB%8A%E4%B8%AD%E6%B3%8AFAQ%EF%BC%88%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F%EF%BC%89",
   "answers": [
    {
     "criterion": "onsen",
-    "label": "Tem banho ou onsen? Quanto custa?",
+    "label": "Tem banho/onsen e quanto custa?",
     "verdict": "nao_diz",
     "quote": ""
    },
    {
-    "criterion": "car_sleep",
-    "label": "Há regras sobre dormir no carro (車中泊)?",
-    "verdict": "nao_diz",
-    "quote": ""
+    "criterion": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "verdict": "sim",
+    "quote": "くるま旅施設は、車中泊可能な駐車場です。"
    },
    {
     "criterion": "dog",
@@ -2778,17 +2827,17 @@
    },
    {
     "criterion": "status",
-    "label": "A estação está fechada ou em reforma?",
-    "verdict": "nao_diz",
-    "quote": ""
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "休業中のくるま旅施設がございます。ご利用の前に各施設へお電話等での確認をお願いします。"
    }
   ],
-  "read_at": "2026-11-30T00:36:52+09:00",
+  "read_at": "2026-11-30T13:13:00+09:00",
   "layer": "artigo",
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen? Quanto custa?",
+    "label": "Tem banho/onsen e quanto custa?",
     "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？",
     "keywords": [
      "温泉",
@@ -2798,14 +2847,14 @@
     ]
    },
    {
-    "id": "car_sleep",
-    "label": "Há regras sobre dormir no carro (車中泊)?",
-    "ask_jp": "車中泊（車内で寝ること）に関するルールや禁止事項はありますか？",
+    "id": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "ask_jp": "車中泊（車内で寝ること）は可能ですか？ルールや禁止事項はありますか？",
     "keywords": [
      "車中泊",
      "禁止",
      "ルール",
-     "注意"
+     "宿泊"
     ]
    },
    {
@@ -2821,7 +2870,7 @@
    },
    {
     "id": "status",
-    "label": "A estação está fechada ou em reforma?",
+    "label": "Está fechada ou em reforma?",
     "ask_jp": "現在は営業していますか？休館や改装はありますか？",
     "keywords": [
      "休館",
@@ -2831,7 +2880,8 @@
     ]
    }
   ],
-  "want_number": 106
+  "want_number": 134,
+  "muni": "富岡市"
  },
  {
   "name": "白沢",
@@ -4493,35 +4543,35 @@
   "answers": [
    {
     "criterion": "onsen",
-    "label": "Tem banho ou onsen? Quanto custa?",
+    "label": "Tem banho/onsen e quanto custa?",
     "verdict": "nao_diz",
     "quote": ""
    },
    {
-    "criterion": "car_sleep",
-    "label": "Há regras sobre dormir no carro (車中泊)?",
+    "criterion": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
     "verdict": "sim",
-    "quote": "くるま旅施設は、車中泊可能な駐車場です。キャンプ行為はできません。マナーを守ってご利用ください。"
+    "quote": "くるま旅施設は、車中泊可能な駐車場です。キャンプ行為はできません。"
    },
    {
     "criterion": "dog",
     "label": "Cachorro pode entrar? Tem dog run?",
-    "verdict": "sim",
-    "quote": "ペットOK"
+    "verdict": "nao_diz",
+    "quote": ""
    },
    {
     "criterion": "status",
-    "label": "A estação está fechada ou em reforma?",
+    "label": "Está fechada ou em reforma?",
     "verdict": "nao",
     "quote": "休業中のくるま旅施設がございます。ご利用の前に各施設へお電話等での確認をお願いします。"
    }
   ],
-  "read_at": "2026-11-29T22:05:48+09:00",
-  "layer": "oficial",
+  "read_at": "2026-11-30T13:13:00+09:00",
+  "layer": "fora_do_assunto",
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen? Quanto custa?",
+    "label": "Tem banho/onsen e quanto custa?",
     "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？",
     "keywords": [
      "温泉",
@@ -4531,14 +4581,14 @@
     ]
    },
    {
-    "id": "car_sleep",
-    "label": "Há regras sobre dormir no carro (車中泊)?",
-    "ask_jp": "車中泊（車内で寝ること）に関するルールや禁止事項はありますか？",
+    "id": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "ask_jp": "車中泊（車内で寝ること）は可能ですか？ルールや禁止事項はありますか？",
     "keywords": [
      "車中泊",
      "禁止",
      "ルール",
-     "注意"
+     "宿泊"
     ]
    },
    {
@@ -4554,7 +4604,7 @@
    },
    {
     "id": "status",
-    "label": "A estação está fechada ou em reforma?",
+    "label": "Está fechada ou em reforma?",
     "ask_jp": "現在は営業していますか？休館や改装はありますか？",
     "keywords": [
      "休館",
@@ -4564,7 +4614,8 @@
     ]
    }
   ],
-  "want_number": 106
+  "want_number": 134,
+  "muni": "富岡市"
  },
  {
   "name": "道後温泉",
@@ -8042,5 +8093,2542 @@
   ],
   "want_number": 129,
   "muni": "雨竜郡幌加内町"
+ },
+ {
+  "name": "矢瀬親水公園",
+  "url": "https://www.dan-b.com/park_yazeshinnsui/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": "",
+    "armadilha": "rebaixado"
+   },
+   {
+    "criterion": "sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間\n     常時"
+   }
+  ],
+  "read_at": "2026-11-30T13:10:09+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊（車内での宿泊）は可能ですか？規則はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "規則",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 133,
+  "muni": "利根郡みなかみ町"
+ },
+ {
+  "name": "道の駅月夜野矢瀬親水公園",
+  "url": "https://drive.sapa-highway.com/michinoeki/gunma-tsukiyono-yase-michinoeki/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao",
+    "quote": "※近くに日帰り温泉施設も多数あります"
+   },
+   {
+    "criterion": "sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "休館日は年末年始のみで、基本的に無休で営業しているため"
+   }
+  ],
+  "read_at": "2026-11-30T13:10:09+09:00",
+  "layer": "artigo",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊（車内での宿泊）は可能ですか？規則はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "規則",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 133,
+  "muni": "利根郡みなかみ町"
+ },
+ {
+  "name": "月夜野はーべすと(道の駅月夜野矢瀬親水公園内)",
+  "url": "https://www.enjoy-minakami.jp/spot/8217/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 9:00~17:00（12月~3月は16:30） 休業日 無休（12月~3月は第2第4水曜が定休日）"
+   }
+  ],
+  "read_at": "2026-11-30T13:10:09+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊（車内での宿泊）は可能ですか？規則はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "規則",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 133,
+  "muni": "利根郡みなかみ町"
+ },
+ {
+  "name": "tsukiyono_harvest_",
+  "url": "https://www.instagram.com/tsukiyono_harvest_/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:10:09+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊（車内での宿泊）は可能ですか？規則はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "規則",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Pode levar cachorro? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 133,
+  "muni": "利根郡みなかみ町"
+ },
+ {
+  "name": "みょうぎ",
+  "url": "https://goodones.jp/station/myogi/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho/onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "みょうぎ物産センター：9:00〜17:00（12〜2月16:00まで）／定休日：第3水曜日（3・4・10・11月は無休）（確認日：2026-11-06）"
+   }
+  ],
+  "read_at": "2026-11-30T13:13:00+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho/onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "料金",
+     "入浴"
+    ]
+   },
+   {
+    "id": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "ask_jp": "車中泊（車内で寝ること）は可能ですか？ルールや禁止事項はありますか？",
+    "keywords": [
+     "車中泊",
+     "禁止",
+     "ルール",
+     "宿泊"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "同伴",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 134,
+  "muni": "富岡市"
+ },
+ {
+  "name": "道の駅よしおか温泉",
+  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho/onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "verdict": "sim",
+    "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar? Tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 \n\n10:00～21:00 ＜レストラン「和」＞ 11:00～20:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:13:00+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho/onsen e quanto custa?",
+    "ask_jp": "駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？",
+    "keywords": [
+     "温泉",
+     "浴室",
+     "料金",
+     "入浴"
+    ]
+   },
+   {
+    "id": "sleeping",
+    "label": "Há regras sobre dormir no carro?",
+    "ask_jp": "車中泊（車内で寝ること）は可能ですか？ルールや禁止事項はありますか？",
+    "keywords": [
+     "車中泊",
+     "禁止",
+     "ルール",
+     "宿泊"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar? Tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "同伴",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在は営業していますか？休館や改装はありますか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 134,
+  "muni": "富岡市"
+ },
+ {
+  "name": "道の駅万葉の里 高岡",
+  "url": "https://www.takaoka.or.jp/viewpoint/detail_3121.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao",
+    "quote": "営業時間 9:00～19:00（フードコートは18:30LO）"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "休業日 年中無休"
+   }
+  ],
+  "read_at": "2026-11-30T13:15:26+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールや禁止事項はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、道の駅は休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業状況"
+    ]
+   }
+  ],
+  "want_number": 135,
+  "muni": "多野郡神流町"
+ },
+ {
+  "name": "道の駅よしおか温泉",
+  "url": "https://www.youtube.com/watch?v=ltju41fRP8w",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "sim",
+    "quote": "よしおか温泉さんのRVパークが『smart』だったこと。"
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "よしおか温泉さんのRVパークが『smart』だったこと。"
+   }
+  ],
+  "read_at": "2026-11-30T13:24:54+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入館料",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅よしおか温泉で車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅よしおか温泉は現在休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 139,
+  "muni": "北群馬郡吉岡町"
+ },
+ {
+  "name": "車中泊まとめWiki",
+  "url": "https://syachuhaku.fxtec.info/index.php?%E3%81%BF%E3%82%93%E3%81%AA%E3%81%A7%E3%81%A4%E3%81%8F%E3%82%8B%E3%80%80%E8%BB%8A%E4%B8%AD%E6%B3%8A%E3%83%9E%E3%83%83%E3%83%97",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:15:26+09:00",
+  "layer": "artigo",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールや禁止事項はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、道の駅は休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業状況"
+    ]
+   }
+  ],
+  "want_number": 135,
+  "muni": "多野郡神流町"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://sorabatake.jp/22965/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:15:26+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールや禁止事項はありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、道の駅は休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業状況"
+    ]
+   }
+  ],
+  "want_number": 135,
+  "muni": "多野郡神流町"
+ },
+ {
+  "name": "道の駅「しもにた」",
+  "url": "https://www.michi-no-eki.jp/stations/views/19091",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "sim",
+    "quote": "温泉施設",
+    "armadilha": "corrigido"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 8:30～18:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:18:55+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅しもにたに温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅しもにたで車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅しもにたは現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業時間"
+    ]
+   }
+  ],
+  "want_number": 136,
+  "muni": "甘楽郡下仁田町"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://tabelog.com/gunma/A1005/A100501/10015978/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:18:55+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅しもにたに温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅しもにたで車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅しもにたは現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業時間"
+    ]
+   }
+  ],
+  "want_number": 136,
+  "muni": "甘楽郡下仁田町"
+ },
+ {
+  "name": "富弘美術館",
+  "url": "https://www.instagram.com/tomihiroartmuseum/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:20:36+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅は現在休館中または改装中ですか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 137,
+  "muni": "みどり市"
+ },
+ {
+  "name": "道の駅よしおか温泉",
+  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "sim",
+    "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 10:00～21:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:20:36+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅は現在休館中または改装中ですか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 137,
+  "muni": "みどり市"
+ },
+ {
+  "name": "芦北町立星野富弘美術館",
+  "url": "http://hoshino-museum.com/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "開館時間 9:00～17:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:20:36+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊に関するルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar ou tem área própria?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅は現在休館中または改装中ですか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 137,
+  "muni": "みどり市"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://www.town.nakanojo.gunma.jp/site/mithinoeki-takeyama/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "verdict": "sim",
+    "quote": "ドッグラン",
+    "via": "imagem"
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:22:58+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "道の駅霊山たけやまに温泉施設はありますか？また、入浴料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅霊山たけやまは車中泊を許可していますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅霊山たけやまは現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 138,
+  "muni": "吾妻郡中之条町"
+ },
+ {
+  "name": "道の駅霊山たけやま",
+  "url": "https://www.dan-b.com/sp/shops/photo/2764/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "定休日 無休"
+   }
+  ],
+  "read_at": "2026-11-30T13:22:58+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "道の駅霊山たけやまに温泉施設はありますか？また、入浴料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅霊山たけやまは車中泊を許可していますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅霊山たけやまは現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 138,
+  "muni": "吾妻郡中之条町"
+ },
+ {
+  "name": "四万温泉柏屋旅館",
+  "url": "https://www.kashiwaya.org/blog/?p=6337",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:22:58+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "道の駅霊山たけやまに温泉施設はありますか？また、入浴料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅霊山たけやまは車中泊を許可していますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área para cães?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅霊山たけやまは現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 138,
+  "muni": "吾妻郡中之条町"
+ },
+ {
+  "name": "RVパークsmart 道の駅よしおか温泉",
+  "url": "https://syachuhaku-blog.fxtec.info/post-3604/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "sim",
+    "quote": "くるま旅施設は、車中泊可能な駐車場です。"
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "休業中のくるま旅施設がございます。ご利用の前に各施設へお電話等での確認をお願いします。"
+   }
+  ],
+  "read_at": "2026-11-30T13:24:54+09:00",
+  "layer": "artigo",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem onsen e quanto custa?",
+    "ask_jp": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入館料",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅よしおか温泉で車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "犬の同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅よしおか温泉は現在休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 139,
+  "muni": "北群馬郡吉岡町"
+ },
+ {
+  "name": "道の駅 まえばし赤城",
+  "url": "https://maebashi-akagi.jp/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": "",
+    "armadilha": "numero_fora_da_citacao"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "sim",
+    "quote": "【重要】 芝生エリアおよびドッグランの芝生養生作業実施のお知らせ"
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "499台の駐車場を備え、観光やドライブ、日帰りのおでかけにも立ち寄りやすい、赤城山麓のゲートウェイです。"
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "道の駅よしおか温泉",
+  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "sim",
+    "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 10:00～21:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://www.maebashi-cvb.com/spot/3003",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "道の駅「赤城の恵」",
+  "url": "https://www.dan-b.com/sh_ajisai/page1_1.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "nao_diz",
+    "quote": "",
+    "armadilha": "numero_fora_da_citacao"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "前橋荻窪温泉 あいのやまの湯",
+  "url": "https://oyakotabimap.com/ainoyama/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "sim",
+    "quote": "地下1，200mより湧出する48．3℃の良質の温泉。各浴室に大小２つの内風呂と露天風呂が楽しめます。"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "8月21日（木）よりあいのやまの湯再開オープン致しました。"
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "artigo",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "あいのやまの湯",
+  "url": "https://ainoyamanoyu.jp/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "verdict": "sim",
+    "quote": "大人（中学生以上） 520 円"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "8月21日（木）よりあいのやまの湯再開オープン致しました。"
+   }
+  ],
+  "read_at": "2026-11-30T13:27:58+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen e quanto custa?",
+    "ask_jp": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴料",
+     "あいのやまの湯"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅での車中泊は可能ですか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "現在、施設は休業中または改装中ですか？",
+    "keywords": [
+     "休館日",
+     "臨時休業",
+     "改装"
+    ]
+   }
+  ],
+  "want_number": 140,
+  "muni": "前橋市"
+ },
+ {
+  "name": "道の駅甘楽",
+  "url": "https://www.town.kanra.lg.jp/s-busan/busan/news/01.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "道の駅甘楽　定休日と営業時間のお知らせ"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅 「甘楽」",
+  "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "現在記事を制作中です。"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅「甘楽」",
+  "url": "https://www.michi-no-eki.jp/stations/views/19097",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間 9:00～18:00（施設により異なる）＜休　1/1＞"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅 甘楽",
+  "url": "https://safari.co.jp/spot/michinoeki-kanra/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間\n売店 | 9：00～18：00 \nフードコート | 10：30～16：30 \n食堂 | 11：30～16：00"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅 甘楽「甘楽町物産センター」",
+  "url": "https://satomono.jp/market/10384/17629/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "営業時間\n売店：9:00～18:00\nお食事処：11:30～16:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅 甘楽",
+  "url": "https://www.tabirai.net/localinfo/article/article-36497/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechada ou em reforma?",
+    "verdict": "nao",
+    "quote": "【営業時間】9:00～18:00"
+   }
+  ],
+  "read_at": "2026-11-30T13:33:01+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode pernoitar no carro?",
+    "ask_jp": "道の駅甘楽で車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅甘楽はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechada ou em reforma?",
+    "ask_jp": "道の駅甘楽は現在休業中または改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "臨時休館"
+    ]
+   }
+  ],
+  "want_number": 141,
+  "muni": "甘楽郡甘楽町"
+ },
+ {
+  "name": "道の駅 あぐりーむ昭和",
+  "url": "https://www.gunma-gt.jp/experience/%E9%81%93%E3%81%AE%E9%A7%85-%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao",
+    "quote": "足湯も好評です。"
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao",
+    "quote": "4月～10月 9:00～18:00、11月～3月 9:00～17:00/1月1日～3日、1月第3火曜日"
+   }
+  ],
+  "read_at": "2026-11-30T13:35:08+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅あぐりーむ昭和に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅あぐりーむ昭和での車中泊に関するルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "道の駅あぐりーむ昭和はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅あぐりーむ昭和は現在休業中や改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 142,
+  "muni": "利根郡昭和村"
+ },
+ {
+  "name": "nao_diz",
+  "url": "https://syachuhaku-blog.fxtec.info/post-78028/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-11-30T13:35:08+09:00",
+  "layer": "artigo",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅あぐりーむ昭和に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅あぐりーむ昭和での車中泊に関するルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem dog run?",
+    "ask_jp": "道の駅あぐりーむ昭和はペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅あぐりーむ昭和は現在休業中や改装中ですか？",
+    "keywords": [
+     "休業",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 142,
+  "muni": "利根郡昭和村"
  }
 ]
