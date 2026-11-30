@@ -77,12 +77,21 @@ def _or_livre(modelo):
     return isinstance(modelo, str) and modelo.endswith(":free")
 
 
-# Modelos do OpenRouter aprovados no gabarito (prova em Actions,
-# 2026-11-30): so entra modelo com >= 4/5, e so modelo ":free"
-# (a trava acima filtra qualquer outro, venha de onde vier).
-# OPENROUTER_MODELS (env) troca a lista — e o que a prova usa
-# pra testar UM modelo por vez.
-OR_MODELS_PADRAO = []
+# Modelos do OpenRouter aprovados no gabarito (prova em Actions
+# 2026-11-30, run 46390240155 — resultados em
+# prova-or-resultados.json): so entra modelo com >= 4/5, e so
+# modelo ":free" (a trava acima filtra qualquer outro, venha
+# de onde vier). Placar da prova: nemotron-3-ultra-550b 4/5
+# (ENTROU — o unico erro foi o caso Shibu/crianca, o mesmo que
+# a frota inteira erra hoje); nemotron-3-nano-omni-30b 3/5
+# (fora); gemma-4-31b, gemma-4-26b e nemotron-3.5-lightning
+# SEM NOTA (a prova abortou em 429 do provedor gratis antes de
+# ler — saturacao, nao veredito de qualidade); ernie-5.5-flash
+# parcial 3/4 quando o 429 o derrubou (sem nota final). Quem
+# ficou sem nota pode ser reprovado outro dia; sem >= 4/5
+# medido, nao entra. OPENROUTER_MODELS (env) troca a lista —
+# e o que a prova usa pra testar UM modelo por vez.
+OR_MODELS_PADRAO = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
 OR_MODELS = [m.strip() for m in os.environ.get(
     "OPENROUTER_MODELS", ",".join(OR_MODELS_PADRAO)
     ).split(",") if m.strip()]
