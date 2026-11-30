@@ -33,8 +33,9 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.github.io"
-          for f in indice-estat.json coleta-estat.log; do
+          for f in indice-estat.json coleta-estat.log coleta-estat-debug.txt; do
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet || git commit -m "e-stat: selo mensal do CPI"
           ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "ENTREGA NAO GRAVADA apos 4 tentativas"; exit 1; }
+
