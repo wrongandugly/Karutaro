@@ -109,7 +109,8 @@ GHM_MODELS = [m.strip() for m in os.environ.get(
     ).split(",") if m.strip()]
 # EYE_ONLY=<lente> restringe o rodizio a UMA lente (prova de
 # qualidade: o gabarito roda SO pela lente nova). Valores:
-# groq, gemini, openrouter, ghmodels. Vazio = rodizio normal.
+# groq, gemini, openrouter, ghmodels, cloudflare.
+# Vazio = rodizio normal.
 EYE_ONLY = os.environ.get("EYE_ONLY", "").strip().lower()
 # TRAVA DA LENTE GHMODELS (2026-11-30): a lente esta CONSTRUIDA
 # mas FORA do rodizio ate passar no gabarito. A prova em Actions
@@ -124,6 +125,42 @@ EYE_ONLY = os.environ.get("EYE_ONLY", "").strip().lower()
 # nao entra: GHM_ENABLE=1 (ou EYE_ONLY=ghmodels, pra prova)
 # destrava manualmente quando o servico responder de verdade.
 GHM_ENABLE = os.environ.get("GHM_ENABLE", "").strip() not in ("", "0")
+# Nivel 5 (2026-11-30): Cloudflare Workers AI = a QUINTA lente
+# do olho, overflow final depois de Groq -> Gemini ->
+# OpenRouter -> GHModels. Conta PROPRIA do Fabricio no plano
+# gratis (10.000 neurons/dia, zera 00:00 UTC): balde separado
+# de verdade, nao divide teto com nenhuma outra lente. As
+# chaves moram nos Secrets do repo (CLOUDFLARE_API_TOKEN, com
+# permissao Workers AI Read+Edit, e CLOUDFLARE_ACCOUNT_ID);
+# sem elas, a lente simplesmente nao entra no rodizio — mesmo
+# espirito dos outros plugs.
+CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+# Modelos da Cloudflare aprovados no gabarito (prova em
+# Actions, 2026-11-30): so entra modelo com >= 4/5.
+# CLOUDFLARE_MODELS (env) troca a lista — e o que a prova usa
+# pra testar UM modelo por vez.
+CF_MODELS_PADRAO = []
+CF_MODELS = [m.strip() for m in os.environ.get(
+    "CLOUDFLARE_MODELS", ",".join(CF_MODELS_PADRAO)
+    ).split(",") if m.strip()]
+# Orcamento diario interno da lente: a conta gratis tem
+# 10.000 neurons/dia e o custo por chamada varia MUITO com o
+# modelo (tabela oficial de precos, neurons por milhao de
+# tokens de entrada/saida: qwen3-30b-a3b-fp8 ~4,6 mil/30 mil;
+# gemma-4-26b ~9,1 mil/27,3 mil; llama-3.3-70b-fp8-fast
+# ~26,7 mil/204,8 mil; qwen3.8-27b ~40,9 mil/290,9 mil). Uma
+# leitura tipica do olho (~3 mil tokens de entrada, ~500 de
+# saida) custa de ~30 neurons (qwen3-30b) a ~270 (qwen3.8-27b,
+# o pior caso da lista). Teto interno de 35 chamadas/dia: no
+# pior caso ~9,5 mil neurons — encosta no gratis sem
+# estourar; no caso tipico fica muito abaixo. Debitado por
+# TENTATIVA no heartbeat.json (mesmo padrao do OpenRouter);
+# esgotou, levanta _CfLimite e o rodizio segue sem a lente.
+# E se a cota gratis acabar mesmo assim, a API devolve erro —
+# o cloudflare_json reconhece e trata como cota, nao piscada.
+CF_ORCAMENTO_DIA = 35
+_CF_DEAD = set()
 EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
 RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
@@ -1932,6 +1969,132 @@ def ghmodels_json(prompt):
     raise RuntimeError("ghmodels: nenhum modelo da cadeia respondeu")
 
 
+class _CfLimite(Exception):
+    """Orcamento diario da Cloudflare esgotado (ou a cota
+    gratis de neurons do dia acabou): code=429 pro eye_json
+    tratar como cota — a lente descansa/strikeia e o rodizio
+    segue com as outras, igualzinho as demais."""
+    code = 429
+
+
+def _cf_orcamento_consome():
+    """Debita 1 chamada do orcamento do dia (UTC — e o dia que
+    a cota gratis da Cloudflare usa) e grava na hora no
+    heartbeat.json. False = orcamento esgotado, nem tentar.
+    Debita por TENTATIVA: chamada que a API recusou por cota
+    tambem conta no teto dela."""
+    d = _saude_load()
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if d.get("cf_dia") != hoje:
+        d["cf_dia"] = hoje
+        d["cf_usados"] = 0
+    try:
+        usados = int(d.get("cf_usados", 0))
+    except Exception:
+        usados = 0
+    if usados >= CF_ORCAMENTO_DIA:
+        return False
+    d["cf_usados"] = usados + 1
+    _saude_save(d)
+    return True
+
+
+def cloudflare_json(prompt):
+    """Cloudflare Workers AI lens (5a do rodizio, Nivel 5):
+    cadeia de modelos APROVADOS no gabarito (CF_MODELS) no
+    endpoint COMPATIVEL COM OPENAI da conta
+    (/accounts/{id}/ai/v1/chat/completions) — o mesmo formato
+    de pedido/resposta do openrouter_json e do ghmodels_json,
+    por isso a cola e a minima possivel: o parse
+    choices[0].message.content, a limpeza de cercas ``` e a
+    disciplina de erros sao copias das lentes irmaes. O
+    endpoint nativo /ai/run/{modelo} devolveria
+    result.response — formato so dele, cola a mais pra nada.
+    Modelo morto (404/indisponivel) sai de cena no turno; 429
+    tenta o proximo modelo da cadeia; o estouro da cota gratis
+    de neurons chega como erro com "neuron" (ou o codigo 8006)
+    no corpo — vira _CfLimite (cota) em vez de erro comum, pra
+    lente descansar em vez de strikeiar a toa. Resposta ilegivel
+    (JSON quebrado) cai pro proximo modelo. Orcamento interno
+    de CF_ORCAMENTO_DIA chamadas/dia, debitado por tentativa
+    no heartbeat.json. Overflow puro: nunca ponto de falha —
+    qualquer erro sobe pro eye_json, que descansa/strikeia a
+    lente "cloudflare" como faz com as outras."""
+    if not CF_TOKEN or not CF_ACCOUNT:
+        raise RuntimeError(
+            "CLOUDFLARE_API_TOKEN/ACCOUNT_ID missing — lens off")
+    if not CF_MODELS:
+        raise RuntimeError(
+            "cloudflare: nenhum modelo aprovado na lista")
+    url = ("https://api.cloudflare.com/client/v4/accounts/"
+           + CF_ACCOUNT + "/ai/v1/chat/completions")
+    last = None
+    for model in CF_MODELS:
+        if model in _CF_DEAD:
+            continue
+        if not _cf_orcamento_consome():
+            log("eye: cloudflare orcamento diario esgotado "
+                f"({CF_ORCAMENTO_DIA} chamadas) — a lente fica "
+                "fora ate amanha (UTC)")
+            raise _CfLimite("cloudflare: orcamento diario esgotado")
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.1,
+        }
+        req = urllib.request.Request(
+            url, data=json.dumps(payload).encode("utf-8"),
+            method="POST",
+            headers={"Content-Type": "application/json",
+                     "User-Agent": UA,
+                     "Authorization": "Bearer " + CF_TOKEN})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            text = (data["choices"][0]["message"]["content"]
+                    or "").strip()
+            if text.startswith("```"):
+                text = re.sub(r"^```[a-z]*\s*|\s*```$", "",
+                              text).strip()
+            out = json.loads(text)
+            log(f"eye: cloudflare respondeu com {model}")
+            return out
+        except urllib.error.HTTPError as e:
+            code = getattr(e, "code", None)
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                body = ""
+            baixo = body.lower()
+            if "neuron" in baixo or "8006" in body:
+                log(f"eye: cloudflare {model} bateu na cota "
+                    f"gratis ({code}: {body[:120]}) — lente "
+                    "tratada como cota")
+                raise _CfLimite(
+                    "cloudflare: cota gratis do dia esgotada")
+            if code == 404 or ("model" in baixo
+                               and code in (400, 404, 422)):
+                _CF_DEAD.add(model)
+                log(f"eye: modelo cloudflare {model} indisponivel "
+                    f"({code}: {body[:120]}) — tentando o proximo")
+                last = e
+                continue
+            if code == 429:
+                log(f"eye: cloudflare {model} respondeu 429 — "
+                    "tentando o proximo modelo da lente")
+                last = e
+                continue
+            raise
+        except (ValueError, KeyError, IndexError, TypeError) as e:
+            log(f"eye: cloudflare {model} respondeu ilegivel "
+                f"({type(e).__name__}) — tentando o proximo modelo")
+            last = e
+            continue
+    if last is not None:
+        raise last
+    raise RuntimeError("cloudflare: nenhum modelo da cadeia respondeu")
+
+
 def eye_json(prompt):
     """The eye (Fabricio's call, 2026-11-25; rodizio 2026-11-29):
     Groq reads first — as a ROTATION of models, because the free
@@ -1944,6 +2107,9 @@ def eye_json(prompt):
     TRAVADA fora do rodizio (ver GHM_ENABLE: o host respondeu um
     stub "OK" ao token do Actions na prova de 2026-11-30; so
     entra com GHM_ENABLE=1 ou numa prova EYE_ONLY=ghmodels).
+    Cloudflare Workers AI (Nivel 5) e a quinta lente: conta
+    gratis propria do Fabricio (10 mil neurons/dia), overflow
+    final, modelos aprovados no gabarito.
     EYE_ONLY=<lente> restringe o rodizio a uma lente so (prova
     do gabarito por lente). A lens
     that hits its PER-MINUTE free limit rests (65s, then 5 min)
@@ -1968,6 +2134,10 @@ def eye_json(prompt):
     if GHM_KEY and EYE_ONLY in ("", "ghmodels") and \
             (GHM_ENABLE or EYE_ONLY == "ghmodels"):
         providers.append(("ghmodels", ghmodels_json))
+    if CF_TOKEN and CF_ACCOUNT and \
+            EYE_ONLY in ("", "cloudflare") and \
+            (CF_MODELS or EYE_ONLY == "cloudflare"):
+        providers.append(("cloudflare", cloudflare_json))
     if not providers:
         raise RuntimeError(
             "no eye key (GROQ_API_KEY/GEMINI_API_KEY/GITHUB_TOKEN)"
@@ -2068,7 +2238,8 @@ def eye_pace():
     e o rodizio espalha os modelos); Gemini Flash-Lite gratis e
     ~10 chamadas/minuto, entao 7s quando o Gemini serviu por ultimo
     (eram 13s, da era do Flash cheio a ~5/min)."""
-    time.sleep(7 if _EYE_LAST["provider"] in ("gemini", "openrouter")
+    time.sleep(7 if _EYE_LAST["provider"] in ("gemini", "openrouter",
+                                              "cloudflare")
                else 3)
 
 
