@@ -1,0 +1,187 @@
+{
+ "kind": "fato",
+ "want_number": 133,
+ "want_what": "道の駅 月夜野矢瀬親水公園 (群馬県利根郡みなかみ町)",
+ "swept_at": "2026-11-30T14:03:00+09:00",
+ "fits": [],
+ "fits_total": 2,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 3,
+ "rejected": 0,
+ "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/11/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  }
+ ],
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem onsen e quanto custa?"
+  },
+  {
+   "id": "sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Pode levar cachorro? Tem dog run?"
+  },
+  {
+   "id": "status",
+   "label": "Está fechado ou em reforma?"
+  }
+ ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198340, Requested 2165. Please",
+ "armadilha": [
+  {
+   "lugar": "月夜野矢瀬親水公園",
+   "criterio": "onsen",
+   "pergunta": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "月夜野矢瀬親水公園",
+   "url": "https://www.michi-no-eki.jp/stations/views/19088",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Pode levar cachorro? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00"
+    }
+   ],
+   "read_at": "2026-11-30T14:03:00+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19088"
+   ],
+   "endereco": "379-1313 群馬県利根郡みなかみ町月夜野2936"
+  },
+  {
+   "layer": "oficial",
+   "name": "月夜野はーべすと(道の駅月夜野矢瀬親水公園内)",
+   "url": "https://www.enjoy-minakami.jp/spot/8217/",
+   "domain": "www.enjoy-minakami.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem onsen e quanto custa?",
+     "verdict": "nao",
+     "quote": "9:00~17:00（12月~3月は16:30）"
+    },
+    {
+     "criterion": "sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Pode levar cachorro? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "9:00~17:00（12月~3月は16:30）"
+    }
+   ],
+   "read_at": "2026-11-30T14:03:00+09:00",
+   "read_pages": [
+    "https://www.enjoy-minakami.jp/spot/8217/",
+    "https://www.enjoy-minakami.jp/faq/",
+    "https://www.enjoy-minakami.jp/access/"
+   ],
+   "endereco": "群馬県利根郡みなかみ町月夜野2936"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=12",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+    },
+    {
+     "criterion": "dog",
+     "label": "Pode levar cachorro? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "11月の休館日  11日（水）・12日（木） 12月の休館日  9日（水）"
+    }
+   ],
+   "read_at": "2026-11-30T14:03:00+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=12",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "埼玉県秩父郡小鹿野町両神薄2380番地"
+  }
+ ],
+ "answered": 2,
+ "verdict": [
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【月夜野矢瀬親水公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+  "【月夜野はーべすと(道の駅月夜野矢瀬親水公園内)】 Tem onsen e quanto custa: NÃO PODE · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE"
+ ],
+ "eye_errors": {}
+}
