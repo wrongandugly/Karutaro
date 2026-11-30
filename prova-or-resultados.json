@@ -1,0 +1,89 @@
+{
+ "prova": "gabarito por modelo :free do OpenRouter (EYE_ONLY=openrouter, OPENROUTER_MODELS=<modelo>, hunter.py --selftest)",
+ "run_actions": 46390240155,
+ "quando_utc": "2026-11-30T09:24:44Z/09:38:04Z",
+ "nota_consolidacao": "A etapa de gravacao do workflow de prova falhou (git pull --rebase recusou: mudancas nao estagiadas no workspace — selftest.json/shout-log.json reescritos pelas etapas). Este arquivo foi consolidado pelo Jarbas a partir dos LOGS do run (cada etapa imprimiu o selftest e o hunter logou caso a caso). Nenhuma nota foi inventada: modelo cuja prova abortou consta como sem nota.",
+ "resultados": {
+  "nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "passed": 4,
+   "total": 5,
+   "veredito": "APROVADO — entrou em OR_MODELS_PADRAO",
+   "casos": [
+    {
+     "name": "Tonbo no Yu (Hoshino)",
+     "ok": true
+    },
+    {
+     "name": "Monomiyusan FAQ",
+     "ok": true
+    },
+    {
+     "name": "Shibu Onsen day-use",
+     "ok": false,
+     "diff": "crianca: esperado nao_diz, veio sim (o mesmo caso que a frota inteira erra hoje)"
+    },
+    {
+     "name": "Kuni (103)",
+     "ok": true
+    },
+    {
+     "name": "Onoko (104)",
+     "ok": true
+    }
+   ]
+  },
+  "google/gemma-4-31b-it:free": {
+   "passed": null,
+   "total": 5,
+   "veredito": "SEM NOTA — prova abortada",
+   "erro": "HTTP 429 em todas as tentativas (0 respostas); o selftest morre na excecao do olho antes de gravar. Saturacao do provedor gratis, nao veredito de qualidade."
+  },
+  "google/gemma-4-26b-a4b-it:free": {
+   "passed": null,
+   "total": 5,
+   "veredito": "SEM NOTA — prova abortada",
+   "erro": "HTTP 429 em todas as tentativas (0 respostas). Idem."
+  },
+  "baidu/ernie-5.5-flash-preview:free": {
+   "passed": null,
+   "total": 5,
+   "veredito": "SEM NOTA — prova parcial abortada",
+   "erro": "Leu 4 casos (Tonbo OK, Monomiyusan OK, Shibu ERROU crianca, Kuni OK = 3/4 parcial) e o 429 o derrubou antes do Onoko. Sem nota final."
+  },
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "passed": 3,
+   "total": 5,
+   "veredito": "REPROVADO (< 4/5) — fora da lista",
+   "casos": [
+    {
+     "name": "Tonbo no Yu (Hoshino)",
+     "ok": true
+    },
+    {
+     "name": "Monomiyusan FAQ",
+     "ok": true
+    },
+    {
+     "name": "Shibu Onsen day-use",
+     "ok": false,
+     "diff": "crianca: esperado nao_diz, veio sim"
+    },
+    {
+     "name": "Kuni (103)",
+     "ok": false,
+     "diff": "banho: veredito divergente do gabarito"
+    },
+    {
+     "name": "Onoko (104)",
+     "ok": true
+    }
+   ]
+  },
+  "nvidia/nemotron-3.5-lightning:free": {
+   "passed": null,
+   "total": 5,
+   "veredito": "SEM NOTA — prova abortada",
+   "erro": "HTTP 429 (0 respostas). Idem."
+  }
+ }
+}
