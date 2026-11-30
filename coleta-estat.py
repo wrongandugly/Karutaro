@@ -25,6 +25,10 @@
 # 穀類 se 米類 nao existir como classe propria). So entra item cujo NOME
 # exista de verdade na meta; item ausente e registrado no log, nunca
 # inventado. O campo cpi_total_yoy_pct e a forma da linha nao mudam.
+# Guarda: o 総合 recusa |YoY| > 20. Item fora de ±20 so entra com
+# TESTEMUNHA (YoY recalculado dos indices oficiais concorda em ±0,3) —
+# porque item de verdade passa de 20: 米類 leu -29,7% em 2026-10, o
+# valor publicado depois da disparada de 2025.
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -287,7 +291,84 @@ def le_cpi(appid, stats_data_id):
                 % (nome_real, mes_tempo))
         else:
             itens[nome_real] = v
+    log("e-Stat itens lidos: %s"
+        % json.dumps(itens, ensure_ascii=False))
+    # Guarda dos itens: variacao de item PODE passar de 20 de verdade
+    # (o 米類 subiu ~+90% a.a. em 2025 e caiu forte em 2026 — a corrida
+    # de 2026-11-30 leu -29,7% e o numero era o publicado). Entao item
+    # fora da faixa so entra com TESTEMUNHA: o YoY recalculado dos
+    # indices oficiais do mesmo item/mes tem que concordar (±0,3).
+    # Sem testemunha ou com discordancia, a linha e recusada em voz
+    # alta — o veneno que a guarda barra e indice lido como variacao.
+    if hyo_oid:
+        mapa_tab = mclasses.get(hyo_oid, {})
+        idx_cod = next((c for c, n in mapa_tab.items() if n == "指数"),
+                       None)
+        for nome_real, v in list(itens.items()):
+            if abs(v) <= 20:
+                continue
+            ok = False
+            if idx_cod:
+                trecho = ULTIMAS.get("getStatsData")
+                try:
+                    yoy_idx = _yoy_pelos_indices(
+                        appid, stats_data_id, area_oid, area_cod,
+                        item_oid, alvos[nome_real], hyo_oid, idx_cod,
+                        mes_ym)
+                    ok = (yoy_idx is not None
+                          and abs(yoy_idx - v) <= 0.3)
+                    log("e-Stat itens: testemunha de %s — YoY pelos "
+                        "indices = %s; YoY oficial = %s"
+                        % (nome_real, yoy_idx, v))
+                except Exception as e:
+                    log("e-Stat itens: testemunha de %s falhou: %s"
+                        % (nome_real, e))
+                if trecho is not None:
+                    ULTIMAS["getStatsData"] = trecho
+            if not ok:
+                raise ValueError(
+                    "variacao de %s fora da faixa (%s) sem confirmacao "
+                    "pelos indices — nao gravo" % (nome_real, v))
+            log("e-Stat itens: %s = %s%% CONFIRMADO pela testemunha"
+                % (nome_real, v))
     return {"mes": mes_tempo, "cpi_total_yoy_pct": total, "itens": itens}
+
+
+def _yoy_pelos_indices(appid, stats_data_id, area_oid, area_cod,
+                       item_oid, item_cod, tab_oid, idx_cod, mes_ym):
+    """YoY de UM item recalculado dos indices oficiais (classe 指数)."""
+    params = {"lang": "J", "statsDataId": stats_data_id, "limit": 100000,
+              _param(area_oid): area_cod, _param(item_oid): item_cod,
+              _param(tab_oid): idx_cod}
+    d = api("getStatsData", params, appid)
+    stat = d.get("GET_STATS_DATA", {}).get("STATISTICAL_DATA", {})
+    classes = _classes(stat.get("CLASS_INF", {}))
+    nomes = {(oid, cod): nome for oid, mapa in classes.items()
+             for cod, nome in mapa.items()}
+    valores = stat.get("DATA_INF", {}).get("VALUE", [])
+    if isinstance(valores, dict):
+        valores = [valores]
+    por_mes = {}
+    for v in valores:
+        rotulos = set()
+        for k, cod in v.items():
+            if k.startswith("@") and k != "@time":
+                nm = nomes.get((k[1:], cod))
+                if nm:
+                    rotulos.add(nm)
+        if "全国" not in rotulos:
+            continue
+        ym = _ym(nomes.get(("time", v.get("@time", ""))))
+        try:
+            numero = float(v.get("$"))
+        except (TypeError, ValueError):
+            continue
+        if ym:
+            por_mes[ym] = numero
+    ant = (mes_ym[0] - 1, mes_ym[1])
+    if mes_ym not in por_mes or ant not in por_mes:
+        return None
+    return round((por_mes[mes_ym] / por_mes[ant] - 1) * 100, 1)
 
 
 def _grava_debug():
@@ -310,10 +391,7 @@ def main():
         if abs(cpi["cpi_total_yoy_pct"]) > 20:
             raise ValueError("variacao fora da faixa (%s) — nao gravo"
                              % cpi["cpi_total_yoy_pct"])
-        for nome_item, v in cpi.get("itens", {}).items():
-            if abs(v) > 20:
-                raise ValueError("variacao de %s fora da faixa (%s) — "
-                                 "nao gravo" % (nome_item, v))
+        # os itens ja passaram pela guarda com testemunha em le_cpi
     except Exception as e:
         log("e-Stat FALHOU: %s" % e)
         _grava_debug()
