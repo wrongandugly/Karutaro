@@ -404,6 +404,16 @@ def montar():
                 'motivo': 'sem correspondência estrita no registro '
                           '(nome+município)'})
             continue
+        # passada da entrega: o banco marca o campo no item do
+        # facts.json e no topo do results-<n>.json — os lugares dentro
+        # do results NÃO têm o campo, e a dedupe abaixo (nome+url,
+        # leitura mais recente; no empate fica a cópia do results)
+        # pode ficar justamente com a cópia sem o campo. Ler ANTES da
+        # dedupe e também do registro da entrega (res), senão a ficha
+        # leve nasce carimbada 'completa'.
+        passada = 'leve' if (res.get('passada') == 'leve'
+                             or any(p.get('passada') == 'leve'
+                                    for p in places)) else 'completa'
         # dedupe dos lugares: nome+url, fica a leitura mais recente
         ded = {}
         for p in places:
@@ -412,8 +422,6 @@ def montar():
                     (ded[k].get('read_at') or ''):
                 ded[k] = p
         places = list(ded.values())
-        passada = 'leve' if any(p.get('passada') == 'leve'
-                                for p in places) else 'completa'
         entry = estacoes[i]
         merged = _mesclar_respostas(
             places, entry.get('cad_nome') or entry.get('nome'))
