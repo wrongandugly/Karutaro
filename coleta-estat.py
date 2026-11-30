@@ -94,6 +94,11 @@ def acha_tabela_cpi(appid):
     return str(infos[0].get("@id"))
 
 
+def _nome_limpo(n):
+    """Na base 2025 os nomes vem prefixados do codigo ("0001 総合")."""
+    return re.sub(r"^\d+\s+", "", str(n or ""))
+
+
 def _classes(class_inf):
     """{oid: {codigo: nome}} a partir de um CLASS_INF."""
     saida = {}
@@ -104,7 +109,7 @@ def _classes(class_inf):
         classes = obj.get("CLASS", [])
         if isinstance(classes, dict):
             classes = [classes]
-        saida[obj.get("@id")] = {c.get("@code"): c.get("@name", "")
+        saida[obj.get("@id")] = {c.get("@code"): _nome_limpo(c.get("@name", ""))
                                  for c in classes}
     return saida
 
