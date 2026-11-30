@@ -1,0 +1,189 @@
+{
+ "kind": "fato",
+ "want_number": 151,
+ "want_what": "道の駅 尾瀬かたしな (群馬県利根郡片品村)",
+ "swept_at": "2026-12-01T06:42:31+09:00",
+ "fits": [],
+ "fits_total": 2,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 3,
+ "rejected": 0,
+ "notes": [
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199361, Requested 2300. Please tr",
+ "armadilha": [
+  {
+   "lugar": "道の駅 尾瀬かたしな",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "道の駅尾瀬かたしなの展望テラスには 鎌田温泉「尾瀬の湯」の源泉かけ流し",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅 尾瀬かたしな",
+   "url": "https://oze-katashina.info/michinoeki/",
+   "domain": "oze-katashina.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "定休日：毎週金曜日（行楽シーズン及び祝日は営業します）"
+    }
+   ],
+   "read_at": "2026-12-01T06:42:31+09:00",
+   "read_pages": [
+    "https://oze-katashina.info/michinoeki/",
+    "https://oze-katashina.info/michinoeki/access",
+    "https://www.instagram.com/reel/Dfs_vKLOcei/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "RVパーク 道の駅尾瀬かたしな",
+   "url": "https://www.kurumatabi.com/park/rvpark/1172.html",
+   "domain": "www.kurumatabi.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao",
+     "quote": "その他 足湯(9:00～17:00）※冬期間は休業"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "車中泊場所 道の駅尾瀬かたしな　第２駐車場内 (片品村役場庁舎南側）"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "尾瀬の玄関口、片品村の中心地にある道の駅での車中泊をお楽しみください。"
+    }
+   ],
+   "read_at": "2026-12-01T06:42:31+09:00",
+   "read_pages": [
+    "https://www.kurumatabi.com/park/rvpark/1172.html",
+    "https://www.kurumatabi.com/faq/",
+    "https://www.kurumatabi.com/faq/club.html",
+    "https://www.kurumatabi.com/faq/tsuwamono.html"
+   ],
+   "endereco": "〒378-0415　群馬県利根郡片品村鎌田3967-1"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "黒井山グリーンパーク",
+   "url": "https://www.michi-no-eki.jp/stations/views/19562",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "温泉施設"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-01T06:42:31+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19562"
+   ],
+   "endereco": "701-4501 岡山県瀬戸内市邑久町虫明5165-196"
+  }
+ ],
+ "answered": 2,
+ "verdict": [
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅 尾瀬かたしな】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【RVパーク 道の駅尾瀬かたしな】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 5
+}
