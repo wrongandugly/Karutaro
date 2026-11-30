@@ -1640,6 +1640,18 @@ _EYE_REST_UNTIL = {}
 _EYE_STRIKES = {}
 
 
+class EyeQuotaAbort(Exception):
+    """Cota do olho fora de combate NESTE momento (proposta 3 da
+    auditoria de velocidade, aprovada 2026-11-30): TODAS as lentes
+    estao descansando ou fora do turno (3 strikes) e a espera
+    minima passa de 120s. Em vez de queimar o turno dormindo
+    (medido: esperas de ate 320s por chamada), quem le aborta a
+    estacao como eye_error pelo caminho de sempre — a entrega
+    parcial ja salva e o proximo turno/pista rele a estacao.
+    code=429: a mensagem de entrega trata como cota, nao piscada."""
+    code = 429
+
+
 def _is_limit_error(e):
     if getattr(e, "code", None) == 429:
         return True
@@ -1765,10 +1777,31 @@ def eye_json(prompt):
                             "— trying the other lens")
                     break
         if _pass == 0:
+            agora = time.time()
             resting = [t for n, t in _EYE_REST_UNTIL.items()
-                       if n not in _EYE_DOWN and t > time.time()]
+                       if n not in _EYE_DOWN and t > agora]
+            livres = [n for n, _f in providers
+                      if n not in _EYE_DOWN
+                      and _EYE_REST_UNTIL.get(n, 0) <= agora]
+            if not livres:
+                # Proposta 3 (auditoria, aprovada 2026-11-30):
+                # nenhuma lente livre — ou todas descansando, ou
+                # todas fora do turno. Espera de ate 120s ainda se
+                # dorme (a lente volta e a estacao se completa);
+                # alem disso, aborta a estacao como eye_error em
+                # vez de dormir o turno fora.
+                wait = (min(resting) - agora + 2) if resting else None
+                if wait is None or wait > 120:
+                    raise EyeQuotaAbort(
+                        "todas as lentes do olho indisponiveis "
+                        "(espera minima: "
+                        + (f"{int(wait)}s" if wait is not None
+                           else "sem fim — todas fora do turno"))
+                log(f"eye: all lenses resting — waiting {int(wait)}s")
+                time.sleep(wait)
+                continue
             if resting:
-                wait = min(resting) - time.time() + 2
+                wait = min(resting) - agora + 2
                 if wait <= 320:
                     log(f"eye: all lenses resting — waiting {int(wait)}s")
                     time.sleep(wait)
@@ -4114,6 +4147,27 @@ def _parser_divergencias(want, places, base):
                     f"por {n} divergencias nesta entrega")
 
 
+def _criterios_cobertos(places, criteria):
+    """Saida antecipada ENTRE LUGARES (proposta 1 da auditoria,
+    aprovada pelo Fabricio 2026-11-30): True quando TODO criterio
+    do QUERO ja tem, em algum lugar da camada OFICIAL ja lido,
+    resposta com veredito != nao_diz E citacao nao-vazia. So
+    entao a cacada para de ler candidatos — antes disso, morte
+    no meio continua sendo a entrega parcial de sempre."""
+    ids = [c["id"] for c in criteria]
+    if not ids:
+        return False
+    cobertos = set()
+    for p in places:
+        if p.get("layer") != "oficial":
+            continue
+        for a in p.get("answers", []):
+            if a.get("verdict") != "nao_diz" \
+                    and (a.get("quote") or "").strip():
+                cobertos.add(a.get("criterion"))
+    return all(i in cobertos for i in ids)
+
+
 def hunt_fact(want):
     """Fact/place hunt: search official pages, read them with the eye,
     verify every quote, deliver per-place verdicts + the library."""
@@ -4265,6 +4319,8 @@ def hunt_fact(want):
                 "cacada segue pela busca")
 
     places = []
+    quota_abort = False   # proposta 3: a estacao abortou por cota
+    vision_oficiais = 0   # proposta 2: lugares oficiais ja lidos
     eye_pace()  # free-tier pace before the first read
     if len(_NAV_CACHE) > 400:
         _NAV_CACHE.clear()  # teto simples: estourar so perde
@@ -4335,7 +4391,29 @@ def hunt_fact(want):
             if parser_resp:
                 answers = _funde_respostas(answers, parser_resp,
                                            criteria)
-            if page_html and layer == "oficial" and any(
+            # Freio de visao (proposta 2 da auditoria, aprovada
+            # 2026-11-30): a leitura de imagens so roda nos 2
+            # PRIMEIROS lugares oficiais da estacao, e nunca num
+            # lugar cujo texto ja respondeu quase tudo — medido:
+            # 1,46 chamada de visao/estacao pra 0,17 resposta/
+            # estacao. As regras da visao NAO mudam (so camada
+            # oficial, so promove nao_diz, transcreve + coleira).
+            visao_ok = True
+            if layer == "oficial":
+                vision_oficiais += 1
+                _resp = sum(1 for a in answers
+                            if a["verdict"] != "nao_diz")
+                if vision_oficiais > 2:
+                    visao_ok = False
+                    log(f"visao: freio — {vision_oficiais}o lugar "
+                        "oficial da estacao; imagens so nos 2 "
+                        "primeiros")
+                elif _resp >= 3 and _resp >= len(criteria) - 1:
+                    visao_ok = False
+                    log(f"visao: freio — o texto ja respondeu "
+                        f"{_resp} de {len(criteria)} criterios "
+                        "neste lugar")
+            if page_html and layer == "oficial" and visao_ok and any(
                     a["verdict"] == "nao_diz" for a in answers):
                 img_answers = eye_read_image(cand["url"], page_html,
                                              criteria)
@@ -4379,6 +4457,9 @@ def hunt_fact(want):
                         log(f"segunda leitura rendeu {len(ganhou)} "
                             f"resposta(s): {cand['url']}")
                     eye_pace()
+                except EyeQuotaAbort:
+                    raise  # proposta 3: aborto de cota nao e
+                    # "segunda leitura falhou" — sobe pro loop
                 except Exception as e:
                     log(f"segunda leitura falhou {cand['url']}: "
                         f"{type(e).__name__}")
@@ -4405,6 +4486,31 @@ def hunt_fact(want):
                         f"sem o endereco de '{want.get('what')}' "
                         "— fora da camada oficial")
             _grava_parcial()
+            # Saida antecipada ENTRE LUGARES (proposta 1 da
+            # auditoria, aprovada pelo Fabricio 2026-11-30): com
+            # TODOS os criterios respondidos na camada oficial
+            # COM citacao, a entrega esta completa — nao busco
+            # nem leio mais candidatos desta estacao. O contrato
+            # da entrega parcial NAO muda: morte ANTES de
+            # completar continua parcial, e a releitura vem
+            # inteira no proximo turno.
+            if _criterios_cobertos(places, criteria):
+                log("saida antecipada: todos os criterios com "
+                    "resposta oficial citada — paro de ler "
+                    "candidatos desta estacao")
+                break
+        except EyeQuotaAbort as e:
+            # Proposta 3 da auditoria: cota fora de combate —
+            # aborta a ESTACAO, nao so este candidato. A entrega
+            # sai como eye_error com o que ja foi lido (o parcial
+            # incremental ja salvou o caminho) e o proximo
+            # turno/pista rele a estacao inteira.
+            log(f"cota do olho: abortando esta estacao ({e}) — "
+                "o proximo turno tenta de novo")
+            if "eye_error" not in base:
+                base["eye_error"] = _err_detail(e)
+            quota_abort = True
+            break
         except Exception as e:
             log(f"eye read failed {cand['url']}: {type(e).__name__}: {e}")
             if "eye_error" not in base:
@@ -4423,6 +4529,13 @@ def hunt_fact(want):
             if p["name"] not in named:
                 named.append(p["name"])
     for nm in named[:2]:
+        if quota_abort:
+            log("stage2 pulado: a estacao foi abortada por cota")
+            break
+        if _criterios_cobertos(places, criteria):
+            log("saida antecipada (stage2): criterios completos "
+                "— nao busco a pagina oficial dos demais nomes")
+            break
         try:
             hits = web_search(f"{nm} 公式", limit=6)
             for h in hits:
@@ -4454,6 +4567,15 @@ def hunt_fact(want):
                 log(f"stage2: '{nm}' -> official page {h['url']}")
                 eye_pace()
                 break
+        except EyeQuotaAbort as e:
+            # Proposta 3: mesma regra do loop principal — a
+            # estacao aborta, a entrega sai como eye_error.
+            log(f"cota do olho: abortando esta estacao no "
+                f"stage2 ({e})")
+            if "eye_error" not in base:
+                base["eye_error"] = _err_detail(e)
+            quota_abort = True
+            break
         except Exception as e:
             log(f"stage2 failed for '{nm}': {type(e).__name__}")
 
