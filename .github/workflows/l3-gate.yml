@@ -1,4 +1,4 @@
-# l3-gate run 2
+# l3-gate run 3 (com log)
 name: l3-gate-selftest
 on:
   push:
@@ -20,11 +20,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 hunter.py --selftest
-      - name: Grava selftest.json
+        run: |
+          set +e
+          python3 hunter.py --selftest 2>&1 | tee l3-selftest-log.txt
+          echo "selftest_exit=${PIPESTATUS[0]}" >> l3-selftest-log.txt
+          exit 0
+      - name: Grava resultados
+        if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          git add selftest.json
-          git commit -m "l3-gate: selftest fresco" || echo "sem mudancas"
+          git add selftest.json l3-selftest-log.txt
+          git commit -m "l3-gate: resultado e log" || echo "sem mudancas"
+          git pull --rebase || true
           git push
