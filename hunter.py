@@ -2116,7 +2116,192 @@ def _quote_ok(quote, squashed_text):
     return False
 
 
-def _excerpts(text, criteria, budget=11000):
+# Nivel 3 (2026-11-30): recorte por FRASES na primeira leitura.
+# A janela de +-700 caracteres em volta de cada acerto carrega
+# muito vizinho inutil (navegacao, rodape, listas de outras
+# estacoes). A frase e a unidade natural da regra japonesa:
+# quem mantem as frases com palavra do criterio ou preco
+# mantem a evidencia e corta o resto. Teto ~3.500 caracteres.
+# Rede de seguranca: rendeu menos de 600 caracteres, a leitura
+# volta pras janelas de hoje — nenhuma pagina termina com
+# menos evidencia do que tinha. A segunda leitura da duvida
+# NAO usa frases (chama com sentences=False e o orcamento
+# largo de sempre): so a primeira leitura fica mais barata.
+_SENTENCE_WORDS = (
+    # Lista fixa do Nivel 3 + as ancoras da varredura de preco
+    # que o caminho das janelas ja usava (料金表・入浴料・
+    # 入浴料金・利用料金) + o vocabulario de tatuagem dos
+    # criterios de banho (タトゥー・刺青・入れ墨・カバーシール
+    # ja sao keywords dos criterios; ficam aqui por garantia).
+    "車中泊", "温泉", "入浴", "日帰り", "ドッグラン", "犬",
+    "ペット", "RVパーク", "キャンプ", "円", "¥", "営業時間",
+    "定休日", "休館", "閉鎖", "休業", "臨時", "再開", "料金",
+    "無料", "大人", "小人", "料金表", "入浴料", "入浴料金",
+    "利用料金", "タトゥー", "刺青", "入れ墨", "カバーシール",
+    # Acrescimos medidos no harness de comparacao (2026-11-30):
+    # リニューアル = vocabulario central do criterio de status
+    # (irmao de 改装・改修, que os temas ja traziam); 開館時間・
+    # 閉館時間 = a forma que os portais usam no lugar de 営業時間;
+    # 設備・施設 = o titulo das listas de instalacoes, evidencia
+    # primaria de banho/cachorro/estacionamento (施設 ja era
+    # keyword do criterio de banho do plano-modelo michi).
+    "リニューアル", "開館時間", "閉館時間", "設備", "施設",
+)
+_SENTENCE_PRICE = re.compile(
+    r"[0-9０-９][0-9０-９,，]*\s*(?:円|¥|￥)")
+# Faixa de horario (9：00～17：00): nas tabelas dos portais o
+# horario vem sozinho, sem a palavra 営業時間 do lado — e e a
+# evidencia padrao do criterio de status (lugar aberto).
+_SENTENCE_TIME = re.compile(
+    r"(?:[0-9０-９]{1,2}[:：][0-9０-９]{2}\s*[～~−\-]\s*"
+    r"[0-9０-９]{1,2}[:：][0-9０-９]{2}"
+    r"|(?:午前|午後)?[0-9０-９]{1,2}時(?:[0-9０-９]{1,2}分)?"
+    r"\s*[～~−\-]\s*(?:午前|午後)?[0-9０-９]{1,2}時)")
+
+
+def _sentence_excerpts(text, words, cap=3500):
+    """Recorte por frases: divide o texto em frases
+    (。！？ e quebras de linha), fica com as que tem palavra
+    do criterio (a mesma lista `words` das janelas, temas
+    incluidos) ou padrao de preco, sem repetir, na ordem
+    original, ate o teto. Pedaco gigante sem pontuacao
+    (tabela colada, lista corrida) entra como janela curta
+    em volta do acerto, pra nao estourar o teto sozinho."""
+    if not text:
+        return ""
+    keys = [w for w in dict.fromkeys(
+        list(words) + list(_SENTENCE_WORDS)) if w]
+    # Unidades: alem de 。！？ e quebras de linha, linha curta
+    # (<15) sem pontuacao final gruda na seguinte — nas
+    # tabelas dos portais rotulo e valor moram em linhas
+    # separadas (開館時間 / 道の駅 / 9：00～17：00) e a
+    # unidade util e a linha da tabela inteira.
+    units, buf = [], ""
+    for part in re.split(r"(?<=[。！？\n])", text):
+        buf += part
+        s = buf.strip()
+        if len(s) < 15 and not s.endswith(("。", "！", "？")):
+            continue
+        units.append(buf)
+        buf = ""
+    if buf.strip():
+        units.append(buf)
+    # Fase 1: marca as unidades com evidencia (palavra do
+    # criterio ou padrao de preco/horario).
+    flags = []
+    for part in units:
+        s = part.strip()
+        flags.append(len(s) >= 2 and (
+            any(k in s for k in keys)
+            or _SENTENCE_PRICE.search(s) is not None
+            or _SENTENCE_TIME.search(s) is not None))
+    # Fase 1b: o bloco de abertura do texto principal — a
+    # primeira frase de verdade da pagina (40+ caracteres
+    # terminada em 。) e as linhas curtas logo antes dela.
+    # E onde a pagina diz o que o lugar E; veredito narrativo
+    # (aberto, tem/não tem) costuma morar ai, sem nenhuma
+    # palavra-chave. Medido no harness: sem isto, a frase de
+    # abertura de paginas narrativas escapava do recorte.
+    for i, part in enumerate(units):
+        s = part.strip()
+        if len(s) >= 40 and s.endswith("。"):
+            flags[i] = True
+            j = i - 1
+            while j >= 0 and i - j <= 2 \
+                    and len(units[j].strip()) < 60:
+                flags[j] = True
+                j -= 1
+            break
+    # Fase 2: completa a linha da tabela — unidade curta sem
+    # pontuacao final colada numa unidade marcada entra junto
+    # (o rotulo 休館日 mora numa linha, o valor 年末年始
+    # noutra; o titulo da tabela mora na linha anterior aos
+    # horarios). Fecha transitivamente, so atraves de
+    # fragmentos curtos (<40): fragmento longo em cadeia
+    # arrastava a tabela inteira e estourava o teto,
+    # medido no harness.
+    changed = True
+    while changed:
+        changed = False
+        for i, f in enumerate(flags):
+            if f:
+                continue
+            s = units[i].strip()
+            if len(s) >= 40 or s.endswith(("。", "！", "？")):
+                continue
+            if (i > 0 and flags[i - 1]) or \
+                    (i + 1 < len(flags) and flags[i + 1]):
+                flags[i] = True
+                changed = True
+    # Fase 2b: a continuacao longa da linha — vizinho DIRETO
+    # de unidade ja marcada entra mesmo com ate 200
+    # caracteres, se for fragmento sem pontuacao final (a
+    # linha da tabela que continua: …定休日 毎週日曜日 /
+    # 年末年始… 住所…). Passo unico, sem cadeia — cadeia
+    # longa saturou o teto, medido no harness.
+    base_flags = list(flags)
+    for i, f in enumerate(base_flags):
+        if not f:
+            continue
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(flags) and not flags[j]:
+                s = units[j].strip()
+                if len(s) < 200 and not s.endswith(
+                        ("。", "！", "？")):
+                    flags[j] = True
+    picked, seen, total = [], set(), 0
+    for idx, part in enumerate(units):
+        if not flags[idx]:
+            continue
+        s = part.strip()
+        if len(s) < 2:
+            continue
+        hits = [k for k in keys if k in s]
+        segs = [s]
+        if len(s) > 600:
+            spans = []
+            for k in hits:
+                start = 0
+                for _ in range(3):
+                    i = s.find(k, start)
+                    if i < 0:
+                        break
+                    spans.append((max(0, i - 250),
+                                  min(len(s), i + len(k) + 250)))
+                    start = i + len(k)
+            for pat in (_SENTENCE_PRICE, _SENTENCE_TIME):
+                m = pat.search(s)
+                if m:
+                    spans.append((max(0, m.start() - 250),
+                                  min(len(s), m.end() + 250)))
+            if spans:
+                spans.sort()
+                merged = [list(spans[0])]
+                for a, b in spans[1:]:
+                    if a <= merged[-1][1]:
+                        merged[-1][1] = max(merged[-1][1], b)
+                    else:
+                        merged.append([a, b])
+                segs = [s[a:b].strip() for a, b in merged]
+        for seg in segs:
+            if len(seg) < 2:
+                continue
+            norm = _squash(seg)
+            if norm in seen:
+                continue
+            seen.add(norm)
+            if total + len(seg) + 1 > cap:
+                continue
+            picked.append(seg)
+            total += len(seg) + 1
+            if total >= cap:
+                break
+        if total >= cap:
+            break
+    return "\n".join(picked)
+
+
+def _excerpts(text, criteria, budget=11000, sentences=True):
     """Ctrl+F reading: instead of the page's first N chars, cut
     windows around the criteria's keywords — the rules live deep
     in long pages (Tonbo no Yu's tattoo rule sits at char 29,690
@@ -2152,6 +2337,13 @@ def _excerpts(text, criteria, budget=11000):
                         words.append(w)
     if not words or not text:
         return text[:6000]
+    # Nivel 3: primeira leitura por frases (ver _sentence_
+    # excerpts). Rendeu pouco (<600), cai pras janelas abaixo.
+    if sentences:
+        sent = _sentence_excerpts(text, words,
+                                  cap=min(3500, budget))
+        if len(sent) >= 600:
+            return sent
     spans = []
     for w in words:
         start = 0
@@ -4086,7 +4278,7 @@ def _rodada_povo(want, places):
                 "\"tempo_real\": \"quanto tempo a visita levou "
                 "('' se nada)\", \"dicas\": [\"dica prática\", "
                 "máx. 3], \"clima\": \"impressão geral, 1 frase\"}\n"
-                f"TEXTO:\n{_excerpts(texto, POVO_CRITERIA)[:9000]}")
+                f"TEXTO:\n{_excerpts(texto, POVO_CRITERIA, sentences=False)[:9000]}")
             r = eye_json(prompt)
             eye_pace()
         except Exception as e:
@@ -4700,7 +4892,7 @@ def hunt_fact(want):
                     name2, answers2 = eye_read_page(
                         cand["url"],
                         _excerpts(full_text, restantes,
-                                  budget=11500),
+                                  budget=11500, sentences=False),
                         restantes)
                     ganhou = [a for a in answers2
                               if a["verdict"] != "nao_diz"]
