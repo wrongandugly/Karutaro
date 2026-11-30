@@ -1,0 +1,226 @@
+{
+ "gerado_em": "2026-11-30",
+ "portais": {
+  "www.kanto-michinoeki.jp": {
+   "criterios": {
+    "onsen": {
+     "enabled": false,
+     "fonte": "pictograma facility5 温泉施設 (presença apenas — preço nunca é do molde)",
+     "tested_n": 7,
+     "agreement": "amostra oficial: 7 estações · molde respondeu em 7 · presenças 2/2 · concorda-nao 0 · compatíveis 4 · olho-erro-legenda 1 · contradições reais 0 · presenças falhas 0",
+     "divergencias_teste": [],
+     "olho_erro_legenda": [
+      {
+       "estacao": "上野",
+       "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+       "tema": "onsen",
+       "olho_quote": "温泉施設",
+       "evidencia": "a citação do olho é texto da legenda do portal, não marca desta estação"
+      }
+     ]
+    },
+    "shachuhaku": {
+     "enabled": false,
+     "fonte": "campo RVパーク explícito (pictograma RV na legenda ou linha RVパーク na tabela) — NÃO existe no portal Kanto hoje (ver levantamento.rv_parque); marca OFF/ausência = silêncio, nunca 'nao'",
+     "tested_n": 7,
+     "agreement": "amostra oficial: 7 estações · molde respondeu em 0 · presenças 0/0 · concorda-nao 0 · compatíveis 0 · olho-erro-legenda 0 · contradições reais 0 · presenças falhas 0",
+     "divergencias_teste": [],
+     "olho_erro_legenda": []
+    }
+   },
+   "enabled": false,
+   "levantamento": {
+    "abrangencia": "singles 0-2 de id_name 1..8 (栃木/群馬/埼玉/千葉/東京/神奈川/山梨/長野) + singles 0,12,20 de 群馬 em detalhe; mapa de províncias via map02.php: 0=茨城(16 estações) 1=栃木(25) 2=群馬(33) 3=埼玉(21) 4=千葉(29) 5=東京(1) 6=神奈川(6) 7=山梨(22) 8=長野(36)",
+    "data": "2026-11-30",
+    "dog": "NENHUM pictograma de cachorro/dog run na legenda e NENHUMA ocorrência de 'ペット' ou 'ドッグラン' nas 22 páginas amostradas. Lacuna confirmada: o molde fica em silêncio no critério pet no Kanto; quem responde é o olho nas outras camadas/páginas.",
+    "horario": "A tabela de informações NÃO tem linha de horário (営業時間 ausente nas 22 páginas; cabeçalhos são só 道の駅名/所在地/電話番号/駐車場/ホームページ/当駅のおすすめ). extrair_ficha devolve info.horario=None — enriquecimento sem invenção.",
+    "legenda_titulos": [
+     "ATM",
+     "ベビーベッド",
+     "レストラン",
+     "軽食・喫茶",
+     "宿泊施設",
+     "温泉施設",
+     "キャンプ場等",
+     "公園",
+     "展望台",
+     "美術館・博物館",
+     "ガソリンスタンド",
+     "EV充電施設",
+     "無線LAN",
+     "シャワー",
+     "体験施設",
+     "観光案内",
+     "身障者用トイレ",
+     "ショップ"
+    ],
+    "paginas_reais_lidas": 22,
+    "rv_parque": "NENHUM pictograma de RVパーク na legenda e NENHUMA ocorrência das expressões 'RV' ou '車中泊' nas 22 páginas amostradas (contagem 0 em todas). O mapa molde->car_sleep existe pronto (pictograma RV ou linha RVパーク na tabela), mas no Kanto de hoje nunca dispara: ausência não é proibição, então o molde cala e o critério segue do olho."
+   },
+   "sistema": "Molde (template) da página da estação em map_single.php: bloco de pictogramas facilityN_on/off.jpg com title, legenda ピクトグラムの説明 na mesma página, e tabela de informações table02 (道の駅名/所在地/電話番号/駐車場/ホームページ). extrair_ficha devolve todas as facilidades + info (enriquecimento, não veredito).",
+   "tested_n": 7,
+   "tested_em": "2026-11-30T15:36:43+09:00",
+   "amostra_anulados": [
+    {
+     "estacao": "小鹿野町 道の駅 両神温泉薬師の湯",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+     "fonte": "facts.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=12",
+     "fonte": "facts.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+     "fonte": "results-134.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=14",
+     "fonte": "results-135.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅しもにた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15",
+     "fonte": "results-136.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16",
+     "fonte": "results-137.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 「霊山たけやま」",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=18",
+     "fonte": "results-138.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
+     "fonte": "results-139.json",
+     "olho": {
+      "onsen": "sim",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+     "fonte": "results-140.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 「甘楽」",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+     "fonte": "results-141.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅あぐりーむ昭和",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
+     "fonte": "results-142.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=4",
+     "fonte": "results-105.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=5",
+     "fonte": "results-106.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 両神温泉薬師の湯",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
+     "fonte": "results-107.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+     "fonte": "results-109.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    }
+   ],
+   "medicao_amostra": {
+    "rotulo": "medido na amostra",
+    "estacoes": 7,
+    "leituras_de_criterio_poupadas": 7,
+    "por_estacao": 1.0,
+    "chamadas_inteiras_do_olho_poupadas": 0
+   }
+  }
+ },
+ "regra": "Critério do molde só é habilitado pelo portão de confiança próprio (teste_molde.py): amostra >= 20 estações já lidas pelo olho na camada oficial, 100% de concordância nos vereditos de PRESENÇA daquele critério e zero contradições reais. Em produção, 2+ divergências molde×olho do mesmo critério numa mesma entrega desligam SÓ aquele critério automaticamente (auto-desconfiança em molde_kanto.desativa_criterio). Preço e fechamento nunca são do molde. Este arquivo é independente do parser_portais.json (portão do parser de ícones, amostra 7/20, segue desligado e intocado).",
+ "versao": 1
+}
