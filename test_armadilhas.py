@@ -35,9 +35,13 @@ for fn in ("_nums", "_criterio_valor", "_violacao_numero",
            "_armadilhas_entrega", "_releitura_idade", "_grava_entrega",
            "_turno_falhou", "_turno_ok", "_saude_load",
            "_suspeita_contradicao", "_segundo_olhar",
-           "_armadilha_contradicao"):
+           "_armadilha_contradicao", "_criterios_cobertos"):
     ok(callable(getattr(H, fn, None)), f"import: {fn} existe")
 ok(isinstance(H._ETAPA, dict), "import: _ETAPA existe")
+ok(isinstance(H.EyeQuotaAbort, type)
+   and issubclass(H.EyeQuotaAbort, Exception)
+   and H.EyeQuotaAbort.code == 429,
+   "import: EyeQuotaAbort existe (excecao, code=429)")
 
 # ---------- (2) numeros ----------
 ok(H._nums("大人７００円") == ["700"], "nums: full-width ７００ -> 700")
@@ -287,22 +291,40 @@ with mock.patch.object(H, "BASE", tmp):
        "entrega: produto sem fits grava (0 fit e entrega honesta)")
 
 # integracao hunt_fact: morte no meio -> parcial; releitura nao pula
+# CONTRATO ATUALIZADO (2026-11-30, proposta 1 aprovada pelo
+# Fabricio): com a saida antecipada ENTRE LUGARES, a cacada para
+# quando TODOS os criterios tem resposta oficial com citacao —
+# e isso e entrega COMPLETA, nao parcial. A fixture antiga tinha
+# 1 criterio so, respondido ja na 1a pagina: com a saida, a
+# cacada pararia na 1a pagina pelo motivo certo e a "morte" da
+# 2a pagina nunca aconteceria — o cenario deixou de simular
+# morte-no-meio. Fixture nova: 2 criterios; a pagina A responde
+# SO o pet (cobertura incompleta -> a cacada SEGUE), e a morte
+# mora na pagina B. O contrato protegido e o mesmo de sempre:
+# interrupcao ANTES de completar escapa e deixa a entrega
+# parcial marcada; a releitura nao pula por frescor.
 tmp2 = Path(tempfile.mkdtemp())
 want999 = {"number": 999, "kind": "fato", "active": True,
            "what": "道の駅 そうべつ情報館ｉ（アイ） (北海道有珠郡壮瞥町)",
            "details": "roteiro de leitura"}
-CRITS = [{"id": "pet", "label": "Cachorro pode entrar?", "ask_jp": "犬は入れますか"}]
+CRITS = [{"id": "pet", "label": "Cachorro pode entrar?", "ask_jp": "犬は入れますか"},
+         {"id": "banho", "label": "Tem banho ou onsen?", "ask_jp": "温泉はありますか"}]
 PAGINA = ("道の駅そうべつ情報館の公式ページです。住所：北海道有珠郡壮瞥町字久保内。"
           "ドッグランがあります。営業時間は9時から17時までです。"
           "地元の野菜や特産品を販売しています。駐車場は広く、トイレは24時間使えます。" * 4)
 estado = {"chamadas": 0}
 def fake_read(url, text, criteria):
     estado["chamadas"] += 1
-    if estado["chamadas"] == 2 and estado.get("matar"):
+    if "b-sobetsu" in url and estado.get("matar"):
         raise KeyboardInterrupt()
-    return ("道の駅そうべつ情報館i（アイ）",
-            [{"criterion": "pet", "label": "Cachorro pode entrar?",
-              "verdict": "sim", "quote": "ドッグランがあります。"}])
+    respostas = [{"criterion": "pet", "label": "Cachorro pode entrar?",
+                  "verdict": "sim", "quote": "ドッグランがあります。"}]
+    if "b-sobetsu" in url:
+        respostas.append(
+            {"criterion": "banho", "label": "Tem banho ou onsen?",
+             "verdict": "sim",
+             "quote": "日帰り温泉に入ることができます。"})
+    return ("道の駅そうべつ情報館i（アイ）", respostas)
 def fake_search2(q):
     return [{"url": "https://a-sobetsu.jp/", "title": "公式"},
             {"url": "https://b-sobetsu.jp/", "title": "公式"}]
@@ -338,6 +360,70 @@ with mock.patch.object(H, "BASE", tmp2), \
     facts = json.loads((tmp2 / "facts.json").read_text(encoding="utf-8"))
     ok(len(facts) == 1 and facts[0].get("muni") == "有珠郡壮瞥町",
        "parcial+biblioteca: 2 URLs da mesma estacao = 1 registro com municipio")
+
+# ---------- saida antecipada (proposta 1, aprovada 2026-11-30) ----------
+# Positivo: a 1a pagina oficial responde os 4 criterios COM
+# citacao -> a 2a pagina nem e BUSCADA, e a entrega sai completa
+# (1 lugar, sem erro, arquivo final sem a marca de parcial).
+# Unidade do helper: artigo nao conta, nao_diz nao conta,
+# resposta sem citacao nao conta.
+_pet4 = [{"criterion": "pet", "label": "Cachorro pode entrar?",
+          "verdict": "sim", "quote": "ドッグランがあります。"}]
+ok(H._criterios_cobertos(
+    [{"layer": "oficial", "answers": _pet4}], CRITS) is False,
+   "cobertura: 1 de 2 criterios nao basta")
+ok(H._criterios_cobertos(
+    [{"layer": "artigo", "answers": _pet4 + [
+        {"criterion": "banho", "label": "Tem banho ou onsen?",
+         "verdict": "sim", "quote": "温泉があります。"}]}], CRITS) is False,
+   "cobertura: camada artigo nao conta")
+ok(H._criterios_cobertos(
+    [{"layer": "oficial", "answers": [
+        {"criterion": "pet", "label": "x", "verdict": "sim", "quote": ""},
+        {"criterion": "banho", "label": "x", "verdict": "sim",
+         "quote": "温泉があります。"}]}], CRITS) is False,
+   "cobertura: resposta sem citacao nao conta")
+tmp2b = Path(tempfile.mkdtemp())
+want998 = {"number": 998, "kind": "fato", "active": True,
+           "what": "道の駅 そうべつ情報館ｉ（アイ） (北海道有珠郡壮瞥町)",
+           "details": "roteiro de leitura"}
+CRITS4 = [dict(c) for c in H._CRITERIOS_MICHI]
+buscadas998 = []
+def fake_fetch998(u):
+    buscadas998.append(u)
+    return PAGINA
+def fake_read998(url, text, criteria):
+    return ("道の駅そうべつ情報館i（アイ）", [
+        {"criterion": "onsen", "label": "Tem banho ou onsen?",
+         "verdict": "sim",
+         "quote": "入浴料金は大人500円です。日帰り温泉に入ることができます。"},
+        {"criterion": "car_sleep", "label": "Pode dormir no carro?",
+         "verdict": "sim", "quote": "駐車場での車中泊が可能です。"},
+        {"criterion": "dog", "label": "Cachorro pode entrar?",
+         "verdict": "sim", "quote": "ドッグランがあります。"},
+        {"criterion": "closed", "label": "Estação está fechada?",
+         "verdict": "nao", "quote": "年中無休で営業しています。"}])
+with mock.patch.object(H, "BASE", tmp2b), \
+     mock.patch.object(H, "FACTS_FILE", tmp2b / "facts.json"), \
+     mock.patch.object(H, "LOG_FILE", tmp2b / "hunter.log"), \
+     mock.patch.object(H, "GROQ_KEY", "x"), \
+     mock.patch.object(H, "_plan_for", lambda w: (["q"], CRITS4)), \
+     mock.patch.object(H, "web_search", fake_search2), \
+     mock.patch.object(H, "fetch", fake_fetch998), \
+     mock.patch.object(H, "eye_read_page", fake_read998), \
+     mock.patch.object(H, "eye_pace", lambda: None), \
+     mock.patch.object(H, "follow_rule_links", lambda u, h, c: ("", [])):
+    res998 = H.hunt_fact(want998)
+    ok(buscadas998 == ["https://a-sobetsu.jp/"],
+       f"saida antecipada: a 2a pagina nunca foi buscada (buscadas={buscadas998})")
+    ok(len(res998.get("places", [])) == 1,
+       "saida antecipada: entrega completa com 1 lugar so")
+    ok(res998.get("answered") == 1 and not res998.get("eye_error"),
+       "saida antecipada: 1 lugar respondido, sem eye_error")
+    H._grava_entrega(want998, res998)
+    final998 = json.loads((tmp2b / "results-998.json").read_text(encoding="utf-8"))
+    ok(not final998.get("parcial") and len(final998["places"]) == 1,
+       "saida antecipada: arquivo final SEM marca de parcial")
 
 # ---------- (6) releitura por idade ----------
 tmp3 = Path(tempfile.mkdtemp())
