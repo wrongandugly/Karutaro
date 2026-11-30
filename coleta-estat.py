@@ -18,6 +18,13 @@
 # strings. A tabela vigente e a de MAIOR ano-base. A variacao ano a ano vem
 # da classe de variacao (表章事項) quando ela existe; senao, e calculada dos
 # indices oficiais do mesmo mes em anos seguidos (nunca chutada).
+#
+# EXPANSAO 2026-11-30 (parte 2 de "os dois"): alem do 総合, a mesma corrida
+# grava o YoY dos grandes grupos de itens da MESMA tabela/classe no campo
+# "itens" da linha do mes (食料, エネルギー e a classe do arroz — 米類, ou
+# 穀類 se 米類 nao existir como classe propria). So entra item cujo NOME
+# exista de verdade na meta; item ausente e registrado no log, nunca
+# inventado. O campo cpi_total_yoy_pct e a forma da linha nao mudam.
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -28,6 +35,9 @@ LOG = "coleta-estat.log"
 CREDITO = ("このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、"
            "サービスの内容は国によって保証されたものではありません。")
 ULTIMAS = {}  # path -> trecho da resposta bruta (depuracao; NUNCA contem a chave)
+# Grupos de itens pedidos, por conceito: (chave de busca, alternativas).
+# A chave gravada em "itens" e o NOME REAL achado na meta.
+ITENS_ALVO = [("食料",), ("エネルギー",), ("米類", "穀類")]
 
 
 def agora():
@@ -162,8 +172,34 @@ def le_cpi(appid, stats_data_id):
     hyo_oid, hyo_cod = acha("前年同月比", pular=(area_oid, "time", item_oid))
     if area_cod is None or item_cod is None:
         raise ValueError("classes 全国/総合 nao achadas na meta da tabela")
+
+    # 1b) os grupos de itens: so os que EXISTEM na classe de itens da meta.
+    mapa_itens = mclasses.get(item_oid, {})
+    ULTIMAS["classe-itens"] = json.dumps(
+        {"oid": item_oid, "nomes": sorted(set(mapa_itens.values()))},
+        ensure_ascii=False)
+    alvos = {}  # nome real -> codigo
+    for grupo in ITENS_ALVO:
+        achou = None
+        for cand in grupo:
+            for c, n in mapa_itens.items():
+                if n == cand:
+                    achou = (cand, c)
+                    break
+            if achou:
+                break
+        if achou:
+            alvos[achou[0]] = achou[1]
+        else:
+            log("e-Stat itens: grupo %s NAO existe na classe de itens "
+                "(nomes com '米'/'穀'/'食'/'エネル': %s)"
+                % ("/".join(grupo),
+                   [n for n in sorted(set(mapa_itens.values()))
+                    if any(k in n for k in ("米", "穀", "食", "エネル"))][:20]))
+    codigos = [item_cod] + [c for c in alvos.values() if c != item_cod]
     params = {"lang": "J", "statsDataId": stats_data_id, "limit": 100000,
-              _param(area_oid): area_cod, _param(item_oid): item_cod}
+              _param(area_oid): area_cod,
+              _param(item_oid): ",".join(codigos)}
     if hyo_oid:
         params[_param(hyo_oid)] = hyo_cod
     d = api("getStatsData", params, appid)
@@ -177,44 +213,90 @@ def le_cpi(appid, stats_data_id):
     linhas = []
     for v in valores:
         rotulos = set()
+        item_nome = None
         for k, cod in v.items():
             if k.startswith("@") and k != "@time":
                 nm = nomes.get((k[1:], cod))
                 if nm:
                     rotulos.add(nm)
+                if k[1:] == item_oid:
+                    item_nome = nm
         tempo = v.get("@time", "")
         try:
             numero = float(v.get("$"))
         except (TypeError, ValueError):
             continue
         linhas.append({"tempo": tempo, "rotulos": rotulos, "valor": numero,
+                       "item": item_nome,
                        "ym": _ym(nomes.get(("time", tempo)))})
     alvo = [l for l in linhas if "総合" in l["rotulos"]
             and "全国" in l["rotulos"]]
     if not alvo:
         raise ValueError("valor do 総合/全国 nao encontrado (%d valores lidos)"
                          % len(linhas))
+
+    def yoy_do_item(nome_item, linhas_item):
+        """YoY do item no MES do 総合 (o mais recente); None se nao der."""
+        linhas_item = [l for l in linhas_item if "全国" in l["rotulos"]]
+        if not linhas_item:
+            return None
+        if hyo_oid:
+            cand = [l for l in linhas_item if l["tempo"] == mes_tempo]
+            return cand[0]["valor"] if cand else None
+        por_mes = {l["ym"]: l for l in linhas_item if l["ym"]}
+        if mes_ym not in por_mes:
+            return None
+        ant = (mes_ym[0] - 1, mes_ym[1])
+        if ant not in por_mes:
+            return None
+        return round((por_mes[mes_ym]["valor"] / por_mes[ant]["valor"] - 1)
+                     * 100, 1)
+
     if hyo_oid:
         # a variacao oficial ja veio filtrada pela classe 表章事項
         alvo.sort(key=lambda l: (l["ym"] or (0, 0), l["tempo"]), reverse=True)
         top = alvo[0]
-        return {"mes": top["tempo"], "cpi_total_yoy_pct": top["valor"]}
-    # tabela so de indices: a variacao ano a ano sai dos indices oficiais
-    # do mesmo mes em anos seguidos (derivacao registrada, nunca chute)
-    por_mes = {}
-    for l in alvo:
-        if l["ym"]:
-            por_mes[l["ym"]] = l
-    if not por_mes:
-        raise ValueError("tempos mensais nao reconhecidos")
-    ult = max(por_mes)
-    ant = (ult[0] - 1, ult[1])
-    if ant not in por_mes:
-        raise ValueError("sem o mesmo mes do ano anterior p/ a variacao")
-    yoy = round((por_mes[ult]["valor"] / por_mes[ant]["valor"] - 1) * 100, 1)
-    log("e-Stat: sem classe de variacao; YoY calculado dos indices oficiais "
-        "%s e %s" % (por_mes[ult]["tempo"], por_mes[ant]["tempo"]))
-    return {"mes": por_mes[ult]["tempo"], "cpi_total_yoy_pct": yoy}
+        mes_tempo, mes_ym = top["tempo"], top["ym"]
+        total = top["valor"]
+    else:
+        # tabela so de indices: a variacao ano a ano sai dos indices
+        # oficiais do mesmo mes em anos seguidos (derivacao registrada,
+        # nunca chute)
+        por_mes = {}
+        for l in alvo:
+            if l["ym"]:
+                por_mes[l["ym"]] = l
+        if not por_mes:
+            raise ValueError("tempos mensais nao reconhecidos")
+        ult = max(por_mes)
+        ant = (ult[0] - 1, ult[1])
+        if ant not in por_mes:
+            raise ValueError("sem o mesmo mes do ano anterior p/ a variacao")
+        mes_tempo, mes_ym = por_mes[ult]["tempo"], ult
+        total = round((por_mes[ult]["valor"] / por_mes[ant]["valor"] - 1)
+                      * 100, 1)
+        log("e-Stat: sem classe de variacao; YoY calculado dos indices "
+            "oficiais %s e %s" % (por_mes[ult]["tempo"],
+                                  por_mes[ant]["tempo"]))
+    itens = {}
+    for nome_real in alvos:
+        v = yoy_do_item(nome_real,
+                        [l for l in linhas if l["item"] == nome_real])
+        if v is None:
+            log("e-Stat itens: %s sem valor no mes %s — fora desta linha"
+                % (nome_real, mes_tempo))
+        else:
+            itens[nome_real] = v
+    return {"mes": mes_tempo, "cpi_total_yoy_pct": total, "itens": itens}
+
+
+def _grava_debug():
+    try:
+        with open("coleta-estat-debug.txt", "w", encoding="utf-8") as f:
+            for pth, trecho in ULTIMAS.items():
+                f.write("=== %s ===\n%s\n" % (pth, trecho))
+    except Exception:
+        pass
 
 
 def main():
@@ -228,33 +310,44 @@ def main():
         if abs(cpi["cpi_total_yoy_pct"]) > 20:
             raise ValueError("variacao fora da faixa (%s) — nao gravo"
                              % cpi["cpi_total_yoy_pct"])
+        for nome_item, v in cpi.get("itens", {}).items():
+            if abs(v) > 20:
+                raise ValueError("variacao de %s fora da faixa (%s) — "
+                                 "nao gravo" % (nome_item, v))
     except Exception as e:
         log("e-Stat FALHOU: %s" % e)
-        try:
-            with open("coleta-estat-debug.txt", "w", encoding="utf-8") as f:
-                for pth, trecho in ULTIMAS.items():
-                    f.write("=== %s ===\n%s\n" % (pth, trecho))
-        except Exception:
-            pass
+        _grava_debug()
         return 1
-    entrada = {"mes": cpi["mes"], "cpi_total_yoy_pct": cpi["cpi_total_yoy_pct"],
-               "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
-               "fonte": "総務省統計局 消費者物価指数（全国・前年同月比） via e-Stat API",
-               "credito": CREDITO, "tabela": tabela}
+    _grava_debug()
     caderno = []
     if os.path.exists(CAD):
         with open(CAD, encoding="utf-8") as f:
             caderno = json.load(f)
-    if any(e.get("mes") == entrada["mes"] for e in caderno):
-        log("mes %s ja registrado; nada a fazer" % entrada["mes"])
+    existente = next((e for e in caderno if e.get("mes") == cpi["mes"]), None)
+    if existente is not None:
+        if cpi.get("itens") and existente.get("itens") != cpi["itens"]:
+            existente["itens"] = cpi["itens"]
+            with open(CAD, "w", encoding="utf-8") as f:
+                json.dump(caderno, f, ensure_ascii=False, indent=1)
+            log("e-Stat: itens do mes %s incorporados: %s"
+                % (cpi["mes"], json.dumps(cpi["itens"], ensure_ascii=False)))
+        else:
+            log("mes %s ja registrado; nada a fazer" % cpi["mes"])
         return 0
+    entrada = {"mes": cpi["mes"], "cpi_total_yoy_pct": cpi["cpi_total_yoy_pct"],
+               "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
+               "fonte": "総務省統計局 消費者物価指数（全国・前年同月比） via e-Stat API",
+               "credito": CREDITO, "tabela": tabela}
+    if cpi.get("itens"):
+        entrada["itens"] = cpi["itens"]
     caderno.append(entrada)
     with open(CAD, "w", encoding="utf-8") as f:
         json.dump(caderno, f, ensure_ascii=False, indent=1)
-    log("e-Stat: CPI %s = %s%% (ano a ano)" % (entrada["mes"], entrada["cpi_total_yoy_pct"]))
+    log("e-Stat: CPI %s = %s%% (ano a ano); itens: %s"
+        % (entrada["mes"], entrada["cpi_total_yoy_pct"],
+           json.dumps(cpi.get("itens", {}), ensure_ascii=False)))
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-
