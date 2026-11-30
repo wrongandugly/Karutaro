@@ -29,6 +29,18 @@
 # TESTEMUNHA (YoY recalculado dos indices oficiais concorda em ±0,3) —
 # porque item de verdade passa de 20: 米類 leu -29,7% em 2026-10, o
 # valor publicado depois da disparada de 2025.
+#
+# EXPANSAO 2026-11-30 (calculadoras da cesta): a linha do mes ganha o
+# campo "historico" — a serie mensal de INDICES (tab=指数, nao a
+# variacao) de 総合/食料/エネルギー/米類 nos ultimos 120 meses, p/ a
+# calculadora de poder de compra. Entradas {mes, total, comida,
+# energia, arroz} em ordem crescente; mes sem uma classe = null
+# naquele campo, nunca chute. A serie mora na linha vigente (a pagina
+# le a ultima linha do caderno) e anda junto quando o mes vira. So os
+# meses que faltam sao buscados (+ o vigente, sempre refrescado);
+# janela ausente/curta = a busca cobre a janela inteira (backfill).
+# Falha do historico NAO derruba o selo: log em voz alta e a serie
+# anterior, se houver, e mantida como esta.
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -371,6 +383,139 @@ def _yoy_pelos_indices(appid, stats_data_id, area_oid, area_cod,
     return round((por_mes[mes_ym] / por_mes[ant] - 1) * 100, 1)
 
 
+# Campos do historico: (campo no JSON, nomes candidatos na classe de
+# itens). O nome gravado e o campo em PT; a classe e achada pelo nome
+# real na meta, como no resto do coletor.
+CAMPOS_HIST = (("total", ("総合",)), ("comida", ("食料",)),
+               ("energia", ("エネルギー",)), ("arroz", ("米類", "穀類")))
+JANELA_HIST = 120
+
+
+def le_historico(appid, stats_data_id, mes_ref, guardado):
+    """Serie mensal de INDICES (tab=指数) dos ultimos JANELA_HIST meses.
+
+    Devolve [{mes, total, comida, energia, arroz}] em ordem crescente;
+    campo sem classe ou sem valor no mes = None (nunca chute). So
+    busca os meses que faltam no guardado (+ sempre o mes vigente,
+    refrescado); janela ausente/curta = backfill da janela inteira.
+    """
+    meta = api("getMetaInfo", {"lang": "J", "statsDataId": stats_data_id},
+               appid)
+    gmi = meta.get("GET_META_INFO", {})
+    mclasses = _classes(gmi.get("METADATA_INF", {}).get("CLASS_INF", {})
+                        or gmi.get("CLASS_INF", {}))
+    area_oid = area_cod = None
+    for oid, mapa in mclasses.items():
+        for c, n in mapa.items():
+            if n == "全国":
+                area_oid, area_cod = oid, c
+    item_oid = None
+    for oid, mapa in mclasses.items():
+        if oid in (area_oid, "time"):
+            continue
+        nomes_cls = set(mapa.values())
+        if "総合" in nomes_cls and "食料" in nomes_cls:
+            item_oid = oid
+            break
+    tab_oid = idx_cod = None
+    for oid, mapa in mclasses.items():
+        if oid in (area_oid, item_oid, "time"):
+            continue
+        if "指数" in mapa.values() and "前年同月比" in mapa.values():
+            tab_oid = oid
+            idx_cod = next(c for c, n in mapa.items() if n == "指数")
+            break
+    if area_cod is None or item_oid is None or idx_cod is None:
+        raise ValueError("historico: classes 全国/itens/指数 nao resolvidas")
+    mapa_itens = mclasses[item_oid]
+    cod_campo = {}  # codigo do item -> campo do historico
+    for campo, cands in CAMPOS_HIST:
+        cod = None
+        for cand in cands:
+            cod = next((c for c, n in mapa_itens.items() if n == cand),
+                       None)
+            if cod:
+                break
+        if cod:
+            cod_campo[cod] = campo
+        else:
+            log("e-Stat historico: campo %s sem classe (%s) — fica null"
+                % (campo, "/".join(cands)))
+    if "total" not in cod_campo.values():
+        raise ValueError("historico: 総合 nao esta na classe de itens")
+    # meses avulsos: codigo YYYY00MMMM (ano civil, sem recorte, ini==fim)
+    # e nome "AAAA年M月" — ano (AAAA000000) e trimestre (ini!=fim) fora.
+    tempos = {}
+    time_oid = None
+    for oid, mapa in mclasses.items():
+        for cod, nome in mapa.items():
+            ym = _ym(nome)
+            if (ym and re.fullmatch(r"\d{4}00\d{2}\d{2}", cod or "")
+                    and cod[6:8] == cod[8:10]):
+                tempos[cod] = ym
+                if cod == mes_ref:
+                    time_oid = oid
+    if mes_ref not in tempos:
+        raise ValueError("historico: mes %s fora da classe de tempo"
+                         % mes_ref)
+    ordenados = sorted(tempos, key=lambda c: tempos[c])
+    corte = ordenados.index(mes_ref)
+    janela = ordenados[max(0, corte - JANELA_HIST + 1):corte + 1]
+    presentes = {e.get("mes"): e for e in guardado
+                 if isinstance(e, dict) and e.get("mes")}
+    faltam = [c for c in janela if c not in presentes]
+    if mes_ref not in faltam:
+        faltam.append(mes_ref)  # o mes vigente e sempre refrescado
+    if faltam:
+        lidos = {}  # codigo do mes -> {campo: valor}
+        for i in range(0, len(faltam), 60):
+            lote = faltam[i:i + 60]
+            params = {"lang": "J", "statsDataId": stats_data_id,
+                      "limit": 100000,
+                      _param(area_oid): area_cod,
+                      _param(item_oid): ",".join(cod_campo),
+                      _param(tab_oid): idx_cod,
+                      _param(time_oid): ",".join(lote)}
+            d = api("getStatsData", params, appid)
+            stat = d.get("GET_STATS_DATA", {}).get("STATISTICAL_DATA", {})
+            valores = stat.get("DATA_INF", {}).get("VALUE", [])
+            if isinstance(valores, dict):
+                valores = [valores]
+            for v in valores:
+                if v.get("@" + tab_oid) != idx_cod:
+                    continue
+                if v.get("@" + area_oid) != area_cod:
+                    continue
+                campo = cod_campo.get(v.get("@" + item_oid))
+                tempo = v.get("@time", "")
+                if campo is None or tempo not in janela:
+                    continue
+                try:
+                    numero = float(v.get("$"))
+                except (TypeError, ValueError):
+                    continue
+                if not (40 <= numero <= 300):
+                    raise ValueError(
+                        "historico: indice fora da faixa (%s em %s = %s)"
+                        % (campo, tempo, numero))
+                lidos.setdefault(tempo, {})[campo] = numero
+        for cod in faltam:
+            campos = lidos.get(cod)
+            if not campos:
+                log("e-Stat historico: mes %s sem nenhum indice lido"
+                    % cod)
+                continue
+            presentes[cod] = {"mes": cod,
+                              "total": campos.get("total"),
+                              "comida": campos.get("comida"),
+                              "energia": campos.get("energia"),
+                              "arroz": campos.get("arroz")}
+    saida = [presentes[c] for c in janela if c in presentes]
+    log("e-Stat historico: %d meses (%s..%s); %d buscados nesta corrida"
+        % (len(saida), janela[0], janela[-1], len(faltam)))
+    return saida
+
+
 def _grava_debug():
     try:
         with open("coleta-estat-debug.txt", "w", encoding="utf-8") as f:
@@ -396,21 +541,52 @@ def main():
         log("e-Stat FALHOU: %s" % e)
         _grava_debug()
         return 1
-    _grava_debug()
     caderno = []
     if os.path.exists(CAD):
         with open(CAD, encoding="utf-8") as f:
             caderno = json.load(f)
+    if not isinstance(caderno, list):
+        caderno = []
+    # historico de indices: falha aqui NAO derruba o selo (a linha do
+    # mes e o que a pagina mostra) — fica registrada em voz alta no
+    # log e o historico anterior, se houver, e mantido como esta.
+    guardado = []
+    for e in caderno:
+        if isinstance(e, dict) and e.get("historico"):
+            guardado = e["historico"]
+    try:
+        historico = le_historico(appid, tabela, cpi["mes"], guardado)
+    except Exception as e:
+        log("e-Stat historico FALHOU: %s" % e)
+        historico = guardado
+    _grava_debug()
+
+    def aplica_historico(linha):
+        # a serie mora so na linha vigente; as demais a perdem
+        for e in caderno:
+            if e is not linha:
+                e.pop("historico", None)
+        if historico:
+            linha["historico"] = historico
+
     existente = next((e for e in caderno if e.get("mes") == cpi["mes"]), None)
     if existente is not None:
+        mudou = False
         if cpi.get("itens") and existente.get("itens") != cpi["itens"]:
             existente["itens"] = cpi["itens"]
-            with open(CAD, "w", encoding="utf-8") as f:
-                json.dump(caderno, f, ensure_ascii=False, indent=1)
+            mudou = True
             log("e-Stat: itens do mes %s incorporados: %s"
                 % (cpi["mes"], json.dumps(cpi["itens"], ensure_ascii=False)))
-        else:
+        if existente.get("historico") != (historico or None):
+            aplica_historico(existente)
+            mudou = True
+            log("e-Stat: historico do mes %s atualizado (%d meses)"
+                % (cpi["mes"], len(historico)))
+        if not mudou:
             log("mes %s ja registrado; nada a fazer" % cpi["mes"])
+            return 0
+        with open(CAD, "w", encoding="utf-8") as f:
+            json.dump(caderno, f, ensure_ascii=False, indent=1)
         return 0
     entrada = {"mes": cpi["mes"], "cpi_total_yoy_pct": cpi["cpi_total_yoy_pct"],
                "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
@@ -419,6 +595,7 @@ def main():
     if cpi.get("itens"):
         entrada["itens"] = cpi["itens"]
     caderno.append(entrada)
+    aplica_historico(entrada)
     with open(CAD, "w", encoding="utf-8") as f:
         json.dump(caderno, f, ensure_ascii=False, indent=1)
     log("e-Stat: CPI %s = %s%% (ano a ano); itens: %s"
@@ -429,3 +606,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
