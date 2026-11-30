@@ -244,6 +244,16 @@ def fetch2(url, ok=None):
 
 _FURTIVO_HOSTS = set()
 
+# Cache de navegacao do PROCESSO (auditoria de velocidade
+# 2026-11-30): as paginas seguidas pelos links de regra/
+# operadora (follow_rule_links) se repetem entre estacoes da
+# mesma provincia — o portal de Gunma aponta pras mesmas
+# operadoras em toda estacao, e o cache por-QUERO baixava a
+# mesma pagina (com escada de resgate e tudo) a cada estacao.
+# Um cache so por processo: o conteudo e o mesmo dentro do
+# turno; a releitura de verdade acontece entre turnos.
+_NAV_CACHE = {}
+
 def fetch_via_wayback(url):
     """The time machine (archive.org Wayback API, free, no key,
     plugged 2026-11-28): when a page is dead or gone, read its
@@ -1819,9 +1829,14 @@ def _tavily_search(query, limit):
 
 
 def web_search(query, limit=10):
-    """Search for the fact hunt — no key needed. DuckDuckGo first;
-    from GitHub's runners DDG answers empty (IP reputation), so
-    Yahoo! Japan is the second engine. Returns [{title, url}]."""
+    """Search for the fact hunt — no key needed. Yahoo! Japan
+    first: from GitHub's runners DDG answers empty (IP
+    reputation) — medido no hunter.log (auditoria 2026-11-30):
+    o DDG html respondeu 0 vezes em 204 tentativas, e cada
+    busca pagava essa pagina morta antes de chegar no Yahoo,
+    que e quem responde de verdade. O DDG continua na fila
+    (lite, depois html) pra quando o Yahoo falhar. Returns
+    [{title, url}]."""
     if TAVILY_KEY:
         try:
             out = _tavily_search(query, limit)
@@ -1831,9 +1846,9 @@ def web_search(query, limit=10):
         except Exception as e:
             log(f"web search failed (tavily): {type(e).__name__}")
     engines = (
-        ("ddg", "https://html.duckduckgo.com/html/?q=", _parse_ddg),
-        ("ddg-lite", "https://lite.duckduckgo.com/lite/?q=", _parse_ddg),
         ("yahoo", "https://search.yahoo.co.jp/search?p=", _parse_yahoo),
+        ("ddg-lite", "https://lite.duckduckgo.com/lite/?q=", _parse_ddg),
+        ("ddg", "https://html.duckduckgo.com/html/?q=", _parse_ddg),
     )
     for name, base, parse in engines:
         try:
@@ -2534,10 +2549,25 @@ def _local_do_want(want):
     return "", loc
 
 
+# A captura para no proximo marcador de endereco: portal
+# regional lista enderecos um atras do outro, e a janela cega
+# de 50 chars engolia o marcador seguinte (o endereco do lugar
+# sumia dentro da captura do vizinho).
+_END_RE = (r"(?:住所|所在地)\s*[:：]?\s*"
+           r"((?:(?!(?:住所|所在地)\s*[:：])[^\n]){4,50})")
+
+
 def _endereco_de(texto):
-    m = re.search(r"(?:住所|所在地)\s*[:：]?\s*([^\n]{4,50})",
-                  texto or "")
+    m = re.search(_END_RE, texto or "")
     return m.group(1).strip() if m else ""
+
+
+def _enderecos_de(texto):
+    """TODOS os enderecos (住所/所在地) do texto, na ordem — o
+    primeiro continua sendo o que _endereco_de devolve pro
+    registro; a lista inteira e pro selo (abaixo)."""
+    return [m.group(1).strip() for m in re.finditer(
+        _END_RE, texto or "")][:12]
 
 
 def _muni_do_endereco(end, pref):
@@ -2552,11 +2582,23 @@ def _muni_do_endereco(end, pref):
 
 def _selo_endereco_ok(want, texto):
     """A camada oficial exige o lugar CERTO tambem no endereco:
-    havendo 住所/所在地 na pagina, o municipio extraido DELE tem
-    que ser o do QUERO (outro municipio — mesmo na mesma
-    provincia — rebaixa); sem endereco extraido, o municipio ou
-    a provincia tem que aparecer no texto lido. False = pagina
-    de outro municipio vestindo o selo."""
+    havendo 住所/所在地 no texto lido, o endereco DO LUGAR tem
+    que estar entre eles (outro municipio — mesmo na mesma
+    provincia — nao veste o selo); sem endereco extraido, o
+    municipio ou a provincia tem que aparecer no texto lido.
+    False = pagina de outro municipio vestindo o selo.
+
+    Correcao da auditoria de velocidade (2026-11-30): o texto
+    lido e pagina + links seguidos (operadoras, vizinhas), e os
+    portais regionais citam VARIOS enderecos — o da estacao e o
+    das vizinhas/operadoras. Julgar so pelo PRIMEIRO endereco
+    rebaixava a camada do portal em 10/10 entregas da onda 3
+    (medido): o primeiro endereco era o de OUTRA estacao, vindo
+    de um link seguido, e os vereditos do portal se perdiam.
+    Agora cada endereco encontrado e julgado com a MESMA regua
+    de antes; basta UM ser o do lugar. Pagina de outro lugar
+    continua rebaixada: os enderecos dela sao todos de la, e o
+    filtro de assunto (nome do lugar) segue de retaguarda."""
     pref, muni = _local_do_want(want)
     if not muni and not pref:
         return True
@@ -2564,14 +2606,20 @@ def _selo_endereco_ok(want, texto):
     # tambem identifica — pagina costuma escrever so a cidade.
     nucleo = re.sub(r"^.+郡", "", muni) if "郡" in muni else muni
     nomes = [n for n in (muni, nucleo) if n]
-    end = _endereco_de(texto)
-    if end:
-        am = _muni_do_endereco(end, pref)
-        if am and muni:
-            return am == muni or muni.endswith(am) \
-                or am.endswith(muni)
-        return bool(any(n in end for n in nomes)
-                    or (pref and pref in end))
+    ends = _enderecos_de(texto)
+    if ends:
+        for end in ends:
+            am = _muni_do_endereco(end, pref)
+            if am and muni:
+                if am == muni or muni.endswith(am) \
+                        or am.endswith(muni):
+                    return True
+                continue  # endereco de outro municipio; o
+                # proximo pode ser o do lugar (portal/links)
+            if any(n in end for n in nomes) \
+                    or (pref and pref in end):
+                return True
+        return False
     texto = texto or ""
     return bool(any(n in texto for n in nomes)
                 or (pref and pref in texto))
@@ -4091,7 +4139,10 @@ def hunt_fact(want):
 
     places = []
     eye_pace()  # free-tier pace before the first read
-    nav_cache = {}
+    if len(_NAV_CACHE) > 400:
+        _NAV_CACHE.clear()  # teto simples: estourar so perde
+        # a deduplicacao, nunca uma leitura
+    nav_cache = _NAV_CACHE
     for cand in officials + articles:
         try:
             page_html = ""
@@ -4439,6 +4490,17 @@ def hunt_fact(want):
 
 def main():
     import hashlib
+    # Limite macio do turno (auditoria de velocidade 2026-11-30):
+    # o workflow mata o processo aos 40 min de job — medido no
+    # run 46351392014: passo da cacada cancelado aos 39,5 min, no
+    # MEIO de uma estacao; a estacao interrompida vira 'parcial'
+    # e e RELIDA INTEIRA no turno seguinte (o olho paga tudo de
+    # novo), e quadro/releitura/saude nem rodam. Parando de abrir
+    # QUERO novo aos 35 min, a estacao da vez termina, o turno
+    # fecha limpo e nada se repaga. So vale pro main() — as pistas
+    # expressas tem teto proprio de poucos QUEROs.
+    proc_start = datetime.now(JST)
+    SOFT_LIMIT_S = 35 * 60
     _h = hashlib.sha256(JINA_KEY.encode()).hexdigest()[:8] if JINA_KEY else "-"
     log(f"jina: chave {'presente' if JINA_KEY else 'AUSENTE'} "
         f"({len(JINA_KEY)} caracteres, impressão digital {_h}, "
@@ -4493,7 +4555,15 @@ def main():
     board_want, board_results = None, None
     fato_tent, fato_fal = 0, 0
     run_start = datetime.now(JST)
+    processados = 0
     for want in active:
+        if processados and (datetime.now(JST) - proc_start
+                            ).total_seconds() > SOFT_LIMIT_S:
+            log(f"turno: limite macio de {SOFT_LIMIT_S // 60} min "
+                f"— paro de abrir QUERO novo e fecho o turno "
+                f"({len(active) - processados} ficam pra proxima)")
+            break
+        processados += 1
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
         _ETAPA["nome"] = f"QUERO Nº {want.get('number')}"
         kind = want.get("kind")
@@ -4551,11 +4621,15 @@ def main():
     # Fila de releitura por idade (armadilha preventiva 6): os
     # fatos mais velhos primeiro, DEPOIS dos QUEROs da fila.
     _ETAPA["nome"] = "releitura por idade"
-    try:
-        _releitura_idade(wants, {w.get("number") for w in active},
-                         shouts)
-    except Exception as e:
-        log(f"releitura por idade falhou: {type(e).__name__}")
+    if (datetime.now(JST) - proc_start).total_seconds() > SOFT_LIMIT_S:
+        log("turno: limite macio — releitura por idade fica pro "
+            "proximo turno")
+    else:
+        try:
+            _releitura_idade(wants, {w.get("number") for w in active},
+                             shouts)
+        except Exception as e:
+            log(f"releitura por idade falhou: {type(e).__name__}")
     _ETAPA["nome"] = "quadro"
     if board_want is None:
         # Nada novo nesta rodada: mantem o quadro anterior.
