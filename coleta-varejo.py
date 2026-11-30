@@ -20,6 +20,14 @@
 # alta (log) e fica fora da linha; os demais itens entram. Nome de item
 # ambiguo = item pulado com os candidatos registrados no debug.
 # A chave ESTAT_APP_ID nunca aparece em log/debug (so vai na URL da API).
+#
+# EXPANSAO 2026-11-30 (comparador de cidades): a entrada do mes ganha o
+# campo "cidades" — os MESMOS 5 itens resolvidos da manchete, no mesmo
+# mes, em TODAS as areas (cidades) da tabela (~95). Estrutura:
+# {nome oficial da area: {nome verbatim do item: preco}}. So entra o
+# preco que a resposta realmente traz: cidade sem um item nao tem
+# aquela chave; preco fora da faixa de sanidade do item e recusado em
+# voz alta e fica fora. A manchete de さいたま市 nao muda em nada.
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -300,21 +308,33 @@ def _coleta(appid, pedido):
                        "unidade": un})
     if not precos:
         raise ValueError("todos os precos recusados/sem valor no mes")
+    cidades, total_areas = _cidades(appid, tabela, mclasses, item_oid,
+                                    area_oid, alvos, mes_tempo)
     entrada = {
         "mes": "%d年%d月" % mes_ym, "mes_codigo": mes_tempo,
         "area": AREA_ALVO, "precos": precos,
         "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
         "fonte": ("総務省統計局 小売物価統計調査（動向編）"
                   "主要品目の都市別小売価格 via e-Stat API"),
-        "credito": CREDITO, "tabela": tabela}
+        "credito": CREDITO, "tabela": tabela,
+        "cidades": cidades}
     caderno = []
     if os.path.exists(CAD):
         with open(CAD, encoding="utf-8") as f:
             caderno = json.load(f)
-    if any(e.get("mes_codigo") == mes_tempo and e.get("area") == AREA_ALVO
-           for e in caderno):
-        log("varejo: mes %s (%s) ja registrado; nada a fazer"
-            % (entrada["mes"], AREA_ALVO))
+    existente = next((e for e in caderno
+                      if e.get("mes_codigo") == mes_tempo
+                      and e.get("area") == AREA_ALVO), None)
+    if existente is not None:
+        if existente.get("cidades") != cidades:
+            existente["cidades"] = cidades
+            with open(CAD, "w", encoding="utf-8") as f:
+                json.dump(caderno, f, ensure_ascii=False, indent=1)
+            log("varejo: cidades do mes %s incorporadas (%d de %d areas)"
+                % (entrada["mes"], len(cidades), total_areas))
+        else:
+            log("varejo: mes %s (%s) ja registrado; nada a fazer"
+                % (entrada["mes"], AREA_ALVO))
         _grava_debug()
         return 0
     caderno.append(entrada)
@@ -325,6 +345,88 @@ def _coleta(appid, pedido):
         % (entrada["mes"], AREA_ALVO,
            json.dumps(precos, ensure_ascii=False)))
     return 0
+
+
+def _cidades(appid, tabela, mclasses, item_oid, area_oid, alvos,
+             mes_tempo):
+    """Os 5 itens da cesta em TODAS as cidades da tabela, no mes dado.
+
+    Devolve ({area: {item: preco}}, total de areas da classe). Pagina
+    com startPosition se a API truncar. So preco presente na resposta
+    entra; fora da faixa de sanidade do item = recusado em voz alta.
+    """
+    area_map = mclasses[area_oid]["itens"]
+    time_oid = None
+    for oid, cls in mclasses.items():
+        if oid in (item_oid, area_oid):
+            continue
+        if any(_ym(n) for n in cls["itens"].values()):
+            time_oid = oid
+            break
+    if time_oid is None:
+        raise ValueError("classe de tempo nao achada p/ as cidades")
+    faixas = {nome: (mn, mx) for nome, cod, un, mn, mx in alvos}
+    base = {"lang": "J", "statsDataId": tabela, "limit": 100000,
+            _param(item_oid): ",".join(a[1] for a in alvos),
+            _param(area_oid): ",".join(area_map.keys()),
+            _param(time_oid): mes_tempo}
+    cidades = {}
+    nomes = None
+    pos = None
+    paginas = 0
+    while True:
+        params = dict(base)
+        if pos:
+            params["startPosition"] = pos
+        d = api("getStatsData", params, appid)
+        stat = d.get("GET_STATS_DATA", {}).get("STATISTICAL_DATA", {})
+        if nomes is None:
+            classes = _classes(stat.get("CLASS_INF", {})) or mclasses
+            nomes = {}
+            for oid, cls in classes.items():
+                for cod, nome in cls["itens"].items():
+                    nomes[(oid, cod)] = nome
+        valores = stat.get("DATA_INF", {}).get("VALUE", [])
+        if isinstance(valores, dict):
+            valores = [valores]
+        for v in valores:
+            if v.get("@time") != mes_tempo:
+                continue
+            nome_item = nomes.get((item_oid, v.get("@" + item_oid)))
+            nome_area = nomes.get((area_oid, v.get("@" + area_oid)))
+            if nome_item is None or nome_area is None:
+                continue
+            try:
+                numero = float(v.get("$"))
+            except (TypeError, ValueError):
+                continue
+            mn, mx = faixas.get(nome_item, (None, None))
+            if mn is not None and not (mn <= numero <= mx):
+                log("varejo cidades: PRECO RECUSADO %s em %s = %s "
+                    "(faixa %s..%s)" % (nome_item, nome_area, numero,
+                                        mn, mx))
+                continue
+            cidades.setdefault(nome_area, {})[nome_item] = numero
+        paginas += 1
+        prox = stat.get("RESULT_INF", {}).get("NEXT_KEY")
+        if not prox:
+            break
+        pos = prox
+        if paginas > 20:
+            raise ValueError("paginacao das cidades nao termina")
+    por_item = {}
+    for nome, cod, un, mn, mx in alvos:
+        por_item[nome] = sum(1 for c in cidades.values() if nome in c)
+    sem_nada = [n for n in area_map.values() if n not in cidades]
+    ULTIMAS["cidades-resumo"] = json.dumps(
+        {"areas_com_preco": len(cidades), "areas_na_classe": len(area_map),
+         "por_item": por_item, "areas_sem_nenhum": sem_nada},
+        ensure_ascii=False)
+    log("varejo cidades: %d de %d areas com preco no mes %s "
+        "(%d pagina(s)); por item: %s; sem nenhum: %s"
+        % (len(cidades), len(area_map), mes_tempo, paginas,
+           json.dumps(por_item, ensure_ascii=False), sem_nada[:10]))
+    return cidades, len(area_map)
 
 
 def main():
@@ -348,3 +450,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
