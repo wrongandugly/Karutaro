@@ -27,6 +27,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          for f in catalogo.db; do [ -e "$f" ] && git add "$f"; done
-          git commit -m "catalogo: catalogo.db gerado das fichas" || echo "sem mudancas"
-          git push
+          python3 salva.py "catalogo: catalogo.db gerado das fichas" catalogo.db
