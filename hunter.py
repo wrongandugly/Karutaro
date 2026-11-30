@@ -80,6 +80,19 @@ GHM_MODELS = [m.strip() for m in os.environ.get(
 # qualidade: o gabarito roda SO pela lente nova). Valores:
 # groq, gemini, openrouter, ghmodels. Vazio = rodizio normal.
 EYE_ONLY = os.environ.get("EYE_ONLY", "").strip().lower()
+# TRAVA DA LENTE GHMODELS (2026-11-30): a lente esta CONSTRUIDA
+# mas FORA do rodizio ate passar no gabarito. A prova em Actions
+# (runs 46366044118/46366143943/46366284321/46366441673 do
+# workflow temporario de prova) mostrou o host models.github.ai
+# respondendo HTTP 200 text/plain "OK" pra TODAS as rotas
+# (raiz, /catalog/models, POST /inference/chat/completions)
+# ao GITHUB_TOKEN da rodada — um stub, nao a API: sem JSON,
+# sem x-ratelimit-*, e o host legado models.inference.ai.azure
+# .com nem resolve no runner (a api.github.com, controle,
+# respondeu normal no mesmo runner). Sem prova >= 4/5, a lente
+# nao entra: GHM_ENABLE=1 (ou EYE_ONLY=ghmodels, pra prova)
+# destrava manualmente quando o servico responder de verdade.
+GHM_ENABLE = os.environ.get("GHM_ENABLE", "").strip() not in ("", "0")
 EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
 RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
@@ -1798,10 +1811,13 @@ def eye_json(prompt):
     are three separate buckets on the same account, each resting
     and sitting out on its own strikes. Gemini (Flash-Lite chain)
     is the second lens; OpenRouter, when keyed, the third; GitHub
-    Models (Nivel 4), when the run carries a GITHUB_TOKEN, the
-    fourth and last — overflow puro, com descanso/strike proprios
-    no mesmo livro das outras. EYE_ONLY=<lente> restringe o
-    rodizio a uma lente so (prova do gabarito por lente). A lens
+    Models (Nivel 4) seria a quarta e ultima — overflow puro, com
+    descanso/strike proprios no mesmo livro das outras — mas esta
+    TRAVADA fora do rodizio (ver GHM_ENABLE: o host respondeu um
+    stub "OK" ao token do Actions na prova de 2026-11-30; so
+    entra com GHM_ENABLE=1 ou numa prova EYE_ONLY=ghmodels).
+    EYE_ONLY=<lente> restringe o rodizio a uma lente so (prova
+    do gabarito por lente). A lens
     that hits its PER-MINUTE free limit rests (65s, then 5 min)
     and comes back — the others keep working meanwhile. Only a
     lens that hits the limit 3 times sits out the rest of the run.
@@ -1819,7 +1835,8 @@ def eye_json(prompt):
         providers.append(("gemini", gemini_json))
     if OR_KEY and EYE_ONLY in ("", "openrouter"):
         providers.append(("openrouter", openrouter_json))
-    if GHM_KEY and EYE_ONLY in ("", "ghmodels"):
+    if GHM_KEY and EYE_ONLY in ("", "ghmodels") and \
+            (GHM_ENABLE or EYE_ONLY == "ghmodels"):
         providers.append(("ghmodels", ghmodels_json))
     if not providers:
         raise RuntimeError(
