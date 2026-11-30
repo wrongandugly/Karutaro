@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 # coleta-varejo.py — Karutaro: precos de varejo oficiais (e-Stat).
-# Dataset: 小売物価統計調査 (総務省統計局) — preco MEDIO em ienes por
-# item e cidade, mensal. Diferente do CPI (indice): aqui e preco.
+# Dataset: 小売物価統計調査 (総務省統計局, statsCode 00200571) — preco
+# MEDIO em ienes por item e cidade, mensal. Diferente do CPI (indice):
+# aqui e preco de verdade.
+#
+# RECON (provada em 2026-11-30, corrida 46433424088): o catalogo tem 10
+# tabelas; a util e a 0003421913 "主要品目の都市別小売価格" (mensal,
+# atualizada todo mes): tab=価格, cat01=種別(価格), cat02=銘柄 (870
+# itens, nomes verbatim — うるち米(単一原料米,...), ガソリン, ...),
+# area=95 cidades (inclui さいたま市; NAO tem 全国 — e so cidade),
+# time=mensal. A tabela irma 0003449369 e de precos uniformes nacionais
+# (tabaco, NHK) — nao serve p/ cesta.
 #
 # Modos (lidos de coleta-varejo-request.json):
-#   "recon"  — varre o catalogo (getStatsList) e a meta das tabelas
-#              candidatas; grava tudo em coleta-varejo-debug.txt.
-#   "coleta" — extrai os precos da tabela escolhida p/ precos-varejo.json
-#              (so depois da recon provar a forma; ver _coleta).
+#   "recon"  — varre o catalogo e a meta; grava coleta-varejo-debug.txt.
+#   "coleta" — extrai os precos do mes mais recente p/ precos-varejo.json.
 #
-# Nunca inventa preco: desencontro de formato = falha registrada.
+# Nunca inventa preco: item fora da faixa de sanidade e RECUSADO em voz
+# alta (log) e fica fora da linha; os demais itens entram. Nome de item
+# ambiguo = item pulado com os candidatos registrados no debug.
 # A chave ESTAT_APP_ID nunca aparece em log/debug (so vai na URL da API).
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,10 +28,26 @@ BASE = "https://api.e-stat.go.jp/rest/3.0/app/json"
 CAD = "precos-varejo.json"
 LOG = "coleta-varejo.log"
 REQ = "coleta-varejo-request.json"
+TABELA = "0003421913"
+AREA_ALVO = "さいたま市"
 CREDITO = ("このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、"
            "サービスの内容は国によって保証されたものではありません。")
 ULTIMAS = {}
 PALAVRAS = ("米", "卵", "乳", "ガソリン", "全国", "さいたま", "埼玉", "東京")
+# Itens da cesta: (nome exato na classe de itens, unidade da especificacao
+# oficial da pesquisa, faixa de sanidade em ienes). Unidade None = a
+# especificacao nao e afirmada (o nome verbatim carrega o significado).
+ITENS_EXATOS = [
+    ("うるち米(単一原料米,「コシヒカリ」)", "5kg", 1000, 9000),
+    ("うるち米(単一原料米,「コシヒカリ」以外)", "5kg", 1000, 9000),
+    ("ガソリン", "1L", 100, 300),
+]
+# Itens achados por busca no nome (candidatos vao p/ o debug):
+# (trecho obrigatorio, trecho preferido ou None, unidade, min, max)
+ITENS_BUSCA = [
+    ("鶏卵", None, None, 100, 900),
+    ("牛乳", "店頭", None, 100, 600),
+]
 
 
 def agora():
@@ -79,6 +104,17 @@ def _classes(class_inf):
             "itens": {c.get("@code"): _nome_limpo(c.get("@name", ""))
                       for c in classes}}
     return saida
+
+
+def _param(oid):
+    return "cd" + oid[:1].upper() + oid[1:]
+
+
+def _ym(nome_tempo):
+    m = re.match(r"(\d{4})年(\d{1,2})月", str(nome_tempo or ""))
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)))
 
 
 def _grava_debug():
@@ -148,7 +184,147 @@ def recon(appid):
 
 
 def _coleta(appid, pedido):
-    raise ValueError("modo coleta ainda nao implementado — recon primeiro")
+    tabela = str(pedido.get("tabela") or TABELA)
+    meta = api("getMetaInfo", {"lang": "J", "statsDataId": tabela}, appid)
+    gmi = meta.get("GET_META_INFO", {})
+    mclasses = _classes(gmi.get("METADATA_INF", {}).get("CLASS_INF", {})
+                        or gmi.get("CLASS_INF", {}))
+
+    def mapa_de(nome_classe, trecho_nome):
+        for oid, cls in mclasses.items():
+            if oid == "time":
+                continue
+            if nome_classe in (cls["nome"] or "") or \
+                    any(trecho_nome in n for n in cls["itens"].values()):
+                return oid, cls["itens"]
+        return None, {}
+
+    # classe de itens = a que contem ガソリン (nome curto e unico)
+    item_oid = None
+    for oid, cls in mclasses.items():
+        if oid != "time" and "ガソリン" in cls["itens"].values():
+            item_oid = oid
+            break
+    if item_oid is None:
+        raise ValueError("classe de itens (com ガソリン) nao achada na meta")
+    itens_map = mclasses[item_oid]["itens"]
+    area_oid = None
+    for oid, cls in mclasses.items():
+        if oid != "time" and AREA_ALVO in cls["itens"].values():
+            area_oid = oid
+            break
+    if area_oid is None:
+        raise ValueError("classe de area (com %s) nao achada" % AREA_ALVO)
+    area_map = mclasses[area_oid]["itens"]
+    area_cod = next(c for c, n in area_map.items() if n == AREA_ALVO)
+
+    alvos = []  # (nome, codigo, unidade, min, max)
+    for nome, un, mn, mx in ITENS_EXATOS:
+        cod = next((c for c, n in itens_map.items() if n == nome), None)
+        if cod is None:
+            log("varejo: item exato NAO achado na meta: %s" % nome)
+        else:
+            alvos.append((nome, cod, un, mn, mx))
+    for trecho, pref, un, mn, mx in ITENS_BUSCA:
+        cands = [(c, n) for c, n in itens_map.items()
+                 if trecho in n and "調査終了" not in n]
+        ULTIMAS["candidatos:" + trecho] = json.dumps(
+            [n for _, n in cands], ensure_ascii=False)
+        if not cands:
+            log("varejo: nenhum candidato atual p/ %s" % trecho)
+            continue
+        escolha = None
+        if pref:
+            pref_c = [(c, n) for c, n in cands if pref in n]
+            if len(pref_c) == 1:
+                escolha = pref_c[0]
+        if escolha is None and len(cands) == 1:
+            escolha = cands[0]
+        if escolha is None and any(n == trecho for _, n in cands):
+            escolha = next((c, n) for c, n in cands if n == trecho)
+        if escolha is None:
+            log("varejo: %s ambiguo (%d candidatos: %s) — pulado"
+                % (trecho, len(cands), [n for _, n in cands][:6]))
+            continue
+        alvos.append((escolha[1], escolha[0], un, mn, mx))
+    if not alvos:
+        raise ValueError("nenhum item alvo resolvido na meta")
+    log("varejo: itens alvo: %s" % [a[0] for a in alvos])
+
+    params = {"lang": "J", "statsDataId": tabela, "limit": 100000,
+              _param(item_oid): ",".join(a[1] for a in alvos),
+              _param(area_oid): area_cod}
+    d = api("getStatsData", params, appid)
+    stat = d.get("GET_STATS_DATA", {}).get("STATISTICAL_DATA", {})
+    classes = _classes(stat.get("CLASS_INF", {})) or mclasses
+    nomes = {}
+    for oid, cls in classes.items():
+        for cod, nome in cls["itens"].items():
+            nomes[(oid, cod)] = nome
+    valores = stat.get("DATA_INF", {}).get("VALUE", [])
+    if isinstance(valores, dict):
+        valores = [valores]
+    por_item = {}  # nome -> {ym: (tempo, valor)}
+    for v in valores:
+        cod_item = v.get("@" + item_oid)
+        nome_item = nomes.get((item_oid, cod_item))
+        if nome_item is None:
+            continue
+        tempo = v.get("@time", "")
+        ym = _ym(nomes.get(("time", tempo)))
+        if ym is None:
+            continue
+        try:
+            numero = float(v.get("$"))
+        except (TypeError, ValueError):
+            continue
+        por_item.setdefault(nome_item, {})[ym] = (tempo, numero)
+    if not por_item:
+        raise ValueError("nenhum valor lido da tabela %s" % tabela)
+    mes_ym = max(max(meses) for meses in por_item.values())
+    mes_tempo = None
+    precos = []
+    for nome, cod, un, mn, mx in alvos:
+        meses = por_item.get(nome, {})
+        if mes_ym not in meses:
+            log("varejo: %s sem preco no mes %s — fora da linha"
+                % (nome, mes_ym))
+            continue
+        tempo, valor = meses[mes_ym]
+        mes_tempo = tempo
+        if not (mn <= valor <= mx):
+            log("varejo: PRECO RECUSADO %s = %s (faixa %s..%s)"
+                % (nome, valor, mn, mx))
+            continue
+        precos.append({"item": nome, "preco_yen": valor,
+                       "unidade": un})
+    if not precos:
+        raise ValueError("todos os precos recusados/sem valor no mes")
+    entrada = {
+        "mes": "%d年%d月" % mes_ym, "mes_codigo": mes_tempo,
+        "area": AREA_ALVO, "precos": precos,
+        "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
+        "fonte": ("総務省統計局 小売物価統計調査（動向編）"
+                  "主要品目の都市別小売価格 via e-Stat API"),
+        "credito": CREDITO, "tabela": tabela}
+    caderno = []
+    if os.path.exists(CAD):
+        with open(CAD, encoding="utf-8") as f:
+            caderno = json.load(f)
+    if any(e.get("mes_codigo") == mes_tempo and e.get("area") == AREA_ALVO
+           for e in caderno):
+        log("varejo: mes %s (%s) ja registrado; nada a fazer"
+            % (entrada["mes"], AREA_ALVO))
+        _grava_debug()
+        return 0
+    caderno.append(entrada)
+    with open(CAD, "w", encoding="utf-8") as f:
+        json.dump(caderno, f, ensure_ascii=False, indent=1)
+    _grava_debug()
+    log("varejo: %s em %s: %s"
+        % (entrada["mes"], AREA_ALVO,
+           json.dumps(precos, ensure_ascii=False)))
+    return 0
 
 
 def main():
