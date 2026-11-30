@@ -25,7 +25,10 @@ duplica estacao coberta. Uma provincia por execucao.
 
 Uso: python3 montador.py [--dry-run] [--base-dir DIR]
 
-Pacote B (2026-11-30, aprovado pelo Fabricio): a cobertura tem
+Pacote B (2026-11-30, aprovado pelo Fabricio; workflow grava
+wants.json/leve.json/profundos.json com o padrao defensivo
+[ -e arquivo ] do hunt.yml — arquivo de fila que ainda nao
+existe nao pode derrubar o passo de gravar): a cobertura tem
 DOIS niveis — profunda (leitura completa, ou QUERO fundo ativo) e
 leve (passada leve entregue, ou QUERO enfileirado em leve.json).
 Quando a fila PROFUNDA cai abaixo de LIMITE_FILA, o montador
