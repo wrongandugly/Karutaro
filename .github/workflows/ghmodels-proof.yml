@@ -21,12 +21,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "--- curl catalog ---"
-          curl -sS -i --max-time 30 https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/json" | head -30
-          echo "--- curl chat gpt-4o-mini ---"
-          curl -sS -i --max-time 60 -X POST https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"diga oi"}],"temperature":0.1}' | head -40
-          echo "--- curl chat azure legacy ---"
-          curl -sS -i --max-time 60 -X POST https://models.inference.ai.azure.com/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"diga oi"}],"temperature":0.1}' | head -40
+          echo "--- DNS ---"
+          getent hosts models.github.ai || echo "models.github.ai SEM DNS"
+          getent hosts api.github.com || echo "api.github.com SEM DNS"
+          echo "--- api.github.com (controle) ---"
+          curl -sS -i --max-time 30 https://api.github.com/ | head -15
+          echo "--- models.github.ai raiz ---"
+          curl -sS -i --max-time 30 https://models.github.ai/ | head -15
       - name: Gabarito SO pelo GitHub Models (EYE_ONLY=ghmodels)
         env:
           EYE_ONLY: ghmodels
