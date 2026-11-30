@@ -143,8 +143,11 @@ GHM_ENABLE = os.environ.get("GHM_ENABLE", "").strip() not in ("", "0")
 # permissao Workers AI Read+Edit, e CLOUDFLARE_ACCOUNT_ID);
 # sem elas, a lente simplesmente nao entra no rodizio — mesmo
 # espirito dos outros plugs.
-CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
-CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+# Segredo colado pelo celular pode trazer espaco/quebra invisivel
+# (a prova de 2026-11-30 morreu com InvalidURL por isso): id da
+# conta e token nao tem espaco por natureza — some com todos.
+CF_TOKEN = "".join(os.environ.get("CLOUDFLARE_API_TOKEN", "").split())
+CF_ACCOUNT = "".join(os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").split())
 # Modelos da Cloudflare aprovados no gabarito (prova em
 # Actions, 2026-11-30): so entra modelo com >= 4/5.
 # CLOUDFLARE_MODELS (env) troca a lista — e o que a prova usa
