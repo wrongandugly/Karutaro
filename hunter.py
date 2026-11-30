@@ -64,6 +64,37 @@ if GROQ_MODEL not in GROQ_MODELS:
 # Rakuten new-price ruler. No key = the feature is simply off.
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 OR_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+
+
+def _or_livre(modelo):
+    """TRAVA DE GRATUIDADE do OpenRouter (2026-11-30): a conta
+    NAO tem creditos — modelo pago nao roda nem por engano.
+    So modelo com id terminado em ":free" pode ser enviado a
+    lente; qualquer outro (inclusive o roteador automatico,
+    cujo id nao termina em ":free") e descartado aqui, na
+    montagem da lista, e de novo dentro de openrouter_json,
+    um por um, na hora do envio."""
+    return isinstance(modelo, str) and modelo.endswith(":free")
+
+
+# Modelos do OpenRouter aprovados no gabarito (prova em Actions,
+# 2026-11-30): so entra modelo com >= 4/5, e so modelo ":free"
+# (a trava acima filtra qualquer outro, venha de onde vier).
+# OPENROUTER_MODELS (env) troca a lista — e o que a prova usa
+# pra testar UM modelo por vez.
+OR_MODELS_PADRAO = []
+OR_MODELS = [m.strip() for m in os.environ.get(
+    "OPENROUTER_MODELS", ",".join(OR_MODELS_PADRAO)
+    ).split(",") if m.strip()]
+OR_MODELS = [m for m in OR_MODELS if _or_livre(m)]
+# Orcamento diario interno da lente: a conta gratis permite 50
+# pedidos/dia (UTC) somando TODOS os modelos ":free"; a lente
+# para em 45 e o rodizio segue com as outras — overflow nunca
+# pode virar ponto unico de falha. O contador mora no
+# heartbeat.json (o workflow ja o grava todo turno; mesmo
+# padrao do alarme de doenca: _saude_load/_saude_save).
+OR_ORCAMENTO_DIA = 45
+_OR_DEAD = set()
 # Nivel 4 (2026-11-30): GitHub Models = a QUARTA lente do olho,
 # overflow depois de Groq -> Gemini -> OpenRouter. A chave e o
 # GITHUB_TOKEN padrao da rodada do Actions (env GITHUB_TOKEN ou
@@ -1713,26 +1744,113 @@ def _err_detail(e):
     return f"{type(e).__name__} code={code}: {body}".strip()
 
 
+class _OrLimite(Exception):
+    """Orcamento diario do OpenRouter esgotado: code=429 pro
+    eye_json tratar como cota — a lente descansa/strikeia e o
+    rodizio segue com as outras, igualzinho as demais."""
+    code = 429
+
+
+def _or_orcamento_consome():
+    """Debita 1 pedido do orcamento do dia (UTC — e o dia que a
+    conta gratis usa) e grava na hora no heartbeat.json. False
+    = orcamento esgotado, nem tentar. Debita por TENTATIVA:
+    pedido que a API recusa tambem conta no teto dela."""
+    d = _saude_load()
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if d.get("or_dia") != hoje:
+        d["or_dia"] = hoje
+        d["or_usados"] = 0
+    try:
+        usados = int(d.get("or_usados", 0))
+    except Exception:
+        usados = 0
+    if usados >= OR_ORCAMENTO_DIA:
+        return False
+    d["or_usados"] = usados + 1
+    _saude_save(d)
+    return True
+
+
 def openrouter_json(prompt):
+    """OpenRouter lens (3a do rodizio, ACESA em 2026-11-30):
+    cadeia de modelos ":free" APROVADOS no gabarito (OR_MODELS),
+    espelhando ghmodels_json — modelo morto (404/indisponivel)
+    sai de cena no turno, 429 tenta o proximo modelo da cadeia
+    e, se todos responderem 429, o ultimo 429 sobe pro eye_json
+    aplicar descanso/strike na lente inteira. Resposta ilegivel
+    (JSON quebrado) tambem cai pro proximo modelo. TRAVAS:
+    (1) so sai pedido pra modelo terminado em ":free" —
+    conferido de novo aqui, um por um, na hora do envio (a
+    conta nao tem creditos: pago nao roda nem por engano);
+    (2) orcamento diario interno de 45 pedidos (a conta gratis
+    corta em 50/dia UTC), debitado por tentativa no
+    heartbeat.json — esgotou, levanta _OrLimite e o rodizio
+    segue sem a lente. Overflow puro: nunca ponto de falha."""
     if not OR_KEY:
         raise RuntimeError("OPENROUTER_API_KEY missing — lens off")
-    payload = {
-        "model": "openrouter/free",
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.1,
-    }
-    req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json",
-                 "User-Agent": UA,
-                 "Authorization": "Bearer " + OR_KEY})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.loads(r.read().decode("utf-8", "replace"))
-    text = (data["choices"][0]["message"]["content"] or "").strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```[a-z]*\s*|\s*```$", "", text).strip()
-    return json.loads(text)
+    modelos = [m for m in OR_MODELS if _or_livre(m)]
+    if not modelos:
+        raise RuntimeError(
+            "openrouter: nenhum modelo :free aprovado na lista")
+    last = None
+    for model in modelos:
+        if model in _OR_DEAD:
+            continue
+        if not _or_orcamento_consome():
+            log("eye: openrouter orcamento diario esgotado "
+                f"({OR_ORCAMENTO_DIA} pedidos) — a lente fica "
+                "fora ate amanha (UTC)")
+            raise _OrLimite("openrouter: orcamento diario esgotado")
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.1,
+        }
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json",
+                     "User-Agent": UA,
+                     "Authorization": "Bearer " + OR_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            text = (data["choices"][0]["message"]["content"]
+                    or "").strip()
+            if text.startswith("```"):
+                text = re.sub(r"^```[a-z]*\s*|\s*```$", "",
+                              text).strip()
+            out = json.loads(text)
+            log(f"eye: openrouter respondeu com {model}")
+            return out
+        except urllib.error.HTTPError as e:
+            code = getattr(e, "code", None)
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                body = ""
+            if code == 404 or ("model" in body.lower()
+                               and code in (400, 404, 422)):
+                _OR_DEAD.add(model)
+                log(f"eye: modelo openrouter {model} indisponivel "
+                    f"({code}: {body[:120]}) — tentando o proximo")
+                last = e
+                continue
+            if code == 429:
+                log(f"eye: openrouter {model} respondeu 429 — "
+                    "tentando o proximo modelo da lente")
+                last = e
+                continue
+            raise
+        except (ValueError, KeyError, IndexError, TypeError) as e:
+            log(f"eye: openrouter {model} respondeu ilegivel "
+                f"({type(e).__name__}) — tentando o proximo modelo")
+            last = e
+            continue
+    if last is not None:
+        raise last
+    raise RuntimeError("openrouter: nenhum modelo da cadeia respondeu")
 
 
 _GHM_DEAD = set()
@@ -1844,7 +1962,8 @@ def eye_json(prompt):
                 (nome, lambda p, modelo=m: groq_json(p, modelo)))
     if GEMINI_KEY and EYE_ONLY in ("", "gemini"):
         providers.append(("gemini", gemini_json))
-    if OR_KEY and EYE_ONLY in ("", "openrouter"):
+    if OR_KEY and EYE_ONLY in ("", "openrouter") and \
+            (OR_MODELS or EYE_ONLY == "openrouter"):
         providers.append(("openrouter", openrouter_json))
     if GHM_KEY and EYE_ONLY in ("", "ghmodels") and \
             (GHM_ENABLE or EYE_ONLY == "ghmodels"):
@@ -1949,7 +2068,8 @@ def eye_pace():
     e o rodizio espalha os modelos); Gemini Flash-Lite gratis e
     ~10 chamadas/minuto, entao 7s quando o Gemini serviu por ultimo
     (eram 13s, da era do Flash cheio a ~5/min)."""
-    time.sleep(7 if _EYE_LAST["provider"] == "gemini" else 3)
+    time.sleep(7 if _EYE_LAST["provider"] in ("gemini", "openrouter")
+               else 3)
 
 
 def eye_plan(want):
