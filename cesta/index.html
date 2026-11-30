@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGAINDEX — QUANTO TÁ? A cesta da vida, com fonte</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}
+ .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
+ .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}
+ h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}
+ a{color:#00e;text-decoration:underline;cursor:pointer}
+ .line{padding:7px 0;border-bottom:1px solid #ddd}
+ .meta{font-size:13px;color:#333}
+ .note{font-size:12.5px;color:#555}
+ .big{font-size:17px;font-weight:bold}
+ .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}
+ .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}
+ .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}
+ .povo{border:2px dashed #666;padding:10px 12px;margin:16px 0;background:#f7f7f7}
+ .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px}
+ .povo-form{border:2px solid #000;padding:10px 12px;margin:16px 0}
+ .povo-form .who{font-weight:bold;font-size:12px;letter-spacing:1px}
+ .prow{margin:9px 0}
+ .mapbtn{border:2px solid #000;background:#fff;padding:7px 10px;font-size:14px;cursor:pointer;margin:4px 0}
+ .povo-form select,.povo-form input[type=number],.povo-form input[type=text]{border:2px solid #000;padding:6px;font-size:14px;background:#fff;max-width:100%}
+</style></head><body><div class="wrap">
+<div class="mast">AGAINDEX</div>
+<div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
+
+ <h1>QUANTO TÁ?</h1>
+ <div class="meta">A cesta da vida no Japão: quanto custa o arroz e o combustível — e quanto o povo diz que pagou. São <b>duas camadas que não se misturam</b>: a coleta do Karutaro, tirada de arquivos oficiais com fonte e data; e o relato de quem pagou, publicado <b>sem conferência</b>.</div>
+
+ <div class="comment"><div class="who">NOSSA COLETA — KARUTARO</div>
+  <div id="coleta"><div class="note">Carregando a coleta da semana…</div></div>
+ </div>
+
+ <div class="povo-form"><div class="who">QUANTO VOCÊ PAGOU?</div>
+  <div class="note">Comprou algum item da cesta? Diga quanto pagou — entra como <b>“quem pagou diz”, não conferido</b>: a gente não confere e não mistura com a coleta oficial. Sem nome, sem cadastro. Um relato por item neste aparelho.</div>
+  <div class="prow">Item: <select id="qp-item">
+   <option value="arroz5kg">Arroz 5 kg</option>
+   <option value="gasolina">Gasolina (litro)</option>
+   <option value="diesel">Diesel (litro)</option>
+   <option value="lampiao">Lampião / querosene (18 L)</option>
+   <option value="outro">Outro item da cesta</option>
+  </select></div>
+  <div class="prow">Preço pago: ¥ <input type="number" id="qp-preco" min="1" max="1000000" step="any" inputmode="decimal" placeholder="ex.: 2780"></div>
+  <div class="prow">Cidade: <input type="text" id="qp-cidade" maxlength="80" placeholder="ex.: 行田市（opcional）"></div>
+  <button class="mapbtn" id="qp-btn">Relatar</button> <span class="note" id="qp-msg"></span>
+ </div>
+
+ <div class="povo"><div class="who">QUEM PAGOU DIZ (não conferido)</div>
+  <div id="relatos"><div class="note">Carregando os relatos…</div></div>
+  <div class="note">Preço que visitantes dizem ter pago. Quem confirma preço aqui é a coleta oficial, na camada de cima — o relato é a rua falando, com o rótulo dela.</div>
+ </div>
+
+ <div class="seal">Fontes da coleta: arroz — 農林水産省 (Ministério da Agricultura) KSP-POS, média nacional semanal do arroz de 5 kg; combustíveis — 資源エネルギー庁 (Agência de Recursos Naturais e Energia), pesquisa semanal de preços de derivados de petróleo, recorte de Saitama. O índice da cesta usa base 100 na primeira semana coletada. Página da casa Againdex, servida pelo Karutaro.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fmt(v){
+  if(v === null || v === undefined || isNaN(Number(v))) return '—';
+  const n = Number(v);
+  if(Math.abs(n - Math.round(n)) < 0.001) return Math.round(n).toLocaleString('pt-BR');
+  return n.toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1});
+}
+const ITENS = {arroz5kg:'Arroz 5 kg', gasolina:'Gasolina (litro)', diesel:'Diesel (litro)', lampiao:'Lampião / querosene (18 L)', outro:'Outro item da cesta'};
+const SB_URL = 'https://epfntdlcewejocymrmxh.supabase.co';
+const SB_KEY = 'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI';
+
+// ---------- (a) NOSSA COLETA ----------
+async function carregaColeta(){
+  const box = $('coleta');
+  try{
+    const r = await fetch('../indice-vida.json');
+    if(!r.ok) throw new Error('http ' + r.status);
+    const cad = await r.json();
+    const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
+    if(!e) throw new Error('vazio');
+    let h = '';
+    if(e.arroz && e.arroz.preco_5kg){
+      h += '<div class="line"><span class="big">Arroz 5 kg — ¥' + fmt(e.arroz.preco_5kg) + '</span><br><span class="meta">semana ' + esc(e.arroz.semana || '') + ' · fonte: ' + esc(e.arroz.fonte || '') + '</span></div>';
+    }
+    const c = e.combustivel_saitama || {};
+    if(c.gasolina_l || c.diesel_l || c.lampiao_18l){
+      let partes = [];
+      if(c.gasolina_l) partes.push('Gasolina <b>¥' + fmt(c.gasolina_l) + '/L</b>');
+      if(c.diesel_l) partes.push('Diesel <b>¥' + fmt(c.diesel_l) + '/L</b>');
+      if(c.lampiao_18l) partes.push('Lampião 18 L <b>¥' + fmt(c.lampiao_18l) + '</b>');
+      h += '<div class="line"><span class="big">' + partes.join(' · ') + '</span><br><span class="meta">Saitama · levantamento ' + esc(c.levantamento || '') + ' · fonte: ' + esc(c.fonte || '') + '</span></div>';
+    }
+    if(e.indice && e.indice.cesta){
+      h += '<div class="line">Índice da cesta: <b>' + fmt(e.indice.cesta) + '</b> <span class="meta">(base 100 = primeira semana coletada)</span></div>';
+    }
+    if(e.coletado_em) h += '<div class="note" style="margin-top:6px">Coletado pelo Karutaro em ' + esc(e.coletado_em) + '.</div>';
+    if(!h) throw new Error('sem itens');
+    box.innerHTML = h;
+  }catch(err){
+    box.innerHTML = '<div class="note">A coleta desta semana está indisponível no momento.</div>';
+  }
+}
+
+// ---------- (c) QUEM PAGOU DIZ — faixa de relatos ----------
+async function carregaRelatos(){
+  const box = $('relatos');
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/precos_resumo?select=*',
+      {headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY}});
+    if(!r.ok) throw new Error('sb ' + r.status);
+    const rows = await r.json();
+    const com = rows.filter(x => Number(x.relatos) >= 1);
+    if(!com.length){
+      box.innerHTML = '<div class="note">Ainda nenhum relato — o primeiro pode ser o seu, no formulário acima.</div>';
+      return;
+    }
+    box.innerHTML = com.map(x => {
+      let rec = '';
+      if(x.recente){ const d = new Date(x.recente); if(!isNaN(d)) rec = ' · mais recente: ' + d.toLocaleDateString('pt-BR'); }
+      return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b> — mediana dos relatos <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + x.relatos + (Number(x.relatos) === 1 ? ' relato' : ' relatos') + ' · entre ¥' + fmt(x.min_yen) + ' e ¥' + fmt(x.max_yen) + rec + '</span></div>';
+    }).join('');
+  }catch(err){
+    box.innerHTML = '<div class="note">Os relatos estão indisponíveis no momento.</div>';
+  }
+}
+
+// ---------- (b) QUEM PAGOU DIZ — formulario ----------
+function jaRelatou(item){
+  try{ return !!localStorage.getItem('qpd1:' + item); }catch(e){ return false; }
+}
+function atualizaForm(){
+  const item = $('qp-item').value;
+  const btn = $('qp-btn'), msg = $('qp-msg');
+  if(jaRelatou(item)){
+    btn.disabled = true;
+    msg.textContent = 'Você já relatou este item neste aparelho. Obrigado!';
+  }else{
+    btn.disabled = false;
+    msg.textContent = '';
+  }
+}
+$('qp-item').addEventListener('change', atualizaForm);
+$('qp-btn').onclick = async () => {
+  const item = $('qp-item').value;
+  const preco = Number($('qp-preco').value);
+  const cidade = $('qp-cidade').value.trim();
+  const btn = $('qp-btn'), msg = $('qp-msg');
+  if(jaRelatou(item)){ atualizaForm(); return; }
+  if(!preco || preco <= 0){ msg.textContent = 'Coloque o preço que você pagou.'; return; }
+  btn.disabled = true; msg.textContent = 'Anotando…';
+  const body = {item: item, preco_yen: preco, cidade: cidade ? cidade : null, rotulo: 'relato-nao-conferido'};
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/precos_relatos', {method: 'POST',
+      headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+      body: JSON.stringify(body)});
+    if(!r.ok) throw new Error('sb ' + r.status);
+    try{ localStorage.setItem('qpd1:' + item, '1'); }catch(e){}
+    msg.textContent = 'Obrigado — seu relato entra como “quem pagou diz”, não conferido.';
+    carregaRelatos();
+  }catch(err){
+    btn.disabled = false;
+    msg.textContent = 'Não consegui anotar agora. Tente de novo em instantes.';
+  }
+};
+
+carregaColeta();
+carregaRelatos();
+atualizaForm();
+</script>
+</body></html>
