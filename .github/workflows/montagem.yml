@@ -1,0 +1,45 @@
+name: Karutaro montagem do diretorio
+
+# O montador do diretório michi-no-eki: a cada 3 horas (minuto :55,
+# fora do caminho da caça :15/:45 e do montador de ondas :40) remonta
+# a página do diretório a partir do próprio banco do robô (facts +
+# entregas + biblioteca de ondas + registro), gravando em diretorio/
+# só o que mudou (montagem.py é idempotente: sem mudança, sem commit).
+# O push em montagem.py/montagem.yml roda uma vez (prova e manutenção)
+# — mesmo padrão do montador de ondas.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '55 */3 * * *'
+  push:
+    paths:
+      - 'montagem.py'
+      - '.github/workflows/montagem.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-montagem
+  cancel-in-progress: false
+
+jobs:
+  montagem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Monta o diretorio a partir do banco
+        run: python3 montagem.py
+      - name: Grava o diretorio se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          git add diretorio
+          if git diff --cached --quiet; then echo "sem mudancas — nada a gravar"; exit 0; fi
+          git commit -m "montagem automatica do diretorio michi-no-eki"
+          ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main; then if git push; then ok=1; break; fi; elif python3 resolver_conflito.py; then GIT_EDITOR=true git rebase --continue || git rebase --abort; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "DIRETORIO NAO GRAVADO apos 5 tentativas"; exit 1; }
