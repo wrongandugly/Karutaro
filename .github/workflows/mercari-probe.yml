@@ -23,6 +23,4 @@ jobs:
       - run: |
           git config user.name "karutaro-probe"
           git config user.email "probe@wrongandugly.local"
-          git add mercari-probe/resultado.json
-          git commit -m "probe: resultado" || echo "sem mudancas"
-          git push
+          python3 salva.py "probe: resultado" mercari-probe/resultado.json
