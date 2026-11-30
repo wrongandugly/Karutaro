@@ -22,6 +22,10 @@ ENTRADAS (tudo no repo):
 - muni-coords.json — coordenadas por município (pinos do mapa).
 - vendor/leaflet.css + vendor/leaflet.js — a biblioteca do mapa,
   embutida na página como no construtor original.
+- (rede) view pública relatos_resumo do Supabase AGAINDEX — os
+  relatos de quem parou na estação (QUEM FOI DIZ), só agregados;
+  a ficha ganha a faixa "O POVO DIZ (sem selo)" e o formulário
+  de marcação por toques.
 
 REGRA DE OURO (a mesma da contagem oficial da casa): uma ficha só
 entra no diretório quando nome E município batem com uma estação do
@@ -38,6 +42,9 @@ SAÍDAS (em diretorio/):
   ficha). Ficha de leitura leve (Pacote B) entra marcada como leve.
 - sem-par.json — fichas lidas sem correspondência estrita + motivo.
 - resumo.json — a conta da corrida (montadas por província etc.).
+- prioridades-povo.json — estações que o povo aponta (relatos ×
+  veredito oficial) para a passada funda priorizar; quando o
+  agregado de relatos está indisponível, o arquivo não é tocado.
 
 IDEMPOTENTE: a saída é função pura das entradas (datas vêm dos
 dados, nunca do relógio) — se nada mudou, nada é gravado.
@@ -84,6 +91,119 @@ CRIT = {'onsen': 'onsen', 'banho': 'onsen',
         'dog': 'dog', 'pet': 'dog', 'dogrun': 'dog',
         'status': 'status', 'fechamento': 'status', 'closed': 'status',
         'preco': 'preco', 'horario': 'horario'}
+
+# ---- QUEM FOI DIZ: relatos de quem parou na estacao (sem selo) ----
+# A pagina publica um formulario de toques (banho/cachorro/dormiu) que
+# grava em relatos_lugar (Supabase AGAINDEX; RLS: anon so insere, sem
+# leitura da tabela crua). A montagem le SO o agregado publico (view
+# relatos_resumo) e mostra a faixa "O POVO DIZ (sem selo)". Relato
+# NUNCA muda veredito oficial. A chave abaixo e a publishable —
+# publica por desenho, a mesma embutida na pagina do Karutaro; a
+# protecao e o RLS.
+SB_URL = 'https://epfntdlcewejocymrmxh.supabase.co'
+SB_KEY = 'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI'
+
+
+def chave_estacao(entry):
+    """Identidade da estacao no registro (a mesma que casa as fichas
+    neste montador): nome normalizado (o do cadastro, senao o da
+    base) + '|' + municipio limpo. Unica nas 1.234 estacoes
+    (conferido em 2026-11-30)."""
+    return (norm_name(entry.get('cad_nome') or entry.get('nome'))
+            + '|' + (entry.get('municipio') or ''))
+
+
+def _buscar_relatos():
+    """Le a view publica relatos_resumo do Supabase. Devolve
+    (dict chave -> linha agregada, None) ou (None, erro): falha de
+    rede NUNCA trava a montagem — monta-se sem a faixa do povo."""
+    import urllib.request
+    req = urllib.request.Request(
+        SB_URL + '/rest/v1/relatos_resumo?select=*',
+        headers={'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            rows = json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        return None, f'{type(e).__name__}: {e}'
+    return {row['estacao_chave']: row for row in rows}, None
+
+
+def _veredito_oficial(rec, crit):
+    """O veredito oficial da ficha num criterio dos relatos:
+    'sim' / 'nao' / 'nao_diz' (criterio ausente ou nao resolvido
+    na leitura oficial = 'nao_diz')."""
+    if crit == 'banho':
+        tem = (rec.get('banho') or {}).get('tem')
+        return 'sim' if tem is True else (
+            'nao' if tem is False else 'nao_diz')
+    if crit == 'cachorro':
+        v = (rec.get('pet') or {}).get('verdict')
+        return v if v in ('sim', 'nao') else 'nao_diz'
+    v = rec.get('shachuhaku')  # dormiu = pernoite no carro
+    if v in ('sim', 'nao'):
+        return v
+    proib = rec.get('shachuhaku_proibido')
+    if proib is True:
+        return 'nao'
+    if proib is False:
+        return 'sim'
+    return 'nao_diz'
+
+
+def _prioridades_povo(estacoes, records, relatos):
+    """Estacoes que a passada funda deve reler primeiro, apontadas
+    pelo povo: (a) oficial NAO DIZ num criterio e >=2 relatos
+    concordam na resposta; (b) >=2 relatos contradizem um veredito
+    oficial (e sao maioria contra ele). Ordenado pelo total de
+    relatos (desc). E so dado: quem consome e o montador de ondas
+    (profundos.json), numa fiacao separada."""
+    itens = []
+    for i, rec in records.items():
+        e = estacoes[i]
+        agg = relatos.get(chave_estacao(e))
+        if not agg:
+            continue
+        motivos = []
+        for crit in ('banho', 'cachorro', 'dormiu'):
+            sim = int(agg.get(crit + '_sim') or 0)
+            nao = int(agg.get(crit + '_nao') or 0)
+            if not (sim + nao):
+                continue
+            oficial = _veredito_oficial(rec, crit)
+            if oficial == 'nao_diz':
+                if sim >= 2 and sim > nao:
+                    motivos.append({
+                        'criterio': crit, 'oficial': oficial,
+                        'povo_sim': sim, 'povo_nao': nao,
+                        'motivo': f'oficial NÃO DIZ em {crit}; '
+                                  f'{sim} relatos dizem sim'})
+                elif nao >= 2 and nao > sim:
+                    motivos.append({
+                        'criterio': crit, 'oficial': oficial,
+                        'povo_sim': sim, 'povo_nao': nao,
+                        'motivo': f'oficial NÃO DIZ em {crit}; '
+                                  f'{nao} relatos dizem não'})
+            else:
+                contra = nao if oficial == 'sim' else sim
+                favor = sim if oficial == 'sim' else nao
+                if contra >= 2 and contra > favor:
+                    motivos.append({
+                        'criterio': crit, 'oficial': oficial,
+                        'povo_sim': sim, 'povo_nao': nao,
+                        'motivo': f'oficial diz {oficial} em {crit}, '
+                                  f'mas {contra} relatos dizem o '
+                                  'contrário'})
+        if motivos:
+            itens.append({'chave': chave_estacao(e),
+                          'nome': rec.get('name'),
+                          'municipio': e.get('municipio'),
+                          'pref': e.get('pref'),
+                          'relatos': int(agg.get('relatos') or 0),
+                          'motivos': motivos})
+    itens.sort(key=lambda x: (-x['relatos'], x['chave']))
+    return itens
+
 
 _FW = {}
 for _c in range(0xFF01, 0xFF5F):
@@ -435,6 +555,17 @@ def montar():
         prov[i] = {'lido_em': novo.get('lido_em'),
                    'origem': f'facts.json (QUERO {wn})'}
 
+    # ---- 2b) relatos do povo (QUEM FOI DIZ — faixa sem selo) ----
+    relatos, erro_relatos = _buscar_relatos()
+    if erro_relatos:
+        print(f'montagem: relatos do povo indisponiveis '
+              f'({erro_relatos}) — montando sem a faixa do povo e '
+              'sem tocar em prioridades-povo.json', file=sys.stderr)
+        relatos = {}
+        prio = None
+    else:
+        prio = _prioridades_povo(estacoes, records, relatos)
+
     # ---- 3) ondas por província ----
     arquivos = {}
     por_pref = {}
@@ -464,7 +595,16 @@ def montar():
         ensure_ascii=False, indent=1, sort_keys=True) + '\n'
 
     # ---- 4) a página ----
-    arquivos['diretorio/michi-no-eki.html'] = _pagina(estacoes, records, prov)
+    arquivos['diretorio/michi-no-eki.html'] = _pagina(
+        estacoes, records, prov, relatos)
+    if prio is not None:
+        arquivos['prioridades-povo.json'] = json.dumps(
+            {'total': len(prio), 'itens': prio},
+            ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+        resumo['relatos_estacoes'] = len(relatos)
+        resumo['prioridades_povo'] = len(prio)
+    else:
+        resumo['relatos'] = 'indisponivel'
     arquivos['diretorio/resumo.json'] = json.dumps(
         resumo, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
     return arquivos, resumo
@@ -477,7 +617,7 @@ def _fmt_data(iso):
     return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else iso
 
 
-def _pagina(estacoes, records, prov):
+def _pagina(estacoes, records, prov, relatos):
     """Porte do build-michi.py da casa — mesmo layout, CSS e JS;
     muda só a camada de entrada (registro do repo + fichas montadas)
     e os carimbos de data, que passam a vir de cada ficha."""
@@ -538,6 +678,18 @@ def _pagina(estacoes, records, prov):
                       'lido': _fmt_data(rec.get('lido_em')
                                         or prov[s['idx']]['lido_em']),
                       'formato': rec.get('formato') or 'roteiro-classico'}
+            s['chave'] = chave_estacao(estacoes[s['idx']])
+            agg = relatos.get(s['chave'])
+            if agg and int(agg.get('relatos') or 0) >= 1:
+                s['povo'] = {
+                    'b': [int(agg.get('banho_sim') or 0),
+                          int(agg.get('banho_nao') or 0)],
+                    'c': [int(agg.get('cachorro_sim') or 0),
+                          int(agg.get('cachorro_nao') or 0)],
+                    'd': [int(agg.get('dormiu_sim') or 0),
+                          int(agg.get('dormiu_nao') or 0)],
+                    'tot': int(agg.get('relatos') or 0),
+                    'rec': (agg.get('recente') or '')[:7]}
             s['maps'] = ('https://www.google.com/maps/search/?api=1&query='
                          + _quote(f"道の駅 {rec['name']} {s['pref']}{s['muni']}"))
 
@@ -561,6 +713,12 @@ def _pagina(estacoes, records, prov):
                 'rd': s['round'], 'age': s['age'], 'cur': s['cur'],
                 'v': s.get('v'), 'fund': s['ym'] == (1993, 4)}
                 for s in sts]})
+    for pdata, (jp, _pt) in zip(DATA['prefs'], PREFS):
+        for sd, s in zip(pdata['stations'], by_pref[jp]):
+            if s.get('chave'):
+                sd['chave'] = s['chave']
+            if s.get('povo'):
+                sd['povo'] = s['povo']
     n_sites = sum(1 for s in stations if s['url'])
     n_lidas = len(records)
     datas = [prov[i]['lido_em'] for i in prov if prov[i]['lido_em']]
@@ -623,14 +781,16 @@ __JS__
     page = page.replace('__MONTADO_EM__', montado_em)
     page = page.replace('__DATA__', json_data)
     page = page.replace('__COORDS__', coords_json)
-    page = page.replace('__JS__', JS)
+    page = page.replace('__JS__', JS + POVO_JS)
     return page
 
 
-CSS = '\n body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}\n .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}\n .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}\n h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}\n .pulse{color:#333;font-size:13px;border:1px dashed #999;padding:6px 8px;margin:10px 0}\n a{color:#00e;text-decoration:underline;cursor:pointer}\n .cols{columns:2;column-gap:28px}.cols div{break-inside:avoid;padding:2px 0}\n .line{padding:7px 0;border-bottom:1px solid #ddd}\n .meta{font-size:13px;color:#333}\n .tag{display:inline-block;background:#000;color:#fff;font-size:11px;padding:1px 6px;margin-right:4px}\n .qa{margin:10px 0}.qa div{padding:6px 0;border-bottom:1px solid #eee}\n .q{font-weight:bold}\n .cur{border-left:4px solid #d9a514;background:#fdf6e0;padding:8px 10px;margin:12px 0}\n .cur .t{font-weight:bold;font-size:12px;letter-spacing:1px}\n .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}\n .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}\n .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}\n .back{font-size:13px}.note{font-size:12.5px;color:#555}\n .screen{display:none}.screen.on{display:block}\n #provmap{height:330px;border:2px solid #000;margin:10px 0;background:#e8e8e8}\n .dist{color:#0b57d0;font-weight:bold}\n .mapbtn{border:2px solid #000;background:#fff;padding:7px 10px;font-size:14px;cursor:pointer;margin:4px 0}\n .pindot{width:13px;height:13px;border-radius:50% 50% 50% 0;background:#000;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.45)}\n .pin{background:none;border:none}\n .pinwrap{position:relative;width:18px;height:18px}\n .pindot.some{background:#777}\n .pindot.none{background:#e3e3e3;border-color:#999}\n .pindot.bath{box-shadow:0 0 0 2.5px #0b57d0,0 1px 4px rgba(0,0,0,.45)}\n .pincount{position:absolute;top:-8px;right:-10px;background:#000;color:#fff;border-radius:8px;font-size:10px;line-height:1.25;padding:0 4px;border:1.5px solid #fff;font-weight:bold}\n input#busca{width:100%;box-sizing:border-box;padding:9px;font-size:15px;border:2px solid #000;margin:8px 0}\n .big{font-size:17px;font-weight:bold}\n'
+CSS = '\n body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}\n .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}\n .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}\n h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}\n .pulse{color:#333;font-size:13px;border:1px dashed #999;padding:6px 8px;margin:10px 0}\n a{color:#00e;text-decoration:underline;cursor:pointer}\n .cols{columns:2;column-gap:28px}.cols div{break-inside:avoid;padding:2px 0}\n .line{padding:7px 0;border-bottom:1px solid #ddd}\n .meta{font-size:13px;color:#333}\n .tag{display:inline-block;background:#000;color:#fff;font-size:11px;padding:1px 6px;margin-right:4px}\n .qa{margin:10px 0}.qa div{padding:6px 0;border-bottom:1px solid #eee}\n .q{font-weight:bold}\n .cur{border-left:4px solid #d9a514;background:#fdf6e0;padding:8px 10px;margin:12px 0}\n .cur .t{font-weight:bold;font-size:12px;letter-spacing:1px}\n .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}\n .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}\n .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}\n .back{font-size:13px}.note{font-size:12.5px;color:#555}\n .screen{display:none}.screen.on{display:block}\n #provmap{height:330px;border:2px solid #000;margin:10px 0;background:#e8e8e8}\n .dist{color:#0b57d0;font-weight:bold}\n .mapbtn{border:2px solid #000;background:#fff;padding:7px 10px;font-size:14px;cursor:pointer;margin:4px 0}\n .pindot{width:13px;height:13px;border-radius:50% 50% 50% 0;background:#000;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.45)}\n .pin{background:none;border:none}\n .pinwrap{position:relative;width:18px;height:18px}\n .pindot.some{background:#777}\n .pindot.none{background:#e3e3e3;border-color:#999}\n .pindot.bath{box-shadow:0 0 0 2.5px #0b57d0,0 1px 4px rgba(0,0,0,.45)}\n .pincount{position:absolute;top:-8px;right:-10px;background:#000;color:#fff;border-radius:8px;font-size:10px;line-height:1.25;padding:0 4px;border:1.5px solid #fff;font-weight:bold}\n input#busca{width:100%;box-sizing:border-box;padding:9px;font-size:15px;border:2px solid #000;margin:8px 0}\n .big{font-size:17px;font-weight:bold}\n .povo{border:2px dashed #666;padding:10px 12px;margin:16px 0;background:#f7f7f7}\n .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px}\n .povo-form{border:2px solid #000;padding:10px 12px;margin:16px 0}\n .povo-form .who{font-weight:bold;font-size:12px;letter-spacing:1px}\n .prow{margin:9px 0}\n .tap{border:2px solid #000;background:#fff;padding:5px 12px;font-size:14px;cursor:pointer;margin:2px 4px 2px 0}\n .tap.sel{background:#000;color:#fff}\n .povo-form input[type=month]{border:2px solid #000;padding:5px;font-size:14px;background:#fff}\n'
 
-JS = '\nconst $ = id => document.getElementById(id);\nfunction go(id){document.querySelectorAll(\'.screen\').forEach(s=>s.classList.remove(\'on\'));$(id).classList.add(\'on\');window.scrollTo(0,0);}\nfunction esc(s){return (s||\'\').replace(/&/g,\'&amp;\').replace(/</g,\'&lt;\');}\nconst MESES = [\'\',\'janeiro\',\'fevereiro\',\'março\',\'abril\',\'maio\',\'junho\',\'julho\',\'agosto\',\'setembro\',\'outubro\',\'novembro\',\'dezembro\'];\n// índice\n$(\'prefcols\').innerHTML = DATA.prefs.map((p,i)=>\'<div><a onclick="showProv(\'+i+\')">\'+esc(p.jp)+\' \'+esc(p.pt)+\'</a> <span class="meta">\'+p.n+\'</span></div>\').join(\'\');\nfunction buscar(q){\n  q = (q||\'\').trim(); const box = $(\'resultados\');\n  if(q.length < 1){box.innerHTML=\'\';return;}\n  let out = [];\n  DATA.prefs.forEach((p,pi)=>p.stations.forEach((s,si)=>{\n    if(s.n.includes(q) || (s.r && s.r.includes(q)) || s.m.includes(q)) out.push([pi,si,p,s]);\n  }));\n  box.innerHTML = out.slice(0,40).map(([pi,si,p,s])=>\'<div class="line"><a onclick="showFicha(\'+pi+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(p.jp)+\' · \'+esc(s.m)+\'</span></div>\').join(\'\')\n    || \'<div class="meta">Nada encontrado com esse nome.</div>\';\n}\nfunction showProv(i){\n  const p = DATA.prefs[i];\n  $(\'prov-title\').textContent = p.jp + \' \' + p.pt;\n  let head = \'<div class="meta">\'+p.n+\' estações (\'+(p.n/1234*100).toFixed(1)+\'% do Japão).\';\n  if(p.oldest) head += \' A mais antiga é <b>\'+esc(p.oldest.n)+\'</b> (\'+p.oldest.y+\'); a mais nova, <b>\'+esc(p.newest.n)+\'</b> (\'+p.newest.y+\').\';\n  if(p.founding) head += \' \'+p.founding+\' são da leva fundadora de 1993.\';\n  head += \'</div>\';\n  $(\'prov-lines\').innerHTML = head + p.stations.map((s,si)=>{\n    let marks = \'\';\n    if(s.fund) marks += \' <span class="tag">1993</span>\';\n    return \'<div class="line"><a onclick="showFicha(\'+i+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(s.m)+(s.y?\' · desde \'+s.y:\'\')+\'</span>\'+marks+\'</div>\';\n  }).join(\'\');\n  go(\'s-prov\');\n  curProv = i;\n  setTimeout(()=>drawMap(i), 60);\n}\nfunction qa(q,a){return \'<div><span class="q">\'+q+\'</span><br>\'+a+\'</div>\';}\nfunction showFicha(pi,si){\n  const p = DATA.prefs[pi], s = p.stations[si];\n  $(\'ficha-back\').onclick = ()=>showProv(pi);\n  let h = \'<h1>\'+esc(s.n)+\'</h1>\';\n  h += \'<div class="meta">道の駅 · \'+esc(p.jp)+\' \'+esc(p.pt)+\' · \'+esc(s.m)+(s.r?\' · leitura: \'+esc(s.r):\'\')+\'</div>\';\n  if(s.v && s.v.passada===\'leve\') h += \'<div style="margin:6px 0"><span class="tag">LEITURA LEVE — 1ª PASSADA</span></div>\';\n  h += \'<div class="qa">\';\n  h += qa(\'Onde fica?\', esc(s.m)+\' (\'+esc(p.jp)+\') — o registro oficial traz o município; o ponto exato está no mapa. <a href="\'+s.maps+\'" target="_blank" rel="noopener">Abrir no Google Maps →</a>\');\n  if(s.u) h += qa(\'Site oficial\', \'<a href="\'+esc(s.u)+\'" target="_blank" rel="noopener">\'+esc(s.u.replace(/^https?:\\/\\//,\'\'))+\'</a>\'+(s.u2?\'<br><a href="\'+esc(s.u2)+\'" target="_blank" rel="noopener">segundo endereço oficial</a>\':\'\'));\n  else h += qa(\'Site oficial\', \'Não consta no registro oficial do ministério.\');\n  h += qa(\'Estacionamento e banheiro de madrugada?\', \'<b>PODE</b> — por regra do registro, estacionamento e banheiro são 24h e gratuitos em toda michi-no-eki.\');\n  h += qa(\'Cochilo no carro?\', \'<b>PODE</b> — o ministério aceita a soneca (仮眠) de quem está dirigindo.\');\n  let per = \'<b>REGRA OFICIAL:</b> a estação não é hospedagem. <b>PRÁTICA REAL:</b> dorme-se de carro em michi-no-eki no Japão inteiro, com discrição.\';\n  if(s.v && s.v.shach){ if(s.v.shach===\'nao\') per += \' <b>ESTA ESTAÇÃO:</b> o FAQ oficial dela pede que não se use o local para hospedagem — aqui vale o NÃO dela.\'; else if(s.v.shach===\'sim\') per += \' <b>ESTA ESTAÇÃO:</b> a página oficial publica permissão/espaço para pernoite (área de 車中泊 ou RVパーク) — aqui o PODE é dela, nas regras dela.\'; else per += \' A página oficial desta foi lida, mas não resolve a pernoite — <b>NÃO DIZ</b>.\'; }\n  else if(s.v && s.v.proib) per += \' <b>ESTA ESTAÇÃO:</b> o FAQ oficial dela pede que não se use o local para hospedagem — aqui vale o NÃO dela.\';\n  else if(s.v) per += \' A página oficial desta foi lida e não publica proibição.\';\n  else per += \' Se a estação publicar proibição (車中泊禁止), vale o não dela — a desta ainda não foi lida.\';\n  h += qa(\'Dormir a noite toda no carro?\', per);\n  if(s.v && s.v.b){ const b = s.v.b;\n    if(b.tem===true) h += qa(\'Tem banho?\', \'<b>PODE</b> — tem \'+(b.tipo===\'onsen\'?\'onsen de excursão (day-use)\':(b.tipo||\'banho\'))+(b.preco? \' · \'+esc(b.preco):\'\')+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n    else if(b.tem===false) h += qa(\'Tem banho?\', \'<b>NÃO TEM</b> — a página oficial enumera as instalações e não há banho.\'+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n    else h += qa(\'Tem banho?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o banho.\'+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n  } else h += qa(\'Tem banho?\', \'<b>NÃO DIZ</b> — o registro oficial não informa. Está na fila de leitura do Karutaro.\');\n  if(s.v && s.v.e) h += qa(\'Especialidade local?\', esc(s.v.e));\n  else if(s.v && s.v.formato===\'roteiro-4c\') h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — a leitura atual desta estação (banho · pernoite · pet · fechamento) não cobre a especialidade.\');\n  else if(s.v) h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — lida a página oficial, nenhuma especialidade é destacada nela.\');\n  else h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — idem: o registro não diz, e a gente não inventa.\');\n  if(s.v && s.v.c) h += qa(\'Cenário?\', esc(s.v.c.charAt(0).toUpperCase()+s.v.c.slice(1))+\' — afirmado na página oficial.\');\n  if(s.v && s.v.h) h += qa(\'Horários?\', esc(s.v.h));\n  if(s.v && s.v.pet){ const pt = s.v.pet;\n    if(pt.verdict===\'sim\') h += qa(\'Cachorro pode? Tem dog run?\', \'<b>PODE</b> — a página oficial confirma cachorro/dog run nesta estação.\');\n    else if(pt.verdict===\'nao\') h += qa(\'Cachorro pode? Tem dog run?\', \'<b>NÃO PODE</b> — a página oficial não permite cachorro (ou não há dog run) nesta estação.\');\n    else h += qa(\'Cachorro pode? Tem dog run?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o pet.\');\n  }\n  if(s.v && s.v.fech){ const fc = s.v.fech;\n    if(fc.verdict===\'sim\') h += qa(\'Fechada ou em reforma?\', \'<b>SIM</b> — a página oficial indica fechamento ou reforma nesta estação.\');\n    else if(fc.verdict===\'nao\') h += qa(\'Fechada ou em reforma?\', \'<b>NÃO</b> — a página oficial a mostra em funcionamento (horário publicado).\');\n    else h += qa(\'Fechada ou em reforma?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o funcionamento.\');\n  }\n  if(s.y) h += qa(\'Desde quando?\', \'Registrada na \'+(s.rd?s.rd+\'ª leva, \':\'\')+MESES[s.mo]+\' de \'+s.y+\' — \'+s.age+\' anos de estrada.\');\n  h += \'</div>\';\n  if(s.cur.length){\n    h += \'<div class="cur"><div class="t">CURIOSO</div>\'+s.cur.map(c=>\'<div>\'+esc(c)+\'</div>\').join(\'\')+\'</div>\';\n  }\n  if(s.v) h += \'<div class="comment"><div class="who">KARUTARO, O CAÇADOR</div>Ficha lida na página oficial em \'+s.v.lido+\': \'+(s.v.formato===\'roteiro-4c\'?\'banho, pernoite, pet e fechamento conferidos\':\'banho, especialidade e cenário conferidos\')+\' na fonte, com as citações guardadas. O que a página não diz, continua NÃO DIZ.\'+(s.v.passada===\'leve\'?\' <b>LEITURA LEVE:</b> primeira passada, só o site oficial e o portal — o que falta entra na leitura funda.\':\'\')+\'</div>\';\n  else h += \'<div class="comment"><div class="who">KARUTARO, O CAÇADOR</div>Ficha base, lida do registro oficial do ministério. Banho, especialidade e cenário desta estação eu ainda não li — estão na minha fila, na ordem em que o pessoal pede.</div>\';\n  h += \'<div class="seal">Fonte: lista oficial de michi-no-eki do Ministério da Terra, Infraestrutura, Transporte e Turismo (MLIT), registro de 4 de setembro de 2026 — 1.234 estações. Lida e carimbada pelo Karutaro em \'+MONTADO_EM+\'. Respostas marcadas como regra nacional valem para todas as estações; o resto, só com a leitura da página oficial de cada uma.\'+(s.v && s.v.src? \' Leitura desta estação: \'+esc(s.v.src)+\' (\'+s.v.lido+\').\':\'\')+\'</div>\';\n  $(\'ficha-body\').innerHTML = h;\n  go(\'s-ficha\');\n}\nlet curProv = -1, mmap = null, mlayer = null, myPos = null, sortDist = false;\nfunction hav(a,b,c,d){const R=6371,t=Math.PI/180;const x=(c-a)*t,y=(d-b)*t;const h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}\nfunction distOf(p, s){const c = COORDS[p.jp+\'|\'+s.m]; if(!c || !myPos) return null; return hav(myPos[0],myPos[1],c[0],c[1]);}\nfunction drawMap(i){\n  const div = $(\'provmap\');\n  if(typeof L === \'undefined\'){ div.style.display=\'none\'; return; }\n  div.style.display=\'block\';\n  const p = DATA.prefs[i];\n  if(!mmap){ mmap = L.map(\'provmap\'); L.tileLayer(\'https://tile.openstreetmap.org/{z}/{x}/{y}.png\',{attribution:\'© OpenStreetMap\'}).addTo(mmap); }\n  if(mlayer) mlayer.remove();\n  mlayer = L.layerGroup().addTo(mmap);\n  const byMuni = {};\n  p.stations.forEach((s,si)=>{ (byMuni[s.m] = byMuni[s.m]||[]).push([s,si]); });\n  const pts = [];\n  Object.keys(byMuni).forEach(m=>{\n    const c = COORDS[p.jp+\'|\'+m]; if(!c) return;\n    pts.push(c);\n    const links = byMuni[m].map(([s,si])=>\'<a href="#" onclick="showFicha(\'+i+\',\'+si+\');return false;">\'+esc(s.n)+\'</a>\').join(\'<br>\');\n    const sts = byMuni[m].map(([s])=>s);\n    const nv = sts.filter(s=>s.v).length;\n    const st = nv===0 ? \'none\' : (nv<sts.length ? \'some\' : \'\');\n    const bath = sts.some(s=>s.v && s.v.b && s.v.b.tem===true);\n    const cnt = sts.length > 1 ? \'<span class="pincount">\'+sts.length+\'</span>\' : \'\';\n    L.marker(c, {icon: L.divIcon({className:\'pin\', html:\'<div class="pinwrap"><div class="pindot \'+st+(bath?\' bath\':\'\')+\'"></div>\'+cnt+\'</div>\', iconSize:[18,18], iconAnchor:[9,16]})}).addTo(mlayer).bindPopup(\'<b>\'+esc(m)+\'</b><br>\'+links);\n  });\n  if(myPos){ L.circleMarker(myPos,{radius:8,color:\'#fff\',weight:2,fillColor:\'#0b57d0\',fillOpacity:1}).addTo(mlayer).bindPopup(\'Você está aqui\'); pts.push(myPos); }\n  if(pts.length) mmap.fitBounds(pts, {padding:[18,18]});\n  mmap.invalidateSize();\n}\nfunction pertoDeMim(){\n  if(!navigator.geolocation){ alert(\'Este aparelho não compartilha localização.\'); return; }\n  navigator.geolocation.getCurrentPosition(pos=>{\n    myPos = [pos.coords.latitude, pos.coords.longitude];\n    sortDist = true;\n    if(curProv >= 0){ renderLines(curProv); drawMap(curProv); }\n  }, ()=>alert(\'Não consegui sua localização — confira a permissão do navegador.\'));\n}\nfunction renderLines(i){\n  const p = DATA.prefs[i];\n  let idx = p.stations.map((s,si)=>[s,si]);\n  if(sortDist && myPos) idx.sort((a,b)=>{ const da=distOf(p,a[0]), db=distOf(p,b[0]); return (da===null?1e9:da)-(db===null?1e9:db); });\n  let head = \'<div class="meta">\'+p.n+\' estações (\'+(p.n/1234*100).toFixed(1)+\'% do Japão).\';\n  if(p.oldest) head += \' A mais antiga é <b>\'+esc(p.oldest.n)+\'</b> (\'+p.oldest.y+\'); a mais nova, <b>\'+esc(p.newest.n)+\'</b> (\'+p.newest.y+\').\';\n  if(p.founding) head += \' \'+p.founding+\' são da leva fundadora de 1993.\';\n  head += \'</div>\';\n  $(\'prov-lines\').innerHTML = head + idx.map(([s,si])=>{\n    let marks = \'\';\n    if(s.fund) marks += \' <span class="tag">1993</span>\';\n    const d = distOf(p, s);\n    if(d !== null) marks += \' <span class="dist">~\'+Math.round(d)+\' km</span>\';\n    return \'<div class="line"><a onclick="showFicha(\'+i+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(s.m)+(s.y?\' · desde \'+s.y:\'\')+\'</span>\'+marks+\'</div>\';\n  }).join(\'\');\n}\n\n'
+JS = '\nconst $ = id => document.getElementById(id);\nfunction go(id){document.querySelectorAll(\'.screen\').forEach(s=>s.classList.remove(\'on\'));$(id).classList.add(\'on\');window.scrollTo(0,0);}\nfunction esc(s){return (s||\'\').replace(/&/g,\'&amp;\').replace(/</g,\'&lt;\');}\nconst MESES = [\'\',\'janeiro\',\'fevereiro\',\'março\',\'abril\',\'maio\',\'junho\',\'julho\',\'agosto\',\'setembro\',\'outubro\',\'novembro\',\'dezembro\'];\n// índice\n$(\'prefcols\').innerHTML = DATA.prefs.map((p,i)=>\'<div><a onclick="showProv(\'+i+\')">\'+esc(p.jp)+\' \'+esc(p.pt)+\'</a> <span class="meta">\'+p.n+\'</span></div>\').join(\'\');\nfunction buscar(q){\n  q = (q||\'\').trim(); const box = $(\'resultados\');\n  if(q.length < 1){box.innerHTML=\'\';return;}\n  let out = [];\n  DATA.prefs.forEach((p,pi)=>p.stations.forEach((s,si)=>{\n    if(s.n.includes(q) || (s.r && s.r.includes(q)) || s.m.includes(q)) out.push([pi,si,p,s]);\n  }));\n  box.innerHTML = out.slice(0,40).map(([pi,si,p,s])=>\'<div class="line"><a onclick="showFicha(\'+pi+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(p.jp)+\' · \'+esc(s.m)+\'</span></div>\').join(\'\')\n    || \'<div class="meta">Nada encontrado com esse nome.</div>\';\n}\nfunction showProv(i){\n  const p = DATA.prefs[i];\n  $(\'prov-title\').textContent = p.jp + \' \' + p.pt;\n  let head = \'<div class="meta">\'+p.n+\' estações (\'+(p.n/1234*100).toFixed(1)+\'% do Japão).\';\n  if(p.oldest) head += \' A mais antiga é <b>\'+esc(p.oldest.n)+\'</b> (\'+p.oldest.y+\'); a mais nova, <b>\'+esc(p.newest.n)+\'</b> (\'+p.newest.y+\').\';\n  if(p.founding) head += \' \'+p.founding+\' são da leva fundadora de 1993.\';\n  head += \'</div>\';\n  $(\'prov-lines\').innerHTML = head + p.stations.map((s,si)=>{\n    let marks = \'\';\n    if(s.fund) marks += \' <span class="tag">1993</span>\';\n    return \'<div class="line"><a onclick="showFicha(\'+i+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(s.m)+(s.y?\' · desde \'+s.y:\'\')+\'</span>\'+marks+\'</div>\';\n  }).join(\'\');\n  go(\'s-prov\');\n  curProv = i;\n  setTimeout(()=>drawMap(i), 60);\n}\nfunction qa(q,a){return \'<div><span class="q">\'+q+\'</span><br>\'+a+\'</div>\';}\nfunction showFicha(pi,si){\n  const p = DATA.prefs[pi], s = p.stations[si];\n  $(\'ficha-back\').onclick = ()=>showProv(pi);\n  let h = \'<h1>\'+esc(s.n)+\'</h1>\';\n  h += \'<div class="meta">道の駅 · \'+esc(p.jp)+\' \'+esc(p.pt)+\' · \'+esc(s.m)+(s.r?\' · leitura: \'+esc(s.r):\'\')+\'</div>\';\n  if(s.v && s.v.passada===\'leve\') h += \'<div style="margin:6px 0"><span class="tag">LEITURA LEVE — 1ª PASSADA</span></div>\';\n  h += \'<div class="qa">\';\n  h += qa(\'Onde fica?\', esc(s.m)+\' (\'+esc(p.jp)+\') — o registro oficial traz o município; o ponto exato está no mapa. <a href="\'+s.maps+\'" target="_blank" rel="noopener">Abrir no Google Maps →</a>\');\n  if(s.u) h += qa(\'Site oficial\', \'<a href="\'+esc(s.u)+\'" target="_blank" rel="noopener">\'+esc(s.u.replace(/^https?:\\/\\//,\'\'))+\'</a>\'+(s.u2?\'<br><a href="\'+esc(s.u2)+\'" target="_blank" rel="noopener">segundo endereço oficial</a>\':\'\'));\n  else h += qa(\'Site oficial\', \'Não consta no registro oficial do ministério.\');\n  h += qa(\'Estacionamento e banheiro de madrugada?\', \'<b>PODE</b> — por regra do registro, estacionamento e banheiro são 24h e gratuitos em toda michi-no-eki.\');\n  h += qa(\'Cochilo no carro?\', \'<b>PODE</b> — o ministério aceita a soneca (仮眠) de quem está dirigindo.\');\n  let per = \'<b>REGRA OFICIAL:</b> a estação não é hospedagem. <b>PRÁTICA REAL:</b> dorme-se de carro em michi-no-eki no Japão inteiro, com discrição.\';\n  if(s.v && s.v.shach){ if(s.v.shach===\'nao\') per += \' <b>ESTA ESTAÇÃO:</b> o FAQ oficial dela pede que não se use o local para hospedagem — aqui vale o NÃO dela.\'; else if(s.v.shach===\'sim\') per += \' <b>ESTA ESTAÇÃO:</b> a página oficial publica permissão/espaço para pernoite (área de 車中泊 ou RVパーク) — aqui o PODE é dela, nas regras dela.\'; else per += \' A página oficial desta foi lida, mas não resolve a pernoite — <b>NÃO DIZ</b>.\'; }\n  else if(s.v && s.v.proib) per += \' <b>ESTA ESTAÇÃO:</b> o FAQ oficial dela pede que não se use o local para hospedagem — aqui vale o NÃO dela.\';\n  else if(s.v) per += \' A página oficial desta foi lida e não publica proibição.\';\n  else per += \' Se a estação publicar proibição (車中泊禁止), vale o não dela — a desta ainda não foi lida.\';\n  h += qa(\'Dormir a noite toda no carro?\', per);\n  if(s.v && s.v.b){ const b = s.v.b;\n    if(b.tem===true) h += qa(\'Tem banho?\', \'<b>PODE</b> — tem \'+(b.tipo===\'onsen\'?\'onsen de excursão (day-use)\':(b.tipo||\'banho\'))+(b.preco? \' · \'+esc(b.preco):\'\')+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n    else if(b.tem===false) h += qa(\'Tem banho?\', \'<b>NÃO TEM</b> — a página oficial enumera as instalações e não há banho.\'+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n    else h += qa(\'Tem banho?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o banho.\'+(b.nota? \'<br><span class="note">\'+esc(b.nota)+\'</span>\':\'\'));\n  } else h += qa(\'Tem banho?\', \'<b>NÃO DIZ</b> — o registro oficial não informa. Está na fila de leitura do Karutaro.\');\n  if(s.v && s.v.e) h += qa(\'Especialidade local?\', esc(s.v.e));\n  else if(s.v && s.v.formato===\'roteiro-4c\') h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — a leitura atual desta estação (banho · pernoite · pet · fechamento) não cobre a especialidade.\');\n  else if(s.v) h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — lida a página oficial, nenhuma especialidade é destacada nela.\');\n  else h += qa(\'Especialidade local?\', \'<b>NÃO DIZ</b> — idem: o registro não diz, e a gente não inventa.\');\n  if(s.v && s.v.c) h += qa(\'Cenário?\', esc(s.v.c.charAt(0).toUpperCase()+s.v.c.slice(1))+\' — afirmado na página oficial.\');\n  if(s.v && s.v.h) h += qa(\'Horários?\', esc(s.v.h));\n  if(s.v && s.v.pet){ const pt = s.v.pet;\n    if(pt.verdict===\'sim\') h += qa(\'Cachorro pode? Tem dog run?\', \'<b>PODE</b> — a página oficial confirma cachorro/dog run nesta estação.\');\n    else if(pt.verdict===\'nao\') h += qa(\'Cachorro pode? Tem dog run?\', \'<b>NÃO PODE</b> — a página oficial não permite cachorro (ou não há dog run) nesta estação.\');\n    else h += qa(\'Cachorro pode? Tem dog run?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o pet.\');\n  }\n  if(s.v && s.v.fech){ const fc = s.v.fech;\n    if(fc.verdict===\'sim\') h += qa(\'Fechada ou em reforma?\', \'<b>SIM</b> — a página oficial indica fechamento ou reforma nesta estação.\');\n    else if(fc.verdict===\'nao\') h += qa(\'Fechada ou em reforma?\', \'<b>NÃO</b> — a página oficial a mostra em funcionamento (horário publicado).\');\n    else h += qa(\'Fechada ou em reforma?\', \'<b>NÃO DIZ</b> — a página oficial foi lida, mas não resolve o funcionamento.\');\n  }\n  if(s.y) h += qa(\'Desde quando?\', \'Registrada na \'+(s.rd?s.rd+\'ª leva, \':\'\')+MESES[s.mo]+\' de \'+s.y+\' — \'+s.age+\' anos de estrada.\');\n  h += \'</div>\';\n  if(s.povo){ const pv = s.povo; const seg = [];\n    if(pv.b[0]+pv.b[1] > 0){ const t = []; if(pv.b[0] > 0) t.push(pv.b[0] + \' “tem”\'); if(pv.b[1] > 0) t.push(pv.b[1] + \' “não tem”\'); seg.push(\'banho — \' + t.join(\' · \')); }\n    if(pv.c[0]+pv.c[1] > 0){ const t = []; if(pv.c[0] > 0) t.push(pv.c[0] + \' “pode”\'); if(pv.c[1] > 0) t.push(pv.c[1] + \' “não pode”\'); seg.push(\'cachorro — \' + t.join(\' · \')); }\n    if(pv.d[0]+pv.d[1] > 0){ const t = []; if(pv.d[0] > 0) t.push(pv.d[0] + \' “dormi”\'); if(pv.d[1] > 0) t.push(pv.d[1] + \' “não dá”\'); seg.push(\'dormiu no carro — \' + t.join(\' · \')); }\n    let pvRec = \'\';\n    if(pv.rec){ const pp = pv.rec.split(\'-\'); pvRec = \' · mais recente: \' + MESES[parseInt(pp[1],10)] + \' de \' + pp[0]; }\n    h += \'<div class="povo"><div class="who">O POVO DIZ (sem selo)</div>\' + seg.join(\' · \') + \'<br><span class="note">\' + pv.tot + (pv.tot === 1 ? \' relato\' : \' relatos\') + pvRec + \' — relato de quem parou lá; quem confirma é a leitura oficial.</span></div>\';\n  }\n  if(s.cur.length){\n    h += \'<div class="cur"><div class="t">CURIOSO</div>\'+s.cur.map(c=>\'<div>\'+esc(c)+\'</div>\').join(\'\')+\'</div>\';\n  }\n  if(s.v) h += \'<div class="comment"><div class="who">KARUTARO, O CAÇADOR</div>Ficha lida na página oficial em \'+s.v.lido+\': \'+(s.v.formato===\'roteiro-4c\'?\'banho, pernoite, pet e fechamento conferidos\':\'banho, especialidade e cenário conferidos\')+\' na fonte, com as citações guardadas. O que a página não diz, continua NÃO DIZ.\'+(s.v.passada===\'leve\'?\' <b>LEITURA LEVE:</b> primeira passada, só o site oficial e o portal — o que falta entra na leitura funda.\':\'\')+\'</div>\';\n  else h += \'<div class="comment"><div class="who">KARUTARO, O CAÇADOR</div>Ficha base, lida do registro oficial do ministério. Banho, especialidade e cenário desta estação eu ainda não li — estão na minha fila, na ordem em que o pessoal pede.</div>\';\n  if(s.v && s.chave){ let jaMarcou = false; try{ jaMarcou = !!localStorage.getItem(\'qfd1:\' + s.chave); }catch(e){}\n    if(jaMarcou){\n      h += \'<div class="povo-form"><div class="who">VOCÊ PAROU AQUI?</div><div class="note">Você já marcou esta estação neste aparelho. Obrigado!</div></div>\';\n    } else {\n      h += \'<div class="povo-form"><div class="who">VOCÊ PAROU AQUI?</div>\'\n        + \'<div class="note">Marque o que você viu nesta estação — entra como “o povo diz”, <b>sem selo</b>: quem confirma é a leitura oficial. Sem nome, sem cadastro, sem texto.</div>\'\n        + \'<div class="prow">Banho: <button class="tap" id="pv-b-s">Tem</button><button class="tap" id="pv-b-n">Não tem</button></div>\'\n        + \'<div class="prow">Cachorro: <button class="tap" id="pv-c-s">Pode</button><button class="tap" id="pv-c-n">Não pode</button></div>\'\n        + \'<div class="prow">Dormir no carro: <button class="tap" id="pv-d-s">Dormi</button><button class="tap" id="pv-d-n">Não dá</button></div>\'\n        + \'<div class="prow">Quando foi? <input type="month" id="pv-mes"></div>\'\n        + \'<button class="mapbtn" id="pv-btn">Marcar</button> <span class="note" id="pv-msg"></span></div>\';\n    }\n  }\n  h += \'<div class="seal">Fonte: lista oficial de michi-no-eki do Ministério da Terra, Infraestrutura, Transporte e Turismo (MLIT), registro de 4 de setembro de 2026 — 1.234 estações. Lida e carimbada pelo Karutaro em \'+MONTADO_EM+\'. Respostas marcadas como regra nacional valem para todas as estações; o resto, só com a leitura da página oficial de cada uma.\'+(s.v && s.v.src? \' Leitura desta estação: \'+esc(s.v.src)+\' (\'+s.v.lido+\').\':\'\')+\'</div>\';\n  $(\'ficha-body\').innerHTML = h;\n  ligaPovo(s);\n  go(\'s-ficha\');\n}\nlet curProv = -1, mmap = null, mlayer = null, myPos = null, sortDist = false;\nfunction hav(a,b,c,d){const R=6371,t=Math.PI/180;const x=(c-a)*t,y=(d-b)*t;const h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}\nfunction distOf(p, s){const c = COORDS[p.jp+\'|\'+s.m]; if(!c || !myPos) return null; return hav(myPos[0],myPos[1],c[0],c[1]);}\nfunction drawMap(i){\n  const div = $(\'provmap\');\n  if(typeof L === \'undefined\'){ div.style.display=\'none\'; return; }\n  div.style.display=\'block\';\n  const p = DATA.prefs[i];\n  if(!mmap){ mmap = L.map(\'provmap\'); L.tileLayer(\'https://tile.openstreetmap.org/{z}/{x}/{y}.png\',{attribution:\'© OpenStreetMap\'}).addTo(mmap); }\n  if(mlayer) mlayer.remove();\n  mlayer = L.layerGroup().addTo(mmap);\n  const byMuni = {};\n  p.stations.forEach((s,si)=>{ (byMuni[s.m] = byMuni[s.m]||[]).push([s,si]); });\n  const pts = [];\n  Object.keys(byMuni).forEach(m=>{\n    const c = COORDS[p.jp+\'|\'+m]; if(!c) return;\n    pts.push(c);\n    const links = byMuni[m].map(([s,si])=>\'<a href="#" onclick="showFicha(\'+i+\',\'+si+\');return false;">\'+esc(s.n)+\'</a>\').join(\'<br>\');\n    const sts = byMuni[m].map(([s])=>s);\n    const nv = sts.filter(s=>s.v).length;\n    const st = nv===0 ? \'none\' : (nv<sts.length ? \'some\' : \'\');\n    const bath = sts.some(s=>s.v && s.v.b && s.v.b.tem===true);\n    const cnt = sts.length > 1 ? \'<span class="pincount">\'+sts.length+\'</span>\' : \'\';\n    L.marker(c, {icon: L.divIcon({className:\'pin\', html:\'<div class="pinwrap"><div class="pindot \'+st+(bath?\' bath\':\'\')+\'"></div>\'+cnt+\'</div>\', iconSize:[18,18], iconAnchor:[9,16]})}).addTo(mlayer).bindPopup(\'<b>\'+esc(m)+\'</b><br>\'+links);\n  });\n  if(myPos){ L.circleMarker(myPos,{radius:8,color:\'#fff\',weight:2,fillColor:\'#0b57d0\',fillOpacity:1}).addTo(mlayer).bindPopup(\'Você está aqui\'); pts.push(myPos); }\n  if(pts.length) mmap.fitBounds(pts, {padding:[18,18]});\n  mmap.invalidateSize();\n}\nfunction pertoDeMim(){\n  if(!navigator.geolocation){ alert(\'Este aparelho não compartilha localização.\'); return; }\n  navigator.geolocation.getCurrentPosition(pos=>{\n    myPos = [pos.coords.latitude, pos.coords.longitude];\n    sortDist = true;\n    if(curProv >= 0){ renderLines(curProv); drawMap(curProv); }\n  }, ()=>alert(\'Não consegui sua localização — confira a permissão do navegador.\'));\n}\nfunction renderLines(i){\n  const p = DATA.prefs[i];\n  let idx = p.stations.map((s,si)=>[s,si]);\n  if(sortDist && myPos) idx.sort((a,b)=>{ const da=distOf(p,a[0]), db=distOf(p,b[0]); return (da===null?1e9:da)-(db===null?1e9:db); });\n  let head = \'<div class="meta">\'+p.n+\' estações (\'+(p.n/1234*100).toFixed(1)+\'% do Japão).\';\n  if(p.oldest) head += \' A mais antiga é <b>\'+esc(p.oldest.n)+\'</b> (\'+p.oldest.y+\'); a mais nova, <b>\'+esc(p.newest.n)+\'</b> (\'+p.newest.y+\').\';\n  if(p.founding) head += \' \'+p.founding+\' são da leva fundadora de 1993.\';\n  head += \'</div>\';\n  $(\'prov-lines\').innerHTML = head + idx.map(([s,si])=>{\n    let marks = \'\';\n    if(s.fund) marks += \' <span class="tag">1993</span>\';\n    const d = distOf(p, s);\n    if(d !== null) marks += \' <span class="dist">~\'+Math.round(d)+\' km</span>\';\n    return \'<div class="line"><a onclick="showFicha(\'+i+\',\'+si+\')">\'+esc(s.n)+\'</a> <span class="meta">\'+esc(s.m)+(s.y?\' · desde \'+s.y:\'\')+\'</span>\'+marks+\'</div>\';\n  }).join(\'\');\n}\n\n'
 
+
+POVO_JS = '\nconst SB_URL = \'https://epfntdlcewejocymrmxh.supabase.co\';\nconst SB_KEY = \'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI\';\nfunction ligaPovo(s){\n  const btn = $(\'pv-btn\'); if(!btn) return;\n  const mes = $(\'pv-mes\');\n  if(mes){ const hj = new Date(); mes.value = hj.getFullYear() + \'-\' + String(hj.getMonth()+1).padStart(2,\'0\'); }\n  const sel = {banho: null, cachorro: null, dormiu: null};\n  [[\'pv-b\',\'banho\'],[\'pv-c\',\'cachorro\'],[\'pv-d\',\'dormiu\']].forEach(([pre, k])=>{\n    const bs = $(pre+\'-s\'), bn = $(pre+\'-n\');\n    if(bs) bs.onclick = ()=>{ sel[k] = (sel[k]===\'sim\') ? null : \'sim\'; bs.classList.toggle(\'sel\', sel[k]===\'sim\'); if(bn) bn.classList.remove(\'sel\'); };\n    if(bn) bn.onclick = ()=>{ sel[k] = (sel[k]===\'nao\') ? null : \'nao\'; bn.classList.toggle(\'sel\', sel[k]===\'nao\'); if(bs) bs.classList.remove(\'sel\'); };\n  });\n  btn.onclick = async ()=>{\n    const msg = $(\'pv-msg\');\n    if(!sel.banho && !sel.cachorro && !sel.dormiu){ msg.textContent = \'Escolha pelo menos um: banho, cachorro ou dormir no carro.\'; return; }\n    btn.disabled = true; msg.textContent = \'Anotando…\';\n    const body = {estacao_chave: s.chave, banho: sel.banho, cachorro: sel.cachorro, dormiu: sel.dormiu, origem: \'diretorio\'};\n    if(mes && mes.value) body.quando = mes.value + \'-01\';\n    try{\n      const r = await fetch(SB_URL + \'/rest/v1/relatos_lugar\', {method: \'POST\', headers: {\'apikey\': SB_KEY, \'Authorization\': \'Bearer \' + SB_KEY, \'Content-Type\': \'application/json\', \'Prefer\': \'return=minimal\'}, body: JSON.stringify(body)});\n      if(!r.ok) throw new Error(\'sb \' + r.status);\n      try{ localStorage.setItem(\'qfd1:\' + s.chave, \'1\'); }catch(e){}\n      const form = document.querySelector(\'.povo-form\');\n      if(form) form.innerHTML = \'<div class="who">VOCÊ PAROU AQUI?</div><div class="note">Obrigado — seu relato entra como “o povo diz”, sem selo.</div>\';\n    }catch(e){\n      btn.disabled = false; msg.textContent = \'Não consegui anotar agora. Tente de novo em instantes.\';\n    }\n  };\n}\n'
 
 def main():
     dry = '--dry-run' in sys.argv
