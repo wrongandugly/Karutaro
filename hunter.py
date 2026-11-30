@@ -2022,7 +2022,7 @@ def eye_read_page(url, page_text, criteria):
                     "nao_diz - quote not found in the page: "
                     f"{(a['quote'] or '')[:120]}")
                 a = {"verdict": "nao_diz", "quote": ""}
-        a = _fechamento_guard(c, a)
+        a = _fechamento_guard(c, a, (got.get("place_name") or ""))
         out.append({"criterion": c["id"], "label": c["label"],
                     "verdict": a["verdict"], "quote": a["quote"]})
     return (got.get("place_name") or "").strip(), out
@@ -2042,6 +2042,121 @@ FECHAMENTO_PARCIAL = ("一部", "部分")
 ABERTO_MARCAS = ("営業時間", "営業中", "営業日", "営業情報", "定休日",
                  "年中無休", "無休", "オープン", "OPEN", "通常営業")
 
+# --- Escopo de instalacao na regua de fechamento (QA 2026-11-30) -----
+# Caso 129 (ほろかない): a camada oficial respondeu "sim" pra
+# fechamento citando "せいわ温泉ルオント　全館臨時休業のお知らせ" —
+# o 全館臨時休業 e do ONSEN ANEXO, nao da estacao (tres outras
+# camadas confirmavam a estacao aberta). A guarda antiga nao
+# distinguia "o predio todo DO ONSEN" de "a estacao toda": 全館 e
+# marcador de total e nao havia marcador parcial no trecho. Regra
+# nova: "sim" so se sustenta se o SUJEITO do fechamento for a
+# propria estacao (ou o texto nao nomear outra instalacao). Nome
+# proprio de instalacao como sujeito do fechamento que nao bate
+# com o nome do lugar = fechamento de ANEXO: segue a conduta do
+# parcial (rebaixa; a citacao fica como contexto — o fato "o anexo
+# esta fechado" se registra, nunca como "estacao fechada").
+FECHAMENTO_INSTALACAO = ("温泉", "レストラン", "食堂", "売店",
+                         "ホテル", "旅館", "センター", "パーク",
+                         "プラザ", "ターミナル", "ドッグラン",
+                         "キャンプ場")
+# "館" sozinho fica fora da lista forte: nome de estacao tambem
+# termina em 館 (水紀行館・情報館). Com o nome do lugar pra
+# comparar, ele entra como sufixo fraco; sem nome, e indecidivel.
+FECHAMENTO_INSTALACAO_FRACA = ("館",)
+_FECHAMENTO_CORTE = ("全館", "臨時", "休業", "休館", "閉館", "閉店",
+                     "お知らせ", "のため", "します", "です", "ます")
+_FECHAMENTO_SEP = "　 ・「」【】（）()｜|/／：:、。"
+_FECHAMENTO_PART = "はがをにのへとやも"
+
+
+def _candidato_fechamento(seg, sufixos):
+    """Extrai o nome da instalacao em volta do sufixo mais perto do
+    fim do segmento (o sujeito gramatical do fechamento). Devolve
+    None se for so a palavra generica, sem nome proprio junto."""
+    achou = None
+    for s in sufixos:
+        i = seg.rfind(s)
+        if i >= 0 and (achou is None or i > achou[0]):
+            achou = (i, i + len(s), s)
+    if not achou:
+        return None
+    ini, fim, suf = achou
+    i = ini
+    while (i > 0 and seg[i - 1] not in _FECHAMENTO_SEP
+           and seg[i - 1] not in _FECHAMENTO_PART
+           and not seg[i - 1].isspace() and ini - i < 24):
+        i -= 1
+    j = fim
+    if j < len(seg) and seg[j] in "「【『":
+        j += 1
+    while (j < len(seg) and seg[j] not in _FECHAMENTO_SEP
+           and seg[j] not in _FECHAMENTO_PART
+           and not seg[j].isspace() and j - fim < 14):
+        if any(seg.startswith(s, j) for s in _FECHAMENTO_CORTE):
+            break
+        j += 1
+    cand = seg[i:j].strip(" 　")
+    for corte in ("隣接", "併設"):
+        if corte in cand:
+            cand = cand.split(corte)[-1].lstrip("する")
+    # nome de verdade = sobra algo alem do sufixo generico; e o
+    # pedaco da propria frase de fechamento ("全館") nao e nome
+    resto = _norm_nome(cand).replace(_norm_nome(suf), "", 1)
+    if not cand or not resto or _norm_nome(cand) == "全館":
+        return None
+    return cand
+
+
+def _fechamento_sujeito(q, nome=None):
+    """O nome da instalacao que a citacao poe como sujeito do
+    fechamento total, ou None (ninguem nomeado = a propria
+    estacao, que e o lugar da pagina sendo lida)."""
+    idxs = [q.find(m) for m in FECHAMENTO_TOTAL if q.find(m) >= 0]
+    if not idxs:
+        return None
+    idx = min(idxs)
+    # a frase do fechamento pode comecar antes do marcador achado
+    # ("全館" + 臨時休業/休館/休業): o sujeito e o que vem antes DELA
+    while idx >= 2 and q[idx - 2:idx] == "全館":
+        idx -= 2
+    sufixos = FECHAMENTO_INSTALACAO + (
+        FECHAMENTO_INSTALACAO_FRACA if nome else ())
+    # 1) sujeito ANTES do marcador, no mesmo segmento da frase
+    seg = re.split(r"[。\n！!？?]", q[:idx])[-1]
+    cand = _candidato_fechamento(seg, sufixos)
+    if cand:
+        return cand
+    # 2) formato "...のお知らせ（対象：NOME）": o nome vem depois,
+    #    entre parenteses, no mesmo segmento
+    tail = re.split(r"[。\n]", q[idx:])[0]
+    m = re.search(r"[（(]([^（）()]{2,40})[）)]", tail)
+    if m:
+        return _candidato_fechamento(m.group(1), sufixos)
+    return None
+
+
+def _sujeito_e_estacao(cand, nome):
+    """O sujeito nomeado e a propria estacao? Compara normalizado
+    (NFKC, sem 道の駅/espacos) com o nome do lugar — cortando os
+    anexos entre colchetes do nome (ex.: "道の駅ほろかない
+    【せいわ温泉ルオント・…】" nao faz o onsen virar "a estacao").
+    Autorreferencia (当館・当施設) e a propria casa: conta como
+    estacao."""
+    if cand.startswith("当"):
+        return True
+    c = _norm_nome(cand)
+    if not c:
+        return True
+    if not nome:
+        # sem nome pra comparar: nome de estacao carrega 道の駅;
+        # nome de instalacao, nao
+        return "道の駅" in cand
+    base = re.split(r"[【（(]", nome)[0]
+    n = _norm_nome(base)
+    if not n:
+        return False
+    return c in n or n in c
+
 
 def _criterio_fechamento(c):
     alvo = (str(c.get("id", "")) + " " + str(c.get("label", "")) + " " +
@@ -2051,16 +2166,27 @@ def _criterio_fechamento(c):
                                    "休業", "閉館", "休館", "encerr"))
 
 
-def _fechamento_guard(c, a):
+def _fechamento_guard(c, a, nome=None):
     if a.get("verdict") != "sim" or not _criterio_fechamento(c):
         return a
     q = a.get("quote") or ""
     total = any(m in q for m in FECHAMENTO_TOTAL)
     parcial = any(m in q for m in FECHAMENTO_PARCIAL)
+    escopo = False
     if total and not parcial:
-        return a
+        # Fechamento total sustenta o "sim" — mas so se o sujeito
+        # for a ESTACAO. Sujeito nomeado que e outra instalacao
+        # (caso 129: o onsen anexo) = parcial de anexo, nao
+        # fechamento da estacao.
+        cand = _fechamento_sujeito(q, nome)
+        if not cand or _sujeito_e_estacao(cand, nome):
+            return a
+        escopo = True
+        log(f"regua de fechamento (escopo): o fechamento citado e "
+            f"da instalacao '{cand}', nao da estacao — trata como "
+            f"parcial: {q[:100]}")
     aberto = any(m in q for m in ABERTO_MARCAS)
-    novo = "nao" if (parcial or aberto) else "nao_diz"
+    novo = "nao" if (parcial or escopo or aberto) else "nao_diz"
     log(f"regua de fechamento: 'sim' corrigido para '{novo}' — "
         f"citacao sem fechamento total: {q[:100]}")
     return {"verdict": novo, "quote": q if novo == "nao" else ""}
@@ -3999,7 +4125,8 @@ def hunt_fact(want):
     for p in places:
         novas = []
         for a in p["answers"]:
-            g = _fechamento_guard(_crit.get(a.get("criterion"), a), a)
+            g = _fechamento_guard(_crit.get(a.get("criterion"), a), a,
+                                  p.get("name"))
             b = dict(a)
             b["verdict"] = g["verdict"]
             b["quote"] = g["quote"]
