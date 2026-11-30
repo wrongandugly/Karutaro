@@ -103,6 +103,11 @@ except Exception:  # parser fora do ar = olho lê tudo, como sempre
     parser_icones = None
 
 try:
+    import molde_kanto
+except Exception:  # molde fora do ar = olho lê tudo, como sempre
+    molde_kanto = None
+
+try:
     import mapa_sites
 except Exception:  # mapa fora do ar = cacada pela busca, como sempre
     mapa_sites = None
@@ -4231,7 +4236,8 @@ def _parser_divergencias(want, places, base):
                     continue
                 for a in q["answers"]:
                     if a.get("criterion") != pa["criterion"] \
-                            or a.get("via") == "parser-icone":
+                            or a.get("via") in ("parser-icone",
+                                                "molde-kanto"):
                         continue
                     if a["verdict"] in ("sim", "nao") \
                             and pa["verdict"] in ("sim", "nao") \
@@ -4266,6 +4272,121 @@ def _parser_divergencias(want, places, base):
                     "confiança refeito.")
                 log(f"parser de icones: portal {host} DESLIGADO "
                     f"por {n} divergencias nesta entrega")
+
+
+# --- Molde do portal Kanto (2026-11-30) --------------------------
+# Nivel 2 da aceleracao: o molde (molde_kanto.py) generaliza o
+# parser de icones — le a FICHA INTEIRA da estacao no portal
+# Kanto (todos os pictogramas + tabela de informacoes) e responde
+# os criterios cujo significado e IDENTICO ao do olho: presenca
+# de onsen (facility5) e pernoite SO com campo RV-park explicito.
+# Portao e arquivo PROPRIOS (molde_portais.json / teste_molde.py)
+# — o portao do parser nao muda. No Kanto, o molde roda PRIMEIRO
+# e subsome o parser de icones; nos outros portais, o parser
+# segue sendo o caminho. Preco e fechamento nunca sao do molde.
+# Divergencia molde x olho entre camadas vai pra
+# base['molde_divergencias'] sem trocar veredito, e 2+ do mesmo
+# criterio na entrega desligam SO aquele criterio no molde
+# (molde_kanto.desativa_criterio).
+
+
+def _eh_kanto(url):
+    return bool(molde_kanto is not None and url and
+                urllib.parse.urlparse(url).netloc.lower()
+                == molde_kanto.KANTO_HOST)
+
+
+def _molde_respostas(url, page_html, criteria):
+    """Respostas do molde pra ESTA pagina, na forma da entrega e
+    com a MESMA coleira das do parser/olho. {} = molde calado."""
+    if molde_kanto is None or not page_html:
+        return {}
+    brutas = molde_kanto.respostas(url, page_html)
+    if not brutas:
+        return {}
+    squashed = _squash(page_html)
+    out = {}
+    for r in brutas:
+        alvos = [c for c in criteria
+                 if _tema_do_criterio(c) == r["tema"]]
+        if len(alvos) != 1:
+            continue  # tema sem criterio unico neste QUERO: cala
+        c = alvos[0]
+        if _criterio_fechamento(c) or c["id"] in out:
+            continue  # fechamento nunca e do molde (defesa extra)
+        partes = [p.strip() for p in r["quote"].split("／")
+                  if p.strip()]
+        if not partes or not all(_quote_ok(p, squashed)
+                                 for p in partes):
+            log(f"molde kanto: citacao reprovada na coleira "
+                f"({r['portal']}, tema {r['tema']}) — o criterio "
+                "volta pro olho")
+            continue
+        out[c["id"]] = {"criterion": c["id"], "label": c["label"],
+                        "verdict": r["verdict"],
+                        "quote": r["quote"], "via": "molde-kanto",
+                        "portal": r["portal"], "tema": r["tema"]}
+    return out
+
+
+def _molde_divergencias(want, places, base):
+    """Briga molde x olho entre camadas oficiais da mesma
+    entrega: registra em base['molde_divergencias'], nunca troca
+    veredito. 2+ divergencias do mesmo criterio na entrega
+    desligam SO aquele criterio em molde_portais.json."""
+    divs = []
+    for p in places:
+        if p.get("layer") != "oficial":
+            continue
+        for pa in p["answers"]:
+            if pa.get("via") != "molde-kanto":
+                continue
+            for q in places:
+                if q is p or q.get("layer") != "oficial":
+                    continue
+                for a in q["answers"]:
+                    if a.get("criterion") != pa["criterion"] \
+                            or a.get("via") in ("parser-icone",
+                                                "molde-kanto"):
+                        continue
+                    if a["verdict"] in ("sim", "nao") \
+                            and pa["verdict"] in ("sim", "nao") \
+                            and a["verdict"] != pa["verdict"]:
+                        divs.append({
+                            "portal": pa.get("portal"),
+                            "criterio": pa["criterion"],
+                            "tema": pa.get("tema"),
+                            "molde_verdict": pa["verdict"],
+                            "molde_url": p["url"],
+                            "olho_verdict": a["verdict"],
+                            "olho_url": q["url"],
+                            "olho_quote": a.get("quote") or "",
+                        })
+    if not divs:
+        return
+    base["molde_divergencias"] = divs
+    base["notes"].append(
+        f"Molde Kanto × olho: {len(divs)} divergência(s) entre "
+        "camadas nesta entrega — registradas em "
+        "'molde_divergencias' pro Jarbas decidir; nenhum "
+        "veredito foi trocado por causa delas.")
+    if molde_kanto is not None:
+        from collections import Counter
+        for (host, tema), n in Counter(
+                (d["portal"], d["tema"]) for d in divs).items():
+            if n >= 2 and tema and molde_kanto.desativa_criterio(
+                    host, tema,
+                    f"{n} divergências molde×olho no critério "
+                    f"{tema} na entrega do QUERO Nº "
+                    f"{want.get('number')}"):
+                base["notes"].append(
+                    f"Auto-desconfiança: o critério {tema} do "
+                    f"molde do portal {host} foi DESLIGADO por "
+                    "acumular divergências — volta só com o "
+                    "portão de confiança refeito.")
+                log(f"molde kanto: criterio {tema} do portal "
+                    f"{host} DESLIGADO por {n} divergencias "
+                    "nesta entrega")
 
 
 def _criterios_cobertos(places, criteria):
@@ -4494,23 +4615,37 @@ def hunt_fact(want):
             # olho le normal). Sem parser, restantes = tudo e o
             # comportamento e o de sempre.
             parser_resp = {}
+            molde_resp = {}
             if layer == "oficial" and page_html:
-                parser_resp = _parser_respostas(
+                # Molde Kanto PRIMEIRO: na pagina do Kanto ele
+                # subsome o parser de icones (le a ficha inteira,
+                # nao so o icone do onsen). Nos outros portais, o
+                # parser segue sendo o caminho de sempre.
+                molde_resp = _molde_respostas(
                     cand["url"], page_html, criteria)
-                if parser_resp:
-                    log(f"parser de icones: {len(parser_resp)} "
+                if molde_resp:
+                    log(f"molde kanto: {len(molde_resp)} "
                         f"criterio(s) sem o olho em {cand['url']} "
-                        f"({', '.join(parser_resp)})")
+                        f"({', '.join(molde_resp)})")
+                if not _eh_kanto(cand["url"]):
+                    parser_resp = _parser_respostas(
+                        cand["url"], page_html, criteria)
+                    if parser_resp:
+                        log(f"parser de icones: {len(parser_resp)} "
+                            f"criterio(s) sem o olho em {cand['url']} "
+                            f"({', '.join(parser_resp)})")
+            respostas_portal = dict(parser_resp)
+            respostas_portal.update(molde_resp)
             restantes = [c for c in criteria
-                         if c["id"] not in parser_resp]
+                         if c["id"] not in respostas_portal]
             if restantes:
                 name, answers = eye_read_page(
                     cand["url"], _excerpts(full_text, restantes),
                     restantes)
             else:
                 name, answers = "", []
-            if parser_resp:
-                answers = _funde_respostas(answers, parser_resp,
+            if respostas_portal:
+                answers = _funde_respostas(answers, respostas_portal,
                                            criteria)
             # Freio de visao (proposta 2 da auditoria, aprovada
             # 2026-11-30): a leitura de imagens so roda nos 2
@@ -4559,7 +4694,8 @@ def hunt_fact(want):
             if layer == "oficial" and len(full_text) >= 4000 \
                     and restantes and all(
                         a["verdict"] == "nao_diz" for a in answers
-                        if a.get("via") != "parser-icone"):
+                        if a.get("via") not in ("parser-icone",
+                                                "molde-kanto")):
                 try:
                     name2, answers2 = eye_read_page(
                         cand["url"],
@@ -4753,6 +4889,11 @@ def hunt_fact(want):
     # (e desliga portal reincidente) sem trocar veredito nenhum.
     _parser_divergencias(want, places, base)
 
+    # Molde Kanto x olho entre camadas: mesmo registro, mesma
+    # regra (nunca troca veredito; 2+ do mesmo criterio desligam
+    # so aquele criterio do molde).
+    _molde_divergencias(want, places, base)
+
     povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
         base["povo"] = povo_dados
@@ -4796,6 +4937,14 @@ def hunt_fact(want):
             "citação é a legenda do portal + a marca da estação, "
             "e a resposta fica marcada como (parser-icone) nas "
             "fichas. Preço e fechamento nunca vêm do parser.")
+    if any(a.get("via") == "molde-kanto" for p in places
+           for a in p["answers"]):
+        base["notes"].append(
+            "Parte das respostas veio do MOLDE do portal Kanto "
+            "(ficha estruturada da estação, sem gastar o olho): a "
+            "citação é a legenda do portal + a marca da estação, "
+            "e a resposta fica marcada como (molde-kanto) nas "
+            "fichas. Preço e fechamento nunca vêm do molde.")
     base["notes"].append(
         "Cada veredito só vale com o trecho da página ao lado — sem "
         "trecho, o Karutaro marca NÃO DIZ. Leitura de " +
