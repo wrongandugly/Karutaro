@@ -1,0 +1,208 @@
+{
+ "gerado_em": "2026-11-30",
+ "portais": {
+  "www.cbr.mlit.go.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30 (Chubu MLIT): páginas das estações em prosa/tabela simples, sem sistema de ícones nem legenda. Fora do parser."
+  },
+  "www.cgr.mlit.go.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30 (Chugoku MLIT): idem — sem ícones/legenda. Fora do parser."
+  },
+  "www.hokkaido-michinoeki.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30: facilidades só em prosa nas páginas das estações (ex.: 温浴施設 citado no texto de 三笠) — sem pictogramas, sem legenda. Fora do parser."
+  },
+  "www.hokuriku-michinoeki.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30: portal é um app JavaScript — o HTML cru da página da estação não traz marcas nem texto (o hunter lê via texto resgatado, sem HTML). Sem HTML estruturado, o parser não tem o que ler. Fora."
+  },
+  "www.kanto-michinoeki.jp": {
+   "agreement": "amostra oficial: testadas 7 · presenças 2/2 · concorda-nao 0 · compatíveis 4 · olho-erro-legenda 1 · contradições reais 0 · fetch falhou 0 · registros anulados fora do portão: 14",
+   "criterios": {
+    "onsen": "facility5 温泉施設 (presença apenas — preço nunca é do parser). 宿泊施設/キャンプ場等 NÃO viram 車中泊; não há pictograma de cachorro/dog run na legenda."
+   },
+   "divergencias_teste": [],
+   "enabled": false,
+   "legend_evidence": "Página real (map_single.php?id_name=2&single_name=12, lida em 2026-11-30): bloco 'ピクトグラムの説明' com os 18 pictogramas nomeados — facility0=ATM, facility1=ベビーベッド, facility2=レストラン, facility3=軽食・喫茶, facility4=宿泊施設, facility5=温泉施設, facility6=キャンプ場等, facility7=公園, facility8=展望台, facility9=美術館・博物館, facility10=ガソリンスタンド, facility11=EV充電施設, facility12=無線LAN, facility13=シャワー, facility14=体験施設, facility15=観光案内, facility16=身障者用トイレ, facility17=ショップ. Item verbatim da legenda: <li><img src=\"images2018/map/picto/facility5_on.jpg\" title=\"温泉施設\">温泉施設</li>",
+   "olho_erro_legenda": [
+    {
+     "estacao": "上野",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "a citação do olho é texto da legenda do portal, não marca desta estação"
+    }
+   ],
+   "sistema": "Pictogramas facilityN_on.jpg (tem) / facilityN_off.jpg (não tem), com title=nome da facilidade, no bloco <!-- ピクト表示 --> da página da estação; a legenda <!-- ピクトグラムの説明 --> vem na MESMA página.",
+   "tested_n": 7,
+   "tested_em": "2026-11-30T13:52:40+09:00",
+   "verificacao_manual": [
+    {
+     "estacao": "赤城の恵 (前橋市)",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+     "caso": "Na medição bruta (sem higiene de amostra), o parser disse onsen=sim e o 'olho' do registro dizia nao_diz — mas aquele registro (results-140) era camada fora_do_assunto: a leitura foi uma colagem (read_pages mistura yoshioka-onsen.jp e outros) e a casa anulou o veredito.",
+     "verdade_de_campo": "A estação TEM banho: a camada oficial de turismo (gunma-kanko.jp/spots/595) respondeu onsen=sim citando 'あいのやまの湯 11：00～20：00', e o site do banho (ainoyamanoyu.jp) publica adulto ¥520. O ícone do portal (facility5 on) está CERTO; o caso é defeito da amostra, não do parser."
+    }
+   ],
+   "amostra_anulados": [
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=12",
+     "fonte": "results-133.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+     "fonte": "results-134.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=14",
+     "fonte": "results-135.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅しもにた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15",
+     "fonte": "results-136.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16",
+     "fonte": "results-137.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 「霊山たけやま」",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=18",
+     "fonte": "results-138.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
+     "fonte": "results-139.json",
+     "olho": {
+      "onsen": "sim",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+     "fonte": "results-140.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 「甘楽」",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+     "fonte": "results-141.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅あぐりーむ昭和",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
+     "fonte": "results-142.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=4",
+     "fonte": "results-105.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=5",
+     "fonte": "results-106.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅 両神温泉薬師の湯",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
+     "fonte": "results-107.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "nao_diz",
+      "dog": "nao_diz"
+     }
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+     "fonte": "results-109.json",
+     "olho": {
+      "onsen": "nao_diz",
+      "shachuhaku": "sim",
+      "dog": "nao_diz"
+     }
+    }
+   ]
+  },
+  "www.kkr.mlit.go.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30 (Kinki MLIT): idem — prosa, sem ícones/legenda. Fora do parser."
+  },
+  "www.michinoeki-tohoku.com": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30: a página da estação publica só所在地・電話・定休日・link do site próprio — nenhuma marca estruturada de facilidade e nenhuma legenda. Fora do parser."
+  },
+  "www.qsr.mlit.go.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30 (Kyushu MLIT): TEM pictogramas on/off com alt (pict/small/spa_on.gif=温泉 etc.), mas nenhuma legenda em texto foi encontrada no portal definindo o conjunto e a convenção on/off — sem legenda publicada, a regra da casa é NÃO habilitar. Reavaliar se um dia o portal publicar a legenda."
+  },
+  "www.skr.mlit.go.jp": {
+   "enabled": false,
+   "motivo": "Levantamento 2026-11-30 (Shikoku MLIT): lista estruturada de facilidades (<li id=\"spa\" title=\"温泉\" class=\"inactive\">), mas o significado presente/ausente mora numa classe CSS ('inactive'), sem legenda em texto publicada — e não há estações de Shikoku já lidas pelo olho pra montar a amostra do portão. Não habilitado."
+  }
+ },
+ "regra": "Portal só é habilitado pelo portão de confiança (teste_parser.py): amostra >= 20 estações já lidas pelo olho, 100% de concordância nos vereditos de presença do parser e zero contradições reais. Sem legenda publicada, nem entra no portão. Em produção, 2+ divergências parser×olho numa mesma entrega desligam o portal automaticamente (auto-desconfiança).",
+ "versao": 1
+}
