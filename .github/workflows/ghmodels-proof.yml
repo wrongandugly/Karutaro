@@ -1,0 +1,23 @@
+name: karutaro-ghmodels-proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  models: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gabarito SO pelo GitHub Models (EYE_ONLY=ghmodels)
+        env:
+          EYE_ONLY: ghmodels
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 hunter.py --selftest
+      - name: Resultado do gabarito
+        if: always()
+        run: cat selftest.json || echo "sem selftest.json"
