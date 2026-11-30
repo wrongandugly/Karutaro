@@ -11,7 +11,14 @@
 # STATUS 100 pedindo o appId). A leitura dos valores NAO foi provada — a
 # primeira corrida com a chave e o teste de verdade. Nunca inventa numero:
 # qualquer desencontro de formato vira falha registrada, nao chute.
-import json, os, sys, urllib.parse, urllib.request
+#
+# FORMA REAL (provada com chave em 2026-11-30, via coleta-estat-debug.txt):
+# o statsCode 00200573 tem SO 5 tabelas — as edicoes por ano-base do banco
+# (2005/2010/2015/2020/2025). TITLE/STAT_NAME sao OBJETOS {"$": nome}, nao
+# strings. A tabela vigente e a de MAIOR ano-base. A variacao ano a ano vem
+# da classe de variacao (表章事項) quando ela existe; senao, e calculada dos
+# indices oficiais do mesmo mes em anos seguidos (nunca chutada).
+import json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
@@ -51,55 +58,113 @@ def api(path, params, appid):
     return d
 
 
+def _texto(x):
+    """TITLE/STAT_NAME da API sao objetos {"$": nome}; aceita string tambem."""
+    if isinstance(x, dict):
+        return str(x.get("$", ""))
+    return str(x or "")
+
+
+def _ano_base(t):
+    s = _texto(t.get("STATISTICS_NAME")) + _texto(t.get("TITLE"))
+    m = re.search(r"平成(\d+)年基準", s)
+    if m:
+        return 1988 + int(m.group(1))
+    m = re.search(r"令和(\d+)年基準", s)
+    if m:
+        return 2018 + int(m.group(1))
+    m = re.search(r"(\d{4})年基準", s)
+    if m:
+        return int(m.group(1))
+    return 0
+
+
 def acha_tabela_cpi(appid):
-    """A tabela mais recente do CPI nacional com variacao anual do 総合."""
+    """A tabela vigente do CPI: a edicao de MAIOR ano-base das 5 do banco."""
     d = api("getStatsList", {"lang": "J", "statsCode": "00200573",
                              "limit": 100}, appid)
     infos = (d.get("GET_STATS_LIST", {}).get("DATALIST_INF", {})
              .get("TABLE_INF", []))
     if isinstance(infos, dict):
         infos = [infos]
-    candidatas = []
-    for t in infos:
-        titulo = str(t.get("TITLE", "")) + str(t.get("STAT_NAME", ""))
-        if "前年同月比" in titulo and "総合" in titulo:
-            candidatas.append(t)
-    if not candidatas:
-        # sem a tabela de variacao pronta: pega a mais recente do CPI nacional
-        for t in infos:
-            if "全国" in str(t.get("TITLE", "")):
-                candidatas.append(t)
-    if not candidatas:
-        raise ValueError("nenhuma tabela do CPI encontrada (lista com %d)" % len(infos))
-    candidatas.sort(key=lambda t: str(t.get("UPDATED_DATE", "")), reverse=True)
-    return str(candidatas[0].get("@id"))
+    if not infos:
+        raise ValueError("lista de tabelas do CPI vazia")
+    infos.sort(key=lambda t: (_ano_base(t), str(t.get("UPDATED_DATE", ""))),
+               reverse=True)
+    return str(infos[0].get("@id"))
 
 
-def le_cpi(appid, stats_data_id):
-    d = api("getStatsData", {"lang": "J", "statsDataId": stats_data_id,
-                             "limit": 100000}, appid)
-    raiz = d.get("GET_STATS_DATA", {})
-    stat = raiz.get("STATISTICAL_DATA", {})
-    # mapa codigo->nome das classes (pra achar 総合 e 全国 pelo NOME, nao pelo chute)
-    nomes = {}
-    cinf = stat.get("CLASS_INF", {}).get("CLASS_OBJ", [])
+def _classes(class_inf):
+    """{oid: {codigo: nome}} a partir de um CLASS_INF."""
+    saida = {}
+    cinf = class_inf.get("CLASS_OBJ", [])
     if isinstance(cinf, dict):
         cinf = [cinf]
     for obj in cinf:
-        oid = obj.get("@id")
         classes = obj.get("CLASS", [])
         if isinstance(classes, dict):
             classes = [classes]
-        for c in classes:
-            nomes[(oid, c.get("@code"))] = c.get("@name", "")
+        saida[obj.get("@id")] = {c.get("@code"): c.get("@name", "")
+                                 for c in classes}
+    return saida
+
+
+def _param(oid):
+    return "cd" + oid[:1].upper() + oid[1:]
+
+
+def _ym(nome_tempo):
+    m = re.match(r"(\d{4})年(\d{1,2})月", str(nome_tempo or ""))
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)))
+
+
+def le_cpi(appid, stats_data_id):
+    # 1) meta primeiro: os codigos de 全国/総合 (e da variacao, se houver
+    #    classe 表章事項) vem dos NOMES das classes, nunca do chute — e o
+    #    pedido de dados ja vai filtrado (a tabela crua tem 13M de valores).
+    meta = api("getMetaInfo", {"lang": "J", "statsDataId": stats_data_id},
+               appid)
+    mclasses = _classes(meta.get("GET_META_INFO", {}).get("CLASS_INF", {}))
+    area_cod = next((c for c, n in mclasses.get("area", {}).items()
+                     if n == "全国"), None)
+    item_oid = item_cod = None
+    for quer_escola in (True, False):
+        for oid, mapa in mclasses.items():
+            if oid in ("area", "time"):
+                continue
+            nomes_cls = set(mapa.values())
+            if "総合" in nomes_cls and (not quer_escola or "食料" in nomes_cls):
+                item_oid = oid
+                item_cod = next(c for c, n in mapa.items() if n == "総合")
+                break
+        if item_oid:
+            break
+    hyo_oid = hyo_cod = None
+    for oid, mapa in mclasses.items():
+        if oid in ("area", "time", item_oid):
+            continue
+        for c, n in mapa.items():
+            if n == "前年同月比":
+                hyo_oid, hyo_cod = oid, c
+    if area_cod is None or item_cod is None:
+        raise ValueError("classes 全国/総合 nao achadas na meta da tabela")
+    params = {"lang": "J", "statsDataId": stats_data_id, "limit": 100000,
+              "cdArea": area_cod, _param(item_oid): item_cod}
+    if hyo_oid:
+        params[_param(hyo_oid)] = hyo_cod
+    d = api("getStatsData", params, appid)
+    stat = d.get("GET_STATS_DATA", {}).get("STATISTICAL_DATA", {})
+    classes = _classes(stat.get("CLASS_INF", {})) or mclasses
+    nomes = {(oid, cod): nome for oid, mapa in classes.items()
+             for cod, nome in mapa.items()}
     valores = stat.get("DATA_INF", {}).get("VALUE", [])
     if isinstance(valores, dict):
         valores = [valores]
     linhas = []
     for v in valores:
         rotulos = set()
-        for oid_nome in nomes:
-            pass
         for k, cod in v.items():
             if k.startswith("@cat") or k.startswith("@area"):
                 oid = "cat" + k[4:] if k.startswith("@cat") else "area"
@@ -111,16 +176,34 @@ def le_cpi(appid, stats_data_id):
             numero = float(v.get("$"))
         except (TypeError, ValueError):
             continue
-        linhas.append({"tempo": tempo, "rotulos": rotulos, "valor": numero})
-    # 総合 (e 全国 quando houver classe de area): o mes mais recente vence
+        linhas.append({"tempo": tempo, "rotulos": rotulos, "valor": numero,
+                       "ym": _ym(nomes.get(("time", tempo)))})
     alvo = [l for l in linhas if "総合" in l["rotulos"]
-            and (not any("全国" in x["rotulos"] or "東京都区部" in x["rotulos"]
-                         for x in linhas) or "全国" in l["rotulos"])]
+            and "全国" in l["rotulos"]]
     if not alvo:
-        raise ValueError("valor do 総合 nao encontrado (%d valores lidos)" % len(linhas))
-    alvo.sort(key=lambda l: l["tempo"], reverse=True)
-    top = alvo[0]
-    return {"mes": top["tempo"], "cpi_total_yoy_pct": top["valor"]}
+        raise ValueError("valor do 総合/全国 nao encontrado (%d valores lidos)"
+                         % len(linhas))
+    if hyo_oid:
+        # a variacao oficial ja veio filtrada pela classe 表章事項
+        alvo.sort(key=lambda l: (l["ym"] or (0, 0), l["tempo"]), reverse=True)
+        top = alvo[0]
+        return {"mes": top["tempo"], "cpi_total_yoy_pct": top["valor"]}
+    # tabela so de indices: a variacao ano a ano sai dos indices oficiais
+    # do mesmo mes em anos seguidos (derivacao registrada, nunca chute)
+    por_mes = {}
+    for l in alvo:
+        if l["ym"]:
+            por_mes[l["ym"]] = l
+    if not por_mes:
+        raise ValueError("tempos mensais nao reconhecidos")
+    ult = max(por_mes)
+    ant = (ult[0] - 1, ult[1])
+    if ant not in por_mes:
+        raise ValueError("sem o mesmo mes do ano anterior p/ a variacao")
+    yoy = round((por_mes[ult]["valor"] / por_mes[ant]["valor"] - 1) * 100, 1)
+    log("e-Stat: sem classe de variacao; YoY calculado dos indices oficiais "
+        "%s e %s" % (por_mes[ult]["tempo"], por_mes[ant]["tempo"]))
+    return {"mes": por_mes[ult]["tempo"], "cpi_total_yoy_pct": yoy}
 
 
 def main():
@@ -131,6 +214,9 @@ def main():
     try:
         tabela = acha_tabela_cpi(appid)
         cpi = le_cpi(appid, tabela)
+        if abs(cpi["cpi_total_yoy_pct"]) > 20:
+            raise ValueError("variacao fora da faixa (%s) — nao gravo"
+                             % cpi["cpi_total_yoy_pct"])
     except Exception as e:
         log("e-Stat FALHOU: %s" % e)
         try:
