@@ -3,51 +3,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGAINDEX — QUANTO TÁ? A cesta da vida, com fonte</title>
 <style>
- body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}
- .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
- .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}
- h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}
- a{color:#00e;text-decoration:underline;cursor:pointer}
- .line{padding:7px 0;border-bottom:1px solid #ddd}
- .meta{font-size:13px;color:#333}
- .note{font-size:12.5px;color:#555}
+ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1c1a15;background:#FFF9EC;font-size:15px;line-height:1.45}
+ .wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+ .mast{background:#000;color:#fff;font-weight:bold;letter-spacing:3px;font-size:13px;padding:9px 12px;border-radius:6px}
+ h1{font-size:27px;margin:14px 0 2px}
+ h1 .dourado{color:#B8860B}
+ a{color:#8A6100;text-decoration:underline;cursor:pointer}
+ .line{padding:7px 0;border-bottom:1px solid #eee}
+ .meta{font-size:13px;color:#4a463c}
+ .note{font-size:12.5px;color:#6b6656}
+ .pad{padding:12px 14px}
  .big{font-size:17px;font-weight:bold}
- .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}
- .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}
- .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}
- .povo{border:2px dashed #666;padding:10px 12px;margin:16px 0;background:#f7f7f7}
- .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px}
- .povo-form{border:2px solid #000;padding:10px 12px;margin:16px 0}
- .povo-form .who{font-weight:bold;font-size:12px;letter-spacing:1px}
- .prow{margin:9px 0}
- .mapbtn{border:2px solid #000;background:#fff;padding:7px 10px;font-size:14px;cursor:pointer;margin:4px 0}
- .povo-form select,.povo-form input[type=number],.povo-form input[type=text]{border:2px solid #000;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ /* HEROI — a sala em 3 segundos */
+ .heroi{background:#FFB703;border:3px solid #000;border-radius:16px;padding:16px;margin:16px 0;box-shadow:5px 5px 0 #000}
+ .heroi-rotulo{font-size:12px;font-weight:bold;letter-spacing:2px}
+ .heroi-num{font-size:56px;font-weight:900;line-height:1.02;letter-spacing:-1px}
+ .heroi-base{font-size:12.5px;font-weight:bold}
+ .manchetes{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+ .manchete{background:#fff;border:2px solid #000;border-radius:999px;padding:4px 11px;font-size:13.5px}
+ .mover{margin-top:12px;font-size:14.5px}
+ .carimbo-wrap{margin-top:12px;text-align:right}
+ .carimbo-wrap:empty{display:none;margin:0}
+ .carimbo-in{display:inline-block;border:3px double #8A6100;color:#7A5200;background:rgba(255,255,255,.92);padding:7px 12px;border-radius:8px;transform:rotate(-4deg);font-size:12px;line-height:1.4;text-align:center;letter-spacing:.4px;font-weight:bold}
+ .carimbo-in b{font-size:20px}
+ /* PAINEIS das camadas */
+ .painel{background:#fff;border:2px solid #E7D8AE;border-radius:14px;margin:18px 0;overflow:hidden}
+ .painel .who{font-weight:bold;font-size:12px;letter-spacing:1.5px;padding:9px 14px}
+ .painel .who.ouro{background:#F5B301;color:#000}
+ .painel.selo{border-color:#B8860B}
+ .painel.selo .who{background:#8A6100;color:#fff}
+ .painel.mc{border:3px solid #F5B301;background:#FFF6DB}
+ .painel.mc .who{background:#FFB703;color:#000}
+ #selo-oficial,#minha-cesta{padding:12px 14px}
+ #selo-oficial .big{font-size:30px;font-weight:900;color:#8A6100}
+ /* CARDS dos itens */
+ .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:12px}
+ .card{border:2px solid #ccc;border-radius:12px;padding:10px 11px;background:#fff}
+ .card-nome{font-weight:bold;font-size:13px;line-height:1.3}
+ .card-preco{font-size:25px;font-weight:900;line-height:1.15;margin:2px 0}
+ .card-preco .suf{font-size:14px;font-weight:bold;color:#555}
+ .card .meta{font-size:11.5px}
+ .card-var{margin-top:5px}
+ .chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:bold;color:#fff;background:#888}
+ .chip.sobe{background:#C0392B}
+ .chip.cai{background:#1E7B34}
+ .chip.comeco{background:#F1EAD2;color:#6b6656;border:1px solid #D9C98F}
  .hist svg{display:block;margin:5px 0 1px}
+ /* MINHA CESTA */
  .mc-row{display:flex;gap:8px;align-items:baseline;margin:8px 0;flex-wrap:wrap}
  .mc-row .mc-nome{min-width:200px}
- .mc-row input[type=number]{border:2px solid #000;padding:6px;font-size:14px;background:#fff;width:76px}
- .mc-total{border-top:2px solid #000;margin-top:10px;padding-top:8px}
-</style></head><body><div class="wrap">
+ .mc-row input[type=number]{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;width:76px}
+ .mc-total{border-top:2px solid #B8860B;margin-top:10px;padding-top:8px}
+ .mc-total .big{font-size:25px;font-weight:900;color:#8A6100}
+ /* POVO — relato nunca tem selo: tracejado pra sempre */
+ .povo{border:2px dashed #B8860B;border-radius:14px;padding:10px 12px;margin:16px 0;background:#FFFDF4}
+ .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px;color:#8A6100}
+ .povo-form{background:#fff;border:2px solid #E7D8AE;border-radius:14px;margin:16px 0;overflow:hidden}
+ .povo-form .who{font-weight:bold;font-size:12px;letter-spacing:1.5px;padding:9px 14px;background:#F5B301}
+ .povo-form .corpo{padding:4px 14px 12px}
+ .prow{margin:9px 0}
+ .mapbtn{border:2px solid #000;background:#FFB703;color:#000;font-weight:bold;border-radius:9px;padding:7px 14px;font-size:14px;cursor:pointer;margin:4px 0}
+ .mapbtn:disabled{opacity:.45;cursor:default}
+ .povo-form select,.povo-form input[type=number],.povo-form input[type=text]{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ .seal{border:1px solid #D9C98F;background:#FFF6DB;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#4a463c;margin-top:14px}
+ @media (max-width:420px){ .heroi-num{font-size:46px} .cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} }
+</style></head><body><!-- QUANTO TA? v2 — sala dourada (familia BOLSO) --><div class="wrap">
 <div class="mast">AGAINDEX</div>
 <div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
 
- <h1>QUANTO TÁ?</h1>
+ <h1>QUANTO <span class="dourado">TÁ?</span></h1>
  <div class="meta">A cesta da vida no Japão: quanto custa o arroz e o combustível — e quanto o povo diz que pagou. São <b>três camadas que não se misturam</b>: a coleta do Karutaro, tirada de arquivos oficiais com fonte e data; o selo oficial do governo, o IPC mensal da e-Stat; e o relato de quem pagou, publicado <b>sem conferência</b>.</div>
 
- <div class="comment"><div class="who">NOSSA COLETA — KARUTARO</div>
-  <div id="coleta"><div class="note">Carregando a coleta da semana…</div></div>
+ <div class="heroi">
+  <div id="heroi-corpo"><div class="note" style="color:#5c4a00">Carregando a cesta da semana…</div></div>
+  <div class="carimbo-wrap" id="selo-carimbo"></div>
  </div>
 
- <div class="comment"><div class="who">SELO OFICIAL — GOVERNO DO JAPÃO · IPC MENSAL</div>
+ <div class="painel"><div class="who ouro">NOSSA COLETA — KARUTARO</div>
+  <div id="coleta"><div class="note pad">Carregando a coleta da semana…</div></div>
+ </div>
+
+ <div class="painel selo"><div class="who">SELO OFICIAL — GOVERNO DO JAPÃO · IPC MENSAL</div>
   <div id="selo-oficial"><div class="note">Carregando o selo oficial…</div></div>
  </div>
 
- <div class="comment"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
-  <div class="note">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
+ <div class="painel mc"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
+  <div class="note" style="padding:10px 14px 0">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
   <div id="minha-cesta"><div class="note">Carregando os preços…</div></div>
  </div>
 
  <div class="povo-form"><div class="who">QUANTO VOCÊ PAGOU?</div>
+  <div class="corpo">
   <div class="note">Comprou algum item da cesta? Diga quanto pagou — entra como <b>“quem pagou diz”, não conferido</b>: a gente não confere e não mistura com a coleta oficial. Sem nome, sem cadastro. Um relato por item neste aparelho.</div>
   <div class="prow">Item: <select id="qp-item">
    <option value="arroz5kg">Arroz 5 kg</option>
@@ -59,6 +105,7 @@
   <div class="prow">Preço pago: ¥ <input type="number" id="qp-preco" min="1" max="1000000" step="any" inputmode="decimal" placeholder="ex.: 2780"></div>
   <div class="prow">Cidade: <input type="text" id="qp-cidade" maxlength="80" placeholder="ex.: 行田市（opcional）"></div>
   <button class="mapbtn" id="qp-btn">Relatar</button> <span class="note" id="qp-msg"></span>
+  </div>
  </div>
 
  <div class="povo"><div class="who">QUEM PAGOU DIZ (não conferido)</div>
@@ -87,24 +134,24 @@ const ITENS = {arroz5kg:'Arroz 5 kg', gasolina:'Gasolina (litro)', diesel:'Diese
 const SB_URL = 'https://epfntdlcewejocymrmxh.supabase.co';
 const SB_KEY = 'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI';
 
-// ---------- series da coleta (mesma ordem do caderno) ----------
+// ---------- series da coleta (mesma ordem do caderno; 'cor' = cor do cartao) ----------
 function dm(iso){ const p = (iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : (iso || ''); }
 const SERIES = [
- {id:'arroz5kg', nome:'Arroz 5 kg (média de todos)', curto:'Arroz 5 kg', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:1,
+ {id:'arroz5kg', nome:'Arroz 5 kg (média de todos)', curto:'Arroz 5 kg', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:1, cor:'#C9920A',
   valor:e => e.arroz && e.arroz.preco_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
- {id:'arroz_marca', nome:'Arroz de marca 5 kg', curto:'Arroz de marca', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0,
+ {id:'arroz_marca', nome:'Arroz de marca 5 kg', curto:'Arroz de marca', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0, cor:'#7C5CBF',
   valor:e => e.arroz && e.arroz.marca_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
- {id:'arroz_mistura', nome:'Arroz mistura/PB 5 kg', curto:'Arroz mistura', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0,
+ {id:'arroz_mistura', nome:'Arroz mistura/PB 5 kg', curto:'Arroz mistura', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0, cor:'#9C6B30',
   valor:e => e.arroz && e.arroz.mistura_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
- {id:'gasolina', nome:'Gasolina (litro)', curto:'Gasolina', suf:'/L', mcUnid:'litro(s)', mcDef:40,
+ {id:'gasolina', nome:'Gasolina (litro)', curto:'Gasolina', suf:'/L', mcUnid:'litro(s)', mcDef:40, cor:'#E07B00',
   valor:e => e.combustivel_saitama && e.combustivel_saitama.gasolina_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
- {id:'haioku', nome:'Gasolina premium — haioku (litro)', curto:'Haioku', suf:'/L', mcUnid:'litro(s)', mcDef:0,
+ {id:'haioku', nome:'Gasolina premium — haioku (litro)', curto:'Haioku', suf:'/L', mcUnid:'litro(s)', mcDef:0, cor:'#2F5DA8',
   valor:e => e.combustivel_saitama && e.combustivel_saitama.haioku_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
- {id:'diesel', nome:'Diesel (litro)', curto:'Diesel', suf:'/L', mcUnid:'litro(s)', mcDef:0,
+ {id:'diesel', nome:'Diesel (litro)', curto:'Diesel', suf:'/L', mcUnid:'litro(s)', mcDef:0, cor:'#607D8B',
   valor:e => e.combustivel_saitama && e.combustivel_saitama.diesel_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
- {id:'lampiao', nome:'Lampião / querosene na loja (18 L)', curto:'Lampião (loja)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0,
+ {id:'lampiao', nome:'Lampião / querosene na loja (18 L)', curto:'Lampião (loja)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0, cor:'#B3541E',
   valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
- {id:'lampiao_entrega', nome:'Lampião / querosene entregue (18 L)', curto:'Lampião (entrega)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0,
+ {id:'lampiao_entrega', nome:'Lampião / querosene entregue (18 L)', curto:'Lampião (entrega)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0, cor:'#A03D63',
   valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_entrega_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'}
 ];
 function rotuloData(s, e){
@@ -123,7 +170,8 @@ function pontosDaSerie(s, cad){
   });
   return pts;
 }
-function grafSerie(pts){
+function grafSerie(pts, cor){
+  cor = cor || '#000';
   const ult = pts.slice(-12);
   const W = 320, H = 80, BASE = 62, TOP = 10;
   const max = Math.max.apply(null, ult.map(p => p.valor));
@@ -132,13 +180,50 @@ function grafSerie(pts){
   ult.forEach((p, i) => {
     const bh = Math.max(3, (p.valor / max) * (BASE - TOP));
     const x = 4 + i * passo + (passo - bw) / 2, y = BASE - bh;
-    const cor = i === n - 1 ? '#000' : '#999';
-    s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + cor + '"/>';
-    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#000">' + fmt(p.valor) + '</text>';
-    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (BASE + 12) + '" font-size="8.5" text-anchor="middle" fill="#555">' + esc(p.rotulo) + '</text>';
+    const op = i === n - 1 ? '' : ' fill-opacity="0.35"';
+    s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + cor + '"' + op + '/>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#333">' + fmt(p.valor) + '</text>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (BASE + 12) + '" font-size="8.5" text-anchor="middle" fill="#888">' + esc(p.rotulo) + '</text>';
   });
-  s += '<line x1="0" y1="' + BASE + '" x2="' + W + '" y2="' + BASE + '" stroke="#000" stroke-width="1"/>';
+  s += '<line x1="0" y1="' + BASE + '" x2="' + W + '" y2="' + BASE + '" stroke="#ddd" stroke-width="1"/>';
   return s + '</svg>';
+}
+
+// ---------- HEROI — indice, manchetes e quem mais mexeu (so com dado real) ----------
+function renderHeroi(){
+  const box = $('heroi-corpo');
+  if(!box || !CAD || !CAD.length) return;
+  const ultE = CAD[CAD.length - 1];
+  let h = '';
+  if(ultE.indice && ultE.indice.cesta !== null && ultE.indice.cesta !== undefined){
+    h += '<div class="heroi-rotulo">ÍNDICE DA CESTA</div>' +
+         '<div class="heroi-num">' + fmt(ultE.indice.cesta) + '</div>' +
+         '<div class="heroi-base">base 100 = primeira semana coletada</div>';
+  }
+  const MANCHETES = ['arroz5kg', 'gasolina', 'diesel', 'lampiao'];
+  let man = '';
+  MANCHETES.forEach(id => {
+    const s = SERIES.find(x => x.id === id);
+    const v = s && s.valor(ultE);
+    if(v === null || v === undefined) return;
+    man += '<span class="manchete"><b>' + esc(s.curto) + '</b> ¥' + fmt(v) + esc(s.suf) + '</span>';
+  });
+  if(man) h += '<div class="manchetes">' + man + '</div>';
+  let mov = null;
+  SERIES.forEach(s => {
+    const pts = pontosDaSerie(s, CAD);
+    if(pts.length >= 2){
+      const dv = (pts[pts.length - 1].valor / pts[pts.length - 2].valor - 1) * 100;
+      if(!mov || Math.abs(dv) > Math.abs(mov.dv)) mov = {s: s, dv: dv};
+    }
+  });
+  if(mov){
+    h += '<div class="mover">Quem mais mexeu na semana: <b>' + esc(mov.s.curto) + '</b> ' +
+         '<span class="chip ' + (mov.dv > 0 ? 'sobe' : (mov.dv < 0 ? 'cai' : '')) + '">' + fmtPct(mov.dv) + '</span></div>';
+  }else{
+    h += '<div class="mover">Série começando — quem mais mexeu estreia na próxima coleta semanal.</div>';
+  }
+  box.innerHTML = h;
 }
 
 // ---------- (a) NOSSA COLETA + histórico ----------
@@ -152,35 +237,40 @@ async function carregaColeta(){
     if(!Array.isArray(cad) || !cad.length) throw new Error('vazio');
     CAD = cad;
     const ultE = cad[cad.length - 1];
-    let h = '';
+    let cards = '';
     SERIES.forEach(s => {
       const pts = pontosDaSerie(s, cad);
       if(!pts.length) return;
       const ult = pts[pts.length - 1];
-      h += '<div class="line hist"><span class="big">' + esc(s.nome) + ' — ¥' + fmt(ult.valor) + esc(s.suf) + '</span>' +
-           '<br><span class="meta">' + esc(s.area) + ' · ' + esc(ult.periodo) + '</span>' +
-           grafSerie(pts);
+      cards += '<div class="card" style="border-color:' + s.cor + ';border-top:8px solid ' + s.cor + '">' +
+           '<div class="card-nome" style="color:' + s.cor + '">' + esc(s.nome) + '</div>' +
+           '<div class="card-preco">¥' + fmt(ult.valor) + '<span class="suf">' + esc(s.suf) + '</span></div>' +
+           '<div class="meta">' + esc(s.area) + ' · ' + esc(ult.periodo) + '</div>' +
+           '<div class="hist">' + grafSerie(pts, s.cor) + '</div>';
       if(pts.length >= 2){
         const ant = pts[pts.length - 2], prim = pts[0];
         const vSem = (ult.valor / ant.valor - 1) * 100;
         const vBase = (ult.valor / prim.valor - 1) * 100;
-        h += '<div class="meta">semana passada: <b>' + fmtPct(vSem) + '</b> · desde ' + esc(prim.rotulo) + ': <b>' + fmtPct(vBase) + '</b></div>';
+        cards += '<div class="card-var"><span class="chip ' + (vSem > 0 ? 'sobe' : (vSem < 0 ? 'cai' : '')) + '">' + fmtPct(vSem) + ' na semana</span>' +
+                 ' <span class="meta">desde ' + esc(prim.rotulo) + ': <b>' + fmtPct(vBase) + '</b></span></div>';
       }else{
-        h += '<div class="meta">série começando — a comparação estreia na próxima coleta semanal.</div>';
+        cards += '<div class="card-var"><span class="chip comeco">série começando</span>' +
+                 ' <span class="meta">a comparação estreia na próxima coleta semanal.</span></div>';
       }
       const f = s.fonte(ultE);
-      if(f) h += '<div class="note">fonte: ' + esc(f) + '</div>';
-      h += '</div>';
+      if(f) cards += '<div class="note">fonte: ' + esc(f) + '</div>';
+      cards += '</div>';
     });
-    if(ultE.indice && ultE.indice.cesta){
-      h += '<div class="line">Índice da cesta: <b>' + fmt(ultE.indice.cesta) + '</b> <span class="meta">(base 100 = primeira semana coletada)</span></div>';
-    }
-    if(ultE.coletado_em) h += '<div class="note" style="margin-top:6px">Coletado pelo Karutaro em ' + esc(ultE.coletado_em) + '.</div>';
-    if(!h) throw new Error('sem itens');
+    if(!cards) throw new Error('sem itens');
+    let h = '<div class="cards">' + cards + '</div>';
+    if(ultE.coletado_em) h += '<div class="note" style="padding:0 14px 12px">Coletado pelo Karutaro em ' + esc(ultE.coletado_em) + '.</div>';
     box.innerHTML = h;
+    renderHeroi();
   }catch(err){
     CAD = null;
-    box.innerHTML = '<div class="note">A coleta desta semana está indisponível no momento.</div>';
+    box.innerHTML = '<div class="note pad">A coleta desta semana está indisponível no momento.</div>';
+    const hb = $('heroi-corpo');
+    if(hb) hb.innerHTML = '<div class="note" style="color:#5c4a00">A coleta desta semana está indisponível no momento.</div>';
   }
   renderMinhaCesta();
 }
@@ -363,6 +453,8 @@ async function carregaSeloOficial(){
     if(!ref) throw new Error('mes?');
     const yoy = Number(e.cpi_total_yoy_pct);
     if(isNaN(yoy)) throw new Error('yoy?');
+    const sc = $('selo-carimbo');
+    if(sc) sc.innerHTML = '<span class="carimbo-in">SELO OFICIAL · GOVERNO DO JAPÃO<br><b>' + fmtPct(yoy) + '</b> em 12 meses<br>' + MESES_PT[ref.mes - 1] + ' de ' + ref.ano + '</span>';
     let h = '<div class="line"><span class="big">' + fmtPct(yoy) + '</span>' +
       ' <span class="meta">— preços no Japão contra o mesmo mês do ano passado (índice de preços ao consumidor, IPC, país inteiro)</span>' +
       '<br><span class="meta">mês de referência: <b>' + MESES_PT[ref.mes - 1] + ' de ' + ref.ano + '</b> （' + ref.ano + '年' + ref.mes + '月）</span></div>';
