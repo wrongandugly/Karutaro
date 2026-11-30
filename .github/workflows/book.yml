@@ -28,6 +28,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          for f in livro.pdf; do [ -e "$f" ] && git add "$f"; done
-          git commit -m "livro: PDF gerado das fichas" || echo "sem mudancas"
-          git push
+          python3 salva.py "livro: PDF gerado das fichas" livro.pdf
