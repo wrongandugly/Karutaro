@@ -25,6 +25,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          for f in wave-result.json; do [ -e "$f" ] && git add "$f"; done
-          git commit -m "onda: resultado da varredura" || echo "sem mudancas"
-          git push
+          python3 salva.py "onda: resultado da varredura" wave-result.json
