@@ -1,0 +1,46 @@
+name: Karutaro montador de ondas
+
+# O montador de ondas: mantem a fila de QUEROs de fato (wants.json)
+# alimentada sem o Jarbas. A cada 6 horas olha a profundidade da
+# fila; se caiu abaixo de 40 nao-entregues, monta a proxima
+# provincia da ordem geografica (montador.py) e grava o wants.json.
+# O push no wants.json dispara o turno de caca (hunt.yml) sozinho —
+# esse e o ponto. SEM gatilho de push no wants.json aqui: o proprio
+# commit do montador nao pode acorda-lo de novo em loop. O push em
+# montador.py/cadastro-michi.json roda uma vez (prova e manutencao).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 */6 * * *'
+  push:
+    paths:
+      - 'montador.py'
+      - 'cadastro-michi.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-montador
+  cancel-in-progress: false
+
+jobs:
+  montador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Monta a proxima onda se a fila estiver baixa
+        run: python3 montador.py
+      - name: Grava o wants.json se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          git add wants.json
+          if git diff --cached --quiet; then echo "sem mudancas — nada a gravar"; exit 0; fi
+          git commit -m "montador de ondas - nova provincia enfileirada"
+          ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main; then if git push; then ok=1; break; fi; elif python3 resolver_conflito.py; then GIT_EDITOR=true git rebase --continue || git rebase --abort; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "FILA NAO GRAVADA apos 5 tentativas"; exit 1; }
