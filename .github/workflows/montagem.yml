@@ -7,6 +7,9 @@ name: Karutaro montagem do diretorio
 # só o que mudou (montagem.py é idempotente: sem mudança, sem commit).
 # O push em montagem.py/montagem.yml roda uma vez (prova e manutenção)
 # — mesmo padrão do montador de ondas.
+# CONTINUO: o push em facts.json/results-*.json (cada entrega da caça)
+# também dispara a montagem — leu, entregou, entrou no diretório, sem
+# esperar o lote das 3 horas (o cron fica como rede de segurança).
 
 on:
   workflow_dispatch:
@@ -16,6 +19,8 @@ on:
     paths:
       - 'montagem.py'
       - '.github/workflows/montagem.yml'
+      - 'facts.json'
+      - 'results-*.json'
 
 permissions:
   contents: write
