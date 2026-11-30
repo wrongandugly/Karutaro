@@ -48,7 +48,7 @@
   "url": "https://www.monomiyusan.jp/",
   "answers": [
    {
-    "criterion": "crianca",
+    "criterion": "crianças",
     "label": "Pode crianças?",
     "verdict": "nao_diz",
     "quote": ""
@@ -60,9 +60,33 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-11-28T13:11:29+09:00",
+  "read_at": "2026-12-01T01:43:13+09:00",
   "layer": "oficial",
-  "want_number": 2
+  "want_number": 2,
+  "criteria": [
+   {
+    "id": "crianças",
+    "label": "Pode crianças?",
+    "ask_jp": "子供は入れますか？",
+    "keywords": [
+     "子供",
+     "小学生",
+     "幼稚園",
+     "子ども"
+    ]
+   },
+   {
+    "id": "tatuagem",
+    "label": "Pode tatuagem?",
+    "ask_jp": "タトゥーは入れますか？",
+    "keywords": [
+     "タトゥー",
+     "刺青",
+     "入れ墨",
+     "タトゥー可"
+    ]
+   }
+  ]
  },
  {
   "name": "南信州 昼神温泉公式観光サイト",
@@ -617,20 +641,41 @@
   "url": "https://mamnavi.com/%E9%95%B7%E9%87%8E%E3%81%AF%E6%B8%A9%E6%B3%89%E5%A4%A7%E5%9B%BD%EF%BC%9F%EF%BC%81%E5%AD%90%E3%81%A9%E3%82%82%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E6%A5%BD%E3%81%97%E3%82%81%E3%82%8B%E6%B8%A9%E6%B3%89/",
   "answers": [
    {
-    "criterion": "child",
-    "label": "Pode crianças?",
-    "verdict": "sim",
-    "quote": "子どもも大人も飽きずに楽しめます。"
-   },
-   {
     "criterion": "tattoo",
     "label": "Pode tatuagem?",
     "verdict": "nao_diz",
     "quote": ""
+   },
+   {
+    "criterion": "crianca",
+    "label": "Pode crianças?",
+    "verdict": "nao_diz",
+    "quote": ""
    }
   ],
-  "read_at": "2026-11-28T13:05:48+09:00",
-  "want_number": 2
+  "read_at": "2026-12-01T01:43:13+09:00",
+  "want_number": 2,
+  "criteria": [
+   {
+    "id": "tattoo",
+    "label": "Pode tatuagem?",
+    "ask_jp": "タトゥーは入れていますか？",
+    "keywords": [
+     "タトゥー",
+     "刺青"
+    ]
+   },
+   {
+    "id": "crianca",
+    "label": "Pode crianças?",
+    "ask_jp": "子供の入場は可能ですか？",
+    "keywords": [
+     "子供",
+     "家族",
+     "利用可"
+    ]
+   }
+  ]
  },
  {
   "name": "野沢温泉村",
@@ -12608,19 +12653,20 @@
  },
  {
   "name": "道の駅おおた",
-  "url": "https://vanlifer.jp/michinoeki_ota/",
+  "url": "https://www.michi-no-eki.jp/stations/views/19101",
   "answers": [
    {
     "criterion": "onsen",
     "label": "Tem banho ou onsen?",
     "verdict": "nao_diz",
-    "quote": ""
+    "quote": "",
+    "armadilha": "numero_fora_da_citacao"
    },
    {
     "criterion": "shachuhaku",
     "label": "Pode dormir no carro?",
-    "verdict": "sim",
-    "quote": "広くてフラットで車中泊に◎。"
+    "verdict": "nao_diz",
+    "quote": ""
    },
    {
     "criterion": "dogrun",
@@ -12632,11 +12678,11 @@
     "criterion": "status",
     "label": "Está fechado ou em reforma?",
     "verdict": "nao",
-    "quote": "2025年1月10日に再訪。"
+    "quote": "営業時間 9:00～19:00"
    }
   ],
-  "read_at": "2026-12-01T00:27:31+09:00",
-  "layer": "artigo",
+  "read_at": "2026-12-01T01:43:27+09:00",
+  "layer": "oficial",
   "criteria": [
    {
     "id": "onsen",
@@ -12712,7 +12758,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-01T00:27:31+09:00",
+  "read_at": "2026-12-01T01:43:27+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -12789,7 +12835,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-01T00:27:31+09:00",
+  "read_at": "2026-12-01T01:43:27+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -12839,7 +12885,7 @@
  },
  {
   "name": "道の駅津山 もくもくランド",
-  "url": "https://mokumokuland.com/",
+  "url": "https://mokumokuland.com/facility/mokumokuland/",
   "answers": [
    {
     "criterion": "onsen",
@@ -12863,10 +12909,249 @@
     "criterion": "closed",
     "label": "Estação está fechada?",
     "verdict": "nao",
-    "quote": "本日の営業時間：09:00～17:00"
+    "quote": "営業時間 クラフトショップもくもくもくハウス午前９時～午後５時（土日祝日も同様）"
    }
   ],
-  "read_at": "2026-12-01T00:32:33+09:00",
+  "read_at": "2026-12-01T01:48:15+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 154,
+  "passada": "completa",
+  "muni": "登米市"
+ },
+ {
+  "name": "太田市",
+  "url": "https://www.city.ota.gunma.jp/page/4609.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dogrun",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "status",
+    "label": "Está fechado ou em reforma?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-12-01T01:43:27+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "道の駅おおたに温泉や入浴施設はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金"
+    ]
+   },
+   {
+    "id": "shachuhaku",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "道の駅おおたで車中泊は可能ですか？ルールはありますか？",
+    "keywords": [
+     "車中泊",
+     "宿泊",
+     "禁止"
+    ]
+   },
+   {
+    "id": "dogrun",
+    "label": "Cachorro pode entrar e tem área própria?",
+    "ask_jp": "道の駅おおたはペット同伴可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "ペット",
+     "ドッグラン",
+     "同伴"
+    ]
+   },
+   {
+    "id": "status",
+    "label": "Está fechado ou em reforma?",
+    "ask_jp": "道の駅おおたは現在休館中や改装中ですか？",
+    "keywords": [
+     "休館",
+     "改装",
+     "営業"
+    ]
+   }
+  ],
+  "want_number": 145,
+  "passada": "completa",
+  "muni": "太田市"
+ },
+ {
+  "name": "moku2land.com",
+  "url": "http://moku2land.com/",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-12-01T01:48:15+09:00",
+  "layer": "fora_do_assunto",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 154,
+  "passada": "completa",
+  "muni": "登米市"
+ },
+ {
+  "name": "津山",
+  "url": "https://www.michi-no-eki.jp/stations/views/18958",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "営業時間 9:00～17:00　＜休　12/30～1/1＞"
+   }
+  ],
+  "read_at": "2026-12-01T01:48:15+09:00",
   "layer": "oficial",
   "criteria": [
    {
