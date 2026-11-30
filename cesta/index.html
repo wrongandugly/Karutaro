@@ -22,6 +22,11 @@
  .prow{margin:9px 0}
  .mapbtn{border:2px solid #000;background:#fff;padding:7px 10px;font-size:14px;cursor:pointer;margin:4px 0}
  .povo-form select,.povo-form input[type=number],.povo-form input[type=text]{border:2px solid #000;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ .hist svg{display:block;margin:5px 0 1px}
+ .mc-row{display:flex;gap:8px;align-items:baseline;margin:8px 0;flex-wrap:wrap}
+ .mc-row .mc-nome{min-width:200px}
+ .mc-row input[type=number]{border:2px solid #000;padding:6px;font-size:14px;background:#fff;width:76px}
+ .mc-total{border-top:2px solid #000;margin-top:10px;padding-top:8px}
 </style></head><body><div class="wrap">
 <div class="mast">AGAINDEX</div>
 <div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
@@ -31,6 +36,11 @@
 
  <div class="comment"><div class="who">NOSSA COLETA — KARUTARO</div>
   <div id="coleta"><div class="note">Carregando a coleta da semana…</div></div>
+ </div>
+
+ <div class="comment"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
+  <div class="note">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
+  <div id="minha-cesta"><div class="note">Carregando os preços…</div></div>
  </div>
 
  <div class="povo-form"><div class="who">QUANTO VOCÊ PAGOU?</div>
@@ -64,43 +74,193 @@ function fmt(v){
   if(Math.abs(n - Math.round(n)) < 0.001) return Math.round(n).toLocaleString('pt-BR');
   return n.toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1});
 }
+function fmtPct(v){
+  if(v === null || v === undefined || isNaN(Number(v))) return '—';
+  const n = Number(v);
+  return (n > 0 ? '+' : '') + n.toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+}
 const ITENS = {arroz5kg:'Arroz 5 kg', gasolina:'Gasolina (litro)', diesel:'Diesel (litro)', lampiao:'Lampião / querosene (18 L)', outro:'Outro item da cesta'};
 const SB_URL = 'https://epfntdlcewejocymrmxh.supabase.co';
 const SB_KEY = 'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI';
 
-// ---------- (a) NOSSA COLETA ----------
+// ---------- series da coleta (mesma ordem do caderno) ----------
+function dm(iso){ const p = (iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : (iso || ''); }
+const SERIES = [
+ {id:'arroz5kg', nome:'Arroz 5 kg (média de todos)', curto:'Arroz 5 kg', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:1,
+  valor:e => e.arroz && e.arroz.preco_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
+ {id:'arroz_marca', nome:'Arroz de marca 5 kg', curto:'Arroz de marca', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0,
+  valor:e => e.arroz && e.arroz.marca_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
+ {id:'arroz_mistura', nome:'Arroz mistura/PB 5 kg', curto:'Arroz mistura', suf:'', mcUnid:'pacote(s) de 5 kg', mcDef:0,
+  valor:e => e.arroz && e.arroz.mistura_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'nacional'},
+ {id:'gasolina', nome:'Gasolina (litro)', curto:'Gasolina', suf:'/L', mcUnid:'litro(s)', mcDef:40,
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.gasolina_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'haioku', nome:'Gasolina premium — haioku (litro)', curto:'Haioku', suf:'/L', mcUnid:'litro(s)', mcDef:0,
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.haioku_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'diesel', nome:'Diesel (litro)', curto:'Diesel', suf:'/L', mcUnid:'litro(s)', mcDef:0,
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.diesel_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'lampiao', nome:'Lampião / querosene na loja (18 L)', curto:'Lampião (loja)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0,
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'lampiao_entrega', nome:'Lampião / querosene entregue (18 L)', curto:'Lampião (entrega)', suf:'', mcUnid:'unidade(s) de 18 L', mcDef:0,
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_entrega_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'}
+];
+function rotuloData(s, e){
+  const d = s.data(e); if(!d) return '';
+  return s.tipo === 'semana' ? dm(d.split('/')[0]) : dm(d);
+}
+function rotuloPeriodo(s, e){
+  const d = s.data(e); if(!d) return '';
+  return s.tipo === 'semana' ? 'semana de ' + dm(d.split('/')[0]) : 'levantamento ' + dm(d);
+}
+function pontosDaSerie(s, cad){
+  const pts = [];
+  (cad || []).forEach(e => {
+    const v = s.valor(e);
+    if(v !== null && v !== undefined && !isNaN(Number(v))) pts.push({valor:Number(v), rotulo:rotuloData(s, e), periodo:rotuloPeriodo(s, e), entrada:e});
+  });
+  return pts;
+}
+function grafSerie(pts){
+  const ult = pts.slice(-12);
+  const W = 320, H = 80, BASE = 62, TOP = 10;
+  const max = Math.max.apply(null, ult.map(p => p.valor));
+  const n = ult.length, passo = (W - 8) / n, bw = Math.min(46, passo - 8);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="histórico de preços">';
+  ult.forEach((p, i) => {
+    const bh = Math.max(3, (p.valor / max) * (BASE - TOP));
+    const x = 4 + i * passo + (passo - bw) / 2, y = BASE - bh;
+    const cor = i === n - 1 ? '#000' : '#999';
+    s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + cor + '"/>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#000">' + fmt(p.valor) + '</text>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (BASE + 12) + '" font-size="8.5" text-anchor="middle" fill="#555">' + esc(p.rotulo) + '</text>';
+  });
+  s += '<line x1="0" y1="' + BASE + '" x2="' + W + '" y2="' + BASE + '" stroke="#000" stroke-width="1"/>';
+  return s + '</svg>';
+}
+
+// ---------- (a) NOSSA COLETA + histórico ----------
+let CAD = null;
 async function carregaColeta(){
   const box = $('coleta');
   try{
     const r = await fetch('../indice-vida.json');
     if(!r.ok) throw new Error('http ' + r.status);
     const cad = await r.json();
-    const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
-    if(!e) throw new Error('vazio');
+    if(!Array.isArray(cad) || !cad.length) throw new Error('vazio');
+    CAD = cad;
+    const ultE = cad[cad.length - 1];
     let h = '';
-    if(e.arroz && e.arroz.preco_5kg){
-      h += '<div class="line"><span class="big">Arroz 5 kg — ¥' + fmt(e.arroz.preco_5kg) + '</span><br><span class="meta">semana ' + esc(e.arroz.semana || '') + ' · fonte: ' + esc(e.arroz.fonte || '') + '</span></div>';
+    SERIES.forEach(s => {
+      const pts = pontosDaSerie(s, cad);
+      if(!pts.length) return;
+      const ult = pts[pts.length - 1];
+      h += '<div class="line hist"><span class="big">' + esc(s.nome) + ' — ¥' + fmt(ult.valor) + esc(s.suf) + '</span>' +
+           '<br><span class="meta">' + esc(s.area) + ' · ' + esc(ult.periodo) + '</span>' +
+           grafSerie(pts);
+      if(pts.length >= 2){
+        const ant = pts[pts.length - 2], prim = pts[0];
+        const vSem = (ult.valor / ant.valor - 1) * 100;
+        const vBase = (ult.valor / prim.valor - 1) * 100;
+        h += '<div class="meta">semana passada: <b>' + fmtPct(vSem) + '</b> · desde ' + esc(prim.rotulo) + ': <b>' + fmtPct(vBase) + '</b></div>';
+      }else{
+        h += '<div class="meta">série começando — a comparação estreia na próxima coleta semanal.</div>';
+      }
+      const f = s.fonte(ultE);
+      if(f) h += '<div class="note">fonte: ' + esc(f) + '</div>';
+      h += '</div>';
+    });
+    if(ultE.indice && ultE.indice.cesta){
+      h += '<div class="line">Índice da cesta: <b>' + fmt(ultE.indice.cesta) + '</b> <span class="meta">(base 100 = primeira semana coletada)</span></div>';
     }
-    const c = e.combustivel_saitama || {};
-    if(c.gasolina_l || c.diesel_l || c.lampiao_18l){
-      let partes = [];
-      if(c.gasolina_l) partes.push('Gasolina <b>¥' + fmt(c.gasolina_l) + '/L</b>');
-      if(c.diesel_l) partes.push('Diesel <b>¥' + fmt(c.diesel_l) + '/L</b>');
-      if(c.lampiao_18l) partes.push('Lampião 18 L <b>¥' + fmt(c.lampiao_18l) + '</b>');
-      h += '<div class="line"><span class="big">' + partes.join(' · ') + '</span><br><span class="meta">Saitama · levantamento ' + esc(c.levantamento || '') + ' · fonte: ' + esc(c.fonte || '') + '</span></div>';
-    }
-    if(e.indice && e.indice.cesta){
-      h += '<div class="line">Índice da cesta: <b>' + fmt(e.indice.cesta) + '</b> <span class="meta">(base 100 = primeira semana coletada)</span></div>';
-    }
-    if(e.coletado_em) h += '<div class="note" style="margin-top:6px">Coletado pelo Karutaro em ' + esc(e.coletado_em) + '.</div>';
+    if(ultE.coletado_em) h += '<div class="note" style="margin-top:6px">Coletado pelo Karutaro em ' + esc(ultE.coletado_em) + '.</div>';
     if(!h) throw new Error('sem itens');
     box.innerHTML = h;
   }catch(err){
+    CAD = null;
     box.innerHTML = '<div class="note">A coleta desta semana está indisponível no momento.</div>';
   }
+  renderMinhaCesta();
+}
+
+// ---------- (b) MINHA CESTA — só neste aparelho ----------
+const MC_KEY = 'minhaCesta1';
+function mcQuantidades(){
+  let q = {};
+  try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
+  const out = {};
+  SERIES.forEach(s => {
+    const v = Number(q[s.id]);
+    out[s.id] = isNaN(v) || v < 0 ? s.mcDef : v;
+  });
+  return out;
+}
+function mcSet(id, val){
+  const n = Number(val);
+  let q = {};
+  try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
+  q[id] = isNaN(n) || n < 0 ? 0 : n;
+  try{ localStorage.setItem(MC_KEY, JSON.stringify(q)); }catch(e){}
+  renderMinhaCesta();
+}
+function mcApagar(){
+  try{ localStorage.removeItem(MC_KEY); }catch(e){}
+  renderMinhaCesta();
+}
+function renderMinhaCesta(){
+  const box = $('minha-cesta');
+  if(!box) return;
+  if(!CAD || !CAD.length){
+    box.innerHTML = '<div class="note">Sem os preços da coleta no momento — tente de novo em instantes.</div>';
+    return;
+  }
+  const ultE = CAD[CAD.length - 1], primE = CAD[0];
+  const q = mcQuantidades();
+  let h = '';
+  SERIES.forEach(s => {
+    const pu = s.valor(ultE);
+    if(pu === null || pu === undefined) return;
+    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(s.curto) + '</b> <span class="note">¥' + fmt(pu) + esc(s.suf) + '</span></span>' +
+         '<input type="number" min="0" step="any" inputmode="decimal" value="' + q[s.id] + '" onchange="mcSet(\'' + s.id + '\', this.value)" aria-label="quantidade de ' + esc(s.curto) + '"> <span class="note">' + esc(s.mcUnid) + ' / mês</span></div>';
+  });
+  // totais: hoje = tudo que tem preco atual; comparacao = so itens com preco nas DUAS pontas
+  let hoje = 0, temHoje = false, antes = 0, hojeComp = 0, temComp = false, semHist = [];
+  SERIES.forEach(s => {
+    const qt = q[s.id]; if(!qt) return;
+    const pu = s.valor(ultE), pa = s.valor(primE);
+    if(pu !== null && pu !== undefined){ hoje += qt * Number(pu); temHoje = true; }
+    if(CAD.length >= 2 && pu !== null && pu !== undefined && pa !== null && pa !== undefined){
+      antes += qt * Number(pa); hojeComp += qt * Number(pu); temComp = true;
+    }else if(CAD.length >= 2 && pu !== null && pu !== undefined){
+      semHist.push(s.curto);
+    }
+  });
+  h += '<div class="mc-total">';
+  if(temHoje){
+    h += '<span class="big">Sua cesta hoje: ¥' + fmt(hoje) + '/mês</span>';
+  }else{
+    h += '<span class="note">Zere ou some alguma quantidade para ver o custo da sua cesta.</span>';
+  }
+  if(CAD.length >= 2 && temComp){
+    const dv = (hojeComp / antes - 1) * 100;
+    h += '<br><span class="meta">na primeira semana coletada, essa mesma cesta custava <b>¥' + fmt(antes) + '</b> → hoje <b>¥' + fmt(hojeComp) + '</b> (<b>' + fmtPct(dv) + '</b>)</span>';
+    if(semHist.length) h += '<br><span class="note">fora da comparação (sem preço na primeira semana): ' + esc(semHist.join(', ')) + '.</span>';
+  }else if(CAD.length < 2){
+    h += '<br><span class="note">a comparação com o passado estreia quando a segunda semana de coleta pousar.</span>';
+  }
+  h += '<br><button class="mapbtn" onclick="mcApagar()">Apagar minha cesta</button></div>';
+  box.innerHTML = h;
 }
 
 // ---------- (c) QUEM PAGOU DIZ — faixa de relatos ----------
+const MAPA_COLETA = {arroz5kg:'arroz5kg', gasolina:'gasolina', diesel:'diesel', lampiao:'lampiao'};
+function coletaDoItem(item){
+  const sid = MAPA_COLETA[item];
+  if(!sid || !CAD || !CAD.length) return null;
+  const s = SERIES.find(x => x.id === sid);
+  const ultE = CAD[CAD.length - 1];
+  const v = s.valor(ultE);
+  if(v === null || v === undefined) return null;
+  return {valor:Number(v), suf:s.suf, periodo:rotuloPeriodo(s, ultE)};
+}
 async function carregaRelatos(){
   const box = $('relatos');
   try{
@@ -116,14 +276,21 @@ async function carregaRelatos(){
     box.innerHTML = com.map(x => {
       let rec = '';
       if(x.recente){ const d = new Date(x.recente); if(!isNaN(d)) rec = ' · mais recente: ' + d.toLocaleDateString('pt-BR'); }
-      return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b> — mediana dos relatos <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + x.relatos + (Number(x.relatos) === 1 ? ' relato' : ' relatos') + ' · entre ¥' + fmt(x.min_yen) + ' e ¥' + fmt(x.max_yen) + rec + '</span></div>';
+      const faixa = x.relatos + (Number(x.relatos) === 1 ? ' relato' : ' relatos') + ' · entre ¥' + fmt(x.min_yen) + ' e ¥' + fmt(x.max_yen) + rec;
+      const col = coletaDoItem(x.item);
+      if(col){
+        return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b><br>' +
+               'nossa coleta <b>¥' + fmt(col.valor) + esc(col.suf) + '</b> <span class="note">(' + esc(col.periodo) + ')</span>' +
+               ' &nbsp;|&nbsp; quem pagou diz: mediana <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + faixa + '</span></div>';
+      }
+      return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b> — mediana dos relatos <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + faixa + '</span></div>';
     }).join('');
   }catch(err){
     box.innerHTML = '<div class="note">Os relatos estão indisponíveis no momento.</div>';
   }
 }
 
-// ---------- (b) QUEM PAGOU DIZ — formulario ----------
+// ---------- (d) QUEM PAGOU DIZ — formulario ----------
 function jaRelatou(item){
   try{ return !!localStorage.getItem('qpd1:' + item); }catch(e){ return false; }
 }
@@ -162,8 +329,7 @@ $('qp-btn').onclick = async () => {
   }
 };
 
-carregaColeta();
-carregaRelatos();
+carregaColeta().then(() => carregaRelatos());
 atualizaForm();
 </script>
 </body></html>
