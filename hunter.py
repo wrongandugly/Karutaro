@@ -73,6 +73,58 @@ try:
 except Exception:  # parser fora do ar = olho lê tudo, como sempre
     parser_icones = None
 
+try:
+    import mapa_sites
+except Exception:  # mapa fora do ar = cacada pela busca, como sempre
+    mapa_sites = None
+
+# Prefetch (pacote velocidade A, item 4b): enquanto o olho le a
+# estacao N, uma thread busca a pagina inicial da estacao N+1 e
+# guarda o HTML em memoria. Falha aqui nunca quebra a cacada —
+# no pior caso, perde-se so o adiantamento.
+import threading
+_PREFETCH = {}
+_PREFETCH_LOCK = threading.Lock()
+
+
+def _prefetch_pegar(url):
+    try:
+        with _PREFETCH_LOCK:
+            return _PREFETCH.pop(url, None)
+    except Exception:
+        return None
+
+
+def _prefetch_disparar(want):
+    """Dispara a busca da pagina inicial do QUERO de fato dado
+    (site proprio do mapa de sites; sem mapa, a pagina do
+    cadastro). Silencioso por desenho."""
+    try:
+        url = ""
+        if mapa_sites is not None:
+            m = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                         want.get("what") or "")
+            if m:
+                url = mapa_sites.site_da_estacao(
+                    m.group(1), m.group(2), base=str(BASE)) or ""
+        if not url:
+            url = _url_cadastro(want)
+        if not url:
+            return
+
+        def _alvo(u=url):
+            try:
+                html = fetch(u)
+                with _PREFETCH_LOCK:
+                    if len(_PREFETCH) < 4:
+                        _PREFETCH[u] = html
+            except Exception:
+                pass
+
+        threading.Thread(target=_alvo, daemon=True).start()
+    except Exception:
+        pass
+
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 JST = timezone(timedelta(hours=9))
@@ -3614,6 +3666,45 @@ def _prod_queries_for(want):
     return queries
 
 
+# Plano-modelo fixo das ondas de michi-no-eki (pacote velocidade A,
+# item 3): os ids/labels/ask_jp/keywords sao os MESMOS que o olho
+# convergiu nas ondas 1-2 (onsen / car_sleep / dog / closed) — a
+# biblioteca de fatos e os diffs dependem de ids estaveis.
+_CRITERIOS_MICHI = [
+    {"id": "onsen", "label": "Tem banho ou onsen?",
+     "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+     "keywords": ["温泉", "入浴", "料金", "施設"]},
+    {"id": "car_sleep", "label": "Pode dormir no carro?",
+     "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+     "keywords": ["車中泊", "規則", "宿泊", "駐車"]},
+    {"id": "dog", "label": "Cachorro pode entrar?",
+     "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+     "keywords": ["犬", "入場", "ドッグラン", "ペット"]},
+    {"id": "closed", "label": "Estação está fechada?",
+     "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+     "keywords": ["営業", "休業", "リフォーム", "閉鎖"]},
+]
+
+
+def _plano_modelo_michi(want):
+    """Plano SEM olho pra QUERO de fato de onda michi (details
+    comeca com 'Onda do robô' = o roteiro padrao de 4 criterios).
+    As buscas imitam as que o olho gerava pras ondas. Qualquer
+    outro QUERO devolve None e segue o caminho do olho."""
+    if want.get("kind") != "fato":
+        return None
+    if not (want.get("details") or "").startswith("Onda do robô"):
+        return None
+    m = re.match(r"道の駅\s*(.+?)\s*\(", want.get("what") or "")
+    nome = m.group(1) if m else (want.get("what") or "")
+    queries = [f"道の駅 {nome} 公式サイト",
+               f"道の駅 {nome} 利用案内 公式",
+               f"道の駅 {nome} よくある質問"]
+    criteria = [dict(c, keywords=list(c["keywords"]))
+                for c in _CRITERIOS_MICHI]
+    return queries, criteria
+
+
 def _plan_for(want):
     """The eye plans ONCE per want (same what+details = same plan,
     forever): stable criterion ids across runs - the facts library
@@ -3629,6 +3720,20 @@ def _plan_for(want):
         p = plans[key]
         log("eye plan: cached (planned once, reused)")
         return p["queries"], p["criteria"]
+    tpl = _plano_modelo_michi(want)
+    if tpl is not None:
+        # Roteiro padrao de onda michi: plano fixo, ZERO chamadas
+        # de olho. Grava no plans.json como qualquer plano — o
+        # cache continua sendo a primeira consulta.
+        plans[key] = {"queries": tpl[0], "criteria": tpl[1]}
+        try:
+            PLANS_FILE.write_text(json.dumps(plans, ensure_ascii=False,
+                                  indent=1), encoding="utf-8")
+        except Exception:
+            pass
+        log("eye plan: MODELO michi (0 eye calls — roteiro padrao "
+            "de onda, plano fixo)")
+        return tpl
     queries, criteria = eye_plan(want)
     plans[key] = {"queries": queries, "criteria": criteria}
     try:
@@ -4136,6 +4241,28 @@ def hunt_fact(want):
     log(f"fact candidates: {len(officials)} official + "
         f"{len(articles)} article pages "
         f"({skipped} aggregator results skipped)")
+    # Mapa de sites oficiais (pacote velocidade A, item 1): se o
+    # portal regional ja revelou o site proprio desta estacao, a
+    # cacada COMECA por ele — vira o primeiro candidato oficial.
+    # A busca continua valendo pros demais candidatos (operadores
+    # de RV/onsen que a pagina da estacao nao cita).
+    if mapa_sites is not None:
+        try:
+            _mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                           want.get("what") or "")
+            _site = (mapa_sites.site_da_estacao(
+                _mm.group(1), _mm.group(2), base=str(BASE))
+                if _mm else None)
+            if _site and all(c["url"] != _site for c in officials):
+                officials.insert(0, {"url": _site,
+                                     "title": want.get("what")
+                                     or _site})
+                officials = officials[:6]
+                log(f"mapa de sites: comeco direto no site da "
+                    f"estacao: {_site}")
+        except Exception as e:
+            log(f"mapa de sites falhou ({type(e).__name__}) — "
+                "cacada segue pela busca")
 
     places = []
     eye_pace()  # free-tier pace before the first read
@@ -4148,7 +4275,12 @@ def hunt_fact(want):
             page_html = ""
             text = ""
             try:
-                page_html = fetch(cand["url"])
+                page_html = _prefetch_pegar(cand["url"])
+                if page_html is None:
+                    page_html = fetch(cand["url"])
+                else:
+                    log(f"prefetch: pagina ja estava em memoria: "
+                        f"{cand['url']}")
                 text = html_to_text(page_html)
             except Exception as e:
                 log(f"fact fetch failed {cand['url']}: {type(e).__name__}")
@@ -4556,7 +4688,7 @@ def main():
     fato_tent, fato_fal = 0, 0
     run_start = datetime.now(JST)
     processados = 0
-    for want in active:
+    for _i, want in enumerate(active):
         if processados and (datetime.now(JST) - proc_start
                             ).total_seconds() > SOFT_LIMIT_S:
             log(f"turno: limite macio de {SOFT_LIMIT_S // 60} min "
@@ -4566,6 +4698,11 @@ def main():
         processados += 1
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
         _ETAPA["nome"] = f"QUERO Nº {want.get('number')}"
+        # Prefetch (item 4b): enquanto este QUERO e cacado, a
+        # pagina inicial do PROXIMO fato ja vai sendo buscada.
+        if _i + 1 < len(active) \
+                and active[_i + 1].get("kind") == "fato":
+            _prefetch_disparar(active[_i + 1])
         kind = want.get("kind")
         # Um QUERO quebrado NAO mata a rodada (2026-11-29): sem
         # esta rede, uma excecao num want derrubava a fila inteira
