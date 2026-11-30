@@ -399,6 +399,61 @@ ok(a["verdict"] == "nao" and a.get("armadilha") == "corrigido"
    and len(base.get("armadilha", [])) == 1,
    "regressao contradicao: passada inteira corrige e registra")
 
+# ---------- regressao: escopo de instalacao no fechamento (caso 129) ----------
+CRIT_FECHA = {"id": "fechamento",
+              "label": "Estação fechada ou em reforma?",
+              "ask_jp": "この道の駅は閉館・休館していますか？"}
+
+def guarda(verdict, quote, nome=None):
+    return H._fechamento_guard(CRIT_FECHA,
+                               {"verdict": verdict, "quote": quote}, nome)
+
+# o caso real: o 全館臨時休業 é do onsen anexo, não da estação
+g = guarda("sim", "せいわ温泉ルオント　全館臨時休業のお知らせ",
+           "森と湖の里ほろかない")
+ok(g["verdict"] == "nao" and g["quote"],
+   "escopo 129: anexo rebaixa pra nao e guarda a citacao")
+g = guarda("sim", "せいわ温泉ルオント　全館臨時休業のお知らせ")
+ok(g["verdict"] != "sim", "escopo 129 sem nome: nao sustenta sim")
+ok(H._fechamento_sujeito("せいわ温泉ルオント　全館臨時休業のお知らせ",
+                         "森と湖の里ほろかない") == "せいわ温泉ルオント",
+   "escopo 129: sujeito extraido e o onsen anexo")
+# controle: fechamento total verdadeiro da estação continua "sim"
+g = guarda("sim", "道の駅○○は施設老朽化のため令和8年3月31日をもって閉館します",
+           "道の駅○○")
+ok(g["verdict"] == "sim", "escopo controle: fechamento da estacao segue sim")
+g = guarda("sim", "水紀行館は老朽化のため全館休館します",
+           "道の駅みなかみ水紀行館")
+ok(g["verdict"] == "sim", "escopo controle: nome curto (〜館) segue sim")
+g = guarda("sim", "全館休業のお知らせ")
+ok(g["verdict"] == "sim", "escopo controle: total sem nome segue sim")
+g = guarda("sim", "温泉のある道の駅○○は全館休業します", "道の駅○○")
+ok(g["verdict"] == "sim",
+   "escopo controle: 'onsen' generico na frase nao derruba a estacao")
+# variacoes do mesmo erro de escopo
+g = guarda("sim", "併設の温泉「ゆーあいの家」は全館休業します", "道の駅○○")
+ok(g["verdict"] != "sim", "escopo: anexo com 併設 rebaixa")
+g = guarda("sim", "全館休業のお知らせ（対象：せいわ温泉ルオント）",
+           "森と湖の里ほろかない")
+ok(g["verdict"] != "sim", "escopo: nome entre parenteses (対象) rebaixa")
+# regressao Gunma da guarda: o que ja existia nao muda
+ok(guarda("sim", "営業時間 9:00～17:00")["verdict"] == "nao",
+   "guarda regressao: horario nao e fechamento")
+ok(guarda("sim", "定休日：水曜日")["verdict"] == "nao",
+   "guarda regressao: dia de folga nao e fechamento")
+ok(guarda("sim", "一部休業します")["verdict"] == "nao",
+   "guarda regressao: parcial continua nao")
+ok(guarda("nao", "せいわ温泉ルオント　全館臨時休業のお知らせ",
+          "森と湖の里ほろかない")["verdict"] == "nao",
+   "guarda regressao: quem nao e 'sim' nao e tocado")
+CRIT_BANHO = {"id": "banho", "label": "Tem banho ou onsen?",
+              "ask_jp": "温泉はありますか？"}
+ok(H._fechamento_guard(CRIT_BANHO,
+                       {"verdict": "sim",
+                        "quote": "せいわ温泉ルオント　全館臨時休業のお知らせ"},
+                       "森と湖の里ほろかない")["verdict"] == "sim",
+   "guarda regressao: criterio que nao e fechamento nao e tocado")
+
 print()
 if FALHAS:
     print(f"{len(FALHAS)} FALHA(S):"); [print(" -", f) for f in FALHAS]
