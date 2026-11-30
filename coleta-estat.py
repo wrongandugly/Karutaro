@@ -126,32 +126,39 @@ def le_cpi(appid, stats_data_id):
     #    pedido de dados ja vai filtrado (a tabela crua tem 13M de valores).
     meta = api("getMetaInfo", {"lang": "J", "statsDataId": stats_data_id},
                appid)
-    mclasses = _classes(meta.get("GET_META_INFO", {}).get("CLASS_INF", {}))
-    area_cod = next((c for c, n in mclasses.get("area", {}).items()
-                     if n == "全国"), None)
-    item_oid = item_cod = None
-    for quer_escola in (True, False):
+    gmi = meta.get("GET_META_INFO", {})
+    # a meta embrulha as classes em METADATA_INF (provado no debug de
+    # 2026-11-30); sem o embrulho, o mapa de classes vinha vazio
+    mclasses = _classes(gmi.get("METADATA_INF", {}).get("CLASS_INF", {})
+                        or gmi.get("CLASS_INF", {}))
+
+    def acha(nome, pular=()):
+        """(oid, codigo) da classe que tem um item com esse NOME exato."""
         for oid, mapa in mclasses.items():
-            if oid in ("area", "time"):
+            if oid in pular:
                 continue
-            nomes_cls = set(mapa.values())
-            if "総合" in nomes_cls and (not quer_escola or "食料" in nomes_cls):
-                item_oid = oid
-                item_cod = next(c for c, n in mapa.items() if n == "総合")
-                break
-        if item_oid:
-            break
-    hyo_oid = hyo_cod = None
+            for c, n in mapa.items():
+                if n == nome:
+                    return oid, c
+        return None, None
+
+    area_oid, area_cod = acha("全国")
+    item_oid = item_cod = None
     for oid, mapa in mclasses.items():
-        if oid in ("area", "time", item_oid):
+        if oid in (area_oid, "time"):
             continue
-        for c, n in mapa.items():
-            if n == "前年同月比":
-                hyo_oid, hyo_cod = oid, c
+        nomes_cls = set(mapa.values())
+        if "総合" in nomes_cls and "食料" in nomes_cls:
+            item_oid = oid
+            item_cod = next(c for c, n in mapa.items() if n == "総合")
+            break
+    if item_oid is None:
+        item_oid, item_cod = acha("総合", pular=(area_oid, "time"))
+    hyo_oid, hyo_cod = acha("前年同月比", pular=(area_oid, "time", item_oid))
     if area_cod is None or item_cod is None:
         raise ValueError("classes 全国/総合 nao achadas na meta da tabela")
     params = {"lang": "J", "statsDataId": stats_data_id, "limit": 100000,
-              "cdArea": area_cod, _param(item_oid): item_cod}
+              _param(area_oid): area_cod, _param(item_oid): item_cod}
     if hyo_oid:
         params[_param(hyo_oid)] = hyo_cod
     d = api("getStatsData", params, appid)
@@ -166,9 +173,8 @@ def le_cpi(appid, stats_data_id):
     for v in valores:
         rotulos = set()
         for k, cod in v.items():
-            if k.startswith("@cat") or k.startswith("@area"):
-                oid = "cat" + k[4:] if k.startswith("@cat") else "area"
-                nm = nomes.get((oid, cod))
+            if k.startswith("@") and k != "@time":
+                nm = nomes.get((k[1:], cod))
                 if nm:
                     rotulos.add(nm)
         tempo = v.get("@time", "")
