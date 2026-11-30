@@ -184,6 +184,9 @@ def main():
             if n in fila:
                 fila.remove(n)
                 _fila_save(fila)
+            # Pacote B: a mesma entrega boa paga tambem as filas
+            # leve/profunda, se o numero estiver nelas.
+            hunter._baixa_filas_apos_entrega(want, results)
             if not results.get("eye_error"):
                 try:
                     sw = datetime.fromisoformat(
