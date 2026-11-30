@@ -148,4 +148,3 @@ jobs:
           git add -A
           git commit -m "prova cloudflare: resultados do gabarito por modelo" || echo "sem mudancas"
           ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "RESULTADO NAO GRAVADO apos 5 tentativas"; exit 1; }
-
