@@ -145,6 +145,6 @@ jobs:
           EOF
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          for f in prova-cf-resultados.json heartbeat.json; do [ -e "$f" ] && git add "$f"; done
+          git add -A
           git commit -m "prova cloudflare: resultados do gabarito por modelo" || echo "sem mudancas"
           ok=0; for i in 1 2 3 4 5; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || { echo "RESULTADO NAO GRAVADO apos 5 tentativas"; exit 1; }
