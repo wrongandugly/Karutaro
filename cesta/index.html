@@ -55,6 +55,10 @@
  .mc-row input[type=number]{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;width:76px}
  .mc-total{border-top:2px solid #B8860B;margin-top:10px;padding-top:8px}
  .mc-total .big{font-size:25px;font-weight:900;color:#8A6100}
+ .mc-tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:bold;background:#F1EAD2;color:#6B5A00;border:1px solid #D9C98F}
+ .mc-presets{margin:2px 0 8px}
+ .mc-presets .mapbtn{padding:5px 12px;font-size:13px;margin:3px 2px}
+ .mc-swap{margin-top:9px;background:#FFF6DB;border:1px solid #D9C98F;border-radius:10px;padding:8px 10px;font-size:13.5px}
  /* POVO — relato nunca tem selo: tracejado pra sempre */
  .povo{border:2px dashed #B8860B;border-radius:14px;padding:10px 12px;margin:16px 0;background:#FFFDF4}
  .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px;color:#8A6100}
@@ -75,7 +79,7 @@
  .vcard{border:2px solid #E7D8AE;border-top:8px solid #F5B301;border-radius:12px;padding:10px 11px;background:#fff}
  @media (max-width:420px){ .heroi-num{font-size:46px} .cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} }
 </style></head><body><!-- QUANTO TA? v2 — sala dourada (familia BOLSO) --><div class="wrap">
-<div class="mast">AGAINDEX</div><!-- v2.1: selo com itens do IPC + preco oficial do mes (varejo e-Stat) -->
+<div class="mast">AGAINDEX</div><!-- v2.2: calculadora completa — perfis, foto dos precos, ovos/leite do mes, troca e cartao -->
 <div class="meta" style="margin-top:8px"><a href="../diretorio/michi-no-eki.html">← Michi-no-eki: as 1.234 estações</a></div>
 
  <h1>QUANTO <span class="dourado">TÁ?</span></h1>
@@ -99,7 +103,7 @@
  </div>
 
  <div class="painel mc"><div class="who">MINHA CESTA — SÓ NESTE APARELHO</div>
-  <div class="note" style="padding:10px 14px 0">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
+  <div class="note" style="padding:10px 14px 0">Diga quanto sua casa usa por mês e veja quanto a sua cesta custa nos preços da coleta — e quanto custava na primeira semana coletada. Tem perfis de partida, a <b>foto dos preços</b> da sua cesta (a sua história, neste aparelho) e o seu <b>cartão</b> para guardar ou postar. As quantidades ficam <b>só neste aparelho</b> (nada sai daqui, sem conta e sem cadastro).</div>
   <div id="minha-cesta"><div class="note">Carregando os preços…</div></div>
  </div>
 
@@ -288,6 +292,39 @@ async function carregaColeta(){
 
 // ---------- (b) MINHA CESTA — só neste aparelho ----------
 const MC_KEY = 'minhaCesta1';
+const MC_INICIO_KEY = 'minhaCestaInicio';
+// Itens mensais da cesta: camada oficial do mes (varejo e-Stat, precos-varejo.json).
+// Unidade NUNCA inventada: o arquivo nao afirma unidade pra ovo/leite, entao a
+// quantidade e "unidade(s)" do produto, identificado pelo nome verbatim do arquivo.
+// Se o arquivo nao chegar, as duas linhas ficam desligadas em silencio.
+let VAR = null;
+const MC_MENSAIS = [
+ {id:'ovos', curto:'Ovos', mcUnid:'unidade(s)', mcDef:0, cor:'#B8860B',
+  acha:precos => (precos || []).find(p => (p.item || '').indexOf('鶏卵') >= 0)},
+ {id:'leite', curto:'Leite', mcUnid:'unidade(s)', mcDef:0, cor:'#7A8450',
+  acha:precos => (precos || []).find(p => (p.item || '').indexOf('牛乳') >= 0)}
+];
+function mcEntradaMensal(m){
+  if(!VAR || !Array.isArray(VAR.precos)) return null;
+  const p = m.acha(VAR.precos);
+  if(!p || p.preco_yen === null || p.preco_yen === undefined || isNaN(Number(p.preco_yen))) return null;
+  return p;
+}
+function mcPrecosAtuais(){
+  const out = {};
+  if(CAD && CAD.length){
+    const ultE = CAD[CAD.length - 1];
+    SERIES.forEach(s => {
+      const v = s.valor(ultE);
+      if(v !== null && v !== undefined && !isNaN(Number(v))) out[s.id] = Number(v);
+    });
+  }
+  MC_MENSAIS.forEach(m => {
+    const p = mcEntradaMensal(m);
+    if(p) out[m.id] = Number(p.preco_yen);
+  });
+  return out;
+}
 function mcQuantidades(){
   let q = {};
   try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
@@ -296,7 +333,28 @@ function mcQuantidades(){
     const v = Number(q[s.id]);
     out[s.id] = isNaN(v) || v < 0 ? s.mcDef : v;
   });
+  MC_MENSAIS.forEach(m => {
+    const v = Number(q[m.id]);
+    out[m.id] = isNaN(v) || v < 0 ? m.mcDef : v;
+  });
   return out;
+}
+// Foto dos precos: tirada no PRIMEIRO salvamento na versao nova (mcSet/mcPreset).
+// A cesta salva (minhaCesta1) nunca e apagada por isso — a foto e outro arquivo.
+function mcFoto(){
+  try{
+    const f = JSON.parse(localStorage.getItem(MC_INICIO_KEY) || 'null');
+    return f && f.precos && typeof f.precos === 'object' ? f : null;
+  }catch(e){ return null; }
+}
+function mcGaranteFoto(){
+  if(mcFoto()) return;
+  const precos = mcPrecosAtuais();
+  if(!Object.keys(precos).length) return;
+  const q = mcQuantidades();
+  let total = 0;
+  Object.keys(precos).forEach(id => { if(q[id]) total += q[id] * precos[id]; });
+  try{ localStorage.setItem(MC_INICIO_KEY, JSON.stringify({data:new Date().toISOString(), precos:precos, total:total})); }catch(e){}
 }
 function mcSet(id, val){
   const n = Number(val);
@@ -304,11 +362,53 @@ function mcSet(id, val){
   try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
   q[id] = isNaN(n) || n < 0 ? 0 : n;
   try{ localStorage.setItem(MC_KEY, JSON.stringify(q)); }catch(e){}
+  mcGaranteFoto();
+  renderMinhaCesta();
+}
+// Perfis: SUGESTOES de ponto de partida (nao sao medias oficiais) — a pagina diz isso.
+const MC_PRESETS = {
+  solteiro:{q:{arroz5kg:1, ovos:2, leite:4, gasolina:20}},
+  casal:{q:{arroz5kg:2, ovos:3, leite:6, gasolina:40}},
+  familia:{q:{arroz5kg:3, ovos:4, leite:10, gasolina:60}}
+};
+function mcPreset(nome){
+  const p = MC_PRESETS[nome];
+  if(!p) return;
+  const q = {};
+  SERIES.forEach(s => { q[s.id] = 0; });
+  MC_MENSAIS.forEach(m => { q[m.id] = 0; });
+  Object.keys(p.q).forEach(id => { q[id] = p.q[id]; });
+  try{ localStorage.setItem(MC_KEY, JSON.stringify(q)); }catch(e){}
+  mcGaranteFoto();
   renderMinhaCesta();
 }
 function mcApagar(){
-  try{ localStorage.removeItem(MC_KEY); }catch(e){}
+  try{ localStorage.removeItem(MC_KEY); localStorage.removeItem(MC_INICIO_KEY); }catch(e){}
   renderMinhaCesta();
+}
+// Historia pessoal: as MESMAS quantidades de hoje, precos da foto x precos de hoje.
+function mcHistoriaCalc(){
+  const foto = mcFoto();
+  if(!foto) return null;
+  const q = mcQuantidades();
+  const hoje = mcPrecosAtuais();
+  let antes = 0, agora = 0, tem = false, fora = [], mover = null;
+  SERIES.concat(MC_MENSAIS).forEach(s => {
+    const qt = q[s.id];
+    if(!qt) return;
+    const pf = foto.precos[s.id], pa = hoje[s.id];
+    if(pf !== null && pf !== undefined && pa !== null && pa !== undefined){
+      antes += qt * Number(pf); agora += qt * Number(pa); tem = true;
+      const imp = (Number(pa) - Number(pf)) * qt;
+      if(imp !== 0 && (!mover || Math.abs(imp) > Math.abs(mover.impacto))) mover = {curto:s.curto, impacto:imp};
+    }else{
+      fora.push(s.curto);
+    }
+  });
+  if(!tem) return {foto:foto, tem:false, fora:fora};
+  const d = new Date(foto.data);
+  const mesAno = isNaN(d) ? '' : MESES_PT[d.getMonth()] + ' de ' + d.getFullYear();
+  return {foto:foto, tem:true, antes:antes, agora:agora, dv:(agora / antes - 1) * 100, mesAno:mesAno, mover:mover, fora:fora};
 }
 function renderMinhaCesta(){
   const box = $('minha-cesta');
@@ -319,12 +419,24 @@ function renderMinhaCesta(){
   }
   const ultE = CAD[CAD.length - 1], primE = CAD[0];
   const q = mcQuantidades();
-  let h = '';
+  const precos = mcPrecosAtuais();
+  let h = '<div class="mc-presets"><span class="note"><b>Perfis para começar</b> — sugestões de ponto de partida, <b>não</b> são médias oficiais; ajuste às quantidades da sua casa:</span><br>' +
+    '<button class="mapbtn" onclick="mcPreset(\'solteiro\')">Solteiro</button> ' +
+    '<button class="mapbtn" onclick="mcPreset(\'casal\')">Casal</button> ' +
+    '<button class="mapbtn" onclick="mcPreset(\'familia\')">Família</button></div>';
   SERIES.forEach(s => {
     const pu = s.valor(ultE);
     if(pu === null || pu === undefined) return;
-    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(s.curto) + '</b> <span class="note">¥' + fmt(pu) + esc(s.suf) + '</span></span>' +
+    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(s.curto) + '</b> <span class="note">¥' + fmt(pu) + esc(s.suf) + '</span> <span class="mc-tag">coleta semanal</span></span>' +
          '<input type="number" min="0" step="any" inputmode="decimal" value="' + q[s.id] + '" onchange="mcSet(\'' + s.id + '\', this.value)" aria-label="quantidade de ' + esc(s.curto) + '"> <span class="note">' + esc(s.mcUnid) + ' / mês</span></div>';
+  });
+  const areaMensal = VAR && VAR.area === 'さいたま市' ? 'Saitama-shi' : (VAR && VAR.area ? VAR.area : '');
+  MC_MENSAIS.forEach(m => {
+    const p = mcEntradaMensal(m);
+    if(!p) return; // sem o arquivo oficial do mes, a linha fica desligada em silencio
+    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(m.curto) + '</b> <span class="note">¥' + fmt(p.preco_yen) + '</span> <span class="mc-tag">oficial do mês · ' + esc(areaMensal) + '</span>' +
+         '<br><span class="note">' + esc(p.item) + '</span></span>' +
+         '<input type="number" min="0" step="any" inputmode="decimal" value="' + q[m.id] + '" onchange="mcSet(\'' + m.id + '\', this.value)" aria-label="quantidade de ' + esc(m.curto) + '"> <span class="note">' + esc(m.mcUnid) + ' / mês</span></div>';
   });
   // totais: hoje = tudo que tem preco atual; comparacao = so itens com preco nas DUAS pontas
   let hoje = 0, temHoje = false, antes = 0, hojeComp = 0, temComp = false, semHist = [];
@@ -337,6 +449,11 @@ function renderMinhaCesta(){
     }else if(CAD.length >= 2 && pu !== null && pu !== undefined){
       semHist.push(s.curto);
     }
+  });
+  MC_MENSAIS.forEach(m => {
+    const qt = q[m.id]; if(!qt) return;
+    const pu = precos[m.id];
+    if(pu !== null && pu !== undefined){ hoje += qt * pu; temHoje = true; }
   });
   h += '<div class="mc-total">';
   if(temHoje){
@@ -351,8 +468,112 @@ function renderMinhaCesta(){
   }else if(CAD.length < 2){
     h += '<br><span class="note">a comparação com o passado estreia quando a segunda semana de coleta pousar.</span>';
   }
-  h += '<br><button class="mapbtn" onclick="mcApagar()">Apagar minha cesta</button></div>';
+  // troca real, da mesma camada semanal: arroz de marca -> arroz mistura
+  const qMarca = q['arroz_marca'] || 0;
+  if(qMarca > 0 && precos['arroz_marca'] !== undefined && precos['arroz_mistura'] !== undefined){
+    const dif = precos['arroz_marca'] - precos['arroz_mistura'];
+    if(dif > 0){
+      h += '<div class="mc-swap">Trocando <b>arroz de marca</b> (¥' + fmt(precos['arroz_marca']) + ') por <b>mistura</b> (¥' + fmt(precos['arroz_mistura']) + '): <b>−¥' + fmt(dif) + ' por pacote</b> → <b>−¥' + fmt(dif * qMarca) + '/mês</b> no seu uso. Os dois preços são da coleta semanal — a conta é só essa, sem sermão.</div>';
+    }
+  }
+  // historia pessoal: a foto dos precos
+  if(!mcFoto()){
+    h += '<br><span class="note">📷 Sua história começa hoje: no primeiro ajuste da cesta, tiramos uma foto dos preços — daí em diante você vê quanto a <b>sua</b> cesta mexeu desde a foto, e o que mais pesou pra você.</span>';
+  }else{
+    const hist = mcHistoriaCalc();
+    if(hist && hist.tem && hist.agora !== hist.antes){
+      const dv = hist.dv;
+      h += '<br><span class="meta">📷 Sua cesta em ' + esc(hist.mesAno) + ' (foto dos preços): <b>¥' + fmt(hist.antes) + '</b> → hoje: <b>¥' + fmt(hist.agora) + '</b> (<b>' + (dv > 0 ? '▲ ' : '▼ ') + fmtPct(dv) + '</b>)</span>';
+      if(hist.mover){
+        h += '<br><span class="meta">' + (hist.mover.impacto > 0 ? 'o que mais pesou pra você: ' : 'o que mais aliviou o seu bolso: ') + '<b>' + esc(hist.mover.curto) + '</b> ' + (hist.mover.impacto > 0 ? '+' : '−') + '¥' + fmt(Math.abs(hist.mover.impacto)) + ' desde a foto</span>';
+      }
+      if(hist.fora.length) h += '<br><span class="note">fora da foto (sem preço registrado nela): ' + esc(hist.fora.join(', ')) + '.</span>';
+    }else if(hist && hist.tem){
+      h += '<br><span class="note">📷 Foto dos preços tirada em ' + esc(hist.mesAno) + ' — a comparação da sua cesta estreia quando os preços mexerem.</span>';
+    }
+  }
+  h += '<br><button class="mapbtn" onclick="mcCartao()">Montar meu cartão</button> <button class="mapbtn" onclick="mcApagar()">Apagar minha cesta</button></div>';
   box.innerHTML = h;
+}
+// ---------- (b2) CARTAO DA MINHA CESTA — PNG 1080x1350 (4:5), so com numero real ----------
+function mcCartaoDados(){
+  const q = mcQuantidades();
+  const precos = mcPrecosAtuais();
+  let total = 0, tem = false;
+  Object.keys(precos).forEach(id => { if(q[id]){ total += q[id] * precos[id]; tem = true; } });
+  const hist = mcHistoriaCalc();
+  let historia = 'Comecei a acompanhar agora';
+  if(hist && hist.tem && hist.agora !== hist.antes){
+    historia = 'Sua cesta em ' + hist.mesAno + ': ¥' + fmt(hist.antes) + ' → hoje ¥' + fmt(hist.agora) + ' (' + fmtPct(hist.dv) + ')';
+  }
+  let mover = '';
+  if(hist && hist.tem && hist.mover){
+    mover = (hist.mover.impacto > 0 ? 'O que mais pesou: ' : 'O que mais aliviou: ') + hist.mover.curto + ' ' + (hist.mover.impacto > 0 ? '+' : '−') + '¥' + fmt(Math.abs(hist.mover.impacto));
+  }
+  return {total:tem ? total : 0, totalTxt:'¥' + fmt(total) + '/mês', historia:historia, mover:mover, endereco:'wrongandugly.github.io/Karutaro/cesta'};
+}
+function mcQuebra(x, texto, maxW){
+  const palavras = String(texto).split(' ');
+  const linhas = [];
+  let atual = '';
+  palavras.forEach(p => {
+    const t = atual ? atual + ' ' + p : p;
+    if(atual && x.measureText(t).width > maxW){ linhas.push(atual); atual = p; }
+    else atual = t;
+  });
+  if(atual) linhas.push(atual);
+  return linhas;
+}
+function mcCartao(){
+  const d = mcCartaoDados();
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1350;
+  const x = cv.getContext('2d');
+  if(!x) return;
+  x.fillStyle = '#FFF9EC'; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = '#000000'; x.fillRect(0, 0, 1080, 118);
+  x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
+  x.font = '900 52px Arial, sans-serif';
+  x.fillText('A G A I N D E X', 540, 76);
+  x.fillStyle = '#FFB703'; x.fillRect(56, 168, 968, 600);
+  x.strokeStyle = '#000000'; x.lineWidth = 6; x.strokeRect(56, 168, 968, 600);
+  x.fillStyle = '#000000';
+  x.font = '900 58px Arial, sans-serif';
+  x.fillText('QUANTO TÁ?', 540, 272);
+  x.font = '900 84px Arial, sans-serif';
+  x.fillText('MINHA CESTA', 540, 378);
+  x.fillStyle = '#5C4300';
+  x.font = '900 148px Arial, sans-serif';
+  x.fillText('¥' + fmt(d.total), 540, 548);
+  x.fillStyle = '#000000';
+  x.font = 'bold 44px Arial, sans-serif';
+  x.fillText('por mês', 540, 618);
+  x.fillStyle = '#5C4A00';
+  x.font = '28px Arial, sans-serif';
+  x.fillText('a cesta da vida no Japão, nos preços da coleta do Karutaro', 540, 706);
+  x.fillStyle = '#000000';
+  x.font = 'bold 40px Arial, sans-serif';
+  let yy = 884;
+  mcQuebra(x, d.historia, 940).forEach(l => { x.fillText(l, 540, yy); yy += 56; });
+  if(d.mover){
+    x.font = 'bold 38px Arial, sans-serif';
+    x.fillText(d.mover, 540, yy + 18);
+  }
+  x.fillStyle = '#000000'; x.fillRect(0, 1232, 1080, 118);
+  x.fillStyle = '#FFFFFF'; x.font = 'bold 34px Arial, sans-serif';
+  x.fillText(d.endereco, 540, 1304);
+  if(cv.toBlob){
+    cv.toBlob(b => {
+      if(!b) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'minha-cesta.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { try{ URL.revokeObjectURL(a.href); }catch(e){} }, 4000);
+    });
+  }
 }
 
 // ---------- (c) QUEM PAGOU DIZ — faixa de relatos ----------
@@ -526,6 +747,7 @@ async function carregaVarejo(){
     const cad = await r.json();
     const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
     if(!e || !Array.isArray(e.precos) || !e.precos.length) throw new Error('vazio');
+    VAR = e;
     const ref = estatMes(e.mes_codigo);
     const mesTxt = ref ? MESES_PT[ref.mes - 1] + ' de ' + ref.ano : (e.mes || '');
     const who = $('varejo-who');
@@ -550,8 +772,11 @@ async function carregaVarejo(){
     h += '</div>';
     box.innerHTML = h;
     painel.style.display = '';
+    if(CAD) renderMinhaCesta();
   }catch(err){
     painel.style.display = 'none';
+    VAR = null;
+    if(CAD) renderMinhaCesta();
   }
 }
 
