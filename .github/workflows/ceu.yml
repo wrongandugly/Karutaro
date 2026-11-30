@@ -28,8 +28,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.github.io"
-          for f in ceu-agora.json ceu-pontos.json ceu.log; do
-            if [ -e "$f" ]; then git add "$f"; fi
-          done
-          git commit -m "ceu: leitura da sala O CEU AGORA" || echo "nada novo"
-          ok=0; for i in 1 2 3 4; do if git pull --rebase origin main && git push; then ok=1; break; fi; sleep 10; done; [ "$ok" = 1 ] || echo "push falhou apos 4 tentativas — proxima rodada grava"
+          python3 salva.py --suave "ceu: leitura da sala O CEU AGORA" ceu-agora.json ceu-pontos.json ceu.log
