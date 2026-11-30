@@ -68,6 +68,11 @@ EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
 RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
 
+try:
+    import parser_icones
+except Exception:  # parser fora do ar = olho lê tudo, como sempre
+    parser_icones = None
+
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 JST = timezone(timedelta(hours=9))
@@ -3830,6 +3835,132 @@ def _rodada_povo(want, places):
     return linhas, povo
 
 
+# --- Parser de icones dos portais (2026-11-30) -------------------
+# Portal oficial com pictograma + legenda publicada responde
+# criterio de PRESENCA sem gastar o olho (parser_icones.py —
+# portao de confianca em parser_portais.json). As respostas
+# passam pela MESMA coleira das do olho (cada fatia da citacao
+# tem que existir verbatim no HTML da pagina) e por todas as
+# guardas da entrega; preco e fechamento nunca sao do parser.
+# Divergencia parser x olho entre camadas NAO se resolve em
+# silencio: vai pra base['parser_divergencias'], e 2+ do mesmo
+# portal na mesma entrega desligam o portal (auto-desconfianca
+# em parser_icones.desativa_portal) — a duvida escala pro
+# Jarbas em vez de acumular.
+_PARSER_TEMAS = (
+    ("onsen", ("温泉", "入浴", "風呂", "onsen", "banho")),
+    ("dog", ("ペット", "ドッグラン", "dog", "cachorro", "pet")),
+    ("shachuhaku", ("車中泊", "shachuhaku", "car_sleep",
+                    "pernoit", "pernoite")),
+)
+
+
+def _tema_do_criterio(c):
+    alvo = " ".join([str(c.get("id") or ""),
+                     str(c.get("label") or ""),
+                     str(c.get("ask_jp") or "")]
+                    + [str(k) for k in (c.get("keywords") or [])]
+                    ).lower()
+    for tema, marcas in _PARSER_TEMAS:
+        if any(m in alvo for m in marcas):
+            return tema
+    return None
+
+
+def _parser_respostas(url, page_html, criteria):
+    """Respostas do parser pra ESTA pagina, na forma da entrega
+    e com a coleira aplicada. {} = parser calado nesta pagina."""
+    if parser_icones is None or not page_html:
+        return {}
+    brutas = parser_icones.parse_pagina(url, page_html)
+    if not brutas:
+        return {}
+    squashed = _squash(page_html)
+    out = {}
+    for r in brutas:
+        alvos = [c for c in criteria
+                 if _tema_do_criterio(c) == r["tema"]]
+        if len(alvos) != 1:
+            continue  # tema sem criterio unico neste QUERO: cala
+        c = alvos[0]
+        if _criterio_fechamento(c) or c["id"] in out:
+            continue  # fechamento nunca e do parser (defesa extra)
+        partes = [p.strip() for p in r["quote"].split("／")
+                  if p.strip()]
+        if not partes or not all(_quote_ok(p, squashed)
+                                 for p in partes):
+            log(f"parser de icones: citacao reprovada na coleira "
+                f"({r['portal']}, tema {r['tema']}) — o criterio "
+                "volta pro olho")
+            continue
+        out[c["id"]] = {"criterion": c["id"], "label": c["label"],
+                        "verdict": r["verdict"],
+                        "quote": r["quote"], "via": "parser-icone",
+                        "portal": r["portal"]}
+    return out
+
+
+def _funde_respostas(eye_answers, parser_resp, criteria):
+    by_id = {a["criterion"]: a for a in eye_answers}
+    return [parser_resp[c["id"]] if c["id"] in parser_resp
+            else by_id[c["id"]] for c in criteria
+            if c["id"] in parser_resp or c["id"] in by_id]
+
+
+def _parser_divergencias(want, places, base):
+    """Briga parser x olho entre camadas oficiais da mesma
+    entrega: registra em base['parser_divergencias'], nunca
+    troca veredito. 2+ divergencias do mesmo portal na entrega
+    desligam o portal no parser_portais.json."""
+    divs = []
+    for p in places:
+        if p.get("layer") != "oficial":
+            continue
+        for pa in p["answers"]:
+            if pa.get("via") != "parser-icone":
+                continue
+            for q in places:
+                if q is p or q.get("layer") != "oficial":
+                    continue
+                for a in q["answers"]:
+                    if a.get("criterion") != pa["criterion"] \
+                            or a.get("via") == "parser-icone":
+                        continue
+                    if a["verdict"] in ("sim", "nao") \
+                            and pa["verdict"] in ("sim", "nao") \
+                            and a["verdict"] != pa["verdict"]:
+                        divs.append({
+                            "portal": pa.get("portal"),
+                            "criterio": pa["criterion"],
+                            "parser_verdict": pa["verdict"],
+                            "parser_url": p["url"],
+                            "olho_verdict": a["verdict"],
+                            "olho_url": q["url"],
+                            "olho_quote": a.get("quote") or "",
+                        })
+    if not divs:
+        return
+    base["parser_divergencias"] = divs
+    base["notes"].append(
+        f"Parser de ícones × olho: {len(divs)} divergência(s) "
+        "entre camadas nesta entrega — registradas em "
+        "'parser_divergencias' pro Jarbas decidir; nenhum "
+        "veredito foi trocado por causa delas.")
+    if parser_icones is not None:
+        from collections import Counter
+        for host, n in Counter(d["portal"] for d in divs).items():
+            if n >= 2 and parser_icones.desativa_portal(
+                    host, f"{n} divergências parser×olho na "
+                          f"entrega do QUERO Nº {want.get('number')}"):
+                base["notes"].append(
+                    f"Auto-desconfiança: o portal {host} foi "
+                    "DESLIGADO do parser de ícones por acumular "
+                    "divergências — volta só com o portão de "
+                    "confiança refeito.")
+                log(f"parser de icones: portal {host} DESLIGADO "
+                    f"por {n} divergencias nesta entrega")
+
+
 def hunt_fact(want):
     """Fact/place hunt: search official pages, read them with the eye,
     verify every quote, deliver per-place verdicts + the library."""
@@ -3997,8 +4128,30 @@ def hunt_fact(want):
             if nav_urls:
                 log(f"fact nav: {cand['url']} -> {nav_urls}")
             full_text = (nav_text + "\n\n" + text) if nav_text else text
-            read_text = _excerpts(full_text, criteria)
-            name, answers = eye_read_page(cand["url"], read_text, criteria)
+            # Parser de icones ANTES do olho: criterio que o
+            # portal ja respondeu com pictograma+legenda nao e
+            # perguntado ao olho NESTA camada (nas outras, o
+            # olho le normal). Sem parser, restantes = tudo e o
+            # comportamento e o de sempre.
+            parser_resp = {}
+            if layer == "oficial" and page_html:
+                parser_resp = _parser_respostas(
+                    cand["url"], page_html, criteria)
+                if parser_resp:
+                    log(f"parser de icones: {len(parser_resp)} "
+                        f"criterio(s) sem o olho em {cand['url']} "
+                        f"({', '.join(parser_resp)})")
+            restantes = [c for c in criteria
+                         if c["id"] not in parser_resp]
+            if restantes:
+                name, answers = eye_read_page(
+                    cand["url"], _excerpts(full_text, restantes),
+                    restantes)
+            else:
+                name, answers = "", []
+            if parser_resp:
+                answers = _funde_respostas(answers, parser_resp,
+                                           criteria)
             if page_html and layer == "oficial" and any(
                     a["verdict"] == "nao_diz" for a in answers):
                 img_answers = eye_read_image(cand["url"], page_html,
@@ -4021,13 +4174,16 @@ def hunt_fact(want):
             # releitura cair noutro modelo. So camada oficial, so
             # uma vez. E aqui que morava o preco do Kuni: a
             # pagina tinha a tabela; a primeira leitura nao viu.
-            if layer == "oficial" and len(full_text) >= 4000 and all(
-                    a["verdict"] == "nao_diz" for a in answers):
+            if layer == "oficial" and len(full_text) >= 4000 \
+                    and restantes and all(
+                        a["verdict"] == "nao_diz" for a in answers
+                        if a.get("via") != "parser-icone"):
                 try:
                     name2, answers2 = eye_read_page(
                         cand["url"],
-                        _excerpts(full_text, criteria, budget=11500),
-                        criteria)
+                        _excerpts(full_text, restantes,
+                                  budget=11500),
+                        restantes)
                     ganhou = [a for a in answers2
                               if a["verdict"] != "nao_diz"]
                     if ganhou:
@@ -4167,6 +4323,10 @@ def hunt_fact(want):
     _armadilhas_entrega(want, places, criteria, base,
                         site_caido=site_caido)
 
+    # Parser de icones x olho entre camadas: registra a briga
+    # (e desliga portal reincidente) sem trocar veredito nenhum.
+    _parser_divergencias(want, places, base)
+
     povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
         base["povo"] = povo_dados
@@ -4202,6 +4362,14 @@ def hunt_fact(want):
             "oficial (tabela fotografada): o olho transcreveu a "
             "imagem e citou a transcrição — vale menos que citação "
             "de texto, e fica marcado como (imagem) nas fichas.")
+    if any(a.get("via") == "parser-icone" for p in places
+           for a in p["answers"]):
+        base["notes"].append(
+            "Parte das respostas veio dos PICTOGRAMAS do portal "
+            "oficial (parser de ícones, sem gastar o olho): a "
+            "citação é a legenda do portal + a marca da estação, "
+            "e a resposta fica marcada como (parser-icone) nas "
+            "fichas. Preço e fechamento nunca vêm do parser.")
     base["notes"].append(
         "Cada veredito só vale com o trecho da página ao lado — sem "
         "trecho, o Karutaro marca NÃO DIZ. Leitura de " +
