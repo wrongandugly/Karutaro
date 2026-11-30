@@ -12,7 +12,7 @@ name: Karutaro montador de ondas
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 */6 * * *'
+    - cron: '40 */6 * * *'
   push:
     paths:
       - 'montador.py'
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   montador:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
