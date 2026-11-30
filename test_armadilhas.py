@@ -156,6 +156,20 @@ ok(not H._selo_endereco_ok(W125, "どこかの駅のページ。" + "x" * 100),
    "selo: sem endereco nem municipio -> rebaixa")
 ok(H._selo_endereco_ok({"what": "Harry Potter"}, "qualquer texto"),
    "selo: QUERO sem local nao trava")
+# Portal regional (auditoria 2026-11-30): o texto lido mistura a
+# pagina do portal com links seguidos — o PRIMEIRO endereco pode
+# ser de outra estacao/operadora; o selo vale se o endereco DO
+# LUGAR estiver entre os citados. Caso real: 道の駅 甘楽 no portal
+# Kanto, precedido pelo endereco de 小鹿野町 (link seguido).
+W139 = {"what": "道の駅 甘楽 (群馬県甘楽郡甘楽町)"}
+ok(H._selo_endereco_ok(
+    W139, "両神温泉 住所：埼玉県秩父郡小鹿野町両神薄2380番地 "
+          "道の駅甘楽 所在地：〒370-2202 群馬県甘楽郡甘楽町大字小幡444-1"),
+   "selo: portal — endereco do lugar presente (nao e o primeiro)")
+ok(not H._selo_endereco_ok(
+    W139, "住所：埼玉県秩父郡小鹿野町両神薄2380番地 "
+          "所在地：群馬県吾妻郡中之条町大字四万"),
+   "selo: portal — so enderecos de OUTROS municipios rebaixa")
 
 # ---------- (3b) site caido ----------
 ok(H._reg_domain("www.city.tokamachi.lg.jp") == "tokamachi.lg.jp"
