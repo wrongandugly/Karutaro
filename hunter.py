@@ -2245,6 +2245,575 @@ def _bate_assunto(nome_lugar, core):
     return any(core[i:i + 2] in n for i in range(len(core) - 1))
 
 
+# --- Pacote preventivo de armadilhas (2026-11-30) ---------------------
+# Pedido do Fabricio: "preveja as coisas que ele pode errar e crie
+# armadilhas e solucoes ANTES de acontecer". Cada armadilha abaixo
+# nasceu de um erro REAL ja visto (ou do buraco exato por onde ele
+# passaria) e roda sozinha, sem olho quando da — determinismo
+# primeiro. O mapa completo esta em ARMADILHAS.md.
+#
+# (1) entrega vazia nunca se grava + gravacao incremental: em
+#     hunt_fact (_grava_parcial) e em _grava_entrega (main/corrida).
+# (2) numero do veredito tem que estar na citacao — _violacao_numero.
+# (3) selo oficial so com endereco certo — _selo_endereco_ok (no ato
+#     da leitura) e _site_oficial_caido (trava a entrega inteira).
+# (4) bandeira de sazonalidade — _sazonal_trecho.
+# (5) citacao-fragmento vai pro segundo olhar — _eh_fragmento.
+# (6) fila de releitura por idade (90 dias) — _releitura_idade.
+# (7) dedupe canonico da biblioteca — _fatos_mesclar.
+# (8) espelho no povo — _espelho_de (dentro de _rodada_povo).
+# (9) alarme de doenca — _turno_falhou/_turno_ok (estado no
+#     heartbeat.json, que o workflow ja grava).
+
+# (2) Numero fora da citacao ------------------------------------------
+# O preco/horario E a entrega: um "sim" de preco cuja citacao nao
+# carrega numero nenhum e chute com selo — a ficha mostraria um
+# valor que a prova nao mostra. E se a resposta um dia ganhar campo
+# de valor (valor/value/price), cada numero dele tem que estar
+# LITERAL na citacao. Deterministico, sem olho.
+VALOR_PRECO_MARCAS = ("料金", "価格", "いくら", "円", "quanto custa",
+                      "preço", "preco")
+VALOR_HORA_MARCAS = ("何時", "営業時間", "horário", "horario")
+VALOR_CAMPOS = ("valor", "value", "price", "preco")
+_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _nums(s):
+    """Numeros de um texto, canonizados: full-width vira half-width
+    (７００ -> 700), milhar perde a virgula (1,000 -> 1000), zero a
+    esquerda cai (007 -> 7), decimal perde o rabo (9.50 -> 9.5)."""
+    s = unicodedata.normalize("NFKC", str(s or "")).replace(",", "")
+    out = []
+    for m in _NUM_RE.findall(s):
+        if "." in m:
+            m = m.rstrip("0").rstrip(".")
+        else:
+            m = m.lstrip("0") or "0"
+        out.append(m)
+    return out
+
+
+def _criterio_valor(c):
+    alvo = (str(c.get("id", "")) + " " + str(c.get("label", "")) + " " +
+            str(c.get("ask_jp", ""))).lower()
+    if any(k in alvo for k in VALOR_PRECO_MARCAS):
+        return "preco"
+    if any(k in alvo for k in VALOR_HORA_MARCAS):
+        return "hora"
+    return None
+
+
+def _violacao_numero(a, c):
+    """True = o veredito carrega numero que a citacao nao tem (ou
+    devia ter numero e nao tem nenhum)."""
+    if a.get("verdict") != "sim":
+        # Campo de valor mentindo vale pra qualquer veredito com ele.
+        qnums = set(_nums(a.get("quote")))
+        for campo in VALOR_CAMPOS:
+            if a.get(campo) not in (None, ""):
+                if any(n not in qnums for n in _nums(a.get(campo))):
+                    return True
+        return False
+    q = a.get("quote") or ""
+    qnums = set(_nums(q))
+    for campo in VALOR_CAMPOS:
+        if a.get(campo) not in (None, ""):
+            if any(n not in qnums for n in _nums(a.get(campo))):
+                return True
+    tipo = _criterio_valor(c)
+    if tipo and not qnums:
+        if "無料" in q:  # gratis e preco (zero) dito por extenso
+            return False
+        if tipo == "hora" and "年中無休" in q:
+            return False
+        return True
+    return False
+
+
+# (4) Sazonalidade ------------------------------------------------------
+# A estacao existe, mas nao o ano todo: o veredito continua "sim" e
+# ganha a etiqueta — a ficha precisa mostrar a estacao do ano junto.
+SAZONAL_MARCAS = ("冬季のみ", "夏季のみ", "期間限定", "シーズン中のみ",
+                  "シーズンのみ", "冬季限定", "夏季限定", "冬季営業",
+                  "夏季営業", "冬季期間", "夏季期間")
+_SAZONAL_RE = re.compile(r"\d{1,2}月(?:のみ|限定)")
+_SAZONAL_FAIXA_RE = re.compile(r"\d{1,2}(?:月)?\s*[〜～~]\s*\d{1,2}月")
+
+
+def _sazonal_trecho(q):
+    """Trecho curto em volta do marcador de sazonalidade, ou None."""
+    q = q or ""
+    qn = unicodedata.normalize("NFKC", q)
+    for m in SAZONAL_MARCAS:
+        i = qn.find(m)
+        if i >= 0:
+            return qn[max(0, i - 10):i + len(m) + 10].strip()
+    m = _SAZONAL_RE.search(qn) or _SAZONAL_FAIXA_RE.search(qn)
+    if m:
+        return qn[max(0, m.start() - 10):m.end() + 10].strip()
+    return None
+
+
+# (5) Citacao-fragmento ---------------------------------------------------
+# Citacao curta demais, sem fim de frase e sem cara de celula de
+# tabela e LEGENDA em potencial (o "温泉施設" solto da 123): sozinha
+# ela nao afirma nada sobre ESTE lugar. Vai pro segundo olhar da
+# armadilha da contradicao, com a mesma conduta de la.
+FIM_FRASE = ("。", "．", ".", "！", "？", "!", "?", "」", ")", "）", "…")
+FRAGMENTO_TETO = 8  # segundos olhares de fragmento por entrega
+
+
+def _eh_celula(q):
+    """Celula completa de tabela/lista: 'rotulo: valor', preco em
+    yen ou faixa de horario — curta, mas completa no seu formato."""
+    qn = unicodedata.normalize("NFKC", q or "")
+    if "：" in qn or ":" in qn:
+        return True
+    if re.search(r"\d\s*円", qn):
+        return True
+    if re.search(r"\d{1,2}:\d{2}\s*[〜～~\-]\s*\d{1,2}:\d{2}", qn):
+        return True
+    return False
+
+
+def _eh_fragmento(q):
+    q = (q or "").strip()
+    if not q or len(q) >= 40:
+        return False
+    if q.endswith(FIM_FRASE):
+        return False
+    if _eh_celula(q):
+        return False
+    return True
+
+
+# (3) Selo oficial so com endereco certo --------------------------------
+def _local_do_want(want):
+    """(provincia, municipio) do parenteses final do QUERO —
+    '(北海道有珠郡壮瞥町)' -> ('北海道', '有珠郡壮瞥町').
+    Sem parenteses de lugar, ('', ''): a armadilha dorme."""
+    m = re.search(r"[（(]([^（）()]+)[）)]\s*$",
+                  (want.get("what") or "").strip())
+    if not m:
+        return "", ""
+    loc = m.group(1).strip()
+    pm = re.match(r"(北海道|東京都|京都府|大阪府|.+?県)", loc)
+    if pm:
+        return pm.group(1), loc[len(pm.group(1)):].strip()
+    return "", loc
+
+
+def _endereco_de(texto):
+    m = re.search(r"(?:住所|所在地)\s*[:：]?\s*([^\n]{4,50})",
+                  texto or "")
+    return m.group(1).strip() if m else ""
+
+
+def _muni_do_endereco(end, pref):
+    """O municipio de um endereco japones: 北海道有珠郡壮瞥町字…
+    -> 有珠郡壮瞥町; 新潟県長岡市… -> 長岡市."""
+    e = end or ""
+    if pref and e.startswith(pref):
+        e = e[len(pref):]
+    m = re.match(r"(.+?(?:市|区|町|村))", e)
+    return m.group(1) if m else ""
+
+
+def _selo_endereco_ok(want, texto):
+    """A camada oficial exige o lugar CERTO tambem no endereco:
+    havendo 住所/所在地 na pagina, o municipio extraido DELE tem
+    que ser o do QUERO (outro municipio — mesmo na mesma
+    provincia — rebaixa); sem endereco extraido, o municipio ou
+    a provincia tem que aparecer no texto lido. False = pagina
+    de outro municipio vestindo o selo."""
+    pref, muni = _local_do_want(want)
+    if not muni and not pref:
+        return True
+    # O nucleo do municipio (sem o 郡: 有珠郡壮瞥町 -> 壮瞥町)
+    # tambem identifica — pagina costuma escrever so a cidade.
+    nucleo = re.sub(r"^.+郡", "", muni) if "郡" in muni else muni
+    nomes = [n for n in (muni, nucleo) if n]
+    end = _endereco_de(texto)
+    if end:
+        am = _muni_do_endereco(end, pref)
+        if am and muni:
+            return am == muni or muni.endswith(am) \
+                or am.endswith(muni)
+        return bool(any(n in end for n in nomes)
+                    or (pref and pref in end))
+    texto = texto or ""
+    return bool(any(n in texto for n in nomes)
+                or (pref and pref in texto))
+
+
+def _url_cadastro(want):
+    """A URL oficial do cadastro (a 'pagina oficial' de onde a onda
+    comeca). So vale com a etiqueta no details, ou em QUERO de onda
+    — link solto de visitante nao trava entrega de ninguem."""
+    det = want.get("details") or ""
+    m = re.search(r"página oficial[^:]*:\s*(https?://[^\s\"'）)]+)",
+                  det)
+    if m:
+        return m.group(1)
+    if "onda" in (want.get("note") or ""):
+        m = re.search(r"https?://[^\s\"'）)]+", det)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def _reg_domain(host):
+    host = (host or "").lower().split(":")[0]
+    parts = [p for p in host.split(".") if p]
+    if len(parts) >= 3 and ".".join(parts[-2:]) in (
+            "co.jp", "or.jp", "ne.jp", "ac.jp", "go.jp", "lg.jp",
+            "gr.jp", "ed.jp"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+
+def _site_oficial_caido(url):
+    """True = a pagina oficial do cadastro morreu de verdade:
+    404/410, ou redirect pra dominio ESTRANHO (dominio de registro
+    diferente — site tomado/vendido). 403/5xx/rede = inconclusivo,
+    nao pune: devolve False."""
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": UA,
+                          "Accept-Language": "ja,en;q=0.8"})
+        with urllib.request.urlopen(req, timeout=REQ_TIMEOUT) as r:
+            final = r.geturl()
+    except urllib.error.HTTPError as e:
+        return e.code in (404, 410)
+    except Exception:
+        return False
+    h0 = urllib.parse.urlparse(url).netloc
+    h1 = urllib.parse.urlparse(final).netloc
+    return _reg_domain(h0) != _reg_domain(h1)
+
+
+# (7) Dedupe canonico da biblioteca --------------------------------------
+def _fatos_mesclar(existentes, novos):
+    """Funde registros da biblioteca sem empilhar duplicata: o
+    mesmo lugar lido por URLs diferentes (portal + site proprio +
+    prefeitura) vira UM registro — chave = nome normalizado
+    (NFKC, sem 道の駅/pontuacao, igual-ou-prefixo) + municipio;
+    URL igual tambem funde. Quem fica e a leitura mais recente."""
+    def compativel(e, n):
+        if e.get("url") and e.get("url") == n.get("url"):
+            return True
+        en = _norm_nome(e.get("name"))
+        nn = _norm_nome(n.get("name"))
+        if not en or not nn or min(len(en), len(nn)) < 3:
+            return False
+        if not (en == nn or en.startswith(nn) or nn.startswith(en)):
+            return False
+        em, nm = e.get("muni") or "", n.get("muni") or ""
+        return em == nm or not em or not nm
+
+    out = []
+    for novo in list(existentes) + list(novos):
+        idx = None
+        for i, e in enumerate(out):
+            if compativel(e, novo):
+                idx = i
+                break
+        if idx is None:
+            out.append(novo)
+            continue
+        atual = out[idx]
+        if (novo.get("read_at") or "") >= (atual.get("read_at") or ""):
+            fundido = dict(novo)
+            if not fundido.get("muni"):
+                fundido["muni"] = atual.get("muni") or ""
+            if not fundido.get("criteria"):
+                fundido["criteria"] = atual.get("criteria")
+            out[idx] = fundido
+        elif not atual.get("muni") and novo.get("muni"):
+            atual["muni"] = novo["muni"]
+    return out
+
+
+# (8) Espelho no povo ------------------------------------------------------
+def _espelho_de(impressao, impressoes, limiar=0.9):
+    """Relato ja visto com o MESMO comeco (200 caracteres
+    normalizados, similaridade >= 0,9)? Devolve a URL original —
+    consenso fabricado (o mesmo texto copiado em N dominios)
+    conta como UM relato."""
+    import difflib
+    for imp, url in impressoes:
+        if difflib.SequenceMatcher(None, impressao, imp).ratio() \
+                >= limiar:
+            return url
+    return None
+
+
+# Passada das armadilhas 2, 3b, 4 e 5 sobre a entrega montada.
+# Roda DEPOIS da armadilha da contradicao, so na camada oficial
+# (artigo e contexto, sem selo), antes do veredito e da biblioteca.
+def _armadilhas_entrega(want, places, criteria, base, site_caido=False):
+    crit = {c["id"]: c for c in criteria}
+    casos = []
+
+    def registra(p, a, tipo, antigo, novo, acao):
+        casos.append({
+            "lugar": p.get("name"), "criterio": a.get("criterion"),
+            "pergunta": (crit.get(a.get("criterion"), {}).get("ask_jp")
+                         or a.get("label") or ""),
+            "veredito_antigo": antigo, "veredito_novo": novo,
+            "citacao": a.get("quote") or "", "tipo": tipo,
+            "acao": acao})
+
+    # (3b) Site oficial do cadastro caido: sem a ancora do selo,
+    # NENHUM veredito desta entrega se sustenta.
+    if site_caido:
+        travados = 0
+        for p in places:
+            for a in p["answers"]:
+                if a["verdict"] != "nao_diz":
+                    antigo = a["verdict"]
+                    a["verdict"] = "nao_diz"
+                    a["quote"] = ""
+                    a["armadilha"] = "site_oficial_caido"
+                    registra(p, a, "site_oficial_caido", antigo,
+                             "nao_diz", "travado")
+                    travados += 1
+        if travados:
+            log(f"armadilha (site caido): {travados} veredito(s) "
+                f"travados em NAO DIZ — QUERO Nº {want.get('number')}")
+        if casos:
+            base.setdefault("armadilha", []).extend(casos)
+        return casos
+
+    olhares = 0
+    for p in places:
+        if p.get("layer") != "oficial":
+            continue
+        for a in p["answers"]:
+            c = crit.get(a.get("criterion"), {})
+            # (2) numero fora da citacao
+            if _violacao_numero(a, c):
+                antigo = a["verdict"]
+                cit = a.get("quote") or ""
+                a["verdict"] = "nao_diz"
+                a["quote"] = ""
+                a["armadilha"] = "numero_fora_da_citacao"
+                casos.append({
+                    "lugar": p.get("name"),
+                    "criterio": a.get("criterion"),
+                    "pergunta": c.get("ask_jp") or a.get("label")
+                    or "",
+                    "veredito_antigo": antigo,
+                    "veredito_novo": "nao_diz", "citacao": cit,
+                    "tipo": "numero_fora_da_citacao",
+                    "acao": "rebaixado"})
+                log(f"armadilha (numero): '{p.get('name')}' "
+                    f"{a.get('criterion')}: {antigo} -> nao_diz — "
+                    f"o numero nao esta na citacao: {cit[:80]}")
+                continue
+            # (4) bandeira de sazonalidade (nao muda o veredito)
+            if a["verdict"] == "sim":
+                trecho = _sazonal_trecho(a.get("quote"))
+                if trecho:
+                    a["sazonal"] = trecho
+                    log(f"armadilha (sazonal): '{p.get('name')}' "
+                        f"{a.get('criterion')}: {trecho}")
+            # (5) citacao-fragmento -> segundo olhar
+            if a["verdict"] in ("sim", "nao") \
+                    and not _criterio_fechamento(c) \
+                    and _eh_fragmento(a.get("quote")):
+                antigo = a["verdict"]
+                cit = a.get("quote") or ""
+                pergunta = c.get("ask_jp") or a.get("label") or ""
+                if olhares >= FRAGMENTO_TETO:
+                    a["armadilha"] = "fragmento"
+                    casos.append({
+                        "lugar": p.get("name"),
+                        "criterio": a.get("criterion"),
+                        "pergunta": pergunta,
+                        "veredito_antigo": antigo,
+                        "veredito_novo": antigo, "citacao": cit,
+                        "tipo": "fragmento", "acao": "sem_olhar"})
+                    continue
+                olhares += 1
+                novo = _segundo_olhar(pergunta, cit, antigo)
+                if olhares > 1:
+                    eye_pace()
+                if novo is None:
+                    a["verdict"] = "nao_diz"
+                    a["quote"] = ""
+                    a["armadilha"] = "rebaixado_sem_olho"
+                    registra(p, a, "fragmento", antigo, "nao_diz",
+                             "rebaixado_sem_olho")
+                elif novo == antigo:
+                    registra(p, a, "fragmento", antigo, antigo,
+                             "confirmado")
+                elif novo == "nao_diz":
+                    a["verdict"] = "nao_diz"
+                    a["quote"] = ""
+                    a["armadilha"] = "rebaixado"
+                    registra(p, a, "fragmento", antigo, "nao_diz",
+                             "rebaixado")
+                else:
+                    a["verdict"] = novo
+                    a["armadilha"] = "corrigido"
+                    registra(p, a, "fragmento", antigo, novo,
+                             "corrigido")
+                log(f"armadilha (fragmento): '{p.get('name')}' "
+                    f"{a.get('criterion')}: {antigo} -> "
+                    f"{a['verdict']} — citacao curta demais: "
+                    f"{cit[:60]}")
+    if casos:
+        base.setdefault("armadilha", []).extend(casos)
+        mexidos = [c for c in casos
+                   if c["acao"] not in ("confirmado", "sem_olhar")]
+        if mexidos:
+            base["notes"].append(
+                f"Armadilhas preventivas: {len(mexidos)} "
+                "veredito(s) corrigidos/rebaixados/travados antes "
+                "da entrega (casos no campo 'armadilha').")
+    return casos
+
+
+# (6) Fila de releitura por idade ---------------------------------------
+RELEITURA_IDADE_DIAS = 90
+RELEITURA_IDADE_TETO = 3
+
+
+def _releitura_idade(wants, ja_feitos, shouts):
+    """Fato envelhece mesmo sem a pagina mudar: QUERO cuja leitura
+    mais recente (na biblioteca) passou de 90 dias volta pra fila —
+    os mais velhos primeiro, no maximo 3 por turno, DEPOIS dos
+    QUEROs novos. Registrado no diario como 'releitura por idade'.
+    (A memoria viva ja revisita PAGINAS mudadas; isto cobre o que
+    nao mudou de pagina, mas envelheceu.)"""
+    if not FACTS_FILE.exists() or not (GROQ_KEY or GEMINI_KEY):
+        return 0
+    try:
+        facts = json.loads(FACTS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    recentes = {}
+    for x in facts:
+        n = x.get("want_number")
+        if n is None:
+            continue
+        ra = x.get("read_at") or ""
+        if ra > recentes.get(n, ""):
+            recentes[n] = ra
+    now_dt = datetime.now(JST)
+    fila = []
+    for n, ra in recentes.items():
+        try:
+            age_d = (now_dt - datetime.fromisoformat(
+                ra)).total_seconds() / 86400
+        except Exception:
+            continue
+        if age_d >= RELEITURA_IDADE_DIAS:
+            fila.append((ra, n, age_d))
+    fila.sort()
+    by_n = {w.get("number"): w for w in wants}
+    feitos = 0
+    for ra, n, age_d in fila:
+        if feitos >= RELEITURA_IDADE_TETO:
+            break
+        if n in ja_feitos:
+            continue
+        w = by_n.get(n)
+        if not w or w.get("kind") != "fato" or not w.get("active"):
+            continue
+        _ETAPA["nome"] = f"releitura por idade Nº{n}"
+        log(f"releitura por idade: QUERO Nº {n} — a leitura mais "
+            f"recente tem {age_d:.0f} dias ({ra[:10]}); relendo")
+        try:
+            results = hunt_fact(w)
+        except Exception as e:
+            log(f"releitura por idade: QUERO Nº {n} FALHOU "
+                f"({type(e).__name__}) — fica pra proxima")
+            continue
+        if results.get("shout"):
+            shouts.extend(results["shout"])
+        _grava_entrega(w, results)
+        feitos += 1
+    if feitos:
+        log(f"releitura por idade: {feitos} QUERO(s) relidos")
+    return feitos
+
+
+# (1b) A gravacao da entrega ---------------------------------------------
+def _grava_entrega(want, results):
+    """Escreve o results-N.json — MENOS entrega de fato VAZIA:
+    arquivo com zero lugares lidos finge 'entregue' (foi o que os
+    QUEROs 129-132 ganharam quando o turno cortou no fim). Fato sem
+    nenhum lugar lido NAO se grava: a ausencia do arquivo e o sinal
+    honesto de 'ainda nao lido', e a fila ja trata ausencia como
+    prioridade maxima. O que foi lido no meio do caminho se salva
+    pela gravacao incremental de hunt_fact (_grava_parcial)."""
+    out = BASE / f"results-{want.get('number')}.json"
+    if results.get("kind") == "fato" and not results.get("places"):
+        log(f"QUERO Nº {want.get('number')}: entrega de fato sem "
+            "nenhum lugar lido — arquivo NAO gravado (ficou pra "
+            "proxima; ausencia = ainda nao lido)")
+        return False
+    out.write_text(json.dumps(results, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
+    return True
+
+
+# (9) Alarme de doenca ------------------------------------------------------
+# O estado mora no heartbeat.json — o workflow ja o grava todo
+# turno, nenhum arquivo novo pra lembrar. "Turno falhou" = excecao
+# que escapou do main (a etapa fica em _ETAPA) OU toda entrega de
+# fato da rodada vazia/com erro (olho morto, cota, rede). 2 seguidos
+# = grito de DOENTE na issue de sempre.
+_ETAPA = {"nome": "arranque"}
+
+
+def _saude_load():
+    try:
+        d = json.loads(HEART_FILE.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _saude_save(d):
+    try:
+        HEART_FILE.write_text(json.dumps(d, ensure_ascii=False,
+                                         indent=1),
+                              encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _turno_falhou(etapa, erro):
+    d = _saude_load()
+    d["falhas_seguidas"] = int(d.get("falhas_seguidas") or 0) + 1
+    d["ultima_falha"] = {
+        "etapa": etapa, "erro": str(erro)[:200],
+        "at": datetime.now(JST).isoformat(timespec="seconds")}
+    _saude_save(d)
+    log(f"saude: turno FALHOU na etapa '{etapa}' — "
+        f"{d['falhas_seguidas']} falha(s) seguida(s)")
+    if d["falhas_seguidas"] == 2:
+        _shout([f"🩺 DOENTE: 2 turnos seguidos de caça falharam — "
+                f"última etapa: {etapa} ({str(erro)[:120]}). "
+                "O robô precisa do Jarbas."])
+    return d["falhas_seguidas"]
+
+
+def _turno_ok():
+    d = _saude_load()
+    if d.get("falhas_seguidas"):
+        log(f"saude: turno bom — contador de falhas zerado "
+            f"(estava em {d['falhas_seguidas']})")
+    d["falhas_seguidas"] = 0
+    d["ultimo_turno_ok"] = datetime.now(JST).isoformat(
+        timespec="seconds")
+    _saude_save(d)
+
+
+
 RULE_LINK_WORDS = ("よくある質問", "faq", "ご利用案内", "利用案内",
                    "ご利用について", "入浴", "注意事項", "お願い",
                    "ルール", "規則", "施設案内", "営業案内",
@@ -2466,7 +3035,7 @@ def revisit_facts():
         eye_pace()
     if done:
         try:
-            FACTS_FILE.write_text(json.dumps(facts, ensure_ascii=False,
+            FACTS_FILE.write_text(json.dumps(_fatos_mesclar(facts, []), ensure_ascii=False,
                                   indent=1), encoding="utf-8")
         except Exception:
             pass
@@ -2646,10 +3215,10 @@ def _shout(items):
 
 def _heartbeat():
     try:
-        HEART_FILE.write_text(json.dumps(
-            {"last_run": datetime.now(JST).isoformat(
-                timespec="seconds")}, ensure_ascii=False),
-            encoding="utf-8")
+        d = _saude_load()
+        d["last_run"] = datetime.now(JST).isoformat(timespec="seconds")
+        HEART_FILE.write_text(json.dumps(d, ensure_ascii=False),
+                              encoding="utf-8")
     except Exception:
         pass
 
@@ -3044,6 +3613,7 @@ def _rodada_povo(want, places):
             log(f"povo: busca falhou ({type(e).__name__})")
     extratos, fontes = [], []
     vistos_txt, seca = set(), 0
+    impressoes, espelhos = [], 0
     for hit in candidatos:
         if len(extratos) >= 10 or seca >= 3:
             break
@@ -3051,6 +3621,17 @@ def _rodada_povo(want, places):
             texto = _read_url_text(hit["url"])
             if len(texto) < 400:
                 continue
+            # Armadilha preventiva (8): espelho — o mesmo relato
+            # copiado em outro dominio NAO vira segundo relato.
+            impressao = _squash(texto)[:200]
+            original = _espelho_de(impressao, impressoes)
+            if original is not None:
+                espelhos += 1
+                log(f"povo: ESPELHO — {hit['url'][:60]} repete o "
+                    f"relato de {original[:60]}; consenso "
+                    "fabricado conta como UM relato")
+                continue
+            impressoes.append((impressao, hit["url"]))
             prompt = (
                 "Você é o leitor de relatos do Karutaro. O texto "
                 "abaixo é um relato/blog de quem visitou "
@@ -3118,6 +3699,8 @@ def _rodada_povo(want, places):
               "veredito): " + " · ".join(consenso + dicas)]
     povo = {"relatos": len(extratos), "fontes": fontes,
             "consenso": consenso, "dicas": dicas}
+    if espelhos:
+        povo["espelhos"] = espelhos
     return linhas, povo
 
 
@@ -3178,6 +3761,51 @@ def hunt_fact(want):
         return base
     base["criteria"] = [{"id": c["id"], "label": c["label"]} for c in criteria]
     log(f"eye plan: {len(queries)} queries, {len(criteria)} criteria")
+    # Armadilha preventiva (3b): a pagina oficial do cadastro
+    # morreu (404/410 ou redirect pra dominio estranho)? Sem a
+    # ancora do selo, a entrega inteira trava em NAO DIZ no fim.
+    site_caido = False
+    url_cad = _url_cadastro(want)
+    if url_cad:
+        site_caido = _site_oficial_caido(url_cad)
+        if site_caido:
+            base["site_oficial_caido"] = True
+            base["notes"].append(
+                "A página oficial do cadastro deste lugar não "
+                "respondeu (caiu ou trocou de dono) — sem o selo "
+                "dela, todos os vereditos desta entrega ficam "
+                "NÃO DIZ.")
+            log(f"site oficial do cadastro CAIDO: {url_cad} — "
+                "vereditos travados em NAO DIZ")
+    sem_endereco = 0
+
+    # Armadilha preventiva (1a): gravacao incremental — cada
+    # lugar lido se salva NA HORA no results-N.json, marcado
+    # 'parcial'. Se o turno cortar no meio (tempo/cota), o que ja
+    # foi lido sobrevive (o passo de gravar do workflow roda com
+    # if: always); 'parcial' + eye_error='parcial' fazem guarda
+    # de frescor, fila e pista expressa tratarem como NAO
+    # entregue — a releitura vem inteira no proximo turno.
+    def _grava_parcial():
+        if not places:
+            return
+        snap = dict(base)
+        snap["places"] = list(places)
+        snap["parcial"] = True
+        snap["eye_error"] = "parcial"
+        snap["answered"] = sum(
+            1 for p in places if p.get("layer") == "oficial"
+            and any(a["verdict"] != "nao_diz" for a in p["answers"]))
+        snap["notes"] = list(base.get("notes", [])) + [
+            "ENTREGA PARCIAL: a caça parou no meio deste QUERO — "
+            "o que já foi lido está aqui, e o robô relê o QUERO "
+            "inteiro no próximo turno."]
+        try:
+            prev_file.write_text(json.dumps(
+                snap, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+        except Exception:
+            pass
     log(f"fact queries: {queries}")
 
     candidates, seen_hosts, skipped = [], set(), 0
@@ -3298,6 +3926,20 @@ def hunt_fact(want):
             })
             log(f"eye read: {name or cand['url']} "
                 f"({sum(1 for a in answers if a['verdict'] != 'nao_diz')} answered)")
+            # Armadilha preventiva (3a): selo oficial so com o
+            # endereco certo — pagina oficial de OUTRO municipio
+            # sai da camada oficial na hora da leitura.
+            if places[-1]["layer"] == "oficial":
+                end = _endereco_de(full_text)
+                if end:
+                    places[-1]["endereco"] = end
+                if not _selo_endereco_ok(want, full_text):
+                    places[-1]["layer"] = "fora_do_assunto"
+                    sem_endereco += 1
+                    log(f"selo oficial: '{places[-1]['name']}' "
+                        f"sem o endereco de '{want.get('what')}' "
+                        "— fora da camada oficial")
+            _grava_parcial()
         except Exception as e:
             log(f"eye read failed {cand['url']}: {type(e).__name__}: {e}")
             if "eye_error" not in base:
@@ -3336,6 +3978,13 @@ def hunt_fact(want):
                     "url": h["url"], "domain": host,
                     "answers": answers2, "read_at": now,
                     "read_pages": [h["url"]]})
+                if not _selo_endereco_ok(want, text):
+                    places[-1]["layer"] = "fora_do_assunto"
+                    sem_endereco += 1
+                    log(f"selo oficial (stage2): "
+                        f"'{places[-1]['name']}' sem o endereco "
+                        "do alvo — fora da camada oficial")
+                _grava_parcial()
                 seen_hosts.add(host)
                 log(f"stage2: '{nm}' -> official page {h['url']}")
                 eye_pace()
@@ -3373,10 +4022,23 @@ def hunt_fact(want):
                 f"{fora} página(s) sobre OUTRO lugar foram retiradas "
                 "da camada oficial: ficam no registro, sem veredito.")
 
+    if sem_endereco:
+        base["notes"].append(
+            f"{sem_endereco} página(s) oficial(is) de OUTRO "
+            "município foram retiradas da camada oficial pelo "
+            "endereço: ficam no registro, sem veredito.")
+
     # Armadilha da contradicao (2026-11-30): veredito x a propria
     # citacao, na camada oficial, ANTES de montar o veredito, as
     # contagens e a biblioteca — a correcao vale pra entrega toda.
     _armadilha_contradicao(want, places, criteria, base)
+
+    # Pacote preventivo (2026-11-30): numero x citacao, bandeira
+    # de sazonalidade, citacao-fragmento pro segundo olhar e a
+    # trava do site oficial caido — mesma camada, mesmo registro
+    # (base['armadilha']).
+    _armadilhas_entrega(want, places, criteria, base,
+                        site_caido=site_caido)
 
     povo_linhas, povo_dados = _rodada_povo(want, places)
     if povo_dados:
@@ -3457,17 +4119,21 @@ def hunt_fact(want):
         facts = []
         if FACTS_FILE.exists():
             facts = json.loads(FACTS_FILE.read_text(encoding="utf-8"))
-        by_url = {x["url"]: x for x in facts}
-        for p in places:
-            by_url[p["url"]] = {"name": p["name"], "url": p["url"],
-                                "answers": p["answers"],
-                                "read_at": p["read_at"],
-                                "layer": p.get("layer", "oficial"),
-                                "criteria": criteria,
-                                "want_number": want.get("number")}
-        FACTS_FILE.write_text(json.dumps(list(by_url.values()),
-                                         ensure_ascii=False, indent=1),
-                              encoding="utf-8")
+        # Dedupe canonico (armadilha preventiva 7): o mesmo
+        # lugar lido por URLs diferentes vira UM registro so —
+        # chave nome normalizado + municipio, leitura mais
+        # recente vence.
+        novos = [{"name": p["name"], "url": p["url"],
+                  "answers": p["answers"],
+                  "read_at": p["read_at"],
+                  "layer": p.get("layer", "oficial"),
+                  "criteria": criteria,
+                  "want_number": want.get("number"),
+                  "muni": _local_do_want(want)[1]}
+                 for p in places]
+        FACTS_FILE.write_text(json.dumps(
+            _fatos_mesclar(facts, novos),
+            ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception as e:
         log(f"facts library write failed: {type(e).__name__}")
     base["eye_errors"] = dict(EYE_ERRORS)
@@ -3488,6 +4154,7 @@ def main():
     elif WANT_FILE.exists():
         wants = [json.loads(WANT_FILE.read_text(encoding="utf-8"))]
     _heartbeat()
+    _ETAPA["nome"] = "revisita (memoria viva)"
     changes = revisit_facts()
     shouts = []
     for c in changes:
@@ -3499,6 +4166,7 @@ def main():
     if not active:
         log("no active wants — robot idle")
         _shout(shouts)
+        _turno_ok()
         return 0
     # Prioridade de fila (2026-11-29): fato NUNCA lido (ou cuja
     # ultima entrega falhou) vai PRIMEIRO — e a onda da vez; fato
@@ -3528,9 +4196,11 @@ def main():
     log("fila desta rodada: " + ", ".join(
         f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
+    fato_tent, fato_fal = 0, 0
     run_start = datetime.now(JST)
     for want in active:
         log(f"=== QUERO Nº {want.get('number')}: {want.get('what')} ===")
+        _ETAPA["nome"] = f"QUERO Nº {want.get('number')}"
         kind = want.get("kind")
         # Um QUERO quebrado NAO mata a rodada (2026-11-29): sem
         # esta rede, uma excecao num want derrubava a fila inteira
@@ -3557,6 +4227,10 @@ def main():
                 "eye_error": True,
                 "error": f"{type(e).__name__}: {str(e)[:200]}",
                 "places": [], "fits": [], "fits_total": 0}
+        if kind == "fato":
+            fato_tent += 1
+            if not results.get("places"):
+                fato_fal += 1
         if results.get("shout"):
             shouts.extend(results["shout"])
         elif results.get("fits_total"):
@@ -3564,9 +4238,7 @@ def main():
                 f"QUERO Nº {want.get('number')} "
                 f"({want.get('what')}): {results['fits_total']} "
                 "fit(s) na entrega de agora")
-        out = BASE / f"results-{want.get('number')}.json"
-        out.write_text(json.dumps(results, ensure_ascii=False, indent=1),
-                       encoding="utf-8")
+        _grava_entrega(want, results)
         # O quadro mostra a ENTREGA NOVA mais recente — nao o ultimo
         # da fila. Um fato "fresco" so ecoa a entrega velha (swept_at
         # antigo) e enterrava a entrega nova de produto da mesma
@@ -3581,6 +4253,15 @@ def main():
                     board_want, board_results = want, results
             except Exception:
                 pass
+    # Fila de releitura por idade (armadilha preventiva 6): os
+    # fatos mais velhos primeiro, DEPOIS dos QUEROs da fila.
+    _ETAPA["nome"] = "releitura por idade"
+    try:
+        _releitura_idade(wants, {w.get("number") for w in active},
+                         shouts)
+    except Exception as e:
+        log(f"releitura por idade falhou: {type(e).__name__}")
+    _ETAPA["nome"] = "quadro"
     if board_want is None:
         # Nada novo nesta rodada: mantem o quadro anterior.
         try:
@@ -3595,10 +4276,27 @@ def main():
     BOARD_FILE.write_text(json.dumps(board, ensure_ascii=False, indent=1),
                           encoding="utf-8")
     log(f"board updated for QUERO Nº {board_want.get('number')}")
+    # Alarme de doenca (armadilha preventiva 9): rodada em que
+    # TODA entrega de fato veio vazia/com erro = turno falho.
+    if fato_tent and fato_fal >= fato_tent:
+        _turno_falhou("entregas de fato",
+                      "todas as entregas de fato vieram vazias "
+                      "ou com erro (olho/cota/rede)")
+    else:
+        _turno_ok()
     return 0
 
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv:
         sys.exit(selftest())
-    sys.exit(main())
+    try:
+        _rc = main()
+    except Exception as e:
+        # Alarme de doenca (armadilha preventiva 9): _ETAPA diz
+        # onde o turno quebrou; o raise preserva o traceback
+        # e o codigo de saida.
+        _turno_falhou(_ETAPA["nome"],
+                      f"{type(e).__name__}: {str(e)[:160]}")
+        raise
+    sys.exit(_rc)
