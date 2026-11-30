@@ -85,9 +85,11 @@ def main():
                 "eye_error": True,
                 "error": f"{type(e).__name__}: {str(e)[:200]}",
                 "places": [], "fits": [], "fits_total": 0}
-        out = BASE / f"results-{want.get('number')}.json"
-        out.write_text(json.dumps(results, ensure_ascii=False, indent=1),
-                       encoding="utf-8")
+        # Mesma regra do turno (armadilha preventiva 1, via
+        # hunter._grava_entrega): entrega de fato VAZIA nao se
+        # grava — ausencia = nao entregue, a pista tenta de novo,
+        # e o parcial salvo por hunt_fact sobrevive.
+        hunter._grava_entrega(want, results)
         if not results.get("eye_error"):
             try:
                 sw = datetime.fromisoformat(results.get("swept_at", ""))
