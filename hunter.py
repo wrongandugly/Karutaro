@@ -64,6 +64,22 @@ if GROQ_MODEL not in GROQ_MODELS:
 # Rakuten new-price ruler. No key = the feature is simply off.
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 OR_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+# Nivel 4 (2026-11-30): GitHub Models = a QUARTA lente do olho,
+# overflow depois de Groq -> Gemini -> OpenRouter. A chave e o
+# GITHUB_TOKEN padrao da rodada do Actions (env GITHUB_TOKEN ou
+# GH_TOKEN, como os workflows ja passam); o workflow precisa da
+# permissao "models: read". Sem token, a lente simplesmente nao
+# entra no rodizio — mesmo espirito dos outros plugs.
+GHM_KEY = (os.environ.get("GITHUB_TOKEN", "")
+           or os.environ.get("GH_TOKEN", ""))
+GHM_MODELS = [m.strip() for m in os.environ.get(
+    "GHMODELS_MODELS",
+    "openai/gpt-4o-mini,meta/llama-3.3-70b-instruct"
+    ).split(",") if m.strip()]
+# EYE_ONLY=<lente> restringe o rodizio a UMA lente (prova de
+# qualidade: o gabarito roda SO pela lente nova). Valores:
+# groq, gemini, openrouter, ghmodels. Vazio = rodizio normal.
+EYE_ONLY = os.environ.get("EYE_ONLY", "").strip().lower()
 EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "")
 EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "")
 RAKUTEN_APP_ID = os.environ.get("RAKUTEN_APP_ID", "")
@@ -1696,19 +1712,102 @@ def openrouter_json(prompt):
     return json.loads(text)
 
 
+_GHM_DEAD = set()
+GHM_LAST_HEADERS = {}
+
+
+def ghmodels_json(prompt):
+    """GitHub Models lens (Nivel 4): OpenAI-compatible chat
+    completions em models.github.ai, autenticado com o
+    GITHUB_TOKEN da rodada. Modelo primario openai/gpt-4o-mini;
+    se ele nao existir/responder, cai pro
+    meta/llama-3.3-70b-instruct (mesma conta, balde proprio).
+    Mesmo contrato JSON dos outros plugs OpenAI-compatíveis
+    (espelha openrouter_json: sem response_format, que nem todo
+    modelo do catalogo aceita; o prompt ja manda JSON puro e a
+    limpeza de cercas ``` e a mesma). Erros 429 sobem pro
+    eye_json, que aplica descanso/strike na lente "ghmodels"
+    como faz com as outras. Os cabecalhos x-ratelimit-* da
+    ultima resposta ficam em GHM_LAST_HEADERS e vao pro log."""
+    if not GHM_KEY:
+        raise RuntimeError("GITHUB_TOKEN missing — lens off")
+    last = None
+    for model in GHM_MODELS:
+        if model in _GHM_DEAD:
+            continue
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.1,
+        }
+        req = urllib.request.Request(
+            "https://models.github.ai/inference/chat/completions",
+            data=json.dumps(payload).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json",
+                     "User-Agent": UA,
+                     "Authorization": "Bearer " + GHM_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                for h in ("x-ratelimit-limit-requests",
+                          "x-ratelimit-remaining-requests",
+                          "x-ratelimit-limit-tokens",
+                          "x-ratelimit-remaining-tokens",
+                          "x-ratelimit-reset-requests"):
+                    v = r.headers.get(h)
+                    if v is not None:
+                        GHM_LAST_HEADERS[h] = v
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            if GHM_LAST_HEADERS:
+                log("eye: ghmodels limites " + ", ".join(
+                    f"{k}={v}" for k, v in
+                    sorted(GHM_LAST_HEADERS.items())))
+            text = (data["choices"][0]["message"]["content"]
+                    or "").strip()
+            if text.startswith("```"):
+                text = re.sub(r"^```[a-z]*\s*|\s*```$", "",
+                              text).strip()
+            return json.loads(text)
+        except urllib.error.HTTPError as e:
+            code = getattr(e, "code", None)
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                body = ""
+            if code == 404 or "model" in body.lower() and \
+                    code in (400, 404, 422):
+                _GHM_DEAD.add(model)
+                log(f"eye: modelo ghmodels {model} indisponivel "
+                    f"({code}: {body[:120]}) — tentando o proximo")
+                last = e
+                continue
+            if code == 429:
+                log(f"eye: ghmodels {model} respondeu 429 — "
+                    "tentando o proximo modelo da lente")
+                last = e
+                continue
+            raise
+    if last is not None:
+        raise last
+    raise RuntimeError("ghmodels: nenhum modelo da cadeia respondeu")
+
+
 def eye_json(prompt):
     """The eye (Fabricio's call, 2026-11-25; rodizio 2026-11-29):
     Groq reads first — as a ROTATION of models, because the free
     limit is per model: gpt-oss-120b, qwen3.8-27b and gpt-oss-20b
     are three separate buckets on the same account, each resting
     and sitting out on its own strikes. Gemini (Flash-Lite chain)
-    is the second lens; OpenRouter, when keyed, the third. A lens
+    is the second lens; OpenRouter, when keyed, the third; GitHub
+    Models (Nivel 4), when the run carries a GITHUB_TOKEN, the
+    fourth and last — overflow puro, com descanso/strike proprios
+    no mesmo livro das outras. EYE_ONLY=<lente> restringe o
+    rodizio a uma lente so (prova do gabarito por lente). A lens
     that hits its PER-MINUTE free limit rests (65s, then 5 min)
     and comes back — the others keep working meanwhile. Only a
     lens that hits the limit 3 times sits out the rest of the run.
     The queue never stops."""
     providers = []
-    if GROQ_KEY:
+    if GROQ_KEY and EYE_ONLY in ("", "groq"):
         rotulos = {"openai/gpt-oss-120b": "groq-120b",
                    "qwen/qwen3.8-27b": "groq-qwen",
                    "openai/gpt-oss-20b": "groq-20b"}
@@ -1716,13 +1815,18 @@ def eye_json(prompt):
             nome = rotulos.get(m, "groq-" + m.rsplit("/", 1)[-1])
             providers.append(
                 (nome, lambda p, modelo=m: groq_json(p, modelo)))
-    if GEMINI_KEY:
+    if GEMINI_KEY and EYE_ONLY in ("", "gemini"):
         providers.append(("gemini", gemini_json))
-    if OR_KEY:
+    if OR_KEY and EYE_ONLY in ("", "openrouter"):
         providers.append(("openrouter", openrouter_json))
+    if GHM_KEY and EYE_ONLY in ("", "ghmodels"):
+        providers.append(("ghmodels", ghmodels_json))
     if not providers:
         raise RuntimeError(
-            "no eye key (GROQ_API_KEY/GEMINI_API_KEY) — the eye is off")
+            "no eye key (GROQ_API_KEY/GEMINI_API_KEY/GITHUB_TOKEN)"
+            + (f" or EYE_ONLY={EYE_ONLY} lens unavailable"
+               if EYE_ONLY else "")
+            + " — the eye is off")
     # Rodizio preventivo (2026-11-29): em vez de martelar um
     # modelo ate ele bater no limite (429, strike, descanso),
     # cada chamada COMECA pelo proximo modelo da fila — os
