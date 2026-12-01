@@ -122,3 +122,55 @@ pra uma terceira fonte entrar sem tocar nos escritores.
 - Página de hotel: o eixo de tatuagem só existe se houver
   banho compartilhado com política publicada; senão o eixo
   nem aparece (não é NÃO DIZ em massa).
+
+## Colhedor multi-fonte (transporte) — 2026-12-02
+
+`motor/colhedor.py`: o escritor de transporte pesquisa SOZINHO.
+A ordem é só a fila `filas/transporte-colheita.json` (dois nomes
+= título da Wikipedia de cada veículo + classe comparada).
+Escada de fontes determinística: Wikipedia JP por API de
+wikitext (infobox `{{Infobox}}`/`{{鉄道車両}}` + corpo) ->
+páginas citadas no artigo, pontuadas por regra (oficial da
+operadora, fabricante, imprensa especializada; PDF é registrado
+como "não lido", nunca chutado). Cada afirmação nasce com o
+ESCOPO da frase (classe comparada / outra classe / série /
+comparação) — número da classe errada não vaza pra comparada.
+
+**Regra dos dois acordos**: manchete (pitch, layout, tomada,
+largura) só é PRIMÁRIA com 2+ fontes independentes concordando
+após normalização; 1 fonte = SECUNDÁRIA (vai à tabela com a
+fonte nomeada, nunca decide veredito); empate no topo =
+conflito -> NÃO DIZ; minoria dissidente sob maioria = primário
+mantido + dissenso gravado. Conflitos e dissensos vivem em
+`duvidas-transporte.json`. Procedência por número até a página:
+a colheita crua fica em `dados/colheita-<slug>.json` e o
+validador pré-publicação aborta o pedido se algum número da
+página não tiver procedência ou se um secundário vazar pra
+comparação. Zero olho. Prova viva: o duelo
+ひのとり × アーバンライナー nasceu só dos dois nomes da fila.
+
+## Localizador OTA — 2026-12-02
+
+`motor/localizador.py` + workflow `analista-localizador.yml`
+(dispara com push em `filas/localizar.json`): acha o cadastro
+dos lugares estacionados "sem localizador OTA" varrendo as
+superfícies enumeráveis (índice de áreas de onsen do Rakuten ->
+páginas de área cujo rótulo casa com o município/área; rankings
+de área do Jalan já conhecidos da frota). Identidade SÓ fecha
+com nome + município/área concordando; ambíguo ou sem match o
+lugar SEGUE estacionado e a varredura inteira (áreas, candidatos)
+fica em `duvidas-localizador.json` — nunca se força casamento.
+Confirmado: semeia `jalan_id`/`rakuten_id` na fila e o escritor
+da fatia produz a página na mesma corrida. Primeira varredura
+(2026-12-02): os 6 estacionados de Chubu são banhos de uso
+diurno ou uma pousada fora das OTAs — nenhum match legítimo
+existia; todos seguem estacionados, com a evidência gravada.
+
+## Páginas JA não imprimem "NÃO DIZ"
+
+"NÃO DIZ" é o nome interno (PT) do conceito. Nas páginas em
+japonês o molde renderiza **公式情報なし** (fato não confirmado
+em fonte oficial) e **算定不可** (nota não calculável) — regra
+do `motor/molde.py`, herdada por todos os escritores.
+Verificado ao vivo em 2026-12-02: zero ocorrências de
+"NÃO DIZ" nas páginas JA republicadas.
