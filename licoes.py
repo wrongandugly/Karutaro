@@ -362,7 +362,11 @@ def montar_prompt_reflexao(divs, ativas_txt=""):
 def refletir(run_id=""):
     m = _metricas()
     propostas = _load_json(PROPOSTAS_FILE, [])
-    dedos = {p.get("dedo") for p in propostas}
+    # Rejeitada NAO queima a divergencia: o olho pode repropor
+    # com outra redacao no proximo ciclo. As demais (provisoria/
+    # promovida/segurada) ja tem dono — nao duplicar.
+    dedos = {p.get("dedo") for p in propostas
+             if p.get("status") != "rejeitada"}
     divs = [d for d in colher_divergencias()
             if d["dedo"] not in dedos]
     # Teto por turno: gabarito e contradicao primeiro (sao os
