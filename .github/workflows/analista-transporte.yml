@@ -1,14 +1,19 @@
 name: Analista — escritor de transporte
 
 # Comparacoes de conforto (cabeca-a-cabeca). Os dados vivem em
-# analise/dados/transporte-*.json (cada numero com fonte); este
-# escritor nao busca nada na rede — calcula os vereditos por
-# perfil a partir da tabela e renderiza.
+# analise/dados/transporte-*.json (cada numero com fonte).
+# Desde o colhedor (2026-12-02), os dados novos nascem sozinhos:
+# a fila analise/filas/transporte-colheita.json recebe so os dois
+# nomes; o colhedor (motor/colhedor.py) coleta nas fontes
+# (oficial da operadora, Wikipedia, imprensa especializada),
+# aplica a regra dos dois acordos, valida a procedencia e grava
+# o JSON; o escritor calcula os vereditos e renderiza.
 
 on:
   push:
     paths:
       - 'analise/dados/transporte-*.json'
+      - 'analise/filas/transporte-colheita.json'
       - 'analise/escritores/transporte.py'
       - 'analise/motor/**'
       - '.github/workflows/analista-transporte.yml'
@@ -24,18 +29,22 @@ concurrency:
 jobs:
   escrever:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Colhedor multi-fonte (fila de colheita)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m analise.motor.colhedor
       - name: Escritor de transporte renderiza as comparacoes
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m analise.escritores.transporte
-      - name: Grava paginas e estado do transporte
+      - name: Grava paginas, dados colhidos, fila e duvidas
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "analista transporte: paginas e estado" analise/paginas/transporte analise/estado/transporte.json
+          python3 salva.py "analista transporte: paginas, colheita e estado" analise/paginas/transporte analise/estado/transporte.json analise/dados analise/filas/transporte-colheita.json analise/duvidas-transporte.json
