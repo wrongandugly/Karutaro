@@ -365,7 +365,7 @@ def gerar_duelo(d, entradas):
         itens.append({
             "tipo": "troca",
             "texto": ("料金は公式な一覧を取得できなかったため書かない"
-                      "（NÃO DIZ）。数字で比べられる項目では、"
+                      "（公式情報なし）。数字で比べられる項目では、"
                       f"{va['nome']}が{len(venc['a'])}項目"
                       f"（{'・'.join(venc['a']) or 'なし'}）、"
                       f"{vb['nome']}が{len(venc['b'])}項目"
@@ -427,3 +427,4 @@ def html(itens):
             partes.append(f'<p><b>注意：</b>{_e(it["texto"])}</p>')
     partes.append("</section>")
     return "\n".join(partes)
+
