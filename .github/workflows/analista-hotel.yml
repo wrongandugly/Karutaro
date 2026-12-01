@@ -1,0 +1,44 @@
+name: Analista — escritor de hoteis
+
+# O cadastro de hoteis nasce das OTAs: este escritor colhe as
+# paginas de ranking de area do Jalan (fontes na sua fila),
+# pula o backlog de banhos/hospedagem e a sua lista de bloqueio,
+# e escreve com a rubrica de hotel. Arquivos so dele:
+# filas/hotel.json, estado/hotel.json, paginas/hotel, fatos/hotel.
+
+on:
+  push:
+    paths:
+      - 'analise/filas/hotel.json'
+      - 'analise/motor/**'
+      - 'analise/escritores/hoteis.py'
+      - 'analise/escritores/escritor.py'
+      - '.github/workflows/analista-hotel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-hotel
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Escritor de hoteis colhe e escreve
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 -m analise.escritores.hoteis
+      - name: Grava paginas, fatos, estado e a fila colhida
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista hotel: colheita, paginas e estado" analise/paginas/hotel analise/fatos/hotel analise/estado/hotel.json analise/filas/hotel.json
