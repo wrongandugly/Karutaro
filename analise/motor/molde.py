@@ -6,6 +6,15 @@ JA, phone-first, masthead AGAINDEX + mascote P&B no cânone.
 
 import html as _h
 
+# O conceito interno da casa chama-se "NÃO DIZ" (nome PT — só
+# no código, nos dados e nos relatórios internos). Nas páginas
+# JA ele NUNCA é impresso em português: fato não confirmado
+# nas fontes = 公式情報なし; escore não computável = 算定不可.
+# Definição única aqui — todos os escritores herdam do molde.
+ND_FATO = "公式情報なし"
+ND_SCORE = "算定不可"
+BADGE_ND = '<span class="badge nd">公式情報なし</span>'
+
 CSS = """
 body{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;margin:0;background:#fafafa;color:#1a1a1a;line-height:1.7}
 header{background:#000;color:#fff;padding:14px 16px}
@@ -81,7 +90,7 @@ def e(s):
 def _badge(tipo):
     return {"ok": '<span class="badge ok">PODE</span>',
             "no": '<span class="badge no">NÃO PODE</span>',
-            "nd": '<span class="badge nd">NÃO DIZ</span>'}.get(tipo, "")
+            "nd": BADGE_ND}.get(tipo, "")
 
 
 def montar_ficha(lugar, ficha, fatos, data):
@@ -177,7 +186,7 @@ def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
     scores_html = ""
     for s in scores:
         if s["valor"] is None:
-            num = '<div class="num">—<small>NÃO DIZ</small></div>'
+            num = f'<div class="num">—<small>{ND_SCORE}</small></div>'
             bar = ""
         else:
             num = f'<div class="num">{s["valor"]}<small>/ 5.0</small></div>'
@@ -238,7 +247,7 @@ def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
 <p class="where">{e(lugar.get("area", ""))}</p>
 <div class="note">
 {MASCOT}
-<b>これは「分析」です。</b>AGAINDEXはこの場所に泊まっていません。公式情報（ficha）と予約サイトの公開データで確認できたことだけを使い、出典と確認日を付けて読み解きます。確認できないことは、推測で埋めずに <b>NÃO DIZ（書いていない）</b> と正直に書きます。このページは分析ロボットが公開ルールで作成しました。
+<b>これは「分析」です。</b>AGAINDEXはこの場所に泊まっていません。公式情報（ficha）と予約サイトの公開データで確認できたことだけを使い、出典と確認日を付けて読み解きます。確認できないことは、推測で埋めずに <b>「公式情報なし」</b>と正直に書きます。このページは分析ロボットが公開ルールで作成しました。
 </div>
 <section class="card">
 <h2><span class="tag">分析</span>{e(lugar.get("nome_curto", nome))}は、どんな場所か</h2>
@@ -271,7 +280,7 @@ def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
 <h3>共通ルール</h3>
 <ul class="check">
 <li>確認できない項目は「0点」にせず、計算の対象から外します。</li>
-<li>確認できる項目が全体の半分未満の場合、そのスコア自体を「算定不可（NÃO DIZ）」とします。</li>
+<li>確認できる項目が全体の半分未満の場合、そのスコア自体を「算定不可」とします。</li>
 <li>総合点は付けません。各スコアの根拠を、そのまま読んで判断してください。</li>
 </ul>
 {itens_rubrica}
@@ -279,7 +288,8 @@ def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
 </section>
 <p class="stamp">このページの情報は {data} に確認しました。料金と方針は変わることがあります。予約前に各公式・予約サイトで最新情報をご確認ください。</p>
 </main>
-<footer>方法 — AGAINDEX：このページは宿泊体験記ではありません。公式情報（ficha）と、楽天トラベル・じゃらんが公開する集計値・施設データだけを使い、出典と確認日を付けて分析しています。確認できないことは NÃO DIZ と書きます。</footer>
+<footer>方法 — AGAINDEX：このページは宿泊体験記ではありません。公式情報（ficha）と、楽天トラベル・じゃらんが公開する集計値・施設データだけを使い、出典と確認日を付けて分析しています。確認できないことは「公式情報なし」と書きます。</footer>
 </body>
 </html>
 """
+
