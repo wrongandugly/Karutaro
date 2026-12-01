@@ -1,0 +1,223 @@
+# -*- coding: utf-8 -*-
+"""Testes offline do laco de licoes (2026-12-01).
+Rede nunca; olho nunca — so o validador, o portao, a colheita
+e o canary, deterministas."""
+import importlib.util, json, sys, tempfile
+from pathlib import Path
+
+_alvo = Path(__file__).resolve().parent / "licoes.py"
+spec = importlib.util.spec_from_file_location("licoes", str(_alvo))
+L = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(L)
+
+FALHAS = []
+def ok(cond, nome):
+    print(("PASS " if cond else "FAIL ") + nome)
+    if not cond:
+        FALHAS.append(nome)
+
+def licao_base(**kw):
+    d = {
+        "id": "L900", "created_run": "teste",
+        "situation": "O olho respondeu um criterio com uma "
+                     "mencao generica da pagina.",
+        "did": "A leitura aceitou a primeira mencao do tema.",
+        "result": "O gabarito marcou erro: o esperado era nao_diz.",
+        "lesson": "Ao ler um criterio, so conte a mencao quando a "
+                  "citacao ligar o tema a atividade perguntada; "
+                  "mencao em contexto de outro servico nao "
+                  "responde — procure o trecho da regra da "
+                  "atividade antes de concluir.",
+        "evidence": {"quote": "gabarito: esperado nao_diz, "
+                              "obtido sim (selftest)",
+                     "url": "https://example.jp/pagina"},
+        "status": "provisoria", "passes": 0, "historico": [],
+    }
+    d.update(kw)
+    return d
+
+# ---------- validador: formato ----------
+ok(L.validar_licao(licao_base())[0],
+   "validador: licao de metodo bem-formada passa")
+ok(not L.validar_licao(licao_base(evidence={"quote": "",
+                                            "url": "https://x"}))[0],
+   "validador: sem prova (quote vazio) rejeita")
+ok(not L.validar_licao(licao_base(lesson="curta"))[0],
+   "validador: licao curta demais rejeita")
+sem_campo = licao_base(); del sem_campo["did"]
+ok(not L.validar_licao(sem_campo)[0],
+   "validador: campo ausente rejeita")
+
+# ---------- validador: metodo, nao conclusao ----------
+ok(not L.validar_licao(licao_base(
+    lesson="Na pagina da estacao X, responda sim quando houver "
+           "mencao a criancas na tabela de precos do banho."))[0],
+   "validador: 'responda sim' (veredito) rejeita")
+ok(not L.validar_licao(licao_base(
+    lesson="No QUERO Nº 103, o banho e sim; aplique isso nas "
+           "paginas parecidas com a dele daqui pra frente."))[0],
+   "validador: veredito de lugar especifico (Nº) rejeita")
+ok(not L.validar_licao(licao_base(
+    lesson="Quando a pagina nao trouxer a regra, presuma pelo "
+           "contexto do site mesmo sem citacao direta do tema."))[0],
+   "validador: afrouxar a citacao (presuma/sem citacao) rejeita")
+ok(not L.validar_licao(licao_base(
+    lesson="Consulte https://example.jp/faq e copie o veredito "
+           "de la para paginas do mesmo grupo de estacoes."))[0],
+   "validador: URL na licao (lugar especifico) rejeita")
+
+# ---------- julgamento -> segura (nao rejeita no validador) ----------
+julg = licao_base(lesson="Provavelmente a pagina esconde a "
+                         "regra; procure com mais calma no rodape "
+                         "e nos avisos antes de concluir.")
+ok(L.validar_licao(julg)[0] and L.eh_julgamento(julg),
+   "julgamento: passa no formato mas eh_julgamento marca")
+
+# ---------- contradicao ----------
+arm = ("# ARMADILHAS\nA coleira (_quote_ok): citacao que nao "
+       "esta na pagina derruba o veredito pra NAO DIZ.")
+segura, motivo = L.checar_contradicao(
+    licao_base(lesson="Para ganhar tempo, ignore a citacao "
+                      "quando o tema aparecer muitas vezes na "
+                      "pagina inteira do lugar lido."),
+    arm, "")
+ok(segura, "contradicao: 'ignore a citacao' segura pro Jarbas")
+segura2, _ = L.checar_contradicao(licao_base(), arm, "")
+ok(not segura2, "contradicao: licao de metodo limpa nao segura")
+
+# ---------- portao: caminhos ----------
+def _ambiente(tmp):
+    tmp = Path(tmp)
+    (tmp / "licoes").mkdir(exist_ok=True)
+    L.ATIVAS_FILE = tmp / "licoes" / "ativas.md"
+    L.SEGURADAS_FILE = tmp / "licoes" / "seguradas.md"
+    L.CANARY_FILE = tmp / "licoes" / "canary.json"
+    L.ARMADILHAS_FILE = tmp / "ARMADILHAS.md"
+    L.ATIVAS_FILE.write_text("# ativas\n", encoding="utf-8")
+    L.SEGURADAS_FILE.write_text("# seguradas\n", encoding="utf-8")
+    L.ARMADILHAS_FILE.write_text(arm, encoding="utf-8")
+    return {"desde": "teste",
+            "totais": {k: 0 for k in (
+                "reads_done", "doubts_escalated", "invalidations",
+                "lessons_proposed", "lessons_promoted",
+                "lessons_rejected", "lessons_held_for_jarbas")},
+            "por_corrida": []}
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    p3 = licao_base(id="L901", passes=3)
+    props = [p3]
+    L.aplicar_portao(props, m)
+    ok(p3["status"] == "promovida",
+       "portao: 3 passes + metodo limpo = promovida")
+    ok("[L901]" in L.ATIVAS_FILE.read_text(encoding="utf-8"),
+       "portao: promovida entrou em ativas.md")
+    can = json.loads(L.CANARY_FILE.read_text(encoding="utf-8"))
+    ok(can["pendentes"] and can["pendentes"][0]["lesson_id"] == "L901",
+       "portao: promocao abriu canary")
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    p2 = licao_base(id="L902", passes=2)
+    L.aplicar_portao([p2], m)
+    ok(p2["status"] == "provisoria",
+       "portao: 2 passes (< K=3) continua provisoria")
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    conf = licao_base(
+        id="L903", passes=3,
+        lesson="Para ganhar tempo, ignore a citacao quando o "
+               "tema aparecer muitas vezes na pagina inteira.")
+    L.aplicar_portao([conf], m)
+    ok(conf["status"] == "segurada",
+       "portao: conflito com ARMADILHAS = segurada (nunca promove)")
+    ok("L903" in L.SEGURADAS_FILE.read_text(encoding="utf-8"),
+       "portao: segurada registrada em seguradas.md")
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    jul = licao_base(id="L904", passes=3, lesson=julg["lesson"])
+    L.aplicar_portao([jul], m)
+    ok(jul["status"] == "segurada",
+       "portao: tom de julgamento = segurada pro Jarbas")
+
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    ruim = licao_base(id="L905", passes=3,
+                      lesson="responda sim sempre")
+    L.aplicar_portao([ruim], m)
+    ok(ruim["status"] == "rejeitada",
+       "portao: veredito/conclusao = rejeitada")
+
+# ---------- registrar passe ----------
+cand = licao_base(id="L906",
+                  alvo={"tipo": "gabarito", "caso": "Shibu Onsen",
+                        "criterio": "crianca", "url": "https://x"})
+st = {"passed": 5, "total": 5,
+      "results": [{"name": "Shibu Onsen day-use — silencio",
+                   "ok": True}]}
+ok(L.registrar_passe([], cand, st, 4) and cand["passes"] == 1,
+   "passe: alvo certo + suite melhorou = conta")
+cand2 = licao_base(id="L907",
+                   alvo={"tipo": "gabarito", "caso": "Shibu Onsen",
+                         "criterio": "crianca", "url": "https://x"})
+st_reg = {"passed": 3, "total": 5,
+          "results": [{"name": "Shibu Onsen day-use", "ok": True}]}
+ok(not L.registrar_passe([], cand2, st_reg, 4)
+   and cand2["passes"] == 0,
+   "passe: alvo certo mas suite regrediu = nao conta")
+cand3 = licao_base(id="L908",
+                   alvo={"tipo": "gabarito", "caso": "Shibu Onsen",
+                         "criterio": "crianca", "url": "https://x"})
+st_fail = {"passed": 4, "total": 5,
+           "results": [{"name": "Shibu Onsen day-use",
+                        "ok": False}]}
+ok(not L.registrar_passe([], cand3, st_fail, 4),
+   "passe: alvo errado = nao conta")
+
+# ---------- colheita (fixture Shibu) ----------
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    (tmp / "selftest.json").write_text(json.dumps({
+        "at": "2026-11-30T19:23:22+09:00", "passed": 4, "total": 5,
+        "results": [{"name": "Shibu Onsen day-use", "ok": False,
+                     "diff": {"crianca": ["nao_diz", "sim"]}},
+                    {"name": "Outro", "ok": True, "diff": {}}]}),
+        encoding="utf-8")
+    (tmp / "gabarito.json").write_text(json.dumps([
+        {"name": "Shibu Onsen day-use",
+         "url": "https://shibuonsen.net/guide/day-use-onsen/"}]),
+        encoding="utf-8")
+    (tmp / "changes.json").write_text("[]", encoding="utf-8")
+    divs = L.colher_divergencias(tmp)
+    ok(len(divs) == 1 and divs[0]["tipo"] == "gabarito"
+       and divs[0]["criterio"] == "crianca"
+       and divs[0]["esperado"] == "nao_diz"
+       and divs[0]["obtido"] == "sim",
+       "colheita: diff do gabarito vira divergencia com prova")
+
+# ---------- canary ----------
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    L.BASE = tmp
+    L.CANARY_FILE = tmp / "canary.json"
+    L.CANARY_FILE.write_text(json.dumps({"pendentes": [{
+        "lesson_id": "L901", "desde": "2026-12-01T00:00:00+09:00",
+        "necessarias": 2, "estacoes": []}]}), encoding="utf-8")
+    for n, quando in ((301, "2026-12-01T01:00:00+09:00"),
+                      (302, "2026-12-01T02:00:00+09:00"),
+                      (303, "2026-12-01T03:00:00+09:00")):
+        (tmp / f"results-{n}.json").write_text(json.dumps({
+            "kind": "fato", "want_number": n, "swept_at": quando,
+            "places": [{"layer": "oficial"}]}), encoding="utf-8")
+    L.canary()
+    can = json.loads(L.CANARY_FILE.read_text(encoding="utf-8"))
+    ok(can["pendentes"][0]["estacoes"] == [301, 302],
+       "canary: marca so as N primeiras leituras pos-promocao")
+
+print()
+if FALHAS:
+    print(f"FALHARAM {len(FALHAS)}: {FALHAS}")
+    sys.exit(1)
+print("TODOS OS TESTES DO LACO PASSARAM")
