@@ -34,6 +34,7 @@ jobs:
       - name: Escritor roda a fatia Nishi
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          ANALISTA_REFAZER: '1'
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python3 -m analise.escritores.escritor --shard nishi
       - name: Grava paginas, fatos e estado da fatia
