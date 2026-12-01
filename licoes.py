@@ -275,12 +275,16 @@ def colher_divergencias(base=BASE):
                       key=_swept)[-12:]
     for arq in arquivos:
         d = _load_json(arq, {})
+        _url_por_lugar = {p.get("name"): p.get("url")
+                          for p in d.get("places") or []}
         for caso in d.get("armadilha") or []:
             divs.append({
                 "tipo": "contradicao",
                 "caso": f"QUERO {d.get('want_number')}",
                 "criterio": caso.get("criterio") or caso.get("id"),
-                "url": caso.get("url", ""),
+                "url": (caso.get("url")
+                        or _url_por_lugar.get(caso.get("lugar"))
+                        or ""),
                 "prova": json.dumps(caso, ensure_ascii=False)[:400],
             })
         lugares = d.get("places") or []
@@ -326,6 +330,53 @@ def colher_divergencias(base=BASE):
     return unicas
 
 
+def _normalizar(propostas):
+    """Funde registros duplicados da mesma divergencia (mesmo
+    dedo) num so: vale o status mais avancado, historicos se
+    unem, passes = maximo. Rede contra a mescla generica de
+    JSON do salva quando duas corridas do laco trabalham de
+    checkouts diferentes (incidente de 2026-12-01)."""
+    _rank = {"rejeitada": 0, "provisoria": 1, "segurada": 2,
+             "promovida": 3}
+    por_dedo, saida = {}, []
+    for p in propostas:
+        dedo = p.get("dedo")
+        if not dedo or dedo not in por_dedo:
+            por_dedo[dedo] = p
+            saida.append(p)
+            continue
+        dono = por_dedo[dedo]
+        if _rank.get(p.get("status"), 0) > _rank.get(
+                dono.get("status"), 0):
+            hist = (dono.get("historico") or []) + \
+                   (p.get("historico") or [])
+            passes = max(int(dono.get("passes", 0)),
+                         int(p.get("passes", 0)))
+            dono.update(p)
+            dono["historico"], dono["passes"] = hist, passes
+        else:
+            dono["historico"] = (dono.get("historico") or []) + \
+                                (p.get("historico") or [])
+            dono["passes"] = max(int(dono.get("passes", 0)),
+                                 int(p.get("passes", 0)))
+    return saida
+
+
+def _recontar(m, propostas):
+    """Totais do laco DERIVADOS do arquivo de propostas (nunca
+    acumulados as cegas): mescla de corridas nao corrompe a
+    conta. reads_done/doubts/invalidations seguem por corrida."""
+    tot = m["totais"]
+    tot["lessons_proposed"] = len(propostas)
+    tot["lessons_promoted"] = sum(
+        1 for p in propostas if p.get("status") == "promovida")
+    tot["lessons_rejected"] = sum(
+        1 for p in propostas if p.get("status") == "rejeitada")
+    tot["lessons_held_for_jarbas"] = sum(
+        1 for p in propostas if p.get("status") == "segurada")
+    return m
+
+
 # ------------------------------------------------------------------
 # REFLEXAO — 1 chamada do olho, licoes propostas
 # ------------------------------------------------------------------
@@ -343,6 +394,11 @@ def montar_prompt_reflexao(divs, ativas_txt=""):
         "divergência que ensine algo REUTILIZÁVEL, proponha UMA "
         "lição de MÉTODO: onde/como procurar melhor da próxima "
         "vez.\n"
+        "Escreva tudo em português. A lição deve nomear o "
+        "MECANISMO do erro: o que a leitura confundiu com prova "
+        "(ex.: menção genérica do tema fora do contexto da "
+        "atividade perguntada). Nunca proponha ação que o robô "
+        "não pode fazer (ligar, visitar, perguntar a humanos).\n"
         "REGRAS DA LIÇÃO: (1) método apenas — nunca um veredito "
         "sobre um lugar específico, nunca o nome do lugar; "
         "(2) nunca afrouxe a doutrina do NÃO DIZ (na dúvida, a "
@@ -361,7 +417,7 @@ def montar_prompt_reflexao(divs, ativas_txt=""):
 
 def refletir(run_id=""):
     m = _metricas()
-    propostas = _load_json(PROPOSTAS_FILE, [])
+    propostas = _normalizar(_load_json(PROPOSTAS_FILE, []))
     # Rejeitada NAO queima a divergencia: o olho pode repropor
     # com outra redacao no proximo ciclo. As demais (provisoria/
     # promovida/segurada) ja tem dono — nao duplicar.
@@ -422,11 +478,13 @@ def refletir(run_id=""):
             div = divs[idx]
         except Exception:
             continue
-        seq = 1 + max([int(p["id"][1:]) for p in propostas
-                       if str(p.get("id", "")).startswith("L")]
-                      or [0])
+        # id derivado do dedo da divergencia: ESTAVEL entre
+        # corridas (duas corridas propondo pra mesma divergencia
+        # geram o MESMO id — a mescla do salva vira idempotente
+        # em vez de colidir registros diferentes no mesmo id;
+        # licao do incidente de 2026-12-01, ver metricas).
         licao = {
-            "id": f"L{seq:03d}",
+            "id": "L-" + div["dedo"][:6],
             "created_run": run_id or "manual",
             "created_at": _now(),
             "situation": (item.get("situation") or "")[:400],
@@ -457,9 +515,10 @@ def refletir(run_id=""):
         propostas.append(licao)
         novas += 1
     corrida["propostas_novas"] = novas
-    _metricas_bump(m, lessons_proposed=novas)
     m["por_corrida"].append(corrida)
+    propostas = _normalizar(propostas)
     _save_json(PROPOSTAS_FILE, propostas)
+    _recontar(m, propostas)
     _metricas_save(m)
     log(f"reflexao: {len(divs)} divergencia(s), {novas} licao(oes) "
         "proposta(s)")
@@ -552,9 +611,10 @@ def aplicar_portao(propostas, m):
 
 def portao():
     m = _metricas()
-    propostas = _load_json(PROPOSTAS_FILE, [])
+    propostas = _normalizar(_load_json(PROPOSTAS_FILE, []))
     aplicar_portao(propostas, m)
     _save_json(PROPOSTAS_FILE, propostas)
+    _recontar(m, propostas)
     _metricas_save(m)
     return 0
 
@@ -593,7 +653,7 @@ def registrar_passe(propostas, licao, st_depois, base_passou):
 
 
 def auto_teste(sempre=False):
-    propostas = _load_json(PROPOSTAS_FILE, [])
+    propostas = _normalizar(_load_json(PROPOSTAS_FILE, []))
     cand = next((p for p in propostas
                  if p.get("status") == "provisoria"), None)
     if cand is None and not sempre:
@@ -622,6 +682,7 @@ def auto_teste(sempre=False):
         registrar_passe(propostas, cand, st, base_passou)
         aplicar_portao(propostas, m)
         _save_json(PROPOSTAS_FILE, propostas)
+        _recontar(m, propostas)
         _metricas_save(m)
     return 0
 
