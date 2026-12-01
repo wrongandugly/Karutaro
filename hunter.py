@@ -2702,6 +2702,31 @@ def _excerpts(text, criteria, budget=11000, sentences=True):
     return "\n…\n".join(out)
 
 
+def _licoes_ativas_text():
+    """Licoes de metodo do laco de licoes (2026-12-01): as
+    promovidas moram em licoes/ativas.md (linhas "- ") e sao
+    injetadas no prompt do olho como METODO de leitura — nunca
+    como veredito sobre o lugar da vez. LICOES_EXTRAS (env) e o
+    canal do portao: a candidata provisoria entra por ai pra
+    rodar o gabarito em teste, sem tocar no arquivo. Arquivo
+    ausente/erro = sem licoes, leitura como sempre."""
+    partes = []
+    try:
+        f = BASE / "licoes" / "ativas.md"
+        if f.exists():
+            linhas = [l.rstrip() for l in
+                      f.read_text(encoding="utf-8").splitlines()
+                      if l.strip().startswith("- ")]
+            if linhas:
+                partes.append("\n".join(linhas))
+    except Exception:
+        pass
+    extra = os.environ.get("LICOES_EXTRAS", "").strip()
+    if extra:
+        partes.append(extra)
+    return "\n".join(partes)
+
+
 def eye_read_page(url, page_text, criteria):
     qs = "\n".join(f"- id \"{c['id']}\": {c['ask_jp']}" for c in criteria)
     prompt = (
@@ -2736,6 +2761,12 @@ def eye_read_page(url, page_text, criteria):
         "copiado da página que justifica a resposta (vazio se nao_diz)\"}]}\n"
         f"TEXTO DA PÁGINA:\n{page_text[:12000]}"
     )
+    _lic = _licoes_ativas_text()
+    if _lic:
+        prompt += ("\nLIÇÕES DE MÉTODO (aprendidas de erros "
+                   "passados; valem como MÉTODO de leitura, nunca "
+                   "como veredito sobre este lugar):\n"
+                   + _lic + "\n")
     got = eye_json(prompt)
     answers = {}
     for a in got.get("answers", []):
