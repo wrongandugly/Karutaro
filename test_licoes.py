@@ -216,6 +216,26 @@ with tempfile.TemporaryDirectory() as tmp:
     ok(can["pendentes"][0]["estacoes"] == [301, 302],
        "canary: marca so as N primeiras leituras pos-promocao")
 
+# ---------- normalizar: mescla de corridas nao corrompe ----------
+a = licao_base(id="L001", dedo="abc123", status="provisoria",
+               passes=0,
+               historico=[{"at": "t1", "passe": False}])
+b = licao_base(id="L001", dedo="abc123", status="provisoria",
+               passes=1, lesson="Outra redacao da mesma licao, "
+               "vinda da corrida gemea, com o mesmo dedo.",
+               historico=[{"at": "t2", "passe": True}])
+c = licao_base(id="L002", dedo="zzz999", status="rejeitada")
+norm = L._normalizar([a, b, c])
+ok(len(norm) == 2, "normalizar: duplicata por dedo funde num so")
+fundida = [p for p in norm if p["dedo"] == "abc123"][0]
+ok(fundida["passes"] == 1 and len(fundida["historico"]) == 2,
+   "normalizar: historicos unem e passes = maximo")
+m_fake = {"totais": {}}
+L._recontar(m_fake, norm)
+ok(m_fake["totais"]["lessons_proposed"] == 2
+   and m_fake["totais"]["lessons_rejected"] == 1,
+   "recontar: totais derivados do arquivo")
+
 print()
 if FALHAS:
     print(f"FALHARAM {len(FALHAS)}: {FALHAS}")
