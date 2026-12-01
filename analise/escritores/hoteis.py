@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Escritor de HOTÉIS — o cadastro de hotéis nasce das OTAs.
+
+A frota não tem cadastro de hotéis: este escritor COLHE a lista
+de hospedagens das páginas de ranking de área do Jalan (fontes
+configuradas na sua fila), pula o que já é lugar do backlog de
+banhos/hospedagem (qualquer fatia) e o que está na sua lista de
+bloqueio, e escreve as análises com a rubrica de hotel.
+
+Arquivos só dele: analise/filas/hotel.json (config + colheita),
+analise/estado/hotel.json, analise/paginas/hotel/,
+analise/fatos/hotel/.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent  # analise/
+sys.path.insert(0, str(BASE.parent))
+
+from analise.motor import adapt_jalan, busca, processa  # noqa: E402
+from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
+
+
+def _ids_do_backlog():
+    ids = set()
+    for fatia in ("hoku", "chubu", "nishi"):
+        fila = _ler_json(BASE / "filas" / f"{fatia}.json", {"lugares": []})
+        for lugar in fila.get("lugares", []):
+            if lugar.get("jalan_id"):
+                ids.add(str(lugar["jalan_id"]))
+    return ids
+
+
+def main():
+    lote = int(os.environ.get("ANALISTA_LOTE", "3"))
+    cfg = _ler_json(BASE / "filas" / "hotel.json",
+                    {"fontes": [], "bloquear_jalan_ids": [], "lugares": []})
+    estado = _ler_json(BASE / "estado" / "hotel.json",
+                       {"feitos": {}, "estacionados": {}, "excluidos": {}})
+    # ---- colheita -------------------------------------------------
+    bloquear = set(str(x) for x in cfg.get("bloquear_jalan_ids", []))
+    bloquear |= _ids_do_backlog()
+    conhecidos = {str(l.get("jalan_id")) for l in cfg.get("lugares", [])}
+    for fonte in cfg.get("fontes", []):
+        try:
+            res = busca.buscar(fonte["url"])
+        except busca.BuscaFalhou as e:
+            print(f"COLHEITA FALHOU {fonte['nome']}: {e}")
+            continue
+        for item in adapt_jalan.parse_ranking(res["texto"]):
+            jid = str(item["jalan_id"])
+            if jid in bloquear:
+                estado["excluidos"][f"jalan-{jid}"] = {
+                    "motivo": "backlog de banhos ou lista de bloqueio",
+                    "em": processa.HOJE}
+                continue
+            if jid in conhecidos:
+                continue
+            cfg.setdefault("lugares", []).append({
+                "id": f"jalan-{jid}", "jalan_id": jid,
+                "nome": item["nome"] or f"jalan {jid}",
+                "nome_curto": (item["nome"] or "").split("　")[-1],
+                "tipo": "hotel", "area": fonte["nome"],
+                "banda_url": fonte["url"],
+                "preco_colhido": item.get("preco_min_pessoa"),
+            })
+            conhecidos.add(jid)
+    _gravar_json(BASE / "filas" / "hotel.json", cfg)
+    # ---- escrita --------------------------------------------------
+    rankings, areas = {}, {}
+    feitos_hoje = 0
+    for lugar in cfg.get("lugares", []):
+        lid = lugar["id"]
+        if lid in estado["feitos"]:
+            continue
+        if feitos_hoje >= lote:
+            break
+        try:
+            auditoria, pagina = processa.processar(
+                lugar, None, "hotel", rankings, areas)
+        except processa.LugarEstacionado as e:
+            estado["estacionados"][lid] = {"motivo": str(e),
+                                           "em": processa.HOJE}
+            print(f"ESTACIONADO {lid}: {e}")
+            continue
+        destino = BASE / "paginas" / "hotel" / f"{lid}.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina, encoding="utf-8")
+        _gravar_json(BASE / "fatos" / "hotel" / f"{lid}.json", auditoria)
+        estado["feitos"][lid] = {"em": processa.HOJE,
+                                 "pagina": f"analise/paginas/hotel/{lid}.html"}
+        estado["estacionados"].pop(lid, None)
+        feitos_hoje += 1
+        print(f"OK {lid} -> {destino}")
+    _gravar_json(BASE / "estado" / "hotel.json", estado)
+    print(f"hotel: {feitos_hoje} página(s); colhidos={len(cfg.get('lugares', []))} "
+          f"feitos={len(estado['feitos'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
