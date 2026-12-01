@@ -47,6 +47,54 @@ Teto realista agregado: ~11 pedidos por corrida de escritor,
 corridas espaçadas — na prática, menos de 1 pedido a cada 4 s
 para a frota inteira, e zero chamadas de olho (LLM) na v1.
 
+## NOSSA LEITURA — a camada de análise (`motor/leitura.py`)
+
+Sobre a ficha e as notas, cada página pode carregar o bloco
+**NOSSA LEITURA — 当サイトの読み**: conclusões calculadas
+deterministicamente DOS NÚMEROS DA PRÓPRIA PÁGINA — julgamento
+a partir de dado, nunca impressão sem lastro (nada de
+"aconchegante"/"delicioso"). Quatro tipos de conclusão:
+
+- **posição**: a nota agregada dentro do conjunto gravado do
+  mesmo escritor (outros lugares em `fatos/<fatia>/`) e o preço
+  dentro da banda da área (ranking das OTAs). Sem conjunto
+  gravado, sem frase — campo imaginado não existe;
+- **a troca**: preço × o que a ficha prova que o lugar entrega
+  (r = preço ÷ mediana da área + ganhos verificados), com a
+  consequência condicional (quem deve pular e economizar);
+- **veredito por perfil**: perfil → serve/não serve + o fato
+  decisivo (banda oficial de tatuagem, nota de família,
+  dia-de-uso, estacionamento, estação, nota do banho);
+- **atenção**: desvio de uma norma CALCULADA dos dados
+  gravados (ex.: check-out mais cedo que a moda do conjunto,
+  com 3+ observações; mãe de avaliações pequena demais).
+
+Se os dados sustentam menos de 2 conclusões, o bloco não
+nasce e a página fica como estava. No transporte, a mesma
+camada lê os duelos e a comparação de classes: o campo é o
+conjunto de veículos/classes gravados em `dados/`.
+
+## Refazer (refresh das páginas publicadas)
+
+Os workflows de escritor rodam com `ANALISTA_REFAZER=1`: além
+do lote de lugares novos (máx. 3), cada corrida **reprocessa
+os lugares já feitos** com os dados frescos da OTA e o motor
+atual. É assim que melhorias do motor (ex.: a NOSSA LEITURA)
+chegam às páginas já publicadas pelas corridas normais — e de
+quebra os agregados e preços nunca envelhecem além de um ciclo.
+
+## Fontes do transporte (escada, não fonte única)
+
+Os números dos duelos vêm de uma escada de fontes, nesta
+ordem: (1) oficial da operadora (JR/Odakyu) e do fabricante;
+(2) Wikipedia JP como espinha estruturada; (3) imprensa/base
+especializada (jrrollingstock,鉄道コム,論文 técnica). Os
+números de capa (pitch, configuração, tomadas) são conferidos
+em **duas fontes independentes** sempre que alcançáveis;
+divergência entre fontes vira NÃO DIZ com o conflito
+registrado — nunca uma escolha silenciosa. Cada arquivo de
+dados cita, por número, a fonte que o sustenta.
+
 ## Dicionário de pictogramas
 
 `motor/dicionario.json` é a única fonte do significado dos
