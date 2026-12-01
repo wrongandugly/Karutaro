@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Camada de busca do analista (compartilhada por todos os escritores).
+
+Regras da casa:
+- OTA se lê com fetch comum (urllib) e, quando a página é
+  bloqueada ou montada por JS, pelo leitor Jina (x-return-format:
+  html devolve o HTML renderizado, que os adaptadores parseiam
+  deterministicamente). NENHUM olho (LLM) é chamado nesta camada.
+- Educação (politeness): no mínimo ANALISTA_INTERVALO_SEG segundos
+  (padrão 4) entre dois pedidos ao mesmo host, por processo. As
+  filas são fatiadas por escritor e os lotes são curtos — o teto
+  agregado da frota está no README da sala de análise.
+- Cache por corrida: cada URL buscada é gravada em analise/cache/
+  (não versionado) e relida dentro da mesma corrida.
+- Falha é honesta: quem chama decide estacionar o lugar; aqui só
+  levantamos BuscaFalhou com o motivo.
+"""
+
+import hashlib
+import os
+import time
+import urllib.request
+import urllib.error
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent  # analise/
+CACHE = BASE / "cache"
+INTERVALO = float(os.environ.get("ANALISTA_INTERVALO_SEG", "4"))
+_ULTIMO = {}
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+      "AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/126.0 Safari/537.36")
+
+# Marcadores de página de bloqueio conhecidos (não são a página).
+_BLOQUEIOS = (
+    "アプリまたはWebサイトから直接ご覧ください",  # jalan.net
+    "閲覧段階ブロック",
+)
+
+
+class BuscaFalhou(Exception):
+    pass
+
+
+def _educado(host):
+    agora = time.time()
+    ultimo = _ULTIMO.get(host, 0)
+    espera = INTERVALO - (agora - ultimo)
+    if espera > 0:
+        time.sleep(espera)
+    _ULTIMO[host] = time.time()
+
+
+def _decodifica(raw):
+    """UTF-8 primeiro; se sair muito lixo, tenta CP932 (Rakuten)."""
+    txt = raw.decode("utf-8", errors="replace")
+    if txt.count("�") > 40:
+        try:
+            alt = raw.decode("cp932", errors="replace")
+            if alt.count("�") < txt.count("�"):
+                return alt
+        except Exception:
+            pass
+    return txt
+
+
+def _get(url, headers=None, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, _decodifica(r.read())
+
+
+def _bloqueada(txt, status):
+    if status in (202, 403, 429):
+        return True
+    return any(m in txt for m in _BLOQUEIOS)
+
+
+def _via_jina(url):
+    chave = os.environ.get("JINA_API_KEY", "")
+    headers = {"x-return-format": "html"}
+    if chave:
+        headers["Authorization"] = "Bearer " + chave
+    status, txt = _get("https://r.jina.ai/" + url, headers=headers, timeout=120)
+    if status == 429:
+        raise BuscaFalhou("jina_429")
+    if status != 200 or len(txt) < 2000:
+        raise BuscaFalhou(f"jina_{status}")
+    return txt
+
+
+def buscar(url, usar_jina=True):
+    """Devolve {"texto", "via", "url"}. Levanta BuscaFalhou."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    nome = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16] + ".html"
+    arq = CACHE / nome
+    if arq.exists():
+        return {"texto": arq.read_text(encoding="utf-8", errors="replace"),
+                "via": "cache", "url": url}
+    host = urllib.parse.urlparse(url).netloc if hasattr(urllib, "parse") else ""
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc
+    _educado(host)
+    texto, via = None, None
+    try:
+        status, txt = _get(url)
+        if _bloqueada(txt, status):
+            raise BuscaFalhou(f"bloqueio_{status}")
+        texto, via = txt, "direto"
+    except BuscaFalhou:
+        if not usar_jina:
+            raise
+    except Exception as e:
+        if not usar_jina:
+            raise BuscaFalhou(f"direto_{type(e).__name__}")
+    if texto is None:
+        _educado("r.jina.ai")
+        texto, via = _via_jina(url), "jina"
+    arq.write_text(texto, encoding="utf-8")
+    return {"texto": texto, "via": via, "url": url}
