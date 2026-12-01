@@ -4,3 +4,7 @@
 > com as ARMADILHAS/regras permanentes, ou tom de julgamento em
 > vez de método. O robô registra aqui com o motivo e a prova;
 > quem decide é o Jarbas (e a decisão vira regra escrita).
+
+- **L-4945a1** (2026-12-01T22:47:58+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
+  - Lição: If a page provides no data for the required criterion, record "nao_diz" and consult alternative official sources or contact the facility.
+  - Prova: Shibu Onsen day-use — silencio total sobre os dois temas (conferido a mao) <https://shibuonsen.net/guide/day-use-onsen/>
