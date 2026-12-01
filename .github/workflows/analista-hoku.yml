@@ -1,0 +1,43 @@
+name: Analista — escritor Hoku (hospedagem/banhos)
+
+# Escritor da fatia Kanto+Hoku da sala de análise. Lê só a sua
+# fila (analise/filas/hoku.json) e grava só nas suas pastas
+# (paginas/hoku, fatos/hoku, estado/hoku.json) — nenhum outro
+# escritor escreve nestes arquivos. O índice global é outro
+# passo (analista-indice), reconstruído do disco.
+
+on:
+  push:
+    paths:
+      - 'analise/filas/hoku.json'
+      - 'analise/motor/**'
+      - 'analise/escritores/escritor.py'
+      - '.github/workflows/analista-hoku.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-hoku
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Escritor roda a fatia Hoku
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 -m analise.escritores.escritor --shard hoku
+      - name: Grava paginas, fatos e estado da fatia
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista hoku: paginas, fatos e estado" analise/paginas/hoku analise/fatos/hoku analise/estado/hoku.json
