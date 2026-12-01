@@ -1,0 +1,44 @@
+name: Karutaro jornal O SEU DIA
+
+# O robo do jornal da sala SO FAR: quando chega um pedido novo em
+# jornal/pedidos/ (um arquivo por data, ex.: 1988-09-07.txt), ele le
+# o feed "On this day" da Wikimedia (Wikipedia pt + en), monta a
+# edicao daquele dia de nascimento SOZINHO e grava em
+# jornal/edicoes/ pelo salva.py (padrao unico da frota).
+# Sem IA, sem chave: so fatos do feed, com link da fonte — secao
+# sem fato se declara vazia, nunca inventa. O robo cronometra a
+# propria montagem e carimba os segundos no rodape da edicao.
+# O push no script/workflow roda uma vez (prova e manutencao);
+# sem pedido na fila, o robo nao monta nada e nao grava nada.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'jornal/pedidos/**'
+      - 'jornal/monta_edicao.py'
+      - '.github/workflows/jornal-teste.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-jornal
+  cancel-in-progress: false
+
+jobs:
+  jornal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Robo monta a edicao do dia pedido
+        run: python3 jornal/monta_edicao.py
+      - name: Grava a edicao se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "jornal: edicao montada pelo robo" jornal/edicoes
