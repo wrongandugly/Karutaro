@@ -7,14 +7,20 @@ name: Karutaro jornal — varredura SO FAR
 # banco e atualiza jornal/catalogo.json (a pagina consulta o
 # catalogo pra trocar o cartao "sendo montada" pela edicao, sem
 # recarregar). A fila antiga de arquivos (jornal/pedidos/*.txt)
-# entra no mesmo ciclo — o workflow jornal-teste.yml continua
-# sendo a via rapida dela, intocado.
+# entra no mesmo ciclo — e um push em jornal/pedidos tambem
+# acorda esta varredura na hora (a fila de arquivos recebe o
+# tratamento completo da ponte, sem esperar o relogio).
 # Mesmo grupo de concorrencia do jornal-teste: as duas vias
 # nunca montam ao mesmo tempo.
 
 on:
   schedule:
     - cron: '*/10 * * * *'
+  push:
+    paths:
+      - 'jornal/pedidos/**'
+      - 'jornal/varredura.py'
+      - '.github/workflows/jornal-varredura.yml'
   workflow_dispatch:
 
 permissions:
