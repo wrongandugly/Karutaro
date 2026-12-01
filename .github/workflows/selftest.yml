@@ -21,9 +21,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 hunter.py --selftest
+        run: python3 licoes.py auto-teste --sempre
       - name: Grava o resultado
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "auto-teste: resultado da semana" selftest.json heartbeat.json rep.json shout-log.json changes.json facts.json
+          python3 salva.py "auto-teste: resultado da semana" selftest.json heartbeat.json rep.json shout-log.json changes.json facts.json 'licoes/*.json' 'licoes/*.md'
