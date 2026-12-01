@@ -1,18 +1,18 @@
 [
  {
   "id": "L001",
-  "created_run": "46660151736",
-  "created_at": "2026-12-01T22:47:58+09:00",
-  "situation": "No information about the two topics (children) was found on the page despite manual checking.",
-  "did": "The reading marked the criterion as present.",
-  "result": "Incorrectly recorded as present (sim) when evidence was absent.",
-  "lesson": "If a page provides no data for the required criterion, record \"nao_diz\" and consult alternative official sources or contact the facility.",
+  "created_run": "46660157433",
+  "created_at": "2026-12-01T22:54:14+09:00",
+  "situation": "Preço do onsen estava em uma página externa vinculada à página principal.",
+  "did": "Limitou a leitura apenas à página principal do caso.",
+  "result": "nao_diz",
+  "lesson": "Sempre verifique links internos de 'guia', 'instalações' ou 'acesso' se a página principal mencionar a existência de um serviço mas omitir os detalhes operacionais.",
   "evidence": {
-   "quote": "Shibu Onsen day-use — silencio total sobre os dois temas (conferido a mao)",
-   "url": "https://shibuonsen.net/guide/day-use-onsen/"
+   "quote": "Kuni (103) — preco do onsen esta na pagina da estacao (QA 2026-11-29: o recorte perdia a tabela)",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
   },
   "status": "provisoria",
-  "passes": 0,
+  "passes": 1,
   "historico": [
    {
     "at": "2026-12-01T22:50:11+09:00",
@@ -21,31 +21,16 @@
     "base": 3,
     "alvo_ok": false,
     "passe": false
+   },
+   {
+    "at": "2026-12-01T23:01:55+09:00",
+    "passed": 4,
+    "total": 5,
+    "base": 3,
+    "alvo_ok": true,
+    "passe": true
    }
   ],
-  "dedo": "4945a1db7854",
-  "alvo": {
-   "tipo": "gabarito",
-   "caso": "Shibu Onsen day-use — silencio total sobre os dois temas (conferido a mao)",
-   "criterio": "crianca",
-   "url": "https://shibuonsen.net/guide/day-use-onsen/"
-  }
- },
- {
-  "id": "L002",
-  "created_run": "46660151736",
-  "created_at": "2026-12-01T22:47:58+09:00",
-  "situation": "The price table was cut off in the captured screenshot of the station page.",
-  "did": "The reading could not see the price and marked \"nao_diz\".",
-  "result": "Missing data led to a false negative for the price criterion.",
-  "lesson": "Always open the original page or download the full document to view complete tables before concluding.",
-  "evidence": {
-   "quote": "Kuni (103) — preco do onsen esta na pagina da estacao (QA 2026-11-29: o recorte perdia a tabela)",
-   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
-  },
-  "status": "provisoria",
-  "passes": 0,
-  "historico": [],
   "dedo": "df8c56f948f2",
   "alvo": {
    "tipo": "gabarito",
@@ -53,6 +38,30 @@
    "criterio": "banho",
    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
   }
+ },
+ {
+  "id": "L002",
+  "created_run": "46660157433",
+  "created_at": "2026-12-01T22:54:14+09:00",
+  "situation": "O texto mencionava a existência de uma 'instalação de onsen', mas não fornecia o valor da tarifa.",
+  "did": "Inferiu a existência do serviço como positivo, ignorando a ausência do preço.",
+  "result": "rebaixado",
+  "lesson": "Não confunda a menção nominal a uma instalação com a confirmação de um serviço disponível ao público; se o preço não estiver explícito, mantenha o veredito como 'nao_diz'.",
+  "evidence": {
+   "quote": "{\"lugar\": \"こどまり\", \"criterio\": \"onsen\", \"pergunta\": \"この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"温泉施設\", \"tipo\": \"numero_fora_da_citacao\", \"acao\": \"rebaixado\"}",
+   "url": ""
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "410d8da50bd9",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 191",
+   "criterio": "onsen",
+   "url": ""
+  },
+  "motivo": "evidence.url ausente ou invalido; lesson afirma veredito/conclusao (padrao: \\bveredito\\b) — licao e metodo, nao conclusao"
  },
  {
   "id": "L003",
