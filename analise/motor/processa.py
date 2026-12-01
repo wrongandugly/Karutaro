@@ -12,7 +12,8 @@ segue — skip-and-retry, como o resto da frota).
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import adapt_jalan, adapt_rakuten, busca, molde, picto, rubrica, texto
+from . import (adapt_jalan, adapt_rakuten, busca, leitura, molde, picto,
+               rubrica, texto)
 
 HOJE = datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y-%m-%d")
 
@@ -28,9 +29,13 @@ def _buscar_pagina(url):
         return {"erro": str(e), "url": url}
 
 
-def processar(lugar, ficha, modo, rankings, areas_rakuten):
+def processar(lugar, ficha, modo, rankings, areas_rakuten, conjunto=None):
     """rankings: cache {url: itens} de rankings do Jalan já
-    buscados na corrida; areas_rakuten: idem {area: itens}."""
+    buscados na corrida; areas_rakuten: idem {area: itens};
+    conjunto: resumos comparáveis dos OUTROS lugares já gravados
+    pelo mesmo escritor (motor.leitura.resumo_de_auditoria) —
+    é dele que a NOSSA LEITURA tira posição e normas; sem
+    conjunto, a leitura usa só a banda da área e a própria ficha."""
     fatos = {"jalan": None, "rakuten": None, "desconhecidos": [],
              "vias": {}}
     erros = []
@@ -115,6 +120,8 @@ def processar(lugar, ficha, modo, rankings, areas_rakuten):
         scores = rubrica.pontuar_hospedagem(ficha, fatos, banda)
         rubrica_titulo = "宿・湯 rubrica（湯・タトゥー・家族・価格）"
     paragrafos = texto.montar(lugar, ficha, fatos, scores, banda)
+    itens_leitura = leitura.gerar(lugar, ficha, fatos, scores, banda,
+                                  conjunto, modo)
     urls = {"jalan": f"https://www.jalan.net/yad{jalan_id}/" if jalan_id else None,
             "rakuten": (f"https://travel.rakuten.co.jp/HOTEL/{rakuten_id}/"
                         if rakuten_id else None),
@@ -124,14 +131,15 @@ def processar(lugar, ficha, modo, rankings, areas_rakuten):
     if fatos["rakuten"]:
         urls["agregados"].append(("楽天トラベル", fatos["rakuten"], urls["rakuten"]))
     pagina = molde.renderizar(lugar, ficha, fatos, scores, paragrafos,
-                              banda, HOJE, urls, rubrica_titulo)
+                              banda, HOJE, urls, rubrica_titulo,
+                              leitura_html=leitura.html(itens_leitura))
     auditoria = {
         "id": lugar["id"], "gerado_em": HOJE, "modo": modo,
         "ficha": ficha, "ota": {"jalan": fatos["jalan"],
                                 "rakuten": fatos["rakuten"]},
         "amenidades_canonicas": fatos.get("amenidades_canonicas"),
         "preco_min_pessoa": preco, "preco_fonte": preco_fonte,
-        "banda": banda, "scores": scores,
+        "banda": banda, "scores": scores, "leitura": itens_leitura,
         "desconhecidos": fatos["desconhecidos"], "vias": fatos["vias"],
         "fontes": [u for u in (urls["jalan"], urls["rakuten"], banda_url) if u],
     }
