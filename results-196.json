@@ -1,0 +1,286 @@
+{
+ "kind": "fato",
+ "want_number": 196,
+ "want_what": "道の駅 おがわら湖 (青森県上北郡東北町)",
+ "swept_at": "2026-12-01T21:45:30+09:00",
+ "fits": [],
+ "fits_total": 3,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 5,
+ "rejected": 0,
+ "notes": [
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 3
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "armadilha": [
+  {
+   "lugar": "道の駅おがわら湖",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "11/9～20足湯しじみ～湯 臨時休業のお知らせ",
+   "tipo": "fragmento",
+   "acao": "corrigido"
+  },
+  {
+   "lugar": "道の駅おがわら湖",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "日帰り温泉",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅おがわら湖 湖遊館",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅おがわら湖",
+   "url": "http://www.ogawarako.co.jp/",
+   "domain": "www.ogawarako.co.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "11/9～20足湯しじみ～湯 臨時休業のお知らせ",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間  8:30-18:00 [4-9月] 9:00-17:30 [10-3月]"
+    }
+   ],
+   "read_at": "2026-12-01T21:45:30+09:00",
+   "read_pages": [
+    "http://www.ogawarako.co.jp/",
+    "https://ogawarako.co.jp/onsen/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅おがわら湖",
+   "url": "https://ogawarako.co.jp/",
+   "domain": "ogawarako.co.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間  8:30-18:00 [4-9月] 9:00-17:30 [10-3月]"
+    }
+   ],
+   "read_at": "2026-12-01T21:45:30+09:00",
+   "read_pages": [
+    "https://ogawarako.co.jp/",
+    "https://ogawarako.co.jp/access/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "青森県上北郡東北町大字上野字南谷地１２２",
+   "url": "https://aomori-tourism.com/spot/detail_3315.html",
+   "domain": "aomori-tourism.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 （4月～9月）8:30～18:00 （10月～3月）9:00～17:30"
+    }
+   ],
+   "read_at": "2026-12-01T21:45:30+09:00",
+   "read_pages": [
+    "https://aomori-tourism.com/spot/detail_3315.html",
+    "https://aomori-tourism.com/faq",
+    "https://aomori-tourism.com/access/index.html",
+    "https://aomori-tourism.com/guide/index.html"
+   ],
+   "endereco": "青森県上北郡東北町大字上野字南谷地１２２"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "nao_diz",
+   "url": "https://www.michi-no-eki.jp/",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-01T21:45:30+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/",
+    "https://www.michi-no-eki.jp/stations/search/10/all/all"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅おがわら湖 湖遊館",
+   "url": "https://www.gltjp.com/ja/directory/item/17364/",
+   "domain": "www.gltjp.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "定休日 年末年始 時間 4～9月8:30～18:00、10～3月9:00～17:30"
+    }
+   ],
+   "read_at": "2026-12-01T21:45:30+09:00",
+   "read_pages": [
+    "https://www.gltjp.com/ja/directory/item/17364/"
+   ],
+   "endereco": "青森県上北郡東北町大字上野字南谷地122 電話 0176-58-1122 定休日 年末年始 時間 4"
+  }
+ ],
+ "answered": 3,
+ "verdict": [
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【道の駅おがわら湖】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅おがわら湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅おがわら湖 湖遊館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 360)"
+ },
+ "eye_calls": 9
+}
