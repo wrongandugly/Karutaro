@@ -103,17 +103,31 @@ def buscar(url, usar_jina=True):
     host = urlparse(url).netloc
     _educado(host)
     texto, via = None, None
-    try:
-        status, txt = _get(url)
-        if _bloqueada(txt, status):
-            raise BuscaFalhou(f"bloqueio_{status}")
-        texto, via = txt, "direto"
-    except BuscaFalhou:
-        if not usar_jina:
-            raise
-    except Exception as e:
-        if not usar_jina:
-            raise BuscaFalhou(f"direto_{type(e).__name__}")
+    # Jalan: a variante direta (quando nao bloqueia) e uma pagina
+    # enxuta/app que FALTA secoes inteiras (grade de amenidades,
+    # categorias, banhos) em parte das propriedades — provado ao
+    # vivo em 2026-12-02 (Shinyu e Kanaguya vieram vazias no
+    # direto e completas no renderizado). Por isso, no Jalan a
+    # ordem e Jina primeiro; nos demais hosts, direto primeiro.
+    jina_primeiro = "jalan.net" in host
+    if jina_primeiro and usar_jina:
+        try:
+            _educado("r.jina.ai")
+            texto, via = _via_jina(url), "jina"
+        except Exception:
+            texto, via = None, None
+    if texto is None:
+        try:
+            status, txt = _get(url)
+            if _bloqueada(txt, status):
+                raise BuscaFalhou(f"bloqueio_{status}")
+            texto, via = txt, "direto"
+        except BuscaFalhou:
+            if not usar_jina:
+                raise
+        except Exception as e:
+            if not usar_jina:
+                raise BuscaFalhou(f"direto_{type(e).__name__}")
     if texto is None:
         _educado("r.jina.ai")
         texto, via = _via_jina(url), "jina"
