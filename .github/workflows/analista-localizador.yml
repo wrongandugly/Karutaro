@@ -1,0 +1,50 @@
+name: Analista — localizador OTA (hospedagem)
+
+# Acha sozinho o cadastro (Jalan/Rakuten) dos lugares da fila
+# sem localizador: varre as paginas de area das OTAs e so semeia
+# com nome + municipio/area concordando (motor/localizador.py).
+# Ambiguo ou sem match: o lugar continua estacionado e a duvida
+# fica gravada em analise/duvidas-localizador.json.
+# Depois de semear, o escritor da fatia produz as paginas novas
+# na mesma corrida. Ninguem mais escreve nestes arquivos nesta
+# corrida: a fila chubu so e tocada aqui e pelo analista-chubu,
+# em grupos de concorrencia separados.
+
+on:
+  push:
+    paths:
+      - 'analise/filas/localizar.json'
+      - 'analise/motor/localizador.py'
+      - '.github/workflows/analista-localizador.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-localizador
+  cancel-in-progress: false
+
+jobs:
+  localizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Localizador varre as OTAs e semeia a fila Chubu
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m analise.motor.localizador --shard chubu
+      - name: Escritor Chubu produz as paginas dos semeados
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 -m analise.escritores.escritor --shard chubu
+      - name: Grava fila, duvidas, estado e paginas novas
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista localizador: fila, duvidas e paginas" analise/filas/chubu.json analise/duvidas-localizador.json analise/estado/localizador.json analise/paginas/chubu analise/fatos/chubu analise/estado/chubu.json
