@@ -1,0 +1,37 @@
+name: Analista — indice (reconstruido do disco)
+
+# Passo leve tipo montador: a fonte da verdade sao os arquivos
+# de pagina em analise/paginas/. Este passo varre o disco a cada
+# 30 min e regenera index.html, catalogo.json e
+# desconhecidos.json. Nenhum escritor escreve nestes arquivos.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-indice
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstroi o indice do disco
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 analise/indice.py
+      - name: Grava o indice se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista: indice reconstruido" analise/index.html analise/catalogo.json analise/desconhecidos.json
