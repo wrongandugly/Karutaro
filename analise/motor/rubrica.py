@@ -22,7 +22,7 @@ def _checklist(nome, itens, regra_base):
     if len(ver) < (len(itens) + 1) // 2:
         return {"nome": nome, "valor": None,
                 "regra": regra_base + f" 確認できた項目が{len(ver)}/{len(itens)}"
-                        "と半分未満のため算定不可（NÃO DIZ）。",
+                        "と半分未満のため算定不可。",
                 "itens": itens}
     acertos = sum(1 for _, v in ver if v)
     valor = round(acertos / len(ver) * 50) / 10
@@ -49,7 +49,7 @@ def _custo(preco, banda, ajustes):
     """ajustes: [(rotulo_ja, True|None)] — só True soma +0.5."""
     if not preco or not banda or not banda.get("mediana"):
         return {"nome": "コストパフォーマンス", "valor": None,
-                "regra": "価格比の材料（当宿の最安かエリア中央値）が確認できず算定不可（NÃO DIZ）。",
+                "regra": "価格比の材料（当宿の最安かエリア中央値）が確認できず算定不可。",
                 "itens": []}
     r = preco / banda["mediana"]
     base = _banda_preco(r)
@@ -79,7 +79,7 @@ def _tattoo(ficha):
                          "フィールド（ficha）。",
                 "itens": []}
     return {"nome": "タトゥー対応", "valor": None,
-            "regra": "公式に記載が確認できず算定不可（NÃO DIZ）。",
+            "regra": "公式に記載が確認できず算定不可。",
             "itens": []}
 
 
@@ -166,7 +166,7 @@ def pontuar_hotel(fatos, banda, ficha=None):
     minutos = est.get("minutos")
     if minutos is None:
         loc = {"nome": "立地・アクセス", "valor": None,
-               "regra": "最寄駅からの徒歩時間が公開情報で確認できず算定不可（NÃO DIZ）。",
+               "regra": "最寄駅からの徒歩時間が公開情報で確認できず算定不可。",
                "itens": []}
     else:
         if minutos <= 3:
@@ -209,7 +209,7 @@ def pontuar_hotel(fatos, banda, ficha=None):
         v = round(sub2 * 2 * 2) / 2
         regra = "ルール：カテゴリ評価（部屋・朝食）のみで算定。"
     else:
-        v, regra = None, "材料が確認できず算定不可（NÃO DIZ）。"
+        v, regra = None, "材料が確認できず算定不可。"
     scores.append({"nome": "部屋・朝食", "valor": v, "regra": regra, "itens": []})
     scores.append(_familia(ficha, fatos))
     # tatuagem: só com banho compartilhado + política publicada
@@ -227,3 +227,4 @@ def mediana_banda(itens_ranking, top=10):
         return None
     return {"mediana": statistics.median(precos), "n": len(precos),
             "precos": precos}
+
