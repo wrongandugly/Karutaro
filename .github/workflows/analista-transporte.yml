@@ -1,0 +1,41 @@
+name: Analista — escritor de transporte
+
+# Comparacoes de conforto (cabeca-a-cabeca). Os dados vivem em
+# analise/dados/transporte-*.json (cada numero com fonte); este
+# escritor nao busca nada na rede — calcula os vereditos por
+# perfil a partir da tabela e renderiza.
+
+on:
+  push:
+    paths:
+      - 'analise/dados/transporte-*.json'
+      - 'analise/escritores/transporte.py'
+      - 'analise/motor/**'
+      - '.github/workflows/analista-transporte.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-transporte
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Escritor de transporte renderiza as comparacoes
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m analise.escritores.transporte
+      - name: Grava paginas e estado do transporte
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista transporte: paginas e estado" analise/paginas/transporte analise/estado/transporte.json
