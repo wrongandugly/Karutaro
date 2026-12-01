@@ -216,6 +216,20 @@ with tempfile.TemporaryDirectory() as tmp:
     ok(can["pendentes"][0]["estacoes"] == [301, 302],
        "canary: marca so as N primeiras leituras pos-promocao")
 
+# ---------- portao: 3 falhas no alvo = segurada ----------
+with tempfile.TemporaryDirectory() as tmp:
+    m = _ambiente(tmp)
+    presa = licao_base(id="L906", passes=0, historico=[
+        {"passe": False}, {"passe": False}, {"passe": False}])
+    L.aplicar_portao([presa], m)
+    ok(presa["status"] == "segurada",
+       "portao: 3 tentativas sem passe = segurada pro Jarbas")
+    prog = licao_base(id="L907", passes=1, historico=[
+        {"passe": False}, {"passe": False}, {"passe": False}])
+    L.aplicar_portao([prog], m)
+    ok(prog["status"] == "provisoria",
+       "portao: quem ja tem passe nao e segurada pela regra")
+
 # ---------- normalizar: mescla de corridas nao corrompe ----------
 a = licao_base(id="L001", dedo="abc123", status="provisoria",
                passes=0,
