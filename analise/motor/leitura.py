@@ -394,7 +394,9 @@ def gerar_classes(d, entradas):
                           "数字だけなら、これ以上は今のところ収録範囲に"
                           "存在しない。")})
         ordp = d["classes"]["ordinario"]["pitch_mm"]
-        ordinarios = [e for e in entradas if e.get("classe") == "ordinario"]
+        ordinarios = [e for e in entradas
+                      if e.get("classe") == "ordinario"
+                      and e.get("pitch_mm")]
         if ordinarios and ordp >= max(e["pitch_mm"] for e in ordinarios):
             itens.append({
                 "tipo": "posicao",
