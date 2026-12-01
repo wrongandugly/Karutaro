@@ -1,0 +1,45 @@
+name: Karutaro jornal — varredura SO FAR
+
+# A ponte da sala SO FAR com o robo do jornal: a pagina grava o
+# pedido (data de nascimento) na tabela jornal_pedidos do Supabase;
+# esta varredura passa a cada ~10 min, le os pendentes, manda o
+# monta_edicao.py montar cada edicao que falta, marca pronto no
+# banco e atualiza jornal/catalogo.json (a pagina consulta o
+# catalogo pra trocar o cartao "sendo montada" pela edicao, sem
+# recarregar). A fila antiga de arquivos (jornal/pedidos/*.txt)
+# entra no mesmo ciclo — o workflow jornal-teste.yml continua
+# sendo a via rapida dela, intocado.
+# Mesmo grupo de concorrencia do jornal-teste: as duas vias
+# nunca montam ao mesmo tempo.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-jornal
+  cancel-in-progress: false
+
+jobs:
+  varredura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Robo varre a fila e monta as edicoes que faltam
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 jornal/varredura.py
+      - name: Grava edicoes e catalogo se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "jornal: varredura — edicoes e catalogo" jornal/edicoes jornal/catalogo.json
