@@ -1,0 +1,43 @@
+name: Analista — escritor Chubu (hospedagem/banhos)
+
+# Escritor da fatia Kanto+Chubu da sala de análise. Lê só a sua
+# fila (analise/filas/chubu.json) e grava só nas suas pastas
+# (paginas/chubu, fatos/chubu, estado/chubu.json) — nenhum outro
+# escritor escreve nestes arquivos. O índice global é outro
+# passo (analista-indice), reconstruído do disco.
+
+on:
+  push:
+    paths:
+      - 'analise/filas/chubu.json'
+      - 'analise/motor/**'
+      - 'analise/escritores/escritor.py'
+      - '.github/workflows/analista-chubu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista-chubu
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Escritor roda a fatia Chubu
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 -m analise.escritores.escritor --shard chubu
+      - name: Grava paginas, fatos e estado da fatia
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "analista chubu: paginas, fatos e estado" analise/paginas/chubu analise/fatos/chubu analise/estado/chubu.json
