@@ -57,6 +57,7 @@ jobs:
         run: python3 intake_sb.py
       - name: A cacada
         env:
+          PYTHONDONTWRITEBYTECODE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
@@ -89,7 +90,7 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "caca: entrega atualizada" wants.json board.json hunter.log facts.json rep.json changes.json heartbeat.json watch.json shout-log.json plans.json track.json leve.json profundos.json 'results-*.json' 'licoes/*.json' 'licoes/*.md'
+          python3 salva.py "caca: entrega atualizada" wants.json board.json hunter.log facts.json rep.json changes.json heartbeat.json watch.json shout-log.json plans.json track.json leve.json profundos.json dificeis.json dificeis-resumo.json 'results-*.json' 'licoes/*.json' 'licoes/*.md'
       - name: Avisa quem pediu (comentario na issue)
         if: github.event_name == 'issues'
         env:
