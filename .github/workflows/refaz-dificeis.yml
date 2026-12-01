@@ -1,0 +1,123 @@
+name: karutaro-refaz-dificeis
+
+# Passada de REFAZER do sistema ESTACIONA E SEGUE (2026-12-01):
+# processa SO a pilha das dificeis (dificeis.json), com o orcamento
+# de olho MAIOR por estacao (24, contra 12 da passada normal) e o
+# livro de licoes aplicado pelo caminho de sempre do hunter.
+# Estacao que completa a leitura (qualquer veredito, inclusive
+# NAO DIZ lido de verdade) SAI da pilha; quem continua dificil
+# fica, com tentativa+1 e o motivo atualizado.
+#
+# Gatilhos: push em dificeis.json (vale pros pushes via PAT/API —
+# push com o GITHUB_TOKEN nao dispara workflow, regra do GitHub)
+# e o relogio semanal de domingo 20:00 JST (11:00 UTC), hora
+# quieta fora do caminho da caca (:15/:45) e da montagem.
+# O turno roda o hunter com DIFICEIS_REFAZ=1: a fila vira so a
+# pilha, na ordem dela.
+
+on:
+  push:
+    paths:
+      - 'dificeis.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 * * 0'  # domingo 20:00 JST
+
+permissions:
+  contents: write
+  issues: write
+  models: read
+
+concurrency:
+  group: karutaro-refaz
+  cancel-in-progress: false
+
+jobs:
+  refaz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Cache do navegador (nao baixar o Chromium todo turno)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-v1
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - name: Scrapling (resgate final furtivo)
+        continue-on-error: true
+        run: pip install "scrapling[fetchers]"
+      - name: Navegador do Scrapling
+        continue-on-error: true
+        run: scrapling install
+      - name: Peneira (Trafilatura)
+        continue-on-error: true
+        run: pip install trafilatura
+      - name: Disfarce leve (curl_cffi)
+        continue-on-error: true
+        run: pip install curl_cffi
+      - name: A passada de refazer (so a pilha, orcamento maior)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          DIFICEIS_REFAZ: "1"
+          DIFICEIS_ORCAMENTO_REFAZ: "24"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 hunter.py
+      - name: Reflexao do turno (laco de licoes)
+        if: always()
+        continue-on-error: true
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 licoes.py refletir
+          python3 licoes.py portao
+          python3 licoes.py canary
+      - name: Grava o caderno
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "refaz: passada das dificeis" wants.json board.json hunter.log facts.json rep.json changes.json heartbeat.json watch.json shout-log.json plans.json track.json leve.json profundos.json dificeis.json dificeis-resumo.json 'results-*.json' 'licoes/*.json' 'licoes/*.md'
+      - name: Despacha a montagem do diretorio (instantaneo)
+        if: always()
+        continue-on-error: true
+        env:
+          MONTAGEM_DISPATCH_TOKEN: ${{ secrets.MONTAGEM_DISPATCH_TOKEN }}
+          CHECKOUT_SHA: ${{ github.sha }}
+        run: |
+          if ! git fetch origin main; then echo "fetch falhou - sem despacho"; exit 0; fi
+          REMOTE_SHA=$(git rev-parse FETCH_HEAD)
+          if [ "$REMOTE_SHA" = "$CHECKOUT_SHA" ]; then
+            echo "sem entregas novas - sem despacho"
+            exit 0
+          fi
+          echo "entregas novas detectadas - despachando a montagem"
+          STATUS=$(curl -s -o /tmp/montagem-dispatch.txt -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $MONTAGEM_DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/wrongandugly/karutaro/actions/workflows/montagem.yml/dispatches \
+            -d '{"ref":"main"}') || STATUS="erro-de-rede"
+          echo "despacho da montagem: HTTP $STATUS"
+          cat /tmp/montagem-dispatch.txt 2>/dev/null || true
