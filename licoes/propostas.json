@@ -1252,17 +1252,17 @@
  },
  {
   "id": "L-b28d0d",
-  "created_run": "46746462430",
-  "created_at": "2026-12-02T06:49:32+09:00",
-  "situation": "Camada oficial respondeu \"nao_diz\" enquanto camada irmã citou \"温泉施設\"",
-  "did": "Alterou o veredito com base na citação da camada irmã",
-  "result": "Resultado possivelmente incorreto",
-  "lesson": "Respeite a decisão da fonte oficial; só mude o veredito se a própria fonte oficial mencionar onsen",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Camada irmã citou \"温泉施設\" como prova de onsen, enquanto a fonte oficial respondeu \"nao_diz\".",
+  "did": "Aceitou a menção genérica de \"温泉施設\" como confirmação de onsen.",
+  "result": "Conflito entre vereditos, risco de resposta incorreta.",
+  "lesson": "Verifique se a citação indica explicitamente a existência do onsen, não só o termo genérico.",
   "evidence": {
    "quote": "温泉施設",
    "url": "https://www.yamada-kankou.jp/facilities/michinoeki-yamada-oisuta/"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "b28d0d72bcce",
@@ -1273,5 +1273,189 @@
    "url": "https://www.yamada-kankou.jp/facilities/michinoeki-yamada-oisuta/"
   },
   "motivo": "lesson afirma veredito/conclusao (padrao: \\bveredito\\b) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-472c6f",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Contradição: a leitura encontrou a frase \"温泉施設\" e concluiu que há onsen, mas a citação não confirma a existência do banho.",
+  "did": "Interpretou a menção genérica de \"温泉施設\" como prova de presença de onsen.",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\" (incerteza).",
+  "lesson": "Confirme explicitamente que o texto afirma a existência do recurso, não apenas menciona o tipo.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18954"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "472c6f64e31a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 227",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18954"
+  }
+ },
+ {
+  "id": "L-dab2d5",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Camada irmã citou \"温泉施設\" como prova de onsen, mas a fonte oficial respondeu \"nao_diz\".",
+  "did": "Interpretou a menção genérica como confirmação de onsen.",
+  "result": "Veredito divergente, possibilidade de erro.",
+  "lesson": "Exija que a fonte declare explicitamente a presença do onsen antes de responder \"sim\".",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://iwatetabi.jp/spots/69106/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "dab2d5c49abc",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 215",
+   "criterio": "onsen",
+   "url": "https://iwatetabi.jp/spots/69106/"
+  }
+ },
+ {
+  "id": "L-550793",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério onsen, mas a citação refere‑se a \"足湯は11月15日までの営業です\" (banho de pés), não a um onsen.",
+  "did": "Equiparou \"足湯\" a onsen.",
+  "result": "Resposta \"sim\" seria incorreta; deveria ser \"nao_diz\".",
+  "lesson": "Distinga tipos de instalações; aceite como onsen somente se o texto indicar banho termal ou fonte quente.",
+  "evidence": {
+   "quote": "足湯は11月15日までの営業です",
+   "url": "http://www.anekko.co.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "550793041fea",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "onsen",
+   "url": "http://www.anekko.co.jp/"
+  }
+ },
+ {
+  "id": "L-4a4bb8",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério onsen, citação indica \"足湯は11月15日までの営業です\" (banho de pés).",
+  "did": "Considerou o foot bath como onsen.",
+  "result": "Veredito \"sim\" seria impreciso.",
+  "lesson": "Separe claramente \"足湯\" de \"温泉\"; só responda \"sim\" quando houver menção direta a onsen.",
+  "evidence": {
+   "quote": "足湯は11月15日までの営業です",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1004196.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4a4bb8cf377f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "onsen",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1004196.html"
+  }
+ },
+ {
+  "id": "L-b0b5d7",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério dog, a camada irmã citou \"ドッグランの営業は11月15日までです。\" mas a fonte oficial respondeu \"nao_diz\".",
+  "did": "Ignorou a menção ao dog run presente na página.",
+  "result": "Veredito ficou \"nao_diz\" apesar de evidência clara.",
+  "lesson": "Procure palavras‑chave específicas do critério (ex.: ドッグラン) e considere variações de formatação.",
+  "evidence": {
+   "quote": "ドッグランの営業は11月15日までです。",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1004196.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b0b5d76ac027",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "dog",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1004196.html"
+  }
+ },
+ {
+  "id": "L-34918b",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério dog, a camada irmã citou \"ドッグランの営業は11月15日までです。\" enquanto a fonte oficial respondeu \"nao_diz\".",
+  "did": "Não reconheceu a referência ao dog run.",
+  "result": "Resposta \"nao_diz\" apesar de informação disponível.",
+  "lesson": "Use buscas por termos específicos como \"ドッグラン\" para detectar a presença de áreas para cães.",
+  "evidence": {
+   "quote": "ドッグランの営業は11月15日までです。",
+   "url": "https://iwatetabi.jp/spots/5929/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "34918b93d7eb",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "dog",
+   "url": "https://iwatetabi.jp/spots/5929/"
+  }
+ },
+ {
+  "id": "L-2f3e5c",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério onsen, a citação menciona \"足湯は11月15日までの営業です\" (foot bath).",
+  "did": "Interpretou foot bath como onsen.",
+  "result": "Possível resposta errada \"sim\".",
+  "lesson": "Não confunda \"足湯\" com \"温泉\"; exija menção explícita a onsen para confirmar.",
+  "evidence": {
+   "quote": "足湯は11月15日までの営業です",
+   "url": "https://www.morioka-hachimantai.jp/spot/710/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2f3e5cb29061",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "onsen",
+   "url": "https://www.morioka-hachimantai.jp/spot/710/"
+  }
+ },
+ {
+  "id": "L-2a5908",
+  "created_run": "46765550901",
+  "created_at": "2026-12-02T08:36:37+09:00",
+  "situation": "Critério dog, a citação indica \"ドッグランの営業は11月15日までです。\" mas a fonte oficial respondeu \"nao_diz\".",
+  "did": "Não detectou a referência ao dog run.",
+  "result": "Veredito incorreto \"nao_diz\" apesar de evidência.",
+  "lesson": "Busque termos exatos do critério (ex.: ドッグラン) e reconheça variações de apresentação.",
+  "evidence": {
+   "quote": "ドッグランの営業は11月15日までです。",
+   "url": "https://www.morioka-hachimantai.jp/spot/710/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2a5908d25ffc",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "dog",
+   "url": "https://www.morioka-hachimantai.jp/spot/710/"
+  }
  }
 ]
