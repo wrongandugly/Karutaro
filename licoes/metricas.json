@@ -10,9 +10,9 @@
   "reads_done": 16,
   "doubts_escalated": 10,
   "invalidations": 0,
-  "lessons_proposed": 2,
+  "lessons_proposed": 10,
   "lessons_promoted": 0,
-  "lessons_rejected": 1,
+  "lessons_rejected": 8,
   "lessons_held_for_jarbas": 0
  },
  "por_corrida": [
@@ -29,6 +29,14 @@
    "divergencias": 10,
    "propostas_novas": 2,
    "reads_done": 16
+  }
+ ],
+ "correcoes": [
+  {
+   "at": "2026-12-01 (reparo do Jarbas)",
+   "incidente": "Duas corridas do laco (46660151736 e 46660157433) trabalharam de checkouts diferentes — a segunda ficou na fila com o SHA antigo — e a mescla generica de JSON do salva (uniao por id) colidiu os registros L001 das duas: a licao do Shibu foi sobrescrita pela do Kuni e os totais acumularam errado.",
+   "reparo": "Licao do Shibu restaurada do registro da corrida 1; historico do Kuni ficou so com o passe legitimo (23:01); duplicata da rejeitada do QUERO 191 removida; totais recalculados do arquivo. Correcao no codigo: ids derivados do dedo da divergencia, _normalizar funde duplicatas por dedo a cada leitura, e os totais passam a ser DERIVADOS do arquivo (licoes.py, commit deste reparo).",
+   "reads_done_nota": "16 = entregas na janela de 2h do primeiro ciclo; a corrida gemea recontou a mesma janela — nao soma."
   }
  ]
 }
