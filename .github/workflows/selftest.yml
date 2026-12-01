@@ -18,6 +18,7 @@ jobs:
           python-version: '3.12'
       - name: Auto-teste do olho (gabarito)
         env:
+          PYTHONDONTWRITEBYTECODE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
