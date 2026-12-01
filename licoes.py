@@ -597,6 +597,20 @@ def aplicar_portao(propostas, m):
                             "Jarbas decide", m)
             mudaram += 1
             continue
+        # Falha repetida no alvo: 3 tentativas do gabarito sem
+        # um passe = a redacao nao cura o erro. Segura pro
+        # Jarbas (reformular ou descartar) em vez de testar
+        # pra sempre. A divergencia fica com a segurada (nao
+        # repropoe sozinha): a decisao e do Jarbas, como toda
+        # duvida que sobe.
+        _falhas = sum(1 for h in licao.get("historico", [])
+                      if not h.get("passe"))
+        if _falhas >= 3 and int(licao.get("passes", 0)) == 0:
+            _segurar(licao, "nao curou o caso-alvo em 3 "
+                            "tentativas do gabarito — Jarbas "
+                            "decide (reformular ou descartar)", m)
+            mudaram += 1
+            continue
         segura, motivo = checar_contradicao(licao, armadilhas,
                                             ativas)
         if segura:
