@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from analise.motor import adapt_jalan, adapt_rakuten, picto, rubrica # noqa: E402
+from analise.motor import adapt_jalan, adapt_rakuten, leitura, picto, rubrica # noqa: E402
 
 JALAN_SNIPPET = """
 <html><head><title>テスト温泉 やど - 宿泊予約は＜じゃらんnet＞</title>
@@ -102,6 +102,46 @@ def main():
     check("banda r=0.8", rubrica._banda_preco(0.8) == 5.0)
     check("tattoo nao diz", rubrica._tattoo({})["valor"] is None)
     check("tattoo adesivo", rubrica._tattoo({"tattoo_banda": "adesivo"})["valor"] == 3.5)
+
+    # ---- leitura (NOSSA LEITURA) --------------------------------
+    lugar = {"id": "teste", "nome_curto": "テスト宿", "tipo": "ryokan"}
+    ficha = {"tattoo_banda": "adesivo"}
+    fatos = {"jalan": {"avaliacao": 4.5, "avaliacoes_n": 120,
+                       "banhos": {"kakenagashi": True, "roten": True,
+                                  "kashikiri": True, "tipos": ["内湯", "露天", "サウナ"]},
+                       "estacionamento": {"tem": True, "gratis": True},
+                       "checkout": "～10:00", "checkin": "15:00～"},
+             "rakuten": None, "higaeri": False,
+             "preco_min_pessoa": 25000}
+    banda = {"mediana": 15625.0, "n": 10,
+             "precos": [5698, 7980, 10300, 12100, 14050, 17200, 18700,
+                        19800, 25000, 29700]}
+    scores = rubrica.pontuar_hospedagem(ficha, fatos, banda)
+    conjunto = [
+        {"id": "outro1", "nota": 4.8, "nota_fonte": "じゃらん",
+         "nota_n": 900, "preco": 12000, "checkout_min": 660,
+         "estac_tem": True, "estac_gratis": True},
+        {"id": "outro2", "nota": 4.2, "nota_fonte": "じゃらん",
+         "nota_n": 300, "preco": 9000, "checkout_min": 660,
+         "estac_tem": True, "estac_gratis": True},
+    ]
+    itens = leitura.gerar(lugar, ficha, fatos, scores, banda, conjunto,
+                          "hospedagem")
+    tipos = [i["tipo"] for i in itens]
+    check("leitura nasce com conjunto", len(itens) >= 4)
+    check("leitura tem posicao e troca",
+          "posicao" in tipos and "troca" in tipos)
+    check("leitura veredito tatuagem",
+          any(i.get("perfil") == "タトゥーがある人" for i in itens))
+    check("leitura atencao checkout cedo",
+          any(i["tipo"] == "atencao" for i in itens))
+    # sem conjunto e sem banda: conclusões insuficientes -> sem bloco
+    itens_vazios = leitura.gerar(lugar, {}, {"jalan": None, "rakuten": None},
+                                 [], None, None, "hospedagem")
+    check("leitura sem dados nao nasce", itens_vazios == [])
+    check("leitura html vazio", leitura.html([]) == "")
+    check("leitura html rotulo",
+          "NOSSA LEITURA" in leitura.html(itens))
     print(f"\n{len(OKS)} verificacoes OK")
     return 0
 
