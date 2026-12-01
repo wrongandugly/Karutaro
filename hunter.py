@@ -192,6 +192,11 @@ try:
 except Exception:  # mapa fora do ar = cacada pela busca, como sempre
     mapa_sites = None
 
+try:
+    import dificeis
+except Exception:  # sem o modulo, sem estacionar: a cacada segue
+    dificeis = None  # no modo de sempre (a pilha e aditiva, nunca vital)
+
 # Prefetch (pacote velocidade A, item 4b): enquanto o olho le a
 # estacao N, uma thread busca a pagina inicial da estacao N+1 e
 # guarda o HTML em memoria. Falha aqui nunca quebra a cacada —
@@ -1757,6 +1762,24 @@ EYE_ERRORS = {}
 _EYE_CALLS = [0]
 _EYE_REST_UNTIL = {}
 _EYE_STRIKES = {}
+
+
+class _EstacionaAbort(Exception):
+    """Orcamento de olho DESTA estacao estourou (sistema
+    estaciona-e-segue, 2026-12-01): a leitura para no meio, a
+    estacao e ESTACIONADA na pilha das dificeis com motivo TEMPO
+    e o turno segue pra proxima — em vez de moer numa estacao so.
+    Diferente da EyeQuotaAbort: cota e problema da frota; orcamento
+    e o preco desta estacao."""
+
+
+def _orcamento_estacao():
+    """Orcamento de chamadas de olho da estacao da vez: maior na
+    passada de refazer (DIFICEIS_REFAZ=1)."""
+    if dificeis is not None:
+        return dificeis.orcamento(
+            redo=bool(os.environ.get("DIFICEIS_REFAZ")))
+    return 24 if os.environ.get("DIFICEIS_REFAZ") else 12
 
 
 class EyeQuotaAbort(Exception):
@@ -3755,6 +3778,69 @@ def _baixa_filas_apos_entrega(want, results):
     _fila_baixa(PROFUNDOS_FILE, n)
 
 
+# --- Estaciona-e-segue (2026-12-01): sincronizacao com a pilha --------
+def _dificeis_sync(want, results):
+    """Um ponto so de sincronizacao entre a entrega de fato e a
+    pilha das dificeis (dificeis.json), chamado pelo main pra
+    TODA entrega de fato (inclusive as que voltaram da guarda de
+    frescor e as que quebraram):
+
+    - entrega COMPLETA (a regua de sempre: lugares lidos, sem
+      eye_error, nao parcial) -> a estacao SAI da pilha. Vale
+      qualquer veredito, inclusive a leitura completa em que a
+      pagina oficial nao diz nada: NAO DIZ e veredito, NUNCA
+      motivo de estacionar.
+    - aborto por COTA do olho -> problema da frota, nao da
+      estacao: nao estaciona (o proximo turno tenta de novo).
+    - o resto -> ESTACIONA com o motivo classificado dos sinais
+      da leitura (orcamento/site fora/PDF/divergencia/anexo).
+    Falha aqui nunca quebra a cacada (a pilha e aditiva)."""
+    if dificeis is None or not isinstance(results, dict):
+        return
+    if results.get("kind") != "fato":
+        return
+    n = want.get("number")
+    if n is None:
+        return
+    try:
+        if dificeis.entrega_completa(results):
+            if dificeis.desestacionar(BASE, n):
+                log(f"QUERO Nº {n}: leitura completou — saiu da "
+                    "pilha das dificeis")
+            return
+        if results.get("quota_abort"):
+            return
+        est = results.get("estacionada") or {}
+        sinais = dict(results.get("sinais_dificeis") or {})
+        sinais.update({
+            "quota_abort": False,
+            "orcamento": bool(est),
+            "site_caido": bool(results.get("site_oficial_caido")),
+            "lugares": len(results.get("places") or []),
+            "divergencias": (
+                len(results.get("parser_divergencias") or [])
+                + len(results.get("molde_divergencias") or [])
+                + len(results.get("armadilha") or [])),
+            "eye_error": results.get("error")
+                         or results.get("eye_error") or "",
+        })
+        motivo, nota = dificeis.classificar(sinais)
+        if motivo is None:
+            return
+        if est.get("motivo"):
+            motivo = est["motivo"]
+            nota = est.get("nota") or nota
+        it = dificeis.estacionar(BASE, n, want.get("what") or "",
+                                 motivo, nota)
+        log(f"QUERO Nº {n}: ESTACIONADA na pilha das dificeis "
+            f"({motivo}: {nota}) — tentativa {it.get('tentativas')}; "
+            "o turno segue pra proxima")
+        results["estacionada"] = {"motivo": motivo, "nota": nota}
+    except Exception as e:
+        log(f"dificeis: sincronizacao falhou ({type(e).__name__}) "
+            "— a cacada segue sem a pilha")
+
+
 # (9) Alarme de doenca ------------------------------------------------------
 # O estado mora no heartbeat.json — o workflow ja o grava todo
 # turno, nenhum arquivo novo pra lembrar. "Turno falhou" = excecao
@@ -5027,6 +5113,13 @@ def hunt_fact(want):
     leve_mode = _numero in _leve_numeros()
     _profundos = _profundos_numeros()
     _eye_ini = _EYE_CALLS[0]
+    # Estaciona-e-segue (2026-12-01): orcamento de olho DESTA
+    # estacao e os sinais de dificuldade que a classificacao da
+    # pilha usa no fim (fetch que falhou, PDF, anexo perseguido).
+    _orc = _orcamento_estacao()
+    _fetch_falhas = 0
+    _pdf_falhas = 0
+    _nav_seguida = False
     base = {
         "kind": "fato", "want_number": want.get("number"),
         "want_what": want.get("what"), "swept_at": now,
@@ -5090,6 +5183,7 @@ def hunt_fact(want):
         log(f"eye plan failed: {type(e).__name__}: {e}")
         base["eye_error"] = _err_detail(e)
         if getattr(e, "code", None) == 429:
+            base["quota_abort"] = True  # cota da frota: nao estaciona
             base["verdict"] = ["A cota grátis do olho acabou por hoje — "
                                "ele tenta de novo amanhã."]
         else:
@@ -5231,6 +5325,7 @@ def hunt_fact(want):
 
     places = []
     quota_abort = False   # proposta 3: a estacao abortou por cota
+    estacionada = False   # estaciona-e-segue: orcamento estourou
     vision_oficiais = 0   # proposta 2: lugares oficiais ja lidos
     eye_pace()  # free-tier pace before the first read
     if len(_NAV_CACHE) > 400:
@@ -5239,6 +5334,11 @@ def hunt_fact(want):
     nav_cache = _NAV_CACHE
     for cand in officials + articles:
         try:
+            if dificeis is not None and dificeis.estourado(
+                    _EYE_CALLS[0] - _eye_ini, _orc):
+                raise _EstacionaAbort(
+                    f"{_EYE_CALLS[0] - _eye_ini} chamadas de olho "
+                    f"(orcamento {_orc})")
             page_html = ""
             text = ""
             try:
@@ -5251,6 +5351,9 @@ def hunt_fact(want):
                 text = html_to_text(page_html)
             except Exception as e:
                 log(f"fact fetch failed {cand['url']}: {type(e).__name__}")
+                _fetch_falhas += 1
+                if cand["url"].lower().split("?")[0].endswith(".pdf"):
+                    _pdf_falhas += 1
                 _rep_bump(urllib.parse.urlparse(
                     cand["url"]).netloc.lower(), "blocked")
             layer = candidate_layer(cand)
@@ -5272,10 +5375,14 @@ def hunt_fact(want):
                     page_html = ""  # Jina text: no HTML links to follow
             if len(text) < 200:
                 log(f"fact page too short ({len(text)} chars): {cand['url']}")
+                _fetch_falhas += 1
+                if cand["url"].lower().split("?")[0].endswith(".pdf"):
+                    _pdf_falhas += 1
                 continue
             nav_text, nav_urls = follow_rule_links(cand["url"], page_html,
                                                    nav_cache)
             if nav_urls:
+                _nav_seguida = True
                 log(f"fact nav: {cand['url']} -> {nav_urls}")
             full_text = (nav_text + "\n\n" + text) if nav_text else text
             # Parser de icones ANTES do olho: criterio que o
@@ -5425,6 +5532,23 @@ def hunt_fact(want):
                     "resposta oficial citada — paro de ler "
                     "candidatos desta estacao")
                 break
+        except _EstacionaAbort as e:
+            # Estaciona-e-segue: o orcamento DESTA estacao
+            # estourou — a entrega sai PARCIAL (o que ja foi lido
+            # fica na biblioteca), a estacao e estacionada com
+            # motivo TEMPO na sincronizacao do main, e o turno
+            # segue pra proxima estacao.
+            log(f"orcamento da estacao estourou ({e}) — "
+                "estacionando e seguindo pra proxima")
+            base["estacionada"] = {
+                "motivo": "TEMPO",
+                "nota": f"orcamento de {_orc} chamadas de olho "
+                        f"estourou sem completar a leitura"}
+            base["parcial"] = True
+            if "eye_error" not in base:
+                base["eye_error"] = "estacionada: orcamento de olho"
+            estacionada = True
+            break
         except EyeQuotaAbort as e:
             # Proposta 3 da auditoria: cota fora de combate —
             # aborta a ESTACAO, nao so este candidato. A entrega
@@ -5435,6 +5559,7 @@ def hunt_fact(want):
                 "o proximo turno tenta de novo")
             if "eye_error" not in base:
                 base["eye_error"] = _err_detail(e)
+            base["quota_abort"] = True
             quota_abort = True
             break
         except Exception as e:
@@ -5461,6 +5586,19 @@ def hunt_fact(want):
     for nm in ([] if leve_mode else named[:2]):
         if quota_abort:
             log("stage2 pulado: a estacao foi abortada por cota")
+            break
+        if dificeis is not None and dificeis.estourado(
+                _EYE_CALLS[0] - _eye_ini, _orc):
+            log("orcamento da estacao estourou antes do stage2 — "
+                "estacionando e seguindo")
+            base["estacionada"] = {
+                "motivo": "TEMPO",
+                "nota": f"orcamento de {_orc} chamadas de olho "
+                        f"estourou sem completar a leitura"}
+            base["parcial"] = True
+            if "eye_error" not in base:
+                base["eye_error"] = "estacionada: orcamento de olho"
+            estacionada = True
             break
         if _criterios_cobertos(places, criteria):
             log("saida antecipada (stage2): criterios completos "
@@ -5504,6 +5642,7 @@ def hunt_fact(want):
                 f"stage2 ({e})")
             if "eye_error" not in base:
                 base["eye_error"] = _err_detail(e)
+            base["quota_abort"] = True
             quota_abort = True
             break
         except Exception as e:
@@ -5694,6 +5833,11 @@ def hunt_fact(want):
         log(f"facts library write failed: {type(e).__name__}")
     base["eye_errors"] = dict(EYE_ERRORS)
     base["eye_calls"] = _EYE_CALLS[0] - _eye_ini
+    # Estaciona-e-segue: os sinais de dificuldade desta leitura,
+    # pra classificacao da pilha na sincronizacao do main.
+    base["sinais_dificeis"] = {
+        "fetch_falhas": _fetch_falhas, "pdf_falhas": _pdf_falhas,
+        "nav_seguida": _nav_seguida}
     log(f"fact delivery ready: {len(places)} places read, "
         f"{len(answered_places)} answered, {len(full)} full matches, "
         f"{base['eye_calls']} eye calls, passada {base['passada']}")
@@ -5724,7 +5868,14 @@ def main():
         wants = [json.loads(WANT_FILE.read_text(encoding="utf-8"))]
     _heartbeat()
     _ETAPA["nome"] = "revisita (memoria viva)"
-    changes = revisit_facts()
+    if os.environ.get("DIFICEIS_REFAZ"):
+        # Passada de refazer = SO a pilha: sem revisita da
+        # memoria viva (a cota do turno e das dificeis).
+        log("passada de REFAZER: revisita da memoria viva "
+            "desligada — o turno e so da pilha")
+        changes = []
+    else:
+        changes = revisit_facts()
     shouts = []
     for c in changes:
         shouts.append(
@@ -5773,10 +5924,27 @@ def main():
         return 3 if age_h < 20 else 2
     active = sorted(active, key=lambda w: (
         0 if w.get("number") in _leve_set else 1, _fila_key(w)))
+    # Passada de REFAZER (estaciona-e-segue): com DIFICEIS_REFAZ=1
+    # o turno processa SO a pilha das dificeis, na ordem dela, com
+    # o orcamento maior (ver _orcamento_estacao). O livro de
+    # licoes entra pelo caminho de sempre (o olho le as ativas).
+    if os.environ.get("DIFICEIS_REFAZ") and dificeis is not None:
+        _pilha = dificeis.carregar(BASE)
+        _antes = len(active)
+        active = dificeis.fila_refazer(_pilha, active)
+        log(f"passada de REFAZER: pilha com "
+            f"{len(_pilha.get('itens', []))} estacao(oes); "
+            f"{len(active)} casam com QUEROs ativos (de {_antes}) — "
+            "orcamento maior por estacao")
     log("fila desta rodada: " + ", ".join(
         f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
     fato_tent, fato_fal = 0, 0
+    # Conta do turno (estaciona-e-segue): o Fabricio ve quantas
+    # leituras fecharam, quantas fecharam em NAO DIZ e quantas
+    # estacionaram, por motivo.
+    conta_ok, conta_naodiz, conta_estac = 0, 0, 0
+    conta_motivos = {}
     run_start = datetime.now(JST)
     processados = 0
     for _i, want in enumerate(active):
@@ -5836,6 +6004,19 @@ def main():
         # profunda (o numero sai da fila); entrega vazia/com erro
         # nao paga — fica pra proxima passada.
         _baixa_filas_apos_entrega(want, results)
+        # Estaciona-e-segue: sincroniza a pilha e soma a conta.
+        _dificeis_sync(want, results)
+        if kind == "fato":
+            if results.get("estacionada"):
+                conta_estac += 1
+                _m = (results["estacionada"] or {}).get(
+                    "motivo", "OUTRO")
+                conta_motivos[_m] = conta_motivos.get(_m, 0) + 1
+            elif results.get("places") and not results.get(
+                    "eye_error") and not results.get("parcial"):
+                conta_ok += 1
+                if not results.get("answered"):
+                    conta_naodiz += 1
         # O quadro mostra a ENTREGA NOVA mais recente — nao o ultimo
         # da fila. Um fato "fresco" so ecoa a entrega velha (swept_at
         # antigo) e enterrava a entrega nova de produto da mesma
@@ -5850,10 +6031,40 @@ def main():
                     board_want, board_results = want, results
             except Exception:
                 pass
+    # Conta do turno no livro-razao das dificeis (a conta que o
+    # Fabricio ve) + a linha de resumo no log da corrida.
+    if dificeis is not None and (conta_ok or conta_naodiz
+                                 or conta_estac):
+        try:
+            _pilha_agora = dificeis.carregar(BASE)
+            dificeis.registrar_resumo(BASE, {
+                "lidas_ok": conta_ok,
+                "nao_diz_concluidas": conta_naodiz,
+                "estacionadas": conta_estac,
+                "estacionadas_por_motivo": conta_motivos,
+                "pilha_total": len(_pilha_agora.get("itens", [])),
+                "pilha_por_motivo": dificeis.por_motivo(_pilha_agora),
+                "refaz": bool(os.environ.get("DIFICEIS_REFAZ")),
+            })
+            _mot_txt = ", ".join(
+                "%s: %s" % (k, v)
+                for k, v in sorted(conta_motivos.items()))
+            log(f"CONTA DO TURNO (estacoes): {conta_ok} lidas OK · "
+                f"{conta_naodiz} NAO DIZ concluidas · "
+                f"{conta_estac} estacionadas "
+                f"({_mot_txt or 'nenhum motivo'})"
+                f" · pilha agora com "
+                f"{len(_pilha_agora.get('itens', []))}")
+        except Exception as e:
+            log(f"dificeis: conta do turno falhou "
+                f"({type(e).__name__}) — a cacada segue")
     # Fila de releitura por idade (armadilha preventiva 6): os
     # fatos mais velhos primeiro, DEPOIS dos QUEROs da fila.
     _ETAPA["nome"] = "releitura por idade"
-    if (datetime.now(JST) - proc_start).total_seconds() > SOFT_LIMIT_S:
+    if os.environ.get("DIFICEIS_REFAZ"):
+        log("passada de REFAZER: releitura por idade desligada "
+            "— o turno e so da pilha")
+    elif (datetime.now(JST) - proc_start).total_seconds() > SOFT_LIMIT_S:
         log("turno: limite macio — releitura por idade fica pro "
             "proximo turno")
     else:
