@@ -263,9 +263,16 @@ def colher_divergencias(base=BASE):
                           f"obtido={par[1] if len(par) > 1 else '?'} "
                           f"(selftest {st.get('at')})"),
             })
-    # entregas recentes (results-*.json): contradicao + irmao
+    # entregas recentes (results-*.json): contradicao + irmao.
+    # Recencia pelo swept_at da entrega (mtime em checkout novo
+    # e sempre "agora" — nao mede nada).
+    def _swept(p):
+        try:
+            return _load_json(p, {}).get("swept_at") or ""
+        except Exception:
+            return ""
     arquivos = sorted(base.glob("results-*.json"),
-                      key=lambda p: p.stat().st_mtime)[-12:]
+                      key=_swept)[-12:]
     for arq in arquivos:
         d = _load_json(arq, {})
         for caso in d.get("armadilha") or []:
@@ -358,6 +365,12 @@ def refletir(run_id=""):
     dedos = {p.get("dedo") for p in propostas}
     divs = [d for d in colher_divergencias()
             if d["dedo"] not in dedos]
+    # Teto por turno: gabarito e contradicao primeiro (sao os
+    # erros com prova mais forte); o resto espera o proximo.
+    _prio = {"gabarito": 0, "contradicao": 1,
+             "nao_diz_com_irmao": 2, "memoria_viva": 3}
+    divs.sort(key=lambda d: _prio.get(d["tipo"], 9))
+    divs = divs[:10]
     corrida = {"at": _now(), "run": run_id,
                "divergencias": len(divs), "propostas_novas": 0}
     if not divs:
@@ -380,14 +393,17 @@ def refletir(run_id=""):
         _metricas_save(m)
         return 0
     # metricas da corrida: leituras entregues nas ultimas 2h
-    # (janela do turno) + as divergencias como duvidas escaladas.
-    import time as _time
+    # (janela do turno, pelo swept_at) + divergencias como
+    # duvidas escaladas pro laco.
     recentes = 0
+    corte = (datetime.now(JST) - timedelta(hours=2)).isoformat(
+        timespec="seconds")
     for arq in BASE.glob("results-*.json"):
         try:
-            if _time.time() - arq.stat().st_mtime < 2 * 3600:
-                if _load_json(arq, {}).get("places"):
-                    recentes += 1
+            d = _load_json(arq, {})
+            if (d.get("swept_at") or "") >= corte and d.get(
+                    "places"):
+                recentes += 1
         except Exception:
             pass
     corrida["reads_done"] = recentes
