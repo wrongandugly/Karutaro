@@ -20,7 +20,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent  # analise/
 sys.path.insert(0, str(BASE.parent))
 
-from analise.motor import adapt_jalan, busca, processa  # noqa: E402
+from analise.motor import adapt_jalan, busca, leitura, processa  # noqa: E402
 from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
 
 
@@ -34,8 +34,22 @@ def _ids_do_backlog():
     return ids
 
 
+def _conjunto():
+    """Resumos comparáveis dos hotéis já gravados — o campo de
+    comparação da NOSSA LEITURA (posição/normas)."""
+    out = []
+    pasta = BASE / "fatos" / "hotel"
+    if pasta.exists():
+        for arq in sorted(pasta.glob("*.json")):
+            resumo = leitura.resumo_de_auditoria(_ler_json(arq, {}))
+            if resumo:
+                out.append(resumo)
+    return out
+
+
 def main():
     lote = int(os.environ.get("ANALISTA_LOTE", "3"))
+    refazer = os.environ.get("ANALISTA_REFAZER") == "1"
     cfg = _ler_json(BASE / "filas" / "hotel.json",
                     {"fontes": [], "bloquear_jalan_ids": [], "lugares": []})
     estado = _ler_json(BASE / "estado" / "hotel.json",
@@ -71,16 +85,19 @@ def main():
     _gravar_json(BASE / "filas" / "hotel.json", cfg)
     # ---- escrita --------------------------------------------------
     rankings, areas = {}, {}
+    conjunto = _conjunto()
     feitos_hoje = 0
+    refeitos_hoje = 0
     for lugar in cfg.get("lugares", []):
         lid = lugar["id"]
-        if lid in estado["feitos"]:
+        ja_feito = lid in estado["feitos"]
+        if ja_feito and not refazer:
             continue
-        if feitos_hoje >= lote:
+        if not ja_feito and feitos_hoje >= lote:
             break
         try:
             auditoria, pagina = processa.processar(
-                lugar, None, "hotel", rankings, areas)
+                lugar, None, "hotel", rankings, areas, conjunto)
         except processa.LugarEstacionado as e:
             estado["estacionados"][lid] = {"motivo": str(e),
                                            "em": processa.HOJE}
@@ -93,10 +110,18 @@ def main():
         estado["feitos"][lid] = {"em": processa.HOJE,
                                  "pagina": f"analise/paginas/hotel/{lid}.html"}
         estado["estacionados"].pop(lid, None)
-        feitos_hoje += 1
+        resumo = leitura.resumo_de_auditoria(auditoria)
+        conjunto = [c for c in conjunto if c.get("id") != lid]
+        if resumo:
+            conjunto.append(resumo)
+        if ja_feito:
+            refeitos_hoje += 1
+        else:
+            feitos_hoje += 1
         print(f"OK {lid} -> {destino}")
     _gravar_json(BASE / "estado" / "hotel.json", estado)
-    print(f"hotel: {feitos_hoje} página(s); colhidos={len(cfg.get('lugares', []))} "
+    print(f"hotel: {feitos_hoje} página(s) nova(s) e {refeitos_hoje} "
+          f"refeita(s); colhidos={len(cfg.get('lugares', []))} "
           f"feitos={len(estado['feitos'])}")
     return 0
 
