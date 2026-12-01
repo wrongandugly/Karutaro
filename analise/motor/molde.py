@@ -159,7 +159,7 @@ def montar_ficha(lugar, ficha, fatos, data):
 
 
 def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
-               urls, rubrica_titulo, rubrica_extra=""):
+               urls, rubrica_titulo, rubrica_extra="", leitura_html=""):
     nome = lugar["nome"]
     titulo_sufixo = ("分析・料金・タトゥー対応"
                      if lugar.get("tipo") != "hotel"
@@ -250,6 +250,7 @@ def renderizar(lugar, ficha, fatos, scores, paragrafos, banda, data,
 <h2>AGAINDEX スコア（ルールで計算）</h2>
 {scores_html}
 </section>
+{leitura_html}
 <section class="card">
 <h2>ficha — できる／できない／書いていない</h2>
 <table class="ficha">{ficha_html}</table>
