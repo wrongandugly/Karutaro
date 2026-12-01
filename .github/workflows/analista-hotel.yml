@@ -35,6 +35,7 @@ jobs:
       - name: Escritor de hoteis colhe e escreve
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          ANALISTA_REFAZER: '1'
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python3 -m analise.escritores.hoteis
       - name: Grava paginas, fatos, estado e a fila colhida
