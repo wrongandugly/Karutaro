@@ -97,12 +97,12 @@ def renderizar(d, entradas):
         for chave, _ in CLASSES:
             v = spec.get(chave)
             celulas += (f"<td>{molde.e(v)}</td>" if v
-                        else '<td><span class="badge nd">NÃO DIZ</span></td>')
+                        else f'<td>{molde.BADGE_ND}</td>')
         linhas += (f'<tr><td class="k">{molde.e(spec["rotulo"])}</td>'
                    f"{celulas}</tr>")
     precos = d.get("precos") or {}
     if precos.get("nao_diz"):
-        preco_html = ('<p><span class="badge nd">NÃO DIZ</span> '
+        preco_html = ('<p>' + molde.BADGE_ND + ' '
                       '料金の公式な一覧を取得できなかったため、料金差は'
                       '書かない。駅・運営会社の公式料金表で確認を。</p>')
     else:
@@ -142,7 +142,7 @@ def renderizar(d, entradas):
 <p class="where">{molde.e(d['rota'])}</p>
 <div class="note">
 {molde.MASCOT}
-<b>これは「分析」です。</b>AGAINDEXはこの列車の乗り心地を体感で語りません。運営会社・製造者・公開資料で確認できた実測スペックだけを並べ、プロフィール別の結論は公開ルールで計算します。確認できない項目は <b>NÃO DIZ</b> と書きます。
+<b>これは「分析」です。</b>AGAINDEXはこの列車の乗り心地を体感で語りません。運営会社・製造者・公開資料で確認できた実測スペックだけを並べ、プロフィール別の結論は公開ルールで計算します。確認できない項目は <b>「公式情報なし」</b> と書きます。
 </div>
 <section class="card">
 <h2><span class="tag">分析</span>スペック比較（実測値のみ）</h2>
@@ -150,7 +150,7 @@ def renderizar(d, entradas):
 <tr><td class="k">項目</td><td>普通車</td><td>グリーン車</td><td>グランクラス</td></tr>
 {linhas}
 </table>
-<p class="small">各数値の出典はページ末尾。NÃO DIZ = 公開資料で確認できなかった項目（推測で埋めない）。</p>
+<p class="small">各数値の出典はページ末尾。公式情報なし = 公開資料で確認できなかった項目（推測で埋めない）。</p>
 </section>
 <section class="card">
 <h2>料金差</h2>
@@ -256,7 +256,7 @@ def renderizar_duelo(d, entradas):
         for lado in ("a", "b"):
             v = spec.get(lado)
             celulas += (f"<td>{molde.e(v)}</td>" if v
-                        else '<td><span class="badge nd">NÃO DIZ</span></td>')
+                        else f'<td>{molde.BADGE_ND}</td>')
         linhas += (f'<tr><td class="k">{molde.e(spec["rotulo"])}</td>'
                    f"{celulas}</tr>")
     precos = d.get("precos") or {}
@@ -277,7 +277,7 @@ def renderizar_duelo(d, entradas):
                       "しない。各形式の代表区間の公式料金を、そのまま"
                       "並べた。</p>")
     else:
-        preco_html = ('<p><span class="badge nd">NÃO DIZ</span> '
+        preco_html = ('<p>' + molde.BADGE_ND + ' '
                       '料金の公式な一覧を取得できなかったため、料金は'
                       '書かない。駅・運営会社の公式料金表で確認を。</p>')
     verds = ""
@@ -308,7 +308,7 @@ def renderizar_duelo(d, entradas):
 <p class="where">{molde.e(d['rota'])}</p>
 <div class="note">
 {molde.MASCOT}
-<b>これは「分析」です。</b>AGAINDEXはこの列車の乗り心地を体感で語りません。運営会社・製造者・公開資料で確認できた実測スペックだけを並べ、プロフィール別の結論は公開ルールで計算します。確認できない項目は <b>NÃO DIZ</b> と書きます。
+<b>これは「分析」です。</b>AGAINDEXはこの列車の乗り心地を体感で語りません。運営会社・製造者・公開資料で確認できた実測スペックだけを並べ、プロフィール別の結論は公開ルールで計算します。確認できない項目は <b>「公式情報なし」</b> と書きます。
 </div>
 <section class="card">
 <h2><span class="tag">分析</span>スペック比較（実測値のみ）</h2>
@@ -316,7 +316,7 @@ def renderizar_duelo(d, entradas):
 <tr><td class="k">項目</td><td>{molde.e(va['nome'])}</td><td>{molde.e(vb['nome'])}</td></tr>
 {linhas}
 </table>
-<p class="small">各数値の出典はページ末尾。NÃO DIZ = 公開資料で確認できなかった項目（推測で埋めない）。</p>
+<p class="small">各数値の出典はページ末尾。公式情報なし = 公開資料で確認できなかった項目（推測で埋めない）。</p>
 </section>
 <section class="card">
 <h2>料金（代表区間）</h2>
@@ -364,3 +364,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
