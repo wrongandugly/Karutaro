@@ -12,6 +12,13 @@ pela lição da colisão de gêmeos.
 Lote máximo por corrida: ANALISTA_LOTE (padrão 3). Lugar sem
 página OTA ou com fetch falho é ESTACIONADO com motivo e a
 corrida segue (skip-and-retry).
+
+ANALISTA_REFAZER=1: além dos lugares novos, REPROCESSA os já
+feitos (página e fatos são regerados com os dados frescos da
+OTA e o motor atual) — é assim que uma melhoria do motor
+(ex.: a camada NOSSA LEITURA) chega às páginas já publicadas
+pelas corridas normais deste escritor. Lugar refeito não
+consome o lote dos novos.
 """
 
 import argparse
@@ -23,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent  # analise/
 sys.path.insert(0, str(BASE.parent))
 
-from analise.motor import processa  # noqa: E402
+from analise.motor import leitura, processa  # noqa: E402
 
 
 def _ler_json(path, padrao):
@@ -39,30 +46,48 @@ def _gravar_json(path, obj):
                           encoding="utf-8")
 
 
+def _conjunto(shard):
+    """Resumos comparáveis dos lugares já gravados DESTA fatia —
+    o campo de comparação da NOSSA LEITURA (posição/normas)."""
+    out = []
+    pasta = BASE / "fatos" / shard
+    if pasta.exists():
+        for arq in sorted(pasta.glob("*.json")):
+            resumo = leitura.resumo_de_auditoria(_ler_json(arq, {}))
+            if resumo:
+                out.append(resumo)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", required=True)
     args = ap.parse_args()
     shard = args.shard
     lote = int(os.environ.get("ANALISTA_LOTE", "3"))
+    refazer = os.environ.get("ANALISTA_REFAZER") == "1"
     fila = _ler_json(BASE / "filas" / f"{shard}.json", {"lugares": []})
     estado = _ler_json(BASE / "estado" / f"{shard}.json",
                        {"feitos": {}, "estacionados": {}, "excluidos": {}})
     rankings, areas = {}, {}
+    conjunto = _conjunto(shard)
     feitos_hoje = 0
+    refeitos_hoje = 0
     for lugar in fila.get("lugares", []):
         lid = lugar["id"]
         if lugar.get("excluido"):
             estado["excluidos"][lid] = {"motivo": lugar["excluido"],
                                         "em": processa.HOJE}
             continue
-        if lid in estado["feitos"]:
+        ja_feito = lid in estado["feitos"]
+        if ja_feito and not refazer:
             continue
-        if feitos_hoje >= lote:
+        if not ja_feito and feitos_hoje >= lote:
             break
         try:
             auditoria, pagina = processa.processar(
-                lugar, lugar.get("ficha"), "hospedagem", rankings, areas)
+                lugar, lugar.get("ficha"), "hospedagem", rankings, areas,
+                conjunto)
         except processa.LugarEstacionado as e:
             estado["estacionados"][lid] = {"motivo": str(e),
                                            "em": processa.HOJE}
@@ -75,10 +100,18 @@ def main():
         estado["feitos"][lid] = {"em": processa.HOJE,
                                  "pagina": f"analise/paginas/{shard}/{lid}.html"}
         estado["estacionados"].pop(lid, None)
-        feitos_hoje += 1
+        resumo = leitura.resumo_de_auditoria(auditoria)
+        conjunto = [c for c in conjunto if c.get("id") != lid]
+        if resumo:
+            conjunto.append(resumo)
+        if ja_feito:
+            refeitos_hoje += 1
+        else:
+            feitos_hoje += 1
         print(f"OK {lid} -> {destino}")
     _gravar_json(BASE / "estado" / f"{shard}.json", estado)
-    print(f"shard {shard}: {feitos_hoje} página(s) nesta corrida; "
+    print(f"shard {shard}: {feitos_hoje} página(s) nova(s) e "
+          f"{refeitos_hoje} refeita(s) nesta corrida; "
           f"feitos={len(estado['feitos'])} "
           f"estacionados={len(estado['estacionados'])} "
           f"excluidos={len(estado['excluidos'])}")
