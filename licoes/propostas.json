@@ -331,17 +331,17 @@
  },
  {
   "id": "L-24bd1f",
-  "created_run": "46663141970",
-  "created_at": "2026-12-01T23:07:03+09:00",
-  "situation": "O texto descrevia a cidade como um local onde '温泉も湧いており' (fontes termais brotam), sem especificar se a instalação em questão possuía uma.",
-  "did": "O robô generalizou a característica geográfica da cidade para a instalação específica.",
-  "result": "Veredito 'sim' baseado em contexto regional.",
-  "lesson": "Mecanismo de erro: Confusão entre 'contexto geográfico/regional' e 'prova específica da instalação'. Nunca assuma que uma instalação possui um serviço apenas porque a cidade ou região é famosa por ele. Exija que a prova mencione explicitamente a instalação dentro do perímetro da unidade.",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou “温泉も湧いており、それぞれ特徴ある入浴施設を巡るという楽しみ方もできる町です”。",
+  "did": "A leitura confundiu a menção de onsen na região com a presença de onsen no ponto específico.",
+  "result": "Veredito alterado para \"nao_diz\" por evidência fora do contexto da estação.",
+  "lesson": "Confirme que a citação refere‑se ao próprio ponto, não apenas à cidade ou região circundante.",
   "evidence": {
    "quote": "温泉も湧いており、それぞれ特徴ある入浴施設を巡るという楽しみ方もできる町です。",
    "url": "https://www.tohokukanko.jp/attractions/detail_1003929.html"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "24bd1fda79bb",
@@ -374,6 +374,213 @@
    "caso": "QUERO 192",
    "criterio": "onsen",
    "url": "https://www.michi-no-eki.jp/stations/views/18920"
+  }
+ },
+ {
+  "id": "L-7d7e0c",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18921"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7d7e0c7850cf",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 193",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18921"
+  }
+ },
+ {
+  "id": "L-8de51a",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18922"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8de51a8f1c37",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 194",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18922"
+  }
+ },
+ {
+  "id": "L-b2ad7a",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18923"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b2ad7a96e92e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 195",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18923"
+  }
+ },
+ {
+  "id": "L-cd9d54",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página não continha citação relevante (campo vazio).",
+  "did": "A leitura assumiu a existência de onsen sem evidência textual.",
+  "result": "Veredito alterado para \"nao_diz\" por ausência de prova.",
+  "lesson": "Exija citação direta que mencione onsen; se não houver, mantenha \"nao_diz\".",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅おがわら湖 湖遊館\", \"criterio\": \"onsen\", \"pergunta\": \"この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://www.gltjp.com/ja/directory/item/17364/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "cd9d542dc301",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 196",
+   "criterio": "onsen",
+   "url": "https://www.gltjp.com/ja/directory/item/17364/"
+  }
+ },
+ {
+  "id": "L-29c898",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18925"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "29c8988a737e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 197",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18925"
+  }
+ },
+ {
+  "id": "L-23f29e",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18926"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "23f29e9df47d",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 198",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18926"
+  }
+ },
+ {
+  "id": "L-96a313",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19899"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "96a313cb3d44",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 199",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19899"
+  }
+ },
+ {
+  "id": "L-e486b4",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página citou apenas o termo genérico “温泉施設”.",
+  "did": "A leitura interpretou o termo como confirmação de onsen no local.",
+  "result": "Veredito alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Verifique se a citação indica explicitamente que o ponto tem onsen (ex.: \"温泉があります\" ou \"入浴可能\").",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18927"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e486b4fa6093",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 200",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18927"
+  }
+ },
+ {
+  "id": "L-fe05b9",
+  "created_run": "46672220658",
+  "created_at": "2026-12-01T23:56:29+09:00",
+  "situation": "A página não continha citação relevante (campo vazio).",
+  "did": "A leitura manteve o veredito \"nao\" apesar de não haver prova textual.",
+  "result": "Veredito mantido como \"nao_diz\" por ausência de evidência.",
+  "lesson": "Quando não houver citação que mencione onsen, registre como \"nao_diz\"; não assuma ausência ou presença sem prova.",
+  "evidence": {
+   "quote": "{\"lugar\": \"高田松原\", \"criterio\": \"onsen\", \"pergunta\": \"この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado_sem_olho\"}",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/02_takadamatsubara.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "fe05b93dfdcc",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 201",
+   "criterio": "onsen",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/02_takadamatsubara.html"
   }
  }
 ]
