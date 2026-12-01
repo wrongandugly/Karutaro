@@ -29,6 +29,14 @@
     "base": 4,
     "alvo_ok": false,
     "passe": false
+   },
+   {
+    "at": "2026-12-01T23:10:38+09:00",
+    "passed": 4,
+    "total": 5,
+    "base": 4,
+    "alvo_ok": false,
+    "passe": false
    }
   ],
   "dedo": "4945a1db7854",
@@ -264,5 +272,76 @@
    "url": ""
   },
   "motivo": "evidence.url ausente ou invalido"
+ },
+ {
+  "id": "L-3d1b37",
+  "created_run": "46663141970",
+  "created_at": "2026-12-01T23:07:03+09:00",
+  "situation": "A página menciona o termo '温泉施設' (instalação de onsen) como um tópico ou categoria, mas não fornece detalhes operacionais ou preços.",
+  "did": "O robô interpretou a presença do termo como prova de existência de um onsen funcional.",
+  "result": "Veredito 'sim' baseado em menção genérica.",
+  "lesson": "Mecanismo de erro: Confusão entre 'menção de categoria' e 'prova de existência'. Ao encontrar termos como '温泉施設' ou '入浴施設', ignore-os se não houver acompanhamento de dados operacionais (preço, horário ou descrição de uso). Se o termo for apenas um rótulo de seção, o veredito deve ser 'nao_diz'.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18919"
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "3d1b3764682b",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 191",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18919"
+  },
+  "motivo": "lesson afirma veredito/conclusao (padrao: \\bveredito\\b) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-096ae1",
+  "created_run": "46663141970",
+  "created_at": "2026-12-01T23:07:03+09:00",
+  "situation": "O robô encontrou um aviso de fechamento temporário de um 'ashiyu' (banho de pés).",
+  "did": "O robô inferiu que a existência de um aviso de fechamento confirma a existência da instalação.",
+  "result": "Veredito 'sim' baseado em aviso de manutenção.",
+  "lesson": "Mecanismo de erro: Confusão entre 'aviso de indisponibilidade' e 'prova de existência'. Se o texto descreve um fechamento ou manutenção de uma instalação, ele serve como prova de que a instalação existe no local. Use o contexto de manutenção para confirmar a existência, mesmo que o serviço esteja temporariamente suspenso.",
+  "evidence": {
+   "quote": "11/9～20足湯しじみ～湯 臨時休業のお知らせ",
+   "url": "https://ogawarako.co.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "096ae134835c",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 196",
+   "criterio": "onsen",
+   "url": "https://ogawarako.co.jp/"
+  }
+ },
+ {
+  "id": "L-24bd1f",
+  "created_run": "46663141970",
+  "created_at": "2026-12-01T23:07:03+09:00",
+  "situation": "O texto descrevia a cidade como um local onde '温泉も湧いており' (fontes termais brotam), sem especificar se a instalação em questão possuía uma.",
+  "did": "O robô generalizou a característica geográfica da cidade para a instalação específica.",
+  "result": "Veredito 'sim' baseado em contexto regional.",
+  "lesson": "Mecanismo de erro: Confusão entre 'contexto geográfico/regional' e 'prova específica da instalação'. Nunca assuma que uma instalação possui um serviço apenas porque a cidade ou região é famosa por ele. Exija que a prova mencione explicitamente a instalação dentro do perímetro da unidade.",
+  "evidence": {
+   "quote": "温泉も湧いており、それぞれ特徴ある入浴施設を巡るという楽しみ方もできる町です。",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1003929.html"
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "24bd1fda79bb",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 198",
+   "criterio": "onsen",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1003929.html"
+  },
+  "motivo": "lesson afirma veredito/conclusao (padrao: presuma|assuma\\s+que|mesmo\\s+sem\\s+cita) — licao e metodo, nao conclusao"
  }
 ]
