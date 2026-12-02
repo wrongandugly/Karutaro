@@ -1,14 +1,14 @@
 {
  "robo": "impacto",
- "gerado_em": "2026-12-02T18:25:07+09:00",
+ "gerado_em": "2026-12-02T18:52:47+09:00",
  "regra": "Impacto só a partir de sinal gravado (página detectada alterada pelo robô de validade, flip de veredito gravado pelo vigia ou URL passada por argumento) e de ligação por campo gravado do índice de genealogia. Sem sinal, o relatório sai vazio com a declaração — impacto não se fabrica.",
  "sinais": {
   "validade_paginas_alteradas": 0,
-  "vigia_flips": 10,
+  "vigia_flips": 11,
   "urls_argumento": 0,
-  "urls_distintas_com_sinal": 10
+  "urls_distintas_com_sinal": 11
  },
- "total_urls_impactadas": 10,
+ "total_urls_impactadas": 11,
  "declaracao": null,
  "impactos": [
   {
@@ -34,6 +34,7 @@
     "facts.json::道の駅六合"
    ],
    "datasets_que_incluem": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -67,7 +68,9 @@
     "benchmark": [
      "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 六合?"
     ],
-    "amostra": []
+    "amostra": [
+     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 六合?"
+    ]
    }
   },
   {
@@ -243,6 +246,7 @@
     "facts.json::沼田市"
    ],
    "datasets_que_incluem": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -274,7 +278,64 @@
    ],
    "avaliacoes_afetadas": {
     "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 沼田市?"
+     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 沼田市?"
+    ],
+    "amostra": [
+     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 沼田市?"
+    ]
+   }
+  },
+  {
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-02",
+     "detalhe": "flip de veredito gravado pelo vigia (白沢高原温泉「望郷の湯」): status: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "白沢高原温泉「望郷の湯」 — cachorro no local: PODE (ver citação)",
+    "白沢高原温泉「望郷の湯」 — dormir no carro (pernoite): a fonte oficial não diz",
+    "白沢高原温泉「望郷の湯」 — funcionamento: NÃO (ver citação)",
+    "白沢高原温泉「望郷の湯」 — onsen no local: TEM onsen"
+   ],
+   "fichas_que_usam": [
+    "facts.json::白沢高原温泉「望郷の湯」"
+   ],
+   "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
     ],
     "amostra": []
    }
@@ -296,7 +357,6 @@
     "facts.json::星野温泉 トンボの湯"
    ],
    "datasets_que_incluem": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -331,9 +391,7 @@
      "Segundo a fonte oficial, qual é a regra sobre crianças em 星野温泉 トンボの湯?",
      "Segundo a fonte oficial, qual é a regra sobre tatuagem em 星野温泉 トンボの湯?"
     ],
-    "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre crianças em 星野温泉 トンボの湯?"
-    ]
+    "amostra": []
    }
   },
   {
@@ -392,11 +450,9 @@
    "avaliacoes_afetadas": {
     "benchmark": [
      "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ぐりーんふらわー牧場・大胡?",
-     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?",
-     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大胡ヴィレッジ?"
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?"
     ],
     "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ぐりーんふらわー牧場・大胡?",
      "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?"
     ]
    }
@@ -524,6 +580,7 @@
     "facts.json::ソーラーエコ大胡ぐりーんふらわー牧場"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -553,7 +610,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "O que a fonte oficial registra sobre fechamento em ソーラーエコ大胡ぐりーんふらわー牧場?"
+    ],
     "amostra": []
    }
   }

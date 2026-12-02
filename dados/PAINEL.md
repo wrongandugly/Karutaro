@@ -1,22 +1,22 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:25:06+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:52:46+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-02)_
-- **Fatos verificados no dataset:** 3084 _(fonte: dados/metricas.json, data: 2026-12-02)_
-  - conta: linhas_no_arquivo_dataset = 3084; confere_com_metricas = sim
-- **Fatos com citação verbatim (%):** 53.2 _(fonte: dados/metricas.json, data: 2026-12-02)_
-  - conta: com_citacao_verbatim = 1640; total_fatos = 3084
+- **Fatos verificados no dataset:** 3185 _(fonte: dados/metricas.json, data: 2026-12-02)_
+  - conta: linhas_no_arquivo_dataset = 3185; confere_com_metricas = sim
+- **Fatos com citação verbatim (%):** 52.3 _(fonte: dados/metricas.json, data: 2026-12-02)_
+  - conta: com_citacao_verbatim = 1666; total_fatos = 3185
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 94.1; nao_diz: 0.0 _(fonte: dados/metricas.json, data: 2026-12-02)_
-  - conta: politica_local = total: 86; com_citacao: 86; fato_estacao = total: 1139; com_citacao: 1139; preco_datado = total: 441; com_citacao: 415; nao_diz = total: 1418; com_citacao: 0
+  - conta: politica_local = total: 83; com_citacao: 83; fato_estacao = total: 1168; com_citacao: 1168; preco_datado = total: 441; com_citacao: 415; nao_diz = total: 1493; com_citacao: 0
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
-- **Participação do NÃO DIZ (%):** 46.0 _(fonte: dados/metricas.json, data: 2026-12-02)_
-  - conta: fatos_nao_diz = 1418; total_fatos = 3084
+- **Participação do NÃO DIZ (%):** 46.9 _(fonte: dados/metricas.json, data: 2026-12-02)_
+  - conta: fatos_nao_diz = 1493; total_fatos = 3185
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 162 _(fonte: dados/metricas.json, data: 2026-12-02)_
   - conta: nomes_distintos = 22; gerador_linhas_ignoradas = 0
@@ -24,8 +24,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 - **Vereditos excluídos por falta de citação:** 2 _(fonte: dados/metricas.json, data: 2026-12-02)_
   - conta: duplicadas_removidas = 16
   - nota: Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado.
-- **Perguntas do benchmark Japan Ground Truth:** 247 _(fonte: dados/benchmark-resumo.json, data: 2026-12-02)_
-  - conta: alvo_total = 300; falta_total = 53; por_categoria = politica_local: geradas: 67; alvo: 120; falta: 53; preco_datado: geradas: 80; alvo: 80; falta: 0; fato_estacao: geradas: 60; alvo: 60; falta: 0; nao_diz: geradas: 40; alvo: 40; falta: 0
+- **Perguntas do benchmark Japan Ground Truth:** 244 _(fonte: dados/benchmark-resumo.json, data: 2026-12-02)_
+  - conta: alvo_total = 300; falta_total = 56; por_categoria = politica_local: geradas: 64; alvo: 120; falta: 56; preco_datado: geradas: 80; alvo: 80; falta: 0; fato_estacao: geradas: 60; alvo: 60; falta: 0; nao_diz: geradas: 40; alvo: 40; falta: 0
   - nota: A falta é declarada, nunca preenchida com pergunta inventada: categoria que o banco não enche fica faltando no resumo.
 - **Perguntas na amostra grátis:** 50 _(fonte: dados/amostra-50.jsonl, data: 2026-12-02)_
 - **Fato verificado mais recente:** 2026-12-02 _(fonte: dados/dataset-v1.jsonl, data: 2026-12-02)_
@@ -60,7 +60,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Memória histórica
 
 - **Retratos datados da memória:** 2 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-02)_
-  - conta: corridas_sem_mudanca = 5; fatos_no_ultimo_retrato = 2947
+  - conta: corridas_sem_mudanca = 6; fatos_no_ultimo_retrato = 2947
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-02)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -82,29 +82,29 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Cobertura de estações
 
-- **Estações lidas a fundo (montadas):** 494 _(fonte: diretorio/resumo.json, data: 2026-12-02)_
-  - conta: registro_total = 1234; cobertura_pct = 40.0; pendentes = 4; mescladas = 15
+- **Estações lidas a fundo (montadas):** 501 _(fonte: diretorio/resumo.json, data: 2026-12-02)_
+  - conta: registro_total = 1234; cobertura_pct = 40.6; pendentes = 4; mescladas = 15
   - nota: Data = leitura mais recente registrada nas ondas do diretório (lido_em).
-- **Estações por província:** 北海道: 128; 埼玉県: 21; 宮城県: 19; 山形県: 24; 岐阜県: 55; 岩手県: 39; 新潟県: 42; 福島県: 37; 秋田県: 5; 群馬県: 32; 茨城県: 10; 長野県: 54; 青森県: 28 _(fonte: diretorio/resumo.json, data: 2026-12-02)_
+- **Estações por província:** 北海道: 128; 埼玉県: 21; 宮城県: 19; 山形県: 24; 岐阜県: 55; 岩手県: 39; 新潟県: 42; 福島県: 37; 秋田県: 12; 群馬県: 32; 茨城県: 10; 長野県: 54; 青森県: 28 _(fonte: diretorio/resumo.json, data: 2026-12-02)_
 
 ## Caça e pilha de difíceis
 
-- **Último turno de caça:** lidas_ok: 4; nao_diz_concluidas: 0; estacionadas: 2 _(fonte: dificeis-resumo.json, data: 2026-12-02)_
-  - conta: em = 2026-12-02T15:29:36+09:00; estacionadas_por_motivo = DIVERGENCIA: 2; refaz = não; turnos_registrados = 8
+- **Último turno de caça:** lidas_ok: 7; nao_diz_concluidas: 1; estacionadas: 2 _(fonte: dificeis-resumo.json, data: 2026-12-02)_
+  - conta: em = 2026-12-02T18:26:05+09:00; estacionadas_por_motivo = DIVERGENCIA: 2; refaz = não; turnos_registrados = 9
 - **Estações estacionadas na pilha (difíceis):** 4 _(fonte: dificeis-resumo.json, data: 2026-12-02)_
   - conta: por_motivo = OUTRO: 2; DIVERGENCIA: 2
   - nota: Estacionada não é perdida: entra na pilha com motivo e espera a passada de refazer (domingo).
 
 ## Laço de lições
 
-- **Leituras do laço de lições:** 52 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Leituras do laço de lições:** 59 _(fonte: licoes/metricas.json, data: 2026-12-02)_
   - conta: desde = 2026-12-01T21:34:46+09:00
   - nota: Contadores do laço desde a instalação (2026-12-01); o histórico anterior da frota não entra nos totais.
-- **Dúvidas escaladas por 100 leituras:** 203.8 _(fonte: licoes/metricas.json, data: 2026-12-02)_
-  - conta: doubts_escalated = 106; reads_done = 52
+- **Dúvidas escaladas por 100 leituras:** 218.6 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+  - conta: doubts_escalated = 129; reads_done = 59
   - nota: Derivada dos TOTAIS do livro, que o laço recalcula dos arquivos-fonte: reads_done = entregas distintas desde `desde`; doubts_escalated = dedos distintos em propostas.json. A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte).
-- **Invalidações do laço:** 14 _(fonte: licoes/metricas.json, data: 2026-12-02)_
-- **Estado das lições:** propostas: 103; promovidas: 0; rejeitadas: 9; seguradas_para_jarbas: 1 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Invalidações do laço:** 15 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Estado das lições:** propostas: 111; promovidas: 0; rejeitadas: 9; seguradas_para_jarbas: 1 _(fonte: licoes/metricas.json, data: 2026-12-02)_
   - nota: Promoção de lição exige gabarito 3/3 sem regressão + canário; promovida = 0 é o portão funcionando, não o laço parado.
 
 ## Cesta da vida
@@ -122,9 +122,9 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 | categoria | fatos | com citação | % |
 |---|---|---|---|
-| politica_local | 86 | 86 | 100.0 |
-| fato_estacao | 1139 | 1139 | 100.0 |
+| politica_local | 83 | 83 | 100.0 |
+| fato_estacao | 1168 | 1168 | 100.0 |
 | preco_datado | 441 | 415 | 94.1 |
-| nao_diz | 1418 | 0 | 0.0 |
+| nao_diz | 1493 | 0 | 0.0 |
 
-Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (53.2%) pra baixo sem ser defeito.
+Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (52.3%) pra baixo sem ser defeito.
