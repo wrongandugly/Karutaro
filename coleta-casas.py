@@ -19,7 +19,16 @@ CREDITO_API = ("このサービスは、国土交通省不動産情報ライブ�
 CITY = "11206"          # 行田市 (Gyoda, Saitama)
 MUNICIPIO = "行田市"
 PRICE_CLASS = "01"      # 不動産取引価格情報のみ
-ANOS = [2023, 2024, 2025]
+
+
+def anos_consulta(hoje=None, n=3):
+    """Os ultimos n anos ATE o ano corrente (B17: derivados do
+    calendario — ano fixo congelava o caderno no passado)."""
+    ano = (hoje or datetime.now(JST)).year
+    return list(range(ano - n + 1, ano + 1))
+
+
+ANOS = anos_consulta()
 CAD = "coleta-casas.json"
 LOG = "coleta-casas.log"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -96,15 +105,15 @@ def main():
                      "http_por_ano": {}},
         "status": "erro",
     }
+    anos = anos_consulta()
+    saida["consulta"]["anos"] = anos
     if not key:
-        saida["motivo"] = "MLIT_API_KEY ausente ou vazia no ambiente"
-        with open(CAD, "w", encoding="utf-8") as f:
-            json.dump(saida, f, ensure_ascii=False, indent=1)
-        log("ERRO: chave ausente — nada coletado")
+        # B17/B18: falha NUNCA sobrescreve o caderno bom
+        log("ERRO: chave ausente — nada coletado; caderno intocado")
         return 1
 
     registros, fatal = [], None
-    for ano in ANOS:
+    for ano in anos:
         http, regs, detalhe = busca_ano(key, ano)
         saida["consulta"]["http_por_ano"][str(ano)] = http
         log("ano %d: http %s, %d registros (%s)" % (ano, http, len(regs), detalhe[:60]))
@@ -112,20 +121,19 @@ def main():
             fatal = ("autenticacao recusada (http %d) — chave errada ou ainda "
                      "nao ativada" % http)
             break
-        if http == 200:
-            registros.extend(regs)
+        if http != 200:
+            # B17: ano falho = corrida falha, caderno INTOCADO
+            # (antes o ano entrava como zero e o resto sobrescrevia)
+            fatal = ("ano %d respondeu http %d — corrida abortada "
+                     "sem tocar no caderno" % (ano, http))
+            break
+        registros.extend(regs)
 
     if fatal:
-        saida["motivo"] = fatal
-        with open(CAD, "w", encoding="utf-8") as f:
-            json.dump(saida, f, ensure_ascii=False, indent=1)
         log("ERRO: " + fatal)
         return 1
     if not registros:
-        saida["motivo"] = "API respondeu mas nenhum registro no periodo"
-        with open(CAD, "w", encoding="utf-8") as f:
-            json.dump(saida, f, ensure_ascii=False, indent=1)
-        log("ERRO: zero registros")
+        log("ERRO: zero registros; caderno intocado")
         return 1
 
     por_tipo, todas, casas = {}, [], []
