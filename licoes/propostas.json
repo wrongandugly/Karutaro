@@ -1457,5 +1457,236 @@
    "criterio": "dog",
    "url": "https://www.morioka-hachimantai.jp/spot/710/"
   }
+ },
+ {
+  "id": "L-11991a",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "A leitura encontrou a expressão \"温泉施設\" e interpretou como presença de onsen com preço, embora a citação não contenha número ou confirmação explícita.",
+  "did": "Interpretou menção genérica de \"温泉施設\" como prova de onsen e atribuiu veredito \"sim\".",
+  "result": "Veredito corrigido para \"nao_diz\" por falta de evidência clara.",
+  "lesson": "Confirme explicitamente a existência de onsen; não baseie o veredito apenas em menções genéricas.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19822"
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "11991af65fdd",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 230",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19822"
+  },
+  "motivo": "lesson afirma veredito/conclusao (padrao: \\bveredito\\b) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-665205",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "A leitura encontrou a expressão \"温泉施設\" e interpretou como presença de onsen, embora a citação não indique número ou confirmação.",
+  "did": "Assumiu que a menção genérica de \"温泉施設\" prova a existência de onsen e respondeu \"sim\".",
+  "result": "Veredito ajustado para \"nao_diz\" por ausência de prova direta.",
+  "lesson": "Exija declaração explícita de onsen; menções genéricas não são suficientes.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19900"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6652056e37ee",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 232",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19900"
+  }
+ },
+ {
+  "id": "L-8884bc",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Camada irmã citou \"営業時間変更のお知らせ\", que trata apenas de horário, não do status de aberto/fechado.",
+  "did": "Usou um aviso de mudança de horário como evidência do fechamento do local.",
+  "result": "Resultado incerto, mantendo \"nao_diz\".",
+  "lesson": "Use apenas fontes que respondam diretamente à pergunta sobre funcionamento; ignore avisos de horário que não tratam do status.",
+  "evidence": {
+   "quote": "営業時間変更のお知らせ",
+   "url": "https://www.anekko.co.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8884bcffc664",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 221",
+   "criterio": "closed",
+   "url": "https://www.anekko.co.jp/"
+  }
+ },
+ {
+  "id": "L-2e6017",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Camada irmã citou a lista de preços \"大人（中学生以上） 700円 子供（小学生） 350円 幼児 無料\" como prova de existência de onsen.",
+  "did": "Assumiu que a presença de preços confirma a existência do onsen.",
+  "result": "Veredito divergente; oficial manteve \"nao_diz\".",
+  "lesson": "Exija declaração explícita de existência; preços isolados não comprovam a presença da instalação.",
+  "evidence": {
+   "quote": "大人（中学生以上） 700円 子供（小学生） 350円 幼児 無料",
+   "url": "https://www.michi-no-eki.jp/stations/views/18949"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2e6017685fb8",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 222",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18949"
+  }
+ },
+ {
+  "id": "L-f82244",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Mesmo tipo de evidência de preço foi usado em outra fonte para afirmar a existência de onsen.",
+  "did": "Interpretou a lista de tarifas como confirmação de onsen.",
+  "result": "Descompasso com o veredito oficial \"nao_diz\".",
+  "lesson": "Não confie apenas em tabelas de preço; procure afirmação explícita da instalação.",
+  "evidence": {
+   "quote": "大人（中学生以上） 700円 子供（小学生） 350円 幼児 無料",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/23_touwa.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f8224484e62c",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 222",
+   "criterio": "onsen",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/23_touwa.html"
+  }
+ },
+ {
+  "id": "L-41944c",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Outra página citou os mesmos valores de tarifa como evidência de onsen.",
+  "did": "Considerou a tabela de preços como prova de existência.",
+  "result": "Veredito oficial permanece \"nao_diz\".",
+  "lesson": "Busque declaração direta de onsen; preços não são prova suficiente.",
+  "evidence": {
+   "quote": "大人（中学生以上） 700円 子供（小学生） 350円 幼児 無料",
+   "url": "https://iwatetabi.jp/spots/5906/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "41944ccb9b03",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 222",
+   "criterio": "onsen",
+   "url": "https://iwatetabi.jp/spots/5906/"
+  }
+ },
+ {
+  "id": "L-fdd030",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Citação \"一関温泉郷へのアクセスも最適です。\" indica apenas acesso à região de onsen, não presença no local.",
+  "did": "Interpretou a menção de acesso como presença de onsen no ponto de interesse.",
+  "result": "Veredito incorreto, mantido como \"nao_diz\".",
+  "lesson": "Distinga entre proximidade e presença; aceite apenas evidências que afirmem a instalação no local.",
+  "evidence": {
+   "quote": "一関温泉郷へのアクセスも最適です。",
+   "url": "https://www.ichitabi.jp/spot/data.php?p=12"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "fdd030d1afdb",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 223",
+   "criterio": "onsen",
+   "url": "https://www.ichitabi.jp/spot/data.php?p=12"
+  }
+ },
+ {
+  "id": "L-a6616f",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Mesmo texto de acesso à região de onsen foi usado para afirmar presença no local.",
+  "did": "Assumiu que a frase indica onsen no ponto de parada.",
+  "result": "Resultado divergente; oficial \"nao_diz\".",
+  "lesson": "Exija confirmação explícita da existência da instalação; menções de acesso não são suficientes.",
+  "evidence": {
+   "quote": "一関温泉郷へのアクセスも最適です。",
+   "url": "https://www.michi-no-eki.jp/stations/views/18950"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a6616fb36eb1",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 223",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18950"
+  }
+ },
+ {
+  "id": "L-b35d19",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Texto de acesso à região de onsen foi novamente usado como evidência de onsen no local.",
+  "did": "Interpretou a frase como prova de onsen.",
+  "result": "Mantido \"nao_diz\" pelo oficial.",
+  "lesson": "Só aceite fontes que declarem explicitamente a presença da instalação; proximidade não equivale a existência.",
+  "evidence": {
+   "quote": "一関温泉郷へのアクセスも最適です。",
+   "url": "https://iwatetabi.jp/spots/4017/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b35d19f9ec43",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 223",
+   "criterio": "onsen",
+   "url": "https://iwatetabi.jp/spots/4017/"
+  }
+ },
+ {
+  "id": "L-12946c",
+  "created_run": "46782816641",
+  "created_at": "2026-12-02T10:34:35+09:00",
+  "situation": "Citação promocional \"道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。\" foi usada para afirmar disponibilidade de carro‑sleep.",
+  "did": "Baseou o veredito em texto de marketing sem checar regulamentação oficial ou sinalização clara.",
+  "result": "Possível veredito \"sim\" sem confirmação oficial, gerando dúvida.",
+  "lesson": "Verifique fontes oficiais ou sinalização explícita sobre permissões de carro‑sleep; não confie apenas em descrições promocionais.",
+  "evidence": {
+   "quote": "道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。",
+   "url": "https://www.vill.kunohe.iwate.jp/docs/206.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "12946cc5734a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 224",
+   "criterio": "car_sleep",
+   "url": "https://www.vill.kunohe.iwate.jp/docs/206.html"
+  }
  }
 ]
