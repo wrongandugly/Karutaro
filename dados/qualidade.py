@@ -609,6 +609,93 @@ def montar(raiz):
                  "— contado e listado em genealogia.json com "
                  "o motivo, nunca ligado por chute.")
 
+    # ----- memória histórica (robô de memória)
+    mem_i = _ler_json(
+        raiz / "dados" / "memoria" / "indice-retratos.json")
+    mem_e = _ler_json(
+        raiz / "dados" / "memoria" / "eventos.json")
+    if mem_i is None and mem_e is None:
+        for chave, rotulo in (
+                ("memoria_retratos",
+                 "Retratos datados da memória"),
+                ("memoria_profundidade",
+                 "Profundidade da memória (retrato mais "
+                 "antigo)"),
+                ("memoria_eventos",
+                 "Eventos de mudança registrados")):
+            metricas[chave] = _nao_diz(
+                rotulo,
+                "dados/memoria/indice-retratos.json + "
+                "dados/memoria/eventos.json",
+                "arquivos do robô de memória não encontrados "
+                "no repo — a memória histórica ainda não "
+                "rodou neste retrato do banco")
+    else:
+        fonte_i = "dados/memoria/indice-retratos.json"
+        fonte_e = "dados/memoria/eventos.json"
+        if mem_i is not None:
+            data_i = _data_de(mem_i.get("gerado_em"))
+            metricas["memoria_retratos"] = _metrica(
+                "Retratos datados da memória",
+                mem_i.get("total_retratos"), fonte_i, data_i,
+                base={"corridas_sem_mudanca":
+                          len(mem_i.get("sem_mudanca") or []),
+                      "fatos_no_ultimo_retrato": (
+                          (mem_i.get("retratos") or [{}])[-1]
+                          .get("n_fatos"))},
+                nota="Retrato = estado do dataset congelado "
+                     "com data; dedupe por hash — estado "
+                     "idêntico não gera cópia nova, a "
+                     "corrida fica em sem_mudanca. É a base "
+                     "da consulta temporal do robô de "
+                     "memória (dados/memoria.py).")
+            metricas["memoria_profundidade"] = _metrica(
+                "Profundidade da memória (retrato mais "
+                "antigo)",
+                mem_i.get("profundidade"), fonte_i, data_i,
+                nota="Antes desta data, 'como era' é SEM "
+                     "REGISTRO — a memória nunca reconstrói "
+                     "passado por palpite. (As séries de "
+                     "preço têm profundidade própria, maior: "
+                     "a semanal começa com a coleta e o IPC "
+                     "mensal do e-Stat está gravado em "
+                     "indice-estat.json.)")
+        else:
+            for chave, rotulo in (
+                    ("memoria_retratos",
+                     "Retratos datados da memória"),
+                    ("memoria_profundidade",
+                     "Profundidade da memória (retrato mais "
+                     "antigo)")):
+                metricas[chave] = _nao_diz(
+                    rotulo, fonte_i,
+                    "manifesto de retratos "
+                    "(indice-retratos.json) não encontrado, "
+                    "embora eventos.json exista — memória "
+                    "parcial, declarada")
+        if mem_e is not None:
+            metricas["memoria_eventos"] = _metrica(
+                "Eventos de mudança registrados",
+                mem_e.get("total_eventos"), fonte_e,
+                _data_de(mem_e.get("gerado_em")),
+                base={"fontes": {
+                    f.get("arquivo"): f.get("status")
+                    for f in mem_e.get("fontes") or []}},
+                nota="Evento só nasce de fonte gravada: "
+                     "flip de veredito do vigia "
+                     "(changes.json, com antes→depois) e "
+                     "página detectada alterada pelo robô "
+                     "de validade. Fonte ausente (hoje: o "
+                     "log de REVISAO, que não existe em "
+                     "arquivo) entra declarada — nunca "
+                     "inventada.")
+        else:
+            metricas["memoria_eventos"] = _nao_diz(
+                "Eventos de mudança registrados", fonte_e,
+                "eventos.json não encontrado, embora o "
+                "manifesto de retratos exista — memória "
+                "parcial, declarada")
+
     painel = {
         "painel": "qualidade",
         "gerado_em": datetime.now(JST).isoformat(timespec="seconds"),
@@ -700,6 +787,9 @@ SECOES = (
         "genealogia_cobertura_cadeia",
         "genealogia_urls_indexadas",
         "genealogia_fatos_sem_ligacao")),
+    ("Memória histórica", (
+        "memoria_retratos", "memoria_profundidade",
+        "memoria_eventos")),
     ("Cobertura de estações", (
         "estacoes_cobertura", "estacoes_por_provincia")),
     ("Caça e pilha de difíceis", (
