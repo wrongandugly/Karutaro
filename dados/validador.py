@@ -9,7 +9,10 @@ Falha a corrida (exit 1) se:
   - linha de politica_local/fato_estacao do dataset estiver sem
     citação verbatim;
   - qualquer pergunta do benchmark estiver sem citação E sem
-    procedência completa (fonte + data de verificação). Perguntas
+    procedência completa (fonte + data de verificação), ou sem
+    o campo url, ou com url vazia fora de preco_datado (B42a:
+    url vazia só é admitida em preco_datado de estatística
+    oficial, cuja fonte nomeada é a procedência). Perguntas
     nao_diz não têm citação por definição — a procedência é a
     fonte conferida + a data; preco_datado de estatística oficial
     idem (fonte nomeada + data + período na pergunta);
@@ -38,7 +41,7 @@ from dados.nomes import lugar_do_fato, nome_lixo
 CAMPOS_DATASET = ("fato", "categoria", "citacao", "fonte", "url",
                   "data_verificacao")
 CAMPOS_PERGUNTA = ("pergunta", "resposta_referencia", "citacao",
-                   "fonte", "data_verificacao", "categoria",
+                   "fonte", "url", "data_verificacao", "categoria",
                    "dificuldade")
 CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado",
               "nao_diz")
@@ -119,6 +122,14 @@ def validar_benchmark(perguntas):
         if q.get("dificuldade") not in DIFICULDADES:
             erros.append(f"benchmark linha {i}: dificuldade fora "
                          f"do vocabulário: {q.get('dificuldade')!r}")
+        # B42a: url é procedência obrigatória em toda categoria,
+        # EXCETO preco_datado de estatística oficial, cuja
+        # procedência é a fonte nomeada + data (por desenho).
+        if (q.get("categoria") != "preco_datado"
+                and not str(q.get("url", "")).strip()):
+            erros.append(f"benchmark linha {i}: sem url de "
+                         "procedência (url vazia só é admitida "
+                         "em preco_datado)")
         tem_citacao = bool(str(q.get("citacao", "")).strip())
         tem_procedencia = (bool(str(q.get("fonte", "")).strip())
                            and bool(str(
