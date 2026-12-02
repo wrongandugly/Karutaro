@@ -30,6 +30,17 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    `metricas.json`), o gerador filtra de novo (defesa em
    profundidade) e o validador derruba a corrida se algum nome-lixo
    escapar. Lição de 2026-12-02, registrada em `ARMADILHAS.md` nº 10.
+5. **qualidade.py** — o painel: agrega as medidas de qualidade que
+   a frota já produz espalhadas (métricas do dataset, resumo do
+   benchmark, cobertura do diretório, turnos/pilha dos difíceis,
+   livro do laço de lições, cesta da vida, estados da análise) em
+   `painel-qualidade.json` + `PAINEL.md`. Cada métrica carrega
+   `{valor, fonte_arquivo, data}` e a conta aberta; métrica sem
+   base nos arquivos entra como NÃO DIZ da métrica — nunca
+   estimada. Sem nota única de vaidade. O portão
+   `validar_painel` (também chamado pelo validador) derruba a
+   corrida se alguma métrica sair sem procedência. Painel
+   INTERNO: a publicação vem com a vitrine (leaderboard).
 
 ## Regras que não se quebram
 
@@ -49,11 +60,12 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
 ## Como roda
 
 Automático: qualquer push em `dados/**` dispara
-`.github/workflows/dados.yml` (empacotador → gerador → validador →
-testes → grava as saídas via salva.py).
+`.github/workflows/dados.yml` (testes → empacotador → gerador →
+validador → painel de qualidade → grava as saídas via salva.py).
 
 Manual: `python3 -m dados.empacotador && python3 -m dados.gerador
-&& python3 -m dados.validador` e `python3 -m dados.teste_dados`.
+&& python3 -m dados.validador && python3 -m dados.qualidade` e
+`python3 -m dados.teste_dados && python3 -m dados.teste_qualidade`.
 
 Peças seguintes (ainda NÃO aprovadas/construídas): leaderboard
 público (a vitrine de avaliação, equivalente ao SEAL da Scale) e a
