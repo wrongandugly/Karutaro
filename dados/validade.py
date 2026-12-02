@@ -72,6 +72,8 @@ passo de ativação, depois do prazo das estações (2026-12-04).
 
 Determinístico; busca de página é fetch comum (urllib), zero
 olho/IA. Rodar: python3 -m dados.validade (da raiz do repo).
+Roda no workflow dados.yml a cada push do braço e na agenda
+semanal de segunda 09:00 JST.
 """
 
 import hashlib
