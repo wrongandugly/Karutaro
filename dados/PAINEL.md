@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T11:43:04+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T11:52:49+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -48,14 +48,14 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Laço de lições
 
-- **Leituras do laço de lições:** 103 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Leituras do laço de lições:** 109 _(fonte: licoes/metricas.json, data: 2026-12-02)_
   - conta: desde = 2026-12-01T21:34:46+09:00
   - nota: Contadores do laço desde a instalação (2026-12-01); o histórico anterior da frota não entra nos totais.
-- **Dúvidas escaladas por 100 leituras:** 106.8 _(fonte: licoes/metricas.json, data: 2026-12-02)_
-  - conta: doubts_escalated = 110; reads_done = 103
+- **Dúvidas escaladas por 100 leituras:** 110.1 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+  - conta: doubts_escalated = 120; reads_done = 109
   - nota: Derivada dos TOTAIS do livro (recalculados do arquivo). A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte).
-- **Invalidações do laço:** 0 _(fonte: licoes/metricas.json, data: 2026-12-02)_
-- **Estado das lições:** propostas: 80; promovidas: 0; rejeitadas: 9; seguradas_para_jarbas: 1 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Invalidações do laço:** 8 _(fonte: licoes/metricas.json, data: 2026-12-02)_
+- **Estado das lições:** propostas: 89; promovidas: 0; rejeitadas: 9; seguradas_para_jarbas: 1 _(fonte: licoes/metricas.json, data: 2026-12-02)_
   - nota: Promoção de lição exige gabarito 3/3 sem regressão + canário; promovida = 0 é o portão funcionando, não o laço parado.
 
 ## Cesta da vida
