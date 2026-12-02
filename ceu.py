@@ -66,6 +66,19 @@ def _hora_firms(r):
         return None
 
 
+def _alarme_fonte_vazia(fonte):
+    """B34: fonte com 0 linhas de dados ganha ALARME nomeado no log
+    (o SNPP voltava so o cabecalho em TODA corrida, sem ninguem ver)."""
+    linha = ("[ceu ALARME] FIRMS %s: 0 linhas de dados nesta corrida "
+             "— download morto ou fonte vazia" % fonte)
+    print(linha, flush=True)
+    try:
+        with open("ceu.log", "a", encoding="utf-8") as f:
+            f.write(linha + "\n")
+    except Exception:
+        pass
+
+
 def fogos(key):
     """NASA FIRMS: le SNPP, NOAA20 e MODIS; usa a fonte com MAIS dados (arquivo parcial nao engana)."""
     tentativas = []
@@ -76,6 +89,8 @@ def fogos(key):
             continue
         if r:
             tentativas.append((fonte, r))
+        else:
+            _alarme_fonte_vazia(fonte)
     if not tentativas:
         raise ValueError("FIRMS nao respondeu em nenhuma fonte")
     fonte_usada, rows = max(tentativas, key=lambda t: len(t[1]))
@@ -111,14 +126,17 @@ def avioes():
     try:
         d = json.loads(get("https://opensky-network.org/api/states/all", timeout=90).decode())
         st = d.get("states") or []
-        out["mundo"] = sum(1 for s in st if s[8] is False)
-        out["pontos"] = [[round(s[6], 2), round(s[5], 2),
-                          int(s[10]) if s[10] is not None else 0,
-                          int(round(s[9] * 3.6)) if s[9] is not None else 0,
-                          int(round(s[13])) if s[13] is not None else (int(round(s[7])) if s[7] is not None else 0),
-                          (s[1] or "").strip(), s[2] or "",
-                          round(s[11], 1) if s[11] is not None else 0] for s in st
-                         if s[8] is False and s[5] is not None and s[6] is not None][:6000]
+        pts = [[round(s[6], 2), round(s[5], 2),
+                int(s[10]) if s[10] is not None else 0,
+                int(round(s[9] * 3.6)) if s[9] is not None else 0,
+                int(round(s[13])) if s[13] is not None else (int(round(s[7])) if s[7] is not None else 0),
+                (s[1] or "").strip(), s[2] or "",
+                round(s[11], 1) if s[11] is not None else 0] for s in st
+               if s[8] is False and s[5] is not None and s[6] is not None][:6000]
+        out["pontos"] = pts
+        # B34: o contador conta DEPOIS do corte [:6000] — o numero
+        # que a sala mostra e o numero de pontos que o mapa tem.
+        out["mundo"] = len(pts)
     except Exception as e:
         out["nota_mundo"] = type(e).__name__
     try:
@@ -196,6 +214,41 @@ def main():
               "avioes": (data.get("avioes") or {}).pop("pontos", []),
               "sismo": (data.get("sismo") or {}).pop("pontos", []),
               "iss": data.get("iss")}
+    # B18: TODAS as fontes mortas = corrida falha (exit != 0) e os
+    # pontos bons gravados ficam INTOCADOS — nada de carimbo novo
+    # sobre dado vazio.
+    alguma_fonte = ((data.get("fogos") or {}).get("mundo") is not None
+                    or (data.get("avioes") or {}).get("mundo") is not None
+                    or "n" in (data.get("sismo") or {})
+                    or "lat" in (data.get("iss") or {}))
+    total_pontos = (len(pontos["fogos"]) + len(pontos["avioes"])
+                    + len(pontos["sismo"]))
+    if not alguma_fonte:
+        linha = ("[ceu %s] ALARME: todas as fontes falharam — "
+                 "ceu-pontos.json preservado, corrida = FALHA"
+                 % agora.strftime("%Y-%m-%dT%H:%M"))
+        with open("ceu.log", "a", encoding="utf-8") as f:
+            f.write(linha + "\n")
+        print(linha)
+        return 1
+    if total_pontos == 0 and os.path.exists("ceu-pontos.json"):
+        try:
+            with open("ceu-pontos.json", encoding="utf-8") as f:
+                antigo = json.load(f)
+            total_antigo = sum(len(antigo.get(k) or [])
+                               for k in ("fogos", "avioes", "sismo"))
+        except Exception:
+            total_antigo = 0
+        if total_antigo > 0:
+            linha = ("[ceu %s] ALARME: coleta nova com 0 pontos — "
+                     "pontos gravados (%d) preservados"
+                     % (agora.strftime("%Y-%m-%dT%H:%M"), total_antigo))
+            with open("ceu.log", "a", encoding="utf-8") as f:
+                f.write(linha + "\n")
+            print(linha)
+            with open("ceu-agora.json", "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=1)
+            return 1
     with open("ceu-pontos.json", "w", encoding="utf-8") as f:
         json.dump(pontos, f, ensure_ascii=False, separators=(",", ":"))
     with open("ceu-agora.json", "w", encoding="utf-8") as f:
