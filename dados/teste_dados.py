@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Testes offline do braço de dados (empacotador/gerador/validador).
+Rede nunca; olho nunca. Banco sintético mínimo que replica os
+formatos REAIS do repo (facts.json, ondas do diretório, preços
+oficiais), incluindo os casos de honestidade: veredito sem citação
+é excluído e contado; NÃO DIZ entra sem citação mas com
+procedência; categoria que o banco não enche gera falta declarada.
+Rodar: python3 -m dados.teste_dados (da raiz do repo).
+"""
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from dados import empacotador, gerador, validador  # noqa: E402
+
+FALHAS = []
+
+
+def ok(cond, nome):
+    print(("PASS " if cond else "FAIL ") + nome)
+    if not cond:
+        FALHAS.append(nome)
+
+
+def banco_sintetico(raiz):
+    (raiz / "diretorio").mkdir(parents=True)
+    facts = [{
+        "name": "温泉テストの湯", "url": "https://example.jp/onsen/",
+        "read_at": "2026-12-01T10:00:00+09:00", "layer": "oficial",
+        "answers": [
+            {"criterion": "tattoo", "verdict": "sim",
+             "quote": "タトゥーのある方も入浴できます"},
+            {"criterion": "crianca", "verdict": "nao_diz",
+             "quote": ""},
+            {"criterion": "dog", "verdict": "sim", "quote": ""},
+            {"criterion": "onsen", "verdict": "nao",
+             "quote": "温泉ではありません"},
+        ],
+    }]
+    (raiz / "facts.json").write_text(
+        json.dumps(facts, ensure_ascii=False), encoding="utf-8")
+    onda = {"gerado_em": "2026-12-01", "stations": [{
+        "name": "てすと", "muni": "テスト市",
+        "source": "https://example.jp/eki/",
+        "lido_em": "2026-12-01", "formato": "roteiro-4c",
+        "pet": {"verdict": "sim", "quote": "ドッグランがあります"},
+        "shachuhaku": "nao_diz",
+        "fechamento": {"verdict": "nao", "quote": "閉館しました"},
+        "banho": {"tem": True, "tipo": "onsen", "preco": None},
+        "especialidade": None, "cenario": None, "hours": None,
+        "quotes": {"banho": "温泉があります", "car_sleep": ""},
+    }]}
+    (raiz / "diretorio" / "wave-teste.json").write_text(
+        json.dumps(onda, ensure_ascii=False), encoding="utf-8")
+    varejo = [{
+        "mes": "2026年10月", "area": "テスト市",
+        "coletado_em": "2026-11-30 10:00 JST",
+        "fonte": "総務省統計局 小売物価統計調査 via e-Stat API",
+        "credito": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用しています",
+        "tabela": "0000000000",
+        "precos": [{"item": "ガソリン", "preco_yen": 170.0,
+                    "unidade": "1L"}],
+        "cidades": {"別市": {"ガソリン": 180.0}},
+    }]
+    (raiz / "precos-varejo.json").write_text(
+        json.dumps(varejo, ensure_ascii=False), encoding="utf-8")
+    vida = [{
+        "coletado_em": "2026-11-29 10:00 JST",
+        "arroz": {"preco_5kg": 3000, "semana": "2026-11-16/2026-11-22",
+                  "fonte": "農林水産省 KSP-POS"},
+        "combustivel_saitama": {"gasolina_l": 165.0,
+                                "levantamento": "2026-11-24",
+                                "fonte": "資源エネルギー庁"},
+    }]
+    (raiz / "indice-vida.json").write_text(
+        json.dumps(vida, ensure_ascii=False), encoding="utf-8")
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        raiz = Path(tmp)
+        banco_sintetico(raiz)
+        linhas, stats = empacotador.montar(raiz)
+        cats = {}
+        for l in linhas:
+            cats.setdefault(l["categoria"], []).append(l)
+        ok(any("tatuagem" in l["fato"] and l["citacao"]
+               for l in cats.get("politica_local", [])),
+           "política com citação entra (tatuagem sim)")
+        ok(any("cachorro (pet)" in l["fato"]
+               for l in cats.get("politica_local", [])),
+           "pet da onda entra como política")
+        ok(len(cats.get("nao_diz", [])) == 2,
+           "NÃO DIZ entra sem citação (crianças + pernoite)")
+        ok(stats["excluidos_sem_citacao"] == 1,
+           "veredito sem citação é excluído e contado (dog sim)")
+        ok(len(cats.get("preco_datado", [])) == 4,
+           "preços datados: varejo área + cidade + arroz + gasolina")
+        ok(all(l["citacao"] for l in cats["preco_datado"]
+               if "e-Stat" in l["fonte"]),
+           "preço e-Stat carrega a linha de crédito oficial")
+        ok(any("outubro de 2026" in l["fato"]
+               for l in cats["preco_datado"]),
+           "período do preço vira mês por extenso no fato")
+        mets = empacotador.metricas_de(linhas, stats)
+        ok(mets["total_fatos"] == len(linhas)
+           and mets["nao_diz"]["total"] == 2,
+           "métricas batem com as linhas")
+        ok(validador.validar_dataset(linhas) == [],
+           "validador aceita o dataset sintético")
+
+        perguntas, resumo = gerador.gerar(linhas)
+        ok(resumo["por_categoria"]["politica_local"]["falta"] > 0,
+           "categoria que o banco não enche declara a falta")
+        ok(any(q["categoria"] == "nao_diz"
+               and "não diz" in q["resposta_referencia"]
+               for q in perguntas),
+           "pergunta NÃO DIZ tem a não-resposta como referência")
+        ok(all(q["citacao"] for q in perguntas
+               if q["categoria"] == "politica_local"),
+           "pergunta de política sempre com citação")
+        ok(validador.validar_benchmark(perguntas) == [],
+           "validador aceita o benchmark sintético")
+        amostra = gerador.amostra_de(perguntas)
+        ok(0 < len(amostra) <= 50, "amostra respeita o teto de 50")
+
+        ruim = [dict(perguntas[0], citacao="", fonte="")]
+        ok(validador.validar_benchmark(ruim) != [],
+           "validador barra pergunta sem citação e sem procedência")
+        ruim2 = [dict(linhas[0])]
+        del ruim2[0]["fonte"]
+        ok(validador.validar_dataset(ruim2) != [],
+           "validador barra linha do dataset sem campo obrigatório")
+
+    print()
+    if FALHAS:
+        print(f"{len(FALHAS)} FALHA(S): {FALHAS}")
+        return 1
+    print("TODOS OS TESTES DO BRAÇO DE DADOS PASSARAM")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
