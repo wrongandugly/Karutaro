@@ -25,9 +25,11 @@ Ordem do rodízio: Groq → Gemini → OpenRouter → Cloudflare.
 Provedor sem chave simplesmente não entra. Modelo que responde
 404/indisponível sai da cadeia pelo resto da corrida; qualquer
 erro faz cair pro próximo modelo/provedor. DISJUNTOR (o padrão
-da frota): 2 falhas seguidas do mesmo provedor tiram o
-provedor do rodízio pelo resto da corrida — ninguém paga o
-mesmo timeout em toda foto. Quem responde devolve
+da frota, com volta): 2 falhas seguidas põem o provedor pra
+descansar por 10 chamadas — ninguém paga o mesmo timeout em
+toda foto, mas cota que reabre devolve o provedor ao rodízio;
+e o rodízio nunca fica vazio enquanto houver chave. Quem
+responde devolve
 o TEXTO cru + provedor + modelo — o parse/validação do JSON é
 do chamador (visao.parse_resposta_olho), pra ser testável sem
 rede.
@@ -45,9 +47,16 @@ TIMEOUT = 60
 
 # Disjuntor por provedor (o padrão da frota: o disjuntor da
 # visão do hunter desliga a lente que falha em vez de pagar o
-# timeout em toda foto): 2 falhas seguidas do mesmo provedor
-# tiram o provedor do rodízio pelo resto da corrida.
+# timeout em toda foto): FALHAS_PROVEDOR_MAX falhas seguidas
+# põem o provedor pra DESCANSAR por DESCANSO_CHAMADAS chamadas
+# — descanso, não morte: cota gratuita que fecha por minutos
+# reabre, e o provedor volta pra uma tentativa. E o rodízio
+# NUNCA fica vazio enquanto houver chave: se todos estiverem
+# descansando, o descanso é ignorado e todos tentam (a 1ª
+# corrida dupla, 2026-12-02, mostrou o porquê: disjuntor sem
+# volta derrubou os 4 provedores e cegou a varredura inteira).
 FALHAS_PROVEDOR_MAX = 2
+DESCANSO_CHAMADAS = 10
 
 GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS",
@@ -76,7 +85,8 @@ CF_MODELS = [m.strip() for m in os.environ.get(
 
 _mortos = set()   # (provedor, modelo) mortos nesta corrida
 _falhas = {}      # provedor -> falhas seguidas (disjuntor)
-_fora = set()     # provedores fora do rodízio nesta corrida
+_descanso = {}    # provedor -> descansando até a chamada nº X
+_contador = {"n": 0}   # chamadas de olho desta corrida
 
 
 def _post(url, payload, headers):
@@ -174,18 +184,23 @@ _PROVEDORES = [
 
 def provedores_ativos():
     """[(nome, [modelos])] com chave presente no ambiente —
-    provedor sem chave não entra no rodízio, em silêncio."""
-    out = []
+    provedor sem chave não entra no rodízio, em silêncio.
+    Provedor descansando (disjuntor) fica de fora, A MENOS que
+    todos estejam descansando: aí o descanso é ignorado e o
+    rodízio nunca fica vazio enquanto houver chave."""
+    com_chave = []
     for nome, env, modelos, _fn in _PROVEDORES:
-        if nome in _fora or not os.environ.get(env):
+        if not os.environ.get(env):
             continue
         if nome == "cloudflare" and not os.environ.get(
                 "CLOUDFLARE_ACCOUNT_ID"):
             continue
         vivos = [m for m in modelos if (nome, m) not in _mortos]
         if vivos:
-            out.append((nome, vivos))
-    return out
+            com_chave.append((nome, vivos))
+    acordados = [(n, m) for n, m in com_chave
+                 if _descanso.get(n, 0) <= _contador["n"]]
+    return acordados or com_chave
 
 
 def olhar(img_bytes, mime, prompt):
@@ -194,6 +209,7 @@ def olhar(img_bytes, mime, prompt):
     se nenhum provedor/modelo responder."""
     b64 = base64.b64encode(img_bytes).decode()
     fnmap = {nome: fn for nome, _e, _m, fn in _PROVEDORES}
+    _contador["n"] += 1
     ultimo = None
     for nome, modelos in provedores_ativos():
         for modelo in modelos:
@@ -207,7 +223,9 @@ def olhar(img_bytes, mime, prompt):
                 ultimo = e
                 _falhas[nome] = _falhas.get(nome, 0) + 1
                 if _falhas[nome] >= FALHAS_PROVEDOR_MAX:
-                    _fora.add(nome)
+                    _descanso[nome] = (_contador["n"]
+                                       + DESCANSO_CHAMADAS)
+                    _falhas[nome] = 0
                     break
     if ultimo is not None:
         raise ultimo
