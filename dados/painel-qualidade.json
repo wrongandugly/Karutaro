@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T18:22:32+09:00",
+ "gerado_em": "2026-12-02T18:22:59+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -383,7 +383,7 @@
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-02",
    "base": {
-    "corridas_sem_mudanca": 2,
+    "corridas_sem_mudanca": 3,
     "fatos_no_ultimo_retrato": 2947
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
@@ -408,6 +408,30 @@
     }
    },
    "nota": "Evento só nasce de fonte gravada: flip de veredito do vigia (changes.json, com antes→depois) e página detectada alterada pelo robô de validade. Fonte ausente (hoje: o log de REVISAO, que não existe em arquivo) entra declarada — nunca inventada."
+  },
+  "grafo_nos": {
+   "rotulo": "Nós no AGAINDEX Knowledge Graph",
+   "valor": null,
+   "nao_diz": true,
+   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "fonte_arquivo": "dados/grafo.json",
+   "data": null
+  },
+  "grafo_arestas": {
+   "rotulo": "Arestas no AGAINDEX Knowledge Graph",
+   "valor": null,
+   "nao_diz": true,
+   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "fonte_arquivo": "dados/grafo.json",
+   "data": null
+  },
+  "grafo_fatos_pct": {
+   "rotulo": "Fatos do dataset presentes no grafo (%)",
+   "valor": null,
+   "nao_diz": true,
+   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "fonte_arquivo": "dados/grafo.json",
+   "data": null
   }
  }
 }
