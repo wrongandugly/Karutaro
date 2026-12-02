@@ -531,6 +531,84 @@ def montar(raiz):
                 "a varredura não encontrou nenhum fato com data "
                 "de verificação utilizável")
 
+    # ----- genealogia dos dados (robô de genealogia)
+    gen = _ler_json(raiz / "dados" / "genealogia.json")
+    if gen is None:
+        for chave, rotulo in (
+                ("genealogia_cobertura_cadeia",
+                 "Fatos com cadeia de procedência completa (%)"),
+                ("genealogia_urls_indexadas",
+                 "URLs-fonte indexadas na genealogia"),
+                ("genealogia_fatos_sem_ligacao",
+                 "Fatos sem ligação na genealogia")):
+            metricas[chave] = _nao_diz(
+                rotulo, "dados/genealogia.json",
+                "índice do robô de genealogia não encontrado "
+                "no repo — a genealogia ainda não rodou neste "
+                "retrato do banco")
+    else:
+        fonte_g = "dados/genealogia.json"
+        data_g = _data_de(gen.get("gerado_em"))
+        cob_g = gen.get("cobertura") or {}
+
+        def _metrica_g(chave, rotulo, campo, **extra):
+            valor = cob_g.get(campo)
+            if valor is None:
+                return _nao_diz(
+                    rotulo, fonte_g,
+                    "genealogia.json presente, mas sem o campo "
+                    f"'cobertura.{campo}' — índice de formato "
+                    "inesperado")
+            return _metrica(rotulo, valor, fonte_g, data_g,
+                            **extra)
+
+        metricas["genealogia_cobertura_cadeia"] = _metrica_g(
+            "genealogia_cobertura_cadeia",
+            "Fatos com cadeia de procedência completa (%)",
+            "cobertura_cadeia_pct",
+            base={"fatos_com_cadeia":
+                      cob_g.get("fatos_com_cadeia_completa"),
+                  "total_fatos": cob_g.get("total_fatos"),
+                  "fatos_sem_ligacao":
+                      cob_g.get("fatos_sem_ligacao")},
+            nota="Cadeia completa = a origem do fato foi "
+                 "identificada por CAMPO GRAVADO (ficha de "
+                 "origem por url + nome, ou arquivo-fonte da "
+                 "estatística oficial pela linha reconstruída) "
+                 "— nunca por nome parecido. É o índice reverso "
+                 "do robô de genealogia (dados/genealogia.py): "
+                 "dada uma página-fonte, ele lista os fatos, "
+                 "as fichas e as avaliações que dependem dela.")
+        metricas["genealogia_urls_indexadas"] = _metrica_g(
+            "genealogia_urls_indexadas",
+            "URLs-fonte indexadas na genealogia",
+            "urls_indexadas",
+            base={"fichas_indexadas":
+                      cob_g.get("fichas_indexadas"),
+                  "fichas_lidas_sem_fato_no_dataset":
+                      cob_g.get(
+                          "fichas_lidas_sem_fato_no_dataset"),
+                  "perguntas_benchmark_ligadas": (
+                      cob_g.get("perguntas_benchmark")
+                      or {}).get("ligadas"),
+                  "perguntas_amostra_ligadas": (
+                      cob_g.get("perguntas_amostra")
+                      or {}).get("ligadas")},
+            nota="URLs distintas que carregam pelo menos um "
+                 "fato do dataset. Pergunta liga no fato pelo "
+                 "par (resposta_referencia, url) que o gerador "
+                 "grava — igualdade de campo, não semelhança.")
+        metricas["genealogia_fatos_sem_ligacao"] = _metrica_g(
+            "genealogia_fatos_sem_ligacao",
+            "Fatos sem ligação na genealogia",
+            "fatos_sem_ligacao",
+            base={"por_motivo":
+                      cob_g.get("sem_ligacao_por_motivo")},
+            nota="Sem ligação NÃO é erro escondido: é o fato "
+                 "cuja origem não se prova por campo gravado "
+                 "— contado e listado em genealogia.json com "
+                 "o motivo, nunca ligado por chute.")
+
     painel = {
         "painel": "qualidade",
         "gerado_em": datetime.now(JST).isoformat(timespec="seconds"),
@@ -618,6 +696,10 @@ SECOES = (
     ("Validade dos dados", (
         "validade_dentro_pct", "validade_vencidos",
         "validade_fila_revisita", "validade_fato_mais_antigo")),
+    ("Genealogia dos dados", (
+        "genealogia_cobertura_cadeia",
+        "genealogia_urls_indexadas",
+        "genealogia_fatos_sem_ligacao")),
     ("Cobertura de estações", (
         "estacoes_cobertura", "estacoes_por_provincia")),
     ("Caça e pilha de difíceis", (
