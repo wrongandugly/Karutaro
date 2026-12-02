@@ -197,6 +197,11 @@ try:
 except Exception:  # sem o modulo, sem estacionar: a cacada segue
     dificeis = None  # no modo de sempre (a pilha e aditiva, nunca vital)
 
+try:
+    from dados.nomes import nome_lixo as _nome_lixo
+except Exception:  # sem a guarda, os nomes passam como sempre
+    _nome_lixo = None  # B5: a guarda e aditiva, nunca vital
+
 # Prefetch (pacote velocidade A, item 4b): enquanto o olho le a
 # estacao N, uma thread busca a pagina inicial da estacao N+1 e
 # guarda o HTML em memoria. Falha aqui nunca quebra a cacada —
@@ -517,6 +522,67 @@ def norm(s):
 def tokens_of(text):
     parts = re.split(r"[\s　,、/・]+", norm(text))
     return [p for p in parts if len(p) >= 2]
+
+
+# ---------------- B5: guarda de nome-lixo nos places ----------------
+# Auditoria 2026-12-02 (B5): os nomes de places nasciam da extracao
+# do olho/titulo SEM filtro — 58/846 places dos results-*.json
+# casavam com a guarda dados.nomes.nome_lixo (ex.: name="nao_diz",
+# titulo do Tabelog/Instagram + URL como nome). A guarda passa a
+# valer NA GRAVACAO: nome-lixo e QUARENTENADO (contado + listado
+# em places_quarentena), nunca "corrigido" por chute. Whitelist =
+# o cadastro oficial (cadastro-michi.json): nomes legitimos de 1
+# caractere (和 — Kyoto, 錦 — Kumamoto) que a guarda marca
+# fragmento_curto PASSAM.
+_NOMES_CADASTRO = None
+
+
+def _nomes_cadastro():
+    global _NOMES_CADASTRO
+    if _NOMES_CADASTRO is None:
+        _NOMES_CADASTRO = set()
+        try:
+            cad = json.loads((BASE / "cadastro-michi.json").read_text(
+                encoding="utf-8"))
+            for row in cad if isinstance(cad, list) else []:
+                nome = (row.get("name") or "").strip()
+                if nome:
+                    _NOMES_CADASTRO.add(nome)
+        except Exception:
+            pass
+    return _NOMES_CADASTRO
+
+
+def _nome_lugar_lixo(nome):
+    """Motivo de lixo do nome de um lugar, ou None se pode gravar.
+    Nome que esta no cadastro oficial nunca e lixo."""
+    if _nome_lixo is None:
+        return None
+    if (nome or "").strip() in _nomes_cadastro():
+        return None
+    return _nome_lixo(nome)
+
+
+def _filtrar_places_lixo(places, base):
+    """Separa os places de nome-lixo: eles NAO entram na entrega
+    nem na biblioteca — ficam contados e listados em
+    base['places_quarentena'] (nome + motivo + url)."""
+    kept, quar = [], []
+    for p in places or []:
+        motivo = _nome_lugar_lixo(p.get("name"))
+        if motivo:
+            quar.append({"name": p.get("name"), "motivo": motivo,
+                         "url": p.get("url")})
+        else:
+            kept.append(p)
+    if quar:
+        base["places_quarentena"] = (
+            list(base.get("places_quarentena") or []) + quar)
+        log(f"guarda de nomes (B5): {len(quar)} lugar(es) com "
+            f"nome-lixo quarentenado(s): "
+            + ", ".join(f"{q['name']!r} ({q['motivo']})"
+                        for q in quar[:3]))
+    return kept
 
 
 # ---------------- sources ----------------
@@ -1274,23 +1340,179 @@ def classify_with_profile(it, t, prof, ceiling):
     return "unconfirmed", reason, 0
 
 
-def classify_generic(it, t, what_toks, phrase, ceiling):
-    """Plain token matching for wants without a fitment profile.
+# ---------------- B2: classificacao contra o plano JP ----------------
+# Auditoria 2026-12-02 (B2, a classe do QUERO 116): hunt() fazia
+# tokens_of(what) sobre o texto PT cru e classify_generic so dava
+# fit se TODOS os tokens estivessem no titulo — titulo japones
+# jamais contem 'bota'/'para'/'numero', entao fit era
+# estruturalmente impossivel (116: 648 varridos, 648 rejeitados,
+# 0 fits; o TERROR スノーボードブーツ 29cm perfeito foi descartado
+# com "o título não menciona 'bota'"). A busca ja tinha sido
+# corrigida (plano JP prod2); agora a CLASSIFICACAO tambem roda
+# contra os termos do plano JP + sinonimos JP, sem stopwords PT
+# obrigatorias, e tamanho casa com FRONTEIRA (regex): '29' puro
+# por substring casava 129/290.
+
+_PT_STOPWORDS = {
+    "para", "pra", "pro", "com", "sem", "de", "do", "da", "dos",
+    "das", "numero", "número", "num", "tamanho", "tam", "o", "a",
+    "os", "as", "um", "uma", "uns", "umas", "e", "em", "no", "na",
+    "nos", "nas", "por", "pelo", "pela", "que", "quero", "procuro",
+    "meu", "minha", "ao", "aos", "ou", "se",
+}
+
+# PT -> como a loja japonesa escreve (titulo JP/romaji). So entra
+# termo com traducao conhecida; token PT sem traducao e sem plano
+# JP continua exigido como esta (marcas/modelos em romaji passam
+# por esse caminho).
+_PT_JP_SINONIMOS = {
+    "bota": ["ブーツ", "boot", "boots"],
+    "botas": ["ブーツ", "boot", "boots"],
+    "snowboard": ["スノーボード", "snowboard"],
+    "snow": ["スノーボード", "スノー", "snow"],
+    "esqui": ["スキー", "ski"],
+    "ski": ["スキー", "ski"],
+    "prancha": ["ボード", "board"],
+    "capacete": ["ヘルメット", "helmet"],
+    "luva": ["グローブ", "glove", "手袋"],
+    "luvas": ["グローブ", "glove", "手袋"],
+    "oculos": ["ゴーグル", "goggle"],
+    "óculos": ["ゴーグル", "goggle"],
+    "jaqueta": ["ジャケット", "jacket"],
+    "calca": ["パンツ", "pants"],
+    "calça": ["パンツ", "pants"],
+    "tenis": ["スニーカー", "sneaker"],
+    "tênis": ["スニーカー", "sneaker"],
+    "sapato": ["シューズ", "shoes"],
+    "sapatos": ["シューズ", "shoes"],
+    "mochila": ["リュック", "backpack"],
+    "bicicleta": ["自転車", "bike"],
+    "bike": ["自転車", "bike"],
+}
+
+
+def _sem_acento(s):
+    return "".join(
+        c for c in unicodedata.normalize("NFKD", s or "")
+        if not unicodedata.combining(c))
+
+
+def _tamanhos_de(text):
+    """Numeros soltos do pedido (o '29' de 'numero 29') — viram
+    grupo de tamanho com fronteira, nunca substring pura."""
+    out = []
+    for m in re.finditer(r"(?<![0-9])(\d+(?:[.,]\d+)?)(?![0-9])",
+                         text or ""):
+        n = m.group(1).replace(",", ".")
+        if n not in out:
+            out.append(n)
+    return out
+
+
+def _regex_tamanho(num):
+    """Regex de tamanho com fronteira: 29 casa '29cm' e '29.0',
+    NAO casa 129 nem 290."""
+    if "." in num:
+        inteiro, dec = num.split(".", 1)
+        return (r"(?<![0-9])" + re.escape(inteiro) + r"[.,]"
+                + re.escape(dec) + r"(?![0-9])")
+    return (r"(?<![0-9])" + re.escape(num)
+            + r"(?:[.,]0+)?(?![0-9])")
+
+
+def _grupos_de_tokens_pt(what_toks, texto=""):
+    """Grupos de termos a partir dos tokens PT crus (caminho sem
+    plano JP): stopword fora, numero vira regex de tamanho,
+    token com sinonimo JP ganha as alternativas JP."""
+    groups, vistos = [], set()
+    for tok in what_toks or []:
+        chave = _sem_acento(tok.lower())
+        if chave in _PT_STOPWORDS or tok.lower() in _PT_STOPWORDS:
+            continue
+        if re.fullmatch(r"\d+(?:[.,]\d+)?", tok):
+            continue  # tamanho entra pelo grupo de regex abaixo
+        alts = list(_PT_JP_SINONIMOS.get(tok.lower())
+                    or _PT_JP_SINONIMOS.get(chave) or [])
+        if tok.lower() not in alts:
+            alts.append(tok.lower())
+        rotulo = alts[0]
+        if rotulo in vistos:
+            continue
+        vistos.add(rotulo)
+        groups.append({"label": rotulo, "alts": alts, "regex": None})
+    for num in _tamanhos_de(texto):
+        groups.append({"label": num,
+                       "alts": [], "regex": _regex_tamanho(num)})
+    return groups
+
+
+def _term_groups(want, jp_queries):
+    """Os grupos que o titulo precisa satisfazer TODOS pra ser
+    fit. Com plano JP, o nucleo e a PRIMEIRA query do plano (o
+    substantivo exato do produto, sem tamanho) + o tamanho com
+    fronteira; sem plano JP, cai pros tokens PT filtrados."""
+    what = want.get("what") or ""
+    texto = what + " " + (want.get("details") or "")
+    tamanhos = _tamanhos_de(texto)
+    groups = []
+    core = ""
+    if jp_queries:
+        core = (jp_queries[0] or "").strip()
+    if core:
+        for tok in re.split(r"[\s　]+", core):
+            tok = tok.strip().lower()
+            if not tok or re.fullmatch(r"\d+(?:[.,]\d+)?", tok):
+                continue  # tamanho do plano vira grupo de regex
+            if any(num in tok for num in tamanhos) and \
+                    re.search(r"[0-9]", tok):
+                continue  # token com tamanho embutido: idem
+            groups.append({"label": tok, "alts": [tok],
+                           "regex": None})
+        for num in tamanhos:
+            groups.append({"label": num, "alts": [],
+                           "regex": _regex_tamanho(num)})
+        return groups
+    return _grupos_de_tokens_pt(tokens_of(what), texto)
+
+
+def _grupo_casa(grupo, t):
+    if grupo.get("regex"):
+        return re.search(grupo["regex"], t) is not None
+    return any(a in t for a in grupo.get("alts") or [])
+
+
+def classify_generic(it, t, what_toks, phrase, ceiling,
+                     term_groups=None):
+    """Plain matching for wants without a fitment profile.
     Returns (tier, reason-PT-or-None, example_priority);
-    tier in fit / near / example / reject."""
+    tier in fit / near / example / reject.
+    B2: com term_groups (plano JP + sinonimos + tamanho com
+    fronteira), fit = TODOS os grupos casam no titulo; sem eles,
+    os grupos sao derivados dos tokens PT filtrados (stopwords
+    fora, sinonimos JP dentro, tamanho por regex)."""
     price = it["price"]
-    if what_toks:
-        missing = [tok for tok in what_toks if tok not in t]
-        matched = len(what_toks) - len(missing)
-    else:
-        missing = [] if phrase in t else [phrase]
-        matched = 0 if missing else 1
-    if not missing:
+    if term_groups is None:
+        term_groups = _grupos_de_tokens_pt(what_toks, phrase)
+    if term_groups:
+        missing, matched = None, 0
+        for g in term_groups:
+            if _grupo_casa(g, t):
+                matched += 1
+            elif missing is None:
+                missing = g["label"]
+        if missing is None:
+            if ceiling is not None and price is not None \
+                    and price > ceiling:
+                return "near", f"passou do teto em ¥{price - ceiling:,}", 0
+            return "fit", None, 0
+        if matched >= 1:
+            return "example", f"o título não menciona '{missing}'", 0
+        return "reject", None, 0
+    # nenhum termo exigivel (pedido so de stopwords): frase crua
+    if phrase in t:
         if ceiling is not None and price is not None and price > ceiling:
             return "near", f"passou do teto em ¥{price - ceiling:,}", 0
         return "fit", None, 0
-    if matched >= 1:
-        return "example", f"o título não menciona '{missing[0]}'", 0
     return "reject", None, 0
 
 
@@ -1488,14 +1710,48 @@ def build_verdict(want, profile, fits, near, examples):
 
 # ---------------- main ----------------
 
+def _produto_fresco_anterior(want):
+    """B26: guarda de frescor do produto (espelho da de 20h dos
+    fatos, que so existia em hunt_fact): entrega de produto com
+    fits, sem erro e sem carimbo de reclassificacao, com menos de
+    20h, volta como esta — o turno completo nao recaça o mesmo
+    QUERO pra sempre. Entrega VAZIA (fits_total 0), com eye_error
+    ou com requer_reclassificacao NAO e fresca: e falha/rascunho,
+    e falha se recaça."""
+    prev_file = BASE / f"results-{want.get('number')}.json"
+    if not prev_file.exists():
+        return None
+    try:
+        prev = json.loads(prev_file.read_text(encoding="utf-8"))
+        age_h = (datetime.now(JST) - datetime.fromisoformat(
+            prev["swept_at"])).total_seconds() / 3600
+    except Exception:
+        return None
+    if age_h < 20 and not prev.get("eye_error") \
+            and not prev.get("parcial") \
+            and not prev.get("requer_reclassificacao") \
+            and prev.get("fits_total"):
+        log(f"product delivery still fresh ({age_h:.1f}h) — "
+            "skipping the re-sweep")
+        return prev
+    return None
+
+
 def hunt(want):
+    fresco = _produto_fresco_anterior(want)
+    if fresco is not None:
+        return fresco
     what = want["what"]
     details = want.get("details") or ""
     ceiling = want.get("ceiling")
-    queries = (_prod_queries_for(want) + [what]
+    jp_queries = _prod_queries_for(want)
+    queries = (jp_queries + [what]
                + ([details] if details else []))
     what_toks = tokens_of(what)
     phrase = norm(what)
+    # B2: a classificacao roda contra o plano JP + sinonimos,
+    # nao contra os tokens PT crus.
+    term_groups = _term_groups(want, jp_queries)
     profile = fitment_profile_for(want)
     if profile:
         for q in profile["queries"]:
@@ -1530,7 +1786,9 @@ def hunt(want):
         if profile:
             tier, reason, prio = classify_with_profile(it, t, profile, ceiling)
         else:
-            tier, reason, prio = classify_generic(it, t, what_toks, phrase, ceiling)
+            tier, reason, prio = classify_generic(
+                it, t, what_toks, phrase, ceiling,
+                term_groups=term_groups)
         if tier == "fit":
             fits.append(it)
             continue
@@ -1624,6 +1882,13 @@ def hunt(want):
         "shout": track_shouts,
         "verdict": verdict,
     }
+    # B26: 0 fits por rejeicao de classificacao (token/termo
+    # faltando) NAO e entrega definitiva — ganha o carimbo
+    # requer_reclassificacao: a pista expressa pode recaçar depois
+    # de uma correcao do classificador, e a guarda de frescor nao
+    # congela o QUERO (foi o que congelou o 116 pra sempre).
+    if not fits and profile is None and swept:
+        results["requer_reclassificacao"] = True
     log(f"delivery ready: {len(fits)} fits / {near_total} near / "
         f"{unconfirmed_total} unconfirmed / {len(examples)} examples / "
         f"{swept} swept / {rejected} rejected "
@@ -4216,10 +4481,11 @@ def hunt_watch(want):
                               indent=1), encoding="utf-8")
     except Exception:
         pass
-    base["places"] = [{"name": name or want["what"], "url": url,
-                       "domain": urllib.parse.urlparse(url).netloc,
-                       "answers": answers, "read_at": now,
-                       "read_pages": [url], "layer": "oficial"}]
+    base["places"] = _filtrar_places_lixo(
+        [{"name": name or want["what"], "url": url,
+          "domain": urllib.parse.urlparse(url).netloc,
+          "answers": answers, "read_at": now,
+          "read_pages": [url], "layer": "oficial"}], base)
     base["answered"] = sum(1 for a in answers
                            if a["verdict"] != "nao_diz")
     base["swept"] = 1
@@ -5715,6 +5981,11 @@ def hunt_fact(want):
     if povo_dados:
         base["povo"] = povo_dados
 
+    # B5: guarda de nome-lixo NA GRAVACAO — nome-lixo nao entra
+    # na entrega nem na biblioteca; fica quarentenado (contado +
+    # listado) em base['places_quarentena'].
+    places = _filtrar_places_lixo(places, base)
+
     off_places = [p for p in places if p.get("layer") == "oficial"]
     answered_places = [p for p in off_places
                        if any(a["verdict"] != "nao_diz" for a in p["answers"])]
@@ -5945,6 +6216,9 @@ def main():
     # estacionaram, por motivo.
     conta_ok, conta_naodiz, conta_estac = 0, 0, 0
     conta_motivos = {}
+    # B32 (integracao): aborto por cota do turno — alimenta o
+    # abortado/motivo_aborto do livro-razao no fim do turno.
+    turno_abortado, motivo_aborto = False, ""
     run_start = datetime.now(JST)
     processados = 0
     for _i, want in enumerate(active):
@@ -6006,6 +6280,11 @@ def main():
         _baixa_filas_apos_entrega(want, results)
         # Estaciona-e-segue: sincroniza a pilha e soma a conta.
         _dificeis_sync(want, results)
+        if results.get("quota_abort"):
+            turno_abortado = True
+            motivo_aborto = motivo_aborto or (
+                "cota do olho esgotada (QUERO Nº "
+                f"{want.get('number')})")
         if kind == "fato":
             if results.get("estacionada"):
                 conta_estac += 1
@@ -6033,19 +6312,30 @@ def main():
                 pass
     # Conta do turno no livro-razao das dificeis (a conta que o
     # Fabricio ve) + a linha de resumo no log da corrida.
-    if dificeis is not None and (conta_ok or conta_naodiz
-                                 or conta_estac):
+    # B32 (integracao): registrar_turno_sempre INCONDICIONAL —
+    # a condicao antiga (so gravar se alguma conta > 0) escondia
+    # os turnos 100% falhos/abortados por cota do livro-razao.
+    # B14 (integracao): pilha + wants vao junto, pra reconciliacao
+    # (acionaveis x orfas) aparecer na linha do turno.
+    if dificeis is not None:
         try:
             _pilha_agora = dificeis.carregar(BASE)
-            dificeis.registrar_resumo(BASE, {
+            _resumo_turno = {
                 "lidas_ok": conta_ok,
                 "nao_diz_concluidas": conta_naodiz,
+                "concluidas_todas_nao_diz": conta_naodiz,
                 "estacionadas": conta_estac,
                 "estacionadas_por_motivo": conta_motivos,
                 "pilha_total": len(_pilha_agora.get("itens", [])),
                 "pilha_por_motivo": dificeis.por_motivo(_pilha_agora),
                 "refaz": bool(os.environ.get("DIFICEIS_REFAZ")),
-            })
+            }
+            if turno_abortado:
+                _resumo_turno["abortado"] = True
+                _resumo_turno["motivo_aborto"] = motivo_aborto
+            dificeis.registrar_turno_sempre(
+                BASE, _resumo_turno,
+                pilha=_pilha_agora, wants=active)
             _mot_txt = ", ".join(
                 "%s: %s" % (k, v)
                 for k, v in sorted(conta_motivos.items()))
