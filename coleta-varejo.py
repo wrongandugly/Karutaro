@@ -290,60 +290,68 @@ def _coleta(appid, pedido):
     if not por_item:
         raise ValueError("nenhum valor lido da tabela %s" % tabela)
     mes_ym = max(max(meses) for meses in por_item.values())
-    mes_tempo = None
-    precos = []
-    for nome, cod, un, mn, mx in alvos:
-        meses = por_item.get(nome, {})
-        if mes_ym not in meses:
-            log("varejo: %s sem preco no mes %s — fora da linha"
-                % (nome, mes_ym))
-            continue
-        tempo, valor = meses[mes_ym]
-        mes_tempo = tempo
-        if not (mn <= valor <= mx):
-            log("varejo: PRECO RECUSADO %s = %s (faixa %s..%s)"
-                % (nome, valor, mn, mx))
-            continue
-        precos.append({"item": nome, "preco_yen": valor,
-                       "unidade": un})
-    if not precos:
-        raise ValueError("todos os precos recusados/sem valor no mes")
-    cidades, total_areas = _cidades(appid, tabela, mclasses, item_oid,
-                                    area_oid, alvos, mes_tempo)
-    entrada = {
-        "mes": "%d年%d月" % mes_ym, "mes_codigo": mes_tempo,
-        "area": AREA_ALVO, "precos": precos,
-        "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
-        "fonte": ("総務省統計局 小売物価統計調査（動向編）"
-                  "主要品目の都市別小売価格 via e-Stat API"),
-        "credito": CREDITO, "tabela": tabela,
-        "cidades": cidades}
+    # B16: meses a aplicar = o mais recente (revisao) + todos desde
+    # o ultimo gravado (mes pulado nao vira buraco eterno)
     caderno = []
     if os.path.exists(CAD):
         with open(CAD, encoding="utf-8") as f:
             caderno = json.load(f)
-    existente = next((e for e in caderno
-                      if e.get("mes_codigo") == mes_tempo
-                      and e.get("area") == AREA_ALVO), None)
-    if existente is not None:
-        if existente.get("cidades") != cidades:
-            existente["cidades"] = cidades
-            with open(CAD, "w", encoding="utf-8") as f:
-                json.dump(caderno, f, ensure_ascii=False, indent=1)
-            log("varejo: cidades do mes %s incorporadas (%d de %d areas)"
-                % (entrada["mes"], len(cidades), total_areas))
-        else:
-            log("varejo: mes %s (%s) ja registrado; nada a fazer"
-                % (entrada["mes"], AREA_ALVO))
-        _grava_debug()
-        return 0
-    caderno.append(entrada)
-    with open(CAD, "w", encoding="utf-8") as f:
-        json.dump(caderno, f, ensure_ascii=False, indent=1)
+    ultimo_ym = None
+    for e in caderno:
+        cod = str(e.get("mes_codigo") or "")
+        if len(cod) >= 10 and cod[:4].isdigit():
+            ym_e = (int(cod[:4]), int(cod[8:10]))
+            if ultimo_ym is None or ym_e > ultimo_ym:
+                ultimo_ym = ym_e
+    todos_ym = sorted({ym for meses in por_item.values() for ym in meses})
+    if ultimo_ym is None:
+        meses_alvo = [mes_ym]
+    else:
+        meses_alvo = [ym for ym in todos_ym
+                      if ym > ultimo_ym or ym == mes_ym]
+    mudou_algo = False
+    for ym_alvo in meses_alvo:
+        mes_tempo = None
+        precos = []
+        for nome, cod, un, mn, mx in alvos:
+            meses = por_item.get(nome, {})
+            if ym_alvo not in meses:
+                log("varejo: %s sem preco no mes %s — fora da linha"
+                    % (nome, ym_alvo))
+                continue
+            tempo, valor = meses[ym_alvo]
+            mes_tempo = tempo
+            if not (mn <= valor <= mx):
+                log("varejo: PRECO RECUSADO %s = %s (faixa %s..%s)"
+                    % (nome, valor, mn, mx))
+                continue
+            precos.append({"item": nome, "preco_yen": valor,
+                           "unidade": un})
+        if not precos:
+            if ym_alvo == mes_ym:
+                raise ValueError("todos os precos recusados/sem valor no mes")
+            log("varejo: mes de preenchimento %s sem precos — pulado"
+                % (ym_alvo,))
+            continue
+        cidades, total_areas = _cidades(appid, tabela, mclasses, item_oid,
+                                        area_oid, alvos, mes_tempo)
+        entrada = {
+            "mes": "%d年%d月" % ym_alvo, "mes_codigo": mes_tempo,
+            "area": AREA_ALVO, "precos": precos,
+            "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
+            "fonte": ("総務省統計局 小売物価統計調査（動向編）"
+                      "主要品目の都市別小売価格 via e-Stat API"),
+            "credito": CREDITO, "tabela": tabela,
+            "cidades": cidades}
+        mudou, _rev = atualiza_caderno_varejo(caderno, entrada)
+        mudou_algo = mudou_algo or mudou
+        log("varejo: %s em %s: %s"
+            % (entrada["mes"], AREA_ALVO,
+               json.dumps(precos, ensure_ascii=False)))
+    if mudou_algo:
+        with open(CAD, "w", encoding="utf-8") as f:
+            json.dump(caderno, f, ensure_ascii=False, indent=1)
     _grava_debug()
-    log("varejo: %s em %s: %s"
-        % (entrada["mes"], AREA_ALVO,
-           json.dumps(precos, ensure_ascii=False)))
     return 0
 
 
@@ -429,11 +437,39 @@ def _cidades(appid, tabela, mclasses, item_oid, area_oid, alvos,
     return cidades, len(area_map)
 
 
+def atualiza_caderno_varejo(caderno, entrada):
+    """Insere ou REVISA a linha do mes. Devolve (mudou, revisoes).
+
+    B16: no ramo 'mes ja gravado', os precos-manchete tambem
+    atualizam (antes so 'cidades' era incorporado — revisao
+    oficial deixava a manchete velha para sempre).
+    """
+    revisoes = []
+    existente = next((e for e in caderno
+                      if e.get("mes_codigo") == entrada.get("mes_codigo")
+                      and e.get("area") == entrada.get("area")), None)
+    if existente is None:
+        caderno.append(dict(entrada))
+        caderno.sort(key=lambda e: str(e.get("mes_codigo") or ""))
+        return True, revisoes
+    if existente.get("precos") != entrada.get("precos"):
+        revisoes.append("precos: %s -> %s"
+                        % (json.dumps(existente.get("precos"), ensure_ascii=False),
+                           json.dumps(entrada.get("precos"), ensure_ascii=False)))
+        existente["precos"] = entrada["precos"]
+    if existente.get("cidades") != entrada.get("cidades"):
+        revisoes.append("cidades incorporadas/atualizadas")
+        existente["cidades"] = entrada["cidades"]
+    for rev in revisoes:
+        log("varejo REVISAO mes %s: %s" % (entrada.get("mes"), rev))
+    return bool(revisoes), revisoes
+
+
 def main():
     appid = os.environ.get("ESTAT_APP_ID", "").strip()
     if not appid:
-        log("sem a chave ESTAT_APP_ID — coleta de varejo pulada")
-        return 0
+        log("sem a chave ESTAT_APP_ID — coleta de varejo FALHOU (B18: exit != 0)")
+        return 1
     pedido = {}
     if os.path.exists(REQ):
         with open(REQ, encoding="utf-8") as f:
@@ -441,7 +477,14 @@ def main():
     try:
         if pedido.get("modo") == "coleta":
             return _coleta(appid, pedido)
-        return recon(appid)
+        if pedido.get("modo") == "recon":
+            return recon(appid)
+        # B18: modo ausente/desconhecido nao e 'recon' disfarcado —
+        # nada foi coletado, a corrida e FALHA
+        log("varejo FALHOU: modo %r invalido no request (esperado "
+            "'coleta' ou 'recon') — nada coletado (B18)"
+            % pedido.get("modo"))
+        return 1
     except Exception as e:
         log("varejo FALHOU: %s" % e)
         _grava_debug()
