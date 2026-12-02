@@ -255,6 +255,18 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    grafo) — sem `grafo.json`, viram NÃO DIZ declarado,
    no mesmo padrão.
 
+   **Primeira exportação (2026-12-02, banco vivo):**
+   5.821 nós (3.084 fatos · 855 fichas · 855 lugares ·
+   763 fontes · 247 perguntas · 14 eventos · 3
+   datasets) e 11.823 arestas; 3.084/3.084 fatos do
+   dataset no grafo (100,0%); 48 registros não
+   resolvidos — todos lugares de mesmo nome gravado
+   em fichas distintas, não fundidos; 14/14 eventos
+   da memória ligados a fatos; 0 métricas ligadas a
+   fatos (nenhuma métrica do painel tem como
+   `fonte_arquivo` um arquivo-origem de ficha — o zero
+   é o número honesto da regra, não uma falha).
+
 ## Regras que não se quebram
 
 - Zero IA/olho neste braço: código determinístico puro. O orçamento
