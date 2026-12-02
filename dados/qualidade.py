@@ -4,7 +4,8 @@
 Junta num placar só as medidas de qualidade que a frota já produz
 espalhadas (métricas do empacotador, resumo do benchmark, resumo
 do diretório, resumo dos difíceis, livro de métricas do laço de
-lições, cesta da vida, estados da análise) e publica duas saídas:
+lições, cesta da vida, estados da análise, relatório do robô de
+validade) e publica duas saídas:
 
   - dados/painel-qualidade.json — cada métrica como
     {rotulo, valor, fonte_arquivo, data} (+ base/nota quando a
@@ -452,6 +453,84 @@ def montar(raiz):
                 "estados existem, mas nenhum item traz data "
                 "(campo 'em') para datar a contagem")
 
+    # ----- validade dos dados (robô de validade)
+    val = _ler_json(raiz / "dados" / "validade.json")
+    if val is None:
+        for chave, rotulo in (
+                ("validade_dentro_pct",
+                 "Fatos dentro da validade (%)"),
+                ("validade_vencidos",
+                 "Fatos vencidos — precisam revisitar"),
+                ("validade_fila_revisita", "Fila de revisita"),
+                ("validade_fato_mais_antigo",
+                 "Verificação mais antiga do banco")):
+            metricas[chave] = _nao_diz(
+                rotulo, "dados/validade.json",
+                "relatório do robô de validade não encontrado no "
+                "repo — a varredura de frescor ainda não rodou "
+                "neste retrato do banco")
+    else:
+        fonte_v = "dados/validade.json"
+        data_v = (_data_de(val.get("gerado_em"))
+                  or val.get("referencia"))
+        cont_v = val.get("contagens", {})
+        por_cat_v = val.get("por_categoria", {})
+        metricas["validade_dentro_pct"] = _metrica(
+            "Fatos dentro da validade (%)",
+            val.get("pct_dentro_da_validade"), fonte_v, data_v,
+            base={"fresco": cont_v.get("fresco"),
+                  "vencendo": cont_v.get("vencendo"),
+                  "vencido": cont_v.get("vencido"),
+                  "sem_data_verificacao":
+                      cont_v.get("sem_data_verificacao"),
+                  "total_fatos": val.get("total_fatos"),
+                  "janelas_dias": val.get("janelas_dias")},
+            nota="Frescor da evidência pela janela de cada "
+                 "categoria (preço 30d · política 180d · NÃO "
+                 "DIZ 180d · fato de estação 365d). O % sai dos "
+                 "fatos COM data de verificação; fato sem data "
+                 "é classe de problema própria, contada à parte "
+                 "— nunca tratado como fresco.")
+        metricas["validade_vencidos"] = _metrica(
+            "Fatos vencidos — precisam revisitar",
+            cont_v.get("vencido"), fonte_v, data_v,
+            base={"vencidos_por_categoria": {
+                c: v.get("vencido")
+                for c, v in por_cat_v.items()}},
+            nota="Vencido = precisa revisitar, NUNCA 'errado': "
+                 "o fato continua no dataset, sinalizado; a "
+                 "validade mede o frescor da evidência, não a "
+                 "verdade do fato.")
+        det_v = val.get("deteccao_paginas", {})
+        metricas["validade_fila_revisita"] = _metrica(
+            "Fila de revisita", len(val.get("fila_revisita") or []),
+            fonte_v, data_v,
+            base={"paginas_verificadas": det_v.get("verificadas"),
+                  "paginas_alteradas": det_v.get("alteradas"),
+                  "paginas_inalteradas": det_v.get("inalteradas"),
+                  "sem_cache": det_v.get("sem_cache"),
+                  "falha_busca": det_v.get("falha_busca"),
+                  "cap_excedido": det_v.get("cap_excedido")},
+            nota="A fila é a saída do robô de validade; ligá-la "
+                 "às prioridades da caça é o passo de ativação "
+                 "(depois do prazo das estações, 2026-12-04). "
+                 "Página alterada só é detectada onde a URL está "
+                 "no cache de portais — o resto é null honesto "
+                 "(sem_cache), nunca chute.")
+        antigo = val.get("fato_mais_antigo") or {}
+        if antigo.get("data_verificacao"):
+            metricas["validade_fato_mais_antigo"] = _metrica(
+                "Verificação mais antiga do banco",
+                antigo.get("data_verificacao"), fonte_v, data_v,
+                base={"fato": antigo.get("fato"),
+                      "categoria": antigo.get("categoria"),
+                      "idade_dias": antigo.get("idade_dias")})
+        else:
+            metricas["validade_fato_mais_antigo"] = _nao_diz(
+                "Verificação mais antiga do banco", fonte_v,
+                "a varredura não encontrou nenhum fato com data "
+                "de verificação utilizável")
+
     painel = {
         "painel": "qualidade",
         "gerado_em": datetime.now(JST).isoformat(timespec="seconds"),
@@ -536,6 +615,9 @@ SECOES = (
         "nao_diz_participacao", "quarentena_nomes_lixo",
         "excluidos_sem_citacao", "benchmark_perguntas",
         "amostra_perguntas", "fato_mais_recente")),
+    ("Validade dos dados", (
+        "validade_dentro_pct", "validade_vencidos",
+        "validade_fila_revisita", "validade_fato_mais_antigo")),
     ("Cobertura de estações", (
         "estacoes_cobertura", "estacoes_por_provincia")),
     ("Caça e pilha de difíceis", (
