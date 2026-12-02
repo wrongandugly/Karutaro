@@ -38,6 +38,53 @@ _BLOQUEIOS = (
     "閲覧段階ブロック",
 )
 
+# B10: a lista de frases de erro/página-de-espera tem UMA fonte —
+# dados/nomes.py (a guarda de nomes da casa). Importamos a lista
+# dela; se o pacote `dados` não estiver importável neste processo,
+# vale a cópia local abaixo (as MESMAS frases, na mesma ordem).
+try:
+    from dados.nomes import _FRASES_ERRO as _FRASES_ERRO_NOMES
+    from dados.nomes import nome_lixo as _nome_lixo
+except Exception:  # pragma: no cover - fallback defensivo
+    _FRASES_ERRO_NOMES = (
+        "forbidden", "not found", "access denied", "denied",
+        "internal server error", "bad gateway", "service unavailable",
+        "unauthorized", "request timeout", "too many requests",
+        "gateway timeout", "method not allowed", "page not found",
+        "just a moment", "attention required", "please wait",
+        "redirecting", "checking your browser",
+        "verificação de segurança", "página de verificação",
+        "security check", "bot check",
+        "ページが見つかりません", "見つかりませんでした",
+        "アクセスできません", "エラーが発生", "アクセスしにくい",
+        "ロボットではありません", "セキュリティチェック",
+    )
+    _nome_lixo = None
+
+FRASES_ERRO = tuple(_FRASES_ERRO_NOMES) + (
+    "ただいまアクセスしにくい状況が発生しております",  # título-erro do Jalan
+)
+
+
+def contem_frase_erro(texto):
+    """True se o texto carrega alguma frase que só aparece em
+    página de erro/espera (lista de dados/nomes.py)."""
+    baixo = (texto or "").lower()
+    return any(f.lower() in baixo for f in FRASES_ERRO)
+
+
+def nome_suspeito(nome):
+    """Motivo se o 'nome' colhido é página de erro/lixo (B10),
+    ou None se pode ser nome de lugar. Delega a dados.nomes
+    (nome_lixo) quando importável e soma a checagem de frases."""
+    if _nome_lixo is not None:
+        motivo = _nome_lixo(nome)
+        if motivo:
+            return motivo
+    if contem_frase_erro(nome):
+        return "erro_http"
+    return None
+
 
 class BuscaFalhou(Exception):
     pass
@@ -74,7 +121,11 @@ def _get(url, headers=None, timeout=60):
 def _bloqueada(txt, status):
     if status in (202, 403, 429):
         return True
-    return any(m in txt for m in _BLOQUEIOS)
+    if any(m in txt for m in _BLOQUEIOS):
+        return True
+    # B10: página de erro com status 200 (ex.: o título-erro do
+    # Jalan) também é bloqueio — frase de erro no corpo derruba.
+    return contem_frase_erro(txt)
 
 
 def _via_jina(url):
@@ -87,6 +138,11 @@ def _via_jina(url):
         raise BuscaFalhou("jina_429")
     if status != 200 or len(txt) < 2000:
         raise BuscaFalhou(f"jina_{status}")
+    # B10: o HTML renderizado pode ser a página de ERRO da OTA
+    # (status 200, tamanho ok) — sem esta checagem, o título do
+    # erro virava "nome da hospedagem" a jusante.
+    if _bloqueada(txt, status):
+        raise BuscaFalhou("jina_pagina_de_erro")
     return txt
 
 
@@ -96,8 +152,9 @@ def buscar(url, usar_jina=True):
     nome = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16] + ".html"
     arq = CACHE / nome
     if arq.exists():
-        return {"texto": arq.read_text(encoding="utf-8", errors="replace"),
-                "via": "cache", "url": url}
+        _cache = arq.read_text(encoding="utf-8", errors="replace")
+        if not _bloqueada(_cache, 200):  # B10: cache de erro não volta
+            return {"texto": _cache, "via": "cache", "url": url}
     host = urllib.parse.urlparse(url).netloc if hasattr(urllib, "parse") else ""
     from urllib.parse import urlparse
     host = urlparse(url).netloc
