@@ -11,7 +11,7 @@
    "quote": "Shibu Onsen day-use — silencio total sobre os dois temas (conferido a mao)",
    "url": "https://shibuonsen.net/guide/day-use-onsen/"
   },
-  "status": "provisoria",
+  "status": "segurada",
   "passes": 0,
   "historico": [
    {
@@ -45,6 +45,14 @@
     "base": 4,
     "alvo_ok": false,
     "passe": false
+   },
+   {
+    "at": "2026-12-02T11:23:51+09:00",
+    "passed": 4,
+    "total": 5,
+    "base": 4,
+    "alvo_ok": false,
+    "passe": false
    }
   ],
   "dedo": "4945a1db7854",
@@ -60,7 +68,8 @@
    "por": "Jarbas (decisao sobre a segurada, a pedido do Fabricio)",
    "mecanismo": "mencao ao tema/publico em outro contexto nao e enunciado de permissao da atividade perguntada; sem o trecho da regra, o criterio permanece nao_diz",
    "nota": "Texto anterior testado 4x no gabarito sem curar o alvo (historico preservado). A reformulacao mira o mecanismo; o historico antigo conta nas falhas do portao — se falhar de novo com passes=0, o portao segura de novo."
-  }
+  },
+  "motivo": "nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)"
  },
  {
   "id": "L-df8c56",
@@ -1465,17 +1474,17 @@
  },
  {
   "id": "L-11991a",
-  "created_run": "46782816641",
-  "created_at": "2026-12-02T10:34:35+09:00",
-  "situation": "A leitura encontrou a expressão \"温泉施設\" e interpretou como presença de onsen com preço, embora a citação não contenha número ou confirmação explícita.",
-  "did": "Interpretou menção genérica de \"温泉施設\" como prova de onsen e atribuiu veredito \"sim\".",
-  "result": "Veredito corrigido para \"nao_diz\" por falta de evidência clara.",
-  "lesson": "Confirme explicitamente a existência de onsen; não baseie o veredito apenas em menções genéricas.",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "A página menciona \"温泉施設\" sem indicar que o onsen está no local da pergunta",
+  "did": "Interpretou a menção genérica como confirmação de onsen no ponto de parada",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Verifique se a citação afirma explicitamente a presença da instalação no local consultado",
   "evidence": {
    "quote": "温泉施設",
    "url": "https://www.michi-no-eki.jp/stations/views/19822"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "11991af65fdd",
@@ -1692,6 +1701,213 @@
    "caso": "QUERO 224",
    "criterio": "car_sleep",
    "url": "https://www.vill.kunohe.iwate.jp/docs/206.html"
+  }
+ },
+ {
+  "id": "L-f77367",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Fonte recomenda o local para \"車中泊\" mas não declara que há área de pernoite para carro",
+  "did": "Assumiu que a recomendação implica disponibilidade de estacionamento para dormir",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Exija declaração explícita de espaço para pernoite de carro, não apenas recomendações gerais",
+  "evidence": {
+   "quote": "道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。",
+   "url": "https://www.michi-no-eki.jp/stations/views/18951"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f7736766fcf4",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 224",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/18951"
+  }
+ },
+ {
+  "id": "L-ee0933",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Mesmo texto de recomendação de \"車中泊\" usado para confirmar disponibilidade",
+  "did": "Interpretou a recomendação como prova de pernoite",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Exija declaração explícita de espaço para pernoite de carro, não apenas recomendações gerais",
+  "evidence": {
+   "quote": "道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/25_oritsume.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ee093392c53f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 224",
+   "criterio": "car_sleep",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/25_oritsume.html"
+  }
+ },
+ {
+  "id": "L-4b8910",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Texto de turismo usado para confirmar \"車中泊\"",
+  "did": "Assumiu que a descrição turística garante pernoite no local",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Exija declaração explícita de espaço para pernoite de carro, não apenas recomendações gerais",
+  "evidence": {
+   "quote": "道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。",
+   "url": "https://iwatetabi.jp/spots/5931/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4b89101c8123",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 224",
+   "criterio": "car_sleep",
+   "url": "https://iwatetabi.jp/spots/5931/"
+  }
+ },
+ {
+  "id": "L-47ba22",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Fonte de guia móvel usa mesma recomendação para confirmar \"車中泊\"",
+  "did": "Interpretou recomendação como prova de pernoite",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Exija declaração explícita de espaço para pernoite de carro, não apenas recomendações gerais",
+  "evidence": {
+   "quote": "道の駅おりつめは、車中泊におすすめできる道の駅です。24時間利用可能な広い駐車場が確保されていること、トイレや休憩施設が完備されていることが大きなメリットです。",
+   "url": "https://www.freemobile-navi.jp/s/michi_oritume/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "47ba2283c494",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 224",
+   "criterio": "car_sleep",
+   "url": "https://www.freemobile-navi.jp/s/michi_oritume/"
+  }
+ },
+ {
+  "id": "L-6bc7d9",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Citação \"温泉施設\" sem indicar que o onsen está no ponto de parada",
+  "did": "Interpretou menção genérica como confirmação de onsen",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Confirme que a fonte declara explicitamente a presença do onsen no local consultado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/26_kawasaki.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6bc7d923c8c0",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 225",
+   "criterio": "onsen",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/26_kawasaki.html"
+  }
+ },
+ {
+  "id": "L-41ac10",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Mesmo texto genérico de onsen usado para confirmar presença",
+  "did": "Assumiu que a menção genérica equivale a confirmação",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Confirme que a fonte declara explicitamente a presença do onsen no local consultado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://iwatetabi.jp/spots/5910/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "41ac10079d80",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 225",
+   "criterio": "onsen",
+   "url": "https://iwatetabi.jp/spots/5910/"
+  }
+ },
+ {
+  "id": "L-d7b893",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Texto genérico de onsen usado como prova de presença",
+  "did": "Interpretou menção genérica como confirmação",
+  "result": "Veredito incorreto ao mudar para \"sim\"",
+  "lesson": "Confirme que a fonte declara explicitamente a presença do onsen no local consultado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.ichitabi.jp/spot/data.php?p=51"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d7b89302f040",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 225",
+   "criterio": "onsen",
+   "url": "https://www.ichitabi.jp/spot/data.php?p=51"
+  }
+ },
+ {
+  "id": "L-14b0c1",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Horários de funcionamento citados como prova de fechamento",
+  "did": "Interpretou a lista de horários como indicação de que o local está fechado",
+  "result": "Veredito incorreto ao mudar para \"nao\"",
+  "lesson": "Procure declaração explícita de fechamento; horários não substituem essa informação",
+  "evidence": {
+   "quote": "営業時間\nレストラン もうもう亭 \n11：00～16：00（LO 15:45）\n特産品コーナー売店　館内ファストフード\n8：30～17：30\nパン工房\n9：30～16：30",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/27_yamabiko.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "14b0c18cb5e2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 226",
+   "criterio": "closed",
+   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/27_yamabiko.html"
+  }
+ },
+ {
+  "id": "L-0cb7b6",
+  "created_run": "46794628212",
+  "created_at": "2026-12-02T11:23:24+09:00",
+  "situation": "Horários de lojas usados para afirmar que o ponto está fechado",
+  "did": "Interpretou os horários como prova de que o estabelecimento está fechado",
+  "result": "Veredito incorreto ao mudar para \"nao\"",
+  "lesson": "Procure declaração explícita de fechamento; horários não substituem essa informação",
+  "evidence": {
+   "quote": "店舗・売店［4~11月 9:00~18:00] ［12~3月 9:00~17:00]\nファーストフード［4~11月 10:00~17:00] ［12~3月 11:00~16:00]  レストラン（朝食）［4~11月 6:00~8:30] ［12~3月 6:30~8:30]  レストラン（ランチ）［11:00から16:00　※ラストオーダー15:30]\n休憩所24時間利用可能",
+   "url": "https://www.town.hiraizumi.iwate.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0cb7b678ad66",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 231",
+   "criterio": "closed",
+   "url": "https://www.town.hiraizumi.iwate.jp/"
   }
  }
 ]
