@@ -2,7 +2,7 @@
 """Intake — turns a GitHub issue opened from the Karutaro page into a
 new want in wants.json. The page form builds the issue body with fixed
 lines plus the marker <!-- karutaro:quero -->. No marker, no want."""
-import json, os, re
+import json, os, re, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -41,7 +41,12 @@ if WANTS_FILE.exists():
 
 
 def _norm(s):
-    return re.sub(r"\s+", "", (s or "")).lower()
+    """B39: NFKD sem acentos + sem pontuacao nem espacos —
+    'número 29', 'numero 29' e 'Numero, 29!' sao o MESMO pedido
+    (a mesma funcao mora em intake_sb.py)."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^\w]+", "", s.lower())
 
 
 # Guarda de duplicado (2026-11-29): o mesmo pedido enviado duas
