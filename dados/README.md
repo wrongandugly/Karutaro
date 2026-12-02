@@ -72,6 +72,57 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    da evidência, não a verdade do fato. A fila de revisita é uma
    SAÍDA: ligar a fila às prioridades da caça é o passo de
    ativação, depois do prazo das estações (2026-12-04).
+7. **genealogia.py + impacto.py** — o robô de genealogia dos
+   dados (data lineage + análise de impacto): constrói o
+   **índice reverso de procedência** em `genealogia.json` —
+   dada uma página-fonte (URL), ele responde quais fatos do
+   dataset foram extraídos dela, quais fichas usam esses
+   fatos, quais conjuntos (dataset/benchmark/amostra) incluem
+   essas informações e quais métricas do painel são
+   específicas daquela origem. O `impacto.py` consome o
+   índice: dado um sinal de mudança (página detectada
+   alterada pelo robô de validade, flip de veredito gravado
+   pelo vigia em `changes.json`, ou URL por argumento
+   `--url`), publica `relatorio-impacto.json` com o impacto
+   completo daquela página — fatos, fichas, datasets,
+   relatórios/métricas a reconstruir e avaliações (perguntas
+   do benchmark/amostra) possivelmente afetadas. Sem sinal
+   na corrida, o relatório sai vazio com a declaração —
+   impacto não se fabrica.
+
+   **A regra de ouro: ligação só com campo gravado.** Fato↔
+   página pelo campo `url` da linha; pergunta↔fato pelo par
+   `(resposta_referencia, url)` que o gerador grava; fato↔
+   ficha por (url + nome) da ficha de origem, ou pela
+   reconstrução exata da linha que o empacotador monta
+   (hotéis da análise); fato↔arquivo-fonte das estatísticas
+   oficiais (e-Stat/MAFF/ANRE, que nascem SEM url por
+   desenho — a procedência é a fonte nomeada + a data) pela
+   reconstrução exata da linha. Nada é ligado por nome
+   parecido ou chute: o que não casa por campo gravado entra
+   em `sem_ligacao`, contado e listado com o motivo.
+
+   **O que o índice NÃO cobre (declarado):** famílias sem
+   procedência legível por campo ficam fora da cadeia —
+   hoje, as métricas do painel são agregadas por arquivo do
+   braço (não por página-fonte), então `metricas_painel`
+   por URL só lista métrica cuja `fonte_arquivo` é o
+   arquivo-origem dos fatos daquela URL (na primeira
+   indexação: nenhuma — as agregadas aparecem no relatório
+   de impacto, como métricas a reconstruir). Fichas lidas
+   cujos fatos não entraram no dataset (ex.: tudo excluído
+   por falta de citação) são contadas em
+   `fichas_lidas_sem_fato_no_dataset`. Perguntas ligadas a
+   fatos sem url (estatística oficial) têm a cadeia completa
+   pelo `resposta_referencia`, mas não aparecem sob URL
+   nenhuma — contadas em `ligadas_a_fato_sem_url`.
+
+   Consulta manual de impacto:
+   `python3 -m dados.impacto --url <URL-da-página-fonte>`
+   (depois de `python3 -m dados.genealogia`). O painel ganha
+   3 métricas da genealogia (cobertura da cadeia %, URLs
+   indexadas, fatos sem ligação) — sem `genealogia.json`,
+   viram NÃO DIZ declarado, no mesmo padrão da validade.
 
 ## Regras que não se quebram
 
@@ -92,15 +143,18 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
 
 Automático: qualquer push em `dados/**` dispara
 `.github/workflows/dados.yml` (testes → empacotador → gerador →
-validador → painel de qualidade → robô de validade → grava as
-saídas via salva.py). O mesmo workflow roda por agenda toda
+validador → painel de qualidade → robô de validade → robô de
+genealogia → relatório de impacto → grava as saídas via
+salva.py). O mesmo workflow roda por agenda toda
 **segunda às 09:00 JST** — a varredura de validade semanal sai
 antes da coleta da cesta (segunda 10:00 JST).
 
 Manual: `python3 -m dados.empacotador && python3 -m dados.gerador
 && python3 -m dados.validador && python3 -m dados.qualidade &&
-python3 -m dados.validade` e `python3 -m dados.teste_dados &&
-python3 -m dados.teste_qualidade && python3 -m dados.teste_validade`.
+python3 -m dados.validade && python3 -m dados.genealogia &&
+python3 -m dados.impacto` e `python3 -m dados.teste_dados &&
+python3 -m dados.teste_qualidade && python3 -m dados.teste_validade
+&& python3 -m dados.teste_genealogia`.
 
 Peças seguintes (ainda NÃO aprovadas/construídas): leaderboard
 público (a vitrine de avaliação, equivalente ao SEAL da Scale) e a
