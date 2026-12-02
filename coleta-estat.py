@@ -251,21 +251,23 @@ def le_cpi(appid, stats_data_id):
         raise ValueError("valor do 総合/全国 nao encontrado (%d valores lidos)"
                          % len(linhas))
 
-    def yoy_do_item(nome_item, linhas_item):
-        """YoY do item no MES do 総合 (o mais recente); None se nao der."""
+    def yoy_do_item(nome_item, linhas_item, tempo_ref=None, ym_ref=None):
+        """YoY do item no mes de referencia (padrao: o do 総合)."""
+        tempo_ref = tempo_ref or mes_tempo
+        ym_ref = ym_ref or mes_ym
         linhas_item = [l for l in linhas_item if "全国" in l["rotulos"]]
         if not linhas_item:
             return None
         if hyo_oid:
-            cand = [l for l in linhas_item if l["tempo"] == mes_tempo]
+            cand = [l for l in linhas_item if l["tempo"] == tempo_ref]
             return cand[0]["valor"] if cand else None
         por_mes = {l["ym"]: l for l in linhas_item if l["ym"]}
-        if mes_ym not in por_mes:
+        if ym_ref not in por_mes:
             return None
-        ant = (mes_ym[0] - 1, mes_ym[1])
+        ant = (ym_ref[0] - 1, ym_ref[1])
         if ant not in por_mes:
             return None
-        return round((por_mes[mes_ym]["valor"] / por_mes[ant]["valor"] - 1)
+        return round((por_mes[ym_ref]["valor"] / por_mes[ant]["valor"] - 1)
                      * 100, 1)
 
     if hyo_oid:
@@ -343,7 +345,47 @@ def le_cpi(appid, stats_data_id):
                     "pelos indices — nao gravo" % (nome_real, v))
             log("e-Stat itens: %s = %s%% CONFIRMADO pela testemunha"
                 % (nome_real, v))
-    return {"mes": mes_tempo, "cpi_total_yoy_pct": total, "itens": itens}
+    # B16: TODOS os meses presentes na resposta, nao so o ultimo —
+    # quem chama decide quais faltam no caderno e preenche o buraco.
+    meses = []
+    if hyo_oid:
+        vistos = {}
+        for l in alvo:
+            if l["ym"]:
+                vistos[l["tempo"]] = (l["ym"], l["valor"])
+        ordenados = sorted(vistos.items(), key=lambda kv: kv[1][0])
+    else:
+        ordenados = [(por_mes[ym]["tempo"], (ym, None))
+                     for ym in sorted(por_mes)]
+        ordenados = []
+        for ym in sorted(por_mes):
+            ant = (ym[0] - 1, ym[1])
+            if ant in por_mes:
+                ordenados.append((por_mes[ym]["tempo"], (ym, round(
+                    (por_mes[ym]["valor"] / por_mes[ant]["valor"] - 1)
+                    * 100, 1))))
+    for tempo_m, (ym_m, valor_m) in ordenados:
+        if valor_m is None:
+            continue
+        if tempo_m == mes_tempo:
+            meses.append({"mes": tempo_m, "cpi_total_yoy_pct": valor_m,
+                          "itens": itens})
+            continue
+        itens_m = {}
+        for nome_real in alvos:
+            v = yoy_do_item(nome_real,
+                            [l for l in linhas if l["item"] == nome_real],
+                            tempo_m, ym_m)
+            if v is not None and abs(v) <= 20:
+                itens_m[nome_real] = v
+            elif v is not None:
+                log("e-Stat itens: %s de %s fora da faixa (%s) em mes "
+                    "de preenchimento — fora da linha (sem testemunha)"
+                    % (nome_real, tempo_m, v))
+        meses.append({"mes": tempo_m, "cpi_total_yoy_pct": valor_m,
+                      "itens": itens_m})
+    return {"mes": mes_tempo, "cpi_total_yoy_pct": total,
+            "itens": itens, "meses": meses}
 
 
 def _yoy_pelos_indices(appid, stats_data_id, area_oid, area_cod,
@@ -525,11 +567,53 @@ def _grava_debug():
         pass
 
 
+def meses_desde(codigos_disponiveis, ultimo_gravado):
+    """Codigos (ordem crescente) posteriores ao ultimo gravado.
+
+    B16: a corrida mensal que so le o mes mais recente deixa buraco
+    eterno quando o mes novo atrasa; buscar desde o ultimo gravado
+    preenche todos os meses do intervalo.
+    """
+    disp = sorted(set(codigos_disponiveis))
+    if not ultimo_gravado:
+        return disp[-1:] if disp else []
+    return [c for c in disp if c > ultimo_gravado]
+
+
+def atualiza_caderno_estat(caderno, linha_nova):
+    """Insere ou REVISA a linha do mes. Devolve (mudou, revisoes).
+
+    B16: no ramo 'mes ja gravado' a manchete (cpi_total_yoy_pct)
+    tambem atualiza — revisao oficial nao pode deixar o caderno
+    velho para sempre. Cada revisao e registrada em voz alta.
+    """
+    revisoes = []
+    existente = next((e for e in caderno
+                      if e.get("mes") == linha_nova.get("mes")), None)
+    if existente is None:
+        caderno.append(dict(linha_nova))
+        caderno.sort(key=lambda e: str(e.get("mes") or ""))
+        return True, revisoes
+    if existente.get("cpi_total_yoy_pct") != linha_nova.get("cpi_total_yoy_pct"):
+        revisoes.append("cpi_total_yoy_pct: %s -> %s"
+                        % (existente.get("cpi_total_yoy_pct"),
+                           linha_nova.get("cpi_total_yoy_pct")))
+        existente["cpi_total_yoy_pct"] = linha_nova["cpi_total_yoy_pct"]
+    if linha_nova.get("itens") and existente.get("itens") != linha_nova["itens"]:
+        revisoes.append("itens: %s -> %s"
+                        % (json.dumps(existente.get("itens"), ensure_ascii=False),
+                           json.dumps(linha_nova["itens"], ensure_ascii=False)))
+        existente["itens"] = linha_nova["itens"]
+    for rev in revisoes:
+        log("e-Stat REVISAO mes %s: %s" % (linha_nova.get("mes"), rev))
+    return bool(revisoes), revisoes
+
+
 def main():
     appid = os.environ.get("ESTAT_APP_ID", "").strip()
     if not appid:
-        log("sem a chave ESTAT_APP_ID — coleta do e-Stat pulada (caderno intocado)")
-        return 0
+        log("sem a chave ESTAT_APP_ID — coleta do e-Stat FALHOU (B18: exit != 0)")
+        return 1
     try:
         tabela = acha_tabela_cpi(appid)
         cpi = le_cpi(appid, tabela)
@@ -569,38 +653,50 @@ def main():
         if historico:
             linha["historico"] = historico
 
-    existente = next((e for e in caderno if e.get("mes") == cpi["mes"]), None)
-    if existente is not None:
-        mudou = False
-        if cpi.get("itens") and existente.get("itens") != cpi["itens"]:
-            existente["itens"] = cpi["itens"]
-            mudou = True
-            log("e-Stat: itens do mes %s incorporados: %s"
-                % (cpi["mes"], json.dumps(cpi["itens"], ensure_ascii=False)))
-        if existente.get("historico") != (historico or None):
-            aplica_historico(existente)
-            mudou = True
+    # B16: meses a aplicar = o vigente (revisao) + todos os que
+    # faltam desde o ultimo gravado (buraco de mes pulado se fecha)
+    ultimo = max((str(e.get("mes")) for e in caderno
+                  if isinstance(e, dict) and e.get("mes")), default=None)
+    disponiveis = [m["mes"] for m in (cpi.get("meses") or [])] or [cpi["mes"]]
+    alvo_meses = set(meses_desde(disponiveis, ultimo))
+    alvo_meses.add(cpi["mes"])
+    por_mes = {m["mes"]: m for m in (cpi.get("meses") or [])}
+    por_mes.setdefault(cpi["mes"], cpi)
+    mudou_algo = False
+    linha_vigente = None
+    for mes_cod in sorted(alvo_meses):
+        m = por_mes.get(mes_cod)
+        if m is None:
+            continue
+        entrada = {"mes": m["mes"],
+                   "cpi_total_yoy_pct": m["cpi_total_yoy_pct"],
+                   "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
+                   "fonte": "総務省統計局 消費者物価指数（全国・前年同月比） via e-Stat API",
+                   "credito": CREDITO, "tabela": tabela}
+        if m.get("itens"):
+            entrada["itens"] = m["itens"]
+        mudou, _rev = atualiza_caderno_estat(caderno, entrada)
+        mudou_algo = mudou_algo or mudou
+        if mes_cod == cpi["mes"]:
+            linha_vigente = next(e for e in caderno
+                                 if e.get("mes") == cpi["mes"])
+            log("e-Stat: CPI %s = %s%% (ano a ano); itens: %s"
+                % (m["mes"], m["cpi_total_yoy_pct"],
+                   json.dumps(m.get("itens", {}), ensure_ascii=False)))
+        else:
+            log("e-Stat: mes de preenchimento %s = %s%% gravado (B16)"
+                % (m["mes"], m["cpi_total_yoy_pct"]))
+    if linha_vigente is not None and historico:
+        if linha_vigente.get("historico") != historico:
+            aplica_historico(linha_vigente)
+            mudou_algo = True
             log("e-Stat: historico do mes %s atualizado (%d meses)"
                 % (cpi["mes"], len(historico)))
-        if not mudou:
-            log("mes %s ja registrado; nada a fazer" % cpi["mes"])
-            return 0
-        with open(CAD, "w", encoding="utf-8") as f:
-            json.dump(caderno, f, ensure_ascii=False, indent=1)
+    if not mudou_algo:
+        log("mes %s ja registrado; nada a fazer" % cpi["mes"])
         return 0
-    entrada = {"mes": cpi["mes"], "cpi_total_yoy_pct": cpi["cpi_total_yoy_pct"],
-               "coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"),
-               "fonte": "総務省統計局 消費者物価指数（全国・前年同月比） via e-Stat API",
-               "credito": CREDITO, "tabela": tabela}
-    if cpi.get("itens"):
-        entrada["itens"] = cpi["itens"]
-    caderno.append(entrada)
-    aplica_historico(entrada)
     with open(CAD, "w", encoding="utf-8") as f:
         json.dump(caderno, f, ensure_ascii=False, indent=1)
-    log("e-Stat: CPI %s = %s%% (ano a ano); itens: %s"
-        % (entrada["mes"], entrada["cpi_total_yoy_pct"],
-           json.dumps(cpi.get("itens", {}), ensure_ascii=False)))
     return 0
 
 
