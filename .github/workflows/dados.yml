@@ -1,4 +1,4 @@
-name: Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória e grafo
+name: Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre
 
 # Peças do braço de dados (modelo Scale): empacota o banco
 # verificado em dataset versionado, gera o benchmark Japan Ground
@@ -10,7 +10,12 @@ name: Braço de dados — empacotador, benchmark, painel, validade, genealogia, 
 # de mudança derivados das fontes gravadas — a camada de
 # consulta temporal) e o AGAINDEX Knowledge Graph (camada
 # derivada sobre genealogia + memória + dataset: entidades
-# e relações gravadas, nunca editada à mão). Determinístico, zero
+# e relações gravadas, nunca editada à mão) e a AGAINDEX
+# Control Tower (supervisor de fluxo OBSERVADOR: registra a
+# execução do pipeline no livro de execuções e publica o
+# relatório de saúde da infraestrutura — famílias, órfãos,
+# pendências, rastreio de versão; nunca controla nem
+# dispara). Determinístico, zero
 # olho/IA — não toca no orçamento das caçadas de estações. Grava
 # só dentro de dados/.
 
@@ -35,6 +40,10 @@ on:
 
 permissions:
   contents: write
+  # A torre LÊ o histórico de execuções do próprio repo
+  # (workflow runs de todas as famílias). Leitura só —
+  # a torre nunca dispara nem altera workflow.
+  actions: read
 
 concurrency:
   group: dados
@@ -45,6 +54,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Marca o início da corrida (livro de execuções)
+        run: echo "REGISTRO_INICIO=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -73,6 +84,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.teste_grafo
+      - name: Testes da torre de controle (Control Tower)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.teste_torre
       - name: Empacotador (dataset + métricas + changelog)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -109,8 +124,17 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.grafo
+      - name: Registro de execução (epílogo da Control Tower)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.registro
+      - name: Torre de controle (AGAINDEX Control Tower)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -m dados.torre
       - name: Grava as saídas do braço de dados
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia, memoria e grafo" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json dados/grafo.json dados/GRAFO.md
+          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia, memoria, grafo e torre" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json dados/grafo.json dados/GRAFO.md dados/torre.json dados/TORRE.md dados/torre/registro-execucoes.jsonl
