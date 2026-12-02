@@ -392,11 +392,83 @@ def _normalizar(propostas):
     return saida
 
 
-def _recontar(m, propostas):
-    """Totais do laco DERIVADOS do arquivo de propostas (nunca
+def _ids_entregas(base, desde=""):
+    """Ids DISTINTOS das entregas guardadas (results-*.json com
+    places) varridas desde `desde` — a fonte derivavel das
+    leituras. Id = nome do arquivo (estavel, rastreavel)."""
+    ids = set()
+    try:
+        arquivos = sorted(base.glob("results-*.json"))
+    except Exception:
+        return []
+    for arq in arquivos:
+        d = _load_json(arq, {})
+        if not isinstance(d, dict) or not d.get("places"):
+            continue
+        if (d.get("swept_at") or "") < (desde or ""):
+            continue
+        ids.add(arq.name)
+    return sorted(ids)
+
+
+def _dedos_invalidacoes_arquivo(base):
+    """Dedos distintos dos flips da memoria viva guardados em
+    changes.json — a fonte derivavel das invalidacoes. Conta
+    TODOS os diffs do arquivo (a colheita nao filtra por data),
+    ANTES de qualquer corte de prioridade da reflexao: flip
+    registrado e invalidacao, tenha ou nao virado proposta."""
+    dedos = set()
+    for c in _load_json(base / "changes.json", []) or []:
+        if not isinstance(c, dict):
+            continue
+        for diff in c.get("diffs") or []:
+            dedos.add(_dedo({
+                "tipo": "memoria_viva", "caso": c.get("name"),
+                "criterio": diff.get("criterion"),
+                "url": c.get("url", "")}))
+    return sorted(dedos)
+
+
+def _contagem_colheita(divs):
+    """Contagem da colheita INTEIRA, feita ANTES da ordenacao
+    por prioridade e do corte de apresentacao ao olho (B12):
+    os dedos de TODAS as divergencias colhidas no turno e,
+    dentro delas, os dedos das invalidacoes (memoria_viva) —
+    mesmo quando a memoria_viva cai alem da posicao do corte.
+    `apresentacoes_ao_olho` e a unica medida cortada (10): e o
+    que o nome diz, apresentacoes, nao duvidas."""
+    return {
+        "dedos_contados": sorted({d["dedo"] for d in divs}),
+        "dedos_invalidacoes": sorted(
+            {d["dedo"] for d in divs
+             if d.get("tipo") == "memoria_viva"}),
+        "apresentacoes_ao_olho": min(len(divs), 10),
+    }
+
+
+def _recontar(m, propostas, base=None):
+    """Totais do laco DERIVADOS dos registros guardados (nunca
     acumulados as cegas): mescla de corridas nao corrompe a
-    conta. reads_done/doubts/invalidations seguem por corrida."""
-    tot = m["totais"]
+    conta e rodar a contagem duas vezes da o mesmo numero
+    (uniao de conjuntos, nao soma — reparo B4/B12, auditoria
+    de 2026-12-02).
+
+    - lessons_*: do arquivo de propostas.
+    - reads_done: entregas DISTINTAS desde `desde` — arquivos
+      results-*.json no disco + listas `entregas_contadas`
+      persistidas por corrida em metricas.json.
+    - doubts_escalated: dedos DISTINTOS de duvida — os dedos
+      das propostas + listas `dedos_contados` persistidas por
+      corrida (colheita inteira, antes do corte de 10).
+    - invalidations: dedos DISTINTOS de flips da memoria viva
+      — changes.json + listas `dedos_invalidacoes` por corrida
+      (contados na colheita, antes do corte de prioridade).
+
+    As listas unidas ficam em m["contados"], pra qualquer
+    corrida seguinte derivar dos mesmos registros."""
+    if base is None:
+        base = BASE
+    tot = m.setdefault("totais", {})
     tot["lessons_proposed"] = len(propostas)
     tot["lessons_promoted"] = sum(
         1 for p in propostas if p.get("status") == "promovida")
@@ -404,6 +476,28 @@ def _recontar(m, propostas):
         1 for p in propostas if p.get("status") == "rejeitada")
     tot["lessons_held_for_jarbas"] = sum(
         1 for p in propostas if p.get("status") == "segurada")
+    entregas = set(_ids_entregas(base, m.get("desde") or ""))
+    dedos = {p.get("dedo") for p in propostas if p.get("dedo")}
+    invalidacoes = set(_dedos_invalidacoes_arquivo(base))
+    guardados = m.get("contados") or {}
+    entregas |= set(guardados.get("entregas") or [])
+    dedos |= set(guardados.get("dedos_duvidas") or [])
+    invalidacoes |= set(guardados.get("dedos_invalidacoes") or [])
+    for corrida in m.get("por_corrida") or []:
+        if not isinstance(corrida, dict):
+            continue
+        entregas |= set(corrida.get("entregas_contadas") or [])
+        dedos |= set(corrida.get("dedos_contados") or [])
+        invalidacoes |= set(
+            corrida.get("dedos_invalidacoes") or [])
+    m["contados"] = {
+        "entregas": sorted(entregas),
+        "dedos_duvidas": sorted(dedos),
+        "dedos_invalidacoes": sorted(invalidacoes),
+    }
+    tot["reads_done"] = len(entregas)
+    tot["doubts_escalated"] = len(dedos)
+    tot["invalidations"] = len(invalidacoes)
     return m
 
 
@@ -455,18 +549,33 @@ def refletir(run_id=""):
              if p.get("status") != "rejeitada"}
     divs = [d for d in colher_divergencias()
             if d["dedo"] not in dedos]
-    # Teto por turno: gabarito e contradicao primeiro (sao os
-    # erros com prova mais forte); o resto espera o proximo.
+    # Contagem na COLHEITA, antes de qualquer corte (B4/B12):
+    # dedos de todas as divergencias do turno, invalidacoes
+    # (memoria_viva) idem, e as entregas distintas contadas —
+    # listas persistidas na corrida pra derivacao idempotente.
+    contagem = _contagem_colheita(divs)
+    corrida = {"at": _now(), "run": run_id,
+               "apresentacoes_ao_olho":
+                   contagem["apresentacoes_ao_olho"],
+               "dedos_contados": contagem["dedos_contados"],
+               "dedos_invalidacoes":
+                   contagem["dedos_invalidacoes"],
+               "entregas_contadas": _ids_entregas(
+                   BASE, m.get("desde") or ""),
+               "propostas_novas": 0}
+    # Teto de APRESENTACAO por turno: gabarito e contradicao
+    # primeiro (sao os erros com prova mais forte); o resto
+    # espera o proximo. O corte limita o que vai ao olho —
+    # nunca o que foi contado acima.
     _prio = {"gabarito": 0, "contradicao": 1,
              "nao_diz_com_irmao": 2, "memoria_viva": 3}
     divs.sort(key=lambda d: _prio.get(d["tipo"], 9))
     divs = divs[:10]
-    corrida = {"at": _now(), "run": run_id,
-               "divergencias": len(divs), "propostas_novas": 0}
     if not divs:
         log("reflexao: nenhuma divergencia nova — nenhuma licao "
             "(nunca fabricar)")
         m["por_corrida"].append(corrida)
+        _recontar(m, propostas)
         _metricas_save(m)
         return 0
     try:
@@ -480,27 +589,14 @@ def refletir(run_id=""):
         log(f"reflexao: olho indisponivel ({type(e).__name__}: "
             f"{str(e)[:120]}) — licoes ficam pro proximo turno")
         m["por_corrida"].append(corrida)
+        _recontar(m, propostas)
         _metricas_save(m)
         return 0
-    # metricas da corrida: leituras entregues nas ultimas 2h
-    # (janela do turno, pelo swept_at) + divergencias como
-    # duvidas escaladas pro laco.
-    recentes = 0
-    corte = (datetime.now(JST) - timedelta(hours=2)).isoformat(
-        timespec="seconds")
-    for arq in BASE.glob("results-*.json"):
-        try:
-            d = _load_json(arq, {})
-            if (d.get("swept_at") or "") >= corte and d.get(
-                    "places"):
-                recentes += 1
-        except Exception:
-            pass
-    corrida["reads_done"] = recentes
-    _metricas_bump(
-        m, reads_done=recentes, doubts_escalated=len(divs),
-        invalidations=sum(1 for d in divs
-                          if d["tipo"] == "memoria_viva"))
+    # Sem bump aditivo (B4): reads/doubts/invalidations sao
+    # DERIVADOS por _recontar dos registros guardados (entregas
+    # distintas, dedos das propostas + dedos_contados da
+    # colheita, flips da memoria viva) — a janela movel de 2h
+    # que cada corrida recontava nao existe mais.
     novas = 0
     for item in got.get("lessons", []) or []:
         try:
