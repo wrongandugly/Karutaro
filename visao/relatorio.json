@@ -1,0 +1,74 @@
+{
+ "robo": "visao",
+ "gerado_em": "2026-12-02T18:31:14+09:00",
+ "recorte": "fila pet NAO DIZ do diretório (wave-*.json em ordem alfabética, estação na ordem do arquivo); corrida incremental: as primeiras 30 ainda não processadas",
+ "config": {
+  "rotulos": [
+   "dog_run",
+   "estacionamento",
+   "banheiro",
+   "area_piquenique",
+   "loja",
+   "restaurante",
+   "nenhum_desses"
+  ],
+  "max_estacoes": 30,
+  "teto_olho_por_estacao": 6,
+  "teto_olho_global": 180,
+  "max_fotos_colhidas": 16,
+  "limite_hamming_dhash": 5
+ },
+ "corrida": {
+  "fila_total_nao_diz": 124,
+  "ja_processadas_antes": 0,
+  "estacoes_tentadas": 30,
+  "estacoes_com_fotos": 27,
+  "fotos_colhidas": 238,
+  "fotos_duplicadas_descartadas": 42,
+  "descartes_por_motivo": {
+   "quase_duplicata": 38,
+   "duplicata_exata": 4
+  },
+  "chamadas_olho": 125,
+  "ilegiveis": 15,
+  "fotos_nenhum_desses": 63,
+  "por_rotulo": {
+   "dog_run": {
+    "claras": 0,
+    "ambiguas": 0
+   },
+   "estacionamento": {
+    "claras": 9,
+    "ambiguas": 0
+   },
+   "banheiro": {
+    "claras": 5,
+    "ambiguas": 0
+   },
+   "area_piquenique": {
+    "claras": 1,
+    "ambiguas": 1
+   },
+   "loja": {
+    "claras": 19,
+    "ambiguas": 6
+   },
+   "restaurante": {
+    "claras": 19,
+    "ambiguas": 9
+   }
+  },
+  "erros": {
+   "aomori:みんまや": "erro_pagina: HTTPError",
+   "aomori:たいらだて": "erro_pagina: HTTPError"
+  },
+  "motivo_parada": null,
+  "evidencias_novas": 69
+ },
+ "acumulado": {
+  "estacoes_processadas": 30,
+  "evidencias_registradas": 69
+ },
+ "regra": "A foto MOSTRA, não sentencia: evidência de foto nunca é veredito de critério. Virar veredito exige o passo de ativação com QA do Jarbas — fora desta v1.",
+ "ativacao": "Nada aqui altera ficha nem alimenta o montador. Evidência virar veredito é o passo de ativação, com QA do Jarbas."
+}
