@@ -41,6 +41,37 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    `validar_painel` (também chamado pelo validador) derruba a
    corrida se alguma métrica sair sem procedência. Painel
    INTERNO: a publicação vem com a vitrine (leaderboard).
+6. **validade.py** — o robô de validade: varre o dataset e mede o
+   frescor da evidência de cada fato contra a janela da categoria
+   (tabela abaixo), publicando `validade.json` — contagens
+   fresco/vencendo/vencido por categoria, % do banco dentro da
+   validade, o fato mais antigo e a **fila de revisita** (os
+   vencidos, ordenados: página alterada primeiro, depois o mais
+   vencido). Fato sem `data_verificacao` utilizável é classe de
+   problema própria, listada — nunca tratado como fresco. Para
+   fatos da fila cuja URL está no cache de portais da frota
+   (`cache-portais.json`), busca a página viva com o buscador da
+   frota e compara a assinatura (sha256 do payload extraído)
+   com a guardada: diferente = `pagina_alterada: true`. Sem
+   cache/falha/teto de buscas = `null` com motivo — nunca chute.
+   Cobertura honesta: hoje o cache guarda tabelas de páginas-
+   índice de portais (1 entrada), não as páginas das estações —
+   a detecção nasce pronta, mas devolve `sem_cache` para
+   praticamente toda a fila até o cache cobrir as páginas-fonte.
+
+   | categoria | janela | por quê |
+   |---|---|---|
+   | preco_datado | 30 dias | preço apodrece rápido; a coleta oficial é semanal/mensal |
+   | politica_local | 180 dias | regra de lugar muda com temporada/gestão |
+   | nao_diz | 180 dias | a fonte pode passar a dizer (o vigia já viu NÃO DIZ virar PODE) |
+   | fato_estacao | 365 dias | fato estrutural muda devagar; ciclo anual das ondas |
+   | fora da tabela | 30 dias + sinalizada | nunca um prazo folgado inventado |
+
+   **Vencido = precisa revisitar, NUNCA "errado"**: fato vencido
+   continua no dataset, sinalizado — a validade mede o frescor
+   da evidência, não a verdade do fato. A fila de revisita é uma
+   SAÍDA: ligar a fila às prioridades da caça é o passo de
+   ativação, depois do prazo das estações (2026-12-04).
 
 ## Regras que não se quebram
 
@@ -61,11 +92,15 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
 
 Automático: qualquer push em `dados/**` dispara
 `.github/workflows/dados.yml` (testes → empacotador → gerador →
-validador → painel de qualidade → grava as saídas via salva.py).
+validador → painel de qualidade → robô de validade → grava as
+saídas via salva.py). O mesmo workflow roda por agenda toda
+**segunda às 09:00 JST** — a varredura de validade semanal sai
+antes da coleta da cesta (segunda 10:00 JST).
 
 Manual: `python3 -m dados.empacotador && python3 -m dados.gerador
-&& python3 -m dados.validador && python3 -m dados.qualidade` e
-`python3 -m dados.teste_dados && python3 -m dados.teste_qualidade`.
+&& python3 -m dados.validador && python3 -m dados.qualidade &&
+python3 -m dados.validade` e `python3 -m dados.teste_dados &&
+python3 -m dados.teste_qualidade && python3 -m dados.teste_validade`.
 
 Peças seguintes (ainda NÃO aprovadas/construídas): leaderboard
 público (a vitrine de avaliação, equivalente ao SEAL da Scale) e a
