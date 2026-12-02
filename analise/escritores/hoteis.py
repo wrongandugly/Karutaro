@@ -84,10 +84,13 @@ def main():
             conhecidos.add(jid)
     _gravar_json(BASE / "filas" / "hotel.json", cfg)
     # ---- escrita --------------------------------------------------
+    estado_path = BASE / "estado" / "hotel.json"
     rankings, areas = {}, {}
     conjunto = _conjunto()
     feitos_hoje = 0
     refeitos_hoje = 0
+    vis_instalacao = 0  # B37
+    vis_desconhecidos = 0  # B37
     for lugar in cfg.get("lugares", []):
         lid = lugar["id"]
         ja_feito = lid in estado["feitos"]
@@ -101,6 +104,7 @@ def main():
         except processa.LugarEstacionado as e:
             estado["estacionados"][lid] = {"motivo": str(e),
                                            "em": processa.HOJE}
+            _gravar_json(estado_path, estado)  # B38: incremental
             print(f"ESTACIONADO {lid}: {e}")
             continue
         destino = BASE / "paginas" / "hotel" / f"{lid}.html"
@@ -110,6 +114,11 @@ def main():
         estado["feitos"][lid] = {"em": processa.HOJE,
                                  "pagina": f"analise/paginas/hotel/{lid}.html"}
         estado["estacionados"].pop(lid, None)
+        _gravar_json(estado_path, estado)  # B38: incremental
+        _vis = auditoria.get("visibilidade") or {}
+        vis_instalacao += int(
+            _vis.get("rotulos_instalacao_encontrados_nao_tratados") or 0)
+        vis_desconhecidos += int(_vis.get("picto_desconhecidos") or 0)
         resumo = leitura.resumo_de_auditoria(auditoria)
         conjunto = [c for c in conjunto if c.get("id") != lid]
         if resumo:
@@ -119,10 +128,14 @@ def main():
         else:
             feitos_hoje += 1
         print(f"OK {lid} -> {destino}")
-    _gravar_json(BASE / "estado" / "hotel.json", estado)
+    _gravar_json(estado_path, estado)
     print(f"hotel: {feitos_hoje} página(s) nova(s) e {refeitos_hoje} "
           f"refeita(s); colhidos={len(cfg.get('lugares', []))} "
           f"feitos={len(estado['feitos'])}")
+    # B37: deriva do dicionário VISÍVEL no resumo da corrida
+    print(f"visibilidade B37 hotel: "
+          f"rotulos_instalacao_nao_tratados={vis_instalacao} "
+          f"picto_desconhecidos={vis_desconhecidos}")
     return 0
 
 
