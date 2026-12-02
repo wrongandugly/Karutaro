@@ -696,6 +696,84 @@ def montar(raiz):
                 "manifesto de retratos exista — memória "
                 "parcial, declarada")
 
+    # ----- AGAINDEX Knowledge Graph (robô de grafo)
+    grf = _ler_json(raiz / "dados" / "grafo.json")
+    if grf is None:
+        for chave, rotulo in (
+                ("grafo_nos",
+                 "Nós no AGAINDEX Knowledge Graph"),
+                ("grafo_arestas",
+                 "Arestas no AGAINDEX Knowledge Graph"),
+                ("grafo_fatos_pct",
+                 "Fatos do dataset presentes no grafo "
+                 "(%)")):
+            metricas[chave] = _nao_diz(
+                rotulo, "dados/grafo.json",
+                "grafo não encontrado no repo — o robô de "
+                "grafo ainda não rodou neste retrato do "
+                "banco")
+    else:
+        fonte_gr = "dados/grafo.json"
+        data_gr = _data_de(grf.get("gerado_em"))
+        res_gr = grf.get("resumo") or {}
+
+        def _metrica_gr(chave, rotulo, campo, **extra):
+            valor = res_gr.get(campo)
+            if valor is None:
+                return _nao_diz(
+                    rotulo, fonte_gr,
+                    "grafo.json presente, mas sem o campo "
+                    f"'resumo.{campo}' — grafo de formato "
+                    "inesperado")
+            return _metrica(rotulo, valor, fonte_gr, data_gr,
+                            **extra)
+
+        metricas["grafo_nos"] = _metrica_gr(
+            "grafo_nos", "Nós no AGAINDEX Knowledge Graph",
+            "total_nos",
+            base={"por_tipo": res_gr.get("nos_por_tipo")},
+            nota="Entidades do grafo de conhecimento "
+                 "(lugar, fonte, fato, ficha, dataset, "
+                 "pergunta, métrica, evento) — camada "
+                 "DERIVADA sobre genealogia + memória + "
+                 "dataset (dados/grafo.py): a verdade "
+                 "continua nas fichas e no dataset, o "
+                 "grafo é o mapa. Nó só entra com chave "
+                 "gravada; identidade não resolvida vira "
+                 "nó separado e conta, nunca se funde por "
+                 "nome parecido.")
+        metricas["grafo_arestas"] = _metrica_gr(
+            "grafo_arestas",
+            "Arestas no AGAINDEX Knowledge Graph",
+            "total_arestas",
+            base={"por_tipo": res_gr.get("arestas_por_tipo")},
+            nota="Relações gravadas entre as entidades "
+                 "(extraído de, usado em, incluído em, "
+                 "avaliado por, medido por, mudou em, "
+                 "sobre). Aresta só com registro — a regra "
+                 "de ouro da genealogia, herdada sem "
+                 "afrouxar: nada de ligar por semelhança "
+                 "de nome, proximidade ou inferência.")
+        metricas["grafo_fatos_pct"] = _metrica_gr(
+            "grafo_fatos_pct",
+            "Fatos do dataset presentes no grafo (%)",
+            "fatos_no_grafo_pct",
+            base={"fatos_no_grafo":
+                      res_gr.get("fatos_no_grafo"),
+                  "fatos_dataset_linhas":
+                      res_gr.get("fatos_dataset_linhas"),
+                  "nao_resolvidos":
+                      (res_gr.get("nao_resolvidos") or {})
+                      .get("total_registros")},
+            nota="O % é sobre as LINHAS do dataset: "
+                 "linhas duplicadas da mesma identidade "
+                 "(fato, url) viram um nó só — a diferença "
+                 "é duplicata contada, não fato perdido. "
+                 "Fato presente no grafo não quer dizer "
+                 "ligado a tudo: fato sem origem por campo "
+                 "gravado entra só com a aresta do dataset "
+                 "e conta em não resolvidos.")
+
     painel = {
         "painel": "qualidade",
         "gerado_em": datetime.now(JST).isoformat(timespec="seconds"),
@@ -790,6 +868,8 @@ SECOES = (
     ("Memória histórica", (
         "memoria_retratos", "memoria_profundidade",
         "memoria_eventos")),
+    ("AGAINDEX Knowledge Graph", (
+        "grafo_nos", "grafo_arestas", "grafo_fatos_pct")),
     ("Cobertura de estações", (
         "estacoes_cobertura", "estacoes_por_provincia")),
     ("Caça e pilha de difíceis", (
