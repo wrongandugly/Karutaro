@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T18:23:17+09:00",
+ "gerado_em": "2026-12-02T18:25:06+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -383,7 +383,7 @@
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-02",
    "base": {
-    "corridas_sem_mudanca": 3,
+    "corridas_sem_mudanca": 5,
     "fatos_no_ultimo_retrato": 2947
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
@@ -411,27 +411,50 @@
   },
   "grafo_nos": {
    "rotulo": "Nós no AGAINDEX Knowledge Graph",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "valor": 5821,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "por_tipo": {
+     "dataset": 3,
+     "evento": 14,
+     "fato": 3084,
+     "ficha": 855,
+     "fonte": 763,
+     "lugar": 855,
+     "pergunta": 247
+    }
+   },
+   "nota": "Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido."
   },
   "grafo_arestas": {
    "rotulo": "Arestas no AGAINDEX Knowledge Graph",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "valor": 11823,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "por_tipo": {
+     "avaliado_por": 247,
+     "extraido_de": 2671,
+     "incluido_em": 3381,
+     "mudou_em": 50,
+     "sobre": 2737,
+     "usado_em": 2737
+    }
+   },
+   "nota": "Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência."
   },
   "grafo_fatos_pct": {
    "rotulo": "Fatos do dataset presentes no grafo (%)",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco",
+   "valor": 100.0,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "fatos_no_grafo": 3084,
+    "fatos_dataset_linhas": 3084,
+    "nao_resolvidos": 48
+   },
+   "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos."
   }
  }
 }

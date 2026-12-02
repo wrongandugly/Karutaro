@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:23:17+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:25:06+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -60,7 +60,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Memória histórica
 
 - **Retratos datados da memória:** 2 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-02)_
-  - conta: corridas_sem_mudanca = 3; fatos_no_ultimo_retrato = 2947
+  - conta: corridas_sem_mudanca = 5; fatos_no_ultimo_retrato = 2947
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-02)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -70,9 +70,15 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Knowledge Graph
 
-- **Nós no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
-- **Arestas no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
-- **Fatos do dataset presentes no grafo (%):** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
+- **Nós no AGAINDEX Knowledge Graph:** 5821 _(fonte: dados/grafo.json, data: 2026-12-02)_
+  - conta: por_tipo = dataset: 3; evento: 14; fato: 3084; ficha: 855; fonte: 763; lugar: 855; pergunta: 247
+  - nota: Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.
+- **Arestas no AGAINDEX Knowledge Graph:** 11823 _(fonte: dados/grafo.json, data: 2026-12-02)_
+  - conta: por_tipo = avaliado_por: 247; extraido_de: 2671; incluido_em: 3381; mudou_em: 50; sobre: 2737; usado_em: 2737
+  - nota: Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.
+- **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-02)_
+  - conta: fatos_no_grafo = 3084; fatos_dataset_linhas = 3084; nao_resolvidos = 48
+  - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
 
 ## Cobertura de estações
 

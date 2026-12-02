@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-02T18:23:17+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-02T18:25:07+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -11,15 +11,15 @@ Gerado em 2026-12-02T18:23:17+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 ## Maiores centros — fontes (fatos extraídos)
 
 - 17 fatos — https://www.jalan.net/ranking/onsen/SML_160605.html
-- 7 fatos — https://iwatetabi.jp/spots/5931/
-- 7 fatos — https://visithachinohe.com/spot/michinoeki_nango/
-- 7 fatos — https://www.pref.iwate.jp/agri/i-agri/local/ichinoseki/sanchi/2011049.html
-- 7 fatos — https://x.com/komochi_eki
-- 7 fatos — https://www.michinoeki-goka.jp/
+- 7 fatos — https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811
 - 7 fatos — https://yamanoideyu.com/gourmet/article.php?p=124
-- 7 fatos — https://hirakawa-gurume.com/hirakawa-onsen/okariyagoten
-- 7 fatos — https://www.gunma-gt.jp/experience/%E9%81%93%E3%81%AE%E9%A7%85-%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C/
-- 7 fatos — https://agakanren.com/tourism/341/
+- 7 fatos — https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/mitakidou.html
+- 7 fatos — https://my-michi.com/2025/07/35769824/special-michiko53-6/
+- 7 fatos — http://www.m-katsura.com/
+- 7 fatos — https://www.town.sannohe.aomori.jp/soshiki/machidukuri/kankou/1/5348.html
+- 7 fatos — https://www.michinoeki-tohoku.com/michinoeki/aomori/389
+- 7 fatos — https://www.takasaki-kankoukyoukai.or.jp/?p=7311
+- 7 fatos — https://gunma-kanko.jp/spots/615
 
 ## Maiores centros — lugares (fatos sobre)
 
@@ -27,11 +27,11 @@ Gerado em 2026-12-02T18:23:17+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 - 20 fatos — 道後温泉 (facts.json::道後温泉)
 - 12 fatos — 宮城県庁 (facts.json::宮城県庁)
 - 10 fatos — 白沢 (facts.json::白沢)
-- 8 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
-- 8 fatos — 道の駅村田 (facts.json::道の駅村田)
 - 8 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
-- 8 fatos — 道の駅 平泉 (facts.json::道の駅 平泉)
+- 8 fatos — 道の駅村田 (facts.json::道の駅村田)
+- 8 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
 - 8 fatos — 道の駅 六合 (facts.json::道の駅 六合)
+- 8 fatos — 道の駅 平泉 (facts.json::道の駅 平泉)
 - 8 fatos — 六合 (facts.json::六合)
 
 ## Cobertura e limites declarados
