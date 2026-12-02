@@ -156,6 +156,9 @@ def main():
            and nome_lixo("Warner Bros. Entertainment Inc.") is None
            and nome_lixo("R290とちお") is None,
            "nome_lixo poupa nome de verdade (até marca/franquia)")
+        ok(nome_lixo("tabelog.com (página de verificação de "
+                     "segurança)") is not None,
+           "nome_lixo pega domínio com sufixo (página de bot-check)")
         mets = empacotador.metricas_de(linhas, stats, quar)
         ok(mets["quarentena_nomes_lixo"]["linhas_excluidas"] == 5
            and len(mets["quarentena_nomes_lixo"]["nomes"]) == 2,
