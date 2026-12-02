@@ -17,7 +17,11 @@ Falha a corrida (exit 1) se:
   - nome de lugar que é LIXO (erro de página — "403 Forbidden" —,
     domínio, token interno, fragmento): string de erro NÃO é nome
     de lugar; a guarda é `nome_lixo` (dados/nomes.py) e ela barra
-    dataset, benchmark e amostra (lição de 2026-12-02).
+    dataset, benchmark e amostra (lição de 2026-12-02);
+  - métrica do painel de qualidade (dados/painel-qualidade.json,
+    quando presente) com valor e sem fonte_arquivo/data, ou NÃO
+    DIZ sem motivo — o portão é `validar_painel`
+    (dados/qualidade.py).
 
 É o equivalente, neste braço, ao juiz calibrado da Scale: número
 sem procedência não publica. Determinístico, zero IA/olho.
@@ -28,6 +32,7 @@ import json
 import sys
 from pathlib import Path
 
+from dados import qualidade
 from dados.nomes import lugar_do_fato, nome_lixo
 
 CAMPOS_DATASET = ("fato", "categoria", "citacao", "fonte", "url",
@@ -141,6 +146,19 @@ def main():
     erros += validar_dataset(linhas)
     erros += validar_benchmark(perguntas)
     erros += [f"amostra: {e}" for e in validar_benchmark(amostra)]
+    # o painel de qualidade, quando já existe no repo, passa pelo
+    # mesmo portão: métrica com valor sem fonte/data (ou NÃO DIZ
+    # sem motivo) derruba a corrida — número sem procedência não
+    # publica nem no painel (a geração em si se auto-valida em
+    # dados/qualidade.py)
+    painel_arq = base / "painel-qualidade.json"
+    if painel_arq.exists():
+        try:
+            painel = json.loads(
+                painel_arq.read_text(encoding="utf-8"))
+            erros += qualidade.validar_painel(painel)
+        except ValueError as e:
+            erros.append(f"painel: JSON inválido: {e}")
     if len(amostra) > 50:
         erros.append(f"amostra com {len(amostra)} perguntas (> 50)")
     if erros:
