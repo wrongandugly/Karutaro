@@ -33,7 +33,7 @@ jobs:
           # manual ou por push que toque avaliacao/rodar.json.
           if [ "${{ github.event_name }}" != "push" ]; then
             echo "roda=1" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only HEAD~1 HEAD | grep -qx "avaliacao/rodar.json"; then
+          elif echo '${{ toJSON(github.event.commits) }}' | grep -q "avaliacao/rodar.json"; then
             echo "roda=1" >> "$GITHUB_OUTPUT"
           else
             echo "roda=0" >> "$GITHUB_OUTPUT"
