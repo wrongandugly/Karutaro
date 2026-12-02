@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""VALIDADOR — o portão de procedência do braço de dados.
+
+Falha a corrida (exit 1) se:
+  - qualquer linha do dataset não tiver os 6 campos obrigatórios
+    preenchidos (fato, categoria, citacao, fonte, url,
+    data_verificacao — url pode ser vazia SÓ em preco_datado de
+    estatística oficial, cuja fonte nomeada é a procedência);
+  - linha de politica_local/fato_estacao do dataset estiver sem
+    citação verbatim;
+  - qualquer pergunta do benchmark estiver sem citação E sem
+    procedência completa (fonte + data de verificação). Perguntas
+    nao_diz não têm citação por definição — a procedência é a
+    fonte conferida + a data; preco_datado de estatística oficial
+    idem (fonte nomeada + data + período na pergunta);
+  - categoria ou dificuldade fora do vocabulário fechado.
+
+É o equivalente, neste braço, ao juiz calibrado da Scale: número
+sem procedência não publica. Determinístico, zero IA/olho.
+Rodar: python3 -m dados.validador (da raiz do repo).
+"""
+
+import json
+import sys
+from pathlib import Path
+
+CAMPOS_DATASET = ("fato", "categoria", "citacao", "fonte", "url",
+                  "data_verificacao")
+CAMPOS_PERGUNTA = ("pergunta", "resposta_referencia", "citacao",
+                   "fonte", "data_verificacao", "categoria",
+                   "dificuldade")
+CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado",
+              "nao_diz")
+DIFICULDADES = ("baixa", "media", "alta")
+
+
+def _ler_jsonl(caminho):
+    itens = []
+    for i, linha in enumerate(
+            Path(caminho).read_text(encoding="utf-8").splitlines(), 1):
+        if not linha.strip():
+            continue
+        try:
+            itens.append(json.loads(linha))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{caminho}:{i}: JSON inválido: {e}")
+    return itens
+
+
+def validar_dataset(linhas):
+    erros = []
+    for i, l in enumerate(linhas, 1):
+        for campo in CAMPOS_DATASET:
+            if campo not in l:
+                erros.append(f"dataset linha {i}: falta o campo "
+                             f"'{campo}'")
+        if erros and len(erros) > 20:
+            break
+        if not str(l.get("fato", "")).strip():
+            erros.append(f"dataset linha {i}: fato vazio")
+        if l.get("categoria") not in CATEGORIAS:
+            erros.append(f"dataset linha {i}: categoria fora do "
+                         f"vocabulário: {l.get('categoria')!r}")
+        if not str(l.get("fonte", "")).strip():
+            erros.append(f"dataset linha {i}: fonte vazia")
+        if not str(l.get("data_verificacao", "")).strip():
+            erros.append(f"dataset linha {i}: sem data_verificacao")
+        if (l.get("categoria") in ("politica_local", "fato_estacao")
+                and not str(l.get("citacao", "")).strip()):
+            erros.append(f"dataset linha {i}: {l.get('categoria')} "
+                         "sem citação verbatim")
+        if (l.get("categoria") != "preco_datado"
+                and not str(l.get("url", "")).strip()):
+            erros.append(f"dataset linha {i}: sem url de procedência")
+    return erros
+
+
+def validar_benchmark(perguntas):
+    erros = []
+    for i, q in enumerate(perguntas, 1):
+        for campo in CAMPOS_PERGUNTA:
+            if campo not in q:
+                erros.append(f"benchmark linha {i}: falta o campo "
+                             f"'{campo}'")
+        if not str(q.get("pergunta", "")).strip():
+            erros.append(f"benchmark linha {i}: pergunta vazia")
+        if not str(q.get("resposta_referencia", "")).strip():
+            erros.append(f"benchmark linha {i}: sem "
+                         "resposta_referencia")
+        if q.get("categoria") not in CATEGORIAS:
+            erros.append(f"benchmark linha {i}: categoria fora do "
+                         f"vocabulário: {q.get('categoria')!r}")
+        if q.get("dificuldade") not in DIFICULDADES:
+            erros.append(f"benchmark linha {i}: dificuldade fora "
+                         f"do vocabulário: {q.get('dificuldade')!r}")
+        tem_citacao = bool(str(q.get("citacao", "")).strip())
+        tem_procedencia = (bool(str(q.get("fonte", "")).strip())
+                           and bool(str(
+                               q.get("data_verificacao", "")).strip()))
+        if not tem_citacao and not tem_procedencia:
+            erros.append(f"benchmark linha {i}: sem citação e sem "
+                         "procedência (fonte + data)")
+        if (q.get("categoria") in ("politica_local", "fato_estacao")
+                and not tem_citacao):
+            erros.append(f"benchmark linha {i}: "
+                         f"{q.get('categoria')} sem citação verbatim")
+    return erros
+
+
+def main():
+    base = Path(__file__).resolve().parent
+    erros = []
+    try:
+        linhas = _ler_jsonl(base / "dataset-v1.jsonl")
+        perguntas = _ler_jsonl(base / "benchmark-v1.jsonl")
+        amostra = _ler_jsonl(base / "amostra-50.jsonl")
+    except (OSError, ValueError) as e:
+        print(f"VALIDADOR: {e}")
+        return 1
+    erros += validar_dataset(linhas)
+    erros += validar_benchmark(perguntas)
+    erros += [f"amostra: {e}" for e in validar_benchmark(amostra)]
+    if len(amostra) > 50:
+        erros.append(f"amostra com {len(amostra)} perguntas (> 50)")
+    if erros:
+        print(f"VALIDADOR: {len(erros)} erro(s)")
+        for e in erros[:20]:
+            print("  -", e)
+        return 1
+    print(f"VALIDADOR OK: dataset {len(linhas)} linhas, "
+          f"benchmark {len(perguntas)} perguntas, "
+          f"amostra {len(amostra)} — tudo com procedência.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
