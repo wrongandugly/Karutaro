@@ -1,0 +1,50 @@
+name: Braço de dados — empacotador e fábrica do benchmark
+
+# Peças 1 e 2 do braço de dados (modelo Scale): empacota o banco
+# verificado em dataset versionado e gera o benchmark Japan Ground
+# Truth. Determinístico, zero olho/IA — não toca no orçamento das
+# caçadas de estações. Grava só dentro de dados/.
+
+on:
+  push:
+    paths:
+      - 'dados/**'
+      - '.github/workflows/dados.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  empacotar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes do braço de dados
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.teste_dados
+      - name: Empacotador (dataset + métricas + changelog)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.empacotador
+      - name: Gerador (benchmark + resumo + amostra-50)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.gerador
+      - name: Validador (portão de procedência)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.validador
+      - name: Grava as saídas do braço de dados
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "dados: dataset v1, metricas, benchmark e amostra" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl
