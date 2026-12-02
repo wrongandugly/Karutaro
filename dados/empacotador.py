@@ -26,7 +26,12 @@ Regras de honestidade (o coração do produto):
   - preço de estatística oficial entra com a linha de crédito
     oficial quando o arquivo a traz (e-Stat); sem ela, a procedência
     é a fonte nomeada + data (a métrica de % com citação mostra isso
-    abertamente, por categoria).
+    abertamente, por categoria);
+  - nome de lugar que é LIXO (erro de página tipo "403 Forbidden",
+    domínio, token interno, fragmento) põe o lugar inteiro em
+    QUARENTENA: nada dele entra, as linhas são contadas e o nome é
+    listado em metricas.json (guarda `nome_lixo`, dados/nomes.py —
+    string de erro NÃO é nome de lugar, lição de 2026-12-02).
 
 Formato canônico do campo `fato` (o gerador depende dele):
     "<lugar> — <tópico>: <resposta>"
@@ -42,6 +47,8 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+
+from dados.nomes import nome_lixo
 
 VERSAO = "1.0"
 CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado", "nao_diz")
@@ -121,7 +128,14 @@ def _linha(fato, categoria, citacao, fonte, url, data):
     }
 
 
-def de_facts_json(raiz, stats):
+def _registra_quarentena(quar, nome, motivo, arquivo):
+    chave = (nome, arquivo)
+    if all((q["nome"], q["fonte_arquivo"]) != chave for q in quar):
+        quar.append({"nome": nome, "motivo": motivo,
+                     "fonte_arquivo": arquivo})
+
+
+def de_facts_json(raiz, stats, quar):
     linhas = []
     caminho = raiz / "facts.json"
     if not caminho.exists():
@@ -132,6 +146,14 @@ def de_facts_json(raiz, stats):
         url = e.get("url") or ""
         data = _data(e.get("read_at"))
         if not nome or not url or not data:
+            continue
+        motivo = nome_lixo(nome)
+        if motivo:
+            # nome-lixo (erro de página, domínio, token): NADA
+            # deste lugar entra — contado e listado, nunca maquiado
+            _registra_quarentena(quar, nome, motivo, "facts.json")
+            stats["quarentenados_nome_lixo"] += len(
+                e.get("answers") or [])
             continue
         fonte = f"site oficial ({_host(url)})"
         for a in e.get("answers") or []:
@@ -167,7 +189,7 @@ def de_facts_json(raiz, stats):
     return linhas
 
 
-def de_waves(raiz, stats):
+def de_waves(raiz, stats, quar):
     linhas = []
     for caminho in sorted((raiz / "diretorio").glob("wave-*.json")):
         onda = json.loads(caminho.read_text(encoding="utf-8"))
@@ -178,6 +200,10 @@ def de_waves(raiz, stats):
             data = _data(st.get("lido_em")) or data_onda
             if not nome or not url or not data:
                 continue
+            # a estação emite pra uma lista local: se o nome for
+            # lixo, a estação inteira cai em quarentena (contada)
+            motivo = nome_lixo(nome)
+            linhas_st = []
             fonte = f"site oficial da estação ({_host(url)})"
             quotes = st.get("quotes") or {}
 
@@ -185,7 +211,7 @@ def de_waves(raiz, stats):
                 if not (citacao or "").strip():
                     stats["excluidos_sem_citacao"] += 1
                     return
-                linhas.append(_linha(
+                linhas_st.append(_linha(
                     f"{nome} — {topico}: {texto}", categoria,
                     citacao.strip(), fonte, url, data))
 
@@ -194,7 +220,7 @@ def de_waves(raiz, stats):
             if isinstance(pet, dict) and pet.get("verdict"):
                 v = pet["verdict"]
                 if v == "nao_diz":
-                    linhas.append(_linha(
+                    linhas_st.append(_linha(
                         f"{nome} — cachorro (pet): "
                         "a fonte oficial não diz",
                         "nao_diz", "", fonte, url, data))
@@ -204,7 +230,7 @@ def de_waves(raiz, stats):
             sh = st.get("shachuhaku")
             if isinstance(sh, str) and sh:
                 if sh == "nao_diz":
-                    linhas.append(_linha(
+                    linhas_st.append(_linha(
                         f"{nome} — dormir no carro (pernoite): "
                         "a fonte oficial não diz",
                         "nao_diz", "", fonte, url, data))
@@ -216,7 +242,7 @@ def de_waves(raiz, stats):
             if isinstance(fec, dict) and fec.get("verdict"):
                 v = fec["verdict"]
                 if v == "nao_diz":
-                    linhas.append(_linha(
+                    linhas_st.append(_linha(
                         f"{nome} — fechamento definitivo: "
                         "a fonte oficial não diz",
                         "nao_diz", "", fonte, url, data))
@@ -235,7 +261,7 @@ def de_waves(raiz, stats):
                 emite("banho no local", texto, "fato_estacao",
                       quotes.get("banho"))
             if banho.get("preco") and quotes.get("preco"):
-                linhas.append(_linha(
+                linhas_st.append(_linha(
                     f"{nome} — preço de banho em {data}: "
                     f"{banho['preco']}",
                     "preco_datado", quotes["preco"].strip(),
@@ -249,10 +275,17 @@ def de_waves(raiz, stats):
             if st.get("hours") and quotes.get("hours"):
                 emite("horário de funcionamento", st["hours"],
                       "fato_estacao", quotes.get("hours"))
+
+            if motivo:
+                _registra_quarentena(quar, nome, motivo,
+                                     caminho.name)
+                stats["quarentenados_nome_lixo"] += len(linhas_st)
+            else:
+                linhas.extend(linhas_st)
     return linhas
 
 
-def de_precos_varejo(raiz, stats):
+def de_precos_varejo(raiz, stats, quar):
     linhas = []
     caminho = raiz / "precos-varejo.json"
     if not caminho.exists():
@@ -287,7 +320,7 @@ def de_precos_varejo(raiz, stats):
     return linhas
 
 
-def de_indice_vida(raiz, stats):
+def de_indice_vida(raiz, stats, quar):
     linhas = []
     caminho = raiz / "indice-vida.json"
     if not caminho.exists():
@@ -322,7 +355,7 @@ def de_indice_vida(raiz, stats):
     return linhas
 
 
-def de_hoteis(raiz, stats):
+def de_hoteis(raiz, stats, quar):
     linhas = []
     base = raiz / "analise" / "fatos"
     if not base.exists():
@@ -330,15 +363,23 @@ def de_hoteis(raiz, stats):
     for caminho in sorted(base.glob("*/*.json")):
         d = json.loads(caminho.read_text(encoding="utf-8"))
         ota = d.get("ota") or {}
-        nome = None
-        for k in ("jalan", "rakuten"):
-            n = ((ota.get(k) or {}).get("nome") or "").strip()
-            if n and "アクセスしにくい" not in n:
-                nome = n
-                break
+        candidatos = [((ota.get(k) or {}).get("nome") or "").strip()
+                      for k in ("jalan", "rakuten")]
+        nome = next((n for n in candidatos
+                     if n and not nome_lixo(n)), None)
         preco = d.get("preco_min_pessoa")
         data = _data(d.get("gerado_em"))
         if not nome or not preco or not data:
+            lixo = next((n for n in candidatos
+                         if n and nome_lixo(n)), None)
+            if nome is None and lixo and preco and data:
+                # a ficha existe, mas todo nome candidato é lixo:
+                # quarentena contada, ficha fora do dataset
+                _registra_quarentena(
+                    quar, lixo, nome_lixo(lixo),
+                    f"analise/fatos/{caminho.parent.name}/"
+                    f"{caminho.name}")
+                stats["quarentenados_nome_lixo"] += 1
             continue
         ano, mes = int(data[:4]), int(data[5:7])
         periodo = f"{MESES_PT[mes]} de {ano}"
@@ -356,11 +397,13 @@ FONTES = (de_facts_json, de_waves, de_precos_varejo,
 
 
 def montar(raiz):
-    """Devolve (linhas do dataset, stats de exclusão)."""
+    """Devolve (linhas do dataset, stats de exclusão, quarentena
+    de nomes-lixo: lista de {nome, motivo, fonte_arquivo})."""
     stats = Counter()
+    quar = []
     linhas = []
     for fn in FONTES:
-        linhas.extend(fn(raiz, stats))
+        linhas.extend(fn(raiz, stats, quar))
     # dedupe determinística por (fato, url)
     vistos = set()
     unicas = []
@@ -372,10 +415,10 @@ def montar(raiz):
             continue
         vistos.add(chave)
         unicas.append(l)
-    return unicas, stats
+    return unicas, stats, quar
 
 
-def metricas_de(linhas, stats):
+def metricas_de(linhas, stats, quar=()):
     total = len(linhas)
     com = sum(1 for l in linhas if l["citacao"].strip())
     por_cat = {}
@@ -410,6 +453,17 @@ def metricas_de(linhas, stats):
         "por_fonte": dict(Counter(l["fonte"] for l in linhas).most_common()),
         "excluidos_sem_citacao": stats.get("excluidos_sem_citacao", 0),
         "duplicadas_removidas": stats.get("duplicadas", 0),
+        "quarentena_nomes_lixo": {
+            "linhas_excluidas": stats.get(
+                "quarentenados_nome_lixo", 0),
+            "nomes": list(quar),
+            "nota": ("Nome que é erro de página (ex.: '403 "
+                     "Forbidden'), domínio, token interno ou "
+                     "fragmento NÃO é nome de lugar: a linha é "
+                     "excluída, contada e o nome listado aqui — "
+                     "nunca publicada, nunca 'corrigada' por "
+                     "chute. Guarda: dados/nomes.py (nome_lixo)."),
+        },
         "nota_geral": ("Preços de estatística oficial (e-Stat/MAFF/ANRE) "
                        "trazem a linha de crédito oficial como citação "
                        "quando o arquivo-fonte a registra; os demais "
@@ -425,11 +479,11 @@ def _hoje_jst():
 def main():
     raiz = Path(__file__).resolve().parent.parent
     saida = raiz / "dados"
-    linhas, stats = montar(raiz)
+    linhas, stats, quar = montar(raiz)
     with open(saida / "dataset-v1.jsonl", "w", encoding="utf-8") as f:
         for l in linhas:
             f.write(json.dumps(l, ensure_ascii=False) + "\n")
-    mets = metricas_de(linhas, stats)
+    mets = metricas_de(linhas, stats, quar)
     (saida / "metricas.json").write_text(
         json.dumps(mets, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
@@ -451,6 +505,11 @@ def main():
           "do benchmark.\n"
         f"- Excluídos por falta de citação verbatim no banco: "
         f"{mets['excluidos_sem_citacao']} (contados, nunca maquiados).\n"
+        f"- Quarentena de nomes-lixo (erro de página/domínio/token "
+        f"no lugar do nome do lugar): "
+        f"{mets['quarentena_nomes_lixo']['linhas_excluidas']} linhas "
+        f"excluídas, nomes listados em metricas.json — guarda "
+        f"`nome_lixo` (dados/nomes.py), lição de 2026-12-02.\n"
     )
     (saida / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
     print(f"dataset-v1: {mets['total_fatos']} fatos | "
