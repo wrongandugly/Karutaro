@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Testes offline do robô de visão (visao/visao.py + olho.py).
+Rede nunca (busca, download e olho são injetados); as imagens
+de teste são geradas na hora (Pillow) ou montadas byte a byte.
+
+Cobre: dedupe (bytes iguais = mesma assinatura e descarte
+exato; imagem re-escalada = quase-duplicata; imagens diferentes
+passam), dimensões de cabeçalho (PNG/JPEG/lixo), o parser da
+resposta do olho (válida, com cerca de código, e cada desvio =
+ilegível), os tetos de orçamento (por estação para e registra;
+global para a varredura e registra), a procedência completa
+(sem url_foto ou sem data = erro, não grava), a fila declarada
+(só pet NAO DIZ com source) e a varredura incremental (estação
+já processada é pulada).
+Rodar: python3 -m visao.teste_visao (da raiz do repo).
+"""
+
+import io
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from visao import visao  # noqa: E402
+
+FALHAS = []
+
+
+def ok(cond, nome):
+    print(("PASS " if cond else "FAIL ") + nome)
+    if not cond:
+        FALHAS.append(nome)
+
+
+def png_bytes(cor_esq, cor_dir, w=90, h=80):
+    """PNG determinístico: metade esquerda de uma cor, direita
+    de outra (o dHash lê o gradiente horizontal)."""
+    from PIL import Image
+    img = Image.new("L", (w, h))
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            px[x, y] = cor_esq if x < w // 2 else cor_dir
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def repo_falso(estacoes):
+    """diretorio/wave-teste.json com as estações dadas:
+    [(nome, veredito_pet ou None, source ou None)]."""
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "diretorio").mkdir()
+    sts = []
+    for nome, veredito, source in estacoes:
+        st = {"name": nome, "muni": "Teste", "source": source}
+        if veredito is not None:
+            st["pet"] = {"quote": "", "verdict": veredito}
+        sts.append(st)
+    (tmp / "diretorio" / "wave-teste.json").write_text(
+        json.dumps({"stations": sts}, ensure_ascii=False),
+        encoding="utf-8")
+    return tmp
+
+
+def main():
+    # ---------- dimensões de cabeçalho ----------
+    a = png_bytes(0, 255)
+    ok(visao.dimensoes(a) == (90, 80),
+       "dimensões: PNG lido do cabeçalho")
+    ok(visao.dimensoes(b"lixo qualquer") is None,
+       "dimensões: bytes desconhecidos = None, sem chute")
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (33, 21), (10, 20, 30)).save(buf, "JPEG")
+    ok(visao.dimensoes(buf.getvalue()) == (33, 21),
+       "dimensões: JPEG lido do marcador SOF")
+
+    # ---------- dedupe ----------
+    a2 = png_bytes(0, 255, w=45, h=40)      # mesma imagem, metade
+    b = png_bytes(255, 0)                    # gradiente invertido
+    fotos = [{"bytes": a, "url_foto": "http://x/1.jpg"},
+             {"bytes": a, "url_foto": "http://x/2.jpg"},
+             {"bytes": a2, "url_foto": "http://x/3.jpg"},
+             {"bytes": b, "url_foto": "http://x/4.jpg"}]
+    unicas, descartadas = visao.dedupe(fotos)
+    ok(len(unicas) == 2 and len(descartadas) == 2,
+       "dedupe: 4 fotos -> 2 únicas e 2 descartadas antes do olho")
+    motivos = sorted(d["motivo_descarte"] for d in descartadas)
+    ok(motivos == ["duplicata_exata", "quase_duplicata"],
+       "dedupe: bytes iguais = duplicata_exata; re-escalada = "
+       "quase_duplicata (dHash)")
+    ok(visao.hash_perceptual(a) == visao.hash_perceptual(a2),
+       "dedupe: mesma imagem em outro tamanho = mesma assinatura")
+    ok(visao.hamming(visao.hash_perceptual(a),
+                     visao.hash_perceptual(b)) > visao.LIMITE_HAMMING,
+       "dedupe: imagem diferente = assinatura distante")
+
+    # ---------- parser do olho ----------
+    boa = json.dumps({
+        "rotulos": [{"rotulo": "dog_run", "onde": "canto direito",
+                     "clareza": "clara"}],
+        "descricao": "gramado cercado com placa"})
+    p = visao.parse_resposta_olho(boa)
+    ok(p["rotulos"][0]["rotulo"] == "dog_run"
+       and p["descricao"].startswith("gramado"),
+       "parser: resposta válida é aceita")
+    p2 = visao.parse_resposta_olho("```json\n" + boa + "\n```")
+    ok(p2["rotulos"][0]["clareza"] == "clara",
+       "parser: cerca de código é removida")
+    for texto, nome in [
+            ("não é json", "texto solto = ilegível"),
+            (json.dumps({"rotulos": [{"rotulo": "piscina",
+                                       "onde": "x",
+                                       "clareza": "clara"}],
+                         "descricao": "d"}),
+             "rótulo fora da lista fechada = ilegível"),
+            (json.dumps({"rotulos": [{"rotulo": "dog_run",
+                                       "onde": "x",
+                                       "clareza": "mais ou menos"}],
+                         "descricao": "d"}),
+             "clareza fora de clara/ambigua = ilegível"),
+            (json.dumps({"rotulos": [{"rotulo": "nenhum_desses",
+                                       "onde": "", "clareza": "clara"},
+                                      {"rotulo": "loja", "onde": "x",
+                                       "clareza": "clara"}],
+                         "descricao": "d"}),
+             "nenhum_desses acompanhado = ilegível"),
+            (json.dumps({"rotulos": [{"rotulo": "loja",
+                                       "onde": "x",
+                                       "clareza": "ambigua"}]}),
+             "sem descrição = ilegível"),
+            (json.dumps({"rotulos": [], "descricao": "d"}),
+             "lista de rótulos vazia = ilegível")]:
+        try:
+            visao.parse_resposta_olho(texto)
+            ok(False, "parser: " + nome)
+        except ValueError:
+            ok(True, "parser: " + nome)
+
+    # ---------- procedência ----------
+    est = {"id": "teste:X", "nome": "X", "municipio": "Teste",
+           "wave": "teste", "url_pagina": "http://x.jp/"}
+    ev = visao.montar_evidencia(est, "dog_run", "fundo", "clara",
+                                "cerca e placa", "http://x/f.jpg",
+                                "gemini/teste", "2026-12-02")
+    ok(ev["url_foto"] == "http://x/f.jpg"
+       and ev["data"] == "2026-12-02"
+       and ev["url_pagina"] == "http://x.jp/"
+       and ev["afirmacao"] == "a foto mostra dog_run",
+       "procedência: registro completo, na linguagem 'a foto "
+       "mostra' (nunca veredito)")
+    for kwargs, nome in [
+            ({"url_foto": ""}, "sem url_foto = erro, não grava"),
+            ({"url_foto": None}, "url_foto None = erro, não grava"),
+            ({"data": ""}, "sem data = erro, não grava"),
+            ({"data": None}, "data None = erro, não grava")]:
+        base = dict(estacao=est, rotulo="dog_run", onde="f",
+                    clareza="clara", descricao="d",
+                    url_foto="http://x/f.jpg",
+                    olho_usado="gemini/teste", data="2026-12-02")
+        base.update(kwargs)
+        try:
+            visao.montar_evidencia(**base)
+            ok(False, "procedência: " + nome)
+        except ValueError:
+            ok(True, "procedência: " + nome)
+
+    # ---------- fila declarada ----------
+    raiz = repo_falso([("A", "nao_diz", "http://a.jp/"),
+                       ("B", "sim", "http://b.jp/"),
+                       ("C", None, "http://c.jp/"),
+                       ("D", "nao_diz", None)])
+    fila = visao.carregar_fila(raiz)
+    ok([e["nome"] for e in fila] == ["A"],
+       "fila: só entra pet NAO DIZ com source (sim, sem critério "
+       "e sem fonte ficam fora)")
+
+    # ---------- varredura com fakes ----------
+    raiz = repo_falso([("A", "nao_diz", "http://a.jp/"),
+                       ("B", "nao_diz", "http://b.jp/")])
+    img1, img2 = png_bytes(0, 255), png_bytes(255, 0)
+    paginas = {
+        "http://a.jp/": ('<img src="f1.jpg"><img src="f2.jpg">'
+                         '<img src="f3.jpg">'),
+        "http://b.jp/": '<img src="g1.jpg">'}
+    fotos = {"http://a.jp/f1.jpg": (img1, "image/png"),
+             "http://a.jp/f2.jpg": (img1, "image/png"),
+             "http://a.jp/f3.jpg": (img2, "image/png"),
+             "http://b.jp/g1.jpg": (img2, "image/png")}
+    respostas = iter([
+        json.dumps({"rotulos": [{"rotulo": "dog_run",
+                                 "onde": "fundo",
+                                 "clareza": "clara"}],
+                    "descricao": "cerca com placa"}),
+        json.dumps({"rotulos": [{"rotulo": "nenhum_desses",
+                                 "onde": "", "clareza": "clara"}],
+                    "descricao": "fachada"}),
+        "resposta quebrada"])
+    chamadas = {"n": 0}
+
+    def olho_falso(b, mime, prompt):
+        chamadas["n"] += 1
+        return next(respostas), "gemini", "teste"
+
+    rel, evs, procs = visao.varrer(
+        raiz, buscar_html=lambda u: paginas[u],
+        baixar=lambda u: fotos[u], olhar=olho_falso,
+        dormir=lambda s: None, hoje="2026-12-02")
+    ok(rel["estacoes_tentadas"] == 2 and rel["fotos_colhidas"] == 4,
+       "varredura: 2 estações, 4 fotos colhidas")
+    ok(rel["fotos_duplicadas_descartadas"] == 1,
+       "varredura: a foto repetida da estação A foi descartada "
+       "antes do olho")
+    ok(rel["chamadas_olho"] == 3 and chamadas["n"] == 3,
+       "varredura: 3 chamadas de olho (2 em A, 1 em B)")
+    ok(rel["ilegiveis"] == 1,
+       "varredura: resposta quebrada do olho = ilegível contada, "
+       "nunca interpretada")
+    ok(rel["fotos_nenhum_desses"] == 1
+       and rel["por_rotulo"]["dog_run"] == {"claras": 1,
+                                            "ambiguas": 0},
+       "varredura: contagens por rótulo e nenhum_desses")
+    ok(len(evs) == 1 and evs[0]["url_foto"] == "http://a.jp/f1.jpg"
+       and evs[0]["olho_usado"] == "gemini/teste"
+       and evs[0]["data"] == "2026-12-02",
+       "varredura: 1 evidência, com procedência completa")
+    ok([p["estacao_id"] for p in procs] == ["teste:A", "teste:B"],
+       "varredura: as 2 estações registradas como processadas")
+
+    # incremental: A já processada é pulada
+    rel2, evs2, procs2 = visao.varrer(
+        raiz, buscar_html=lambda u: paginas[u],
+        baixar=lambda u: fotos[u],
+        olhar=lambda b, m, p: (json.dumps(
+            {"rotulos": [{"rotulo": "nenhum_desses", "onde": "",
+                          "clareza": "clara"}],
+             "descricao": "fachada"}), "gemini", "teste"),
+        ja_processadas=["teste:A"], dormir=lambda s: None,
+        hoje="2026-12-02")
+    ok(rel2["estacoes_tentadas"] == 1
+       and [p["estacao_id"] for p in procs2] == ["teste:B"],
+       "varredura incremental: estação já processada é pulada")
+
+    # erro de página: registra e segue, sem travar a corrida
+    def pagina_quebrada(u):
+        raise RuntimeError("HTTP 503")
+    rel3, _e, procs3 = visao.varrer(
+        raiz, buscar_html=pagina_quebrada, baixar=lambda u: fotos[u],
+        olhar=olho_falso, dormir=lambda s: None, hoje="2026-12-02")
+    ok(rel3["estacoes_tentadas"] == 2
+       and len(rel3["erros"]) == 2 and len(procs3) == 2,
+       "varredura: página fora do ar registra o erro e a estação "
+       "entra como processada (não trava a fila)")
+
+    # ---------- tetos de orçamento ----------
+    raiz = repo_falso([("A", "nao_diz", "http://a.jp/"),
+                       ("B", "nao_diz", "http://b.jp/")])
+    muitas = "".join(f'<img src="f{i}.jpg">' for i in range(10))
+    respostas_ok = lambda b, m, p: (json.dumps(  # noqa: E731
+        {"rotulos": [{"rotulo": "nenhum_desses", "onde": "",
+                      "clareza": "clara"}], "descricao": "x"}),
+        "gemini", "teste")
+    # imagens distintas por URL (ruído com semente fixa por
+    # índice — determinístico, e o dHash separa todas)
+    def png_ruido(i):
+        import random
+        from PIL import Image
+        rng = random.Random(1000 + i)
+        img = Image.new("L", (60, 60))
+        img.putdata([rng.randrange(256) for _ in range(60 * 60)])
+        buf = io.BytesIO()
+        img.save(buf, "PNG")
+        return buf.getvalue()
+
+    def baixar_var(u):
+        i = int(u.rsplit("f", 1)[1].split(".")[0])
+        return png_ruido(i), "image/png"
+    rel4, _e, _p = visao.varrer(
+        raiz, buscar_html=lambda u: muitas, baixar=baixar_var,
+        olhar=respostas_ok, dormir=lambda s: None,
+        orcamento=visao.Orcamento(por_estacao=3, global_=100),
+        hoje="2026-12-02")
+    ok(rel4["chamadas_olho"] == 6,
+       "orçamento: teto de 3 por estação segura as 10 fotos em "
+       "3 chamadas por estação")
+    rel5, _e, _p = visao.varrer(
+        raiz, buscar_html=lambda u: muitas, baixar=baixar_var,
+        olhar=respostas_ok, dormir=lambda s: None,
+        orcamento=visao.Orcamento(por_estacao=6, global_=4),
+        hoje="2026-12-02")
+    ok(rel5["chamadas_olho"] == 4
+       and rel5["motivo_parada"] == "teto_global_de_olho",
+       "orçamento: teto global para a varredura e o motivo é "
+       "registrado")
+
+    # ---------- olho.py: trava do OpenRouter ----------
+    from visao import olho as olho_mod
+    ok(all(m.endswith(":free") for m in olho_mod.OR_MODELS),
+       "olho: OpenRouter só carrega modelo ':free' (trava da "
+       "frota)")
+
+    print()
+    if FALHAS:
+        print(f"TESTE VISAO: {len(FALHAS)} FALHA(S)")
+        for f in FALHAS:
+            print(" -", f)
+        return 1
+    print("TESTE VISAO: tudo verde")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
