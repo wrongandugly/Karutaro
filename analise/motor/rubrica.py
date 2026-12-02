@@ -187,17 +187,25 @@ def pontuar_hotel(fatos, banda, ficha=None):
                "itens": []}
     scores.append(loc)
     # 部屋・朝食： amenidades (núcleo) + notas por categoria
+    # B22: a regra pública da casa é o portão da metade do
+    # _checklist (≥ metade do núcleo verificável). Antes, sub1
+    # OU sub2 sozinhos, sem mínimo, geravam nota — 1 amenidade
+    # (só dryer) virava 5.0. Agora cada sub isolado só é aceito
+    # se o seu núcleo passa no mesmo portão.
     amen = fatos.get("amenidades_canonicas") or {}
-    ver = [k for k in
-           ["toothbrush", "bath_towel", "hand_towel", "yukata", "dryer",
-            "shampoo", "rinse", "body_soap", "washlet", "duvet",
-            "comb_brush", "razor"] if k in amen]
+    nucleo = ["toothbrush", "bath_towel", "hand_towel", "yukata", "dryer",
+              "shampoo", "rinse", "body_soap", "washlet", "duvet",
+              "comb_brush", "razor"]
+    ver = [k for k in nucleo if k in amen]
     sub1 = None
-    if ver:
+    if len(ver) >= (len(nucleo) + 1) // 2:
         sub1 = sum(1 for k in ver if amen[k]["tem"]) / len(ver) * 2.5
     cats = j.get("categorias") or {}
-    notas = [cats[c] for c in ("部屋", "料理（朝食）") if c in cats]
-    sub2 = (sum(notas) / len(notas) / 5 * 2.5) if notas else None
+    cats_nucleo = ("部屋", "料理（朝食）")
+    notas = [cats[c] for c in cats_nucleo if c in cats]
+    sub2 = None
+    if len(notas) >= (len(cats_nucleo) + 1) // 2 and notas:
+        sub2 = (sum(notas) / len(notas) / 5 * 2.5)
     if sub1 is not None and sub2 is not None:
         v = round((sub1 + sub2) * 2) / 2
         regra = (f"ルール：アメニティ充足{sub1:.1f}/2.5（確認できた{len(ver)}項目）"
@@ -209,7 +217,13 @@ def pontuar_hotel(fatos, banda, ficha=None):
         v = round(sub2 * 2 * 2) / 2
         regra = "ルール：カテゴリ評価（部屋・朝食）のみで算定。"
     else:
-        v, regra = None, "材料が確認できず算定不可。"
+        v = None
+        if ver or notas:
+            regra = (f"確認できた材料が半分未満のため算定不可"
+                     f"（アメニティ核{len(ver)}/{len(nucleo)}項目、"
+                     f"カテゴリ{len(notas)}/{len(cats_nucleo)}項目）。")
+        else:
+            regra = "材料が確認できず算定不可。"
     scores.append({"nome": "部屋・朝食", "valor": v, "regra": regra, "itens": []})
     scores.append(_familia(ficha, fatos))
     # tatuagem: só com banho compartilhado + política publicada
