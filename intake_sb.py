@@ -14,7 +14,7 @@ com 0 — este intake NUNCA derruba a cacada.
 A chave usada e a secreta (sb_secret) do projeto Againdex, que mora
 nos Secrets do GitHub; ela nao aparece em log nenhum.
 """
-import json, os, re, sys, urllib.request, urllib.error
+import json, os, re, sys, unicodedata, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -51,7 +51,53 @@ def sb(method, path, payload=None):
 
 
 def _norm(s):
-    return re.sub(r"\s+", "", (s or "")).lower()
+    """B39: normalizacao da guarda de duplicado — NFKD sem
+    acentos + sem pontuacao nem espacos: 'número 29', 'numero 29'
+    e 'Numero, 29!' sao o MESMO pedido."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^\w]+", "", s.lower())
+
+
+def entrega_valida(results, kind=None):
+    """B11: o predicado UNICO de 'entregue' — o mesmo que a pista
+    expressa (corrida.py) usa pra decidir se um QUERO ja foi
+    entregue. Existir results-N.json NAO basta (foi assim que o
+    QUERO 116, com fits_total 0, ganhou selo 'Entregue'):
+    - qualquer kind: sem eye_error, sem parcial, sem carimbo
+      requer_reclassificacao (B26);
+    - fato/vigia: places nao vazio;
+    - prazo: veredito presente;
+    - produto: varredura registrada (swept) E fits_total > 0."""
+    if not isinstance(results, dict):
+        return False
+    if results.get("eye_error") or results.get("parcial"):
+        return False
+    if results.get("requer_reclassificacao"):
+        return False
+    k = (kind or results.get("kind") or "produto").lower()
+    if k in ("fato", "lugar", "vigia"):
+        return bool(results.get("places"))
+    if k == "prazo":
+        return bool(results.get("verdict"))
+    if not results.get("fits_total"):
+        return False
+    return results.get("swept") is not None
+
+
+def _destino_orfao(p, wants):
+    """B27: destino de um pedido 'cacando' no banco SEM QUERO
+    local correspondente (o PATCH pra 'cacando' gravou mas a
+    gravacao do wants.json se perdeu). Devolve (status, motivo)
+    ou None se o pedido tem QUERO local (nada a reconciliar).
+    o_que vazio nao tem conserto: arquiva. O resto volta pra
+    'novo' e o intake o recria como QUERO no mesmo turno."""
+    if any(w.get("pedido_id") == p.get("id") for w in wants):
+        return None
+    if not (p.get("o_que") or "").strip():
+        return ("arquivado", "o_que vazio — nada pra cacar")
+    return ("novo", "cacando sem QUERO local — a gravacao do "
+                    "wants.json se perdeu; volta pra fila")
 
 
 def main():
@@ -63,11 +109,23 @@ def main():
         wants = json.loads(WANTS_FILE.read_text(encoding="utf-8"))
 
     # 1) entregas concluidas -> marca 'entregue' no banco
+    # B11: so com o predicado entrega_valida — arquivo existir
+    # nao basta (erro do olho, entrega vazia e 0 fits NAO sao
+    # entrega; e a mesma doutrina da pista expressa).
     entregues = 0
     for w in wants:
         pid = w.get("pedido_id")
         if pid and not w.get("pedido_entregue"):
-            if (BASE / f"results-{w.get('number')}.json").exists():
+            res_file = BASE / f"results-{w.get('number')}.json"
+            valido = False
+            if res_file.exists():
+                try:
+                    valido = entrega_valida(
+                        json.loads(res_file.read_text(
+                            encoding="utf-8")), w.get("kind"))
+                except Exception:
+                    valido = False
+            if valido:
                 try:
                     sb("PATCH", f"/rest/v1/pedidos?id=eq.{pid}",
                        {"status": "entregue"})
@@ -75,6 +133,31 @@ def main():
                     entregues += 1
                 except Exception as e:
                     log(f"falha ao marcar entregue {pid}: {e}")
+
+    # 1b) B27: reconciliacao — pedido 'cacando' no banco sem
+    # QUERO local e orfao (o PATCH gravou, o wants.json nao):
+    # sem esta consulta ele ficava 'cacando' PARA SEMPRE.
+    reconciliados = 0
+    try:
+        cacando = sb("GET", "/rest/v1/pedidos?status=eq.cacando"
+                            "&order=criado_em.asc&select=*") or []
+    except Exception as e:
+        log(f"reconciliacao: falha ao ler 'cacando' ({e}) — "
+            "sigo sem reconciliar neste turno")
+        cacando = []
+    for p in cacando:
+        destino = _destino_orfao(p, wants)
+        if destino is None:
+            continue
+        status, motivo = destino
+        try:
+            sb("PATCH", f"/rest/v1/pedidos?id=eq.{p['id']}",
+               {"status": status})
+            reconciliados += 1
+            log(f"reconciliacao: pedido {p['id']} 'cacando' orfao "
+                f"-> '{status}' ({motivo})")
+        except Exception as e:
+            log(f"reconciliacao: falha ao mover {p['id']}: {e}")
 
     # 2) pedidos novos -> QUERO
     try:
@@ -96,6 +179,17 @@ def main():
         tipo = (p.get("tipo") or "produto").lower()
         kind = "fato" if tipo in ("fato", "lugar") else "produto"
         if not what:
+            # B27: o_que vazio nao vira QUERO nunca — arquiva na
+            # hora com o motivo no log, em vez de ser relido todo
+            # turno com a pagina mostrando 'Anotado' eternamente.
+            try:
+                sb("PATCH", f"/rest/v1/pedidos?id=eq.{p['id']}",
+                   {"status": "arquivado"})
+                arquivados += 1
+                log(f"pedido {p['id']} arquivado: o_que vazio "
+                    "(nada pra cacar)")
+            except Exception as e:
+                log(f"falha ao arquivar pedido vazio {p['id']}: {e}")
             continue
         dup = next((w for w in wants if w.get("active")
                     and w.get("kind") == kind
@@ -133,8 +227,8 @@ def main():
                           encoding="utf-8")
     resumo = (f"{len(novos)} pedidos novos: {criados} viraram QUERO, "
               f"{arquivados} duplicados arquivados, {entregues} entregues "
-              "marcados")
-    if novos or entregues:
+              f"marcados, {reconciliados} orfaos reconciliados")
+    if novos or entregues or reconciliados:
         log(resumo)  # com novidade, fica no caderno
     else:
         print(f"intake_sb: {resumo}")  # turno vazio: so no log do Actions
