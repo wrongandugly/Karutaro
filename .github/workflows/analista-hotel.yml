@@ -39,6 +39,7 @@ jobs:
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python3 -m analise.escritores.hoteis
       - name: Grava paginas, fatos, estado e a fila colhida
+        if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
