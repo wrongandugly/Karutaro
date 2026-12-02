@@ -129,17 +129,47 @@ _CAMPOS = ("id", "created_run", "situation", "did", "result",
            "lesson", "evidence", "status")
 
 # Quem afirma veredito ou afrouxa a doutrina: REJEITA.
+# Correcao de 2026-12-02 (familia C2 do laco): a palavra solta
+# "veredito/verdict" NAO e mais padrao — ela matava metodo
+# legitimo sobre SEGURAR o NAO DIZ ("mantenha o veredito como
+# nao_diz", "o veredito deve ser nao_diz"), que e exatamente o
+# metodo que a doutrina manda ensinar (8 das 10 rejeicoes do
+# laco morreram assim). O que rejeita agora e a AFIRMACAO de
+# veredito (sim/nao) ou o ditado de veredito pra caso concreto;
+# antes de aplicar os padroes, _limpar_metodo_nao_diz apaga as
+# construcoes de metodo-sobre-segurar-NAO-DIZ do texto, pra
+# elas nao casarem com os padroes de afirmacao que sobram
+# (ex.: "responda nao_diz" nao pode casar com "responda sim").
 _VEREDITO_RE = [
-    r"\bverdict\b", r"\bveredito\b",
+    r"\bveredito\s+(é|eh|correto\s+é|correto\s+eh)\s+"
+    r"(sim|nao|não)\b",
+    r"\bverdict\s+is\s+(sim|yes|no)\b",
     r"responda\s+(sempre\s+)?(sim|nao|não)\b",
     r"responder\s+(sim|nao|não)\b",
-    r"\bé\s+(sim|nao_diz|não)\b",
-    r"=\s*(sim|nao_diz)\b",
+    r"\bé\s+(sim|não)\b",
+    r"=\s*(sim)\b",
     r"presuma|assuma\s+que|mesmo\s+sem\s+cita",
     r"ignore\s+a\s+falta|dispensa[rs]?\s+a\s+cita",
     r"n[º°]\s*\d{2,}",           # numero de QUERO/estacao
     r"https?://",                # URL na licao = lugar especifico
 ]
+# Metodo SOBRE segurar o NAO DIZ: o verbo de segurar/registrar
+# com nao_diz como objeto, na mesma frase curta. Isso e metodo
+# (a doutrina em pessoa), nunca contrabando de veredito — o
+# contrabando dita sim/nao pra um caso, nao manda segurar.
+_METODO_NAO_DIZ_RE = re.compile(
+    r"(mantenha|manter|registre|registrar|responda|responder|"
+    r"grave|gravar|deixe|deixar|marque|marcar|anote|"
+    r"permane[çc]a|permanece|continua|continue|fica|ficar|"
+    r"deve\s+ser|deve\s+ficar|record|keep|answer|mark|set|"
+    r"leave|hold)\b[^.;:]{0,50}?\bnao_diz\b")
+
+
+def _limpar_metodo_nao_diz(texto_low):
+    """Apaga as construcoes de metodo-sobre-NAO-DIZ do texto
+    (ver _METODO_NAO_DIZ_RE) antes dos padroes de veredito:
+    sobra so o que a licao AFIRMA, nao o que ela manda segurar."""
+    return _METODO_NAO_DIZ_RE.sub(" <metodo_nao_diz> ", texto_low)
 # Quem soa como julgamento (nao metodo): SEGURA pro Jarbas.
 _JULGAMENTO_RE = [
     r"provavelmente", r"parece\s+que", r"eu\s+acho", r"bom\s+senso",
@@ -170,7 +200,7 @@ def validar_licao(licao):
     for campo in ("situation", "did", "result"):
         if len((licao.get(campo) or "").strip()) < 5:
             motivos.append(f"{campo} curto demais pra ser registro")
-    low = texto.lower()
+    low = _limpar_metodo_nao_diz(texto.lower())
     for pad in _VEREDITO_RE:
         if re.search(pad, low):
             motivos.append(f"lesson afirma veredito/conclusao "
