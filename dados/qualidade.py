@@ -774,6 +774,127 @@ def montar(raiz):
                  "gravado entra só com a aresta do dataset "
                  "e conta em não resolvidos.")
 
+    # ---------- AGAINDEX Control Tower ----------
+    # A torre observa a OPERAÇÃO (o painel mede os dados):
+    # famílias com corrida recente, saídas órfãs e a
+    # pendência mais velha. A torre roda DEPOIS do painel
+    # no pipeline — o painel lê a torre.json da corrida
+    # anterior, como já faz com genealogia e grafo.
+    tor = _ler_json(raiz / "dados" / "torre.json")
+    if tor is None:
+        for chave, rotulo in (
+                ("torre_familias_ativas",
+                 "Famílias com corrida recente "
+                 "(Control Tower)"),
+                ("torre_orfas",
+                 "Saídas órfãs — produzido, nenhum robô "
+                 "consome (Control Tower)"),
+                ("torre_pendencia_mais_velha",
+                 "Pendência mais velha da pilha de "
+                 "difíceis (dias)")):
+            metricas[chave] = _nao_diz(
+                rotulo, "dados/torre.json",
+                "torre não encontrada no repo — a Control "
+                "Tower ainda não rodou neste retrato do "
+                "banco")
+    else:
+        fonte_t = "dados/torre.json"
+        data_t = _data_de(tor.get("gerado_em"))
+        res_t = tor.get("resumo_familias") or {}
+        obs_t = res_t.get("observadas")
+        rec_t = res_t.get("com_corrida_recente")
+        if obs_t is None or rec_t is None:
+            metricas["torre_familias_ativas"] = _nao_diz(
+                "Famílias com corrida recente "
+                "(Control Tower)", fonte_t,
+                "torre.json presente, mas sem o campo "
+                "'resumo_familias' — torre de formato "
+                "inesperado")
+        else:
+            metricas["torre_familias_ativas"] = _metrica(
+                "Famílias com corrida recente "
+                "(Control Tower)", rec_t, fonte_t, data_t,
+                base={"observadas": obs_t,
+                      "mudas": res_t.get("mudas"),
+                      "em_falha": res_t.get("em_falha"),
+                      "limiar_silencio_horas":
+                          (tor.get("config") or {})
+                          .get("limiar_silencio_horas")},
+                nota="Famílias (workflows) cuja última "
+                     "execução no histórico do GitHub "
+                     "Actions está dentro do limiar de "
+                     "silêncio declarado da torre. A torre "
+                     "OBSERVA a operação — nunca controla "
+                     "nem dispara; família sob demanda pode "
+                     "ficar muda legitimamente, 'muda' é "
+                     "sinal pra olhar, não veredito.")
+        orfas_t = tor.get("saidas_orfas")
+        if orfas_t is None:
+            metricas["torre_orfas"] = _nao_diz(
+                "Saídas órfãs — produzido, nenhum robô "
+                "consome (Control Tower)", fonte_t,
+                "torre.json presente, mas sem o campo "
+                "'saidas_orfas' — torre de formato "
+                "inesperado")
+        else:
+            metricas["torre_orfas"] = _metrica(
+                "Saídas órfãs — produzido, nenhum robô "
+                "consome (Control Tower)", len(orfas_t),
+                fonte_t, data_t,
+                base={"arquivos":
+                          [o.get("arquivo") for o in orfas_t]},
+                nota="Saídas INTERMEDIÁRIAS do braço de "
+                     "dados que nenhum robô lê (mapa de "
+                     "fluxo da torre, cruzado com a "
+                     "genealogia). Produtos terminais "
+                     "(dataset, amostra, o próprio painel) "
+                     "e janelas humanas (.md) têm o "
+                     "consumidor fora da frota por desenho "
+                     "— não contam como órfãos.")
+        pend_t = ((tor.get("pendencias") or {})
+                  .get("pilha_dificeis") or {})
+        if not pend_t.get("existe"):
+            metricas["torre_pendencia_mais_velha"] = \
+                _nao_diz(
+                    "Pendência mais velha da pilha de "
+                    "difíceis (dias)", fonte_t,
+                    "torre.json presente, mas a varredura "
+                    "da pilha de difíceis não consta — "
+                    "dificeis.json fora do alcance da "
+                    "torre nesta corrida")
+        elif pend_t.get("mais_velha") is None:
+            metricas["torre_pendencia_mais_velha"] = \
+                _metrica(
+                    "Pendência mais velha da pilha de "
+                    "difíceis (dias)", 0, fonte_t, data_t,
+                    base={"total": pend_t.get("total")},
+                    nota="Pilha de difíceis vazia nesta "
+                         "varredura da torre — zero é o "
+                         "número medido, não estimativa.")
+        else:
+            mv_t = pend_t["mais_velha"]
+            metricas["torre_pendencia_mais_velha"] = \
+                _metrica(
+                    "Pendência mais velha da pilha de "
+                    "difíceis (dias)", mv_t.get("dias"),
+                    fonte_t, data_t,
+                    base={"nome": mv_t.get("nome"),
+                          "desde": mv_t.get("desde"),
+                          "total": pend_t.get("total"),
+                          "acima_do_limiar":
+                              pend_t.get("acima_do_limiar"),
+                          "limiar_dias":
+                              (tor.get("pendencias") or {})
+                              .get("limiar_dias")},
+                    nota="Idade da estação estacionada há "
+                         "mais tempo na pilha (por "
+                         "'primeira_vez' do dificeis.json, "
+                         "lido pela torre). A pilha é "
+                         "trabalho adiado de propósito "
+                         "(refazer de domingo) — a métrica "
+                         "mede o adiamento, não acusa "
+                         "abandono.")
+
     painel = {
         "painel": "qualidade",
         "gerado_em": datetime.now(JST).isoformat(timespec="seconds"),
@@ -870,6 +991,9 @@ SECOES = (
         "memoria_eventos")),
     ("AGAINDEX Knowledge Graph", (
         "grafo_nos", "grafo_arestas", "grafo_fatos_pct")),
+    ("AGAINDEX Control Tower", (
+        "torre_familias_ativas", "torre_orfas",
+        "torre_pendencia_mais_velha")),
     ("Cobertura de estações", (
         "estacoes_cobertura", "estacoes_por_provincia")),
     ("Caça e pilha de difíceis", (
