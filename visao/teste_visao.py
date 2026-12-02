@@ -400,6 +400,42 @@ def main():
        "corrida cega: a falha do olho é contada E a amostra do "
        "erro vai pro relatório (diagnóstico sem log)")
 
+    # ---------- relógios: estação lenta e corrida longa ----------
+    class RelogioFalso:
+        """Devolve os valores da lista, depois repete o último."""
+        def __init__(self, valores):
+            self.valores = list(valores)
+
+        def __call__(self):
+            if len(self.valores) > 1:
+                return self.valores.pop(0)
+            return self.valores[0]
+
+    raiz = repo_falso([("A", "nao_diz", "http://a.jp/"),
+                       ("B", "nao_diz", "http://b.jp/")])
+    # relógio: 0 no início; salta pra 10000 só no 1º download
+    # de A (A estoura o relógio da estação); volta a 0 e a
+    # estação B anda normal
+    rel7, _e, procs7 = visao.varrer(
+        raiz, buscar_html=lambda u: '<img src="f1.jpg">',
+        baixar=lambda u: (png_bytes(0, 255), "image/png"),
+        olhar=respostas_ok, dormir=lambda s: None,
+        relogio=RelogioFalso([0, 0, 0, 10000, 0]), hoje="2026-12-02")
+    ok(procs7[0].get("resultado") == "tempo_esgotado_na_estacao"
+       and rel7["estacoes_tentadas"] == 2
+       and "fotos_unicas" in procs7[1],
+       "relógio: estação que estoura o tempo é registrada e a "
+       "fila anda (servidor lento não trava a varredura)")
+    rel8, _e, _p = visao.varrer(
+        raiz, buscar_html=lambda u: '<img src="f1.jpg">',
+        baixar=lambda u: (png_bytes(0, 255), "image/png"),
+        olhar=respostas_ok, dormir=lambda s: None,
+        relogio=RelogioFalso([0, 10000]), hoje="2026-12-02")
+    ok(rel8["estacoes_tentadas"] == 0
+       and rel8["motivo_parada"] == "tempo_maximo_da_corrida",
+       "relógio: corrida que estoura o tempo para COM motivo "
+       "registrado, sem tentar estação nova")
+
     print()
     if FALHAS:
         print(f"TESTE VISAO: {len(FALHAS)} FALHA(S)")
