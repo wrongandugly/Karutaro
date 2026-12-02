@@ -162,27 +162,49 @@ def _uniao_json(base_v, main_v, entr_v):
     return _escolhe(base_v, main_v, entr_v)
 
 
-def _stage_txt(num, path):
-    r = _git("show", f":{num}:{path}", ok_rc=None)
+def _stage_bytes(num, path):
+    """Conteudo de um estagio do indice, SEMPRE em bytes: um .pyc,
+    um PDF ou um .db nao sao UTF-8 e decodifica-los como texto
+    mata o processo (UnicodeDecodeError — a entrega perdida de
+    2026-12-01, auditoria B3). Quem precisa de texto decodifica
+    a sua copia, com errors='replace'; o binario fica intacto."""
+    r = subprocess.run(["git", "show", f":{num}:{path}"], cwd=BASE,
+                       capture_output=True)
     return r.stdout if r.returncode == 0 else None
+
+
+def _stage_txt(num, path):
+    bruto = _stage_bytes(num, path)
+    if bruto is None:
+        return None
+    return bruto.decode("utf-8", errors="replace")
 
 
 def _resolver_arquivo(path, sacrificios):
     """Resolve um arquivo em conflito durante o rebase.
-    No rebase: :1: = base comum; :2: = main; :3: = esta corrida."""
-    base = _stage_txt(1, path)
-    ours = _stage_txt(2, path)    # main
-    theirs = _stage_txt(3, path)  # esta corrida
+    No rebase: :1: = base comum; :2: = main; :3: = esta corrida.
+    Os estagios sao lidos em BYTES (_stage_bytes); so os ramos que
+    mesclam texto (.json/.log) decodificam a sua copia, com
+    errors='replace'. Binario e gravado com write_bytes, nunca
+    com write_text — texto sobre binario corrompe em silencio."""
+    base_b = _stage_bytes(1, path)
+    ours_b = _stage_bytes(2, path)    # main
+    theirs_b = _stage_bytes(3, path)  # esta corrida
     nome = Path(path).name
-    resolvido = None
-    if theirs is None and ours is None:
+    resolvido = None      # texto resolvido (ramos .json/.log)
+    resolvido_bin = None  # bytes resolvidos (binario / um lado so)
+    if theirs_b is None and ours_b is None:
         _git("rm", "-f", "--", path, ok_rc=None)
         return
-    if theirs is None:
-        resolvido = ours
-    elif ours is None:
-        resolvido = theirs
+    if theirs_b is None:
+        resolvido_bin = ours_b
+    elif ours_b is None:
+        resolvido_bin = theirs_b
     elif nome == "facts.json":
+        base = base_b.decode("utf-8", errors="replace") \
+            if base_b is not None else None
+        ours = ours_b.decode("utf-8", errors="replace")
+        theirs = theirs_b.decode("utf-8", errors="replace")
         try:
             sys.path.insert(0, str(BASE))
             import hunter
@@ -202,6 +224,8 @@ def _resolver_arquivo(path, sacrificios):
             except Exception:
                 resolvido = None
     elif nome.endswith(".log"):
+        ours = ours_b.decode("utf-8", errors="replace")
+        theirs = theirs_b.decode("utf-8", errors="replace")
         vistas = set(theirs.splitlines())
         extras = [l for l in ours.splitlines() if l not in vistas]
         resolvido = theirs.rstrip("\n")
@@ -209,8 +233,12 @@ def _resolver_arquivo(path, sacrificios):
             resolvido += "\n" + "\n".join(extras)
         resolvido += "\n"
     elif nome.startswith("results-") and nome.endswith(".json"):
-        resolvido = theirs  # unico por QUERO; esta corrida e a autoridade
+        resolvido_bin = theirs_b  # unico por QUERO; esta corrida vence
     elif nome.endswith(".json"):
+        base = base_b.decode("utf-8", errors="replace") \
+            if base_b is not None else None
+        ours = ours_b.decode("utf-8", errors="replace")
+        theirs = theirs_b.decode("utf-8", errors="replace")
         try:
             b = json.loads(base) if base else None
             merged = _uniao_json(b, json.loads(ours),
@@ -219,22 +247,39 @@ def _resolver_arquivo(path, sacrificios):
         except Exception:
             resolvido = None
     else:
-        resolvido = theirs  # texto/binario regenerado: versao desta corrida
-    if resolvido is None:
+        resolvido_bin = theirs_b  # texto/binario regenerado: esta corrida
+    if resolvido is None and resolvido_bin is None:
         # Impossivel mesclar: vale o main; a copia desta corrida
         # vai para perdidos/ no mesmo push (nunca some).
-        sacrificios.append((path, theirs))
-        resolvido = ours
+        sacrificios.append((path, theirs_b))
+        resolvido_bin = ours_b
         print(f"salva: {path} nao mesclou — vale o main; copia da "
               f"corrida guardada em perdidos/")
     (BASE / path).parent.mkdir(parents=True, exist_ok=True)
-    (BASE / path).write_text(resolvido, encoding="utf-8")
+    if resolvido_bin is not None:
+        (BASE / path).write_bytes(resolvido_bin)
+    else:
+        (BASE / path).write_text(resolvido, encoding="utf-8")
     _git("add", "--", path)
 
 
 def _resolver_conflitos(sacrificios):
     """Resolve todos os conflitos abertos e continua o rebase.
-    Retorna True se o rebase terminou."""
+    Retorna True se o rebase terminou. NENHUMA excecao escapa
+    daqui: um erro inesperado na resolucao (ex.: conteudo que
+    nao decodifica) devolve False e quem chamou segue o caminho
+    do resgate — a excecao nunca mata o processo antes de a
+    entrega chegar ao ramo entrega-pendente/ (auditoria B3)."""
+    try:
+        return _resolver_conflitos_impl(sacrificios)
+    except Exception as e:
+        print(f"salva: resolucao de conflitos falhou "
+              f"({type(e).__name__}: {e}) — rebase nao concluiu; "
+              f"a entrega segue para nova tentativa/resgate")
+        return False
+
+
+def _resolver_conflitos_impl(sacrificios):
     env = dict(os.environ, GIT_EDITOR="true")
     for _ in range(30):
         r = _git("diff", "--name-only", "--diff-filter=U")
@@ -268,7 +313,10 @@ def _grava_perdidos(sacrificios, workflow):
     for path, conteudo in sacrificios:
         dest = pasta / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(conteudo, encoding="utf-8")
+        if isinstance(conteudo, bytes):
+            dest.write_bytes(conteudo)  # binario nunca vira texto
+        else:
+            dest.write_text(conteudo, encoding="utf-8")
         linhas.append(f"- {path}")
     (pasta / "MOTIVO.txt").write_text("\n".join(linhas) + "\n",
                                       encoding="utf-8")
@@ -320,6 +368,16 @@ def main():
         for linha in r.stdout.splitlines():
             if len(linha) > 3 and linha[1] in "MD" and linha[0] == " ":
                 caminho = linha[3:].strip().strip('"')
+                # Defesa em profundidade (B3): bytecode regenerado
+                # nunca entra pela varredura — os bytes de um .pyc
+                # mudam a cada checkout e so fabricam conflito.
+                # (A causa-raiz — .pyc rastreado/sem .gitignore —
+                # e decisao pendente do Fabricio; aqui so a defesa.)
+                if "__pycache__" in Path(caminho).parts or \
+                        caminho.endswith(".pyc"):
+                    print(f"salva: ignorando bytecode regenerado: "
+                          f"{caminho}")
+                    continue
                 print(f"salva: arquivo fora da lista tambem mudou: "
                       f"{caminho} — entra junto")
                 _git("add", "--", caminho)
@@ -354,8 +412,20 @@ def main():
                          ok_rc=None)
                     rb = _git("rebase", "origin/main", ok_rc=None)
                 if rb.returncode != 0:
-                    if _em_rebase() and \
-                            _resolver_conflitos(sacrificios):
+                    # Rede final (B3): qualquer excecao que escape
+                    # da resolucao cai DIRETO no resgate, nunca
+                    # mata o processo com a entrega so na maquina.
+                    try:
+                        resolvido_ok = _em_rebase() and \
+                            _resolver_conflitos(sacrificios)
+                    except Exception as e:
+                        print(f"salva: excecao na resolucao de "
+                              f"conflitos ({type(e).__name__}: {e}) "
+                              f"— entrega vai para o resgate")
+                        if _em_rebase():
+                            _git("rebase", "--abort", ok_rc=None)
+                        return _resgate(msg, workflow, suave)
+                    if resolvido_ok:
                         pass  # rebase concluido com resolucao
                     else:
                         _git("rebase", "--abort", ok_rc=None)
