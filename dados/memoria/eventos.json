@@ -1,0 +1,182 @@
+{
+ "robo": "memoria",
+ "gerado_em": "2026-12-02T18:08:26+09:00",
+ "regra": "Evento só nasce de fonte gravada: flip do vigia (changes.json, com antes→depois), página detectada alterada pelo robô de validade, ou log de REVISAO quando ele existir em arquivo. Fonte ausente é declarada em `fontes` — nunca inventada.",
+ "fontes": [
+  {
+   "arquivo": "changes.json",
+   "status": "lida",
+   "eventos": 12
+  },
+  {
+   "arquivo": "dados/validade.json",
+   "status": "lida",
+   "eventos": 0
+  },
+  {
+   "arquivo": "(log de REVISAO)",
+   "status": "ausente",
+   "eventos": 0,
+   "nota": "nenhum arquivo de log de REVISAO existe no repo nesta corrida — fonte declarada ausente, nenhum evento derivado dela"
+  }
+ ],
+ "total_eventos": 12,
+ "eventos": [
+  {
+   "data": "2026-11-28",
+   "em": "2026-11-28T13:48:18+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "星野温泉 トンボの湯",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/",
+   "criterio": "tatuagem",
+   "rotulo": "Pode tatuagem?",
+   "antes": "nao_diz",
+   "depois": "sim",
+   "citacao": "タトゥー、刺青がある方の入浴 ただし、指定のカバーシール8枚でタトゥー等が隠せる場合に限り、入浴可能です。カバーシールの寸法は、10 × 8センチです。受付でお買い求めください。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-11-28",
+   "em": "2026-11-28T13:48:18+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "星野温泉 トンボの湯",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/",
+   "criterio": "crianca",
+   "rotulo": "Pode crianças?",
+   "antes": "nao_diz",
+   "depois": "sim",
+   "citacao": "子供（3歳～小学生）1,050円",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-01",
+   "em": "2026-12-01T00:27:08+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "いこーよ",
+   "url": "https://iko-yo.net/facilities?genre_ids%5B%5D=38&prefecture_ids%5B%5D=20",
+   "criterio": "child",
+   "rotulo": "Pode crianças?",
+   "antes": "sim",
+   "depois": "nao_diz",
+   "citacao": "",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-01",
+   "em": "2026-12-01T15:59:33+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "大胡ヴィレッジ",
+   "url": "https://www.kohalab.com/ogo-gf-bokujo/about/",
+   "criterio": "closed",
+   "rotulo": "Está fechado ou em reforma?",
+   "antes": "nao_diz",
+   "depois": "nao",
+   "citacao": "休業日も休憩所・観光案内所として開放しています。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-01",
+   "em": "2026-12-01T21:31:05+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "ソーラーエコ大胡ぐりーんふらわー牧場",
+   "url": "https://x.com/ogo_gf_bokujo",
+   "criterio": "closed",
+   "rotulo": "Está fechado ou em reforma?",
+   "antes": "sim",
+   "depois": "nao",
+   "citacao": "本日から展望台の部分工事が行われております👷そのため展望台は使用できません。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T02:06:04+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "道の駅六合（くに）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+   "criterio": "onsen",
+   "rotulo": "Tem banho ou onsen? Quanto custa?",
+   "antes": "nao_diz",
+   "depois": "sim",
+   "citacao": "応徳温泉　くつろぎの湯\n\n高齢者センター内にあり、どなたでもご利用いただける日帰り温泉施設です。\n営業時間12時～20時（最終入館19時30分）\n電話 0279-95-3122\n料金表（町内者）\n\n対象\n料金\n\n\n3歳未満の者\n無料\n\n\n小学生以下、65歳以上\n200円\n\n\n一般町内者\n300円\n\n\n\n\n料金表（町外者）\n対象 \n料金 \n\n\n3歳未満の者\n無料 \n\n\n小学生以下、障害者\n300円 \n\n\n一般町外者\n500円",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T02:06:04+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "道の駅六合（くに）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+   "criterio": "status",
+   "rotulo": "A estação está fechada ou em reforma?",
+   "antes": "nao_diz",
+   "depois": "nao",
+   "citacao": "営業時間 9時～17時 \n 定休日 水曜日（年始は休館）",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T04:04:22+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "道の駅 六合",
+   "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
+   "criterio": "status",
+   "rotulo": "A estação está fechada ou em reforma?",
+   "antes": "nao_diz",
+   "depois": "nao",
+   "citacao": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T06:14:20+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "道の駅六合",
+   "url": "https://agakanren.com/tourism/341/",
+   "criterio": "onsen",
+   "rotulo": "Tem banho ou onsen? Quanto custa?",
+   "antes": "nao_diz",
+   "depois": "sim",
+   "citacao": "敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T06:14:20+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "道の駅六合",
+   "url": "https://agakanren.com/tourism/341/",
+   "criterio": "status",
+   "rotulo": "A estação está fechada ou em reforma?",
+   "antes": "nao_diz",
+   "depois": "nao",
+   "citacao": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T06:14:20+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "六合",
+   "url": "https://michikeru.com/kuni/",
+   "criterio": "onsen",
+   "rotulo": "Tem banho ou onsen? Quanto custa?",
+   "antes": "sim",
+   "depois": "nao_diz",
+   "citacao": "",
+   "fonte_arquivo": "changes.json"
+  },
+  {
+   "data": "2026-12-02",
+   "em": "2026-12-02T06:14:20+09:00",
+   "tipo": "veredito_virou",
+   "alvo": "六合",
+   "url": "https://michikeru.com/kuni/",
+   "criterio": "status",
+   "rotulo": "A estação está fechada ou em reforma?",
+   "antes": "sim",
+   "depois": "nao",
+   "citacao": "営業時間  観光物産センター・食事処 9:00〜17:00(水曜定休)、お休み処「くに」10:00〜17:00(水曜定休)、応徳温泉くつろぎの湯 12:00〜20:00・最終受付19:30(水曜定休)",
+   "fonte_arquivo": "changes.json"
+  }
+ ]
+}
