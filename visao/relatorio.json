@@ -1,6 +1,6 @@
 {
  "robo": "visao",
- "gerado_em": "2026-12-02T19:34:32+09:00",
+ "gerado_em": "2026-12-02T19:59:53+09:00",
  "recorte": "fila pet NAO DIZ do diretório (wave-*.json em ordem alfabética, estação na ordem do arquivo); corrida incremental: as primeiras 30 ainda não processadas",
  "config": {
   "rotulos": [
@@ -20,61 +20,57 @@
  },
  "corrida": {
   "fila_total_nao_diz": 132,
-  "ja_processadas_antes": 30,
+  "ja_processadas_antes": 60,
   "estacoes_tentadas": 30,
-  "estacoes_com_fotos": 24,
-  "fotos_colhidas": 203,
+  "estacoes_com_fotos": 27,
+  "fotos_colhidas": 267,
   "fotos_duplicadas_descartadas": 6,
   "descartes_por_motivo": {
    "duplicata_exata": 3,
    "quase_duplicata": 3
   },
-  "chamadas_olho": 113,
-  "ilegiveis": 33,
-  "fotos_nenhum_desses": 47,
+  "chamadas_olho": 139,
+  "ilegiveis": 42,
+  "fotos_nenhum_desses": 32,
   "por_rotulo": {
    "dog_run": {
     "claras": 0,
     "ambiguas": 0
    },
    "estacionamento": {
-    "claras": 13,
-    "ambiguas": 1
+    "claras": 9,
+    "ambiguas": 3
    },
    "banheiro": {
-    "claras": 3,
+    "claras": 1,
     "ambiguas": 0
    },
    "area_piquenique": {
-    "claras": 7,
-    "ambiguas": 1
+    "claras": 2,
+    "ambiguas": 3
    },
    "loja": {
-    "claras": 9,
-    "ambiguas": 6
+    "claras": 29,
+    "ambiguas": 10
    },
    "restaurante": {
-    "claras": 8,
-    "ambiguas": 7
+    "claras": 13,
+    "ambiguas": 8
    }
   },
-  "erros": {
-   "akita:東由利": "erro_pagina: HTTPError",
-   "gunma:くろほね・やまびこ": "erro_pagina: HTTPError",
-   "gunma:ららん藤岡": "erro_pagina: HTTPError",
-   "gunma:こもち": "erro_pagina: HTTPError"
-  },
+  "erros": {},
   "erros_olho_amostra": [
    "falha_olho: InvalidURL: URL can't contain control characters. '/client/v4/accounts/377848d425dcbb868940b4ba43f f1379/ai/v1/chat/completions' (found at least ' ')",
    "falha_olho: RuntimeError: olho: nenhum provedor com chave no ambiente",
-   "falha_olho: RuntimeError: gemini/gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes i"
+   "falha_olho: RuntimeError: gemini/gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes i",
+   "resposta_ilegivel: sem_rotulos"
   ],
   "motivo_parada": null,
-  "evidencias_novas": 55
+  "evidencias_novas": 78
  },
  "acumulado": {
-  "estacoes_processadas": 60,
-  "evidencias_registradas": 124
+  "estacoes_processadas": 90,
+  "evidencias_registradas": 153
  },
  "regra": "A foto MOSTRA, não sentencia: evidência de foto nunca é veredito de critério. Virar veredito exige o passo de ativação com QA do Jarbas — fora desta v1.",
  "ativacao": "Nada aqui altera ficha nem alimenta o montador. Evidência virar veredito é o passo de ativação, com QA do Jarbas."
