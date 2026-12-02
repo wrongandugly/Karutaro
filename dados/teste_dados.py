@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dados import empacotador, gerador, validador  # noqa: E402
+from dados.nomes import nome_lixo  # noqa: E402
 
 FALHAS = []
 
@@ -41,6 +42,18 @@ def banco_sintetico(raiz):
              "quote": "温泉ではありません"},
         ],
     }]
+    # lugar cujo "nome" é o título da página de erro (caso real
+    # de 2026-12-02: "403 Forbidden" da gltjp.com) — quarentena
+    facts.append({
+        "name": "403 Forbidden",
+        "url": "https://www.gltjp.com/ja/directory/item/16522/",
+        "read_at": "2026-12-01T10:00:00+09:00", "layer": "oficial",
+        "answers": [
+            {"criterion": "dog", "verdict": "nao_diz", "quote": ""},
+            {"criterion": "tattoo", "verdict": "nao_diz",
+             "quote": ""},
+        ],
+    })
     (raiz / "facts.json").write_text(
         json.dumps(facts, ensure_ascii=False), encoding="utf-8")
     onda = {"gerado_em": "2026-12-01", "stations": [{
@@ -56,6 +69,20 @@ def banco_sintetico(raiz):
     }]}
     (raiz / "diretorio" / "wave-teste.json").write_text(
         json.dumps(onda, ensure_ascii=False), encoding="utf-8")
+    # estação com domínio no lugar do nome — quarentena inteira
+    onda_lixo = {"gerado_em": "2026-12-01", "stations": [{
+        "name": "tabelog.com", "muni": "テスト市",
+        "source": "https://tabelog.com/example/",
+        "lido_em": "2026-12-01", "formato": "roteiro-4c",
+        "pet": {"verdict": "nao_diz", "quote": ""},
+        "shachuhaku": "nao_diz",
+        "fechamento": {"verdict": "nao_diz", "quote": ""},
+        "banho": {"tem": None, "tipo": None, "preco": None},
+        "especialidade": None, "cenario": None, "hours": None,
+        "quotes": {},
+    }]}
+    (raiz / "diretorio" / "wave-lixo.json").write_text(
+        json.dumps(onda_lixo, ensure_ascii=False), encoding="utf-8")
     varejo = [{
         "mes": "2026年10月", "area": "テスト市",
         "coletado_em": "2026-11-30 10:00 JST",
@@ -84,7 +111,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         raiz = Path(tmp)
         banco_sintetico(raiz)
-        linhas, stats = empacotador.montar(raiz)
+        linhas, stats, quar = empacotador.montar(raiz)
         cats = {}
         for l in linhas:
             cats.setdefault(l["categoria"], []).append(l)
@@ -106,7 +133,33 @@ def main():
         ok(any("outubro de 2026" in l["fato"]
                for l in cats["preco_datado"]),
            "período do preço vira mês por extenso no fato")
-        mets = empacotador.metricas_de(linhas, stats)
+        ok(all("403 Forbidden" not in l["fato"]
+               and "tabelog.com" not in l["fato"] for l in linhas),
+           "nome-lixo não entra no dataset (erro HTTP e domínio)")
+        ok(stats["quarentenados_nome_lixo"] == 5,
+           "quarentena contada: 2 do facts + 3 da onda-lixo")
+        ok({q["nome"] for q in quar}
+           == {"403 Forbidden", "tabelog.com"},
+           "quarentena lista os nomes com motivo e arquivo")
+        ok(nome_lixo("403 Forbidden") == "erro_http"
+           and nome_lixo("404 Not Found") == "erro_http"
+           and nome_lixo("Access Denied") == "erro_http"
+           and nome_lixo("503") == "erro_http"
+           and nome_lixo("Wix.com") == "dominio_no_nome"
+           and nome_lixo("nao_diz") == "token_interno"
+           and nome_lixo("南") == "fragmento_curto"
+           and nome_lixo("") == "vazio",
+           "nome_lixo reconhece a família do lixo")
+        ok(nome_lixo("温泉テストの湯") is None
+           and nome_lixo("Joubon no sato") is None
+           and nome_lixo("MICHINOEKI KAMINOKUNI MONJU") is None
+           and nome_lixo("Warner Bros. Entertainment Inc.") is None
+           and nome_lixo("R290とちお") is None,
+           "nome_lixo poupa nome de verdade (até marca/franquia)")
+        mets = empacotador.metricas_de(linhas, stats, quar)
+        ok(mets["quarentena_nomes_lixo"]["linhas_excluidas"] == 5
+           and len(mets["quarentena_nomes_lixo"]["nomes"]) == 2,
+           "métricas publicam a quarentena (contagem + nomes)")
         ok(mets["total_fatos"] == len(linhas)
            and mets["nao_diz"]["total"] == 2,
            "métricas batem com as linhas")
@@ -135,6 +188,30 @@ def main():
         del ruim2[0]["fonte"]
         ok(validador.validar_dataset(ruim2) != [],
            "validador barra linha do dataset sem campo obrigatório")
+
+        # a guarda de nome-lixo nos três pontos (lição 2026-12-02)
+        linha_lixo = {"fato": "403 Forbidden — tatuagem: PODE "
+                              "(ver citação)",
+                      "categoria": "politica_local",
+                      "citacao": "タトゥー可", "fonte": "site oficial",
+                      "url": "https://example.jp/",
+                      "data_verificacao": "2026-12-01"}
+        ok(validador.validar_dataset([linha_lixo]) != [],
+           "validador barra dataset com nome-lixo no lugar")
+        perg_lixo = {"pergunta": "E em 403 Forbidden?",
+                     "resposta_referencia": linha_lixo["fato"],
+                     "citacao": "タトゥー可", "fonte": "site oficial",
+                     "data_verificacao": "2026-12-01",
+                     "categoria": "politica_local",
+                     "dificuldade": "media"}
+        ok(validador.validar_benchmark([perg_lixo]) != [],
+           "validador barra benchmark com nome-lixo no lugar")
+        perguntas2, resumo2 = gerador.gerar(linhas + [linha_lixo])
+        ok(all("403 Forbidden" not in q["pergunta"]
+               for q in perguntas2)
+           and resumo2["quarentena_nomes_lixo"]["linhas_ignoradas"]
+           == 1,
+           "gerador ignora linha com nome-lixo e registra no resumo")
 
     print()
     if FALHAS:
