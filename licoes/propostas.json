@@ -84,7 +84,7 @@
    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
   },
   "status": "provisoria",
-  "passes": 1,
+  "passes": 2,
   "historico": [
    {
     "at": "2026-12-01T23:01:55+09:00",
@@ -101,6 +101,14 @@
     "base": 4,
     "alvo_ok": false,
     "passe": false
+   },
+   {
+    "at": "2026-12-02T11:53:03+09:00",
+    "passed": 4,
+    "total": 5,
+    "base": 3,
+    "alvo_ok": true,
+    "passe": true
    }
   ],
   "dedo": "df8c56f948f2",
@@ -2123,6 +2131,75 @@
    "caso": "道の駅 六合",
    "criterio": "status",
    "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/"
+  }
+ },
+ {
+  "id": "L-d0bd61",
+  "created_run": "46798320641",
+  "created_at": "2026-12-02T11:52:36+09:00",
+  "situation": "O critério onsen foi avaliado usando um texto que menciona instalações de onsen dentro do recinto",
+  "did": "A leitura considerou que a presença de onsen no texto confirmava a existência de onsen no local",
+  "result": "Veredito correto: NÃO DIZ",
+  "lesson": "Confirme que a menção ao onsen se refere ao local em questão, não a instalações vizinhas",
+  "evidence": {
+   "quote": "敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
+   "url": "https://agakanren.com/tourism/341/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d0bd615e6cdf",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅六合",
+   "criterio": "onsen",
+   "url": "https://agakanren.com/tourism/341/"
+  }
+ },
+ {
+  "id": "L-27ef5d",
+  "created_run": "46798320641",
+  "created_at": "2026-12-02T11:52:36+09:00",
+  "situation": "O critério status foi atendido com texto que descreve estacionamento e banheiro 24h",
+  "did": "A leitura interpretou que a descrição de facilidades constitui informação de status completa",
+  "result": "Veredito correto: NÃO DIZ",
+  "lesson": "Verifique se a informação de status corresponde ao tipo solicitado (ex.: horário de funcionamento), não apenas presença de instalações",
+  "evidence": {
+   "quote": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。",
+   "url": "https://agakanren.com/tourism/341/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "27ef5dc94ae2",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅六合",
+   "criterio": "status",
+   "url": "https://agakanren.com/tourism/341/"
+  }
+ },
+ {
+  "id": "L-5795d0",
+  "created_run": "46798320641",
+  "created_at": "2026-12-02T11:52:36+09:00",
+  "situation": "O critério status foi avaliado usando texto que lista horários de funcionamento de vários serviços",
+  "did": "A leitura aceitou o texto como resposta completa de status para o local",
+  "result": "Veredito correto: NÃO DIZ",
+  "lesson": "Distinga entre horário geral e horário específico requerido; use apenas se o critério pedir exatamente essa informação",
+  "evidence": {
+   "quote": "営業時間  観光物産センター・食事処 9:00〜17:00(水曜定休)、お休み処「くに」10:00〜17:00(水曜定休)、応徳温泉くつろぎの湯 12:00〜20:00・最終受付19:30(水曜定休)",
+   "url": "https://michikeru.com/kuni/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5795d03fcef1",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "六合",
+   "criterio": "status",
+   "url": "https://michikeru.com/kuni/"
   }
  }
 ]
