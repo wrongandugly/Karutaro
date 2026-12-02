@@ -93,6 +93,14 @@
     "base": 3,
     "alvo_ok": true,
     "passe": true
+   },
+   {
+    "at": "2026-12-02T11:43:17+09:00",
+    "passed": 3,
+    "total": 5,
+    "base": 4,
+    "alvo_ok": false,
+    "passe": false
    }
   ],
   "dedo": "df8c56f948f2",
@@ -1908,6 +1916,213 @@
    "caso": "QUERO 231",
    "criterio": "closed",
    "url": "https://www.town.hiraizumi.iwate.jp/"
+  }
+ },
+ {
+  "id": "L-6f2b4d",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "A consulta pedia se o local estava fechado",
+  "did": "A leitura usou apenas os horários de funcionamento listados",
+  "result": "Concluiu incorretamente que o local estava fechado ou não respondeu",
+  "lesson": "Verifique sempre se há indicação explícita de fechamento ou abertura antes de inferir o status",
+  "evidence": {
+   "quote": "店舗・売店［4~11月 9:00~18:00] ［12~3月 9:00~17:00] ファーストフード［4~11月 10:00~17:00] ［12~3月 11:00~16:00]  レストラン（朝食）［4~11月 6:00~8:30] ［12~3月 6:30~8:30]  レストラン（ランチ）［11:00から16:00　※ラストオーダー15:30] 休憩所24時間利用可能",
+   "url": "https://hiraizumi.or.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6f2b4d84e130",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 231",
+   "criterio": "closed",
+   "url": "https://hiraizumi.or.jp/"
+  }
+ },
+ {
+  "id": "L-7ca10c",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "A consulta pedia se o local estava fechado",
+  "did": "A leitura interpretou erroneamente a informação de feriados",
+  "result": "Retornou 'não diz' sem esclarecer o status",
+  "lesson": "Interprete corretamente termos como '無休' como indicação de funcionamento diário",
+  "evidence": {
+   "quote": "定休日 無休",
+   "url": "https://murone.theshop.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7ca10c6ceeb3",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 232",
+   "criterio": "closed",
+   "url": "https://murone.theshop.jp/"
+  }
+ },
+ {
+  "id": "L-9bbe90",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Pergunta sobre permissão de tatuagem",
+  "did": "A leitura inicial não encontrou a política específica",
+  "result": "Respondeu 'não diz' antes de localizar a regra",
+  "lesson": "Procure palavras‑chave específicas (ex.: タトゥー) para encontrar políticas detalhadas",
+  "evidence": {
+   "quote": "タトゥー、刺青がある方の入浴 ただし、指定のカバーシール8枚でタトゥー等が隠せる場合に限り、入浴可能です。カバーシールの寸法は、10 × 8センチです。受付でお買い求めください。",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9bbe9051601c",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "星野温泉 トンボの湯",
+   "criterio": "tatuagem",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/"
+  }
+ },
+ {
+  "id": "L-5430bb",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Pergunta sobre preço para crianças",
+  "did": "A leitura não localizou a tabela de tarifas",
+  "result": "Respondeu 'não diz' apesar de existir informação clara",
+  "lesson": "Localize tabelas de preços ou seções '料金表' para responder a questões de tarifas",
+  "evidence": {
+   "quote": "子供（3歳～小学生）1,050円",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5430bbd041b6",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "星野温泉 トンボの湯",
+   "criterio": "crianca",
+   "url": "https://www.hoshino-area.jp/tombo-no-yu/"
+  }
+ },
+ {
+  "id": "L-1d94db",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Consulta sobre se o local estava fechado",
+  "did": "A leitura assumiu que todo o local estava fechado ao ver '休業日'",
+  "result": "Retornou 'não diz' ignorando áreas abertas",
+  "lesson": "Distinga entre fechamento geral e disponibilidade de áreas específicas; busque menções a '休憩所' ou '観光案内所' separadamente",
+  "evidence": {
+   "quote": "休業日も休憩所・観光案内所として開放しています。",
+   "url": "https://www.kohalab.com/ogo-gf-bokujo/about/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1d94dbfb697b",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "大胡ヴィレッジ",
+   "criterio": "closed",
+   "url": "https://www.kohalab.com/ogo-gf-bokujo/about/"
+  }
+ },
+ {
+  "id": "L-1ebde5",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Consulta sobre fechamento de parte do local",
+  "did": "A leitura não considerou avisos de obras recentes",
+  "result": "Indicou 'sim' sem base ou 'não diz'",
+  "lesson": "Confira avisos de obras ou restrições recentes que podem alterar a disponibilidade de partes do local",
+  "evidence": {
+   "quote": "本日から展望台の部分工事が行われております👷そのため展望台は使用できません。",
+   "url": "https://x.com/ogo_gf_bokujo"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1ebde52117ed",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "ソーラーエコ大胡ぐりーんふらわー牧場",
+   "criterio": "closed",
+   "url": "https://x.com/ogo_gf_bokujo"
+  }
+ },
+ {
+  "id": "L-992dcc",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Pergunta se há onsen",
+  "did": "A leitura não buscou termos relacionados a onsen",
+  "result": "Respondeu 'não diz' apesar de existir descrição",
+  "lesson": "Use busca por '温泉' ou termos relacionados para identificar a presença de onsen",
+  "evidence": {
+   "quote": "応徳温泉　くつろぎの湯\n\n高齢者センター内にあり、どなたでもご利用いただける日帰り温泉施設です。\n営業時間12時～20時（最終入館19時30分）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "992dcc0f1d8f",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅六合（くに）",
+   "criterio": "onsen",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  }
+ },
+ {
+  "id": "L-4874e9",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Consulta sobre status de funcionamento",
+  "did": "A leitura não analisou corretamente os horários e feriados",
+  "result": "Retornou 'não diz' sem esclarecer o status",
+  "lesson": "Analise a seção de '営業日' e '定休日' para determinar o status de funcionamento",
+  "evidence": {
+   "quote": "営業時間 9時～17時 \n 定休日 水曜日（年始は休館）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4874e91fa9e2",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅六合（くに）",
+   "criterio": "status",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  }
+ },
+ {
+  "id": "L-4ab2e1",
+  "created_run": "46797106651",
+  "created_at": "2026-12-02T11:42:54+09:00",
+  "situation": "Consulta sobre status do local",
+  "did": "A leitura usou informações de infraestrutura (estacionamento, banheiro) como resposta",
+  "result": "Retornou 'não diz' sem abordar o status de abertura",
+  "lesson": "Foque em informações de status (ex.: 営業時間, 定休日) e ignore detalhes de infraestrutura que não indicam abertura",
+  "evidence": {
+   "quote": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。",
+   "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4ab2e1058b49",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅 六合",
+   "criterio": "status",
+   "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/"
   }
  }
 ]
