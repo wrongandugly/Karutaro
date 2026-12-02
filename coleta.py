@@ -109,8 +109,15 @@ def main():
     import hunter  # o cerebro do robo: busca, leitura e olho
 
     hoje = datetime.now(JST).strftime("%Y-%m-%d")
+    total = 0
     for alvo in ALVOS:
         anuncios = coletar_alvo(hunter, alvo)
+        total += len(anuncios)
+        if not anuncios:
+            # B18: alvo sem nenhum anuncio nao grava semana de
+            # medianas null como se fosse coleta boa
+            log(f"{alvo['slug']}: 0 anuncios — semana NAO gravada")
+            continue
         arq = f"coleta-{alvo['slug']}.json"
         hist = []
         if os.path.exists(arq):
@@ -131,6 +138,9 @@ def main():
             json.dump(hist, f, ensure_ascii=False, indent=1)
         log(f"{alvo['slug']}: {len(anuncios)} anuncios | mediana "
             f"{semana['mediana_geral']} | km alta {semana['mediana_km_alta']}")
+    if total == 0:
+        log("B18: nenhum anuncio em nenhum alvo — corrida = FALHA")
+        return 1
     return 0
 
 
