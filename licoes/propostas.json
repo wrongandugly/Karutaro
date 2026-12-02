@@ -3037,5 +3037,235 @@
    "criterio": "onsen",
    "url": "https://www.akita-tourism.com/member/content/102"
   }
+ },
+ {
+  "id": "L-f753a2",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A página mostrou o fragmento \"ペット同伴 ×\" referente à política de animais.",
+  "did": "Interpretou o símbolo como informação genérica sobre pets e concluiu sobre a permissão de cães.",
+  "result": "Veredito \"não\" (mas o erro foi a interpretação do símbolo).",
+  "lesson": "Verifique o símbolo de permissão de pets (×=proibido, ○=permitido) antes de responder.",
+  "evidence": {
+   "quote": "ペット同伴 ×",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f753a260668b",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 245",
+   "criterio": "dog",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  }
+ },
+ {
+  "id": "L-1c3dc0",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A página citou \"貸切風呂 有料\", indicando um banho privado pago.",
+  "did": "Considerou o banho privado como um onsen público e respondeu que havia onsen.",
+  "result": "Veredito inicialmente \"sim\" depois corrigido para \"não diz\".",
+  "lesson": "Confirme se o banho é público (onsen) e não apenas um banho privado antes de concluir.",
+  "evidence": {
+   "quote": "貸切風呂 有料",
+   "url": "https://www.akita-tourism.com/member/content/184"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1c3dc0c2a66a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 252",
+   "criterio": "onsen",
+   "url": "https://www.akita-tourism.com/member/content/184"
+  }
+ },
+ {
+  "id": "L-382d12",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério onsen, mas outra camada citou \"かみおか温泉嶽の湯（日帰り入浴、宿泊、宴会、レストラン）\".",
+  "did": "Usou a citação da camada inferior para dar um veredito positivo.",
+  "result": "Violou a doutrina \"NÃO DIZ\" ao inferir resposta.",
+  "lesson": "Respeite o veredito \"não diz\" da fonte oficial e não recorra a camadas inferiores.",
+  "evidence": {
+   "quote": "かみおか温泉嶽の湯（日帰り入浴、宿泊、宴会、レストラン）",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "382d125f47c1",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 245",
+   "criterio": "onsen",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  }
+ },
+ {
+  "id": "L-08fa0b",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério dog, mas outra camada citou \"ペット同伴 ×\".",
+  "did": "Baseou a resposta no trecho da camada inferior.",
+  "result": "Desconsiderou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Respeite o veredito \"não diz\" da fonte oficial e não use informações de camadas inferiores.",
+  "evidence": {
+   "quote": "ペット同伴 ×",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "08fa0beea36a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 245",
+   "criterio": "dog",
+   "url": "https://www.e-komachi.jp/farm_stand_list/kamioka-michinoeki/"
+  }
+ },
+ {
+  "id": "L-5e6784",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério onsen, porém outra camada citou \"平日限定にて、天然温泉の入浴券＋ご昼食＋個室休憩のお得な日帰りプランが完成！料金：お一人様3,000円～\".",
+  "did": "Utilizou a citação promocional para afirmar a existência de onsen.",
+  "result": "Contrariou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Quando a fonte oficial indica \"não diz\", não use citações promocionais de camadas inferiores para responder.",
+  "evidence": {
+   "quote": "平日限定にて、天然温泉の入浴券＋ご昼食＋個室休憩のお得な日帰りプランが完成！料金：お一人様3,000円～",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5e6784a58a28",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 247",
+   "criterio": "onsen",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9"
+  }
+ },
+ {
+  "id": "L-6fcc33",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério closed, mas outra camada citou \"営業時間 9:00～18:00≪冬期・営業時間短縮あり≫　＜休　12/31～1/3＞\".",
+  "did": "Interpretou o horário de funcionamento como indicação de fechamento total.",
+  "result": "Desconsiderou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Não infera fechamento a partir de horários; siga o veredito \"não diz\" da fonte oficial.",
+  "evidence": {
+   "quote": "営業時間 9:00～18:00≪冬期・営業時間短縮あり≫　＜休　12/31～1/3＞",
+   "url": "https://akita-fun.jp/spots/457"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6fcc33995255",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 246",
+   "criterio": "closed",
+   "url": "https://akita-fun.jp/spots/457"
+  }
+ },
+ {
+  "id": "L-84f34e",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério closed, mas outra camada citou \"営業時間 9:00〜17:30\".",
+  "did": "Usou o horário de funcionamento para concluir que o local está aberto/fechado.",
+  "result": "Violou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Mantenha o veredito \"não diz\" da fonte oficial e não deduza status a partir de horários.",
+  "evidence": {
+   "quote": "営業時間 9:00〜17:30",
+   "url": "https://akita-fun.jp/spots/274"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "84f34ef5c963",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 248",
+   "criterio": "closed",
+   "url": "https://akita-fun.jp/spots/274"
+  }
+ },
+ {
+  "id": "L-2f321b",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério dog, mas outra camada citou \"ペット同伴\".",
+  "did": "Baseou a resposta na menção genérica de pets da camada inferior.",
+  "result": "Contrariou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Quando a fonte oficial indica \"não diz\", ignore citações de camadas inferiores mesmo que pareçam responder.",
+  "evidence": {
+   "quote": "ペット同伴",
+   "url": "https://www.kisakata.nemunooka.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2f321b3449b1",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 249",
+   "criterio": "dog",
+   "url": "https://www.kisakata.nemunooka.jp/"
+  }
+ },
+ {
+  "id": "L-5b9329",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério onsen, porém outra camada citou \"●展望温泉　9：00～21：00　（最終受付　20：30）\".",
+  "did": "Interpretou a menção ao horário de um onsen como confirmação de existência.",
+  "result": "Desconsiderou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Respeite o veredito \"não diz\" da fonte oficial; não use horários de onsen de camadas inferiores como prova.",
+  "evidence": {
+   "quote": "●展望温泉　9：00～21：00　（最終受付　20：30）",
+   "url": "https://nikaho-kanko.jp/michinoekikisakatanemunooka/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5b9329e7fb99",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 249",
+   "criterio": "onsen",
+   "url": "https://nikaho-kanko.jp/michinoekikisakatanemunooka/"
+  }
+ },
+ {
+  "id": "L-98832c",
+  "created_run": "46921044859",
+  "created_at": "2026-12-03T01:35:32+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério dog, mas outra camada citou \"ペット同伴\".",
+  "did": "Utilizou a frase da camada inferior para responder sobre cães.",
+  "result": "Violou o veredito \"não diz\" da fonte oficial.",
+  "lesson": "Mantenha o veredito \"não diz\" da fonte oficial e não recorra a citações de camadas inferiores.",
+  "evidence": {
+   "quote": "ペット同伴",
+   "url": "https://nikaho-kanko.jp/michinoekikisakatanemunooka/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "98832c53c931",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 249",
+   "criterio": "dog",
+   "url": "https://nikaho-kanko.jp/michinoekikisakatanemunooka/"
+  }
  }
 ]

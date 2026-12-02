@@ -1,0 +1,141 @@
+{
+ "kind": "fato",
+ "want_number": 254,
+ "want_what": "道の駅 しょうわ (秋田県潟上市)",
+ "swept_at": "2026-12-03T01:02:27+09:00",
+ "fits": [],
+ "fits_total": 0,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 2,
+ "rejected": 0,
+ "notes": [
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 03/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 0
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "HTTPError code=429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m",
+ "quota_abort": true,
+ "places": [
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅庄和",
+   "url": "https://www.michinoeki-showa.or.jp/",
+   "domain": "www.michinoeki-showa.or.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "-本館(直売所・お土産)-\n08時00分～19時00分"
+    }
+   ],
+   "read_at": "2026-12-03T01:02:27+09:00",
+   "read_pages": [
+    "https://www.michinoeki-showa.or.jp/",
+    "https://www.michinoeki-showa.or.jp/アクセス/",
+    "https://www.michinoeki-showa.or.jp/イベント情報/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "アラフォーだらけの大運動会",
+   "url": "https://show-wa-matsuri.com/",
+   "domain": "show-wa-matsuri.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-03T01:02:27+09:00",
+   "read_pages": [
+    "https://show-wa-matsuri.com/",
+    "https://show-wa-matsuri.com/news/detail.php?id=1137581"
+   ],
+   "endereco": "〒151-0051 東京都渋谷区千駄ケ谷1丁目17-1）"
+  }
+ ],
+ "answered": 0,
+ "verdict": [
+  "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+ },
+ "eye_calls": 5,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}
