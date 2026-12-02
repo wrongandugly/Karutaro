@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:01:30+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:01:42+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -34,7 +34,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Validade dos dados
 
 - **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-02)_
-  - conta: fresco = 3002; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3002; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365
+  - conta: fresco = 3084; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3084; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365
   - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
 - **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-02)_
   - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0
