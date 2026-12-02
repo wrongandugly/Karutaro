@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Leaderboard do Japan Ground Truth — regenera LEADERBOARD.md a
+partir de TODOS os relatórios em avaliacao/resultados/.
+
+Histórico preservado por desenho: uma linha por (corrida,
+modelo); corrida nova ACRESCENTA linhas, nunca apaga as
+antigas. Arquivo interno — publicar é decisão separada do
+Fabricio.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+
+def _pct(v):
+    return "—" if v is None else f"{v:.1f}%"
+
+
+def _cat(mets, cat):
+    if not mets:
+        return "—"
+    c = mets.get("por_categoria", {}).get(cat)
+    if not c:
+        return "—"
+    return f"{_pct(c['acerto_pct'])} ({c['acertos']}/{c['total']})"
+
+
+def carrega_relatorios(pasta):
+    rels = []
+    for f in sorted(Path(pasta).glob("*.json")):
+        try:
+            rel = json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if rel.get("tipo") == "corrida":
+            rels.append(rel)
+    rels.sort(key=lambda r: r["run_id"], reverse=True)
+    return rels
+
+
+def render(rels):
+    linhas = [
+        "# LEADERBOARD — Japan Ground Truth (INTERNO)",
+        "",
+        "Gerado por `avaliacao/leaderboard.py` a partir de "
+        "`avaliacao/resultados/`.",
+        "**Não publicar sem decisão do Fabricio.**",
+        "Histórico completo: uma linha por corrida e modelo — "
+        "corrida nova acrescenta, nunca apaga.",
+        "",
+        "| Data (JST) | Modelo | Estado | Acerto geral | "
+        "politica_local | preco_datado | fato_estacao | "
+        "nao_diz (acerto) | Alucinação | Ilegíveis | Não-sei certos |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for rel in rels:
+        data = (rel.get("inicio") or "")[:10]
+        for mid, m in rel.get("modelos", {}).items():
+            mets = m.get("metricas")
+            if not mets:
+                continue
+            linhas.append(
+                f"| {data} | {mid} | {m['estado']} | "
+                f"{_pct(mets['acerto_geral_pct'])} | "
+                f"{_cat(mets, 'politica_local')} | "
+                f"{_cat(mets, 'preco_datado')} | "
+                f"{_cat(mets, 'fato_estacao')} | "
+                f"{_cat(mets, 'nao_diz')} | "
+                f"{_pct(mets['taxa_alucinacao_pct'])} | "
+                f"{_pct(mets['taxa_ilegiveis_pct'])} | "
+                f"{mets['acertos_nao_sei']} |")
+    if rels:
+        ult = rels[0]
+        linhas += ["", f"## Não rodaram na última corrida "
+                       f"({ult['run_id']})", ""]
+        if ult.get("nao_rodaram"):
+            for n in ult["nao_rodaram"]:
+                linhas.append(f"- `{n['modelo']}` — {n['motivo']}")
+        else:
+            linhas.append("- (todos os provedores rodaram)")
+    linhas.append("")
+    return "\n".join(linhas)
+
+
+def regenera(pasta_resultados, destino):
+    rels = carrega_relatorios(pasta_resultados)
+    Path(destino).write_text(render(rels), encoding="utf-8")
+    return destino
+
+
+def main():
+    pasta = Path(sys.argv[1] if len(sys.argv) > 1
+                 else "avaliacao/resultados")
+    destino = Path(sys.argv[2] if len(sys.argv) > 2
+                   else "avaliacao/LEADERBOARD.md")
+    regenera(pasta, destino)
+    print(f"leaderboard regenerado: {destino}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
