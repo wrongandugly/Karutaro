@@ -267,6 +267,70 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    `fonte_arquivo` um arquivo-origem de ficha — o zero
    é o número honesto da regra, não uma falha).
 
+10. **registro.py + torre.py** — a **AGAINDEX Control
+    Tower**: o supervisor de fluxo **observador** da
+    frota inteira. Ele **não controla, não dispara,
+    não altera robô nenhum** — observa a operação e
+    publica o relatório de saúde (`dados/torre.json`
+    + `dados/TORRE.md`, a terceira janela humana, irmã
+    do PAINEL e do GRAFO).
+
+    **registro.py** é a peça de adoção: qualquer robô
+    chama `registrar(...)` no fim da própria corrida e
+    grava uma linha em
+    `dados/torre/registro-execucoes.jsonl` —
+    `{run_id, familia, inicio, fim, estado, entradas,
+    saidas, pendencias_geradas, nota}`, com cada
+    entrada/saída assinada por **sha256 do conteúdo**
+    (a fórmula dos retratos da memória). É esse livro
+    que sustenta o rastreio de versão: resultado →
+    hash gravado → run_id que o produziu. Na v1 quem
+    adota é o **próprio braço de dados** (o pipeline
+    se autorregistra como epílogo, depois do grafo);
+    o caminho de adoção das outras famílias é cada
+    uma ganhar o mesmo epílogo em construções
+    futuras — até lá, família sem linha no livro
+    aparece como **"sem registro"**, nunca como
+    saudável inventada.
+
+    **torre.py** lê quatro fontes, só leitura: (1) o
+    **histórico do GitHub Actions** de todas as
+    famílias (API de workflow runs do próprio repo,
+    permissão `actions: read` declarada no workflow;
+    API inacessível → a torre **degrada** para o livro
+    e declara a degradação — estado de corrida nunca
+    é fabricado); (2) o **livro de registros**; (3) a
+    **genealogia** (quem produz/consome no braço —
+    base da detecção de **saídas órfãs**: arquivo
+    intermediário produzido que nenhum robô lê;
+    produtos terminais e janelas humanas têm o
+    consumidor fora da frota por desenho e não
+    contam); (4) as **filas com idade** —
+    `dificeis.json` (pendência mais velha por
+    `primeira_vez`, limiar declarado de 7 dias) e os
+    resumos de turno das caças. Convenção de estado
+    do Actions: sucesso = completa, falha = falha,
+    **cancelada = parcial** (nesta frota, cancelada
+    é quase sempre corrida substituída — parcial,
+    nunca sucesso). Família sem corrida há mais de
+    168h (limiar declarado) é sinalizada **muda** —
+    sinal pra olhar, não veredito: família sob
+    demanda pode ficar muda legitimamente.
+
+    **Cegueiras declaradas no próprio relatório:** o
+    histórico do Actions é uma janela (as 100
+    corridas mais recentes do repo — silêncio além
+    da janela é declarado, não medido); sem epílogo
+    de registro, a torre vê a corrida mas não as
+    entradas/saídas assinadas dela; pendências fora
+    da pilha de difíceis ainda não têm arquivo de
+    idade legível na v1. O painel ganha 3 métricas
+    da torre (famílias com corrida recente, saídas
+    órfãs, pendência mais velha em dias) — sem
+    `torre.json`, NÃO DIZ declarado, no mesmo
+    padrão. Como o painel roda antes da torre no
+    pipeline, ele lê a torre da corrida anterior.
+
 ## Regras que não se quebram
 
 - Zero IA/olho neste braço: código determinístico puro. O orçamento
