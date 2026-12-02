@@ -455,6 +455,7 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
         "por_rotulo": {r: {"claras": 0, "ambiguas": 0}
                        for r in ROTULOS if r != "nenhum_desses"},
         "erros": {},
+        "erros_olho_amostra": [],
         "motivo_parada": None,
     }
     evidencias, processadas = [], []
@@ -509,9 +510,26 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
             try:
                 texto, provedor, modelo = olhar(
                     foto["bytes"], foto["mime"], PROMPT)
-                parsed = parse_resposta_olho(texto)
-            except Exception:
+            except Exception as e:
+                # Falha do OLHO (não da resposta): conta como
+                # ilegível e guarda a amostra do erro — uma
+                # corrida cega tem que ser diagnosticável pelo
+                # relatório, não pelo log.
                 rel["ilegiveis"] += 1
+                amostra = f"falha_olho: {type(e).__name__}: " \
+                          f"{str(e)[:140]}"
+                if amostra not in rel["erros_olho_amostra"] \
+                        and len(rel["erros_olho_amostra"]) < 5:
+                    rel["erros_olho_amostra"].append(amostra)
+                continue
+            try:
+                parsed = parse_resposta_olho(texto)
+            except Exception as e:
+                rel["ilegiveis"] += 1
+                amostra = f"resposta_ilegivel: {e}"
+                if amostra not in rel["erros_olho_amostra"] \
+                        and len(rel["erros_olho_amostra"]) < 5:
+                    rel["erros_olho_amostra"].append(amostra)
                 continue
             olho_usado = f"{provedor}/{modelo}"
             nomes = [r["rotulo"] for r in parsed["rotulos"]]
