@@ -66,6 +66,30 @@ def banco_sintetico(raiz):
         "banho": {"tem": True, "tipo": "onsen", "preco": None},
         "especialidade": None, "cenario": None, "hours": None,
         "quotes": {"banho": "温泉があります", "car_sleep": ""},
+    },
+    # B1: nao + citação de horário/ano-todo-aberto = NÃO fechou
+    {
+        "name": "あいてる駅", "muni": "テスト市",
+        "source": "https://example.jp/eki2/",
+        "lido_em": "2026-12-01", "formato": "roteiro-4c",
+        "pet": None, "shachuhaku": None,
+        "fechamento": {"verdict": "nao",
+                       "quote": "営業時間 9:00～17:00 年中無休"},
+        "banho": {"tem": None, "tipo": None, "preco": None},
+        "especialidade": None, "cenario": None, "hours": None,
+        "quotes": {},
+    },
+    # B1: sim + citação de encerramento = FECHOU
+    {
+        "name": "しめた駅", "muni": "テスト市",
+        "source": "https://example.jp/eki3/",
+        "lido_em": "2026-12-01", "formato": "roteiro-4c",
+        "pet": None, "shachuhaku": None,
+        "fechamento": {"verdict": "sim",
+                       "quote": "2025年3月をもって閉駅しました"},
+        "banho": {"tem": None, "tipo": None, "preco": None},
+        "especialidade": None, "cenario": None, "hours": None,
+        "quotes": {},
     }]}
     (raiz / "diretorio" / "wave-teste.json").write_text(
         json.dumps(onda, ensure_ascii=False), encoding="utf-8")
@@ -90,7 +114,9 @@ def banco_sintetico(raiz):
         "credito": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用しています",
         "tabela": "0000000000",
         "precos": [{"item": "ガソリン", "preco_yen": 170.0,
-                    "unidade": "1L"}],
+                    "unidade": "1L"},
+                   {"item": "たまご", "preco_yen": None,
+                    "unidade": "1パック"}],
         "cidades": {"別市": {"ガソリン": 180.0}},
     }]
     (raiz / "precos-varejo.json").write_text(
@@ -133,6 +159,22 @@ def main():
         ok(any("outubro de 2026" in l["fato"]
                for l in cats["preco_datado"]),
            "período do preço vira mês por extenso no fato")
+        ok(all("たまご" not in l["fato"] and "None" not in l["fato"]
+               for l in linhas),
+           "B42b: preço de área None é pulado, sem crash e sem "
+           "linha ¥None")
+        # B1: o mapeamento de fechamento das ondas NÃO é invertido
+        fatos_fech = {l["fato"] for l in linhas
+                      if "fechamento definitivo" in l["fato"]}
+        ok("あいてる駅 — fechamento definitivo: "
+           "NÃO FECHOU (segue aberto)" in fatos_fech
+           and "あいてる駅 — fechamento definitivo: FECHOU"
+           not in fatos_fech,
+           "B1: onda nao + citação de horário lê NÃO FECHOU "
+           "(segue aberto), nunca FECHOU")
+        ok("しめた駅 — fechamento definitivo: FECHOU"
+           in fatos_fech,
+           "B1: onda sim lê FECHOU")
         ok(all("403 Forbidden" not in l["fato"]
                and "tabelog.com" not in l["fato"] for l in linhas),
            "nome-lixo não entra no dataset (erro HTTP e domínio)")
@@ -184,6 +226,38 @@ def main():
         amostra = gerador.amostra_de(perguntas)
         ok(0 < len(amostra) <= 50, "amostra respeita o teto de 50")
 
+        # B42a: url vazia só passa em preco_datado
+        q_base = {"pergunta": "Segundo a fonte oficial, qual é "
+                              "a regra sobre tatuagem em Lugar?",
+                  "resposta_referencia":
+                      "Lugar — tatuagem: PODE (ver citação)",
+                  "citacao": "タトゥー可", "fonte": "site oficial",
+                  "url": "", "data_verificacao": "2026-12-01",
+                  "categoria": "politica_local",
+                  "dificuldade": "media"}
+        ok(validador.validar_benchmark([q_base]) != [],
+           "B42a: validador barra pergunta politica_local sem url")
+        ok(validador.validar_benchmark(
+            [dict(q_base, url="https://example.jp/")]) == [],
+           "B42a: pergunta politica_local com url passa")
+        q_sem_campo = dict(q_base, url="https://example.jp/")
+        del q_sem_campo["url"]
+        ok(validador.validar_benchmark([q_sem_campo]) != [],
+           "B42a: validador barra pergunta sem o campo url")
+        q_preco = {"pergunta": "Quanto custava arroz em Lugar "
+                               "em outubro de 2026, segundo a "
+                               "fonte oficial registrada?",
+                   "resposta_referencia":
+                       "Lugar — preço de arroz em outubro de "
+                       "2026: ¥3.000",
+                   "citacao": "", "fonte": "e-Stat (fonte nomeada)",
+                   "url": "", "data_verificacao": "2026-12-01",
+                   "categoria": "preco_datado",
+                   "dificuldade": "media"}
+        ok(validador.validar_benchmark([q_preco]) == [],
+           "B42a: preco_datado com url vazia passa (fonte "
+           "nomeada + data são a procedência, por desenho)")
+
         ruim = [dict(perguntas[0], citacao="", fonte="")]
         ok(validador.validar_benchmark(ruim) != [],
            "validador barra pergunta sem citação e sem procedência")
@@ -204,6 +278,7 @@ def main():
         perg_lixo = {"pergunta": "E em 403 Forbidden?",
                      "resposta_referencia": linha_lixo["fato"],
                      "citacao": "タトゥー可", "fonte": "site oficial",
+                     "url": "https://example.jp/",
                      "data_verificacao": "2026-12-01",
                      "categoria": "politica_local",
                      "dificuldade": "media"}
