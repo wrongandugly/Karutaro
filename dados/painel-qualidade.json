@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T11:56:13+09:00",
+ "gerado_em": "2026-12-02T14:57:21+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,23 +13,23 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 2984,
+   "valor": 3002,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-02",
    "base": {
-    "linhas_no_arquivo_dataset": 2984,
+    "linhas_no_arquivo_dataset": 3002,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-02"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
-   "valor": 54.1,
+   "valor": 53.9,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-02",
    "base": {
-    "com_citacao_verbatim": 1615,
-    "total_fatos": 2984
+    "com_citacao_verbatim": 1619,
+    "total_fatos": 3002
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-02"
@@ -39,7 +39,7 @@
    "valor": {
     "politica_local": 100.0,
     "fato_estacao": 100.0,
-    "preco_datado": 94.5,
+    "preco_datado": 94.1,
     "nao_diz": 0.0
    },
    "fonte_arquivo": "dados/metricas.json",
@@ -50,15 +50,15 @@
      "com_citacao": 80
     },
     "fato_estacao": {
-     "total": 1120,
-     "com_citacao": 1120
+     "total": 1124,
+     "com_citacao": 1124
     },
     "preco_datado": {
-     "total": 439,
+     "total": 441,
      "com_citacao": 415
     },
     "nao_diz": {
-     "total": 1345,
+     "total": 1357,
      "com_citacao": 0
     }
    },
@@ -67,12 +67,12 @@
   },
   "nao_diz_participacao": {
    "rotulo": "Participação do NÃO DIZ (%)",
-   "valor": 45.1,
+   "valor": 45.2,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-02",
    "base": {
-    "fatos_nao_diz": 1345,
-    "total_fatos": 2984
+    "fatos_nao_diz": 1357,
+    "total_fatos": 3002
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-02"
@@ -95,7 +95,7 @@
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-02",
    "base": {
-    "duplicadas_removidas": 15
+    "duplicadas_removidas": 16
    },
    "nota": "Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado.",
    "gerado_em": "2026-12-02"
@@ -150,12 +150,12 @@
   },
   "estacoes_cobertura": {
    "rotulo": "Estações lidas a fundo (montadas)",
-   "valor": 485,
+   "valor": 488,
    "fonte_arquivo": "diretorio/resumo.json",
    "data": "2026-12-02",
    "base": {
     "registro_total": 1234,
-    "cobertura_pct": 39.3,
+    "cobertura_pct": 39.5,
     "pendentes": 2,
     "mescladas": 15
    },
@@ -169,7 +169,7 @@
     "宮城県": 19,
     "山形県": 24,
     "岐阜県": 55,
-    "岩手県": 33,
+    "岩手県": 36,
     "新潟県": 42,
     "福島県": 37,
     "秋田県": 2,
@@ -184,17 +184,17 @@
   "ultimo_turno_caca": {
    "rotulo": "Último turno de caça",
    "valor": {
-    "lidas_ok": 6,
+    "lidas_ok": 3,
     "nao_diz_concluidas": 0,
     "estacionadas": 0
    },
    "fonte_arquivo": "dificeis-resumo.json",
    "data": "2026-12-02",
    "base": {
-    "em": "2026-12-02T10:34:28+09:00",
+    "em": "2026-12-02T13:39:21+09:00",
     "estacionadas_por_motivo": {},
     "refaz": false,
-    "turnos_registrados": 6
+    "turnos_registrados": 7
    }
   },
   "pilha_dificeis": {
@@ -211,7 +211,7 @@
   },
   "laco_leituras": {
    "rotulo": "Leituras do laço de lições",
-   "valor": 43,
+   "valor": 46,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-02",
    "base": {
@@ -221,25 +221,25 @@
   },
   "duvidas_por_100_leituras": {
    "rotulo": "Dúvidas escaladas por 100 leituras",
-   "valor": 218.6,
+   "valor": 213.0,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-02",
    "base": {
-    "doubts_escalated": 94,
-    "reads_done": 43
+    "doubts_escalated": 98,
+    "reads_done": 46
    },
    "nota": "Derivada dos TOTAIS do livro, que o laço recalcula dos arquivos-fonte: reads_done = entregas distintas desde `desde`; doubts_escalated = dedos distintos em propostas.json. A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte)."
   },
   "laco_invalidacoes": {
    "rotulo": "Invalidações do laço",
-   "valor": 12,
+   "valor": 13,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-02"
   },
   "licoes_estado": {
    "rotulo": "Estado das lições",
    "valor": {
-    "propostas": 92,
+    "propostas": 95,
     "promovidas": 0,
     "rejeitadas": 9,
     "seguradas_para_jarbas": 1
