@@ -1,6 +1,6 @@
 {
  "robo": "visao",
- "gerado_em": "2026-12-02T19:59:53+09:00",
+ "gerado_em": "2026-12-02T20:22:16+09:00",
  "recorte": "fila pet NAO DIZ do diretório (wave-*.json em ordem alfabética, estação na ordem do arquivo); corrida incremental: as primeiras 30 ainda não processadas",
  "config": {
   "rotulos": [
@@ -16,6 +16,8 @@
   "teto_olho_por_estacao": 6,
   "teto_olho_global": 180,
   "max_fotos_colhidas": 16,
+  "tempo_max_estacao_seg": 240,
+  "tempo_max_corrida_seg": 1500,
   "limite_hamming_dhash": 5
  },
  "corrida": {
@@ -24,21 +26,21 @@
   "estacoes_tentadas": 30,
   "estacoes_com_fotos": 27,
   "fotos_colhidas": 267,
-  "fotos_duplicadas_descartadas": 6,
+  "fotos_duplicadas_descartadas": 5,
   "descartes_por_motivo": {
    "duplicata_exata": 3,
-   "quase_duplicata": 3
+   "quase_duplicata": 2
   },
   "chamadas_olho": 139,
-  "ilegiveis": 42,
-  "fotos_nenhum_desses": 32,
+  "ilegiveis": 52,
+  "fotos_nenhum_desses": 21,
   "por_rotulo": {
    "dog_run": {
     "claras": 0,
     "ambiguas": 0
    },
    "estacionamento": {
-    "claras": 9,
+    "claras": 10,
     "ambiguas": 3
    },
    "banheiro": {
@@ -46,16 +48,16 @@
     "ambiguas": 0
    },
    "area_piquenique": {
-    "claras": 2,
+    "claras": 3,
     "ambiguas": 3
    },
    "loja": {
-    "claras": 29,
-    "ambiguas": 10
+    "claras": 28,
+    "ambiguas": 13
    },
    "restaurante": {
     "claras": 13,
-    "ambiguas": 8
+    "ambiguas": 9
    }
   },
   "erros": {},
@@ -66,11 +68,11 @@
    "resposta_ilegivel: sem_rotulos"
   ],
   "motivo_parada": null,
-  "evidencias_novas": 78
+  "evidencias_novas": 81
  },
  "acumulado": {
   "estacoes_processadas": 90,
-  "evidencias_registradas": 153
+  "evidencias_registradas": 211
  },
  "regra": "A foto MOSTRA, não sentencia: evidência de foto nunca é veredito de critério. Virar veredito exige o passo de ativação com QA do Jarbas — fora desta v1.",
  "ativacao": "Nada aqui altera ficha nem alimenta o montador. Evidência virar veredito é o passo de ativação, com QA do Jarbas."
