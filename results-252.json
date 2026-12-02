@@ -2,25 +2,27 @@
  "kind": "fato",
  "want_number": 252,
  "want_what": "道の駅 てんのう (秋田県潟上市)",
- "swept_at": "2026-12-02T20:35:46+09:00",
+ "swept_at": "2026-12-02T22:47:36+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "11 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -43,8 +45,36 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199194, Requested 1866. Please",
- "quota_abort": true,
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198479, Requested 1563. Please",
+ "armadilha": [
+  {
+   "lugar": "てんのう",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "日帰りで楽しめる天然温泉の施設も充実している。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅てんのう",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "日帰り入浴  天王温泉くらら",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.kurara-spa.co.jp/"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -55,8 +85,8 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "和・洋2つの大浴場があり、男女が週ごとに入れ替えを実施。"
     },
     {
      "criterion": "car_sleep",
@@ -74,10 +104,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "■期間：4月1日(水)～当面の間　 ■短縮営業時間　 10：00～20：00  (入浴最終受付  19:30 )"
+     "quote": "広い敷地内には広々とした駐車場やトイレ、グルメスポットも充実し、ご家族みんなで楽しめるエリアとなっております。"
     }
    ],
-   "read_at": "2026-12-02T20:35:46+09:00",
+   "read_at": "2026-12-02T22:47:36+09:00",
    "read_pages": [
     "https://michinoeki-tenno.jp/",
     "https://michinoeki-tenno.jp/info/202612kurara/"
@@ -93,7 +123,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -114,23 +145,97 @@
      "quote": "営業時間 9:00～18:00≪冬期・営業時間短縮あり≫　＜休　12/31＞"
     }
    ],
-   "read_at": "2026-12-02T20:35:46+09:00",
+   "read_at": "2026-12-02T22:47:36+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18982"
    ],
    "endereco": "010-0201 秋田県潟上市天王字江川上谷地109-2"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅てんのう",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%A6%E3%82%93%E3%81%AE%E3%81%86",
+   "domain": "ja.wikipedia.org",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間\n9:00 - 22:00"
+    }
+   ],
+   "read_at": "2026-12-02T22:47:36+09:00",
+   "read_pages": [
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%A6%E3%82%93%E3%81%AE%E3%81%86"
+   ],
+   "endereco": "〒   010-0201  秋田県潟上市  天王字江川上谷地109-2     座標"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅てんのう",
+   "url": "https://page.line.me/013scgvu",
+   "domain": "page.line.me",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "屋外のエリア（ピクニック広場など）はペットと一緒にお楽しみいただけます。"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間"
+    }
+   ],
+   "read_at": "2026-12-02T22:47:36+09:00",
+   "read_pages": [
+    "https://page.line.me/013scgvu",
+    "https://page.line.me/013scgvu/faq/1446362502865716"
+   ]
   }
  ],
- "answered": 2,
+ "answered": 4,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【道の駅てんのう】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【てんのう】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅てんのう】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【てんのう】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅てんのう】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
- },
- "eye_calls": 5,
+ "eye_errors": {},
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 2,
   "pdf_falhas": 0,

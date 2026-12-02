@@ -2,24 +2,32 @@
  "kind": "fato",
  "want_number": 249,
  "want_what": "道の駅 象潟 (秋田県にかほ市)",
- "swept_at": "2026-12-02T20:34:14+09:00",
+ "swept_at": "2026-12-02T22:43:56+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 7,
  "rejected": 0,
  "notes": [
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 4
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
    "found": 1
   }
@@ -44,8 +52,6 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 181s",
- "quota_abort": true,
  "armadilha": [
   {
    "lugar": "道の駅象潟「ねむの丘」",
@@ -53,9 +59,16 @@
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "展望温泉",
+   "citacao": "温泉・レストランなどでの憩いのひと時、そして日本海の夕日の感動など、旅の思い出は尽きません。\n【男女浴室／休憩室】  ・男女とも同規模、同施設で浴槽は展望温泉、白湯、水風呂に分かれています。",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "にかほーむ (@nikahome.ijuliaison) - InstagramInstagramhttps://www.instagram.com>nikahome.ijuliaison",
+   "motivo": "url_no_nome",
+   "url": "https://www.instagram.com/nikahome.ijuliaison/"
   }
  ],
  "places": [
@@ -64,6 +77,43 @@
    "name": "道の駅象潟「ねむの丘」",
    "url": "https://www.kisakata.nemunooka.jp/",
    "domain": "www.kisakata.nemunooka.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "●展望温泉　9：00～21：00　（最終受付　20：30）"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "●展望温泉　9：00～21：00　（最終受付　20：30）"
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://www.kisakata.nemunooka.jp/",
+    "https://www.nikaho-onsen-hamanasu.jp/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅象潟「ねむの丘」",
+   "url": "https://nikaho-kanko.jp/michinoekikisakatanemunooka/",
+   "domain": "nikaho-kanko.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -88,25 +138,213 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間のご案内 ●物産館　9：00～18：00    ●直売所　9：00～16：00 営業時間10:00～18:00"
+     "quote": "開館時間 　午前9時から午後9時  休館日 　　毎月第3月曜日（7月、8月を除く）"
     }
    ],
-   "read_at": "2026-12-02T20:34:14+09:00",
+   "read_at": "2026-12-02T22:43:56+09:00",
    "read_pages": [
-    "https://www.kisakata.nemunooka.jp/",
-    "https://www.nikaho-onsen-hamanasu.jp/"
+    "https://nikaho-kanko.jp/michinoekikisakatanemunooka/",
+    "https://nikaho-kanko.jp/access/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅検索ページ",
+   "url": "https://www.michi-no-eki.jp/",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/",
+    "https://www.michi-no-eki.jp/stations/search/10/all/all"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅象潟ねむの丘",
+   "url": "https://www.akita-tourism.com/member/content/98",
+   "domain": "www.akita-tourism.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "日帰り入浴料金　４５０円（９０分）、１日券６００円"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao",
+     "quote": "ペット同伴 \n                                                              \n                                                                                                                              \n                                                             ×"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "受付時間 9:00~17:00(土日祝日、年末年始除く)"
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://www.akita-tourism.com/member/content/98"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅象潟　ねむの丘",
+   "url": "https://akita-fun.jp/spots/92",
+   "domain": "akita-fun.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "日帰り入浴料金　大人450円(90分)・600円(1日券)、小人200円(90分)・300円(1日券)"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "利用時間 物産館9:00～18:30、米乃家10:00～18:00、直売所9:00～16:00、レストラン眺海11:00～15:00 15:00～17:00（喫茶タイム）17:00～19:00(ラストオーダー18:30)、展望温泉9:00～21:00(最終受付20:30) 休日 7・8月を除く毎月第3月曜日（祝日の場合翌日）"
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://akita-fun.jp/spots/92",
+    "https://akita-fun.jp/access"
+   ],
+   "endereco": "にかほ市象潟町字大塩越73-1"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "にかほ市観光拠点センター",
+   "url": "https://www.city.nikaho.akita.jp/gyosei/kanko_bunka_sports/nikahoshinoshisetsu/kanko/5423.html",
+   "domain": "www.city.nikaho.akita.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://www.city.nikaho.akita.jp/gyosei/kanko_bunka_sports/nikahoshinoshisetsu/kanko/5423.html",
+    "https://www.city.nikaho.akita.jp/gyosei/gyoseijoho/yakusho_madoguchiannai/2002.html"
+   ],
+   "endereco": "秋田県にかほ市象潟町字大塩越36-1"
+  },
+  {
+   "layer": "artigo",
+   "name": "にかほーむ",
+   "url": "https://www.nikahome.jp/pages/pages/shopping-other",
+   "domain": "www.nikahome.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-02T22:43:56+09:00",
+   "read_pages": [
+    "https://www.nikahome.jp/pages/pages/shopping-other",
+    "https://www.nikahome.jp/pages/faq",
+    "https://www.nikahome.jp/pages/traffic",
+    "https://www.nikahome.jp/companyguide"
    ]
   }
  ],
- "answered": 1,
+ "answered": 4,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅象潟「ねむの丘」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅象潟「ねむの丘」】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅象潟「ねむの丘」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅象潟ねむの丘】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO PODE · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
- },
- "eye_calls": 2,
+ "eye_errors": {},
+ "eye_calls": 10,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
