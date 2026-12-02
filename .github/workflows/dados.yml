@@ -1,11 +1,14 @@
-name: Braço de dados — empacotador, benchmark, painel, validade e genealogia
+name: Braço de dados — empacotador, benchmark, painel, validade, genealogia e memória
 
 # Peças do braço de dados (modelo Scale): empacota o banco
 # verificado em dataset versionado, gera o benchmark Japan Ground
 # Truth, agrega o painel de qualidade, roda o robô de validade
-# (varredura de frescor + fila de revisita) e o robô de
+# (varredura de frescor + fila de revisita), o robô de
 # genealogia (índice reverso de procedência + relatório de
-# impacto dos sinais de mudança). Determinístico, zero
+# impacto dos sinais de mudança) e o robô de memória histórica
+# (retratos datados do dataset com dedupe por hash + eventos
+# de mudança derivados das fontes gravadas — a camada de
+# consulta temporal). Determinístico, zero
 # olho/IA — não toca no orçamento das caçadas de estações. Grava
 # só dentro de dados/.
 
@@ -60,6 +63,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.teste_genealogia
+      - name: Testes do robô de memória histórica
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.teste_memoria
       - name: Empacotador (dataset + métricas + changelog)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -88,8 +95,12 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.impacto
+      - name: Robô de memória histórica (retratos + eventos)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.memoria
       - name: Grava as saídas do braço de dados
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade e genealogia" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json
+          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia e memoria" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json
