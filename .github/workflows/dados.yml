@@ -10,6 +10,14 @@ on:
     paths:
       - 'dados/**'
       - '.github/workflows/dados.yml'
+      # B30: as fontes que o empacotador lê — sem estes caminhos,
+      # o banco mudava todo dia e dataset/benchmark/painel
+      # ficavam parados em silêncio.
+      - 'facts.json'
+      - 'diretorio/wave-*.json'
+      - 'precos-varejo.json'
+      - 'indice-vida.json'
+      - 'analise/fatos/**'
 
 permissions:
   contents: write
