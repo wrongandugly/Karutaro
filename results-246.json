@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 246,
  "want_what": "道の駅 ことおか (秋田県山本郡三種町)",
- "swept_at": "2026-12-02T18:01:40+09:00",
+ "swept_at": "2026-12-02T20:30:54+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -45,27 +45,51 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting property name enclosed in double quotes: line 15 column 19 (char 437)",
- "armadilha": [
-  {
-   "lugar": "ことおか",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
  "places_quarentena": [
   {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "https://www.tohokukanko.jp/attractions/detail_1007503.html"
+   "name": "mitanekanko.com",
+   "motivo": "dominio_no_nome",
+   "url": "https://www.akita-tourism.com/member/content/349"
   }
  ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "ことおか",
+   "url": "https://www.michi-no-eki.jp/stations/views/18976",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～18:00≪冬期・営業時間短縮あり≫　＜休　12/31～1/3＞"
+    }
+   ],
+   "read_at": "2026-12-02T20:30:54+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18976"
+   ],
+   "endereco": "018-2104 秋田県山本郡三種町鹿渡字高石野126-1"
+  },
   {
    "layer": "fora_do_assunto",
    "name": "高石野",
@@ -94,19 +118,19 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "4月から10月 午前9時～午後5時 11月から3月 午前9時～午後4時"
+     "quote": "営業時間 4月から10月 午前9時～午後5時\n11月から3月 午前9時～午後4時"
     }
    ],
-   "read_at": "2026-12-02T18:01:40+09:00",
+   "read_at": "2026-12-02T20:30:54+09:00",
    "read_pages": [
     "http://www.town.mitane.akita.jp/soshikikarasagasu/shokokankokoryuka/2/2905.html"
    ]
   },
   {
-   "layer": "oficial",
-   "name": "道の駅ことおか　グリーンぴあ",
-   "url": "https://www.e-komachi.jp/farm_stand/farm_stand-20865/",
-   "domain": "www.e-komachi.jp",
+   "layer": "fora_do_assunto",
+   "name": "道の駅 大館ゆのさとう温泉",
+   "url": "https://www.thr.mlit.go.jp/Bumon/J75301/noshiro/douro/mitinoeki/kotooka/kotooka.htm",
+   "domain": "www.thr.mlit.go.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -129,66 +153,26 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業期間  通年（定休日：1月1日～3日）"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-02T18:01:40+09:00",
+   "read_at": "2026-12-02T20:30:54+09:00",
    "read_pages": [
-    "https://www.e-komachi.jp/farm_stand/farm_stand-20865/"
-   ],
-   "endereco": "山本郡三種町鹿渡字高石野126-1    お問い合わせ  0185-72-2299"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅ことおか",
-   "url": "https://mitanekanko.com/",
-   "domain": "mitanekanko.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "2026.10.02 道の駅ことおか「ことおか祭り」【令和8年10月25日（日）】"
-    }
-   ],
-   "read_at": "2026-12-02T18:01:40+09:00",
-   "read_pages": [
-    "https://mitanekanko.com/",
-    "https://mitanekanko.com/access/",
-    "https://mitanekanko.com/access"
+    "https://www.thr.mlit.go.jp/Bumon/J75301/noshiro/douro/mitinoeki/kotooka/kotooka.htm"
    ]
   },
   {
-   "layer": "oficial",
-   "name": "ことおか",
-   "url": "https://www.michi-no-eki.jp/stations/views/18976",
-   "domain": "www.michi-no-eki.jp",
+   "layer": "fora_do_assunto",
+   "name": "Travel to Tohoku",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1007503.html",
+   "domain": "www.tohokukanko.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -205,29 +189,67 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00～18:00≪冬期・営業時間短縮あり≫　＜休　12/31～1/3＞"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-02T18:01:40+09:00",
+   "read_at": "2026-12-02T20:30:54+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/18976"
+    "https://www.tohokukanko.jp/attractions/detail_1007503.html",
+    "https://www.tohokukanko.jp/faq",
+    "https://www.tohokukanko.jp/areaguide/index.html",
+    "https://www.tohokukanko.jp/transport/index.html"
    ],
-   "endereco": "018-2104 秋田県山本郡三種町鹿渡字高石野126-1"
+   "endereco": "秋田県三種町鹿渡字高石野１２６－１"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅ことおか　土笛の里",
+   "url": "https://akita-fun.jp/spots/457",
+   "domain": "akita-fun.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-02T20:30:54+09:00",
+   "read_pages": [
+    "https://akita-fun.jp/spots/457",
+    "https://akita-fun.jp/access"
+   ],
+   "endereco": "山本郡三種町鹿渡字高石野126-1"
   }
  ],
- "answered": 3,
+ "answered": 1,
  "verdict": [
-  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
-  "【道の駅ことおか　グリーンぴあ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅ことおか】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "Li 2 páginas oficiais — 1 respondeu às suas perguntas.",
   "【ことおか】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Unterminated string starting at: line 7 column 16 (char 111)",
-  "cloudflare": "JSONDecodeError code=None: Expecting property name enclosed in double quotes: line 15 column 19 (char 437)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
- "eye_calls": 7,
+ "eye_calls": 10,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
