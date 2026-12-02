@@ -188,6 +188,72 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    `evolucao`). O painel ganha 3 métricas da memória
    (retratos, profundidade, eventos) — sem os arquivos,
    viram NÃO DIZ declarado, no mesmo padrão.
+9. **grafo.py** — o **AGAINDEX Knowledge Graph**: a camada
+   de entidades ligadas sobre a genealogia + a memória +
+   o dataset. Em vez de registros separados, o grafo
+   conecta **lugares, fontes, fatos, fichas, conjuntos
+   (datasets), perguntas, métricas e eventos** — assim,
+   uma alteração numa entidade é rastreável por toda a
+   rede (pesquisa, comparação e consulta por IA).
+   Exporta `grafo.json` (`{nos, arestas, resumo,
+   centros}`) e `GRAFO.md` — o resumo legível com os
+   tamanhos, os maiores centros (fontes e lugares mais
+   conectados) e os limites declarados: a primeira
+   janela humana do grafo.
+
+   **Camada derivada, nunca um segundo banco:** a
+   verdade continua nas fichas e no dataset; o grafo é
+   o mapa, regenerado a cada corrida — ele não edita
+   fato, ficha nem os índices de origem.
+
+   **Identidade só por chave gravada** (as mesmas que a
+   genealogia usa): fato = o par `(fato, url)` da linha;
+   fonte = a URL exata; ficha/lugar = o id que a
+   genealogia resolveu (um lugar por ficha que
+   reivindica fato); pergunta = o texto (a amostra é
+   subconjunto do benchmark — a pergunta é um nó só);
+   evento = os campos gravados do evento da memória.
+
+   **Aresta só com registro** — a regra de ouro da
+   genealogia, herdada sem afrouxar: fonte→fato pelo
+   campo `url`; fato→ficha pela reivindicação da
+   genealogia; fato→dataset/pergunta pelo par
+   `(resposta_referencia, url)`; fato→métrica quando a
+   genealogia ligou a métrica à página e o
+   `fonte_arquivo` dela é arquivo-origem do fato;
+   fato→evento por (url + nome gravado no prefixo do
+   fato); lugar→fato pela reivindicação da ficha. Nada
+   de aresta por semelhança de nome, proximidade ou
+   inferência.
+
+   **Não resolvido conta, nunca se funde:** dois
+   registros com o mesmo nome gravado em fichas de
+   famílias diferentes viram nós de lugar DISTINTOS,
+   contados em `nao_resolvidos` com o motivo — fundir
+   seria palpite de identidade. Fato sem ligação
+   (motivos da genealogia), pergunta sem fato, evento
+   sem fato e ficha sem fato no dataset seguem a mesma
+   disciplina: fora da aresta, dentro da conta.
+
+   **O que ficou FORA da v1 (declarado, não fingido):**
+   a identidade geográfica completa (o mesmo lugar em
+   famílias diferentes continua como nós distintos até
+   o cadastro único do robô geográfico), distâncias e
+   arestas entre lugares. Métrica só vira nó quando a
+   genealogia a liga a um fato por campo gravado — as
+   métricas agregadas do braço aparecem no relatório
+   de impacto como "a reconstruir", não como aresta.
+
+   Consultas: `python3 -m dados.grafo vizinhos <id do
+   nó | URL da fonte | nome do lugar>` (tudo que se
+   conecta à entidade, por tipo de relação) e
+   `python3 -m dados.grafo impacto <URL-fonte>` (a
+   travessia a partir da fonte + o relatório de
+   impacto, delegado a `dados.impacto` — a lógica dos
+   sinais não é duplicada). O painel ganha 3 métricas
+   do grafo (nós, arestas, % de fatos do dataset no
+   grafo) — sem `grafo.json`, viram NÃO DIZ declarado,
+   no mesmo padrão.
 
 ## Regras que não se quebram
 
@@ -210,16 +276,18 @@ Automático: qualquer push em `dados/**` dispara
 `.github/workflows/dados.yml` (testes → empacotador → gerador →
 validador → painel de qualidade → robô de validade → robô de
 genealogia → relatório de impacto → robô de memória histórica
-→ grava as saídas via salva.py). O mesmo workflow roda por agenda toda
+→ robô de grafo → grava as saídas via salva.py). O mesmo workflow roda por agenda toda
 **segunda às 09:00 JST** — a varredura de validade semanal sai
 antes da coleta da cesta (segunda 10:00 JST).
 
 Manual: `python3 -m dados.empacotador && python3 -m dados.gerador
 && python3 -m dados.validador && python3 -m dados.qualidade &&
 python3 -m dados.validade && python3 -m dados.genealogia &&
-python3 -m dados.impacto` e `python3 -m dados.teste_dados &&
+python3 -m dados.impacto && python3 -m dados.memoria &&
+python3 -m dados.grafo` e `python3 -m dados.teste_dados &&
 python3 -m dados.teste_qualidade && python3 -m dados.teste_validade
-&& python3 -m dados.teste_genealogia`.
+&& python3 -m dados.teste_genealogia && python3 -m dados.teste_memoria
+&& python3 -m dados.teste_grafo`.
 
 Peças seguintes (ainda NÃO aprovadas/construídas): leaderboard
 público (a vitrine de avaliação, equivalente ao SEAL da Scale) e a
