@@ -1,0 +1,61 @@
+name: Robô de visão — fotos das páginas oficiais (evidência, não veredito)
+
+# Robô de visão v1: colhe as fotos das páginas oficiais das
+# estações cujo critério pet está em NÃO DIZ, descarta
+# duplicadas por impressão digital (dHash) e mostra cada foto
+# única ao olho da rotação gratuita, com lista fechada de
+# rótulos. Produz visao/evidencias.json (fila de evidências
+# com procedência) e visao/relatorio.json (contagens).
+# NÃO altera ficha, NÃO alimenta o montador — a foto MOSTRA,
+# não sentencia (a lição menção≠prova aplicada a imagem).
+# Agenda leve fora do horário das caças: domingo 20:30 JST,
+# logo depois do refazer de difíceis (domingo 20:00). A
+# varredura é incremental — cada corrida anda 30 estações
+# pela fila, sem re-gastar olho no que já foi visto.
+
+on:
+  schedule:
+    # Domingo 20:30 JST (= 11:30 UTC), depois do refazer.
+    - cron: '30 11 * * 0'
+  push:
+    paths:
+      - 'visao/**'
+      - '.github/workflows/visao.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visao
+  cancel-in-progress: false
+
+jobs:
+  visao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pillow (pixels pro dHash do dedupe)
+        run: pip install pillow
+      - name: Testes do robô de visão
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m visao.teste_visao
+      - name: Varredura de fotos (olho da rotação gratuita)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 -m visao.visao
+      - name: Grava as saídas do robô de visão
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "visao: evidencias de foto e relatorio da varredura" visao/evidencias.json visao/relatorio.json
