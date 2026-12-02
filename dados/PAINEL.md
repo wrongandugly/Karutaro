@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T11:42:44+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T11:43:04+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
