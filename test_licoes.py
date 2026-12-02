@@ -292,6 +292,122 @@ ok(m_fake["totais"]["lessons_proposed"] == 2
    and m_fake["totais"]["lessons_rejected"] == 1,
    "recontar: totais derivados do arquivo")
 
+# ---------- B4/B12: contadores derivados, nunca somados ----------
+# Auditoria 2026-12-02: reads/doubts/invalidations eram bump
+# aditivo sobre janela movel de 2h recontada por toda corrida
+# (B4) e invalidations ficava 0 porque so contava dentro do
+# corte de 10, onde a memoria_viva (ultima prioridade) nunca
+# entrava (B12). Os testes abaixo teriam pego os dois.
+def _fixture_contadores(tmp):
+    """Entregas + changes + propostas sinteticos, com a conta
+    de cabeca: entregas distintas desde `desde` = 3 (uma antes
+    de `desde` e uma sem places NAO contam; a repetida na lista
+    da corrida ja esta no disco); duvidas distintas = 4 (dedos
+    das propostas {d1,d2} + dedos_contados da corrida {d2,d3}
+    + guardados {d4}); invalidacoes = 3 (2 diffs distintos no
+    changes.json — um repetido nao conta — + 1 dedo persistido
+    por corrida alem do corte)."""
+    tmp = Path(tmp)
+    (tmp / "results-501.json").write_text(json.dumps({
+        "kind": "fato", "want_number": 501,
+        "swept_at": "2026-12-01T22:00:00+09:00",
+        "places": [{"layer": "oficial"}]}), encoding="utf-8")
+    (tmp / "results-502.json").write_text(json.dumps({
+        "kind": "fato", "want_number": 502,
+        "swept_at": "2026-12-01T23:00:00+09:00",
+        "places": [{"layer": "oficial"}]}), encoding="utf-8")
+    (tmp / "results-500.json").write_text(json.dumps({
+        "kind": "fato", "want_number": 500,
+        "swept_at": "2026-12-01T10:00:00+09:00",
+        "places": [{"layer": "oficial"}]}), encoding="utf-8")
+    (tmp / "results-503.json").write_text(json.dumps({
+        "kind": "fato", "want_number": 503,
+        "swept_at": "2026-12-01T23:30:00+09:00",
+        "places": []}), encoding="utf-8")
+    (tmp / "changes.json").write_text(json.dumps([
+        {"name": "Lugar A", "url": "https://a.jp/",
+         "diffs": [{"criterion": "banho"},
+                   {"criterion": "crianca"}]},
+        {"name": "Lugar A", "url": "https://a.jp/",
+         "diffs": [{"criterion": "banho"}]}]), encoding="utf-8")
+    props = [licao_base(id="LA", dedo="d1"),
+             licao_base(id="LB", dedo="d2", status="rejeitada")]
+    m = {"desde": "2026-12-01T21:34:46+09:00",
+         "totais": {k: 0 for k in (
+             "reads_done", "doubts_escalated", "invalidations",
+             "lessons_proposed", "lessons_promoted",
+             "lessons_rejected", "lessons_held_for_jarbas")},
+         "contados": {"dedos_duvidas": ["d4"]},
+         "por_corrida": [{
+             "at": "2026-12-01T23:40:00+09:00", "run": "fx",
+             "entregas_contadas": ["results-501.json",
+                                    "results-599.json"],
+             "dedos_contados": ["d2", "d3"],
+             "dedos_invalidacoes": ["inv-extra"]}]}
+    return m, props
+
+with tempfile.TemporaryDirectory() as tmp:
+    m, props = _fixture_contadores(tmp)
+    L._recontar(m, props, base=Path(tmp))
+    tot = m["totais"]
+    ok(tot["reads_done"] == 3,
+       "B4 derivacao: reads = entregas distintas desde desde "
+       "(disco + lista da corrida, sem repetir)")
+    ok(tot["doubts_escalated"] == 4,
+       "B4 derivacao: doubts = dedos distintos (propostas + "
+       "colheita persistida + guardados)")
+    ok(tot["invalidations"] == 3,
+       "B12 derivacao: invalidations = flips distintos do "
+       "changes.json + dedo persistido na colheita")
+
+with tempfile.TemporaryDirectory() as tmp:
+    m, props = _fixture_contadores(tmp)
+    L._recontar(m, props, base=Path(tmp))
+    antes = dict(m["totais"])
+    L._recontar(m, props, base=Path(tmp))
+    L._recontar(m, props, base=Path(tmp))
+    ok(m["totais"] == antes,
+       "B4 idempotencia: contar 3x sobre os mesmos registros "
+       "nao infla nenhum contador")
+
+# (c) corrida com >10 divergencias: a contagem da colheita
+# registra as duvidas DISTINTAS, nao o teto de apresentacao.
+divs15 = [{"tipo": "gabarito", "dedo": f"g{i}"} for i in range(9)]
+divs15 += [{"tipo": "contradicao", "dedo": f"c{i}"}
+           for i in range(3)]
+divs15 += [{"tipo": "memoria_viva", "dedo": f"m{i}"}
+           for i in range(3)]
+cont = L._contagem_colheita(divs15)
+ok(len(cont["dedos_contados"]) == 15
+   and cont["apresentacoes_ao_olho"] == 10,
+   "B4 corte: 15 divergencias colhidas = 15 dedos contados; "
+   "10 e so apresentacoes_ao_olho")
+m15 = {"desde": "2026-12-01T21:34:46+09:00", "totais": {},
+       "por_corrida": [{"dedos_contados": cont["dedos_contados"],
+                        "dedos_invalidacoes":
+                            cont["dedos_invalidacoes"]}]}
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "changes.json").write_text("[]",
+                                            encoding="utf-8")
+    L._recontar(m15, [], base=Path(tmp))
+    ok(m15["totais"]["doubts_escalated"] == 15,
+       "B4 corrida >10: doubts_escalated registra 15 distintas, "
+       "nao o teto 10")
+    ok(m15["totais"]["invalidations"] == 3,
+       "B12 corrida >10: invalidations conta os 3 flips da "
+       "colheita, alem do corte")
+
+# B12 direto: memoria_viva DEPOIS da posicao do corte (ultima
+# prioridade, corte saturado pelos tipos fortes) conta igual —
+# a contagem e da colheita, nao da lista cortada.
+divs_corte = ([{"tipo": "gabarito", "dedo": f"g{i}"}
+               for i in range(10)]
+              + [{"tipo": "memoria_viva", "dedo": "flip-tarde"}])
+cont2 = L._contagem_colheita(divs_corte)
+ok(cont2["dedos_invalidacoes"] == ["flip-tarde"]
+   and cont2["apresentacoes_ao_olho"] == 10,
+   "B12: flip alem do corte entra nas invalidacoes da colheita")
+
 print()
 if FALHAS:
     print(f"FALHARAM {len(FALHAS)}: {FALHAS}")
