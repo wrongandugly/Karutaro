@@ -331,6 +331,28 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
     padrão. Como o painel roda antes da torre no
     pipeline, ele lê a torre da corrida anterior.
 
+    **Primeira varredura (2026-12-02, corrida
+    46855438538, banco vivo):** o livro de registros
+    abriu com a 1ª linha — o autorregistro do braço
+    de dados (34 entradas e 15 saídas assinadas por
+    hash). Na janela das 100 corridas mais recentes
+    do repo, 5 famílias observadas (pages, dados,
+    visão, montagem, montador — a janela estava
+    tomada pelas corridas do próprio dia: a cegueira
+    declarada, visível), todas com corrida recente,
+    0 mudas, 0 em falha; 64 falhas/parciais na
+    janela, quase todas corridas **canceladas
+    substituídas** (a convenção parcial em ação).
+    **1 saída órfã real: `relatorio-impacto.json`** —
+    produzido a cada corrida e lido por robô nenhum
+    (só o Jarbas, no chat). Pilha de difíceis com 4
+    itens, a mais velha com 0,5 dia, 0 acima do
+    limiar. Rastreio de versão provado na estreia:
+    `dataset-v1.jsonl` → corrida 46855438538, hash
+    confere. Degradações: **nenhuma** — a API do
+    Actions respondeu de dentro do workflow com a
+    permissão `actions: read`.
+
 ## Regras que não se quebram
 
 - Zero IA/olho neste braço: código determinístico puro. O orçamento
