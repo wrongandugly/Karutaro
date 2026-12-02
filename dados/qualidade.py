@@ -79,7 +79,10 @@ def _nao_diz(rotulo, fonte, motivo):
 
 def _data_changelog(raiz, versao):
     """Data da versão no CHANGELOG do dataset (o empacotador
-    carimba a data da corrida a cada regeneração)."""
+    carimba a data da corrida a cada regeneração). B31: esta
+    data é só a data de GERAÇÃO ("gerado em") — nunca a data
+    das métricas do dataset, que é a maior data_verificacao
+    das linhas (o frescor real da fonte)."""
     try:
         texto = (raiz / "dados" / "CHANGELOG.md").read_text(
             encoding="utf-8")
@@ -124,10 +127,18 @@ def montar(raiz):
                 "no repo — sem ele a conta não sai dos arquivos")
     else:
         fonte_m = "dados/metricas.json"
-        data_m = (_data_changelog(raiz, mets.get("versao"))
-                  or max_verif)
+        # B31: a data das métricas do dataset é o frescor da
+        # fonte (maior data_verificacao das linhas), NÃO a data
+        # da corrida no CHANGELOG — uma regeneração vazia não
+        # pode "rejuvenescer" o painel. A data do CHANGELOG
+        # aparece só como `gerado_em`, ao lado, pra defasagem
+        # ficar visível (as duas datas carimbadas juntas).
+        gerado_m = _data_changelog(raiz, mets.get("versao"))
+        data_m = max_verif or gerado_m
+        extra_m = {"gerado_em": gerado_m} if gerado_m else {}
         metricas["dataset_versao"] = _metrica(
-            "Versão do dataset", mets.get("versao"), fonte_m, data_m)
+            "Versão do dataset", mets.get("versao"), fonte_m, data_m,
+            **extra_m)
         base_total = {}
         if linhas is not None:
             base_total = {
@@ -136,7 +147,7 @@ def montar(raiz):
                     len(linhas) == mets.get("total_fatos")}
         metricas["dataset_total_fatos"] = _metrica(
             "Fatos verificados no dataset", mets.get("total_fatos"),
-            fonte_m, data_m, base=base_total)
+            fonte_m, data_m, base=base_total, **extra_m)
         metricas["citacao_cobertura"] = _metrica(
             "Fatos com citação verbatim (%)",
             mets.get("pct_com_citacao_verbatim"), fonte_m, data_m,
@@ -147,7 +158,7 @@ def montar(raiz):
                  "fato NÃO DIZ não tem citação por definição (a "
                  "procedência é a fonte oficial conferida + a data, "
                  "gravadas em cada linha) e puxa o % geral pra "
-                 "baixo sem ser defeito.")
+                 "baixo sem ser defeito.", **extra_m)
         por_cat = mets.get("por_categoria", {})
         metricas["citacao_por_categoria"] = _metrica(
             "Citação verbatim por categoria (%)",
@@ -156,14 +167,14 @@ def montar(raiz):
             base={c: {"total": v.get("total"),
                       "com_citacao": v.get("com_citacao")}
                   for c, v in por_cat.items()},
-            nota=mets.get("nota_geral"))
+            nota=mets.get("nota_geral"), **extra_m)
         nd = mets.get("nao_diz", {})
         metricas["nao_diz_participacao"] = _metrica(
             "Participação do NÃO DIZ (%)",
             nd.get("participacao_pct"), fonte_m, data_m,
             base={"fatos_nao_diz": nd.get("total"),
                   "total_fatos": mets.get("total_fatos")},
-            nota=nd.get("nota"))
+            nota=nd.get("nota"), **extra_m)
         quar = mets.get("quarentena_nomes_lixo", {})
         base_q = {"nomes_distintos":
                   len(quar.get("nomes", []))}
@@ -178,14 +189,15 @@ def montar(raiz):
             nota="Nome de lugar que é erro de página/domínio/token "
                  "não entra no dataset: fica em quarentena, "
                  "contado e listado nas métricas (guarda nome_lixo, "
-                 "lição de 2026-12-02).")
+                 "lição de 2026-12-02).", **extra_m)
         metricas["excluidos_sem_citacao"] = _metrica(
             "Vereditos excluídos por falta de citação",
             mets.get("excluidos_sem_citacao"), fonte_m, data_m,
             base={"duplicadas_removidas":
                   mets.get("duplicadas_removidas")},
             nota="Veredito sem citação verbatim guardada é "
-                 "excluído do dataset e contado — nunca maquiado.")
+                 "excluído do dataset e contado — nunca maquiado.",
+            **extra_m)
 
     if bench is None:
         metricas["benchmark_perguntas"] = _nao_diz(
@@ -193,12 +205,14 @@ def montar(raiz):
             "dados/benchmark-resumo.json",
             "resumo do benchmark não encontrado no repo")
     else:
+        gerado_b = (_data_changelog(raiz, mets.get("versao"))
+                    if mets else None)
         metricas["benchmark_perguntas"] = _metrica(
             "Perguntas do benchmark Japan Ground Truth",
             bench.get("total_geradas"),
             "dados/benchmark-resumo.json",
-            (_data_changelog(raiz, mets.get("versao"))
-             if mets else None) or max_verif,
+            max_verif or gerado_b,
+            **({"gerado_em": gerado_b} if gerado_b else {}),
             base={"alvo_total": bench.get("alvo_total"),
                   "falta_total": bench.get("falta_total"),
                   "por_categoria": {
@@ -216,11 +230,13 @@ def montar(raiz):
             "Perguntas na amostra grátis", "dados/amostra-50.jsonl",
             "arquivo da amostra não encontrado no repo")
     else:
+        gerado_a = (_data_changelog(raiz, mets.get("versao"))
+                    if mets else None)
         metricas["amostra_perguntas"] = _metrica(
             "Perguntas na amostra grátis", len(amostra),
             "dados/amostra-50.jsonl",
-            (_data_changelog(raiz, mets.get("versao"))
-             if mets else None) or max_verif)
+            max_verif or gerado_a,
+            **({"gerado_em": gerado_a} if gerado_a else {}))
 
     if linhas is None:
         metricas["fato_mais_recente"] = _nao_diz(
@@ -350,8 +366,11 @@ def montar(raiz):
                 round(100 * doubts / reads, 1), fonte_l, data_l,
                 base={"doubts_escalated": doubts,
                       "reads_done": reads},
-                nota="Derivada dos TOTAIS do livro (recalculados "
-                     "do arquivo). A série por corrida não é a "
+                nota="Derivada dos TOTAIS do livro, que o laço "
+                     "recalcula dos arquivos-fonte: reads_done = "
+                     "entregas distintas desde `desde`; "
+                     "doubts_escalated = dedos distintos em "
+                     "propostas.json. A série por corrida não é a "
                      "base: o primeiro ciclo teve corrida gêmea "
                      "que recontou a mesma janela de leituras "
                      "(ver 'correcoes' no arquivo-fonte).")
@@ -495,8 +514,12 @@ def _linha_md(chave, m):
     if m.get("nao_diz"):
         return (f"- **{m['rotulo']}:** NÃO DIZ — {m['motivo']} "
                 f"_(fonte: {m['fonte_arquivo']})_")
+    gerado = m.get("gerado_em")
+    extra_data = (f", gerado em: {gerado}"
+                  if gerado and gerado != m.get("data") else "")
     s = (f"- **{m['rotulo']}:** {_fmt(m['valor'])} "
-         f"_(fonte: {m['fonte_arquivo']}, data: {m['data']})_")
+         f"_(fonte: {m['fonte_arquivo']}, data: {m['data']}"
+         f"{extra_data})_")
     base = m.get("base") or {}
     if base:
         s += "\n  - conta: " + "; ".join(
