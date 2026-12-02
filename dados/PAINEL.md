@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:02:05+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:03:44+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -48,10 +48,10 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Genealogia dos dados
 
 - **Fatos com cadeia de procedência completa (%):** 100.0 _(fonte: dados/genealogia.json, data: 2026-12-02)_
-  - conta: fatos_com_cadeia = 2901; total_fatos = 2901; fatos_sem_ligacao = 0
+  - conta: fatos_com_cadeia = 3084; total_fatos = 3084; fatos_sem_ligacao = 0
   - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
-- **URLs-fonte indexadas na genealogia:** 726 _(fonte: dados/genealogia.json, data: 2026-12-02)_
-  - conta: fichas_indexadas = 806; fichas_lidas_sem_fato_no_dataset = 11; perguntas_benchmark_ligadas = 242; perguntas_amostra_ligadas = 50
+- **URLs-fonte indexadas na genealogia:** 763 _(fonte: dados/genealogia.json, data: 2026-12-02)_
+  - conta: fichas_indexadas = 855; fichas_lidas_sem_fato_no_dataset = 11; perguntas_benchmark_ligadas = 247; perguntas_amostra_ligadas = 50
   - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
 - **Fatos sem ligação na genealogia:** 0 _(fonte: dados/genealogia.json, data: 2026-12-02)_
   - conta: por_motivo = 
