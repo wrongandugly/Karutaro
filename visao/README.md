@@ -1,0 +1,103 @@
+# Robô de visão — v1
+
+O olho que lê **foto** de página oficial. Nasceu do buraco
+medido pelo painel: das estações lidas a fundo com o critério
+pet, a maioria está em **NÃO DIZ** porque o *texto* da página
+não diz — mas a página **mostra** a instalação em foto sem
+escrever. Este robô colhe essas fotos, mostra ao olho e grava
+**evidência** — não veredito.
+
+## A regra que manda aqui
+
+**A foto MOSTRA, não sentencia** — é a lição "menção ≠ prova"
+da frota aplicada a imagem. Foto pode ser antiga, de um lugar
+vizinho ou ilustrativa. Por isso a saída deste robô diz sempre
+"a foto mostra X", e por isso ele:
+
+- **NÃO altera ficha nenhuma** do diretório;
+- **NÃO alimenta o montador** nem muda veredito;
+- produz só `evidencias.json` (a fila de evidências, com
+  procedência completa) e `relatorio.json` (as contagens).
+
+Evidência virar veredito é o **passo de ativação futuro**, com
+amostragem de QA do Jarbas — fora desta v1, como foi com o
+guarda de menção e com a fila do robô de validade.
+
+## A linha de produção
+
+1. **Colhedor** — para cada estação da fila, baixa a página
+   oficial registrada na ficha (`source`, via `mapa_sites` da
+   frota) e colhe as fotos (`<img>` + `og:image`), pulando
+   enfeite pelo nome do arquivo (a "dieta da visão" da frota:
+   logo, botão, banner e placeholder nunca viram foto).
+2. **Dedupe por impressão digital** — sha256 (duplicata exata)
+   + **dHash de 64 bits** sobre os pixels (Pillow; distância de
+   Hamming ≤ 5 = quase-duplicata). Sem Pillow, a reserva
+   declarada é sha256 + dimensões do cabeçalho (PNG/JPEG/GIF/
+   WebP, lidas sem decodificar). Foto descartada **não gasta
+   olho** — e o descarte é contado, com o motivo.
+3. **Classificador** — cada foto única vai ao olho com a
+   **lista fechada de rótulos**: `dog_run`, `estacionamento`,
+   `banheiro`, `area_piquenique`, `loja`, `restaurante`,
+   `nenhum_desses`. O olho responde em JSON estruturado
+   (rótulo, onde na foto, clareza `clara`/`ambigua`, descrição
+   curta). Resposta fora do formato = **ilegível**: contada,
+   nunca interpretada.
+4. **Procedência** — cada evidência grava estação (id/nome/
+   município/wave), rótulo, `url_foto`, `url_pagina`, data,
+   olho usado (provedor/modelo), clareza e a descrição do
+   olho. Sem `url_foto` ou sem data, o registro é **erro** —
+   não grava pela metade.
+
+## O olho (adaptador mínimo, declarado)
+
+A chamada de imagem da frota mora dentro do `hunter.py`
+(`gemini_vision_read`) — um monolito que não expõe a chamada
+de forma limpa pra importar. `visao/olho.py` é a cola mínima:
+**mesmos provedores, mesmos segredos por ambiente, nenhuma
+chave nova, nenhum segredo no código**. Rodízio:
+Groq (llama-4-scout) → Gemini (a mesma cadeia Flash-Lite do
+hunter) → OpenRouter (**só modelo `:free`** — a trava da
+frota) → Cloudflare (llama-4-scout). Provedor sem chave não
+entra; modelo morto sai da cadeia pelo resto da corrida.
+
+## A fila e o recorte
+
+Fila = estações dos `diretorio/wave-*.json` (ordem alfabética
+do arquivo; estação na ordem do arquivo) com
+`pet.verdict == "nao_diz"` e `source` presente. No dia da
+construção (2026-12-02): **124 estações** nessa fila.
+
+A varredura é **incremental**: estação processada fica
+registrada em `evidencias.json` e é pulada nas corridas
+seguintes — cada corrida pega as próximas `MAX_ESTACOES` da
+fila. **Primeira varredura (prova): as 30 primeiras da fila**
+— 1 de Akita, 27 de Aomori e 2 de Gunma, na ordem declarada.
+
+## Orçamento (declarado no código, `visao/visao.py`)
+
+| Teto | Valor |
+|---|---|
+| Estações novas por corrida | 30 |
+| Chamadas de olho por estação | 6 |
+| Chamadas de olho por corrida | 180 |
+| Fotos baixadas por estação | 16 |
+| Pausa entre buscas | 1 s |
+
+Estourou qualquer teto: para e **registra o motivo** no
+relatório. Olho só nas cotas gratuitas da frota — custo ¥0.
+
+## Agenda
+
+Workflow próprio (`.github/workflows/visao.yml`): push em
+`visao/**` + **domingo 20:30 JST**, logo depois do refazer de
+difíceis (domingo 20:00) — fora do horário das caças, sem
+disputar orçamento de leitura com elas. Cada corrida semanal
+anda mais 30 estações pela fila.
+
+## Rodar e testar
+
+```bash
+python3 -m visao.teste_visao   # testes offline (rede nunca)
+python3 -m visao.visao         # uma corrida da varredura
+```
