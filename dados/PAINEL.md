@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:01:06+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:01:30+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -44,6 +44,18 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
   - nota: A fila é a saída do robô de validade; ligá-la às prioridades da caça é o passo de ativação (depois do prazo das estações, 2026-12-04). Página alterada só é detectada onde a URL está no cache de portais — o resto é null honesto (sem_cache), nunca chute.
 - **Verificação mais antiga do banco:** 2026-11-27 _(fonte: dados/validade.json, data: 2026-12-02)_
   - conta: fato = FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば; categoria = fato_estacao; idade_dias = 5
+
+## Genealogia dos dados
+
+- **Fatos com cadeia de procedência completa (%):** 100.0 _(fonte: dados/genealogia.json, data: 2026-12-02)_
+  - conta: fatos_com_cadeia = 2901; total_fatos = 2901; fatos_sem_ligacao = 0
+  - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
+- **URLs-fonte indexadas na genealogia:** 726 _(fonte: dados/genealogia.json, data: 2026-12-02)_
+  - conta: fichas_indexadas = 806; fichas_lidas_sem_fato_no_dataset = 11; perguntas_benchmark_ligadas = 242; perguntas_amostra_ligadas = 50
+  - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
+- **Fatos sem ligação na genealogia:** 0 _(fonte: dados/genealogia.json, data: 2026-12-02)_
+  - conta: por_motivo = 
+  - nota: Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute.
 
 ## Cobertura de estações
 
