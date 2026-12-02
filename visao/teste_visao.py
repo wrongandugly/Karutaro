@@ -321,25 +321,56 @@ def main():
     olho_mod._PROVEDORES = [
         ("groq", "GROQ_API_KEY", ["m1"], groq_morto),
         ("gemini", "GEMINI_API_KEY", ["m2"], gemini_vivo)]
-    olho_mod._fora.clear()
-    olho_mod._falhas.clear()
-    olho_mod._mortos.clear()
+
+    def limpa_estado():
+        olho_mod._descanso.clear()
+        olho_mod._falhas.clear()
+        olho_mod._mortos.clear()
+        olho_mod._contador["n"] = 0
+
+    limpa_estado()
     try:
         quem = [olho_mod.olhar(b"img", "image/png", "p")[1]
                 for _ in range(3)]
         ok(quem == ["gemini"] * 3 and cont["groq"] == 2,
-           "olho: disjuntor tira o provedor após 2 falhas "
-           "seguidas (não paga o timeout em toda foto)")
+           "olho: disjuntor põe o provedor pra descansar após 2 "
+           "falhas seguidas (não paga o timeout em toda foto)")
+        for _ in range(olho_mod.DESCANSO_CHAMADAS):
+            olho_mod.olhar(b"img", "image/png", "p")
+        ok(cont["groq"] >= 3,
+           "olho: depois do descanso o provedor volta a ser "
+           "tentado (cota que reabre não cega a corrida)")
+        # rodízio nunca vazio: provedor único, falhando sempre
+        olho_mod._PROVEDORES = [
+            ("groq", "GROQ_API_KEY", ["m1"], groq_morto)]
+        limpa_estado()
+        ok(olho_mod.provedores_ativos() != [],
+           "olho: com um provedor só, o descanso é ignorado — "
+           "rodízio nunca fica vazio havendo chave")
     finally:
         olho_mod._PROVEDORES = originais
-        olho_mod._fora.clear()
-        olho_mod._falhas.clear()
-        olho_mod._mortos.clear()
+        limpa_estado()
         for k, v in env_antes.items():
             if v is None:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+
+    # ---------- corrida cega: o erro aparece no relatório ----------
+    raiz = repo_falso([("A", "nao_diz", "http://a.jp/")])
+
+    def olho_cego(b, mime, prompt):
+        raise RuntimeError("HTTP 429 cota simulada")
+
+    rel6, _e, _p = visao.varrer(
+        raiz, buscar_html=lambda u: '<img src="f1.jpg">',
+        baixar=lambda u: (png_bytes(0, 255), "image/png"),
+        olhar=olho_cego, dormir=lambda s: None, hoje="2026-12-02")
+    ok(rel6["ilegiveis"] == 1
+       and rel6["erros_olho_amostra"]
+       and "429" in rel6["erros_olho_amostra"][0],
+       "corrida cega: a falha do olho é contada E a amostra do "
+       "erro vai pro relatório (diagnóstico sem log)")
 
     print()
     if FALHAS:
