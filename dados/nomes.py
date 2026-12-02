@@ -31,8 +31,11 @@ _FRASES_ERRO = (
     "gateway timeout", "method not allowed", "page not found",
     "just a moment", "attention required", "please wait",
     "redirecting", "checking your browser",
+    "verificação de segurança", "página de verificação",
+    "security check", "bot check",
     "ページが見つかりません", "見つかりませんでした",
     "アクセスできません", "エラーが発生", "アクセスしにくい",
+    "ロボットではありません", "セキュリティチェック",
 )
 
 # código de status abrindo o nome ("403 Forbidden", "404 Not Found")
@@ -47,6 +50,12 @@ _RE_DOMINIO = re.compile(
     r"(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*"
     r"\.(com|net|org|info|biz|site|online|jp|io|co|me|tv|"
     r"html|php|aspx|jsp)$", re.I)
+# domínio em QUALQUER ponto do nome ("tabelog.com (página de
+# verificação de segurança)" — a página de bot-check do Tabelog
+# gravada como nome, achada na leitura de volta de 2026-12-02)
+_RE_DOMINIO_NO_MEIO = re.compile(
+    r"[a-z0-9][a-z0-9-]*\.(com|net|org|info|biz|site|online|"
+    r"jp|io|co|me|tv|html|php)\b", re.I)
 
 # vocabulário interno da frota / valores vazios: token não é nome
 _TOKENS = {"nao_diz", "não_diz", "naodiz", "sim", "nao", "não",
@@ -75,6 +84,8 @@ def nome_lixo(nome):
         if frase in baixo:
             return "erro_http"
     if " " not in n and _RE_DOMINIO.match(n):
+        return "dominio_no_nome"
+    if _RE_DOMINIO_NO_MEIO.search(n):
         return "dominio_no_nome"
     return None
 
