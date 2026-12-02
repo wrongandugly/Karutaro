@@ -28,6 +28,8 @@ import json
 import re
 from pathlib import Path
 
+from dados.nomes import nome_lixo
+
 ALVOS = {"politica_local": 120, "preco_datado": 80,
          "fato_estacao": 60, "nao_diz": 40}
 DIFICULDADE = {"politica_local": "media", "preco_datado": "media",
@@ -93,7 +95,18 @@ def _espalhadas(candidatas, alvo):
 def gerar(linhas):
     """Devolve (perguntas, resumo) a partir das linhas do dataset."""
     por_cat = {c: [] for c in ALVOS}
+    quar = {}
+    ignoradas = 0
     for l in linhas:
+        # defesa em profundidade: mesmo que um dataset antigo (ou
+        # montado à mão) traga nome-lixo, ele não vira pergunta —
+        # ignorado, contado e listado no resumo (nome_lixo)
+        partes = _partes(l["fato"])
+        motivo = nome_lixo(partes[0]) if partes else None
+        if motivo:
+            ignoradas += 1
+            quar.setdefault(partes[0], motivo)
+            continue
         if l["categoria"] in por_cat:
             por_cat[l["categoria"]].append(l)
     # política e fato de estação só viram pergunta COM citação
@@ -129,6 +142,11 @@ def gerar(linhas):
     resumo["total_geradas"] = len(perguntas)
     resumo["falta_total"] = (resumo["alvo_total"]
                              - resumo["total_geradas"])
+    resumo["quarentena_nomes_lixo"] = {
+        "linhas_ignoradas": ignoradas,
+        "nomes": [{"nome": n, "motivo": m}
+                  for n, m in sorted(quar.items())],
+    }
     return perguntas, resumo
 
 
