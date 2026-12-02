@@ -302,6 +302,45 @@ def main():
        "olho: OpenRouter só carrega modelo ':free' (trava da "
        "frota)")
 
+    # ---------- olho.py: disjuntor de provedor ----------
+    import os
+    cont = {"groq": 0}
+
+    def groq_morto(modelo, prompt, b64, mime):
+        cont["groq"] += 1
+        raise RuntimeError("timeout simulado")
+
+    def gemini_vivo(modelo, prompt, b64, mime):
+        return "{}"
+
+    originais = olho_mod._PROVEDORES
+    env_antes = {k: os.environ.get(k)
+                 for k in ("GROQ_API_KEY", "GEMINI_API_KEY")}
+    os.environ["GROQ_API_KEY"] = "x"
+    os.environ["GEMINI_API_KEY"] = "x"
+    olho_mod._PROVEDORES = [
+        ("groq", "GROQ_API_KEY", ["m1"], groq_morto),
+        ("gemini", "GEMINI_API_KEY", ["m2"], gemini_vivo)]
+    olho_mod._fora.clear()
+    olho_mod._falhas.clear()
+    olho_mod._mortos.clear()
+    try:
+        quem = [olho_mod.olhar(b"img", "image/png", "p")[1]
+                for _ in range(3)]
+        ok(quem == ["gemini"] * 3 and cont["groq"] == 2,
+           "olho: disjuntor tira o provedor após 2 falhas "
+           "seguidas (não paga o timeout em toda foto)")
+    finally:
+        olho_mod._PROVEDORES = originais
+        olho_mod._fora.clear()
+        olho_mod._falhas.clear()
+        olho_mod._mortos.clear()
+        for k, v in env_antes.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
     print()
     if FALHAS:
         print(f"TESTE VISAO: {len(FALHAS)} FALHA(S)")
