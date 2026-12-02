@@ -1,0 +1,78 @@
+{
+ "robo": "validade",
+ "gerado_em": "2026-12-02T14:57:30+09:00",
+ "referencia": "2026-12-02",
+ "regra": "vencido = precisa revisitar, NUNCA 'errado': fato vencido continua no dataset, sinalizado; a validade mede o frescor da evidência, não a verdade do fato.",
+ "janelas_dias": {
+  "preco_datado": 30,
+  "politica_local": 180,
+  "nao_diz": 180,
+  "fato_estacao": 365
+ },
+ "janela_categoria_desconhecida_dias": 30,
+ "total_fatos": 3002,
+ "contagens": {
+  "fresco": 3002,
+  "vencendo": 0,
+  "vencido": 0,
+  "sem_data_verificacao": 0
+ },
+ "pct_dentro_da_validade": 100.0,
+ "por_categoria": {
+  "fato_estacao": {
+   "janela_dias": 365,
+   "categoria_conhecida": true,
+   "fresco": 1124,
+   "vencendo": 0,
+   "vencido": 0,
+   "sem_data_verificacao": 0
+  },
+  "nao_diz": {
+   "janela_dias": 180,
+   "categoria_conhecida": true,
+   "fresco": 1357,
+   "vencendo": 0,
+   "vencido": 0,
+   "sem_data_verificacao": 0
+  },
+  "politica_local": {
+   "janela_dias": 180,
+   "categoria_conhecida": true,
+   "fresco": 80,
+   "vencendo": 0,
+   "vencido": 0,
+   "sem_data_verificacao": 0
+  },
+  "preco_datado": {
+   "janela_dias": 30,
+   "categoria_conhecida": true,
+   "fresco": 441,
+   "vencendo": 0,
+   "vencido": 0,
+   "sem_data_verificacao": 0
+  }
+ },
+ "categorias_desconhecidas": [],
+ "fato_mais_antigo": {
+  "fato": "FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば",
+  "categoria": "fato_estacao",
+  "fonte": "site oficial da estação (www.farmus.jp)",
+  "url": "http://www.farmus.jp/index.php?ci=10031&f=hp",
+  "data_verificacao": "2026-11-27",
+  "idade_dias": 5
+ },
+ "sem_data_verificacao": [],
+ "deteccao_paginas": {
+  "cap_buscas": 20,
+  "verificadas": 0,
+  "alteradas": 0,
+  "inalteradas": 0,
+  "sem_cache": 0,
+  "falha_busca": 0,
+  "cap_excedido": 0,
+  "entradas_no_cache_portais": 1,
+  "nota": "Detecção só roda em fato da fila com URL no cache de portais (cache-portais.json guarda tabelas de páginas-índice de portais, não as páginas das estações) — sem cache, pagina_alterada é null com motivo, nunca chute."
+ },
+ "fila_revisita": [],
+ "ativacao": "A fila de revisita é uma SAÍDA deste robô: ligar a fila às prioridades da caça é o passo de ativação, depois do prazo das estações (2026-12-04). Nada aqui muda o comportamento da caça."
+}

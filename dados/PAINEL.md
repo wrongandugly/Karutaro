@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T14:57:21+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T14:57:30+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -30,6 +30,13 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 - **Perguntas na amostra grátis:** 50 _(fonte: dados/amostra-50.jsonl, data: 2026-12-02)_
 - **Fato verificado mais recente:** 2026-12-02 _(fonte: dados/dataset-v1.jsonl, data: 2026-12-02)_
   - nota: Maior data_verificacao entre as linhas do dataset — o fato mais novo que o banco sustenta.
+
+## Validade dos dados
+
+- **Fatos dentro da validade (%):** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
+- **Fatos vencidos — precisam revisitar:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
+- **Fila de revisita:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
+- **Verificação mais antiga do banco:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
 
 ## Cobertura de estações
 
