@@ -87,7 +87,18 @@ fila. **Primeira varredura (prova): as 30 primeiras da fila**
 | Chamadas de olho por estação | 6 |
 | Chamadas de olho por corrida | 180 |
 | Fotos baixadas por estação | 16 |
+| Tempo máximo por estação | 240 s |
+| Tempo máximo por corrida | 1.500 s |
 | Pausa entre buscas | 1 s |
+
+Os relógios existem porque a 1ª fornada provou a necessidade:
+há servidor oficial que pinga foto por 40+ minutos — sem
+relógio por estação, uma estação só trava a fila inteira; sem
+relógio de corrida, a corrida morre no timeout do workflow
+sem gravar relatório nenhum. Estação que estoura o relógio é
+registrada (`tempo_esgotado_na_estacao`) e a fila anda;
+corrida que estoura para com o motivo registrado e o resto
+da fila fica pra próxima.
 
 Estourou qualquer teto: para e **registra o motivo** no
 relatório. Olho só nas cotas gratuitas da frota — custo ¥0.
