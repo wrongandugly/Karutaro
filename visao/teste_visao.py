@@ -436,6 +436,41 @@ def main():
        "relógio: corrida que estoura o tempo para COM motivo "
        "registrado, sem tentar estação nova")
 
+    # ---------- download com prazo de parede ----------
+    class RespLenta:
+        """Pingando: cada leitura entrega 10 bytes e faz o
+        relógio andar 30s — o timeout de socket nunca dispara,
+        só o prazo de parede salva."""
+        def __init__(self, relogio):
+            self.relogio = relogio
+
+        def read(self, n):
+            self.relogio.valores[0] += 30
+            return b"x" * 10
+
+    class RespRapida:
+        def __init__(self, dados):
+            self.dados = dados
+
+        def read(self, n):
+            parte, self.dados = self.dados[:n], self.dados[n:]
+            return parte
+
+    relogio_lento = RelogioFalso([0])
+    dados, motivo = visao._ler_com_prazo(
+        RespLenta(relogio_lento), 1000, 45, relogio_lento)
+    ok(dados is None and motivo == "tempo_esgotado_download",
+       "download: servidor que pinga bytes é cortado pelo "
+       "prazo de parede (o timeout de socket não o pegaria)")
+    dados, motivo = visao._ler_com_prazo(
+        RespRapida(b"a" * 100), 1000, 45, RelogioFalso([0]))
+    ok(dados == b"a" * 100 and motivo is None,
+       "download: resposta rápida passa inteira")
+    dados, motivo = visao._ler_com_prazo(
+        RespRapida(b"a" * 2000), 1000, 45, RelogioFalso([0]))
+    ok(dados is None and motivo == "acima_do_teto_bytes",
+       "download: acima do teto de bytes é recusado")
+
     print()
     if FALHAS:
         print(f"TESTE VISAO: {len(FALHAS)} FALHA(S)")
