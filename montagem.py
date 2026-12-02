@@ -359,6 +359,29 @@ def _mesclar_respostas(places, nome_estacao):
     return merged
 
 
+def nome_do_cadastro(entry):
+    """O nome AUTORITATIVO da estação: o do cadastro MLIT
+    (cad_nome), senão o da base. É o nome que toda ficha do
+    diretório deve carregar."""
+    return entry.get('cad_nome') or entry.get('nome')
+
+
+def _com_nome_do_cadastro(rec, entry):
+    """Correção B33 (auditoria 2026-12-02): no join onda×cadastro,
+    o `name` do registro da onda é SUBSTITUÍDO pelo nome do
+    cadastro (fonte autoritativa). O registro da onda pode trazer
+    o nome truncado da leitura antiga (caso provado: wave de
+    Hokkaido, want 121 — a onda dizia "南" e o cadastro diz
+    "南ふらの"); sem a troca, o nome errado viajava pros
+    wave-<provincia>.json que a montagem regenera. Devolve uma
+    CÓPIA — o registro da onda de origem não é tocado."""
+    nome = nome_do_cadastro(entry)
+    if nome and rec.get('name') != nome:
+        rec = dict(rec)
+        rec['name'] = nome
+    return rec
+
+
 def _registro_novo(entry, merged, places, want_number, passada):
     ons, cs, dog, st = (merged['onsen'], merged['car_sleep'],
                         merged['dog'], merged['status'])
@@ -375,7 +398,7 @@ def _registro_novo(entry, merged, places, want_number, passada):
                         merged['horario']['quote'])
         hours = mh2.group(0).strip() if mh2 else merged['horario']['quote'][:80]
     rec = {
-        'name': entry.get('cad_nome') or entry.get('nome'),
+        'name': nome_do_cadastro(entry),
         'muni': entry.get('municipio'),
         'banho': {'tem': tem,
                   'tipo': 'onsen' if (tem and '温泉' in (ons['quote'] or ''))
@@ -414,7 +437,7 @@ def _registro_pendente(entry, item):
     pra página dizer LEITURA PENDENTE em vez de NÃO DIZ."""
     motivo = item.get('motivo') or 'OUTRO'
     return {
-        'name': entry.get('cad_nome') or entry.get('nome'),
+        'name': nome_do_cadastro(entry),
         'muni': entry.get('municipio'),
         'banho': {'tem': None, 'tipo': None, 'preco': None,
                   'nota': None},
@@ -444,6 +467,11 @@ def _sobrepor(classico, novo):
     manda no que ela respondeu; a releitura traz os critérios novos
     (pet, fechamento), a data fresca e o pernoite respondido."""
     rec = dict(classico)
+    # B33: a releitura nova nasce com o nome do cadastro
+    # (_registro_novo) — a mescla também o carrega, senão o nome
+    # truncado da ficha clássica ("南") sobrevivia à sobreposição.
+    if novo.get('name'):
+        rec['name'] = novo['name']
     for k in ('pet', 'fechamento', 'shachuhaku', 'lido_em', 'passada',
               'formato', 'want_number'):
         rec[k] = novo.get(k)
@@ -504,7 +532,9 @@ def montar():
                     'motivo': 'sem correspondência estrita no registro '
                               '(nome+município)'})
                 continue
-            records[i] = rec
+            # B33: casou com o cadastro → o nome da ficha é o do
+            # CADASTRO, nunca o (possivelmente truncado) da onda.
+            records[i] = _com_nome_do_cadastro(rec, estacoes[i])
             prov[i] = {'lido_em': onda.get('gerado_em'),
                        'origem': f'biblioteca/michi/ondas/{stem}.json'}
             resumo['classicas'] += 1
