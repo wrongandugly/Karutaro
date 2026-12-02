@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T18:09:58+09:00",
+ "gerado_em": "2026-12-02T18:10:13+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -397,11 +397,19 @@
   },
   "memoria_eventos": {
    "rotulo": "Eventos de mudança registrados",
-   "valor": null,
+   "valor": 12,
    "nao_diz": true,
    "motivo": "eventos.json não encontrado, embora o manifesto de retratos exista — memória parcial, declarada",
    "fonte_arquivo": "dados/memoria/eventos.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "fontes": {
+     "changes.json": "lida",
+     "dados/validade.json": "lida",
+     "(log de REVISAO)": "ausente"
+    }
+   },
+   "nota": "Evento só nasce de fonte gravada: flip de veredito do vigia (changes.json, com antes→depois) e página detectada alterada pelo robô de validade. Fonte ausente (hoje: o log de REVISAO, que não existe em arquivo) entra declarada — nunca inventada."
   }
  }
 }
