@@ -13,7 +13,11 @@ Falha a corrida (exit 1) se:
     nao_diz não têm citação por definição — a procedência é a
     fonte conferida + a data; preco_datado de estatística oficial
     idem (fonte nomeada + data + período na pergunta);
-  - categoria ou dificuldade fora do vocabulário fechado.
+  - categoria ou dificuldade fora do vocabulário fechado;
+  - nome de lugar que é LIXO (erro de página — "403 Forbidden" —,
+    domínio, token interno, fragmento): string de erro NÃO é nome
+    de lugar; a guarda é `nome_lixo` (dados/nomes.py) e ela barra
+    dataset, benchmark e amostra (lição de 2026-12-02).
 
 É o equivalente, neste braço, ao juiz calibrado da Scale: número
 sem procedência não publica. Determinístico, zero IA/olho.
@@ -23,6 +27,8 @@ Rodar: python3 -m dados.validador (da raiz do repo).
 import json
 import sys
 from pathlib import Path
+
+from dados.nomes import lugar_do_fato, nome_lixo
 
 CAMPOS_DATASET = ("fato", "categoria", "citacao", "fonte", "url",
                   "data_verificacao")
@@ -58,6 +64,13 @@ def validar_dataset(linhas):
             break
         if not str(l.get("fato", "")).strip():
             erros.append(f"dataset linha {i}: fato vazio")
+        motivo = nome_lixo(lugar_do_fato(l.get("fato", "")))
+        if motivo:
+            erros.append(f"dataset linha {i}: nome de lugar é "
+                         f"lixo ({motivo}): "
+                         f"{lugar_do_fato(l.get('fato', ''))!r} — "
+                         "string de erro/domínio/token não é nome "
+                         "de lugar (nome_lixo, dados/nomes.py)")
         if l.get("categoria") not in CATEGORIAS:
             erros.append(f"dataset linha {i}: categoria fora do "
                          f"vocabulário: {l.get('categoria')!r}")
@@ -87,6 +100,14 @@ def validar_benchmark(perguntas):
         if not str(q.get("resposta_referencia", "")).strip():
             erros.append(f"benchmark linha {i}: sem "
                          "resposta_referencia")
+        motivo = nome_lixo(
+            lugar_do_fato(q.get("resposta_referencia", "")))
+        if motivo:
+            erros.append(f"benchmark linha {i}: nome de lugar é "
+                         f"lixo ({motivo}): "
+                         f"{lugar_do_fato(q.get('resposta_referencia', ''))!r}"
+                         " — string de erro/domínio/token não é "
+                         "nome de lugar (nome_lixo, dados/nomes.py)")
         if q.get("categoria") not in CATEGORIAS:
             erros.append(f"benchmark linha {i}: categoria fora do "
                          f"vocabulário: {q.get('categoria')!r}")
