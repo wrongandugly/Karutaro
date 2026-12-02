@@ -75,8 +75,9 @@ def _palavras_chave(lugar):
         if m:
             chaves.add(m.group(1) + "温泉")
             chaves.add(m.group(1))
-        if lugar.get("nome_curto"):
-            chaves.add(lugar["nome_curto"])
+        # B24(a): o nome_curto do PRÓPRIO lugar NÃO é palavra de
+        # área — incluí-lo enfraquecia a independência das duas
+        # concordâncias (nome × área): a "área" casava pelo nome.
     return {c for c in chaves if len(c) >= 2}
 
 
@@ -134,14 +135,27 @@ def _varre_rakuten(lugar, chaves):
 
 def _varre_jalan(lugar, chaves, bandas_da_fila):
     """Rankings de área conhecidos (registro + banda_url da
-    fila). Devolve (candidatos, registro)."""
+    fila). Devolve (candidatos, registro).
+
+    bandas_da_fila: lista de (url, area_do_dono) — B24(b): só
+    entra o ranking cuja área do dono casa com as chaves DESTE
+    lugar. Antes a lista era global: a banda de OUTRO lugar da
+    fila era varrida sem checagem de área nenhuma, e um
+    homônimo de outra área seria semeado como confirmado.
+    (Aceita também str pura = url sem área, tratada como fora
+    da área — nunca varrida.)"""
     reg = {"rankings": [], "candidatos": []}
     urls = {}
     for chave in chaves:
         if chave in RANKINGS_JALAN:
             urls[RANKINGS_JALAN[chave]] = chave
-    for u in bandas_da_fila:
-        urls.setdefault(u, "banda da fila")
+    for item in bandas_da_fila:
+        if isinstance(item, (tuple, list)):
+            u, area_dono = item[0], (item[1] if len(item) > 1 else "")
+        else:
+            u, area_dono = item, ""
+        if area_dono and any(c in area_dono for c in chaves):
+            urls.setdefault(u, "banda da fila (mesma área)")
     candidatos = []
     for url, motivo in list(urls.items())[:3]:
         reg["rankings"].append({"url": url, "selecionado_por": motivo})
@@ -167,8 +181,8 @@ def localizar(shard):
     duvidas = _ler_json(duvidas_path, {})
     estado_path = BASE / "estado" / "localizador.json"
     estado = _ler_json(estado_path, {"resultados": {}})
-    bandas = [l["banda_url"] for l in fila.get("lugares", [])
-              if l.get("banda_url")]
+    bandas = [(l["banda_url"], l.get("area", ""))
+              for l in fila.get("lugares", []) if l.get("banda_url")]
     semeados = 0
     for lugar in fila.get("lugares", []):
         lid = lugar["id"]
