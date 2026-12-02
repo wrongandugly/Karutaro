@@ -122,7 +122,177 @@ def le_arroz():
     raise ValueError("padrao do preco do arroz nao encontrado no PDF")
 
 
+# ---------- GUARDA DE PRECOS (B6) ----------
+# Faixas de sanidade por serie (recusa EM VOZ ALTA, nunca grava fora da
+# faixa). Arroz/gasolina: faixas da auditoria. Diesel/haioku/lampiao:
+# derivadas no mesmo espirito da serie gravada em indice-vida.json
+# (diesel 154,2/L, haioku 175,6/L, lampiao loja 2.532/18L = ~141/L,
+# lampiao entrega 2.788/18L = ~155/L em 2026-11-29) com folga larga
+# p/ variacao real, mas estreita o bastante p/ pegar coluna trocada.
+FAIXAS_PRECO = {
+    "arroz_5kg": (1000, 9000),
+    "arroz_marca_5kg": (1000, 9000),
+    "arroz_mistura_5kg": (1000, 9000),
+    "gasolina_l": (100, 300),
+    "diesel_l": (90, 280),
+    "haioku_l": (110, 320),
+    "lampiao_18l": (1000, 5000),
+    "lampiao_entrega_18l": (1200, 5500),
+}
+_SERIE_DO_CAMPO = {}  # (bloco, campo) -> nome da serie (preenchido apos SERIES)
+
+
+def precos_fora_da_faixa(entrada):
+    """[(serie, valor, (min, max))] de tudo que esta fora da faixa."""
+    fora = []
+    for nome, bloco, campo in SERIES:
+        v = _valor(entrada, bloco, campo)
+        if v is None:
+            continue
+        faixa = FAIXAS_PRECO.get(nome)
+        if faixa and not (faixa[0] <= v <= faixa[1]):
+            fora.append((nome, v, faixa))
+    return fora
+
+
+def validar_precos(entrada):
+    """Remove series fora da faixa e registra a recusa em 'falhas'.
+
+    Devolve a lista de recusas. Serie principal recusada derruba o
+    bloco inteiro (preco trocado nao pode virar verdade parcial).
+    """
+    fora = precos_fora_da_faixa(entrada)
+    for nome, valor, faixa in fora:
+        msg = ("PRECO RECUSADO %s = %s (faixa %s..%s) — B6"
+               % (nome, valor, faixa[0], faixa[1]))
+        log(msg)
+        entrada.setdefault("falhas", []).append(msg)
+    if fora:
+        blocos = {dict((n, b) for n, b, c in SERIES)[n] for n, v, f in fora}
+        principais = {"arroz_5kg", "gasolina_l", "diesel_l", "lampiao_18l"}
+        if {n for n, v, f in fora} & principais:
+            for bloco in blocos:
+                entrada[bloco] = None
+        else:
+            for nome, bloco, campo in SERIES:
+                if any(nome == n for n, v, f in fora):
+                    if entrada.get(bloco):
+                        entrada[bloco][campo] = None
+    return fora
+
+
 # ---------- COMBUSTIVEL (ANRE) ----------
+# A planilha e lida pelo NOME do cabecalho (B6b), nunca mais so pela
+# posicao fixa: se a ANRE reordenar colunas, o preco segue o rotulo.
+# Posicao historica fica como reserva, usada so se o cabecalho nao
+# for reconhecido (e ai o fato e registrado em AVISOS).
+_ROTULOS_ANRE = (
+    ("haioku_l", ("ハイオク",)),
+    ("gasolina_l", ("レギュラー", "ガソリン")),
+    ("diesel_l", ("軽油",)),
+    ("lampiao_18l", ("灯油",)),
+    ("lampiao_entrega_18l", ("灯油",)),  # 2a coluna de lampiao = entrega
+)
+_POSICOES_ANRE = {"haioku_l": 3, "gasolina_l": 5, "diesel_l": 7,
+                  "lampiao_18l": 9, "lampiao_entrega_18l": 11}
+
+
+def _mapa_colunas_anre(linhas):
+    """{serie: indice da coluna} a partir da linha de cabecalho.
+
+    Procura nas primeiras linhas uma que carregue os rotulos das
+    series; a 1a coluna '灯油' e a de loja, a 2a a de entrega.
+    Devolve (mapa, usou_cabecalho).
+    """
+    for row in linhas[:8]:
+        if not row:
+            continue
+        textos = [squash(str(c or "")) for c in row]
+        mapa, lampiao = {}, []
+        for idx, t in enumerate(textos):
+            for nome, rotulos in _ROTULOS_ANRE:
+                if any(r in t for r in rotulos):
+                    if nome.startswith("lampiao"):
+                        lampiao.append(idx)
+                    elif nome not in mapa:
+                        mapa[nome] = idx
+                    break
+        if lampiao:
+            mapa["lampiao_18l"] = lampiao[0]
+            if len(lampiao) > 1:
+                mapa["lampiao_entrega_18l"] = lampiao[1]
+        if "gasolina_l" in mapa and "diesel_l" in mapa:
+            return mapa, True
+    return dict(_POSICOES_ANRE), False
+
+
+def _data_levantamento(linhas, idx_saitama, mapa):
+    """Data do levantamento: linha de datas (a 6a, historicamente),
+    lida nas colunas de preco JA mapeadas — nunca num indice fixo."""
+    candidatas = []
+    if len(linhas) > 5:
+        candidatas.append(linhas[5])
+    candidatas.extend(r for i, r in enumerate(linhas) if i != idx_saitama)
+    for datas in candidatas:
+        if not datas:
+            continue
+        for serie in ("gasolina_l", "diesel_l", "haioku_l"):
+            idx = mapa.get(serie)
+            if idx is None or idx >= len(datas):
+                continue
+            bruto = datas[idx]
+            if bruto in (None, ""):
+                continue
+            if hasattr(bruto, "strftime"):
+                return bruto.strftime("%Y-%m-%d")
+            if isinstance(bruto, (int, float)):
+                return (datetime(1899, 12, 30) +
+                        timedelta(days=int(float(bruto)))).strftime("%Y-%m-%d")
+    return ""
+
+
+def _saitama_de_linhas(linhas):
+    """Extrai Saitama de linhas ja lidas (lista de sequencias)."""
+    for i, row in enumerate(linhas):
+        if row is None or len(row) < 4:
+            continue
+        nome_pref = squash(str(row[1] or "")).replace(" ", "")
+        if nome_pref != "埼玉":
+            continue
+        mapa, por_cabecalho = _mapa_colunas_anre(linhas)
+        if not por_cabecalho:
+            AVISOS.append("combustivel: cabecalho ANRE nao reconhecido; "
+                          "usadas as posicoes historicas")
+
+        def _v(serie, rotulo, derruba=True):
+            idx = mapa.get(serie)
+            try:
+                v = row[idx] if idx is not None and idx < len(row) else None
+                return float(v) if v not in (None, "") else None
+            except Exception:
+                if derruba:
+                    raise
+                AVISOS.append("combustivel/%s: coluna %s ilegivel"
+                              % (rotulo, idx))
+                return None
+
+        gasolina = _v("gasolina_l", "gasolina")
+        diesel = _v("diesel_l", "diesel")
+        lampiao = _v("lampiao_18l", "lampiao")
+        if gasolina is None or diesel is None or lampiao is None:
+            raise ValueError("preco principal ilegivel na linha de Saitama")
+        return {
+            "gasolina_l": gasolina, "diesel_l": diesel,
+            "lampiao_18l": lampiao,
+            "haioku_l": _v("haioku_l", "haioku", derruba=False),
+            "lampiao_entrega_18l": _v("lampiao_entrega_18l",
+                                       "lampiao_entrega", derruba=False),
+            "levantamento": _data_levantamento(linhas, i, mapa),
+            "fonte": "資源エネルギー庁 石油製品価格調査（埼玉県・週次）",
+        }
+    raise ValueError("linha de Saitama nao encontrada no Excel")
+
+
 def xlsx_saitama_openpyxl(b):
     # caminho novo (varredura 8): openpyxl (MIT) le a planilha de verdade
     import io
@@ -134,43 +304,10 @@ def xlsx_saitama_openpyxl(b):
             linhas.append(row)
             if i > 60:
                 break
-        for row in linhas:
-            if row is None or len(row) < 10:
-                continue
-            nome_pref = squash(str(row[1] or "")).replace(" ", "")
-            if nome_pref == "埼玉":
-                datas = linhas[5] if len(linhas) > 5 else ()
-                bruto = None
-                for cand in (datas[5] if len(datas) > 5 else None,
-                             datas[7] if len(datas) > 7 else None):
-                    if cand not in (None, ""):
-                        bruto = cand
-                        break
-                if hasattr(bruto, "strftime"):
-                    levantamento = bruto.strftime("%Y-%m-%d")
-                elif isinstance(bruto, (int, float)):
-                    levantamento = (datetime(1899, 12, 30) +
-                                    timedelta(days=int(float(bruto)))).strftime("%Y-%m-%d")
-                else:
-                    levantamento = str(bruto or "")
-
-                def _extra(idx, rotulo):
-                    # colunas novas da mesma planilha: falhar nao derruba as 3 originais
-                    try:
-                        v = row[idx]
-                        return float(v) if v not in (None, "") else None
-                    except Exception:
-                        AVISOS.append("combustivel/%s: coluna %d ilegivel" % (rotulo, idx))
-                        return None
-
-                return {
-                    "gasolina_l": float(row[5]), "diesel_l": float(row[7]),
-                    "lampiao_18l": float(row[9]),
-                    "haioku_l": _extra(3, "haioku"),
-                    "lampiao_entrega_18l": _extra(11, "lampiao_entrega"),
-                    "levantamento": levantamento,
-                    "fonte": "資源エネルギー庁 石油製品価格調査（埼玉県・週次）",
-                }
+        try:
+            return _saitama_de_linhas(linhas)
+        except ValueError:
+            continue
     raise ValueError("linha de Saitama nao encontrada no Excel (openpyxl)")
 
 
@@ -211,27 +348,39 @@ def xlsx_saitama_std(b):
                 col = "".join(ch for ch in c.get("r") if ch.isalpha())
                 cel[col] = val(c)
             linhas.append(cel)
-        for i, cel in enumerate(linhas):
-            nome_pref = squash(cel.get("B") or "").replace(" ", "")
-            if nome_pref == "埼玉":
-                datas = linhas[5] if len(linhas) > 5 else {}
+        # dict por letra de coluna -> lista posicional, p/ reusar a
+        # MESMA leitura por cabecalho do caminho openpyxl (B6b)
+        def _lista(cel):
+            if not cel:
+                return []
+            mx = max((ord(k[0]) - 64 for k in cel if k), default=0)
+            out = [None] * mx
+            for k, v in cel.items():
+                idx = 0
+                for ch in k:
+                    idx = idx * 26 + (ord(ch) - 64)
+                out[idx - 1] = v
+            # datas seriais chegam como texto neste caminho
+            return [float(x) if isinstance(x, str) and x.replace(".", "", 1).isdigit()
+                    and len(x) >= 5 and "." not in x else x for x in out]
 
-                def _extra_std(col, rotulo):
-                    try:
-                        v = cel.get(col)
-                        return float(v) if v not in (None, "") else None
-                    except Exception:
-                        AVISOS.append("combustivel/%s: coluna %s ilegivel" % (rotulo, col))
-                        return None
-
-                return {
-                    "gasolina_l": float(cel["F"]), "diesel_l": float(cel["H"]),
-                    "lampiao_18l": float(cel["J"]),
-                    "haioku_l": _extra_std("D", "haioku"),
-                    "lampiao_entrega_18l": _extra_std("L", "lampiao_entrega"),
-                    "levantamento": serial(datas.get("F") or datas.get("H")),
-                    "fonte": "資源エネルギー庁 石油製品価格調査（埼玉県・週次）",
-                }
+        listas = [_lista(c) for c in linhas]
+        # serial de data em texto -> numero, p/ _data_levantamento
+        for lst in listas:
+            for j, x in enumerate(lst):
+                if isinstance(x, float) and x > 20000:
+                    lst[j] = int(x)
+        try:
+            res = _saitama_de_linhas(listas)
+        except ValueError:
+            continue
+        if res["levantamento"] and not re.match(r"\d{4}-", res["levantamento"]):
+            bruto = res["levantamento"]
+            try:
+                res["levantamento"] = serial(bruto)
+            except Exception:
+                pass
+        return res
     raise ValueError("linha de Saitama nao encontrada no Excel")
 
 
@@ -277,6 +426,94 @@ def _base_serie(caderno, bloco, campo):
     return None
 
 
+def atualiza_caderno(caderno, entrada):
+    """Aplica a entrada ao caderno. Devolve (mudou, acao).
+
+    B6c/B7: semana ja gravada NUNCA e sobrescrita — coleta que
+    falhou/parcial so preenche o que falta, e o que ja estava fica
+    byte a byte. Semana nova com fonte faltante entra com
+    cesta=null + a falha registrada na linha (nunca media parcial
+    com o nome da cesta cheia).
+    """
+    chave = (entrada["arroz"] or {}).get("semana"), (entrada["combustivel_saitama"] or {}).get("levantamento")
+    for e in caderno:
+        if ((e.get("arroz") or {}).get("semana"), (e.get("combustivel_saitama") or {}).get("levantamento")) == chave:
+            novos = []
+            for nome, bloco, campo in SERIES:
+                if _valor(e, bloco, campo) is None and _valor(entrada, bloco, campo) is not None:
+                    e.setdefault(bloco, {})[campo] = _valor(entrada, bloco, campo)
+                    novos.append(nome)
+            if entrada.get("falhas"):
+                gravadas = e.setdefault("falhas", [])
+                for f in entrada["falhas"]:
+                    if f not in gravadas:
+                        gravadas.append(f)
+            if novos:
+                idx = e.setdefault("indice", {})
+                for nome, bloco, campo in SERIES:
+                    if nome in novos:
+                        b = _base_serie(caderno, bloco, campo)
+                        v = _valor(e, bloco, campo)
+                        if b and v:
+                            idx[nome] = round(100.0 * v / b, 1)
+                # cesta so volta a existir se as 4 series estiverem la
+                if all(_valor(e, b2, c2) is not None
+                       for n2, b2, c2 in SERIES if n2 in SERIES_CESTA):
+                    vals = [idx[n2] for n2, b2, c2 in SERIES
+                            if n2 in SERIES_CESTA and idx.get(n2)]
+                    if len(vals) == len(SERIES_CESTA):
+                        idx["cesta"] = round(sum(vals) / len(vals), 1)
+                log("semana ja registrada (%s); series novas incorporadas: %s"
+                    % (chave, ", ".join(novos)))
+                return True, "enriquecida"
+            log("semana ja registrada (%s); nada a fazer" % (chave,))
+            return bool(entrada.get("falhas")), "registrada"
+    # B6c: recoleta PARCIAL de semana ja gravada (uma fonte falhou e
+    # a chave veio pela metade) NAO vira linha nova nem toca nos
+    # valores gravados — so registra a falha na linha existente.
+    for e in caderno:
+        mesma_semana = (chave[0] and (e.get("arroz") or {}).get("semana") == chave[0])
+        mesmo_levant = (chave[1] and (e.get("combustivel_saitama") or {}).get("levantamento") == chave[1])
+        if (mesma_semana or mesmo_levant) and (
+                (entrada.get("arroz") is None and e.get("arroz")) or
+                (entrada.get("combustivel_saitama") is None and e.get("combustivel_saitama"))):
+            gravadas = e.setdefault("falhas", [])
+            novas_f = [f for f in entrada.get("falhas", []) if f not in gravadas]
+            gravadas.extend(novas_f)
+            log("recoleta parcial da semana gravada (%s/%s): valores "
+                "preservados, falha registrada (B6c)"
+                % ((e.get("arroz") or {}).get("semana"),
+                   (e.get("combustivel_saitama") or {}).get("levantamento")))
+            return bool(novas_f), "falha_recoleta"
+    idx = {}
+    vals = []
+    faltam_cesta = []
+    for nome, bloco, campo in SERIES:
+        atual = _valor(entrada, bloco, campo)
+        b = _base_serie(caderno, bloco, campo)
+        if b is None:
+            b = atual
+        if atual and b:
+            idx[nome] = round(100.0 * atual / b, 1)
+            if nome in SERIES_CESTA:
+                vals.append(idx[nome])
+        if nome in SERIES_CESTA and not atual:
+            faltam_cesta.append(nome)
+    if faltam_cesta or len(vals) != len(SERIES_CESTA):
+        idx["cesta"] = None
+        nota = ("cesta incompleta: faltam %s — cesta=null (B7)"
+                % ", ".join(faltam_cesta or ["series da cesta"]))
+        if nota not in entrada.setdefault("falhas", []):
+            entrada["falhas"].append(nota)
+        log("B7: " + nota)
+    else:
+        idx["cesta"] = round(sum(vals) / len(vals), 1)
+    entrada["indice"] = idx
+    caderno.append(entrada)
+    log("caderno: semana registrada; indice da cesta = %s" % idx.get("cesta"))
+    return True, "nova"
+
+
 def main():
     entrada = {"coletado_em": agora().strftime("%Y-%m-%d %H:%M JST"), "falhas": []}
     try:
@@ -299,57 +536,20 @@ def main():
         entrada["falhas"].append("combustivel: %s" % e)
         log("combustivel FALHOU: %s" % e)
     entrada["falhas"].extend("aviso: %s" % a for a in AVISOS)
+    # B6: guarda de sanidade ANTES de qualquer gravacao
+    validar_precos(entrada)
     if entrada["arroz"] is None and entrada["combustivel_saitama"] is None:
-        log("nenhuma fonte respondeu; caderno intocado")
+        log("nenhuma fonte respondeu (ou tudo recusado); caderno intocado")
         return 1
 
     caderno = []
     if os.path.exists(CAD):
         with open(CAD, encoding="utf-8") as f:
             caderno = json.load(f)
-    chave = (entrada["arroz"] or {}).get("semana"), (entrada["combustivel_saitama"] or {}).get("levantamento")
-    for e in caderno:
-        if ((e.get("arroz") or {}).get("semana"), (e.get("combustivel_saitama") or {}).get("levantamento")) == chave:
-            # mesma semana: NUNCA sobrescreve valor gravado; so incorpora series
-            # novas que faltam, com os valores dos mesmos arquivos oficiais
-            novos = []
-            for nome, bloco, campo in SERIES:
-                if _valor(e, bloco, campo) is None and _valor(entrada, bloco, campo) is not None:
-                    e.setdefault(bloco, {})[campo] = _valor(entrada, bloco, campo)
-                    novos.append(nome)
-            if novos:
-                idx = e.setdefault("indice", {})
-                for nome, bloco, campo in SERIES:
-                    if nome in novos:
-                        b = _base_serie(caderno, bloco, campo)
-                        v = _valor(e, bloco, campo)
-                        if b and v:
-                            idx[nome] = round(100.0 * v / b, 1)
-                with open(CAD, "w", encoding="utf-8") as f:
-                    json.dump(caderno, f, ensure_ascii=False, indent=1)
-                log("semana ja registrada (%s); series novas incorporadas: %s"
-                    % (chave, ", ".join(novos)))
-            else:
-                log("semana ja registrada (%s); nada a fazer" % (chave,))
-            return 0
-    # semana nova: indice base 100 na primeira semana de CADA serie
-    idx = {}
-    vals = []
-    for nome, bloco, campo in SERIES:
-        atual = _valor(entrada, bloco, campo)
-        b = _base_serie(caderno, bloco, campo)
-        if b is None:
-            b = atual  # a serie nasce nesta semana: ela e a propria base
-        if atual and b:
-            idx[nome] = round(100.0 * atual / b, 1)
-            if nome in SERIES_CESTA:
-                vals.append(idx[nome])
-    idx["cesta"] = round(sum(vals) / len(vals), 1) if vals else None
-    entrada["indice"] = idx
-    caderno.append(entrada)
-    with open(CAD, "w", encoding="utf-8") as f:
-        json.dump(caderno, f, ensure_ascii=False, indent=1)
-    log("caderno: semana registrada; indice da cesta = %s" % idx.get("cesta"))
+    mudou, _acao = atualiza_caderno(caderno, entrada)
+    if mudou:
+        with open(CAD, "w", encoding="utf-8") as f:
+            json.dump(caderno, f, ensure_ascii=False, indent=1)
     return 0
 
 
