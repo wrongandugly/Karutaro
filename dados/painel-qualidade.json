@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T11:52:49+09:00",
+ "gerado_em": "2026-12-02T11:53:21+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -8,7 +8,8 @@
    "rotulo": "Versão do dataset",
    "valor": "1.0",
    "fonte_arquivo": "dados/metricas.json",
-   "data": "2026-12-02"
+   "data": "2026-12-02",
+   "gerado_em": "2026-12-02"
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
@@ -18,7 +19,8 @@
    "base": {
     "linhas_no_arquivo_dataset": 2980,
     "confere_com_metricas": true
-   }
+   },
+   "gerado_em": "2026-12-02"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
@@ -29,7 +31,8 @@
     "com_citacao_verbatim": 1612,
     "total_fatos": 2980
    },
-   "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito."
+   "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
+   "gerado_em": "2026-12-02"
   },
   "citacao_por_categoria": {
    "rotulo": "Citação verbatim por categoria (%)",
@@ -59,7 +62,8 @@
      "com_citacao": 0
     }
    },
-   "nota": "Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria."
+   "nota": "Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.",
+   "gerado_em": "2026-12-02"
   },
   "nao_diz_participacao": {
    "rotulo": "Participação do NÃO DIZ (%)",
@@ -70,7 +74,8 @@
     "fatos_nao_diz": 1344,
     "total_fatos": 2980
    },
-   "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha."
+   "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
+   "gerado_em": "2026-12-02"
   },
   "quarentena_nomes_lixo": {
    "rotulo": "Linhas em quarentena (nome-lixo)",
@@ -81,7 +86,8 @@
     "nomes_distintos": 25,
     "gerador_linhas_ignoradas": 0
    },
-   "nota": "Nome de lugar que é erro de página/domínio/token não entra no dataset: fica em quarentena, contado e listado nas métricas (guarda nome_lixo, lição de 2026-12-02)."
+   "nota": "Nome de lugar que é erro de página/domínio/token não entra no dataset: fica em quarentena, contado e listado nas métricas (guarda nome_lixo, lição de 2026-12-02).",
+   "gerado_em": "2026-12-02"
   },
   "excluidos_sem_citacao": {
    "rotulo": "Vereditos excluídos por falta de citação",
@@ -91,13 +97,15 @@
    "base": {
     "duplicadas_removidas": 15
    },
-   "nota": "Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado."
+   "nota": "Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado.",
+   "gerado_em": "2026-12-02"
   },
   "benchmark_perguntas": {
    "rotulo": "Perguntas do benchmark Japan Ground Truth",
    "valor": 242,
    "fonte_arquivo": "dados/benchmark-resumo.json",
    "data": "2026-12-02",
+   "gerado_em": "2026-12-02",
    "base": {
     "alvo_total": 300,
     "falta_total": 58,
@@ -130,7 +138,8 @@
    "rotulo": "Perguntas na amostra grátis",
    "valor": 50,
    "fonte_arquivo": "dados/amostra-50.jsonl",
-   "data": "2026-12-02"
+   "data": "2026-12-02",
+   "gerado_em": "2026-12-02"
   },
   "fato_mais_recente": {
    "rotulo": "Fato verificado mais recente",
@@ -219,7 +228,7 @@
     "doubts_escalated": 120,
     "reads_done": 109
    },
-   "nota": "Derivada dos TOTAIS do livro (recalculados do arquivo). A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte)."
+   "nota": "Derivada dos TOTAIS do livro, que o laço recalcula dos arquivos-fonte: reads_done = entregas distintas desde `desde`; doubts_escalated = dedos distintos em propostas.json. A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte)."
   },
   "laco_invalidacoes": {
    "rotulo": "Invalidações do laço",
