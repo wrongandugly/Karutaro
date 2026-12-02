@@ -888,6 +888,45 @@ def validar(duelo, colheita):
 # Main: a fila é a ordem inteira
 # ------------------------------------------------------------------
 
+MAX_TENTATIVAS = 3
+
+
+def _registra_falha(pedido, erro):
+    """B25(a): falha NÃO aposenta o pedido. Volta a 'pendente'
+    com contador de tentativas; na 3ª falha, estaciona com o
+    motivo gravado (visível, não silencioso)."""
+    pedido["tentativas"] = int(pedido.get("tentativas") or 0) + 1
+    pedido["ultimo_erro"] = f"{type(erro).__name__}: {erro}"
+    if pedido["tentativas"] >= MAX_TENTATIVAS:
+        pedido["estado"] = "estacionado"
+        pedido["motivo"] = (f"falhou {pedido['tentativas']}x; "
+                            f"último erro: {pedido['ultimo_erro']}")
+    else:
+        pedido["estado"] = "pendente"
+        pedido["motivo"] = (f"tentativa {pedido['tentativas']}/"
+                            f"{MAX_TENTATIVAS} falhou: "
+                            f"{pedido['ultimo_erro']}")
+    return pedido["estado"]
+
+
+def _duvidas_de_conflitos_internos(fontes, veiculo_nome, slug):
+    """B25(b): conflito INTERNO de uma fonte (ela se contradiz,
+    _seleciona_da_fonte) viram entradas de dúvida no formato do
+    duvidas-transporte.json — antes eram gravados em
+    conflitos_internos e DESCARTADOS pelo main."""
+    out = []
+    for fonte in fontes or []:
+        for conf in fonte.get("conflitos_internos") or []:
+            out.append({
+                "veiculo": veiculo_nome, "slug": slug, "em": HOJE,
+                "spec": conf.get("spec"), "tipo": "conflito_interno",
+                "detalhe": {
+                    "fonte": fonte.get("nome_curto"),
+                    "url": fonte.get("url"),
+                    "valores": conf.get("valores")}})
+    return out
+
+
 def main():
     fila = _ler_json(FILA, {"pedidos": []})
     duvidas_doc = _ler_json(DUVIDAS, {"conflitos": []})
@@ -900,6 +939,7 @@ def main():
         if destino.exists():
             pedido["estado"] = "ignorado"
             pedido["motivo"] = "arquivo de dados ja existe (curado)"
+            _gravar_json(FILA, fila)
             continue
         try:
             resultado = {}
@@ -912,6 +952,9 @@ def main():
                 for d in duv:
                     todas_duvidas.append({"veiculo": veiculo["nome"],
                                           "slug": slug, "em": HOJE, **d})
+                # B25(b): conflitos internos das fontes -> dúvidas
+                todas_duvidas += _duvidas_de_conflitos_internos(
+                    _fontes, veiculo["nome"], slug)
             duelo = montar_duelo(pedido,
                                  resultado["a"]["specs"],
                                  resultado["b"]["specs"])
@@ -926,10 +969,15 @@ def main():
             colhidos += 1
             print(f"OK colheita {slug} -> {destino}")
         except Exception as e:
-            pedido["estado"] = "falhou"
-            pedido["motivo"] = f"{type(e).__name__}: {e}"
+            _registra_falha(pedido, e)
             falhos += 1
-            print(f"FALHOU colheita {slug}: {e}")
+            print(f"FALHOU colheita {slug}: {e} "
+                  f"(estado={pedido['estado']}, "
+                  f"tentativas={pedido.get('tentativas')})")
+        # B38 (parte do colhedor): fila e dúvidas gravadas a CADA
+        # pedido — uma corrida morta no meio não perde o que já foi.
+        _gravar_json(FILA, fila)
+        _gravar_json(DUVIDAS, duvidas_doc)
     _gravar_json(FILA, fila)
     _gravar_json(DUVIDAS, duvidas_doc)
     print(f"colhedor: {colhidos} duelo(s) colhido(s), {falhos} falho(s); "
