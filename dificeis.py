@@ -10,8 +10,12 @@ comia o turno inteiro — o robô moía nela e três estações fáceis
 ficavam sem leitura. Agora cada estação tem ORÇAMENTO de chamadas
 de olho; estourou sem completar a leitura, o robô ESTACIONA a
 estação na pilha (dificeis.json) com o motivo, e SEGUE pra próxima.
-No fim do turno sai a conta (lidas OK / NÃO DIZ concluídas /
-estacionadas por motivo). Uma passada separada (refaz-dificeis.yml,
+No fim do turno sai a conta (lidas OK / concluídas 100% NÃO DIZ /
+estacionadas por motivo) — SEMPRE, inclusive num turno que abortou
+tudo por cota: turno zerado também é turno, e fica no livro com a
+marca do aborto (correção B32 da auditoria de 2026-12-02; antes, o
+turno 100% falho não deixava linha nenhuma e era indistinguível
+de "não houve turno"). Uma passada separada (refaz-dificeis.yml,
 semanal + push em dificeis.json) pega SÓ a pilha, com orçamento
 MAIOR e o livro de lições aplicado; quem completa sai da pilha.
 
@@ -166,6 +170,38 @@ def por_motivo(pilha):
     return out
 
 
+def reconciliacao_pilha(pilha, wants):
+    """Reconciliação da pilha (correção B14 da auditoria de
+    2026-12-02, SÓ a parte de reconciliação — nenhum estado
+    terminal/teto foi criado): separa as estacionadas ACIONÁVEIS
+    (QUERO ativo — as que a passada de refazer alcança, as mesmas
+    de fila_refazer) das ÓRFÃS (QUERO desativado/ausente da lista
+    de ativos: ficam na pilha, mas a fila nunca as pega). As órfãs
+    NÃO são removidas da pilha — só passam a ser contadas e
+    listadas à parte, pra pilha_total não misturar as duas coisas.
+
+    `wants` é a lista de QUEROs ativos (a mesma que fila_refazer
+    recebe); um QUERO presente mas com active=False também conta
+    como inativo aqui."""
+    ativos = set()
+    for w in wants or []:
+        if not isinstance(w, dict):
+            continue
+        n = w.get("number")
+        if n is not None and w.get("active") is not False:
+            ativos.add(n)
+    acionaveis, orfas = [], []
+    for it in pilha.get("itens", []):
+        n = it.get("want_number")
+        (acionaveis if n in ativos else orfas).append(n)
+    return {"pilha_total": len(pilha.get("itens", [])),
+            "pilha_refazer": len(acionaveis),
+            "pilha_acionavel": len(acionaveis),
+            "pilha_orfas": len(orfas),
+            "acionaveis_want_numbers": acionaveis,
+            "orfas_want_numbers": orfas}
+
+
 def fila_refazer(pilha, wants):
     """A fila da passada de refazer: os QUEROs ativos cujo número
     está na pilha, NA ORDEM DA PILHA (quem estacionou primeiro,
@@ -249,11 +285,44 @@ def classificar(sinais):
 
 # ---------------------------------------------------------------- conta
 
-def registrar_resumo(base, resumo):
+# A métrica que o hunter soma como "conta_naodiz" (correção B32):
+# NÃO é "concluídas em NÃO DIZ" em geral — é a entrega COMPLETA em
+# que answered == 0, ou seja, 100% NÃO DIZ em TODOS os critérios.
+# O nome antigo no livro (nao_diz_concluidas) enganava; o nome
+# canônico agora é concluidas_todas_nao_diz. A chave antiga segue
+# gravada como ALIAS com o mesmo valor, porque o livro-razão já
+# publicado a usa e qualquer leitor antigo não pode quebrar.
+CHAVE_NAO_DIZ_NOVA = "concluidas_todas_nao_diz"
+CHAVE_NAO_DIZ_ANTIGA = "nao_diz_concluidas"
+NOTA_METRICA_NAO_DIZ = (
+    "concluidas_todas_nao_diz = entregas completas com answered==0 "
+    "(100% NÃO DIZ em todos os critérios); nao_diz_concluidas é o "
+    "nome antigo da MESMA conta, mantido por compatibilidade")
+
+
+def entrega_todas_nao_diz(results):
+    """True só pra entrega COMPLETA com answered == 0 — a métrica
+    de concluidas_todas_nao_diz. Uma entrega mista (algum critério
+    respondido, answered > 0) NÃO conta, por mais NÃO DIZ que
+    tenha nos outros critérios."""
+    return entrega_completa(results) and not results.get("answered")
+
+
+def registrar_resumo(base, resumo, pilha=None, wants=None):
     """Acrescenta a conta de um turno ao livro-razão
     dificeis-resumo.json (a conta que o Fabricio vê: quantas
-    lidas OK, quantas NÃO DIZ concluídas, quantas estacionadas
-    por motivo, e o tamanho da pilha). Guarda as últimas 200."""
+    lidas OK, quantas concluídas 100% NÃO DIZ, quantas
+    estacionadas por motivo, e o tamanho da pilha). Guarda as
+    últimas 200.
+
+    Correção B32: a conta é SEMPRE gravada — inclusive o turno
+    zerado/abortado. Quem chama NÃO deve condicionar a chamada às
+    contas serem > 0: turno que abortou tudo por cota entra com
+    zeros + "abortado": True + "motivo_aborto" (quando conhecido),
+    e ganha a marca "turno_sem_entregas". Contas ausentes viram 0.
+
+    Com pilha+wants, a entrada ganha a reconciliação B14
+    (pilha_refazer × pilha_orfas, com os want_numbers órfãos)."""
     path = Path(base) / RESUMO_FILE
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
@@ -266,8 +335,43 @@ def registrar_resumo(base, resumo):
         corridas = []
     entrada = {"em": _agora()}
     entrada.update(resumo or {})
+    # Métrica NÃO DIZ esclarecida + alias compatível (B32).
+    valor_nd = entrada.get(CHAVE_NAO_DIZ_NOVA,
+                           entrada.get(CHAVE_NAO_DIZ_ANTIGA, 0))
+    try:
+        valor_nd = int(valor_nd or 0)
+    except Exception:
+        valor_nd = 0
+    entrada[CHAVE_NAO_DIZ_NOVA] = valor_nd
+    entrada[CHAVE_NAO_DIZ_ANTIGA] = valor_nd
+    entrada["nota_metrica_nao_diz"] = NOTA_METRICA_NAO_DIZ
+    # Zeros explícitos: turno abortado não some do livro (B32).
+    for chave in ("lidas_ok", "estacionadas"):
+        try:
+            entrada[chave] = int(entrada.get(chave) or 0)
+        except Exception:
+            entrada[chave] = 0
+    motivo_aborto = (entrada.get("motivo_aborto")
+                     or entrada.get("abort_reason") or "")
+    if entrada.get("abortado") or motivo_aborto:
+        entrada["abortado"] = True
+        if motivo_aborto:
+            entrada["motivo_aborto"] = str(motivo_aborto)
+    if not (entrada["lidas_ok"] or valor_nd or entrada["estacionadas"]):
+        entrada["turno_sem_entregas"] = True
+    # Reconciliação da pilha: órfãs à parte das acionáveis (B14).
+    if pilha is not None and wants is not None:
+        entrada.update(reconciliacao_pilha(pilha, wants))
     corridas.append(entrada)
     d["corridas"] = corridas[-200:]
     path.write_text(json.dumps(d, ensure_ascii=False, indent=1),
                     encoding="utf-8")
     return entrada
+
+
+def registrar_turno_sempre(base, resumo, pilha=None, wants=None):
+    """Atalho com o contrato B32 no nome: o turno é registrado
+    SEMPRE — com entregas, zerado ou abortado por cota. É o mesmo
+    registrar_resumo; existe pra o chamador não recriar a condição
+    "só grava se alguma conta > 0" que escondia os turnos falhos."""
+    return registrar_resumo(base, resumo, pilha=pilha, wants=wants)
