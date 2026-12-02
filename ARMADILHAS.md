@@ -129,6 +129,45 @@
   e ele não enxerga — quem cobre o silêncio total é o vigia diário das
   ~09:46.
 
+## Pacote preventivo — 2026-12-02
+
+### 10. Nome de lugar que é erro de página não é nome
+- **Erro previsto (REAL):** a página respondeu erro (ou o olho gravou o
+  título da aba em vez do nome) e o "nome" do lugar no banco virou lixo —
+  a auditoria do Jarbas pegou o benchmark Japan Ground Truth (braço
+  `dados/`) com pergunta sobre **"403 Forbidden"** (gltjp.com, lido em
+  2026-12-01). A varredura completa com a guarda achou a família inteira:
+  **152 linhas em quarentena, 21 registros de nomes-lixo (20 nomes
+  distintos)** — domínio no lugar do nome
+  ("Wix.com", "tabelog.com", "kawanoakari.com"), o token interno
+  **"nao_diz" como nome (80 linhas)**, título de página colado com URL
+  ("道の駅おながわ｜…https://www.tohokukanko.jp>attractions>…" e mais
+  12), mensagem de erro do Jalan como nome de hotel
+  ("ただいまアクセスしにくい状況が発生しております", 2 fichas) e nome
+  truncado de 1 caractere ("南", da estação 南ふらの).
+- **Armadilha:** `nome_lixo` (`dados/nomes.py`), determinística, sem
+  olho: frase de erro HTTP/JP, código de status puro ou abrindo o nome,
+  domínio/URL no lugar do nome, token interno da frota, nome vazio ou
+  de 1 caractere, marca de HTML. Vale em TRÊS pontos do braço de dados:
+  na entrada do **empacotador** (facts.json, ondas, fichas de hotel),
+  de novo no **gerador** (defesa em profundidade) e como **portão no
+  validador** — nome-lixo em dataset/benchmark/amostra derruba a
+  corrida, não publica.
+- **Conduta:** nome-lixo NUNCA vira fato nem pergunta: a linha é
+  excluída, **contada e o nome listado** (`quarentena_nomes_lixo` em
+  `metricas.json` e em `benchmark-resumo.json`). O nome certo NÃO se
+  inventa: o lugar espera a releitura da fonte e volta com nome limpo.
+  Dataset 3.055 → 2.905 fatos; benchmark 244 → 242 perguntas.
+- **Fora desta armadilha (outra classe de erro):** nome de
+  marca/franquia no lugar do nome do lugar (o olho gravou "Harry
+  Potter" e "PAW Patrol" pelos lugares) — não é erro de página, é nome
+  errado de lugar certo; fica registrado pra decisão do Jarbas.
+- **Falta armar na fonte:** o mesmo `nome_lixo` na porta de entrada do
+  `hunter.py` (onde o nome nasce pro facts.json) e do
+  `analise/motor/colhedor.py`. Hoje a guarda mora no braço de dados;
+  armar na fonte é o próximo passo — sem mexer no comportamento da
+  caça no meio do prazo das estações.
+
 ## Como conferir
 
 - Cada entrega carrega os casos no campo `armadilha` (lista com lugar,
