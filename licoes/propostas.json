@@ -2201,5 +2201,74 @@
    "criterio": "status",
    "url": "https://michikeru.com/kuni/"
   }
+ },
+ {
+  "id": "L-bdd5b0",
+  "created_run": "46803553275",
+  "created_at": "2026-12-02T13:39:25+09:00",
+  "situation": "A leitura encontrou a expressão \"温泉施設\" e concluiu que há onsen com preço, embora a citação não respondesse à pergunta sobre existência e custo da instalação",
+  "did": "Interpretou menção genérica de onsen como prova de presença e preço",
+  "result": "Veredito incorreto (sim) ao invés de nao_diz",
+  "lesson": "Confirme que a citação responde exatamente ao que a pergunta pede; se faltar preço ou confirmação explícita, mantenha nao_diz",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/21974"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "bdd5b06c2456",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 235",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/21974"
+  }
+ },
+ {
+  "id": "L-a74ad2",
+  "created_run": "46803553275",
+  "created_at": "2026-12-02T13:39:25+09:00",
+  "situation": "A camada secundária usou o horário de funcionamento \"営業時間/利用時間  【土産・軽食】平日 6:30～17:30、土日祝 8:00～17:00\" para afirmar que o local está fechado",
+  "did": "Interpretou horário de funcionamento como indicação de fechamento",
+  "result": "Veredito incorreto (não‑diz) ao invés de manter nao_diz",
+  "lesson": "Só declare \"closed\" se a fonte disser explicitamente que o local está fechado; horários não provam fechamento",
+  "evidence": {
+   "quote": "営業時間/利用時間  【土産・軽食】平日 6:30～17:30、土日祝 8:00～17:00",
+   "url": "https://aonokuni.jp/michinoeki/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a74ad271258a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 234",
+   "criterio": "closed",
+   "url": "https://aonokuni.jp/michinoeki/"
+  }
+ },
+ {
+  "id": "L-142a1b",
+  "created_run": "46803553275",
+  "created_at": "2026-12-02T13:39:25+09:00",
+  "situation": "Mesma situação anterior, mas a fonte era https://aonokuni.jp/; a leitura usou novamente o horário de funcionamento para concluir que o local está fechado",
+  "did": "Usou horário de funcionamento como prova de fechamento",
+  "result": "Veredito incorreto (não‑diz) ao invés de manter nao_diz",
+  "lesson": "Exija declaração explícita de fechamento; horários de atendimento não são evidência de que o local está fechado",
+  "evidence": {
+   "quote": "営業時間/利用時間  【土産・軽食】平日 6:30～17:30、土日祝 8:00～17:00",
+   "url": "https://aonokuni.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "142a1b19aa6e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 234",
+   "criterio": "closed",
+   "url": "https://aonokuni.jp/"
+  }
  }
 ]
