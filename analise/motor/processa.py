@@ -29,6 +29,18 @@ def _buscar_pagina(url):
         return {"erro": str(e), "url": url}
 
 
+def _conta_rotulos_instalacao(texto):
+    """B37 (visibilidade, NÃO parsing): quantos rótulos de
+    instalação/banho/acesso do dicionário (picto.INSTALACAO)
+    APARECEM no texto da página. Hoje picto.instalacao() nunca
+    é chamado pelo parser — todo rótulo encontrado é, portanto,
+    NÃO tratado; a contagem só torna a deriva visível no resumo
+    da corrida. Não muda nenhum fato, escore ou página."""
+    if not texto:
+        return 0
+    return sum(1 for rotulo in picto.INSTALACAO if rotulo in texto)
+
+
 def processar(lugar, ficha, modo, rankings, areas_rakuten, conjunto=None):
     """rankings: cache {url: itens} de rankings do Jalan já
     buscados na corrida; areas_rakuten: idem {area: itens};
@@ -59,6 +71,18 @@ def processar(lugar, ficha, modo, rankings, areas_rakuten, conjunto=None):
         else:
             fatos["rakuten"] = adapt_rakuten.parse_propriedade(res["texto"])
             fatos["vias"]["rakuten"] = res["via"]
+    # B10: nome colhido que é página de erro/lixo ESTACIONA o
+    # lugar ANTES de qualquer pontuação/publicação — foi assim
+    # que o título-erro do Jalan virou "nome" do Shinyu e do
+    # jalan-301467, com página publicada e escore calculado.
+    for fonte_ota in ("jalan", "rakuten"):
+        nome_colhido = (fatos.get(fonte_ota) or {}).get("nome")
+        if nome_colhido:
+            motivo_nome = busca.nome_suspeito(nome_colhido)
+            if motivo_nome:
+                raise LugarEstacionado(
+                    f"nome OTA ({fonte_ota}) é página de erro/lixo "
+                    f"({motivo_nome}): {nome_colhido!r}")
     if not fatos["jalan"] and not fatos["rakuten"]:
         if not jalan_id and not rakuten_id:
             raise LugarEstacionado("sem localizador OTA (v1: descoberta manual pendente)")
@@ -142,5 +166,12 @@ def processar(lugar, ficha, modo, rankings, areas_rakuten, conjunto=None):
         "banda": banda, "scores": scores, "leitura": itens_leitura,
         "desconhecidos": fatos["desconhecidos"], "vias": fatos["vias"],
         "fontes": [u for u in (urls["jalan"], urls["rakuten"], banda_url) if u],
+        # B37: visibilidade da deriva do dicionário (só contagem;
+        # não alimenta fato, escore nem texto da página).
+        "visibilidade": {
+            "rotulos_instalacao_encontrados_nao_tratados":
+                _conta_rotulos_instalacao(texto_jalan),
+            "picto_desconhecidos": len(fatos["desconhecidos"]),
+        },
     }
     return auditoria, pagina
