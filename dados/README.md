@@ -24,6 +24,12 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
 3. **validador.py** — o portão: número sem procedência não publica.
    Falha a corrida se faltar campo, citação (onde ela é devida) ou
    procedência (fonte + data) em qualquer linha/pergunta.
+4. **nomes.py** — a guarda de nome de lugar (`nome_lixo`): string de
+   erro/status HTTP, domínio, token interno ou fragmento NÃO é nome
+   de lugar. O empacotador quarentena na entrada (conta e lista em
+   `metricas.json`), o gerador filtra de novo (defesa em
+   profundidade) e o validador derruba a corrida se algum nome-lixo
+   escapar. Lição de 2026-12-02, registrada em `ARMADILHAS.md` nº 10.
 
 ## Regras que não se quebram
 
@@ -33,6 +39,10 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
   contado como excluído nas métricas, nunca maquiado).
 - NÃO DIZ é categoria, não defeito: a fonte oficial não dizer é um
   fato verificado — a procedência é a fonte conferida + a data.
+- Nome-lixo nunca publica: erro de página ("403 Forbidden"),
+  domínio ou token no lugar do nome do lugar = quarentena contada
+  e listada, jamais silenciosa — e o nome certo nunca é inventado;
+  o lugar volta pela releitura da fonte.
 - Licenciar para todos, exclusividade nunca (lição do caso
   Scale×Meta).
 
