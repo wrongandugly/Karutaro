@@ -169,6 +169,65 @@ ok(rec["passada"] == "pendente" and rec["lido_em"] is None
 ok("s.v.pend" in M.JS and "LEITURA PENDENTE" in M.JS,
    "a pagina do diretorio mostra LEITURA PENDENTE")
 
+# ---------- B32: turno 100% abortado TAMBEM entra no livro ----------
+TMP2 = Path(tempfile.mkdtemp(prefix="dificeis-b32-"))
+ent = D.registrar_resumo(TMP2, {"lidas_ok": 0,
+                                "concluidas_todas_nao_diz": 0,
+                                "estacionadas": 0,
+                                "abortado": True,
+                                "motivo_aborto": "cota do olho (429)"})
+raz2 = json.loads((TMP2 / "dificeis-resumo.json").read_text(
+    encoding="utf-8"))
+ok(len(raz2["corridas"]) == 1
+   and raz2["corridas"][-1]["lidas_ok"] == 0
+   and raz2["corridas"][-1]["estacionadas"] == 0
+   and raz2["corridas"][-1]["abortado"] is True
+   and raz2["corridas"][-1]["motivo_aborto"] == "cota do olho (429)"
+   and raz2["corridas"][-1]["turno_sem_entregas"] is True,
+   "B32: turno abortado por cota grava linha com zeros + aborto")
+ent = D.registrar_turno_sempre(TMP2, {})
+raz2 = json.loads((TMP2 / "dificeis-resumo.json").read_text(
+    encoding="utf-8"))
+ok(len(raz2["corridas"]) == 2
+   and raz2["corridas"][-1]["lidas_ok"] == 0,
+   "B32: registrar_turno_sempre grava ate o resumo vazio")
+
+# ---------- B32: a metrica NÃO DIZ diz o que conta ----------
+ok(D.entrega_todas_nao_diz(res_naodiz),
+   "B32: entrega completa answered==0 conta na metrica")
+ok(not D.entrega_todas_nao_diz(
+    {"kind": "fato", "places": [{"layer": "oficial"}], "answered": 3}),
+   "B32: entrega MISTA (answered>0) NAO conta na metrica")
+ent = D.registrar_resumo(TMP2, {"lidas_ok": 4, "nao_diz_concluidas": 2})
+ok(ent["concluidas_todas_nao_diz"] == 2
+   and ent["nao_diz_concluidas"] == 2
+   and "answered==0" in ent["nota_metrica_nao_diz"],
+   "B32: chave nova esclarecida + alias antigo compativel")
+
+# ---------- B14: reconciliacao separa orfas das acionaveis ----------
+TMP3 = Path(tempfile.mkdtemp(prefix="dificeis-b14-"))
+D.estacionar(TMP3, 601, "道の駅 アクティブ", "TEMPO", "",
+             agora="2026-12-02T10:00:00+09:00")
+D.estacionar(TMP3, 602, "道の駅 オルファン", "OUTRO", "",
+             agora="2026-12-02T10:00:00+09:00")
+pilha3 = D.carregar(TMP3)
+wants_ativos = [{"number": 601, "what": "a", "active": True}]
+rec_pilha = D.reconciliacao_pilha(pilha3, wants_ativos)
+ok(rec_pilha["pilha_total"] == 2 and rec_pilha["pilha_refazer"] == 1
+   and rec_pilha["pilha_orfas"] == 1
+   and rec_pilha["orfas_want_numbers"] == [602]
+   and rec_pilha["acionaveis_want_numbers"] == [601],
+   "B14: reconciliacao separa acionavel de orfa (QUERO inativo)")
+ok([w["number"] for w in D.fila_refazer(pilha3, wants_ativos)] == [601],
+   "B14: fila_refazer INALTERADA (so o QUERO ativo)")
+ok(len(D.carregar(TMP3)["itens"]) == 2,
+   "B14: orfa NAO sai da pilha — so e contada a parte")
+ent = D.registrar_resumo(TMP3, {"lidas_ok": 1}, pilha=pilha3,
+                         wants=wants_ativos)
+ok(ent["pilha_orfas"] == 1 and ent["pilha_refazer"] == 1
+   and ent["orfas_want_numbers"] == [602],
+   "B14: o resumo do turno carrega a reconciliacao")
+
 print()
 if FALHAS:
     print(f"FALHOU: {len(FALHAS)} teste(s): {FALHAS}")
