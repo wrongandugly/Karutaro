@@ -64,8 +64,12 @@ def banco_sintetico(raiz):
                                "falta": 118}},
         "quarentena_nomes_lixo": {"linhas_ignoradas": 0,
                                   "nomes": []}})
+    # B31: a data do CHANGELOG (geração) é DELIBERADAMENTE mais
+    # nova que qualquer fato (maior data_verificacao = 2026-12-02):
+    # se o painel datar as métricas pela corrida, elas saem com
+    # 2026-12-05 e o teste abaixo pega o rejuvenescimento.
     _grava(raiz, "dados/CHANGELOG.md",
-           "# Changelog\n\n## v1.0 — 2026-12-02\n\n- teste\n")
+           "# Changelog\n\n## v1.0 — 2026-12-05\n\n- teste\n")
     linhas = [
         {"fato": "Lugar A — tatuagem: PODE",
          "categoria": "politica_local", "citacao": "タトゥー可",
@@ -148,6 +152,27 @@ def main():
            "benchmark com a falta declarada na base")
         ok(mets["fato_mais_recente"]["valor"] == "2026-12-02",
            "fato mais recente = maior data_verificacao do dataset")
+        # B31: métricas do dataset/benchmark/amostra datadas pelo
+        # frescor da fonte, com a data de geração carimbada à parte
+        ok(mets["dataset_total_fatos"]["data"] == "2026-12-02"
+           and mets["dataset_total_fatos"].get("gerado_em")
+           == "2026-12-05"
+           and mets["citacao_cobertura"]["data"] == "2026-12-02"
+           and mets["benchmark_perguntas"]["data"] == "2026-12-02"
+           and mets["benchmark_perguntas"].get("gerado_em")
+           == "2026-12-05"
+           and mets["amostra_perguntas"]["data"] == "2026-12-02",
+           "B31: data da métrica = maior data_verificacao (não a "
+           "data da corrida no CHANGELOG); CHANGELOG só como "
+           "gerado_em, as duas datas visíveis")
+        # B4: a nota das dúvidas declara a derivação verdadeira
+        nota_d = mets["duvidas_por_100_leituras"].get("nota", "")
+        ok("entregas distintas" in nota_d
+           and "dedos distintos" in nota_d
+           and "propostas.json" in nota_d,
+           "B4: nota do painel declara a derivação real de "
+           "reads (entregas distintas desde `desde`) e doubts "
+           "(dedos distintos em propostas.json)")
         ok(mets["estacoes_cobertura"]["valor"] == 5
            and mets["estacoes_cobertura"]["base"]
            ["cobertura_pct"] == 50.0
