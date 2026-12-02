@@ -246,9 +246,13 @@ def de_waves(raiz, stats, quar):
                         f"{nome} — fechamento definitivo: "
                         "a fonte oficial não diz",
                         "nao_diz", "", fonte, url, data))
-                elif v in VEREDITO_TEXTO:
+                elif v in VEREDITO_FATO["closed"]:
+                    # B1: nas ondas, `nao` responde "fechou
+                    # definitivamente? NÃO" — reusar a tabela
+                    # VEREDITO_FATO (a mesma de de_facts_json),
+                    # nunca um mapeamento local invertido.
                     emite("fechamento definitivo",
-                          "FECHOU" if v == "nao" else "NÃO FECHOU",
+                          VEREDITO_FATO["closed"][v],
                           "fato_estacao", fec.get("quote"))
 
             # --- campos clássicos com quote verbatim ---
@@ -309,6 +313,11 @@ def de_precos_varejo(raiz, stats, quar):
         unidades = {}
         for p in e.get("precos") or []:
             unidades[p.get("item")] = p.get("unidade")
+            if p.get("preco_yen") is None:
+                # B42b: item sem preço na área é pulado, como
+                # já acontecia no laço das cidades — formatar
+                # ¥None derrubaria o empacotador inteiro.
+                continue
             if area:
                 preco(area, p.get("item"), p.get("preco_yen"),
                       p.get("unidade"))
