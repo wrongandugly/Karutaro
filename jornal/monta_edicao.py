@@ -20,6 +20,13 @@ Regras da casa:
 - NENHUM fato inventado: tudo vem das fontes, com link. Camada
   que nao se confirma se declara vazia — nunca chuta musica
   nem filme. Cada camada falha sozinha, sem matar a edicao.
+- PISO DE CONTEUDO (B9): se NENHUM dos feeds "On this day"
+  (pt nem en) responder com conteudo real, a edicao NAO e
+  gravada e o script sai com codigo 1. Edicao oca marcada
+  pronta seria eterna (a varredura pula datas com arquivo);
+  sem arquivo, a data fica pendente e a proxima varredura
+  tenta de novo. Musica/filme sozinhos NAO passam no piso:
+  quem ancora a edicao e o feed do dia.
 - Sem IA, sem chave, so biblioteca padrao.
 - Sem camada de clima: a sala pede UM gesto so (a data de
   nascimento); clima amarrado a uma cidade quebraria isso.
@@ -383,6 +390,29 @@ def item_html(texto, url, extra=""):
     return f"<li>{t}{extra}{link}</li>"
 
 
+def feed_com_conteudo(feed):
+    """True se o feed respondeu com conteudo real: alguma secao
+    (events/selected/births/...) com pelo menos um item de
+    verdade (dict com texto ou paginas). Feed vazio, erro ou
+    secoes vazias nao contam."""
+    if not isinstance(feed, dict):
+        return False
+    for secao in feed.values():
+        if isinstance(secao, list):
+            for item in secao:
+                if isinstance(item, dict) and (
+                        item.get("text") or item.get("pages")):
+                    return True
+    return False
+
+
+def piso_conteudo_ok(feeds):
+    """Piso minimo da edicao (B9): o feed pt OU o en respondeu
+    com conteudo real."""
+    return any(feed_com_conteudo(feeds.get(lang))
+               for lang in ("pt", "en"))
+
+
 # ----------------------------------------------------------------
 # Montagem da edicao
 # ----------------------------------------------------------------
@@ -531,6 +561,14 @@ def main():
         except Exception as exc:  # fonte fora do ar: segue com a outra
             print(f"jornal: feed {lang} falhou: {exc}")
             feeds[lang] = {}
+    if not piso_conteudo_ok(feeds):
+        # B9: abaixo do piso NAO grava edicao nenhuma e sai != 0.
+        # Sem arquivo no disco, a varredura deixa a data pendente
+        # (e conta a tentativa); a proxima varredura tenta de novo.
+        print("jornal: piso de conteudo nao atingido — feeds pt "
+              "e en sem conteudo real; edicao NAO gravada, data "
+              "fica pendente pra proxima tentativa")
+        return 1
     # cada camada nova falha sozinha, sem matar a edicao
     try:
         musica = camada_musica(d)
