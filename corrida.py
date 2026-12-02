@@ -48,7 +48,12 @@ def main():
         if res_file.exists():
             try:
                 prev = json.loads(res_file.read_text(encoding="utf-8"))
-                if not prev.get("eye_error"):
+                # B11/B26: 'ja entregue' e o predicado UNICO de
+                # intake_sb.entrega_valida — arquivo com eye_error,
+                # entrega vazia, 0 fits ou carimbo
+                # requer_reclassificacao NAO e entrega: a pista
+                # recaça (foi o carimbo que congelou o QUERO 116).
+                if intake_sb.entrega_valida(prev, w.get("kind")):
                     continue  # ja entregue
             except Exception:
                 pass
