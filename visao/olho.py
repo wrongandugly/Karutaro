@@ -24,7 +24,10 @@ segredo no código:
 Ordem do rodízio: Groq → Gemini → OpenRouter → Cloudflare.
 Provedor sem chave simplesmente não entra. Modelo que responde
 404/indisponível sai da cadeia pelo resto da corrida; qualquer
-erro faz cair pro próximo modelo/provedor. Quem responde devolve
+erro faz cair pro próximo modelo/provedor. DISJUNTOR (o padrão
+da frota): 2 falhas seguidas do mesmo provedor tiram o
+provedor do rodízio pelo resto da corrida — ninguém paga o
+mesmo timeout em toda foto. Quem responde devolve
 o TEXTO cru + provedor + modelo — o parse/validação do JSON é
 do chamador (visao.parse_resposta_olho), pra ser testável sem
 rede.
@@ -38,7 +41,13 @@ import urllib.request
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 Chrome/124.0 Safari/537.36")
-TIMEOUT = 120
+TIMEOUT = 60
+
+# Disjuntor por provedor (o padrão da frota: o disjuntor da
+# visão do hunter desliga a lente que falha em vez de pagar o
+# timeout em toda foto): 2 falhas seguidas do mesmo provedor
+# tiram o provedor do rodízio pelo resto da corrida.
+FALHAS_PROVEDOR_MAX = 2
 
 GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS",
@@ -66,6 +75,8 @@ CF_MODELS = [m.strip() for m in os.environ.get(
     ).split(",") if m.strip()]
 
 _mortos = set()   # (provedor, modelo) mortos nesta corrida
+_falhas = {}      # provedor -> falhas seguidas (disjuntor)
+_fora = set()     # provedores fora do rodízio nesta corrida
 
 
 def _post(url, payload, headers):
@@ -166,7 +177,7 @@ def provedores_ativos():
     provedor sem chave não entra no rodízio, em silêncio."""
     out = []
     for nome, env, modelos, _fn in _PROVEDORES:
-        if not os.environ.get(env):
+        if nome in _fora or not os.environ.get(env):
             continue
         if nome == "cloudflare" and not os.environ.get(
                 "CLOUDFLARE_ACCOUNT_ID"):
@@ -190,9 +201,14 @@ def olhar(img_bytes, mime, prompt):
                 texto = _tentar(
                     nome, modelo,
                     lambda: fnmap[nome](modelo, prompt, b64, mime))
+                _falhas[nome] = 0
                 return texto, nome, modelo
             except Exception as e:  # cai pro próximo da cadeia
                 ultimo = e
+                _falhas[nome] = _falhas.get(nome, 0) + 1
+                if _falhas[nome] >= FALHAS_PROVEDOR_MAX:
+                    _fora.add(nome)
+                    break
     if ultimo is not None:
         raise ultimo
     raise RuntimeError("olho: nenhum provedor com chave no ambiente")
