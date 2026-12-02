@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 241,
  "want_what": "道の駅 にしめ (秋田県由利本荘市)",
- "swept_at": "2026-12-02T15:26:28+09:00",
+ "swept_at": "2026-12-02T17:48:35+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -14,9 +14,9 @@
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/12/2026."
  ],
  "sources": [
@@ -46,7 +46,6 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
  "armadilha": [
   {
    "lugar": "にしめ",
@@ -62,50 +61,21 @@
    "lugar": "道の駅にしめ",
    "criterio": "dog",
    "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "nao",
-   "citacao": "ペット同伴 ×",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
    "tipo": "fragmento",
-   "acao": "confirmado"
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "403 Error - Forbidden",
+   "motivo": "erro_http",
+   "url": "http://eki.nisime.net/"
   }
  ],
  "places": [
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅 にしめ (秋田県由利本荘市)",
-   "url": "http://eki.nisime.net/",
-   "domain": "eki.nisime.net",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-02T15:26:28+09:00",
-   "read_pages": [
-    "http://eki.nisime.net/"
-   ]
-  },
   {
    "layer": "fora_do_assunto",
    "name": "道の駅にしめ はまなすの里",
@@ -137,10 +107,49 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-02T15:26:28+09:00",
+   "read_at": "2026-12-02T17:48:35+09:00",
    "read_pages": [
     "https://michinoeki-nishime.com/"
    ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "由利本荘市公式ウェブサイト",
+   "url": "https://www.city.yurihonjo.lg.jp/shisetsu/1002012/1002040/1006486.html",
+   "domain": "www.city.yurihonjo.lg.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間  午前9時から午後6時(冬季は午前9時から午後5時)"
+    }
+   ],
+   "read_at": "2026-12-02T17:48:35+09:00",
+   "read_pages": [
+    "https://www.city.yurihonjo.lg.jp/shisetsu/1002012/1002040/1006486.html",
+    "https://www.city.yurihonjo.lg.jp/1000006/index.html",
+    "https://www.city.yurihonjo.lg.jp/shisetsu/index.html"
+   ],
+   "endereco": "〒018-0604"
   },
   {
    "layer": "oficial",
@@ -171,10 +180,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "9:00～18:00 ＜休　12/31～1/1＞"
+     "quote": "営業時間 9:00～18:00"
     }
    ],
-   "read_at": "2026-12-02T15:26:28+09:00",
+   "read_at": "2026-12-02T17:48:35+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18971"
    ],
@@ -208,10 +217,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日:無し"
+     "quote": "営業時間  [ 2026年4月時点 ]   4月18日～11月30日  9:00～17:00\n12月1日～翌4月16日  9:00～16:00\n定休日  12月31日・1月1日"
     }
    ],
-   "read_at": "2026-12-02T15:26:28+09:00",
+   "read_at": "2026-12-02T17:48:35+09:00",
    "read_pages": [
     "https://www.tsugaru-shirakami.com/",
     "https://www.tsugaru-shirakami.com/guide/",
@@ -240,8 +249,9 @@
     {
      "criterion": "dog",
      "label": "Cachorro pode entrar?",
-     "verdict": "nao",
-     "quote": "ペット同伴 ×"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
     },
     {
      "criterion": "closed",
@@ -250,7 +260,7 @@
      "quote": "受付時間 9:00~17:00(土日祝日、年末年始除く)"
     }
    ],
-   "read_at": "2026-12-02T15:26:28+09:00",
+   "read_at": "2026-12-02T17:48:35+09:00",
    "read_pages": [
     "https://www.akita-tourism.com/member/content/91"
    ]
@@ -260,13 +270,10 @@
  "verdict": [
   "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
   "【にしめ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅にしめ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO PODE · Estação está fechada: NÃO PODE"
+  "【道の駅にしめ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "openrouter": "HTTPError code=503: HTTP Error 503: Service Unavailable",
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
- },
- "eye_calls": 8,
+ "eye_errors": {},
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 1,
   "pdf_falhas": 0,

@@ -2462,5 +2462,189 @@
    "criterio": "onsen",
    "url": "https://www.city.numata.gunma.jp/kanko/shirasawa/1001827.html"
   }
+ },
+ {
+  "id": "L-bad0fd",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "O critério de fechamento não foi encontrado na página consultada",
+  "did": "A leitura buscou um fechamento implícito ou genérico",
+  "result": "veredito retornou \"nao_diz\" apesar de o fechamento ser necessário",
+  "lesson": "Procure declaração explícita de fechamento ou folga no texto; não assuma a partir de calendário ou informação genérica",
+  "evidence": {
+   "quote": "gabarito 'Onoko (104) — dia de folga regular NAO e fechamento (regra de escopo, QA 2026-11-29)': criterio fechamento esperado=nao obtido=nao_diz",
+   "url": "https://www.city.shibukawa.lg.jp/kankou-site/kankou/000397/000400/p000317.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "bad0fdd4760e",
+  "alvo": {
+   "tipo": "gabarito",
+   "caso": "Onoko (104) — dia de folga regular NAO e fechamento (regra de escopo, QA 2026-11-29)",
+   "criterio": "fechamento",
+   "url": "https://www.city.shibukawa.lg.jp/kankou-site/kankou/000397/000400/p000317.html"
+  }
+ },
+ {
+  "id": "L-234807",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "A página menciona \"足湯\" mas o critério era onsen completo",
+  "did": "A leitura interpretou a presença de footbath como onsen",
+  "result": "veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Distinga entre \"足湯\" (footbath) e \"温泉\" (onsen); registre onsen somente se houver menção clara a banho termal completo",
+  "evidence": {
+   "quote": "足湯",
+   "url": "https://michi-takanosu.sakura.ne.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "23480780292c",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 239",
+   "criterio": "onsen",
+   "url": "https://michi-takanosu.sakura.ne.jp/"
+  }
+ },
+ {
+  "id": "L-779938",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "Nenhuma menção explícita sobre permissão de cães foi encontrada",
+  "did": "A leitura assumiu permissão de cães sem evidência textual",
+  "result": "veredito alterado para \"nao_diz\"",
+  "lesson": "Exija citação explícita de permissão de cães; ausência de menção não implica permissão",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅たかのす　ぶっさん館\", \"criterio\": \"dog\", \"pergunta\": \"犬の入場は可能ですか？ドッグランはありますか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://www.akita-tourism.com/member/content/39"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "77993898938e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 239",
+   "criterio": "dog",
+   "url": "https://www.akita-tourism.com/member/content/39"
+  }
+ },
+ {
+  "id": "L-f81a08",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "Nenhuma menção explícita sobre permissão de cães foi encontrada",
+  "did": "A leitura assumiu permissão de cães sem evidência textual",
+  "result": "veredito alterado para \"nao_diz\"",
+  "lesson": "Exija citação explícita de permissão de cães; ausência de menção não implica permissão",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅にしめ\", \"criterio\": \"dog\", \"pergunta\": \"犬の入場は可能ですか？ドッグランはありますか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://www.akita-tourism.com/member/content/91"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f81a081db619",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 241",
+   "criterio": "dog",
+   "url": "https://www.akita-tourism.com/member/content/91"
+  }
+ },
+ {
+  "id": "L-106441",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "A página descreve um onsen em um hotel próximo, não dentro da estação",
+  "did": "A leitura considerou o onsen do hotel como parte da estação",
+  "result": "veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Verifique se a fonte indica que o onsen está dentro da estação, não apenas nas proximidades; registre somente se for parte do local",
+  "evidence": {
+   "quote": "天然温泉の宿泊施設「大館矢立ハイツ」を中核とする道の駅。",
+   "url": "https://michikeru.com/yatatetoge/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1064413c71b4",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 242",
+   "criterio": "onsen",
+   "url": "https://michikeru.com/yatatetoge/"
+  }
+ },
+ {
+  "id": "L-60cb26",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "A página menciona \"温泉施設\" mas não deixa claro se está na estação",
+  "did": "A leitura assumiu que a estação possui onsen com base na menção genérica",
+  "result": "veredito alterado para \"nao_diz\"",
+  "lesson": "Confirme que a referência a \"温泉施設\" se refere ao estabelecimento da estação, não a um onsen externo",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18973"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "60cb261fd71c",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 243",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18973"
+  }
+ },
+ {
+  "id": "L-30b18a",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "A página menciona \"温泉施設\" mas não deixa claro se está na estação",
+  "did": "A leitura assumiu que a estação possui onsen com base na menção genérica",
+  "result": "veredito alterado para \"nao_diz\"",
+  "lesson": "Confirme que a referência a \"温泉施設\" se refere ao estabelecimento da estação, não a um onsen externo",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18976"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "30b18a9a05ce",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 246",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18976"
+  }
+ },
+ {
+  "id": "L-f75354",
+  "created_run": "46844458620",
+  "created_at": "2026-12-02T18:26:11+09:00",
+  "situation": "A página cita \"黄桜温泉「湯楽里}\" que pode ser um onsen separado da estação",
+  "did": "A leitura registrou onsen na estação com base no nome do onsen citado",
+  "result": "veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Quando o nome do onsen aparece, confirme se ele está integrado ao serviço da estação; não registre se for estabelecimento separado",
+  "evidence": {
+   "quote": "黄桜温泉「湯楽里」",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f75354a7997f",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 247",
+   "criterio": "onsen",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9"
+  }
  }
 ]
