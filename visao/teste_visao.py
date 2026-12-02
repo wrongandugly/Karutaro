@@ -356,6 +356,34 @@ def main():
             else:
                 os.environ[k] = v
 
+    # ---------- olho.py: id da Cloudflare com espaço ----------
+    capturado = {}
+
+    def post_falso(url, payload, headers):
+        capturado["url"] = url
+        return {"choices": [{"message": {"content": "{}"}}]}
+
+    post_original = olho_mod._post
+    env_cf = {k: os.environ.get(k) for k in
+              ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID")}
+    os.environ["CLOUDFLARE_API_TOKEN"] = "x"
+    os.environ["CLOUDFLARE_ACCOUNT_ID"] = "abc def123"
+    olho_mod._post = post_falso
+    try:
+        olho_mod._cloudflare("@cf/meta/llama-4-scout", "p", "AA",
+                             "image/png")
+        ok(" " not in capturado["url"]
+           and "abcdef123" in capturado["url"],
+           "olho: id da conta Cloudflare é saneado (o segredo "
+           "da frota tem um espaço no meio — URL nascia inválida)")
+    finally:
+        olho_mod._post = post_original
+        for k, v in env_cf.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
     # ---------- corrida cega: o erro aparece no relatório ----------
     raiz = repo_falso([("A", "nao_diz", "http://a.jp/")])
 
