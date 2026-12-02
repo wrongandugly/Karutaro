@@ -123,6 +123,71 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
    3 métricas da genealogia (cobertura da cadeia %, URLs
    indexadas, fatos sem ligação) — sem `genealogia.json`,
    viram NÃO DIZ declarado, no mesmo padrão da validade.
+8. **memoria.py** — o robô de memória histórica: a camada de
+   **consulta temporal** sobre o banco, usando a genealogia
+   como mapa de onde cada fato mora. Três derivados, nenhum
+   fato editado:
+
+   - **Retratos datados** — a cada corrida, o estado do
+     dataset é congelado em
+     `memoria/retratos/retrato-<data>-<hash8>.json` (um
+     registro compacto por fato distinto: id = hash do texto,
+     fato, categoria, url, data_verificacao, fonte), com o
+     manifesto em `memoria/indice-retratos.json`.
+     **Dedupe por hash**: conteúdo idêntico ao retrato
+     anterior NÃO gera cópia nova — a corrida registra
+     `sem_mudanca` no manifesto. O repo não infla.
+   - **Eventos de mudança** — `memoria/eventos.json` é
+     derivado das fontes gravadas: flips de veredito do
+     vigia (`changes.json`, com antes→depois por critério) e
+     páginas detectadas alteradas pelo robô de validade
+     (fila com `pagina_alterada == true`). O **log de
+     REVISAO não existe em arquivo no repo hoje** — a fonte
+     entra declarada como ausente em `eventos.json`, nunca
+     inventada.
+   - **O consultor** — cinco perguntas, sempre com o
+     retrato/fonte e a data citados na resposta:
+     `preco_em(item, data)` (o registro mais recente ≤ data:
+     série semanal em ¥ de `indice-vida.json` + IPC mensal
+     do e-Stat de `indice-estat.json` + fatos preco_datado
+     dos retratos, devolvidos como texto citado, sem
+     extrair número por regex) · `quando_mudou(lugar,
+     criterio)` (eventos gravados + substituições de fato
+     detectadas entre retratos) · `desaparecidos(d1, d2)`
+     (diff de presença de lugares entre retratos — sumir do
+     retrato NÃO prova fechamento, prova que o banco deixou
+     de ter fato do lugar) · `evolucao(item, janela)` (a
+     série com primeiro/último e variação) ·
+     `situacao_em(lugar, data)` (os fatos do lugar no
+     retrato vigente na data, cada um com sua
+     data_verificacao).
+
+   **A regra temporal: passado sem registro é "sem
+   registro"** — resposta de primeira classe, nunca
+   reconstruído por palpite nem interpolado em silêncio;
+   quando o valor vem de data vizinha, a resposta diz a
+   data real do registro.
+
+   **Desde quando (a profundidade real, sem maquiagem):**
+   os retratos começam nesta construção (primeiro retrato:
+   2026-12-02, 2.771 fatos distintos — o dataset tem 2.901
+   linhas; a diferença são textos de fato duplicados, que a
+   memória conta uma vez, pela identidade do texto). Os
+   eventos do vigia alcançam 2026-11-28 (12 eventos). Os
+   preços têm profundidade própria, maior: a série semanal
+   em ¥ começa com a coleta (semana de 2026-11-16, 1 coleta
+   gravada até aqui) e o IPC mensal do e-Stat está gravado
+   em `indice-estat.json` com **120 meses (2016-11 →
+   2026-10)** — "qual era o índice do arroz em 2020" já tem
+   resposta real; "quanto custava o arroz em ¥ há 6 meses"
+   ainda não (a série em ¥ é jovem — sem registro, dito).
+
+   Consulta manual:
+   `python3 -m dados.memoria consultar preco_em arroz_5kg 2026-11-20`
+   (e `situacao_em`, `quando_mudou`, `desaparecidos`,
+   `evolucao`). O painel ganha 3 métricas da memória
+   (retratos, profundidade, eventos) — sem os arquivos,
+   viram NÃO DIZ declarado, no mesmo padrão.
 
 ## Regras que não se quebram
 
@@ -144,8 +209,8 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
 Automático: qualquer push em `dados/**` dispara
 `.github/workflows/dados.yml` (testes → empacotador → gerador →
 validador → painel de qualidade → robô de validade → robô de
-genealogia → relatório de impacto → grava as saídas via
-salva.py). O mesmo workflow roda por agenda toda
+genealogia → relatório de impacto → robô de memória histórica
+→ grava as saídas via salva.py). O mesmo workflow roda por agenda toda
 **segunda às 09:00 JST** — a varredura de validade semanal sai
 antes da coleta da cesta (segunda 10:00 JST).
 
