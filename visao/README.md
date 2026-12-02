@@ -59,7 +59,12 @@ chave nova, nenhum segredo no código**. Rodízio:
 Groq (llama-4-scout) → Gemini (a mesma cadeia Flash-Lite do
 hunter) → OpenRouter (**só modelo `:free`** — a trava da
 frota) → Cloudflare (llama-4-scout). Provedor sem chave não
-entra; modelo morto sai da cadeia pelo resto da corrida.
+entra; modelo morto sai da cadeia pelo resto da corrida;
+provedor que falha 2 vezes seguidas **descansa** por 10
+chamadas e volta pra uma tentativa (disjuntor com volta — e o
+rodízio nunca fica vazio havendo chave). Falha de olho guarda
+amostra do erro no relatório (`erros_olho_amostra`): corrida
+cega se diagnostica pelo relatório, não pelo log.
 
 ## A fila e o recorte
 
