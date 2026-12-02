@@ -90,6 +90,12 @@ TEMPO_MAX_CORRIDA_SEG = 1500     # relógio da corrida: para com
 LIMITE_HAMMING = 5               # dHash: <= isto = quase igual
 PAUSA_SEG = 1.0                  # educação entre buscas
 CAP_FOTO_BYTES = 2_500_000
+PRAZO_DOWNLOAD_SEG = 45          # prazo de parede por download:
+                                 # o timeout de socket não pega
+                                 # servidor que PINGA bytes (fica
+                                 # sempre abaixo dos 30s por
+                                 # leitura e segura a foto por
+                                 # minutos — provado na 1ª fornada)
 
 # Nome de arquivo com cara de enfeite nunca vira foto candidata
 # (a "dieta da visão" da frota, hunter.py 2026-11-29).
@@ -301,16 +307,38 @@ def extrair_fotos(html, base_url):
     return urls
 
 
-def baixar_foto(url, cap=CAP_FOTO_BYTES):
-    """(bytes, mime) ou (None, motivo) — só image/*, com teto."""
+def _ler_com_prazo(resp, cap, prazo_seg, relogio):
+    """Lê o corpo em blocos com prazo de PAREDE. Devolve
+    (bytes, None) ou (None, motivo). É o que impede o servidor
+    que pinga bytes de segurar o download além do prazo."""
+    t0 = relogio()
+    partes, total = [], 0
+    while total <= cap:
+        if relogio() - t0 > prazo_seg:
+            return None, "tempo_esgotado_download"
+        bloco = resp.read(min(65536, cap + 1 - total))
+        if not bloco:
+            break
+        partes.append(bloco)
+        total += len(bloco)
+    dados = b"".join(partes)
+    if len(dados) > cap:
+        return None, "acima_do_teto_bytes"
+    return dados, None
+
+
+def baixar_foto(url, cap=CAP_FOTO_BYTES, prazo_seg=PRAZO_DOWNLOAD_SEG,
+                relogio=time.monotonic):
+    """(bytes, mime) ou (None, motivo) — só image/*, com teto
+    de bytes e prazo de parede por download."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         mime = r.headers.get_content_type()
-        dados = r.read(cap + 1)
-    if not mime.startswith("image/"):
-        return None, f"nao_imagem: {mime}"
-    if len(dados) > cap:
-        return None, "acima_do_teto_bytes"
+        if not mime.startswith("image/"):
+            return None, f"nao_imagem: {mime}"
+        dados, motivo = _ler_com_prazo(r, cap, prazo_seg, relogio)
+    if dados is None:
+        return None, motivo
     return dados, mime
 
 
