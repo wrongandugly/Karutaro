@@ -281,6 +281,12 @@ def main():
            and qualidade.validar_painel(painel) == [],
            "painel: métricas de genealogia leem o índice com "
            "valor, fonte e data — portão passa")
+        md = qualidade.renderizar_md(painel)
+        ok("## Genealogia dos dados" in md
+           and "URLs-fonte indexadas na genealogia" in md
+           and "Fatos sem ligação na genealogia" in md,
+           "painel: PAINEL.md renderiza a seção Genealogia "
+           "dos dados com as 3 métricas")
         (raiz / "dados" / "genealogia.json").unlink()
         painel2 = qualidade.montar(raiz)
         mets2 = painel2["metricas"]
