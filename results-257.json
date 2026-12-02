@@ -2,18 +2,20 @@
  "kind": "fato",
  "want_number": 257,
  "want_what": "道の駅 おおうち (秋田県由利本荘市)",
- "swept_at": "2026-12-03T05:20:02+09:00",
+ "swept_at": "2026-12-03T07:15:15+09:00",
  "fits": [],
- "fits_total": 0,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "3 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 03/12/2026."
  ],
@@ -21,7 +23,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 0
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -44,8 +46,18 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
- "quota_abort": true,
+ "armadilha": [
+  {
+   "lugar": "おおうち",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "エリア内には、多目的ホールや温泉を備えた「ぽぽろっこ」があります。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -57,7 +69,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "sim",
-     "quote": "温泉入浴料金表 \n               \n               \n                  \n                 入浴券\n大人（中学生以上） \n                 550円"
+     "quote": "温泉大浴場\n入浴券\n大人（中学生以上）\n550円\n小学生（幼児は無料）\n310円"
     },
     {
      "criterion": "car_sleep",
@@ -75,10 +87,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間   　 09：00〜21：00（最終入場 20：00）"
+     "quote": "営業時間 09：00〜21：00（最終入場 20：00）"
     }
    ],
-   "read_at": "2026-12-03T05:20:02+09:00",
+   "read_at": "2026-12-03T07:15:15+09:00",
    "read_pages": [
     "http://www.popolocco.com",
     "https://j9b6o.hp.peraichi.com/popolocco"
@@ -87,15 +99,15 @@
   },
   {
    "layer": "fora_do_assunto",
-   "name": "由利本荘市公式ウェブサイト",
+   "name": "由利本荘市",
    "url": "https://www.city.yurihonjo.lg.jp/shisetsu/1002012/1002040/1006484.html",
    "domain": "www.city.yurihonjo.lg.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "道の駅おおうち周辺には、宿泊や日帰り温泉などが利用できる「総合交流ターミナルぽぽろっこ」や直売所、レストランなどが隣接しております。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -116,21 +128,173 @@
      "quote": "利用時間  休憩所　午前9時から午後9時 \nトイレ　24時間使用可能"
     }
    ],
-   "read_at": "2026-12-03T05:20:02+09:00",
+   "read_at": "2026-12-03T07:15:15+09:00",
    "read_pages": [
     "https://www.city.yurihonjo.lg.jp/shisetsu/1002012/1002040/1006484.html",
     "https://www.city.yurihonjo.lg.jp/1000006/index.html",
     "https://www.city.yurihonjo.lg.jp/shisetsu/index.html"
    ],
    "endereco": "〒018-0711"
+  },
+  {
+   "layer": "oficial",
+   "name": "おおうち",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-03T07:15:15+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18987"
+   ],
+   "endereco": "018-0711 秋田県由利本荘市岩谷町字西越36"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "は～とぽ～と大内",
+   "url": "https://popolocco.com/",
+   "domain": "popolocco.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "入浴券 大人（中学生以上） 600円"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 09：00〜21：00（最終入場 20：00）"
+    }
+   ],
+   "read_at": "2026-12-03T07:15:15+09:00",
+   "read_pages": [
+    "https://popolocco.com/",
+    "https://j9b6o.hp.peraichi.com/popolocco"
+   ],
+   "endereco": "〒018-0711"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅おおうち",
+   "url": "https://akita-fun.jp/spots/461",
+   "domain": "akita-fun.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "日帰り入浴料金　大人550円、小学生310円"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "日帰り入浴9:00～21:00（最終入場20:00）、レストラン:昼食11:15～14:00  喫茶14:00～17:00 夕食17:30～20:00（ラストオーダー19:30）、直売所9:00～16:45"
+    }
+   ],
+   "read_at": "2026-12-03T07:15:15+09:00",
+   "read_pages": [
+    "https://akita-fun.jp/spots/461",
+    "https://akita-fun.jp/access"
+   ],
+   "endereco": "由利本荘市岩谷町字西越36"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "東北「道の駅」連絡会",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/akita/page/2",
+   "domain": "www.michinoeki-tohoku.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-03T07:15:15+09:00",
+   "read_pages": [
+    "https://www.michinoeki-tohoku.com/michinoeki/akita/page/2"
+   ],
+   "endereco": "秋田県にかほ市象潟町字大塩越73-1  MAP"
   }
  ],
- "answered": 0,
+ "answered": 1,
  "verdict": [
-  "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 2 páginas oficiais — 1 respondeu às suas perguntas.",
+  "【道の駅おおうち】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 5,
+ "eye_calls": 8,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

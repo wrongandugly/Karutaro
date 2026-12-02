@@ -3704,5 +3704,212 @@
    "criterio": "dog",
    "url": "http://a-woodyland.jp/"
   }
+ },
+ {
+  "id": "L-971392",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A citação menciona um onsen na área da estação, mas a leitura concluiu que não há onsen no local.",
+  "did": "Interpretou a menção genérica como prova de onsen pertencente à estação.",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\", gerando dúvida.",
+  "lesson": "Confirme que a referência ao onsen está explicitamente vinculada à instalação da estação antes de registrar a presença.",
+  "evidence": {
+   "quote": "エリア内には、多目的ホールや温泉を備えた「ぽぽろっこ」があります。",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "971392c98367",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 257",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  }
+ },
+ {
+  "id": "L-130cb6",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A leitura encontrou a expressão \"温泉施設\" e ainda assim registrou ausência de onsen.",
+  "did": "Considerou a menção como insuficiente para confirmar a presença do onsen na estação.",
+  "result": "Veredito alterado de \"sim\" para \"nao_diz\".",
+  "lesson": "Verifique se a menção ao \"温泉施設\" indica que o onsen faz parte da estação, não apenas uma referência externa.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18993"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "130cb6a2cd63",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 263",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18993"
+  }
+ },
+ {
+  "id": "L-b094aa",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "Para o critério \"closed\", a leitura usou horário de funcionamento como evidência de fechamento.",
+  "did": "Interpretou horários de abertura como indicação de que o local está fechado.",
+  "result": "Mantido veredito \"nao_diz\" apesar de informação de horário disponível.",
+  "lesson": "Para \"closed\", procure declaração explícita de fechamento; horários de funcionamento não confirmam fechamento.",
+  "evidence": {
+   "quote": "24時間使用可能・年中無休　  　9時　～　17時",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b094aa011ccc",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 256",
+   "criterio": "closed",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  }
+ },
+ {
+  "id": "L-71afd0",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "Para o critério \"closed\", a leitura considerou o horário de atendimento como prova de que o local está aberto ou fechado.",
+  "did": "Usou informações de horário como substituto de declaração de fechamento.",
+  "result": "Veredito \"nao_diz\" permaneceu, gerando incerteza.",
+  "lesson": "Exija uma afirmação clara de fechamento; horários de operação não são evidência de status \"closed\".",
+  "evidence": {
+   "quote": "営業時間（定休日） 農産物直売·物販 9:00~18:00(11月~3月は9:00~17:00) レストラン 11:00~14:00 定休日：年末年始",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1007211.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "71afd07d63fe",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 262",
+   "criterio": "closed",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1007211.html"
+  }
+ },
+ {
+  "id": "L-219bc0",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A leitura encontrou detalhes de um onsen (preços, tipos de ingresso) mas ainda registrou \"nao_diz\" para a presença de onsen.",
+  "did": "Não vinculou a descrição ao próprio ponto de parada, tratando-a como informação externa.",
+  "result": "Veredito permaneceu \"nao_diz\" apesar de evidência de onsen.",
+  "lesson": "Assegure que a descrição de onsen esteja associada à estação antes de concluir ausência.",
+  "evidence": {
+   "quote": "温泉大浴場\n入浴券\n大人（中学生以上）\n550円\n小学生（幼児は無料）\n310円",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "219bc0c038df",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 257",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  }
+ },
+ {
+  "id": "L-61692d",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "Para \"closed\", a leitura utilizou horário de funcionamento como indício de status de fechamento.",
+  "did": "Interpretou o horário de abertura como resposta ao critério de fechamento.",
+  "result": "Veredito \"nao_diz\" mantido, gerando dúvida.",
+  "lesson": "Busque declaração explícita de fechamento; horários de funcionamento não respondem ao critério \"closed\".",
+  "evidence": {
+   "quote": "営業時間 09：00〜21：00（最終入場 20：00）",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "61692deb0c30",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 257",
+   "criterio": "closed",
+   "url": "https://www.michi-no-eki.jp/stations/views/18987"
+  }
+ },
+ {
+  "id": "L-a23c15",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A leitura recebeu a frase \"日本最古といわれる温泉\" mas registrou \"nao_diz\" para onsen na estação.",
+  "did": "Não verificou se a menção ao onsen se refere ao estabelecimento da estação ou a uma atração regional.",
+  "result": "Veredito \"nao_diz\" persistiu apesar da citação.",
+  "lesson": "Confirme que a referência ao onsen está vinculada à estação antes de concluir ausência.",
+  "evidence": {
+   "quote": "日本最古といわれる温泉",
+   "url": "https://www.city.odate.lg.jp/city/soshiki/hinaishinkou/p991"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a23c15d1f998",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 259",
+   "criterio": "onsen",
+   "url": "https://www.city.odate.lg.jp/city/soshiki/hinaishinkou/p991"
+  }
+ },
+ {
+  "id": "L-442155",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A leitura recebeu a mesma frase \"日本最古といわれる温泉\" de outra fonte e ainda assim manteve \"nao_diz\".",
+  "did": "Não avaliou se a menção indica onsen dentro da estação.",
+  "result": "Veredito \"nao_diz\" continuou.",
+  "lesson": "Verifique a relação direta entre a menção ao onsen e a instalação da estação antes de registrar \"nao_diz\".",
+  "evidence": {
+   "quote": "日本最古といわれる温泉",
+   "url": "https://www.e-komachi.jp/farm_stand_list/mitinoekihinai/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "44215555b27e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 259",
+   "criterio": "onsen",
+   "url": "https://www.e-komachi.jp/farm_stand_list/mitinoekihinai/"
+  }
+ },
+ {
+  "id": "L-18c04e",
+  "created_run": "46982868754",
+  "created_at": "2026-12-03T07:50:24+09:00",
+  "situation": "A leitura recebeu a frase \"日本最古といわれる温泉\" de um site de avaliações e ainda assim registrou \"nao_diz\" para onsen.",
+  "did": "Não considerou se a citação se refere ao onsen da estação ou a um ponto turístico próximo.",
+  "result": "Veredito \"nao_diz\" permaneceu.",
+  "lesson": "Certifique-se de que a referência ao onsen pertence ao ponto de parada antes de concluir ausência.",
+  "evidence": {
+   "quote": "日本最古といわれる温泉",
+   "url": "https://tabelog.com/akita/A0502/A050201/5000273/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "18c04e47c130",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 259",
+   "criterio": "onsen",
+   "url": "https://tabelog.com/akita/A0502/A050201/5000273/"
+  }
  }
 ]
