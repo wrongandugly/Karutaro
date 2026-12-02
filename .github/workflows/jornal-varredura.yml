@@ -33,6 +33,9 @@ concurrency:
 jobs:
   varredura:
     runs-on: ubuntu-latest
+    # 20 min = o orcamento do qual a varredura deriva MAX_DATAS
+    # (B21): (1200s - 300s de reserva) // 600s por data = 1.
+    # Mudou aqui, refaz a conta em jornal/varredura.py.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -44,8 +47,14 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
           SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
         run: python3 jornal/varredura.py
+      # if: always() (B21): se a varredura falhar no meio (fila
+      # ilegivel, timeout), o que ja foi montado e o estado de
+      # tentativas/quarentena sao gravados mesmo assim — senao a
+      # edicao pronta se perde e e remontada na proxima (gasto
+      # repetido). O salva.py so comita o que existe no disco.
       - name: Grava edicoes e catalogo se mudou
+        if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "jornal: varredura — edicoes e catalogo" jornal/edicoes jornal/catalogo.json
+          python3 salva.py "jornal: varredura — edicoes e catalogo" jornal/edicoes jornal/catalogo.json jornal/estado-varredura.json
