@@ -161,7 +161,11 @@ def _openrouter(modelo, prompt, b64, mime):
 
 
 def _cloudflare(modelo, prompt, b64, mime):
-    conta = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+    # O segredo CLOUDFLARE_ACCOUNT_ID da frota guarda um espaço
+    # no meio do id (provado ao vivo na varredura de 2026-12-02:
+    # a URL nascia inválida). Id de conta é hex — remover TODO
+    # o espaço em branco é seguro e salva a lente.
+    conta = "".join(os.environ["CLOUDFLARE_ACCOUNT_ID"].split())
     data = _post(
         "https://api.cloudflare.com/client/v4/accounts/"
         f"{conta}/ai/v1/chat/completions",
