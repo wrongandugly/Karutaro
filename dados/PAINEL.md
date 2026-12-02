@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T11:56:01+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T11:56:13+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -18,8 +18,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 - **Participação do NÃO DIZ (%):** 45.1 _(fonte: dados/metricas.json, data: 2026-12-02)_
   - conta: fatos_nao_diz = 1345; total_fatos = 2984
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
-- **Linhas em quarentena (nome-lixo):** 163 _(fonte: dados/metricas.json, data: 2026-12-02)_
-  - conta: nomes_distintos = 23; gerador_linhas_ignoradas = 0
+- **Linhas em quarentena (nome-lixo):** 162 _(fonte: dados/metricas.json, data: 2026-12-02)_
+  - conta: nomes_distintos = 22; gerador_linhas_ignoradas = 0
   - nota: Nome de lugar que é erro de página/domínio/token não entra no dataset: fica em quarentena, contado e listado nas métricas (guarda nome_lixo, lição de 2026-12-02).
 - **Vereditos excluídos por falta de citação:** 2 _(fonte: dados/metricas.json, data: 2026-12-02)_
   - conta: duplicadas_removidas = 15
