@@ -137,12 +137,15 @@
   a auditoria do Jarbas pegou o benchmark Japan Ground Truth (braço
   `dados/`) com pergunta sobre **"403 Forbidden"** (gltjp.com, lido em
   2026-12-01). A varredura completa com a guarda achou a família inteira:
-  **152 linhas em quarentena, 21 registros de nomes-lixo (20 nomes
+  **156 linhas em quarentena, 22 registros de nomes-lixo (21 nomes
   distintos)** — domínio no lugar do nome
   ("Wix.com", "tabelog.com", "kawanoakari.com"), o token interno
   **"nao_diz" como nome (80 linhas)**, título de página colado com URL
   ("道の駅おながわ｜…https://www.tohokukanko.jp>attractions>…" e mais
-  12), mensagem de erro do Jalan como nome de hotel
+  12), a página de bot-check do Tabelog como nome
+  ("tabelog.com (página de verificação de segurança)" — pega na
+  leitura de volta, guarda reforçada no mesmo dia), mensagem de erro
+  do Jalan como nome de hotel
   ("ただいまアクセスしにくい状況が発生しております", 2 fichas) e nome
   truncado de 1 caractere ("南", da estação 南ふらの).
 - **Armadilha:** `nome_lixo` (`dados/nomes.py`), determinística, sem
@@ -157,7 +160,9 @@
   excluída, **contada e o nome listado** (`quarentena_nomes_lixo` em
   `metricas.json` e em `benchmark-resumo.json`). O nome certo NÃO se
   inventa: o lugar espera a releitura da fonte e volta com nome limpo.
-  Dataset 3.055 → 2.905 fatos; benchmark 244 → 242 perguntas.
+  Dataset 3.055 → 2.901 fatos; benchmark 244 → 242 perguntas;
+  varredura final das 292 perguntas publicadas (benchmark + amostra):
+  zero nome-lixo.
 - **Fora desta armadilha (outra classe de erro):** nome de
   marca/franquia no lugar do nome do lugar (o olho gravou "Harry
   Potter" e "PAW Patrol" pelos lugares) — não é erro de página, é nome
