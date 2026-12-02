@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-02T14:57:30+09:00",
+ "gerado_em": "2026-12-02T14:58:34+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -280,35 +280,64 @@
   },
   "validade_dentro_pct": {
    "rotulo": "Fatos dentro da validade (%)",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco",
+   "valor": 100.0,
    "fonte_arquivo": "dados/validade.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "fresco": 3002,
+    "vencendo": 0,
+    "vencido": 0,
+    "sem_data_verificacao": 0,
+    "total_fatos": 3002,
+    "janelas_dias": {
+     "preco_datado": 30,
+     "politica_local": 180,
+     "nao_diz": 180,
+     "fato_estacao": 365
+    }
+   },
+   "nota": "Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco."
   },
   "validade_vencidos": {
    "rotulo": "Fatos vencidos — precisam revisitar",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco",
+   "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "vencidos_por_categoria": {
+     "fato_estacao": 0,
+     "nao_diz": 0,
+     "politica_local": 0,
+     "preco_datado": 0
+    }
+   },
+   "nota": "Vencido = precisa revisitar, NUNCA 'errado': o fato continua no dataset, sinalizado; a validade mede o frescor da evidência, não a verdade do fato."
   },
   "validade_fila_revisita": {
    "rotulo": "Fila de revisita",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco",
+   "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "paginas_verificadas": 0,
+    "paginas_alteradas": 0,
+    "paginas_inalteradas": 0,
+    "sem_cache": 0,
+    "falha_busca": 0,
+    "cap_excedido": 0
+   },
+   "nota": "A fila é a saída do robô de validade; ligá-la às prioridades da caça é o passo de ativação (depois do prazo das estações, 2026-12-04). Página alterada só é detectada onde a URL está no cache de portais — o resto é null honesto (sem_cache), nunca chute."
   },
   "validade_fato_mais_antigo": {
    "rotulo": "Verificação mais antiga do banco",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco",
+   "valor": "2026-11-27",
    "fonte_arquivo": "dados/validade.json",
-   "data": null
+   "data": "2026-12-02",
+   "base": {
+    "fato": "FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば",
+    "categoria": "fato_estacao",
+    "idade_dias": 5
+   }
   }
  }
 }

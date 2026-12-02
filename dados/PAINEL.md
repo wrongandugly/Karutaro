@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T14:57:30+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T14:58:34+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -33,10 +33,17 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Validade dos dados
 
-- **Fatos dentro da validade (%):** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
-- **Fatos vencidos — precisam revisitar:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
-- **Fila de revisita:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
-- **Verificação mais antiga do banco:** NÃO DIZ — relatório do robô de validade não encontrado no repo — a varredura de frescor ainda não rodou neste retrato do banco _(fonte: dados/validade.json)_
+- **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-02)_
+  - conta: fresco = 3002; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3002; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365
+  - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
+- **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-02)_
+  - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0
+  - nota: Vencido = precisa revisitar, NUNCA 'errado': o fato continua no dataset, sinalizado; a validade mede o frescor da evidência, não a verdade do fato.
+- **Fila de revisita:** 0 _(fonte: dados/validade.json, data: 2026-12-02)_
+  - conta: paginas_verificadas = 0; paginas_alteradas = 0; paginas_inalteradas = 0; sem_cache = 0; falha_busca = 0; cap_excedido = 0
+  - nota: A fila é a saída do robô de validade; ligá-la às prioridades da caça é o passo de ativação (depois do prazo das estações, 2026-12-04). Página alterada só é detectada onde a URL está no cache de portais — o resto é null honesto (sem_cache), nunca chute.
+- **Verificação mais antiga do banco:** 2026-11-27 _(fonte: dados/validade.json, data: 2026-12-02)_
+  - conta: fato = FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば; categoria = fato_estacao; idade_dias = 5
 
 ## Cobertura de estações
 
