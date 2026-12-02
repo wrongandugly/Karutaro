@@ -66,6 +66,48 @@ ok(not L.validar_licao(licao_base(
            "de la para paginas do mesmo grupo de estacoes."))[0],
    "validador: URL na licao (lugar especifico) rejeita")
 
+# ---------- validador: metodo sobre segurar NAO DIZ passa ----------
+# Correcao de 2026-12-02 (familia C2): a palavra "veredito"
+# matava metodo legitimo — 8 das 10 rejeicoes do laco. Metodo
+# que MANDA SEGURAR o nao_diz e a doutrina, nao contrabando.
+ok(L.validar_licao(licao_base(
+    lesson="Não confunda a menção nominal a uma instalação com "
+           "a confirmação de um serviço; se o preço não estiver "
+           "explícito, mantenha o veredito como 'nao_diz'."))[0],
+   "validador C2: 'mantenha o veredito como nao_diz' passa")
+ok(L.validar_licao(licao_base(
+    lesson="Mecanismo de erro: confusão entre menção de "
+           "categoria e prova de existência. Se o termo for "
+           "apenas um rótulo de seção, o veredito deve ser "
+           "'nao_diz'."))[0],
+   "validador C2: 'o veredito deve ser nao_diz' (condicional) passa")
+ok(L.validar_licao(licao_base(
+    lesson="Verify that the extracted citation contains the "
+           "specific data point (e.g., price) before answering; "
+           "otherwise record \"nao_diz\"."))[0],
+   "validador C2: 'record nao_diz' (EN) passa")
+ok(L.validar_licao(licao_base(
+    lesson="Exija citação direta que mencione o tema; se não "
+           "houver, mantenha \"nao_diz\" e procure a página da "
+           "regra antes de concluir a leitura."))[0],
+   "validador C2: 'mantenha nao_diz' passa")
+# ...mas o contrabando de verdade continua rejeitado:
+ok(not L.validar_licao(licao_base(
+    lesson="Para estações de montanha com neve no site, o "
+           "veredito é sim; aplique a mesma leitura nas "
+           "páginas parecidas que vierem depois."))[0],
+   "validador C2: 'o veredito é sim' (afirmacao) ainda rejeita")
+ok(not L.validar_licao(licao_base(
+    lesson="Quando a tabela de preços aparecer completa, o "
+           "criterio banho = sim e o de crianca = sim tambem, "
+           "sem precisar de outra confirmacao na pagina."))[0],
+   "validador C2: 'criterio = sim' (ditado) ainda rejeita")
+ok(not L.validar_licao(licao_base(
+    lesson="Responda nao sempre que a pagina for de portal "
+           "de turismo regional, mesmo com a regra escrita "
+           "na pagina oficial do lugar perguntado."))[0],
+   "validador C2: 'responda nao' ainda rejeita")
+
 # ---------- julgamento -> segura (nao rejeita no validador) ----------
 julg = licao_base(lesson="Provavelmente a pagina esconde a "
                          "regra; procure com mais calma no rodape "
