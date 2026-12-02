@@ -45,6 +45,11 @@ ORÇAMENTO (configuração declarada — mudar é editar aqui):
     o motivo no relatório;
   - MAX_FOTOS_COLHIDAS fotos baixadas por estação (o dedupe
     corta antes do olho);
+  - TEMPO_MAX_ESTACAO_SEG de relógio por estação e
+    TEMPO_MAX_CORRIDA_SEG por corrida (servidor que pinga
+    foto não trava a fila; a corrida para COM relatório e o
+    resto da fila fica pra próxima — provado necessário na
+    1ª fornada, 2026-12-02, com estações de 40+ minutos);
   - pausa de educação entre buscas (PAUSA_SEG).
 
 Determinístico fora a chamada de olho; fetch comum (urllib /
@@ -77,6 +82,11 @@ MAX_ESTACOES = 30                # estações novas por corrida
 TETO_OLHO_POR_ESTACAO = 6        # chamadas de olho por estação
 TETO_OLHO_GLOBAL = 180           # chamadas de olho por corrida
 MAX_FOTOS_COLHIDAS = 16          # downloads por estação
+TEMPO_MAX_ESTACAO_SEG = 240      # relógio por estação (servidor
+                                 # que pinga foto não trava a fila)
+TEMPO_MAX_CORRIDA_SEG = 1500     # relógio da corrida: para com
+                                 # relatório gravável, nunca no
+                                 # meio sem gravar nada
 LIMITE_HAMMING = 5               # dHash: <= isto = quase igual
 PAUSA_SEG = 1.0                  # educação entre buscas
 CAP_FOTO_BYTES = 2_500_000
@@ -419,7 +429,7 @@ class Orcamento:
 def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
            ja_processadas=(), max_estacoes=MAX_ESTACOES,
            orcamento=None, dormir=time.sleep, pausa=PAUSA_SEG,
-           hoje=None):
+           hoje=None, relogio=time.monotonic):
     """Uma corrida da varredura (injetável — testes sem rede).
     Devolve (relatorio_da_corrida, novas_evidencias,
     novas_processadas)."""
@@ -459,13 +469,20 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
         "motivo_parada": None,
     }
     evidencias, processadas = [], []
+    t_corrida = relogio()
 
     for est in recorte:
+        if relogio() - t_corrida > TEMPO_MAX_CORRIDA_SEG:
+            # Para COM relatório: as estações que faltam ficam
+            # pra próxima corrida (a fila é incremental).
+            rel["motivo_parada"] = "tempo_maximo_da_corrida"
+            break
         if orcamento.gasto_global >= orcamento.global_:
             rel["motivo_parada"] = "teto_global_de_olho"
             break
         orcamento.nova_estacao()
         rel["estacoes_tentadas"] += 1
+        t_estacao = relogio()
         desfecho = {"estacao_id": est["id"], "data": hoje}
         try:
             if pausa:
@@ -480,6 +497,9 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
             :MAX_FOTOS_COLHIDAS]
         baixadas = []
         for url_foto in candidatas:
+            if relogio() - t_estacao > TEMPO_MAX_ESTACAO_SEG:
+                desfecho["resultado"] = "tempo_esgotado_na_estacao"
+                break
             try:
                 if pausa:
                     dormir(pausa)
@@ -501,6 +521,9 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
             rel["estacoes_com_fotos"] += 1
         desfecho["fotos_unicas"] = len(unicas)
         for foto in unicas:
+            if relogio() - t_estacao > TEMPO_MAX_ESTACAO_SEG:
+                desfecho["resultado"] = "tempo_esgotado_na_estacao"
+                break
             if not orcamento.pode():
                 if orcamento.motivo_parada == "teto_global_de_olho":
                     rel["motivo_parada"] = "teto_global_de_olho"
@@ -594,6 +617,8 @@ def main():
             "teto_olho_por_estacao": TETO_OLHO_POR_ESTACAO,
             "teto_olho_global": TETO_OLHO_GLOBAL,
             "max_fotos_colhidas": MAX_FOTOS_COLHIDAS,
+            "tempo_max_estacao_seg": TEMPO_MAX_ESTACAO_SEG,
+            "tempo_max_corrida_seg": TEMPO_MAX_CORRIDA_SEG,
             "limite_hamming_dhash": LIMITE_HAMMING},
         "corrida": rel,
         "acumulado": {
