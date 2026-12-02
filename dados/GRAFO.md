@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-02T18:52:47+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-02T18:53:03+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -11,27 +11,27 @@ Gerado em 2026-12-02T18:52:47+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 ## Maiores centros — fontes (fatos extraídos)
 
 - 17 fatos — https://www.jalan.net/ranking/onsen/SML_160605.html
-- 7 fatos — https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%A0%E3%81%84%E3%81%A8%E3%81%86
-- 7 fatos — https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/11_nishine.html
-- 7 fatos — https://www.kusatsu-onsen.ne.jp/kankou/1680.php
-- 7 fatos — https://www.m-kankou.jp/view_spot/250156.html/
-- 7 fatos — https://nakadomari-ctea.jp/archives/shopping/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%93%E3%81%A9%E3%81%BE%E3%82%8A%E3%80%8C%E3%83%9D%E3%83%B3%E3%83%88%E3%83%9E%E3%83%AA%E3%80%8D
+- 7 fatos — https://life.ja-group.jp/farm/market/detail?id=1698
+- 7 fatos — http://miwa.s55.biz/
+- 7 fatos — https://aomori-tourism.com/spot/detail_475.html
+- 7 fatos — http://kazenooka.tonofurusato.jp/
+- 7 fatos — https://sanriku-travel.jp/archive/contents-2151
 - 7 fatos — https://my-michi.com/2025/07/35769824/special-michiko53-6/
-- 7 fatos — https://www.city.kuji.lg.jp/soshiki/shokokanko/1/1/5/1528.html
-- 7 fatos — https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811
-- 7 fatos — https://hirakawa-gurume.com/hirakawa-onsen/okariyagoten
+- 7 fatos — https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%8F%E3%82%8D%E3%81%BB%E3%81%AD%E3%83%BB%E3%82%84%E3%81%BE%E3%81%B3%E3%81%93
+- 7 fatos — https://www.kuriharacity.jp/w018/020/010/060/140/40811.html
+- 7 fatos — https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9
 
 ## Maiores centros — lugares (fatos sobre)
 
 - 96 fatos — 道の駅よしおか温泉 (facts.json::道の駅よしおか温泉)
 - 24 fatos — 道後温泉 (facts.json::道後温泉)
 - 12 fatos — 宮城県庁 (facts.json::宮城県庁)
-- 8 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
+- 8 fatos — アキタファン (facts.json::アキタファン)
 - 8 fatos — 道の駅村田 (facts.json::道の駅村田)
 - 8 fatos — 東北「道の駅」連絡会 (facts.json::東北「道の駅」連絡会)
+- 8 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
+- 8 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 - 8 fatos — 白沢 (facts.json::白沢)
-- 8 fatos — アキタファン (facts.json::アキタファン)
-- 8 fatos — 道の駅 平泉 (facts.json::道の駅 平泉)
 - 8 fatos — 道の駅 六合 (facts.json::道の駅 六合)
 
 ## Cobertura e limites declarados

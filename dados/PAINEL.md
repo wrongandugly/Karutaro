@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-02T18:52:46+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-02T18:53:03+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -79,6 +79,12 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 - **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-02)_
   - conta: fatos_no_grafo = 3084; fatos_dataset_linhas = 3084; nao_resolvidos = 48
   - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
+
+## AGAINDEX Control Tower
+
+- **Famílias com corrida recente (Control Tower):** NÃO DIZ — torre não encontrada no repo — a Control Tower ainda não rodou neste retrato do banco _(fonte: dados/torre.json)_
+- **Saídas órfãs — produzido, nenhum robô consome (Control Tower):** NÃO DIZ — torre não encontrada no repo — a Control Tower ainda não rodou neste retrato do banco _(fonte: dados/torre.json)_
+- **Pendência mais velha da pilha de difíceis (dias):** NÃO DIZ — torre não encontrada no repo — a Control Tower ainda não rodou neste retrato do banco _(fonte: dados/torre.json)_
 
 ## Cobertura de estações
 
