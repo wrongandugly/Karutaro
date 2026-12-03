@@ -1,6 +1,6 @@
 # Vigia de código — ronda de saúde do código da frota
 
-Gerado em 2026-12-03 23:36 JST · commit `91252ca7dd` · determinístico, zero LLM/olho.
+Gerado em 2026-12-03 23:57 JST · commit `dd9743c5f5` · determinístico, zero LLM/olho.
 
 ## Placar da frota
 
@@ -17,48 +17,48 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🔴 analise
 
 - Import-test: 18/18 módulos
-- Suíte `analise/teste_motor.py`: ✅ (0.05s)
-- Suíte `analise/teste_reparos.py`: 🔴 (0.1s)
+- Suíte `analise/teste_motor.py`: ✅ (0.06s)
+- Suíte `analise/teste_reparos.py`: 🔴 (0.11s)
   - prova: Traceback (most recent call last): |     assert cond, f"FALHOU: {nome}" | AssertionError: FALHOU: B22 regressao Yorozuya custo 2.0
 
 ### 🟢 arrumador
 
 - Import-test: 2/2 módulos
-- Suíte `arrumador/teste_arrumador.py`: ✅ (0.1s)
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.13s)
 
 ### 🟢 avaliacao
 
 - Import-test: 6/6 módulos
-- Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.06s)
-- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.07s)
+- Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.07s)
+- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.08s)
 
 ### 🟢 codigo
 
 - Import-test: 2/2 módulos
-- Suíte `codigo/teste_vigia.py`: ✅ (0.15s)
+- Suíte `codigo/teste_vigia.py`: ✅ (0.17s)
 
 ### 🟢 dados
 
 - Import-test: 15/15 módulos
-- Suíte `dados/teste_dados.py`: ✅ (0.05s)
-- Suíte `dados/teste_genealogia.py`: ✅ (0.06s)
-- Suíte `dados/teste_grafo.py`: ✅ (0.07s)
+- Suíte `dados/teste_dados.py`: ✅ (0.06s)
+- Suíte `dados/teste_genealogia.py`: ✅ (0.07s)
+- Suíte `dados/teste_grafo.py`: ✅ (0.08s)
 - Suíte `dados/teste_guarda_mencao.py`: ✅ (0.03s)
 - Suíte `dados/teste_memoria.py`: ✅ (0.07s)
-- Suíte `dados/teste_qualidade.py`: ✅ (0.04s)
-- Suíte `dados/teste_torre.py`: ✅ (0.07s)
-- Suíte `dados/teste_treino.py`: ✅ (0.06s)
-- Suíte `dados/teste_validade.py`: ✅ (0.05s)
+- Suíte `dados/teste_qualidade.py`: ✅ (0.05s)
+- Suíte `dados/teste_torre.py`: ✅ (0.08s)
+- Suíte `dados/teste_treino.py`: ✅ (0.07s)
+- Suíte `dados/teste_validade.py`: ✅ (0.06s)
 
 ### 🟢 faxina
 
 - Import-test: 2/2 módulos
-- Suíte `faxina/teste_faxina.py`: ✅ (0.09s)
+- Suíte `faxina/teste_faxina.py`: ✅ (0.07s)
 
 ### 🟡 jornal
 
 - Import-test: 2/2 módulos
-- Suíte `jornal/teste_jornal.py`: ✅ (0.36s)
+- Suíte `jornal/teste_jornal.py`: ✅ (0.28s)
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:234` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:287` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:185` — read_text() de texto sem encoding declarado
@@ -69,8 +69,8 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 leitor
 
 - Import-test: 7/7 módulos
-- Suíte `leitor/teste_leitor.py`: ✅ (0.07s)
-- Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.06s)
+- Suíte `leitor/teste_leitor.py`: ✅ (0.08s)
+- Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.07s)
 
 ### 🟡 mercari-probe
 
@@ -81,45 +81,45 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 papel
 
 - Import-test: 2/2 módulos
-- Suíte `papel/teste_papel.py`: ✅ (1.1s)
+- Suíte `papel/teste_papel.py`: ✅ (1.06s)
 
 ### 🟢 procedimentos
 
 - Import-test: 7/7 módulos
-- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.49s)
-- Suíte `procedimentos/teste_sondas.py`: ✅ (0.27s)
-- Suíte `procedimentos/teste_toquio.py`: ✅ (0.08s)
+- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.61s)
+- Suíte `procedimentos/teste_sondas.py`: ✅ (0.33s)
+- Suíte `procedimentos/teste_toquio.py`: ✅ (0.09s)
 
 ### 🟢 raiz
 
 - Import-test: 26/26 módulos
-- Suíte `test_armadilhas.py`: ✅ (3.88s)
-- Suíte `test_dificeis.py`: ✅ (0.14s)
-- Suíte `test_licoes.py`: ✅ (0.06s)
+- Suíte `test_armadilhas.py`: ✅ (3.94s)
+- Suíte `test_dificeis.py`: ✅ (0.17s)
+- Suíte `test_licoes.py`: ✅ (0.07s)
 - Suíte `test_montagem.py`: ✅ (0.04s)
-- Suíte `test_pacote_b.py`: ✅ (4.02s)
-- Suíte `test_vigia_reparos.py`: ✅ (2.62s)
-- Suíte `teste_coletores.py`: ✅ (0.14s)
-- Suíte `teste_leitura_texto.py`: ✅ (0.06s)
-- Suíte `teste_molde.py`: ✅ (27.1s)
-- Suíte `teste_parser.py`: ✅ (27.18s)
-- Suíte `teste_salva.py`: ✅ (0.35s)
+- Suíte `test_pacote_b.py`: ✅ (4.13s)
+- Suíte `test_vigia_reparos.py`: ✅ (2.66s)
+- Suíte `teste_coletores.py`: ✅ (0.16s)
+- Suíte `teste_leitura_texto.py`: ✅ (0.07s)
+- Suíte `teste_molde.py`: ✅ (31.16s)
+- Suíte `teste_parser.py`: ✅ (26.66s)
+- Suíte `teste_salva.py`: ✅ (0.25s)
 - Script de entrada (fora do portão de importação, por desenho): `intake.py`
 
 ### 🟢 revisor
 
 - Import-test: 2/2 módulos
-- Suíte `revisor/teste_revisor.py`: ✅ (0.08s)
+- Suíte `revisor/teste_revisor.py`: ✅ (0.09s)
 
 ### 🟢 seguranca
 
 - Import-test: 1/1 módulos
-- Suíte `seguranca/teste_zelador.py`: ✅ (0.05s)
+- Suíte `seguranca/teste_zelador.py`: ✅ (0.06s)
 
 ### 🟢 visao
 
 - Import-test: 3/3 módulos
-- Suíte `visao/teste_visao.py`: ✅ (0.14s)
+- Suíte `visao/teste_visao.py`: ✅ (0.16s)
 
 ---
 Método: os quatro portões do vigia — YAML com parser de verdade,
