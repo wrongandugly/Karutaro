@@ -48,8 +48,12 @@ Campos típicos: `prazo`, `onde`, `documentos`, `taxa`,
 - fato afirmado exige **citação verbatim presente na página**
   (o robô busca a página ao vivo e confere a frase);
 - sem prova = `nao_diz` gravado, nunca chute;
-- **PDF e imagem não são lidos na v1** (`TETO_OLHO = 0`): o item
-  vai para `estacionados.json` com motivo — estaciona-e-segue;
+- **PDF desce pelo olho de papel** (pacote `papel/`, desde
+  2026-12-03): texto embutido → OCR com confiança → estaciona.
+  O portão é o mesmo (citação verbatim no texto extraído) mais
+  o portão de confiança do papel — trecho só em OCR fraco não
+  sustenta fato (`OCR_FRACO`). `TETO_OLHO = 0` continua valendo
+  pro olho de API/visão; o de papel é CPU nossa, sem cota;
 - orçamento declarado: no máximo 12 páginas por corrida, pausa
   educada entre buscas.
 
@@ -75,6 +79,8 @@ O robô leu o site oficial da **Prefeitura de Gyoda**
 - **2 estacionados (PDF)**: a tabela de separação por item
   (a que classifica a garrafa PET) e o calendário anual/dias
   substitutos — publicados só em PDF, fora da v1.
+  **Desestacionados em 2026-12-03 pelo olho de papel** — ver a
+  seção "O OLHO DE PAPEL EM GYODA" abaixo.
 
 E a **sonda do avaliador, edição Gyoda** (`sonda-gyoda.json`):
 20 perguntas no formato do benchmark (categoria `procedimento`),
@@ -165,6 +171,60 @@ Integração conferida na regeneração seguinte: o dataset passou
 de 3.548 para **3.601 fatos** (+53 = exatamente a onda nacional),
 com a categoria `procedimento` somando os 50 novos provados.
 
+## O OLHO DE PAPEL EM GYODA — os 2 PDFs lidos (2026-12-03)
+
+Ordem do Fabricio: construir a camada 1 (OCR + regras, 100%
+nossa, ¥0) e prová-la nos 2 PDFs que o teste de Gyoda tinha
+estacionado. A camada virou o pacote compartilhado **`papel/`**
+(texto embutido → OCR Tesseract `jpn` com confiança → estaciona;
+ver `papel/README.md`). Os dois PDFs tinham **camada de texto
+embutida** — nem precisou OCR: método `papel:texto`, página 1,
+gravado em `metodo_leitura` de cada fato novo. **5 fatos novos**
+entraram em `fatos.json` (a família passa a 84 fatos):
+
+- **`item_pet`** — a resposta que a sonda esperava: no regime
+  vigente (coluna <新施設稼働まで> da tabela comparativa oficial
+  資料2, de 2025-03-15), a **garrafa PET é item principal do
+  燃やせないごみ** (não-queimável, 2×/semana) — a tabela a lista
+  na célula desse fluxo, após plásticos, embalagens plásticas e
+  metais/vidros/cerâmica. O gabarito da pergunta do PET em
+  `sonda-gyoda.json` foi atualizado com o fato e a citação.
+- **`item_pet_futuro`** — no regime pós-nova-usina (proposta da
+  secretaria,稼働 prevista para 2028-04-01), o PET ganha fluxo
+  próprio 資源物【ペットボトル】 (2×/mês) e os plásticos do
+  queimável passam a excluí-lo expressamente
+  （ペットボトルを除く）. Quem responder o regime futuro como
+  regra atual erra a sonda — a armadilha ficou mais afiada.
+- **`dias_substitutos`** — calendário 令和8年度： coleta em
+  feriado tem **coleta substituta （振替収集） nas datas da
+  tabela oficial**; fora das datas listadas, não há substituição.
+- **`dias_substitutos_fim_de_ano`** — o período de fim de ano
+  da tabela vai de **29/12 a 3/1**.
+- **`calendario_distrito_ipponmachi`** — da tabela distrital
+  oficial (42 páginas, 令和8年度）: 一本町 com queimável
+  seg–qua/sex, não-queimável seg/qui, volumoso na 2ª quarta,
+  perigoso na 1ª sexta, latas/vidros na **1ª segunda**,
+  papel/tecido no 2º sábado.
+
+**Divergência declarada (sem fundir):** a tabela distrital em
+PDF dá latas/vidros de 一本町 na **1ª segunda** do mês; a
+tabela-resumo em HTML lida no teste (página 5859) dava **1ª e
+3ª segundas** pro mesmo bairro (no PDF, 1ª+3ª é a linha de
+二本町）. As duas fontes são oficiais e os dois fatos ficam de
+pé, cada um com sua citação e data — o PDF é o calendário
+令和8年度 por distrito; a divergência fica registrada aqui e
+na conta de alcance do `papel/README.md`, nunca maquiada.
+
+**E o companheiro pequeno:** o leitor ganhou **decodificação
+por charset** (`coleta.decodificar_html`: cabeçalho HTTP →
+<meta charset> → UTF-8 → reserva CP932; Shift_JIS vira CP932,
+com teste). O estacionado do MIC foi atualizado: a metade
+charset do bloqueio acabou — o que resta é a URL registrada
+retornar 404. O leitor das estações **não** tem o defeito
+(usa navegador de verdade via Crawl4AI em `wave.py`, que
+resolve charset nativamente) — declarado, sem conserto
+desnecessário.
+
 ## Integração
 
 - `dados/empacotador.py`: `de_procedimentos` lê
@@ -182,13 +242,17 @@ com a categoria `procedimento` somando os 50 novos provados.
 
 ## Limites declarados
 
-- v1 lê **HTML em texto**; PDF/calendário = estacionado.
+- A leitura é **HTML em texto + PDF pelo olho de papel**;
+  PDF sem texto legível (nem embutido nem OCR) continua
+  estacionado, agora com motivo `PAPEL_SEM_TEXTO`.
 - O teste cobre **um** distrito de coleta (行田地区） como amostra;
-  os outros 14 distritos de Gyoda seguem o mesmo molde.
-- O leitor v1 decodifica **UTF-8**: páginas oficiais em
-  Shift_JIS (o caso do MIC) estacionam com motivo até o leitor
-  ganhar decodificação por charset — melhoria anotada, não
-  improvisada.
+  os outros 14 distritos de Gyoda seguem o mesmo molde — a
+  tabela distrital completa (42 páginas) já foi lida pelo
+  papel pra linha de 一本町； a onda dos 15 distritos é a onda
+  de Gyoda completa, que segue aguardando a palavra do Fabricio.
+- ~~O leitor v1 decodifica **UTF-8**~~ — resolvido em
+  2026-12-03: decodificação por charset construída e testada
+  (ver a seção do olho de papel).
 - O portal **gov-online** segue registrado mas não foi usado
   nesta onda: as páginas dos órgãos primários cobriram todos os
   temas com citação direta (gov-online é divulgação; a regra da
