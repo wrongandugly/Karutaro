@@ -79,6 +79,15 @@ def render(rels):
                 linhas.append(f"- `{n['modelo']}` — {n['motivo']}")
         else:
             linhas.append("- (todos os provedores rodaram)")
+    ab_rel = (Path(__file__).resolve().parent / "ab"
+              / "RELATORIO.md")
+    if ab_rel.exists():
+        linhas += ["",
+                   "## Experimento A/B — contexto Places × Againdex",
+                   "",
+                   "- Placares e veredito em "
+                   "`avaliacao/ab/RELATORIO.md` (condição "
+                   "falseável nº 2 do estudo de mercado)."]
     linhas.append("")
     return "\n".join(linhas)
 
@@ -101,3 +110,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
