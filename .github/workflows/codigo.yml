@@ -1,0 +1,76 @@
+name: Vigia de código — portão central e ronda de saúde do código
+
+# Família codigo/: o VIGIA DE CÓDIGO é o portão central + a ronda
+# de saúde do código da frota inteira. Determinístico, zero
+# LLM/olho. A cada corrida ele:
+#   1. valida o YAML de TODOS os workflows com yaml.safe_load
+#      (incidente 2026-11-24: um ": " num escalar invalidou um
+#      workflow inteiro e as corridas falharam com ZERO jobs);
+#   2. faz import-test de TODOS os módulos Python das famílias
+#      (importar, não só compilar — o NameError invisível);
+#   3. roda as suítes de teste de TODAS as famílias e publica o
+#      placar por família em codigo/RELATORIO.md;
+#   4. vigia o padrão do incidente salva.py (texto lido/escrito
+#      sem encoding declarado).
+# Ele NUNCA conserta código alheio e NUNCA apaga nada: aponta o
+# vermelho com a prova. Só escreve codigo/RELATORIO.md e
+# codigo/resultado.json — que não são .py nem workflow, logo a
+# gravação dele não redispara o portão (sem laço).
+#
+# Gatilhos: push em qualquer **.py ou em .github/workflows/**
+# (código novo entra, o portão roda) + ronda diária às 05:00 JST
+# (cron em UTC) + manual.
+
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.py'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: codigo
+  cancel-in-progress: false
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ferramentas das suítes alheias (olho de papel + portões)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
+          pip install pyyaml pillow
+      - name: Import-test do vigia
+        run: python3 -c "import codigo.vigia; print('import OK')"
+      - name: Testes do vigia (quem vigia o vigia)
+        run: python3 -m codigo.teste_vigia
+      - name: A ronda do vigia de código
+        run: python3 -m codigo.vigia
+      - name: Grava o placar se mudou
+        run: |
+          git config user.name "codigo-bot"
+          git config user.email "codigo@againdex"
+          git add codigo/RELATORIO.md codigo/resultado.json
+          if git diff --cached --quiet; then
+            echo "placar sem mudança"
+            exit 0
+          fi
+          git commit -m "codigo: placar da ronda do vigia"
+          for tentativa in 1 2; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
