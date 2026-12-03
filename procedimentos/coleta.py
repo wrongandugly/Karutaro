@@ -410,12 +410,19 @@ def rodar(base, nomes=None, buscar_fn=buscar):
                     _sem_duplicados(uniao_est + estacionados))
         else:
             nacionais = _ler_lista(base / "fatos-nacionais.json")
+            # a onda de Tóquio (coleta_toquio.py) tem arquivo
+            # próprio e a união a preserva: regenerar Gyoda
+            # nunca apaga fato de Tóquio já lido
+            toquio = _ler_lista(base / "fatos-toquio.json")
             _gravar(base / "fatos.json",
-                    _sem_duplicados(fatos + nacionais))
+                    _sem_duplicados(fatos + nacionais + toquio))
             est_nac = _ler_lista(
                 base / "estacionados-nacionais.json")
+            est_toquio = _ler_lista(
+                base / "estacionados-toquio.json")
             _gravar(base / "estacionados.json",
-                    _sem_duplicados(estacionados + est_nac))
+                    _sem_duplicados(
+                        estacionados + est_nac + est_toquio))
         resultados.append((plano_nome, stats, estacionados))
     return resultados
 
