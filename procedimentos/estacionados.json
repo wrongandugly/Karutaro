@@ -1,24 +1,10 @@
 [
  {
-  "item": "categorias_detalhe",
-  "procedimento": "ごみの分別 (tabela por item)",
-  "url": "https://www.city.gyoda.lg.jp/material/files/group/18/bunnbetsu.pdf",
-  "motivo": "PDF",
-  "detalhe": "a tabela oficial de separação por item (a que diz, por exemplo, em que fluxo vai a garrafa PET) é publicada como PDF (分別表); a v1 do leitor não lê PDF (TETO_OLHO = 0) — estacionado para a fila da família, nunca chutado"
- },
- {
-  "item": "dias_substitutos",
-  "procedimento": "ごみ収集カレンダー",
-  "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/10845.html",
-  "motivo": "PDF",
-  "detalhe": "as tabelas de dias substitutos (振替収集日) e o calendário anual por distrito são publicados em PDF e no folheto distribuído às casas (declaração da própria página 10845); a v1 não lê PDF — estacionado"
- },
- {
   "item": "prazo_legal",
   "procedimento": "転入届・転居届（quadro legal — MIC)",
   "url": "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/jidoka/",
   "motivo": "FONTE_INACESSIVEL",
-  "detalhe": "a base registrada do MIC retorna 404 e as páginas do ministério são publicadas em Shift_JIS, que o leitor v1 (decodifica UTF-8) não lê; o quadro nacional dos prazos foi provado nesta onda via Agência Digital (FAQ oficial do serviço) e ISA — a leitura direta do MIC espera o leitor ganhar decodificação por charset"
+  "detalhe": "a base registrada do MIC retorna 404 (o bloqueio que resta é a URL); as páginas do ministério são publicadas em Shift_JIS — essa metade do bloqueio foi resolvida em 2026-12-03: o leitor ganhou decodificação por charset (procedimentos.coleta.decodificar_html, com teste); o quadro nacional dos prazos foi provado via Agência Digital (FAQ oficial do serviço) e ISA — a leitura direta do MIC espera uma URL viva do ministério entrar no registro de fontes"
  },
  {
   "item": "prazo",
