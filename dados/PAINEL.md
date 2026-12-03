@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-03T22:13:35+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-03T22:17:00+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -34,7 +34,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Validade dos dados
 
 - **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-03)_
-  - conta: fresco = 3667; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3667; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
+  - conta: fresco = 3994; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3994; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
   - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
 - **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-03)_
   - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0; procedimento: 0
@@ -47,11 +47,11 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Genealogia dos dados
 
-- **Fatos com cadeia de procedência completa (%):** 97.7 _(fonte: dados/genealogia.json, data: 2026-12-03)_
-  - conta: fatos_com_cadeia = 3583; total_fatos = 3667; fatos_sem_ligacao = 84
+- **Fatos com cadeia de procedência completa (%):** 97.9 _(fonte: dados/genealogia.json, data: 2026-12-03)_
+  - conta: fatos_com_cadeia = 3910; total_fatos = 3994; fatos_sem_ligacao = 84
   - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
-- **URLs-fonte indexadas na genealogia:** 890 _(fonte: dados/genealogia.json, data: 2026-12-03)_
-  - conta: fichas_indexadas = 969; fichas_lidas_sem_fato_no_dataset = 11; perguntas_benchmark_ligadas = 251; perguntas_amostra_ligadas = 50
+- **URLs-fonte indexadas na genealogia:** 958 _(fonte: dados/genealogia.json, data: 2026-12-03)_
+  - conta: fichas_indexadas = 1033; fichas_lidas_sem_fato_no_dataset = 17; perguntas_benchmark_ligadas = 262; perguntas_amostra_ligadas = 50
   - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
 - **Fatos sem ligação na genealogia:** 84 _(fonte: dados/genealogia.json, data: 2026-12-03)_
   - conta: por_motivo = url_sem_ficha: 84
@@ -59,37 +59,37 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Memória histórica
 
-- **Retratos datados da memória:** 8 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
-  - conta: corridas_sem_mudanca = 8; fatos_no_ultimo_retrato = 3460
+- **Retratos datados da memória:** 9 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
+  - conta: corridas_sem_mudanca = 8; fatos_no_ultimo_retrato = 3687
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
-- **Eventos de mudança registrados:** 19 _(fonte: dados/memoria/eventos.json, data: 2026-12-03)_
+- **Eventos de mudança registrados:** 23 _(fonte: dados/memoria/eventos.json, data: 2026-12-03)_
   - conta: fontes = changes.json: lida; dados/validade.json: lida; (log de REVISAO): ausente
   - nota: Evento só nasce de fonte gravada: flip de veredito do vigia (changes.json, com antes→depois) e página detectada alterada pelo robô de validade. Fonte ausente (hoje: o log de REVISAO, que não existe em arquivo) entra declarada — nunca inventada.
 
 ## AGAINDEX Knowledge Graph
 
-- **Nós no AGAINDEX Knowledge Graph:** 6768 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: por_tipo = dataset: 3; evento: 19; fato: 3667; ficha: 969; fonte: 890; lugar: 969; pergunta: 251
+- **Nós no AGAINDEX Knowledge Graph:** 7303 _(fonte: dados/grafo.json, data: 2026-12-03)_
+  - conta: por_tipo = dataset: 3; evento: 20; fato: 3994; ficha: 1033; fonte: 958; lugar: 1033; pergunta: 262
   - nota: Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.
-- **Arestas no AGAINDEX Knowledge Graph:** 14015 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: por_tipo = avaliado_por: 251; extraido_de: 3254; incluido_em: 3968; mudou_em: 70; sobre: 3236; usado_em: 3236
+- **Arestas no AGAINDEX Knowledge Graph:** 15397 _(fonte: dados/grafo.json, data: 2026-12-03)_
+  - conta: por_tipo = avaliado_por: 262; extraido_de: 3581; incluido_em: 4306; mudou_em: 74; sobre: 3587; usado_em: 3587
   - nota: Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.
 - **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: fatos_no_grafo = 3667; fatos_dataset_linhas = 3667; nao_resolvidos = 140
+  - conta: fatos_no_grafo = 3994; fatos_dataset_linhas = 3994; nao_resolvidos = 155
   - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
 
 ## AGAINDEX Control Tower
 
-- **Famílias com corrida recente (Control Tower):** 12 _(fonte: dados/torre.json, data: 2026-12-03)_
-  - conta: observadas = 12; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
+- **Famílias com corrida recente (Control Tower):** 14 _(fonte: dados/torre.json, data: 2026-12-03)_
+  - conta: observadas = 14; mudas = 0; em_falha = 1; limiar_silencio_horas = 168
   - nota: Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito.
 - **Saídas órfãs — produzido, nenhum robô consome (Control Tower):** 1 _(fonte: dados/torre.json, data: 2026-12-03)_
   - conta: arquivos = ['dados/relatorio-impacto.json']
   - nota: Saídas INTERMEDIÁRIAS do braço de dados que nenhum robô lê (mapa de fluxo da torre, cruzado com a genealogia). Produtos terminais (dataset, amostra, o próprio painel) e janelas humanas (.md) têm o consumidor fora da frota por desenho — não contam como órfãos.
-- **Pendência mais velha da pilha de difíceis (dias):** 0.7 _(fonte: dados/torre.json, data: 2026-12-03)_
-  - conta: nome = 道の駅 とみうら (千葉県南房総市); desde = 2026-12-02T20:59:26+09:00; total = 4; acima_do_limiar = 0; limiar_dias = 7
+- **Pendência mais velha da pilha de difíceis (dias):** 1.0 _(fonte: dados/torre.json, data: 2026-12-03)_
+  - conta: nome = 道の駅 三芳村 (千葉県南房総市); desde = 2026-12-02T21:02:07+09:00; total = 3; acima_do_limiar = 0; limiar_dias = 7
   - nota: Idade da estação estacionada há mais tempo na pilha (por 'primeira_vez' do dificeis.json, lido pela torre). A pilha é trabalho adiado de propósito (refazer de domingo) — a métrica mede o adiamento, não acusa abandono.
 
 ## Cobertura de estações

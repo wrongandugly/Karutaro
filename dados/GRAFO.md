@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-03T22:13:36+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-03T22:17:00+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -12,27 +12,27 @@ Gerado em 2026-12-03T22:13:36+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 
 - 17 fatos — https://www.jalan.net/ranking/onsen/SML_160605.html
 - 9 fatos — https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai
-- 7 fatos — https://michi-takanosu.sakura.ne.jp/
-- 7 fatos — https://agakanren.com/tourism/341/
-- 7 fatos — https://www.kohalab.com/ogo-gf-bokujo/about/
-- 7 fatos — https://rokunohe.pensions-yoyaku.com/
-- 7 fatos — https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811
-- 7 fatos — http://akita-misato.com/gantaro/
-- 7 fatos — https://aomori-tourism.com/spot/detail_337.html
-- 7 fatos — https://tabelog.com/akita/A0503/A050301/5004415/
+- 7 fatos — https://www.morioka-hachimantai.jp/spot/1281/
+- 7 fatos — https://touwanosato.net/
+- 7 fatos — https://www.m-kankou.jp/view_spot/250156.html/
+- 7 fatos — https://nakadomari-ctea.jp/archives/shopping/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%93%E3%81%A9%E3%81%BE%E3%82%8A%E3%80%8C%E3%83%9D%E3%83%B3%E3%83%88%E3%83%9E%E3%83%AA%E3%80%8D
+- 7 fatos — https://sanriku-travel.jp/archive/contents-2151
+- 7 fatos — https://www.walkerplus.com/spot/ar0202s79760/
+- 7 fatos — https://daisenkankou.com/near/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%81%8B%E3%81%9B%E3%82%93%E3%80%8C%E3%83%89%E3%83%B3%E3%83%91%E3%83%B3%E7%AF%80%E3%81%AE%E9%87%8C%E3%80%8D
+- 7 fatos — https://iwatetabi.jp/spots/69106/
 
 ## Maiores centros — lugares (fatos sobre)
 
 - 184 fatos — 道の駅よしおか温泉 (facts.json::道の駅よしおか温泉)
 - 28 fatos — 道後温泉 (facts.json::道後温泉)
 - 20 fatos — 道の駅おが (facts.json::道の駅おが)
-- 12 fatos — アキタファン (facts.json::アキタファン)
 - 12 fatos — 宮城県庁 (facts.json::宮城県庁)
-- 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 - 12 fatos — 道の駅 (facts.json::道の駅)
 - 12 fatos — 道の駅 大館ゆのさとう温泉 (facts.json::道の駅 大館ゆのさとう温泉)
+- 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 - 12 fatos — 東北「道の駅」連絡会 (facts.json::東北「道の駅」連絡会)
-- 8 fatos — 道の駅 六合 (facts.json::道の駅 六合)
+- 12 fatos — アキタファン (facts.json::アキタファン)
+- 8 fatos — 道の駅まくらがの里こが (facts.json::道の駅まくらがの里こが)
 
 ## Cobertura e limites declarados
 
