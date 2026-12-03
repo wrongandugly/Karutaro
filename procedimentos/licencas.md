@@ -97,7 +97,8 @@ Limite declarado da edição em dado aberto: a busca cobre os links das páginas
 - Veredito: **TERMOS RESTRINGEM — os termos proíbem expressamente a reprodução (citação abaixo sustenta)**
 - Página de termos: https://www.city.gyoda.lg.jp/gyosei_joho/koho/koho/homepage/homepage.html (achada por link)
 - O que os termos dizem sobre reprodução: 「なお、本市ホームページに掲載されている文書・画像等の無断使用・転載を禁止します。」
-- Dado aberto: **não encontrado** ligado das páginas lidas nesta varredura
+- Dado aberto: **existe** — https://opendata.pref.saitama.lg.jp/datasets?organization_id=29 (via portal_declarado)
+  - Licença: 公共データ利用規約 (PDL) — 「「公共データ利用規約（第1.0版）」」
 
 ## A conta
 
