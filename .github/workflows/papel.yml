@@ -1,0 +1,37 @@
+name: Papel — olho de papel (leitura de PDF da frota)
+
+# Família papel/: a camada compartilhada de leitura de PDF
+# (texto embutido -> OCR com confiança -> estaciona). Os testes
+# rodam com as ferramentas padrão do Ubuntu instaladas no passo
+# próprio — CPU comum, sem GPU, sem API paga, sem cota de olho.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'papel/**'
+      - '.github/workflows/papel.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: papel
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instala as ferramentas do papel (poppler + tesseract jpn)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
+      - name: Testes da família papel
+        run: python3 -m papel.teste_papel
+      - name: Testes de procedimentos (integração com o papel)
+        run: python3 -m procedimentos.teste_procedimentos
