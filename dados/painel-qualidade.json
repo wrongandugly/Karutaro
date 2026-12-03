@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-03T12:43:55+09:00",
+ "gerado_em": "2026-12-03T13:56:07+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,23 +13,23 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 3601,
+   "valor": 3667,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "linhas_no_arquivo_dataset": 3601,
+    "linhas_no_arquivo_dataset": 3667,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-03"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
-   "valor": 50.0,
+   "valor": 49.6,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "com_citacao_verbatim": 1801,
-    "total_fatos": 3601
+    "com_citacao_verbatim": 1820,
+    "total_fatos": 3667
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-03"
@@ -47,24 +47,24 @@
    "data": "2026-12-03",
    "base": {
     "politica_local": {
-     "total": 89,
-     "com_citacao": 89
+     "total": 91,
+     "com_citacao": 91
     },
     "fato_estacao": {
-     "total": 1227,
-     "com_citacao": 1227
+     "total": 1239,
+     "com_citacao": 1239
     },
     "preco_datado": {
      "total": 440,
      "com_citacao": 414
     },
     "nao_diz": {
-     "total": 1774,
+     "total": 1821,
      "com_citacao": 0
     },
     "procedimento": {
-     "total": 71,
-     "com_citacao": 71
+     "total": 76,
+     "com_citacao": 76
     }
    },
    "nota": "Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.",
@@ -72,12 +72,12 @@
   },
   "nao_diz_participacao": {
    "rotulo": "Participação do NÃO DIZ (%)",
-   "valor": 49.3,
+   "valor": 49.7,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "fatos_nao_diz": 1774,
-    "total_fatos": 3601
+    "fatos_nao_diz": 1821,
+    "total_fatos": 3667
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-03"
@@ -100,25 +100,25 @@
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "duplicadas_removidas": 17
+    "duplicadas_removidas": 16
    },
    "nota": "Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado.",
    "gerado_em": "2026-12-03"
   },
   "benchmark_perguntas": {
    "rotulo": "Perguntas do benchmark Japan Ground Truth",
-   "valor": 249,
+   "valor": 251,
    "fonte_arquivo": "dados/benchmark-resumo.json",
    "data": "2026-12-03",
    "gerado_em": "2026-12-03",
    "base": {
     "alvo_total": 300,
-    "falta_total": 51,
+    "falta_total": 49,
     "por_categoria": {
      "politica_local": {
-      "geradas": 69,
+      "geradas": 71,
       "alvo": 120,
-      "falta": 51
+      "falta": 49
      },
      "preco_datado": {
       "geradas": 80,
@@ -155,13 +155,13 @@
   },
   "estacoes_cobertura": {
    "rotulo": "Estações lidas a fundo (montadas)",
-   "valor": 520,
+   "valor": 524,
    "fonte_arquivo": "diretorio/resumo.json",
    "data": "2026-12-03",
    "base": {
     "registro_total": 1234,
-    "cobertura_pct": 42.1,
-    "pendentes": 3,
+    "cobertura_pct": 42.5,
+    "pendentes": 4,
     "mescladas": 15
    },
    "nota": "Data = leitura mais recente registrada nas ondas do diretório (lido_em)."
@@ -177,8 +177,9 @@
     "岐阜県": 55,
     "岩手県": 39,
     "新潟県": 42,
+    "栃木県": 1,
     "福島県": 37,
-    "秋田県": 28,
+    "秋田県": 31,
     "群馬県": 32,
     "茨城県": 10,
     "長野県": 54,
@@ -190,34 +191,37 @@
   "ultimo_turno_caca": {
    "rotulo": "Último turno de caça",
    "valor": {
-    "lidas_ok": 7,
-    "nao_diz_concluidas": 1,
-    "estacionadas": 0
+    "lidas_ok": 3,
+    "nao_diz_concluidas": 0,
+    "estacionadas": 1
    },
    "fonte_arquivo": "dificeis-resumo.json",
    "data": "2026-12-03",
    "base": {
-    "em": "2026-12-03T09:55:21+09:00",
-    "estacionadas_por_motivo": {},
+    "em": "2026-12-03T12:55:36+09:00",
+    "estacionadas_por_motivo": {
+     "ANEXO": 1
+    },
     "refaz": false,
-    "turnos_registrados": 16
+    "turnos_registrados": 17
    }
   },
   "pilha_dificeis": {
    "rotulo": "Estações estacionadas na pilha (difíceis)",
-   "valor": 3,
+   "valor": 4,
    "fonte_arquivo": "dificeis-resumo.json",
    "data": "2026-12-03",
    "base": {
     "por_motivo": {
-     "OUTRO": 3
+     "OUTRO": 3,
+     "ANEXO": 1
     }
    },
    "nota": "Estacionada não é perdida: entra na pilha com motivo e espera a passada de refazer (domingo)."
   },
   "laco_leituras": {
    "rotulo": "Leituras do laço de lições",
-   "valor": 79,
+   "valor": 83,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-03",
    "base": {
@@ -227,12 +231,12 @@
   },
   "duvidas_por_100_leituras": {
    "rotulo": "Dúvidas escaladas por 100 leituras",
-   "valor": 248.1,
+   "valor": 242.2,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "doubts_escalated": 196,
-    "reads_done": 79
+    "doubts_escalated": 201,
+    "reads_done": 83
    },
    "nota": "Derivada dos TOTAIS do livro, que o laço recalcula dos arquivos-fonte: reads_done = entregas distintas desde `desde`; doubts_escalated = dedos distintos em propostas.json. A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte)."
   },
@@ -245,7 +249,7 @@
   "licoes_estado": {
    "rotulo": "Estado das lições",
    "valor": {
-    "propostas": 176,
+    "propostas": 186,
     "promovidas": 0,
     "rejeitadas": 9,
     "seguradas_para_jarbas": 1
@@ -290,11 +294,11 @@
    "fonte_arquivo": "dados/validade.json",
    "data": "2026-12-03",
    "base": {
-    "fresco": 3548,
+    "fresco": 3601,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 3548,
+    "total_fatos": 3601,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
@@ -349,19 +353,19 @@
   },
   "genealogia_cobertura_cadeia": {
    "rotulo": "Fatos com cadeia de procedência completa (%)",
-   "valor": 99.3,
+   "valor": 97.8,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
     "fatos_com_cadeia": 3522,
-    "total_fatos": 3548,
-    "fatos_sem_ligacao": 26
+    "total_fatos": 3601,
+    "fatos_sem_ligacao": 79
    },
    "nota": "Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela."
   },
   "genealogia_urls_indexadas": {
    "rotulo": "URLs-fonte indexadas na genealogia",
-   "valor": 862,
+   "valor": 874,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
@@ -374,24 +378,24 @@
   },
   "genealogia_fatos_sem_ligacao": {
    "rotulo": "Fatos sem ligação na genealogia",
-   "valor": 26,
+   "valor": 79,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
     "por_motivo": {
-     "url_sem_ficha": 26
+     "url_sem_ficha": 79
     }
    },
    "nota": "Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute."
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 6,
+   "valor": 7,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-03",
    "base": {
     "corridas_sem_mudanca": 8,
-    "fatos_no_ultimo_retrato": 3352
+    "fatos_no_ultimo_retrato": 3405
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -418,16 +422,16 @@
   },
   "grafo_nos": {
    "rotulo": "Nós no AGAINDEX Knowledge Graph",
-   "valor": 6593,
+   "valor": 6658,
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
     "por_tipo": {
      "dataset": 3,
      "evento": 19,
-     "fato": 3548,
+     "fato": 3601,
      "ficha": 956,
-     "fonte": 862,
+     "fonte": 874,
      "lugar": 956,
      "pergunta": 249
     }
@@ -436,14 +440,14 @@
   },
   "grafo_arestas": {
    "rotulo": "Arestas no AGAINDEX Knowledge Graph",
-   "valor": 13663,
+   "valor": 13769,
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
     "por_tipo": {
      "avaliado_por": 249,
-     "extraido_de": 3135,
-     "incluido_em": 3847,
+     "extraido_de": 3188,
+     "incluido_em": 3900,
      "mudou_em": 70,
      "sobre": 3181,
      "usado_em": 3181
@@ -457,9 +461,9 @@
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
-    "fatos_no_grafo": 3548,
-    "fatos_dataset_linhas": 3548,
-    "nao_resolvidos": 84
+    "fatos_no_grafo": 3601,
+    "fatos_dataset_linhas": 3601,
+    "nao_resolvidos": 137
    },
    "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos."
   },
@@ -471,7 +475,7 @@
    "base": {
     "observadas": 10,
     "mudas": 0,
-    "em_falha": 1,
+    "em_falha": 0,
     "limiar_silencio_horas": 168
    },
    "nota": "Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito."
@@ -490,7 +494,7 @@
   },
   "torre_pendencia_mais_velha": {
    "rotulo": "Pendência mais velha da pilha de difíceis (dias)",
-   "valor": 0.6,
+   "valor": 0.7,
    "fonte_arquivo": "dados/torre.json",
    "data": "2026-12-03",
    "base": {

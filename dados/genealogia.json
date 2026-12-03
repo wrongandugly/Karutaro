@@ -1,15 +1,15 @@
 {
  "robo": "genealogia",
- "gerado_em": "2026-12-03T12:43:55+09:00",
+ "gerado_em": "2026-12-03T13:56:07+09:00",
  "regra": "Ligação só com campo gravado: fato↔página pelo campo url da linha; pergunta↔fato pelo par (resposta_referencia, url) que o gerador grava; fato↔ficha por (url + nome) da ficha de origem ou pela reconstrução exata da linha; fato↔arquivo-fonte (estatística oficial, que nasce sem url) pela reconstrução exata da linha. Nada é ligado por nome parecido ou chute — o que não casa por campo gravado está em sem_ligacao, contado e listado com o motivo.",
  "fontes_lidas": [
   {
    "arquivo": "facts.json",
-   "itens": 523
+   "itens": 535
   },
   {
    "arquivo": "diretorio/wave-akita.json",
-   "itens": 28
+   "itens": 31
   },
   {
    "arquivo": "diretorio/wave-aomori.json",
@@ -58,6 +58,10 @@
   {
    "arquivo": "diretorio/wave-saitama.json",
    "itens": 21
+  },
+  {
+   "arquivo": "diretorio/wave-tochigi.json",
+   "itens": 1
   },
   {
    "arquivo": "diretorio/wave-yamagata.json",
@@ -149,19 +153,19 @@
   "url_sem_ficha": "fato com url, mas nenhuma ficha dos arquivos-fonte (facts.json, ondas do diretório, fichas da análise) casa com (url + nome) gravados"
  },
  "cobertura": {
-  "total_fatos": 3601,
-  "fatos_com_cadeia_completa": 3522,
-  "cobertura_cadeia_pct": 97.8,
-  "fatos_sem_ligacao": 79,
+  "total_fatos": 3667,
+  "fatos_com_cadeia_completa": 3583,
+  "cobertura_cadeia_pct": 97.7,
+  "fatos_sem_ligacao": 84,
   "sem_ligacao_por_motivo": {
-   "url_sem_ficha": 79
+   "url_sem_ficha": 84
   },
-  "urls_indexadas": 874,
-  "fichas_indexadas": 956,
+  "urls_indexadas": 890,
+  "fichas_indexadas": 969,
   "fichas_lidas_sem_fato_no_dataset": 11,
   "perguntas_benchmark": {
-   "total": 249,
-   "ligadas": 249,
+   "total": 251,
+   "ligadas": 251,
    "ligadas_a_fato_sem_url": 77,
    "sem_ligacao": 0,
    "sem_ligacao_lista": []
@@ -430,6 +434,18 @@
    "motivo": "url_sem_ficha"
   },
   {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別 (tabela por item) (tabela oficial de separação de lixo por item de Gyoda — regime pós-nova-usina) — item_pet_futuro: a partir da nova usina (稼働 prevista para 2028-04-01; coluna <新施設稼働後>, proposta da secretaria no 資料2), a garrafa PET ganha fluxo próprio: 資源物【ペットボトル】, coleta 2×/mês — e os plásticos do 燃やせるごみ passam a excluir o PET expressamente",
+   "url": "https://www.city.gyoda.lg.jp/material/files/group/18/bunnbetsu.pdf",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別 (tabela por item) (tabela oficial de separação de lixo por item de Gyoda) — item_pet: garrafa PET (ペットボトル): no regime vigente (coluna <新施設稼働まで> da tabela comparativa oficial 資料2, de 2025-03-15), é item principal do fluxo 燃やせないごみ (não-queimável, coleta 2×/semana) — a tabela a lista na célula desse fluxo, após plásticos, embalagens plásticas e metais/vidros/cerâmica",
+   "url": "https://www.city.gyoda.lg.jp/material/files/group/18/bunnbetsu.pdf",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
    "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
    "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
    "categoria": "procedimento",
@@ -444,6 +460,24 @@
   {
    "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530",
    "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — calendario_distrito_ipponmachi: calendário 令和8年度 por distrito (tabela distrital oficial em PDF): em 一本町 (Ipponmachi), queimável seg–qua e sex; não-queimável toda seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; recursos — latas/vidros na 1ª segunda; recursos — papel/tecido no 2º sábado (a tabela distrital em PDF é a fonte deste fato; ver a nota de divergência no README da família)",
+   "url": "https://www.city.gyoda.lg.jp/material/files/group/18/r8chikubetsu.pdf",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — dias_substitutos: calendário 令和8年度 (2026–27): quando o dia de coleta cai em feriado, a prefeitura faz a coleta substituta (振替収集) nas datas da tabela oficial — fora das datas listadas, não há coleta substituta",
+   "url": "https://www.city.gyoda.lg.jp/material/files/group/18/R8gominofurikaeshuushuu.pdf",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — dias_substitutos_fim_de_ano: na tabela oficial de 振替収集日 (令和8年度), o período de fim de ano considerado vai de 29/12 a 3/1",
+   "url": "https://www.city.gyoda.lg.jp/material/files/group/18/R8gominofurikaeshuushuu.pdf",
    "categoria": "procedimento",
    "motivo": "url_sem_ficha"
   },
@@ -702,6 +736,7 @@
     "facts.json::RVパーク 道の駅尾瀬かたしな"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -709,7 +744,9 @@
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパーク 道の駅尾瀬かたしな?",
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 尾瀬かたしな?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパーク 道の駅尾瀬かたしな?"
+   ],
    "metricas_painel": []
   },
   "https://syachuhaku-blog.fxtec.info/post-3604/": {
@@ -723,16 +760,13 @@
     "facts.json::RVパークsmart 道の駅よしおか温泉"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークsmart 道の駅よしおか温泉?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークsmart 道の駅よしおか温泉?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://hokkaido-michinoeki.jp/michinoeki/641/": {
@@ -764,12 +798,9 @@
     "diretorio/wave-hokkaido.json::YOU･遊･もり"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -784,10 +815,16 @@
     "facts.json::nome do lugar dono desta página"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em nome do lugar dono desta página?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em nome do lugar dono desta página?"
+   ],
    "metricas_painel": []
   },
   "https://dofukan.com/": {
@@ -840,16 +877,13 @@
     "facts.json::☆ロマン街道しょさんべつ"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em ☆ロマン街道しょさんべつ?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em ☆ロマン街道しょさんべつ?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2585/": {
@@ -876,16 +910,13 @@
     "diretorio/wave-fukushima.json::あいづ　湯川・会津坂下"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre especialidade em あいづ　湯川・会津坂下?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre especialidade em あいづ　湯川・会津坂下?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.city.sado.niigata.jp/site/i-port/": {
@@ -1102,13 +1133,16 @@
     "diretorio/wave-yamagata.json::あつみ"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre especialidade em あつみ?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre especialidade em あつみ?"
+   ],
    "metricas_painel": []
   },
   "https://r.goope.jp/animichinoeki/": {
@@ -1126,16 +1160,13 @@
     "facts.json::道の駅あに・マタギの里"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅あに・マタギの里?"
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅あに・マタギの里?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅あに・マタギの里?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2751/": {
@@ -1199,16 +1230,10 @@
     "facts.json::道の駅"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.ala-date.com/": {
@@ -1441,12 +1466,9 @@
     "facts.json::道の駅いわて北三陸"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em いわて北三陸?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1462,6 +1484,33 @@
    ],
    "perguntas_benchmark": [],
    "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.tohokukanko.jp/attractions/detail_1007353.html": {
+   "fatos": [
+    "うご — cachorro (pet): a fonte oficial não diz",
+    "うご — dormir no carro (pernoite): a fonte oficial não diz",
+    "うご — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "道の駅うご【端縫いの郷】 — cachorro no local: a fonte oficial não diz",
+    "道の駅うご【端縫いの郷】 — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅うご【端縫いの郷】 — fechamento: a fonte oficial não diz",
+    "道の駅うご【端縫いの郷】 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "diretorio/wave-akita.json::うご",
+    "facts.json::道の駅うご【端縫いの郷】"
+   ],
+   "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em うご?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em うご?"
+   ],
    "metricas_painel": []
   },
   "https://www.cbr.mlit.go.jp/michinoeki/gifu/gifu38.html": {
@@ -1544,9 +1593,12 @@
     "diretorio/wave-hokkaido.json::うりまく"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre especialidade em うりまく?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1559,12 +1611,9 @@
     "diretorio/wave-hokkaido.json::えんべつ富士見"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em えんべつ富士見?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1662,12 +1711,54 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://yunoeki-oyu.jp/": {
+   "fatos": [
+    "おおゆ — cachorro (pet): a fonte oficial não diz",
+    "おおゆ — dormir no carro (pernoite): a fonte oficial não diz",
+    "おおゆ — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "湯の駅おおゆ — cachorro no local: a fonte oficial não diz",
+    "湯の駅おおゆ — dormir no carro (pernoite): a fonte oficial não diz",
+    "湯の駅おおゆ — fechamento: NÃO FECHOU (segue aberto)",
+    "湯の駅おおゆ — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "diretorio/wave-akita.json::おおゆ",
+    "facts.json::湯の駅おおゆ"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.kanto-michinoeki.jp/map_single.php?id_name=3&single_name=4": {
    "fatos": [
     "おかべ — especialidade: Cebolinha Fukaya-negi (深谷ねぎ), marca nacional famosa pela doçura excepcional"
    ],
    "fichas": [
     "diretorio/wave-saitama.json::おかべ"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "http://michinoekioga.co.jp/": {
+   "fatos": [
+    "おが — cachorro (pet): a fonte oficial não diz",
+    "おが — dormir no carro (pernoite): a fonte oficial não diz",
+    "おが — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "道の駅おが — cachorro no local: a fonte oficial não diz",
+    "道の駅おが — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅おが — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅おが — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "diretorio/wave-akita.json::おが",
+    "facts.json::道の駅おが"
    ],
    "datasets": [
     "dados/dataset-v1.jsonl"
@@ -1749,9 +1840,12 @@
     "diretorio/wave-hokkaido.json::おこっぺ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre especialidade em おこっぺ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1778,12 +1872,9 @@
     "diretorio/wave-hokkaido.json::おといねっぷ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em おといねっぷ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1875,8 +1966,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em おりつめ?",
-    "O que a fonte oficial registra sobre fechamento em 道の駅「おりつめ」　オドデ館レストラン?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em おりつめ?"
    ],
    "perguntas_amostra": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em おりつめ?"
@@ -1954,19 +2044,14 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
-  "https://www.city.kazuno.lg.jp/soshiki/kankou_koutsu/kankokoryu/gyomu/2/3/2/1800.html": {
+  "https://antlerkazuno.com/": {
    "fatos": [
     "かづの — cachorro (pet): a fonte oficial não diz",
     "かづの — dormir no carro (pernoite): a fonte oficial não diz",
-    "かづの — fechamento definitivo: NÃO FECHOU (segue aberto)",
-    "道の駅かづの — cachorro no local: a fonte oficial não diz",
-    "道の駅かづの — dormir no carro (pernoite): a fonte oficial não diz",
-    "道の駅かづの — fechamento: NÃO FECHOU (segue aberto)",
-    "道の駅かづの — onsen no local: a fonte oficial não diz"
+    "かづの — fechamento definitivo: NÃO FECHOU (segue aberto)"
    ],
    "fichas": [
-    "diretorio/wave-akita.json::かづの",
-    "facts.json::道の駅かづの"
+    "diretorio/wave-akita.json::かづの"
    ],
    "datasets": [
     "dados/dataset-v1.jsonl"
@@ -2033,10 +2118,17 @@
     "facts.json::かみこあに観光物産株式会社"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em かみこあに?",
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em かみこあに観光物産株式会社?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em かみこあに観光物産株式会社?"
+   ],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/23227/": {
@@ -2062,16 +2154,10 @@
     "diretorio/wave-hokkaido.json::かみゆうべつ温泉チューリップの湯"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre banho no local em かみゆうべつ温泉チューリップの湯?"
-   ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre banho no local em かみゆうべつ温泉チューリップの湯?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.karamushi.co.jp/michinoeki.html": {
@@ -2109,12 +2195,9 @@
     "facts.json::かわうち湖"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2241,9 +2324,12 @@
     "diretorio/wave-iwate.json::くずまき高原"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em くずまき高原?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2279,12 +2365,9 @@
     "facts.json::道の駅　くらぶち小栗の里"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em くらぶち小栗の里?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2441,9 +2524,12 @@
     "facts.json::道の駅ごか"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅ごか?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2506,7 +2592,6 @@
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅さとみ?"
    ],
    "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さとみ?",
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅さとみ?"
    ],
    "metricas_painel": []
@@ -2556,13 +2641,16 @@
     "facts.json::南三陸観光ポータルサイト"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんさん南三陸?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんさん南三陸?"
+   ],
    "metricas_painel": []
   },
   "https://www.akita-tourism.com/member/content/138": {
@@ -2586,7 +2674,7 @@
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんない?",
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅さんない　ウッディらんど?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅さんない　ウッディらんど?"
+    "O que a fonte oficial registra sobre fechamento definitivo em さんない?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -2627,14 +2715,16 @@
     "facts.json::道の駅さんりく"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em さんりく?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em さんりく?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんりく?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんりく?"
+   ],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2605/": {
@@ -2767,9 +2857,12 @@
     "facts.json::道の駅「しもにた」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre funcionamento em 道の駅「しもにた」?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2826,9 +2919,12 @@
     "diretorio/wave-hokkaido.json::しらぬか恋問館"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre especialidade em しらぬか恋問館?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2841,12 +2937,9 @@
     "diretorio/wave-hokkaido.json::しりうち"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em しりうち?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2893,13 +2986,16 @@
     "diretorio/wave-hokkaido.json::そうべつ情報館ｉ（アイ）"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em そうべつ情報館ｉ（アイ）?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em そうべつ情報館ｉ（アイ）?"
+   ],
    "metricas_painel": []
   },
   "http://keitai.thr.mlit.go.jp/road/i/michieki/fukushima/113.html": {
@@ -2973,9 +3069,12 @@
     "diretorio/wave-niigata.json::たがみ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre especialidade em たがみ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2988,12 +3087,9 @@
     "diretorio/wave-hokkaido.json::たきかわ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em たきかわ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3046,7 +3142,6 @@
     "facts.json::道の駅「たのはた」思惟の風"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -3054,9 +3149,7 @@
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em たのはた?",
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「たのはた」思惟の風?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em たのはた?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.kobushinosato.com/": {
@@ -3194,16 +3287,13 @@
     "diretorio/wave-fukushima.json::つちゆ"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre horário de funcionamento em つちゆ?"
+    "O que a fonte oficial registra sobre especialidade em つちゆ?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre horário de funcionamento em つちゆ?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2200/": {
@@ -3381,10 +3471,16 @@
     "diretorio/wave-hokkaido.json::とようら"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre especialidade em とようら?"
+   ],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre especialidade em とようら?"
+   ],
    "metricas_painel": []
   },
   "https://aomori-tourism.com/spot/detail_9800.html": {
@@ -3402,17 +3498,10 @@
     "facts.json::道の駅とわだ「とわだぴあ」"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em とわだ?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅とわだ「とわだぴあ」?"
-   ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre fechamento definitivo em とわだ?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2424/": {
@@ -3458,9 +3547,12 @@
     "facts.json::道の駅なかせん「ドンパン節の里」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em なかせん?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3611,7 +3703,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre horário de funcionamento em にしあいづ?"
+    "O que a fonte oficial registra sobre especialidade em にしあいづ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -3831,9 +3923,12 @@
     "diretorio/wave-fukushima.json::はなわ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre horário de funcionamento em はなわ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3845,12 +3940,9 @@
     "diretorio/wave-saitama.json::はにゅう"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre banho no local em はにゅう?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3949,16 +4041,10 @@
     "facts.json::道の駅ひない とっと館"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.michinoeki-hirata.com/": {
@@ -3997,7 +4083,8 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひろさき?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひろさき?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ひろさき?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4026,13 +4113,16 @@
     "diretorio/wave-hokkaido.json::びえい「白金ビルケ」"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em びえい「白金ビルケ」?"
+    "O que a fonte oficial registra sobre banho no local em びえい「白金ビルケ」?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre banho no local em びえい「白金ビルケ」?"
+   ],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/292/": {
@@ -4104,10 +4194,16 @@
     "facts.json::道の駅 ふくしま東和"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 ふくしま東和?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 ふくしま東和?"
+   ],
    "metricas_painel": []
   },
   "https://www.dan-b.com/sh_kazerain/": {
@@ -4200,13 +4296,16 @@
     "diretorio/wave-fukushima.json::ふるどの"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre horário de funcionamento em ふるどの?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre horário de funcionamento em ふるどの?"
+   ],
    "metricas_painel": []
   },
   "https://hokkaido-michinoeki.jp/michinoeki/55776/": {
@@ -4326,7 +4425,8 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em まえばし赤城?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em まえばし赤城?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅まえばし赤城?"
    ],
    "perguntas_amostra": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em まえばし赤城?"
@@ -4348,12 +4448,9 @@
     "facts.json::道の駅まくらがの里こが"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅まくらがの里こが?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -4410,8 +4507,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みさわ?",
-    "O que a fonte oficial registra sobre fechamento em 道の駅みさわ「斗南藩記念観光村」?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みさわ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4514,8 +4610,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みなかみ水紀行館?",
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 みなかみ水紀行館?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みなかみ水紀行館?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4701,12 +4796,9 @@
     "facts.json::みわ★ふるさと館　北斗星 （道の駅みわ）"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em みわ★ふるさと館　北斗星 （道の駅みわ）?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -4926,9 +5018,12 @@
     "facts.json::道の駅やまだ　おいすた"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅やまだ　おいすた?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -5004,7 +5099,6 @@
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em よしおか温泉?"
    ],
    "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em よしおか温泉?",
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em よしおか温泉?"
    ],
    "metricas_painel": []
@@ -5266,12 +5360,9 @@
     "facts.json::アユ躍る清流と甲子柿の里 道の駅釜石仙人峠"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -5318,7 +5409,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em ウトナイ湖?"
+    "O que a fonte oficial registra sobre especialidade em ウトナイ湖?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -5528,7 +5619,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em サロマ湖?"
+    "O que a fonte oficial registra sobre especialidade em サロマ湖?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -5738,16 +5829,13 @@
     "diretorio/wave-gifu.json::パスカル清見"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em パスカル清見?"
+    "O que a fonte oficial registra sobre especialidade em パスカル清見?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre cenário em パスカル清見?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://patio-niigata.jp/": {
@@ -5919,16 +6007,10 @@
     "diretorio/wave-gifu.json::ラステンほらど"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em ラステンほらど?"
-   ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre especialidade em ラステンほらど?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.town.shiwa.iwate.jp/": {
@@ -5942,9 +6024,12 @@
     "facts.json::ラ・フランス温泉館ホテルゆらら天然温泉"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em ラ・フランス温泉館ホテルゆらら天然温泉?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6046,10 +6131,16 @@
     "facts.json::道の駅 七ヶ宿"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅 七ヶ宿?"
+   ],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅 七ヶ宿?"
+   ],
    "metricas_painel": []
   },
   "https://www.town.kanna.gunma.jp/kanko/taberu_tokusan/686.html": {
@@ -6098,9 +6189,12 @@
     "facts.json::道の駅三本木「やまなみ」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 三本木?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6119,13 +6213,16 @@
     "facts.json::道の駅「三滝堂」"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 三滝堂?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 三滝堂?"
+   ],
    "metricas_painel": []
   },
   "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/29_mitagai.html": {
@@ -6197,8 +6294,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 上ノ国もんじゅ?",
-    "O que a fonte oficial registra sobre fechamento definitivo em 上ノ国もんじゅ?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 上ノ国もんじゅ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -6213,10 +6309,16 @@
     "diretorio/wave-miyagi.json::上品の郷"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 上品の郷?"
+   ],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 上品の郷?"
+   ],
    "metricas_painel": []
   },
   "https://michinoeki-shirube.com/michinoeki/michinoeki-19080/": {
@@ -6426,6 +6528,23 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://www.michi-no-eki.jp/stations/views/19860": {
+   "fatos": [
+    "五輪坂温泉としとらんど — cachorro no local: a fonte oficial não diz",
+    "五輪坂温泉としとらんど — dormir no carro (pernoite): a fonte oficial não diz",
+    "五輪坂温泉としとらんど — fechamento: NÃO FECHOU (segue aberto)",
+    "五輪坂温泉としとらんど — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::五輪坂温泉としとらんど"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.imai-megumi.com/about/": {
    "fatos": [
     "今井　恵みの里 — especialidade: Maçã e uva (りんご・葡萄): a página oficial destaca Imai como a maior produtora de maçã e uva de Matsumoto, com seção "
@@ -6434,12 +6553,9 @@
     "diretorio/wave-nagano.json::今井　恵みの里"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 今井　恵みの里?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6454,9 +6570,12 @@
     "facts.json::今日の相泊温泉"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre funcionamento em 今日の相泊温泉?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6589,12 +6708,9 @@
     "facts.json::倉渕"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 倉渕?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6668,12 +6784,9 @@
     "facts.json::六合"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre funcionamento em 六合?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6688,9 +6801,12 @@
     "facts.json::六合"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre onsen no local em 六合?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6795,6 +6911,7 @@
     "facts.json::北日光奥会津・道の駅きらら289 RVパーク"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -6802,7 +6919,9 @@
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 北日光奥会津・道の駅きらら289 RVパーク?",
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 北日光奥会津・道の駅きらら289 RVパーク?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 北日光奥会津・道の駅きらら289 RVパーク?"
+   ],
    "metricas_painel": []
   },
   "https://hokkaido-michinoeki.jp/michinoeki/13542/": {
@@ -6921,9 +7040,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em 十文字?",
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 十文字?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅十文字 まめでらが〜?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅十文字 まめでらが〜?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -6943,9 +7060,12 @@
     "facts.json::道の駅協和 四季の森"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 協和?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6960,9 +7080,12 @@
     "facts.json::協和"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 協和?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7128,7 +7251,7 @@
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 厚岸グルメパーク?",
-    "O que a fonte oficial registra sobre especialidade em 厚岸グルメパーク?"
+    "O que a fonte oficial registra sobre fechamento definitivo em 厚岸グルメパーク?"
    ],
    "perguntas_amostra": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 厚岸グルメパーク?"
@@ -7288,7 +7411,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 国見　あつかしの郷?"
+    "O que a fonte oficial registra sobre horário de funcionamento em 国見　あつかしの郷?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -7348,12 +7471,9 @@
     "facts.json::大崎耕土"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大崎耕土?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7415,9 +7535,12 @@
     "facts.json::大胡温泉　旅館三山センター"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大胡温泉　旅館三山センター?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7431,12 +7554,9 @@
     "diretorio/wave-nagano.json::大芝高原"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 大芝高原?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7450,9 +7570,12 @@
     "diretorio/wave-miyagi.json::大谷海岸"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 大谷海岸?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7465,6 +7588,27 @@
    ],
    "fichas": [
     "facts.json::大館矢立ハイツ"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://akita-fun.jp/spots/373": {
+   "fatos": [
+    "大館能代空港 — cachorro (pet): a fonte oficial não diz",
+    "大館能代空港 — dormir no carro (pernoite): a fonte oficial não diz",
+    "大館能代空港 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "大館能代空港ターミナルビル株式会社 — cachorro no local: a fonte oficial não diz",
+    "大館能代空港ターミナルビル株式会社 — dormir no carro (pernoite): a fonte oficial não diz",
+    "大館能代空港ターミナルビル株式会社 — fechamento: NÃO FECHOU (segue aberto)",
+    "大館能代空港ターミナルビル株式会社 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "diretorio/wave-akita.json::大館能代空港",
+    "facts.json::大館能代空港ターミナルビル株式会社"
    ],
    "datasets": [
     "dados/dataset-v1.jsonl"
@@ -7554,16 +7698,13 @@
     "facts.json::奥入瀬ろまんパーク"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 奥入瀬?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 奥入瀬?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://okuhida-camp.com/michinoeki/": {
@@ -7622,9 +7763,12 @@
     "diretorio/wave-fukushima.json::季の里天栄"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre horário de funcionamento em 季の里天栄?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7638,12 +7782,9 @@
     "diretorio/wave-nagano.json::安曇野松川"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre banho no local em 安曇野松川?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7688,9 +7829,12 @@
     "facts.json::宮城県庁"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮城県庁?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7852,7 +7996,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 尾瀬街道みしま宿?"
+    "O que a fonte oficial registra sobre cenário em 尾瀬街道みしま宿?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -8042,9 +8186,12 @@
     "facts.json::道の駅 平泉"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 平泉?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8057,12 +8204,9 @@
     "diretorio/wave-yamagata.json::庄内みかわ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre banho no local em 庄内みかわ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8215,16 +8359,13 @@
     "diretorio/wave-niigata.json::新潟ふるさと村"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 新潟ふるさと村?"
+    "O que a fonte oficial registra sobre banho no local em 新潟ふるさと村?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre especialidade em 新潟ふるさと村?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://shingo-go.com/facilities/": {
@@ -8318,13 +8459,16 @@
     "facts.json::星野リゾート 奥入瀬渓流ホテル"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 星野リゾート 奥入瀬渓流ホテル?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 星野リゾート 奥入瀬渓流ホテル?"
+   ],
    "metricas_painel": []
   },
   "https://www.enjoy-minakami.jp/spot/8217/": {
@@ -8359,10 +8503,17 @@
     "facts.json::道の駅 月夜野矢瀬親水公園"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 月夜野矢瀬親水公園?",
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 月夜野矢瀬親水公園?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 月夜野矢瀬親水公園?"
+   ],
    "metricas_painel": []
   },
   "https://gassanasahi-hakubutsumura.co.jp/": {
@@ -8621,13 +8772,16 @@
     "diretorio/wave-gifu.json::柳津"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre especialidade em 柳津?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre especialidade em 柳津?"
+   ],
    "metricas_painel": []
   },
   "https://www.sakashokan.com/": {
@@ -8674,12 +8828,9 @@
     "diretorio/wave-hokkaido.json::森と湖の里ほろかない"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 森と湖の里ほろかない?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8949,23 +9100,6 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
-  "https://yunoeki-oyu.jp/": {
-   "fatos": [
-    "湯の駅おおゆ（道の駅おおゆ） — cachorro no local: a fonte oficial não diz",
-    "湯の駅おおゆ（道の駅おおゆ） — dormir no carro (pernoite): a fonte oficial não diz",
-    "湯の駅おおゆ（道の駅おおゆ） — fechamento: NÃO FECHOU (segue aberto)",
-    "湯の駅おおゆ（道の駅おおゆ） — onsen no local: a fonte oficial não diz"
-   ],
-   "fichas": [
-    "facts.json::湯の駅おおゆ（道の駅おおゆ）"
-   ],
-   "datasets": [
-    "dados/dataset-v1.jsonl"
-   ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
-   "metricas_painel": []
-  },
   "https://www.hrr.mlit.go.jp/i/road/michieki/niigata/shitada/info4.html": {
    "fatos": [
     "漢学の里しただ — banho no local: NÃO TEM banho",
@@ -9024,18 +9158,13 @@
     "facts.json::物産センター（道の駅かみこあに）"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 物産センター（道の駅かみこあに）?"
+    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 物産センター（道の駅かみこあに）?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://michinoeki-inawashiro.co.jp/about": {
@@ -9120,9 +9249,12 @@
     "facts.json::産直センター 潟の店"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 産直センター 潟の店?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9355,16 +9487,13 @@
     "facts.json::白沢高原温泉「望郷の湯」"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://michino-eki.hakubakousha.com/": {
@@ -9442,12 +9571,9 @@
     "facts.json::知床食堂"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre funcionamento em 知床食堂?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9461,9 +9587,12 @@
     "diretorio/wave-fukushima.json::石川"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre banho no local em 石川?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9478,12 +9607,9 @@
     "facts.json::石川啄木記念館"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 石川啄木記念館?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9550,12 +9676,9 @@
     "facts.json::道の駅「石鳥谷」"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅「石鳥谷」?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9574,9 +9697,12 @@
     "facts.json::道の駅 硯上の里 おがつ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 硯上の里 おがつ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9606,9 +9732,12 @@
     "facts.json::秋田市 まるっとガイド"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 秋田市 まるっとガイド?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9644,12 +9773,9 @@
     "facts.json::道の駅 種山ヶ原"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 種山ヶ原?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9678,12 +9804,9 @@
     "diretorio/wave-niigata.json::笹川流れ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre especialidade em 笹川流れ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9702,9 +9825,12 @@
     "facts.json::道の駅米山　ふる里センターY・Y"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 米山?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9894,12 +10020,9 @@
     "facts.json::道の駅 美郷"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em 美郷?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9914,9 +10037,12 @@
     "facts.json::美郷"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 美郷?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10010,12 +10136,9 @@
     "facts.json::芦北町立星野富弘美術館"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 芦北町立星野富弘美術館?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10078,7 +10201,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em 花ロードえにわ?"
+    "O que a fonte oficial registra sobre especialidade em 花ロードえにわ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -10230,12 +10353,9 @@
     "diretorio/wave-fukushima.json::裏磐梯"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre horário de funcionamento em 裏磐梯?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10250,9 +10370,12 @@
     "facts.json::複合商業施設（道の駅を核としたまちの賑わい拠点施設）"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre funcionamento em 複合商業施設（道の駅を核としたまちの賑わい拠点施設）?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10321,8 +10444,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 象潟?",
-    "O que a fonte oficial registra sobre onsen no local em 道の駅象潟　ねむの丘?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 象潟?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -10356,16 +10478,13 @@
     "facts.json::道の駅 赤城の恵"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 赤城の恵?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 赤城の恵?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.hrr.mlit.go.jp/i/road/michieki/niigata/izumozk/info4.html": {
@@ -10410,12 +10529,9 @@
     "diretorio/wave-niigata.json::越後市振の関"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre cenário em 越後市振の関?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10434,10 +10550,16 @@
     "facts.json::道の駅 はなやま"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 路田里はなやま?"
+   ],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre fechamento definitivo em 路田里はなやま?"
+   ],
    "metricas_painel": []
   },
   "https://www.thr.mlit.go.jp/noshiro/douro/mitinoeki/minehama/minehama.htm": {
@@ -10576,12 +10698,9 @@
     "facts.json::道の駅 やまびこ館"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅 やまびこ館?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10664,9 +10783,12 @@
     "facts.json::道の駅 両神温泉薬師の湯"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 両神温泉薬師の湯?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10721,6 +10843,23 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://explorekazuno.jp/buy/ooyu/michinoekioyu/": {
+   "fatos": [
+    "道の駅 大湯 — cachorro no local: a fonte oficial não diz",
+    "道の駅 大湯 — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅 大湯 — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅 大湯 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::道の駅 大湯"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/32_hiraizumi.html": {
    "fatos": [
     "道の駅 平泉 — cachorro no local: a fonte oficial não diz",
@@ -10749,12 +10888,9 @@
     "facts.json::道の駅 村田"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 村田?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10820,12 +10956,9 @@
     "facts.json::道の駅 津軽白神 Beech nishimeya"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅 津軽白神 Beech nishimeya?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10840,9 +10973,12 @@
     "facts.json::道の駅 津軽白神(西目屋村)"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅 津軽白神(西目屋村)?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11033,7 +11169,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅　パレットピアおおの?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅　パレットピアおおの?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -11188,9 +11324,12 @@
     "facts.json::道の駅「紫波」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅「紫波」?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11293,13 +11432,69 @@
     "facts.json::道の駅おおた"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅おおた?",
-    "O que a fonte oficial registra sobre funcionamento em 道の駅おおた?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅おおた?"
    ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅おおた?"
+   ],
+   "metricas_painel": []
+  },
+  "https://www.city.kazuno.lg.jp/soshiki/kankou_koutsu/kankokoryu/gyomu/2/3/2/2002.html": {
+   "fatos": [
+    "道の駅おおゆ(湯の駅おおゆ) — cachorro no local: a fonte oficial não diz",
+    "道の駅おおゆ(湯の駅おおゆ) — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅おおゆ(湯の駅おおゆ) — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅おおゆ(湯の駅おおゆ) — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::道の駅おおゆ(湯の駅おおゆ)"
+   ],
+   "datasets": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅おおゆ(湯の駅おおゆ)?"
+   ],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://michinoekioga.co.jp/": {
+   "fatos": [
+    "道の駅おが — cachorro no local: a fonte oficial não diz",
+    "道の駅おが — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅おが — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅おが — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::道の駅おが"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.michi-no-eki.jp/stations/views/19915": {
+   "fatos": [
+    "道の駅おが — cachorro no local: a fonte oficial não diz",
+    "道の駅おが — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅おが — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅おが — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::道の駅おが"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11331,12 +11526,9 @@
     "facts.json::道の駅かづの あんとらあ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅かづの あんとらあ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11427,12 +11619,9 @@
     "facts.json::道の駅そうべつ情報館アイ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre funcionamento em 道の駅そうべつ情報館アイ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11447,9 +11636,12 @@
     "facts.json::道の駅そうべつ情報館ｉ（アイ）"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre funcionamento em 道の駅そうべつ情報館ｉ（アイ）?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11464,16 +11656,14 @@
     "facts.json::道の駅つる"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅つる?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅つる?",
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅つる?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅つる?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AE%E3%81%A0": {
@@ -11541,9 +11731,12 @@
     "facts.json::道の駅みさわ総合案内施設 くれ馬ぱ～く"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅みさわ総合案内施設 くれ馬ぱ～く?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11575,12 +11768,9 @@
     "facts.json::道の駅ゆ～さ浅虫"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅ゆ～さ浅虫?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11993,7 +12183,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅・村田?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅・村田?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -12009,16 +12199,10 @@
     "facts.json::道の駅・米山"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?"
-   ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.michinoeki-tohoku.com/michinoeki/miyagi/184": {
@@ -12032,9 +12216,12 @@
     "facts.json::道の駅・路田里（ろうたりい）はなやま"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅・路田里（ろうたりい）はなやま?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -12172,16 +12359,13 @@
     "facts.json::道の駅厚岸グルメパーク"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅厚岸グルメパーク?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅厚岸グルメパーク?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://oirase.or.jp/": {
@@ -12212,12 +12396,9 @@
     "facts.json::道の駅岩城"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅岩城?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -12232,9 +12413,12 @@
     "facts.json::道の駅岩城　アキタウミヨコ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre onsen no local em 道の駅岩城　アキタウミヨコ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -12390,10 +12574,40 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅草津運動茶屋公園?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅草津運動茶屋公園?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅草津運動茶屋公園?"
    ],
    "perguntas_amostra": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅草津運動茶屋公園?"
+   ],
+   "metricas_painel": []
+  },
+  "https://www.yuainomori.com/": {
+   "fatos": [
+    "道の駅那須高原友愛の森 — cachorro no local: PODE (ver citação)",
+    "道の駅那須高原友愛の森 — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅那須高原友愛の森 — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅那須高原友愛の森 — onsen no local: a fonte oficial não diz",
+    "那須高原友愛の森 — cachorro (pet): PODE",
+    "那須高原友愛の森 — dormir no carro (pernoite): a fonte oficial não diz",
+    "那須高原友愛の森 — fechamento definitivo: NÃO FECHOU (segue aberto)"
+   ],
+   "fichas": [
+    "diretorio/wave-tochigi.json::那須高原友愛の森",
+    "facts.json::道の駅那須高原友愛の森"
+   ],
+   "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅那須高原友愛の森?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 那須高原友愛の森?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 那須高原友愛の森?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅那須高原友愛の森?"
    ],
    "metricas_painel": []
   },
@@ -12412,13 +12626,17 @@
     "facts.json::道の駅錦秋湖"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅錦秋湖?",
     "O que a fonte oficial registra sobre fechamento definitivo em 錦秋湖?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre fechamento em 道の駅錦秋湖?"
+   ],
    "metricas_painel": []
   },
   "https://www.morioka-hachimantai.jp/spot/710/": {
@@ -12690,7 +12908,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 釜石仙人峠?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 釜石仙人峠?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -12847,16 +13065,13 @@
     "diretorio/wave-niigata.json::風の丘米山"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre banho no local em 風の丘米山?"
    ],
-   "perguntas_amostra": [
-    "O que a fonte oficial registra sobre banho no local em 風の丘米山?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.michi-no-eki.jp/stations/views/19218": {
@@ -12997,13 +13212,16 @@
     "diretorio/wave-gifu.json::馬瀬　美輝の里"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre banho no local em 馬瀬　美輝の里?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "O que a fonte oficial registra sobre banho no local em 馬瀬　美輝の里?"
+   ],
    "metricas_painel": []
   },
   "https://www.tohokukanko.jp/attractions/detail_1006851.html": {
@@ -13139,13 +13357,16 @@
     "diretorio/wave-niigata.json::Ｒ２９０とちお"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em Ｒ２９０とちお?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em Ｒ２９０とちお?"
+   ],
    "metricas_painel": []
   },
   "http://www.takayama-kanko.jp/": {
@@ -13176,16 +13397,13 @@
     "facts.json::Blume Messe Akita"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em Blume Messe Akita?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em Blume Messe Akita?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.harrypotter.com/discover-experiences/experiences/warner-bros-studio-tour-tokyo-the-making-of-harry-potter": {
@@ -13372,7 +13590,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso em Prefeitura de Gyoda (行田市)?"
+    "Segundo a fonte oficial, qual é a regra sobre 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — taxa em Prefeitura de Gyoda (行田市)?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -13694,12 +13912,9 @@
     "facts.json::なっぷ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em なっぷ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13786,9 +14001,12 @@
     "facts.json::道の駅みんまや"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みんまや?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13837,9 +14055,12 @@
     "facts.json::アラフォーだらけの大運動会"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre fechamento em アラフォーだらけの大運動会?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13905,12 +14126,9 @@
     "facts.json::ハリー・ポッター スタジオツアー東京"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre melhor época em ハリー・ポッター スタジオツアー東京?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13925,9 +14143,12 @@
     "facts.json::ハリー・ポッターショップキングズクロス"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre melhor época em ハリー・ポッターショップキングズクロス?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14030,12 +14251,9 @@
     "facts.json::七戸町"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 七戸町?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14080,9 +14298,12 @@
     "facts.json::停止対象サイト一覧"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 停止対象サイト一覧?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14244,26 +14465,6 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
-  "https://onj-airterminal.com/": {
-   "fatos": [
-    "大館能代空港 — cachorro (pet): a fonte oficial não diz",
-    "大館能代空港 — cachorro no local: a fonte oficial não diz",
-    "大館能代空港 — dormir no carro (pernoite): a fonte oficial não diz",
-    "大館能代空港 — fechamento definitivo: a fonte oficial não diz",
-    "大館能代空港 — fechamento: a fonte oficial não diz",
-    "大館能代空港 — onsen no local: a fonte oficial não diz"
-   ],
-   "fichas": [
-    "diretorio/wave-akita.json::大館能代空港",
-    "facts.json::大館能代空港"
-   ],
-   "datasets": [
-    "dados/dataset-v1.jsonl"
-   ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
-   "metricas_painel": []
-  },
   "https://www.akita-tourism.com/member/content/184": {
    "fatos": [
     "天王グリーンランド（道の駅てんのう） — cachorro no local: a fonte oficial não diz",
@@ -14326,12 +14527,9 @@
     "facts.json::宮古島"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮古島?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14397,16 +14595,10 @@
     "facts.json::常陸太田市道の駅"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre funcionamento em 常陸太田市道の駅?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre funcionamento em 常陸太田市道の駅?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.town.hiraizumi.iwate.jp/": {
@@ -14420,9 +14612,12 @@
     "facts.json::平泉町ホームページ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 平泉町ホームページ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14537,16 +14732,10 @@
    ],
    "fichas": [],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo em 日本年金機構 (Serviço de Pensão do Japão?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo em 日本年金機構 (Serviço de Pensão do Japão?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://a-woodyland.jp/pages/10/": {
@@ -14663,9 +14852,12 @@
     "facts.json::沼田市"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre funcionamento em 沼田市?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14814,6 +15006,23 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://odate-noshiro-airport.com/": {
+   "fatos": [
+    "秋田犬に会える — cachorro no local: a fonte oficial não diz",
+    "秋田犬に会える — dormir no carro (pernoite): a fonte oficial não diz",
+    "秋田犬に会える — fechamento: a fonte oficial não diz",
+    "秋田犬に会える — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::秋田犬に会える"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.akita-gt.org/shop/fureai_jumonji.html": {
    "fatos": [
     "秋田県グリーン・ツーリズムポータルサイト 「美の国秋田・桃源郷をゆく」 — cachorro no local: a fonte oficial não diz",
@@ -14828,6 +15037,60 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.pref.akita.lg.jp/pages/archive/98230": {
+   "fatos": [
+    "美の国あきたネット — cachorro no local: a fonte oficial não diz",
+    "美の国あきたネット — dormir no carro (pernoite): a fonte oficial não diz",
+    "美の国あきたネット — fechamento: a fonte oficial não diz",
+    "美の国あきたネット — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::美の国あきたネット"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://ugokanko.com/": {
+   "fatos": [
+    "羽後町観光物産協会 — cachorro no local: a fonte oficial não diz",
+    "羽後町観光物産協会 — dormir no carro (pernoite): a fonte oficial não diz",
+    "羽後町観光物産協会 — fechamento: a fonte oficial não diz",
+    "羽後町観光物産協会 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::羽後町観光物産協会"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.noshiro.lg.jp/section/kankyo-sangyo/kanko/oshirase/14037": {
+   "fatos": [
+    "能代市 — cachorro no local: a fonte oficial não diz",
+    "能代市 — dormir no carro (pernoite): a fonte oficial não diz",
+    "能代市 — fechamento: a fonte oficial não diz",
+    "能代市 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::能代市"
+   ],
+   "datasets": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 能代市?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14897,7 +15160,8 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 車中泊ノート?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 車中泊ノート?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 車中泊ノート?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -14947,12 +15211,9 @@
     "facts.json::道の駅 中山盆地"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 中山盆地?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -15214,6 +15475,23 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://michinoekioga-ec.com/": {
+   "fatos": [
+    "道の駅おが — cachorro no local: a fonte oficial não diz",
+    "道の駅おが — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅おが — fechamento: a fonte oficial não diz",
+    "道の駅おが — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas": [
+    "facts.json::道の駅おが"
+   ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://note.com/ggk8/n/nb919b6deaa05": {
    "fatos": [
     "道の駅かくだ — cachorro no local: a fonte oficial não diz",
@@ -15225,10 +15503,16 @@
     "facts.json::道の駅かくだ"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅かくだ?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅かくだ?"
+   ],
    "metricas_painel": []
   },
   "https://visitakita.com/tourist-guide/guide35/": {
@@ -15497,12 +15781,9 @@
     "facts.json::道の駅自然体感しむかっぷ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅自然体感しむかっぷ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -15797,11 +16078,49 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://www.city.gyoda.lg.jp/material/files/group/18/bunnbetsu.pdf": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別 (tabela por item) (tabela oficial de separação de lixo por item de Gyoda — regime pós-nova-usina) — item_pet_futuro: a partir da nova usina (稼働 prevista para 2028-04-01; coluna <新施設稼働後>, proposta da secretaria no 資料2), a garrafa PET ganha fluxo próprio: 資源物【ペットボトル】, coleta 2×/mês — e os plásticos do 燃やせるごみ passam a excluir o PET expressamente",
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別 (tabela por item) (tabela oficial de separação de lixo por item de Gyoda) — item_pet: garrafa PET (ペットボトル): no regime vigente (coluna <新施設稼働まで> da tabela comparativa oficial 資料2, de 2025-03-15), é item principal do fluxo 燃やせないごみ (não-queimável, coleta 2×/semana) — a tabela a lista na célula desse fluxo, após plásticos, embalagens plásticas e metais/vidros/cerâmica"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html": {
    "fatos": [
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — categorias: 6 fluxos: queimável (燃やせるごみ), não-queimável (燃やせないごみ), volumoso (粗大ごみ), perigoso (有害ごみ), reciclável — latas e vidros (資源物 缶・ビン類) e reciclável — papel e tecido (資源物 紙・布類)",
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/material/files/group/18/r8chikubetsu.pdf": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — calendario_distrito_ipponmachi: calendário 令和8年度 por distrito (tabela distrital oficial em PDF): em 一本町 (Ipponmachi), queimável seg–qua e sex; não-queimável toda seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; recursos — latas/vidros na 1ª segunda; recursos — papel/tecido no 2º sábado (a tabela distrital em PDF é a fonte deste fato; ver a nota de divergência no README da família)"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/material/files/group/18/R8gominofurikaeshuushuu.pdf": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — dias_substitutos: calendário 令和8年度 (2026–27): quando o dia de coleta cai em feriado, a prefeitura faz a coleta substituta (振替収集) nas datas da tabela oficial — fora das datas listadas, não há coleta substituta",
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみ収集カレンダー (calendário anual e dias substitutos de coleta de Gyoda) — dias_substitutos_fim_de_ano: na tabela oficial de 振替収集日 (令和8年度), o período de fim de ano considerado vai de 29/12 a 3/1"
    ],
    "fichas": [],
    "datasets": [
