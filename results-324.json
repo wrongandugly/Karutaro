@@ -1,0 +1,104 @@
+{
+ "kind": "fato",
+ "want_number": 324,
+ "want_what": "道の駅 木更津 うまくたの里 (千葉県木更津市)",
+ "swept_at": "2026-12-04T08:14:25+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 04/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 301s",
+ "quota_abort": true,
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅木更津 うまくたの里",
+   "url": "http://chiba-kisarazu.com/",
+   "domain": "chiba-kisarazu.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao",
+     "quote": "千葉県条例では、運転者に自動車を駐車又は停車するときのエンジン停止を義務付けています。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "当店は年末年始も休まず営業いたしております。"
+    }
+   ],
+   "read_at": "2026-12-04T08:14:25+09:00",
+   "read_pages": [
+    "http://chiba-kisarazu.com/",
+    "http://chiba-kisarazu.com/faq/",
+    "http://chiba-kisarazu.com/floorguide",
+    "http://chiba-kisarazu.com/access"
+   ],
+   "endereco": "の為、ナビでは表示されません。  ※お車でお越しのお客様は、 「木更津東インター」 または、  「セ"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅木更津 うまくたの里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 2,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}
