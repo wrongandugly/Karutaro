@@ -32,6 +32,11 @@ Regras de honestidade (o coração do produto):
     QUARENTENA: nada dele entra, as linhas são contadas e o nome é
     listado em metricas.json (guarda `nome_lixo`, dados/nomes.py —
     string de erro NÃO é nome de lugar, lição de 2026-12-02).
+  - lugar APOSENTADO por decisão registrada (dados/exclusoes.json,
+    com motivo e data — ex.: lugar pessoal retirado a pedido do
+    Fabricio) também não entra: as linhas são contadas por lugar e
+    listadas em metricas.json. Aposentadoria é estado reversível
+    por decisão — a fonte NÃO é apagada nem editada.
 
 Formato canônico do campo `fato` (o gerador depende dele):
     "<lugar> — <tópico>: <resposta>"
@@ -48,7 +53,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from dados.nomes import nome_lixo
+from dados.nomes import lugar_do_fato, nome_lixo
 
 VERSAO = "1.0"
 CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado", "nao_diz",
@@ -455,6 +460,40 @@ FONTES = (de_facts_json, de_waves, de_precos_varejo,
           de_indice_vida, de_hoteis, de_procedimentos)
 
 
+def _carrega_exclusoes(raiz):
+    """Lugares aposentados por decisão registrada
+    (dados/exclusoes.json): lista de {lugar, padroes, motivo, data}.
+    Arquivo ausente ou ilegível = nenhuma aposentadoria (o dataset
+    nasce completo) — a aposentadoria é sempre explícita."""
+    caminho = raiz / "dados" / "exclusoes.json"
+    if not caminho.exists():
+        return []
+    try:
+        bruto = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(bruto, dict):
+        return []
+    return [e for e in bruto.get("lugares", [])
+            if isinstance(e, dict) and e.get("lugar")]
+
+
+def _aposentado_de(linha, excl):
+    """Devolve o registro de aposentadoria do lugar da linha, ou
+    None. O casamento é no SEGMENTO DO LUGAR do fato canônico
+    (nunca no texto da resposta): nome exato do lugar ou um dos
+    padrões registrados contido no nome do lugar."""
+    lugar = lugar_do_fato(linha["fato"])
+    baixo = lugar.lower()
+    for e in excl:
+        if lugar == e["lugar"]:
+            return e
+        for p in e.get("padroes", []):
+            if p and p.lower() in baixo:
+                return e
+    return None
+
+
 def montar(raiz):
     """Devolve (linhas do dataset, stats de exclusão, quarentena
     de nomes-lixo: lista de {nome, motivo, fonte_arquivo})."""
@@ -474,6 +513,22 @@ def montar(raiz):
             continue
         vistos.add(chave)
         unicas.append(l)
+    # aposentadoria de lugares (decisão registrada em
+    # dados/exclusoes.json): nada do lugar sai no dataset — as
+    # linhas são contadas por lugar e listadas em metricas.json;
+    # benchmark, amostra e treino derivam do dataset e nascem
+    # limpos na mesma regeneração
+    excl = _carrega_exclusoes(raiz)
+    if excl:
+        mantidas = []
+        for l in unicas:
+            dono = _aposentado_de(l, excl)
+            if dono is None:
+                mantidas.append(l)
+            else:
+                stats["aposentados"] += 1
+                stats[f"aposentado::{dono['lugar']}"] += 1
+        unicas = mantidas
     return unicas, stats, quar
 
 
@@ -523,6 +578,26 @@ def metricas_de(linhas, stats, quar=()):
                      "nunca publicada, nunca 'corrigada' por "
                      "chute. Guarda: dados/nomes.py (nome_lixo)."),
         },
+        "lugares_aposentados": {
+            "total_linhas_excluidas": stats.get("aposentados", 0),
+            "lugares": [
+                {
+                    "lugar": e["lugar"],
+                    "motivo": e.get("motivo", ""),
+                    "data": e.get("data", ""),
+                    "linhas_excluidas": stats.get(
+                        f"aposentado::{e['lugar']}", 0),
+                }
+                for e in _carrega_exclusoes(
+                    Path(__file__).resolve().parent.parent)
+            ],
+            "nota": ("Lugar aposentado por decisão registrada "
+                     "(dados/exclusoes.json): nada dele entra no "
+                     "dataset — nem, por consequência, no benchmark, "
+                     "na amostra ou nos pares de treino. É estado "
+                     "com motivo e data, reversível por decisão; a "
+                     "fonte não é apagada."),
+        },
         "nota_geral": ("Preços de estatística oficial (e-Stat/MAFF/ANRE) "
                        "trazem a linha de crédito oficial como citação "
                        "quando o arquivo-fonte a registra; os demais "
@@ -569,6 +644,12 @@ def main():
         f"{mets['quarentena_nomes_lixo']['linhas_excluidas']} linhas "
         f"excluídas, nomes listados em metricas.json — guarda "
         f"`nome_lixo` (dados/nomes.py), lição de 2026-12-02.\n"
+        + ("".join(
+            f"- Lugar aposentado por decisão registrada: "
+            f"{a['lugar']} — {a['linhas_excluidas']} linha(s) fora "
+            f"({a['motivo']}, {a['data']}).\n"
+            for a in mets["lugares_aposentados"]["lugares"]
+            if a["linhas_excluidas"]))
     )
     (saida / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
     print(f"dataset-v1: {mets['total_fatos']} fatos | "
