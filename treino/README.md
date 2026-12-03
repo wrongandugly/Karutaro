@@ -27,7 +27,10 @@ travado de comportamento —
 
 Arquivos: `pares-v1.jsonl` (A/B/C) ·
 `contraste-temporal-v1.jsonl` (T) · `amostra-treino.jsonl`
-(amostra determinística e espalhada de todos os tipos) ·
+(amostra determinística e espalhada dos pares de
+comportamento — na geração atual são 60 pares A/B; os pares
+de contraste temporal são poucos e estão completos no
+arquivo próprio) ·
 `genealogia-treino.json` (cada par → sua origem, por campo
 gravado) · `resumo.json` (contagens e exclusões da geração).
 
