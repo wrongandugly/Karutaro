@@ -14,3 +14,7 @@ Histórico completo: uma linha por corrida e modelo — corrida nova acrescenta,
 ## Não rodaram na última corrida (v1-20261202-194615)
 
 - (todos os provedores rodaram)
+
+## Experimento A/B — contexto Places × Againdex
+
+- Placares e veredito em `avaliacao/ab/RELATORIO.md` (condição falseável nº 2 do estudo de mercado).
