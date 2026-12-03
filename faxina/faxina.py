@@ -45,6 +45,15 @@ A RONDA (checklist fixo):
      dataset (mesma chave (fato, url) do empacotador) contadas
      e listadas.
 
+  REGISTRO DE MANTIDOS — a ronda lê dados/mantidos.json: os
+  lugares mantidos por decisão registrada do Fabricio (critério
+  destino, 2026-12-03) NUNCA entram em lista de candidatos a
+  aposentadoria nem de órfãos de coleção — no relatório eles
+  aparecem como "mantido por decisão", não como achado de
+  coleção. A decisão trava a candidatura, não o achado de
+  qualidade: citação quebrada em lugar mantido segue pra
+  quarentena e pra fila normalmente.
+
 Determinístico, biblioteca padrão apenas, zero rede, zero olho.
 Escreve SOMENTE dentro de faxina/:
   faxina/fila-releitura.json · faxina/quarentena.json ·
@@ -415,6 +424,49 @@ def duplicatas_dataset(raiz):
 
 
 # ------------------------------------------------------------------
+# registro de mantidos — decisão do Fabricio (2026-12-03)
+# ------------------------------------------------------------------
+
+def lugares_mantidos(raiz):
+    """Lê dados/mantidos.json e devolve {nome: entrada} dos
+    lugares com decisão 'mantido'. Arquivo ausente ou ilegível
+    devolve {} — a ronda declara no relatório, sem chute."""
+    bruto = _ler_json(raiz / 'dados' / 'mantidos.json')
+    if not isinstance(bruto, dict):
+        return {}
+    mantidos = {}
+    for entrada in bruto.get('lugares') or []:
+        if not isinstance(entrada, dict):
+            continue
+        nome = entrada.get('lugar')
+        if isinstance(nome, str) and nome.strip() and \
+                entrada.get('decisao') == 'mantido':
+            mantidos[nome.strip()] = entrada
+    return mantidos
+
+
+def separar_candidatos(nomes, mantidos):
+    """Separa os nomes de uma lista de candidatos (a
+    aposentadoria, a órfão de coleção, a qualquer varredura de
+    coleção) entre os listáveis e os retidos pelo registro de
+    mantidos. Lugar mantido por decisão NUNCA é candidato: a
+    decisão já foi tomada. Devolve (listaveis, retidos), na
+    ordem de entrada, sem repetir nome."""
+    listaveis, retidos = [], []
+    for nome in nomes:
+        if not isinstance(nome, str) or not nome.strip():
+            continue
+        nome = nome.strip()
+        if nome in listaveis or nome in retidos:
+            continue
+        if nome in mantidos:
+            retidos.append(nome)
+        else:
+            listaveis.append(nome)
+    return listaveis, retidos
+
+
+# ------------------------------------------------------------------
 # fila e quarentena — acúmulo com estado, nunca remoção
 # ------------------------------------------------------------------
 
@@ -547,6 +599,15 @@ def rodar(raiz, agora=None):
     atencao, totais_pilha = pilha_velha(raiz, hoje)
     duplicadas, total_dataset = duplicatas_dataset(raiz)
 
+    # registro de mantidos — a ronda lê e respeita a decisão:
+    # lugar mantido nunca vira candidato de coleção
+    mantidos = lugares_mantidos(raiz)
+    encontrados = {a['lugar'] for a in achados}
+    encontrados |= {p['lugar'] for p in pedidos}
+    encontrados |= {i['nome'] for i in atencao}
+    _, mantidos_achados = separar_candidatos(
+        sorted(encontrados), mantidos)
+
     # fila + quarentena (acúmulo com estado)
     fila_antiga = _ler_json(raiz / 'faxina' / 'fila-releitura.json')
     fila = _mesclar_fila(fila_antiga, achados, pedidos, hoje)
@@ -565,6 +626,7 @@ def rodar(raiz, agora=None):
         'divergencias_contas': len(divergencias),
         'estacionados_atencao': len(atencao),
         'duplicatas_dataset': len(duplicadas),
+        'lugares_mantidos': len(mantidos),
     }
     rodadas.append(resumo_ronda)
     registro = {'rodadas': rodadas, 'orfaos_vistos': orfaos_vistos}
@@ -573,7 +635,7 @@ def rodar(raiz, agora=None):
         agora, resumo_ronda, achados, orfas_atuais, orfas_resolvidas,
         torre_lida, pedidos, impacto_lido, divergencias, conferidos,
         atencao, totais_pilha, duplicadas, total_dataset, fila,
-        quarentena, rodadas)
+        quarentena, rodadas, mantidos, mantidos_achados)
 
     saidas = {
         'faxina/fila-releitura.json': json.dumps(
@@ -594,7 +656,8 @@ def rodar(raiz, agora=None):
 def _renderizar(agora, resumo, achados, orfas, orfas_resolvidas,
                 torre_lida, pedidos, impacto_lido, divergencias,
                 conferidos, atencao, totais_pilha, duplicadas,
-                total_dataset, fila, quarentena, rodadas):
+                total_dataset, fila, quarentena, rodadas,
+                mantidos, mantidos_achados):
     L = []
     L.append('# FAXINA — relatório da ronda')
     L.append('')
@@ -703,6 +766,31 @@ def _renderizar(agora, resumo, achados, orfas, orfas_resolvidas,
         L.append(f'  - [{e["origem"]}] {e["lugar"]} · '
                  f'{e["motivo"]} · desde {e["desde"]}')
     L.append('')
+    L.append('## 6 · Lugares mantidos por decisão')
+    L.append('')
+    if not mantidos:
+        L.append('- dados/mantidos.json ausente ou ilegível '
+                 'nesta ronda — item declarado, sem chute.')
+    else:
+        L.append(f'- A ronda lê dados/mantidos.json: '
+                 f'**{len(mantidos)}** lugar(es) mantido(s) por '
+                 'decisão registrada. Lugar mantido NÃO entra em '
+                 'lista de candidatos a aposentadoria nem de '
+                 'órfãos de coleção — a decisão já foi tomada:')
+        for nome in sorted(mantidos):
+            entrada = mantidos[nome]
+            criterio = entrada.get('criterio') or '—'
+            data = entrada.get('data') or '—'
+            detalhe = entrada.get('detalhe') or ''
+            L.append(f'  - {nome} — **mantido por decisão** '
+                     f'(critério {criterio}, {data}): {detalhe}')
+        if mantidos_achados:
+            L.append('- Destes, apareceram nos achados desta '
+                     'ronda: ' + ' · '.join(mantidos_achados) +
+                     '. O achado de qualidade continua valendo; '
+                     'o que a decisão trava é a candidatura de '
+                     'coleção.')
+    L.append('')
     L.append('## Histórico das rondas')
     L.append('')
     L.append('| rodada | quebradas | pedidos impacto | fila '
@@ -724,7 +812,9 @@ def main():
           f'quebrada(s), {resumo["pedidos_impacto"]} pedido(s) '
           f'do impacto, {resumo["fila_pendentes"]} pendente(s) '
           f'na fila, {resumo["divergencias_contas"]} '
-          'divergência(s) de contas.')
+          'divergência(s) de contas, '
+          f'{resumo["lugares_mantidos"]} lugar(es) mantido(s) '
+          'respeitado(s).')
 
 
 if __name__ == '__main__':
