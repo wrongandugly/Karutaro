@@ -16,7 +16,14 @@ Cobrem os portões inegociáveis:
      entra no dataset e o nao_diz local vira categoria nao_diz;
   8. a união das ondas: a onda nacional grava os arquivos
      próprios e fatos.json passa a conter local + nacional,
-     sem duplicar em corridas repetidas.
+     sem duplicar em corridas repetidas;
+  9. a decodificação por charset: página Shift_JIS (declarada
+     no cabeçalho ou no <meta>) decodifica pro japonês certo —
+     o defeito que devolvia lixo do MIC pro leitor UTF-8;
+ 10. PDF pelo olho de papel: item cuja fonte é PDF com texto
+     embutido vira fato com a procedência do método
+     (metodo_leitura papel:texto); PDF sem texto legível
+     estaciona com PAPEL_SEM_TEXTO, sem travar a corrida.
 
 Rodar: python3 -m procedimentos.teste_procedimentos (raiz do repo)
 """
@@ -210,10 +217,81 @@ def teste_uniao_ondas():
     assert len(uniao2) == 2, len(uniao2)
 
 
+def teste_charset():
+    frase = "転入をした日から14日以内に届け出てください"
+    bruto = ("<html><body><p>" + frase + "</p></body></html>"
+             ).encode("shift_jis")
+    # declarado no cabeçalho HTTP
+    assert coleta.decodificar_html(
+        bruto, "text/html; charset=Shift_JIS").find(frase) >= 0
+    # declarado no <meta charset>
+    bruto_meta = ("<html><head><meta charset=\"Shift_JIS\">"
+                  "</head><body><p>" + frase + "</p></body>"
+                  "</html>").encode("shift_jis")
+    assert coleta.decodificar_html(bruto_meta).find(frase) >= 0
+    # sem declaração nenhuma: a reserva CP932 salva o texto
+    assert coleta.decodificar_html(bruto).find(frase) >= 0
+    # UTF-8 continua UTF-8 (sem regressão)
+    bruto8 = ("<html><body><p>" + frase + "</p></body></html>"
+              ).encode("utf-8")
+    assert coleta.decodificar_html(bruto8).find(frase) >= 0
+
+
+def _item_pdf(**kw):
+    base = {
+        "procedimento": "ごみの分別 (tabela por item)",
+        "rotulo": "tabela de separação (fixture)",
+        "nivel": "local",
+        "orgao": "Prefeitura de Gyoda — 環境課",
+        "campo": "item_pet",
+        "valor": "garrafa PET no fluxo do documento-fixture",
+        "veredito": "registrado",
+        "citacao": ("ペットボトルは燃やせないごみとして"
+                    "出してください"),
+        "fonte": "site oficial da Prefeitura de Gyoda — PDF",
+        "url": ("https://www.city.gyoda.lg.jp/material/files/"
+                "fixture.pdf"),
+    }
+    base.update(kw)
+    return base
+
+
+def _fixtures_papel():
+    raiz = Path(__file__).resolve().parent.parent / "papel"
+    return raiz / "fixtures"
+
+
+def teste_pdf_via_papel():
+    fixture = _fixtures_papel() / "texto-embutido.pdf"
+    if not fixture.exists():
+        print("  (pulado: fixture do papel ausente)")
+        return
+    dados = fixture.read_bytes()
+    plano = {"itens": [_item_pdf()]}
+    fatos, est, _ = coleta.executar(
+        plano, FONTES, buscar_fn=_busca_fixture,
+        buscar_bytes_fn=lambda url: dados, hoje="2026-12-03")
+    assert len(fatos) == 1 and not est, (fatos, est)
+    assert fatos[0]["metodo_leitura"].startswith(
+        "papel:texto"), fatos[0]
+    # PDF sem texto legível: estaciona com PAPEL_SEM_TEXTO
+    vazio = _fixtures_papel() / "vazio.pdf"
+    if vazio.exists():
+        dados_vazio = vazio.read_bytes()
+        fatos2, est2, _ = coleta.executar(
+            plano, FONTES, buscar_fn=_busca_fixture,
+            buscar_bytes_fn=lambda url: dados_vazio,
+            hoje="2026-12-03")
+        assert fatos2 == [], fatos2
+        assert any(e["motivo"] == "PAPEL_SEM_TEXTO"
+                   for e in est2), est2
+
+
 def main():
     testes = [teste_esquema, teste_portao_citacao, teste_camadas,
               teste_estaciona_pdf, teste_vencimento_fiscal,
-              teste_integracao_empacotador, teste_uniao_ondas]
+              teste_integracao_empacotador, teste_uniao_ondas,
+              teste_charset, teste_pdf_via_papel]
     for t in testes:
         t()
         print(f"ok: {t.__name__}")
