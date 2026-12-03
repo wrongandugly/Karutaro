@@ -1,9 +1,9 @@
 {
  "want": {
-  "number": 312,
-  "what": "道の駅 おおつの里 (千葉県南房総市)",
+  "number": 286,
+  "what": "道の駅 思川 (栃木県小山市)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=14 — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=13 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
   "posted_at": "2026-11-30T13:12:00+09:00",
   "active": true,
@@ -12,26 +12,29 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 312,
-  "want_what": "道の駅 おおつの里 (千葉県南房総市)",
-  "swept_at": "2026-12-03T15:22:53+09:00",
+  "want_number": 286,
+  "want_what": "道の駅 思川 (栃木県小山市)",
+  "swept_at": "2026-12-03T18:29:16+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 4,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 6,
   "rejected": 0,
   "notes": [
+   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 03/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 4
    }
   ],
   "passada": "completa",
@@ -54,23 +57,264 @@
     "label": "Estação está fechada?"
    }
   ],
-  "places": [],
-  "answered": 0,
+  "armadilha": [
+   {
+    "lugar": "思川",
+    "criterio": "onsen",
+    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "nao_diz",
+    "citacao": "温泉施設",
+    "tipo": "numero_fora_da_citacao",
+    "acao": "rebaixado"
+   }
+  ],
+  "places": [
+   {
+    "layer": "oficial",
+    "name": "道の駅 思川",
+    "url": "http://www.michinoekiomoigawa.co.jp/",
+    "domain": "www.michinoekiomoigawa.co.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "【営業時間】  9時～18時  9時～18時"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "http://www.michinoekiomoigawa.co.jp/"
+    ]
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 思川",
+    "url": "https://www.michinoekiomoigawa.co.jp/",
+    "domain": "www.michinoekiomoigawa.co.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "【営業時間】  9時～18時  9時～18時"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "https://www.michinoekiomoigawa.co.jp/"
+    ]
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅思川",
+    "url": "https://www.city.oyama.tochigi.jp/kurashi/shisetsu-koutsuu/koukyo_shisetsu/sonota/page001838.html",
+    "domain": "www.city.oyama.tochigi.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "営業時間 11時00分から21時00分（ラストオーダーは20時）"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "https://www.city.oyama.tochigi.jp/kurashi/shisetsu-koutsuu/koukyo_shisetsu/sonota/page001838.html",
+     "https://www.city.oyama.tochigi.jp/kurashi/shisetsu-koutsuu/",
+     "https://www.city.oyama.tochigi.jp/guide/"
+    ],
+    "endereco": "小山市大字下国府塚（しもこうつか）25番地1"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅よしおか温泉",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=13",
+    "domain": "www.kanto-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "sim",
+      "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "sim",
+      "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=13",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒323-0065　栃木県小山市大字下国府塚25-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "思川",
+    "url": "https://www.michi-no-eki.jp/stations/views/19067",
+    "domain": "www.michi-no-eki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "numero_fora_da_citacao"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "営業時間 \n                 9:00～18:00＜店舗・季節により異なる＞"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "https://www.michi-no-eki.jp/stations/views/19067"
+    ],
+    "endereco": "323-0065 栃木県小山市大字下国府塚25-1"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅",
+    "url": "https://www.michinoeki-isikawa.com/",
+    "domain": "www.michinoeki-isikawa.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "sim",
+      "quote": "ドッグラン"
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "年中無休"
+     }
+    ],
+    "read_at": "2026-12-03T18:29:16+09:00",
+    "read_pages": [
+     "https://www.michinoeki-isikawa.com/",
+     "https://www.michinoeki-isikawa.com/index.php",
+     "https://www.michinoeki-isikawa.com/images/nyutaijyou20260508.pdf",
+     "https://www.michinoeki-isikawa.com/concept.php"
+    ]
+   }
+  ],
+  "answered": 4,
   "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+   "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+   "【道の駅 思川】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+   "【道の駅 思川】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+   "【道の駅思川】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
   ],
   "eye_errors": {
    "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
   },
-  "eye_calls": 0,
+  "eye_calls": 6,
   "sinais_dificeis": {
-   "fetch_falhas": 0,
+   "fetch_falhas": 2,
    "pdf_falhas": 0,
-   "nav_seguida": false
-  },
-  "estacionada": {
-   "motivo": "OUTRO",
-   "nota": "leitura não completou (sem lugares lidos)"
+   "nav_seguida": true
   }
  },
  "wants": [
@@ -2710,23 +2954,16 @@
  ],
  "changes": [
   {
-   "name": "車中泊ノート",
-   "url": "https://shachuhaku-note.com/spots/gunma/c4169b41f/michinoeki-kawabadenenpuraza",
-   "at": "2026-12-03T15:00:32+09:00",
+   "name": "草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
+   "at": "2026-12-03T17:55:14+09:00",
    "diffs": [
     {
-     "criterion": "car_sleep",
-     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "criterion": "onsen",
+     "label": "Tem onsen e quanto custa?",
      "from": "sim",
      "to": "nao_diz",
      "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "from": "nao_diz",
-     "to": "nao",
-     "quote": "12月1日（火）より冬季営業期間となり、定休日を変更させていただきます。"
     }
    ]
   }
