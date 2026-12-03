@@ -1,6 +1,14 @@
 name: karutaro-sondas
 on:
   workflow_dispatch:
+  schedule:
+    # Completamento da prova: 09:30 JST (00:30 UTC), depois da
+    # virada das cotas diárias dos provedores e longe das
+    # corridas de domingo (A/B 02:00, avaliador 03:00 JST).
+    # O executor RETOMA a parcial herdando as respostas
+    # válidas — e, com tudo completo, não chama nem grava
+    # nada (a agenda vira uma vigia sem custo).
+    - cron: '30 0 * * *'
   push:
     paths:
       - 'procedimentos/rodar-sondas.json'
@@ -35,4 +43,8 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "procedimentos: resultados das sondas" procedimentos/resultados-sondas procedimentos/placar-sondas.md
+          if [ -n "$(git status --porcelain -- procedimentos/resultados-sondas procedimentos/placar-sondas.md)" ]; then
+            python3 salva.py "procedimentos: resultados das sondas" procedimentos/resultados-sondas procedimentos/placar-sondas.md
+          else
+            echo "sem resultados novos para gravar"
+          fi
