@@ -224,6 +224,27 @@ def teste_orcamento_respeitado():
     print("ok — orçamento: para no teto e declara os restantes")
 
 
+def teste_fechamento_contexto():
+    # estrada em fechamento de inverno NÃO é a estação fechada
+    pagina_estrada = ("国道292号線および国道405号線は"
+                      "冬期閉鎖となりました。")
+    v, _ = A.evidenciar_fechamento(pagina_estrada)
+    assert v is None, v
+    # dia de fechamento regular é operação, não fechamento
+    v, cit = A.evidenciar_fechamento("定休日 水曜日（年始は休館）")
+    assert v == "nao", (v, cit)
+    # fechamento de verdade, sem horário: conta
+    v, cit = A.evidenciar_fechamento(
+        "当施設は2025年3月をもって閉館しました。")
+    assert v == "sim", (v, cit)
+    # horário + fechamento forte juntos: inconclusivo
+    v, _ = A.evidenciar_fechamento(
+        "営業時間 9:00～18:00\n当施設は閉館しました。")
+    assert v is None, v
+    print("ok — fechamento: contexto de estrada/定休日 não vira "
+          "fechamento do lugar")
+
+
 def teste_decodificacao_cp932():
     bruto = "営業時間 9:00～18:00".encode("cp932")
     assert A.decodificar_html(bruto, "text/html") == \
@@ -240,8 +261,9 @@ def main():
     teste_divergencia_mole_nao_corrige()
     teste_marcador_literal_corrige()
     teste_orcamento_respeitado()
+    teste_fechamento_contexto()
     teste_decodificacao_cp932()
-    print("ARRUMADOR: 9 testes verdes")
+    print("ARRUMADOR: 10 testes verdes")
     return 0
 
 
