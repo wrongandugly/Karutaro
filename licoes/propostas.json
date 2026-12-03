@@ -4978,5 +4978,189 @@
    "criterio": "car_sleep",
    "url": "https://www.agrinet.pref.tochigi.lg.jp/tochigi-nouson-meguri/archives/spot_all_season/hureainosato"
   }
+ },
+ {
+  "id": "L-9605a2",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "A página menciona \"温泉施設\" sem detalhar banho ou taxa",
+  "did": "A leitura interpretou isso como presença de onsen",
+  "result": "Veredito mudou de sim para nao_diz",
+  "lesson": "Verifique se há descrição explícita de banho ou cobrança antes de concluir que existe onsen",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19072"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9605a2dcf3f8",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 291",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19072"
+  }
+ },
+ {
+  "id": "L-5ddc56",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "A página menciona \"温泉施設\" sem detalhar banho ou taxa",
+  "did": "A leitura interpretou isso como presença de onsen",
+  "result": "Veredito mudou de sim para nao_diz",
+  "lesson": "Confirme a existência de instalações de banho; menção genérica não basta",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19073"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5ddc56f75968",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 292",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19073"
+  }
+ },
+ {
+  "id": "L-2dfdc3",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Texto descreve \"天然温泉\" no contexto de área ou fonte",
+  "did": "A leitura assumiu que há onsen disponível para uso",
+  "result": "Veredito mudou de sim para nao_diz",
+  "lesson": "Mesmo que haja fonte termal, procure indicação de banho ou taxa antes de marcar onsen",
+  "evidence": {
+   "quote": "広い敷地の中には天然温泉や宿泊施設、レストラン、地元の新鮮な野菜を取りそろえる直売所があり",
+   "url": "http://www.tck.or.jp/michinoeki/eki/1.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2dfdc320b69d",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 297",
+   "criterio": "onsen",
+   "url": "http://www.tck.or.jp/michinoeki/eki/1.html"
+  }
+ },
+ {
+  "id": "L-f4524d",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Descrição fala de \"湯量豊富な高根沢温泉の源泉\" mas não cita banho público",
+  "did": "A leitura concluiu que há onsen para visitantes",
+  "result": "Veredito mudou de sim para nao_diz",
+  "lesson": "Procure menção explícita de instalações de banho ou preço antes de afirmar que o local oferece onsen",
+  "evidence": {
+   "quote": "湯量豊富な高根沢温泉の源泉を敷地内に有し、広々とした浴室でゆったりと過ごすことができます。",
+   "url": "https://www.agrinet.pref.tochigi.lg.jp/tochigi-nouson-meguri/archives/spot_spring/genkiupmura"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f4524d739880",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 297",
+   "criterio": "onsen",
+   "url": "https://www.agrinet.pref.tochigi.lg.jp/tochigi-nouson-meguri/archives/spot_spring/genkiupmura"
+  }
+ },
+ {
+  "id": "L-914a48",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Camada oficial respondeu nao_diz, outra camada citou preço \"800円 → 1,000円\"",
+  "did": "A leitura aceitou a segunda camada como prova de onsen",
+  "result": "Conflito entre fontes",
+  "lesson": "Priorize a fonte oficial; busque declaração explícita no site antes de aceitar preços como evidência de serviço",
+  "evidence": {
+   "quote": "800円 → 1,000円 となります。",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "914a482c5c7b",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 287",
+   "criterio": "onsen",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  }
+ },
+ {
+  "id": "L-671870",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Camada oficial deu nao_diz para car_sleep, outra camada descreveu detalhadamente o RVパーク",
+  "did": "A leitura considerou a descrição como confirmação de espaço de carro‑cama",
+  "result": "Conflito entre fontes",
+  "lesson": "Confirme a disponibilidade do serviço no site oficial; descrição detalhada sem declaração explícita não basta",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン ... 無人管理の車中泊用スペースです。",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "671870b17411",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 287",
+   "criterio": "car_sleep",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  }
+ },
+ {
+  "id": "L-0cdadd",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Camada oficial deu nao_diz para dog, outra camada citou \"ドッグラン... 料金は無料です\"",
+  "did": "A leitura aceitou a segunda camada como prova de dog run",
+  "result": "Conflito entre fontes",
+  "lesson": "Verifique no site oficial se há menção explícita de dog run antes de mudar veredito",
+  "evidence": {
+   "quote": "安らぎの森四季の建物前に、広々としたドッグランが完成しました。約450m2の施設は、大型犬・小型犬用に分けられています。料金は無料です（全面貸切の場合は有料となります）。",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0cdadd279c2e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 287",
+   "criterio": "dog",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  }
+ },
+ {
+  "id": "L-64b7c4",
+  "created_run": "47098054578",
+  "created_at": "2026-12-03T21:23:06+09:00",
+  "situation": "Camada oficial deu nao_diz para closed, outra camada citou facilidades como estacionamento e banheiro",
+  "did": "A leitura interpretou a citação como indicação de que o local está aberto",
+  "result": "Conflito entre fontes",
+  "lesson": "Distinga entre informações de serviços e status de funcionamento; confirme abertura no site oficial antes de concluir",
+  "evidence": {
+   "quote": "※駐車場・トイレ・公衆電話は終日ご利用いただけます。",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "64b7c43ff601",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 287",
+   "criterio": "closed",
+   "url": "http://www.michinoeki-yunishigawa.jp/"
+  }
  }
 ]
