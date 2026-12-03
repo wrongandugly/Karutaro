@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-03T22:25:17+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-03T22:26:44+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -12,27 +12,27 @@ Gerado em 2026-12-03T22:25:17+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 
 - 17 fatos — https://www.jalan.net/ranking/onsen/SML_160605.html
 - 9 fatos — https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai
-- 7 fatos — https://www.karamushi.co.jp/michinoeki.html
-- 7 fatos — https://www.kirara289.jp/
-- 7 fatos — https://www.city.tochigi.lg.jp/site/tourism/1451.html
-- 7 fatos — https://gunma-kanko.jp/spots/615
-- 7 fatos — https://www.walkerplus.com/spot/ar0202s79760/
-- 7 fatos — https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html
+- 7 fatos — https://www.michinoeki-isikawa.com/
+- 7 fatos — https://www.michi-no-eki.jp/stations/views/19091
 - 7 fatos — https://yunoeki-oyu.jp/
-- 7 fatos — https://iwatetabi.jp/spots/5931/
+- 7 fatos — https://my-michi.com/2025/07/35769824/special-michiko53-6/
+- 7 fatos — https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/14_shiwa.html
+- 7 fatos — https://www.dan-b.com/sp/shops/photo/2764/
+- 7 fatos — https://www.michinoeki-tohoku.com/michinoeki/iwate/2625
+- 7 fatos — https://life.ja-group.jp/farm/market/detail?id=1698
 
 ## Maiores centros — lugares (fatos sobre)
 
 - 184 fatos — 道の駅よしおか温泉 (facts.json::道の駅よしおか温泉)
 - 28 fatos — 道後温泉 (facts.json::道後温泉)
 - 20 fatos — 道の駅おが (facts.json::道の駅おが)
+- 12 fatos — 東北「道の駅」連絡会 (facts.json::東北「道の駅」連絡会)
 - 12 fatos — アキタファン (facts.json::アキタファン)
 - 12 fatos — 道の駅 (facts.json::道の駅)
 - 12 fatos — 道の駅 大館ゆのさとう温泉 (facts.json::道の駅 大館ゆのさとう温泉)
-- 12 fatos — 宮城県庁 (facts.json::宮城県庁)
 - 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
-- 12 fatos — 東北「道の駅」連絡会 (facts.json::東北「道の駅」連絡会)
-- 8 fatos — Não identificado (facts.json::Não identificado)
+- 12 fatos — 宮城県庁 (facts.json::宮城県庁)
+- 8 fatos — 白沢 (facts.json::白沢)
 
 ## Cobertura e limites declarados
 
