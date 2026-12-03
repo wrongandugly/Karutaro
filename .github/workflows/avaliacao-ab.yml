@@ -1,6 +1,14 @@
 name: karutaro-avaliacao-ab
 on:
   workflow_dispatch:
+  schedule:
+    # domingo 02:00 JST (sabado 17:00 UTC) — antes da prova
+    # principal das 03:00, na janela morta de domingo, com a
+    # cota gratuita o mais livre que a semana permite. Entrou
+    # na agenda em 2026-12-03: as duas tentativas do dia
+    # abortaram por 429 (Groq TPM e cota diaria do Gemini
+    # gastas pelas cacadas) — ver avaliacao/ab/RELATORIO.md.
+    - cron: '0 17 * * 6'
   push:
     paths:
       - 'avaliacao/ab/rodar-ab.json'
@@ -24,10 +32,10 @@ jobs:
           python3 avaliacao/ab/teste_ab.py
       - name: A corrida A/B (Places x Againdex)
         env:
-          # Groq fora da ordem em 2026-12-03: estourou o limite
-          # de tokens/minuto na 1ª corrida (cota do dia gasta
-          # pelas caças). Melhor disponibilidade do dia = Gemini.
-          AB_PROVEDORES: "gemini,openrouter,cloudflare"
+          # Nas tentativas de 2026-12-03 a ordem foi restringida
+          # (AB_PROVEDORES) atrás de disponibilidade e os dois
+          # provedores tentados abortaram por 429; na agenda de
+          # domingo vale a ordem cheia da casa (Groq primeiro).
           AVALIACAO_PAUSA_GEMINI: "5"
           PYTHONDONTWRITEBYTECODE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
