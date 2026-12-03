@@ -15,7 +15,10 @@ Cobrem as regras inegociáveis:
      adulterado diverge com os dois números;
   5. órfãos entram e saem da lista (saída = resolvido, nunca
      sumiço);
-  6. duplicatas do dataset e pilha velha com idade.
+  6. duplicatas do dataset e pilha velha com idade;
+  7. registro de mantidos — o lugar mantido por decisão não
+     entra como candidato de coleção, e o que está fora do
+     registro continua listável.
 
 Rodar: python3 -m faxina.teste_faxina (raiz do repo)
 """
@@ -239,6 +242,48 @@ def teste_pilha_e_duplicatas():
           'do empacotador')
 
 
+def teste_mantidos_respeitados():
+    with tempfile.TemporaryDirectory() as tmp:
+        raiz = Path(tmp)
+        _arvore_base(raiz)
+        _escreve(raiz, 'dados/mantidos.json', {
+            'versao': 1,
+            'lugares': [{
+                'lugar': 'Blume Messe Akita',
+                'decisao': 'mantido',
+                'criterio': 'destino',
+                'detalhe': 'parque-destino com onsen',
+                'data': '2026-12-03',
+            }, {
+                'lugar': 'Lugar Ja Aposentado',
+                'decisao': 'aposentado',
+                'criterio': 'servico solto',
+                'detalhe': 'decisão foi sair — não é mantido',
+                'data': '2026-12-03',
+            }]})
+        mantidos = fx.lugares_mantidos(raiz)
+        assert set(mantidos) == {'Blume Messe Akita'}, mantidos
+        # o guardião da candidatura: quem está no registro NÃO
+        # é candidato; quem está fora continua listável
+        listaveis, retidos = fx.separar_candidatos(
+            ['Blume Messe Akita', 'Centro Solto de Exemplo'],
+            mantidos)
+        assert retidos == ['Blume Messe Akita'], retidos
+        assert listaveis == ['Centro Solto de Exemplo'], listaveis
+        # e a ronda publica o mantido como decisão, não achado
+        fx.rodar(raiz, agora=AGORA)
+        rel = (raiz / 'faxina' / 'RELATORIO.md').read_text(
+            encoding='utf-8')
+        assert 'mantido por decisão' in rel, rel
+        assert 'Blume Messe Akita' in rel, rel
+        registro = json.loads((raiz / 'faxina' / 'registro.json')
+                              .read_text(encoding='utf-8'))
+        assert registro['rodadas'][-1]['lugares_mantidos'] == 1
+    print('ok 7 — mantidos: o registro é lido, o mantido não é '
+          'candidato, o de fora continua listável e o relatório '
+          'mostra a decisão')
+
+
 def main():
     teste_regra_de_ouro_codigo()
     teste_regra_de_ouro_funcional()
@@ -247,6 +292,7 @@ def main():
     teste_contas()
     teste_orfaos_entram_e_saem()
     teste_pilha_e_duplicatas()
+    teste_mantidos_respeitados()
     print('TODOS OS TESTES DA FAXINA PASSARAM')
 
 
