@@ -170,9 +170,11 @@ Limite declarado da edição em dado aberto: a busca cobre os links das páginas
 ## Kita-ku （北区） — 区役所 (procedimentos de morador)
 
 - Tema no registro: morador: mudança （転入・転居・転出）, lixo e My Number do bairro
-- Veredito: **NÃO DIZ DE LICENÇA — nenhuma página de termos encontrada ou legível, ou a página lida não declara reprodução nem nomeia licença; o silêncio não vira inferência**
-- Página de termos: nenhuma encontrada ou legível nesta varredura
-- Dado aberto: **não encontrado** ligado das páginas lidas nesta varredura
+- Veredito: **TERMOS RESTRINGEM — os termos proíbem expressamente a reprodução (citação abaixo sustenta)**
+- Página de termos: https://www.city.kita.lg.jp/about/1016811.html (achada por link)
+- O que os termos dizem sobre reprodução: 「当区サイトの内容の全部又は一部は、「私的使用」または「引用」など著作権法上認められた行為として適切な方法で利用する場合を除き、北区に無断で転載、複製、改変、放送、送信、翻訳、販売、貸与などの利用をすることはできません。」
+- Dado aberto: **existe** — https://www.city.kita.lg.jp/opendata/index.html (via link_do_site)
+  - Licença: a página de dado aberto não nomeia a licença no texto lido (NÃO DIZ de licença da edição aberta)
 
 ## Arakawa-ku （荒川区） — 区役所 (procedimentos de morador)
 
@@ -227,9 +229,9 @@ Limite declarado da edição em dado aberto: a busca cobre os links das páginas
 
 - Fontes varridas: 27
 - TERMOS LIDOS: 11
-- TERMOS RESTRINGEM: 9
-- NÃO DIZ DE LICENÇA: 7
-- **NÃO DIZ de licença: 7** (declarados acima, fonte a fonte)
+- TERMOS RESTRINGEM: 10
+- NÃO DIZ DE LICENÇA: 6
+- **NÃO DIZ de licença: 6** (declarados acima, fonte a fonte)
 
 ## Recomendação registrada (não executada)
 
