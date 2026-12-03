@@ -2,7 +2,7 @@
  "robo": "grafo",
  "nome": "AGAINDEX Knowledge Graph",
  "versao": "1",
- "gerado_em": "2026-12-03T22:13:17+09:00",
+ "gerado_em": "2026-12-03T22:13:36+09:00",
  "regra": "Camada DERIVADA sobre genealogia + memória + dataset — a verdade continua nas fichas e no dataset; o grafo é o mapa, regenerado, nunca editado à mão. Identidade só por chave gravada (fato = par (fato, url); fonte = URL exata; ficha/lugar = o id que a genealogia resolveu; pergunta = o texto). Aresta só com registro: nada de ligar ou fundir por semelhança de nome, proximidade ou inferência — o que não casa por campo gravado fica fora da aresta e contado em nao_resolvidos, com o motivo.",
  "fontes_lidas": [
   {
@@ -28,6 +28,18 @@
   {
    "arquivo": "dados/memoria/eventos.json",
    "itens": 23
+  },
+  {
+   "arquivo": "dados/dataset-v1.jsonl",
+   "itens": 3994
+  },
+  {
+   "arquivo": "dados/benchmark-v1.jsonl",
+   "itens": 262
+  },
+  {
+   "arquivo": "dados/genealogia.json",
+   "itens": 958
   }
  ],
  "motivos_nao_resolvidos": {
@@ -36,40 +48,41 @@
   "evento_sem_fato": "evento da memória cuja (url + alvo) não casa com nenhum fato do dataset — não vira nó"
  },
  "resumo": {
-  "total_nos": 7349,
-  "total_arestas": 15507,
+  "total_nos": 7303,
+  "total_arestas": 15397,
   "nos_por_tipo": {
    "dataset": 3,
-   "evento": 23,
-   "fato": 4018,
-   "ficha": 1039,
-   "fonte": 964,
-   "lugar": 1039,
-   "pergunta": 263
+   "evento": 20,
+   "fato": 3994,
+   "ficha": 1033,
+   "fonte": 958,
+   "lugar": 1033,
+   "pergunta": 262
   },
   "arestas_por_tipo": {
-   "avaliado_por": 263,
-   "extraido_de": 3605,
-   "incluido_em": 4331,
-   "mudou_em": 86,
-   "sobre": 3611,
-   "usado_em": 3611
+   "avaliado_por": 262,
+   "extraido_de": 3581,
+   "incluido_em": 4306,
+   "mudou_em": 74,
+   "sobre": 3587,
+   "usado_em": 3587
   },
-  "fatos_dataset_linhas": 4018,
-  "fatos_distintos": 4018,
-  "fatos_no_grafo": 4018,
+  "fatos_dataset_linhas": 3994,
+  "fatos_distintos": 3994,
+  "fatos_no_grafo": 3994,
   "linhas_duplicadas_mesma_identidade": 0,
   "fatos_no_grafo_pct": 100.0,
-  "fichas_com_fato": 1039,
-  "fichas_lidas_sem_fato_no_dataset": 11,
+  "fichas_com_fato": 1033,
+  "fichas_lidas_sem_fato_no_dataset": 17,
   "metricas_ligadas_a_fatos": 0,
   "eventos_lidos": 23,
-  "eventos_ligados": 23,
+  "eventos_ligados": 20,
   "nao_resolvidos": {
-   "total_registros": 152,
+   "total_registros": 155,
    "por_motivo": {
     "lugar_mesmo_nome_nao_fundido": 68,
-    "url_sem_ficha": 84
+    "url_sem_ficha": 84,
+    "evento_sem_fato": 3
    },
    "lugares_mesmo_nome": [
     {
@@ -355,6 +368,38 @@
    {
     "url": "https://aomori-tourism.com/spot/detail_318.html",
     "fatos": 7
+   },
+   {
+    "url": "https://michi-takanosu.sakura.ne.jp/",
+    "fatos": 7
+   },
+   {
+    "url": "https://agakanren.com/tourism/341/",
+    "fatos": 7
+   },
+   {
+    "url": "https://www.kohalab.com/ogo-gf-bokujo/about/",
+    "fatos": 7
+   },
+   {
+    "url": "https://rokunohe.pensions-yoyaku.com/",
+    "fatos": 7
+   },
+   {
+    "url": "https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811",
+    "fatos": 7
+   },
+   {
+    "url": "http://akita-misato.com/gantaro/",
+    "fatos": 7
+   },
+   {
+    "url": "https://aomori-tourism.com/spot/detail_337.html",
+    "fatos": 7
+   },
+   {
+    "url": "https://tabelog.com/akita/A0503/A050301/5004415/",
+    "fatos": 7
    }
   ],
   "lugares": [
@@ -406,6 +451,11 @@
    {
     "lugar": "Não identificado",
     "ficha": "facts.json::Não identificado",
+    "fatos": 8
+   },
+   {
+    "lugar": "道の駅 六合",
+    "ficha": "facts.json::道の駅 六合",
     "fatos": 8
    }
   ]
@@ -44503,6 +44553,420 @@
    "id": "pergunta:fff99cc240cac233",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em きらら２８９?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:05d390f71b8f8743",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em メンテナンスのお知らせ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:08d33e16bdcabbf1",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em ふれあい宿舎　グリーンテージ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0b46de21283f8d50",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em わきのさわ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0b95a120ea4f4ee7",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em しなの?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0bd85980ce851108",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em 中山盆地?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0d0ebd5f40875540",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dog run em RVパークsmart 道の駅よしおか温泉?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0ddbffd9f8fb5224",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre tatuagem em 渋温泉?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:107697fc1bf9b8b1",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 六合?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:11b09d62f572d184",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em 路田里はなやま?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:145d8113ca51edca",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre banho no local em 尾瀬街道みしま宿?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:1aef35f7ac300b81",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 奥入瀬ろまんパーク?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:200c72b9ca88db47",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre onsen no local em 道の駅 もりた?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:21d0fbd60f41d6ec",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 南飛騨小坂?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:27e71c38019f6c3a",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre banho no local em 信越さかえ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:2acf5229121c837d",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em むろね?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:2c44c512f520ba5a",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento em 道の駅みぶ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:319f106cbcfeeea6",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅・みずさわ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:3ad193e412d7ab12",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅「清水の里・鳥海郷」?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:416d63ceee5bd240",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre funcionamento em 道の駅自然体感しむかっぷ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:416e244561b8a4f2",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em 平泉?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:426fc8ac79350a2c",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em 道の駅ふなこし?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:44d40439dad2dab0",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 種山ヶ原?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:461b408140302ea9",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em 林林館?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:48adcd09f69ed42a",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre cenário em ばんだい?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:4a1847a079d767fa",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅いまべつ半島プラザアスクル?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:4e0f254c85e404d6",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em 新郷村ふるさと活性公社 | まるまる新郷?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:4e43e1bbecd43df3",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 林林館「森の茶屋」?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:59ad52e05076132c",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em アラフォーだらけの大運動会?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:5c5245d28532d090",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em にかほ市観光拠点センター?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:5fa53296571415b3",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em おおの?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:687bd60f096215f3",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ̉w@JC?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:6ee36efa85dbf658",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 三岳?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:7a8cedcc7a9294aa",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre banho no local em ほっと♡はぼろ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:7f38c8f2d16d0a26",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento definitivo em 十三湖高原?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:7f8cd4bad6eff337",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 花の里いいじま?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:816bd733c06f2cc9",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅村田 物産交流センター?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:81e488894110f44f",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 東山道伊王野?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:865c618feb052a4b",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 女神の里たてしな?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:873da4741e009aca",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em みついし?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:8c24d4903ed9e16e",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 おおさと?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:9118f5f9fcebc109",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento em 道の駅なんごう?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:95c2ac7e02260bdf",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅かみこあに?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:95e128cb6ee15cf0",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 中尊寺?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:96b9a6696d6f30ba",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅どまんなかたぬま?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:9d47900ffb89bbe3",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em くずまき高原?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:9f8c71ee532e91e9",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em パレットピアおおの?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:9fccc77211db3dc1",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento em 由利本荘市?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:a4212904847a421c",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre cenário em ぐるっとパノラマ美幌峠?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:a9507fd11f7210e6",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 白沢?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:aab1d004ef95a1a4",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅さんりく?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:ad9990e22b0322cb",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 美郷?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:aeb17d4e56eecaf8",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre cenário em 漢学の里しただ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:afbdc10e28dadb2b",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre funcionamento em 前橋まるごとガイド?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:b3cba0e59924cf04",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre banho no local em 大芝高原?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:bea21f79096f42cc",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em 道の駅みんまや?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:cbb356d5b7b7e447",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 国上?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:ccc17e70629875bb",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre horário de funcionamento em 裏磐梯?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:ccfcc05bf2ba0cee",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento definitivo em しんごう?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:d3e4a3569344f096",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em ガーデンスパ十勝川温泉?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:d630f3d481403c6d",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre fechamento em シートピアなあど?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:dd22898912059c15",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「おりつめ」　オドデ館レストラン?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:de4a5d421a914c1a",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre funcionamento em 四万温泉柏屋旅館?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:df2ca47d3bebe3f9",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 草津運動茶屋公園?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:e5a896233e6e6645",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre banho no local em ふくしま?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:f02a48a56e0dc8d6",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre especialidade em 月山?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:f1bb82937202eb8a",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 島の駅みやこ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:f32cfccfc4a96dad",
+   "tipo": "pergunta",
+   "rotulo": "O que a fonte oficial registra sobre cenário em 池田?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:f7941229c4ecd9fc",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅十三湖高原?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:ffc38db1dec8de34",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 やいた?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   }
  ],
@@ -122041,6 +122505,806 @@
    "de": "fato:fff7f11f69c4294c",
    "para": "diretorio/wave-hokkaido.json::スペース・アップルよいち",
    "tipo": "usado_em"
+  },
+  {
+   "de": "fato:02b2c3b13e4eeb33",
+   "para": "pergunta:8c24d4903ed9e16e",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:053f0caefb774351",
+   "para": "pergunta:0b46de21283f8d50",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:099448ff9679dbdb",
+   "para": "pergunta:cbb356d5b7b7e447",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:09d4a03b801dd6b5",
+   "para": "pergunta:96b9a6696d6f30ba",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:0bb036e1f334a2b9",
+   "para": "pergunta:4e43e1bbecd43df3",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:0fce1b4e3561b2dc",
+   "para": "pergunta:7f8cd4bad6eff337",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:11517de340a99a9a",
+   "para": "pergunta:4a1847a079d767fa",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:19845d1c51bab282",
+   "para": "pergunta:2acf5229121c837d",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:1dfd31864f00f7c6",
+   "para": "pergunta:2c44c512f520ba5a",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:1f457100ba5e905c",
+   "para": "pergunta:9fccc77211db3dc1",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2022ee25b04cdb10",
+   "para": "pergunta:a4212904847a421c",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2094c62f6a1fa19a",
+   "para": "pergunta:a9507fd11f7210e6",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:20d71de2cc710ab4",
+   "para": "pergunta:416e244561b8a4f2",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:224bd88e1deab3ec",
+   "para": "pergunta:200c72b9ca88db47",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:229986e1a3ba2b61",
+   "para": "pergunta:416d63ceee5bd240",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:22e80e6cbffaae8a",
+   "para": "pergunta:5c5245d28532d090",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:23c6f3a5fd08f3e1",
+   "para": "pergunta:0ddbffd9f8fb5224",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2524d5d89dd224ea",
+   "para": "pergunta:0b95a120ea4f4ee7",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:269857e5ab1db0f2",
+   "para": "pergunta:ccc17e70629875bb",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:28bcca2b5894ce6d",
+   "para": "pergunta:df2ca47d3bebe3f9",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2d4a230fb97929bb",
+   "para": "pergunta:9f8c71ee532e91e9",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2e9fadedabb7ef8b",
+   "para": "pergunta:145d8113ca51edca",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:39c76d0bc260c1e8",
+   "para": "pergunta:44d40439dad2dab0",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:413c7bf4dfd51611",
+   "para": "pergunta:27e71c38019f6c3a",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:4a1ecf72fac9cbae",
+   "para": "pergunta:6ee36efa85dbf658",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:4bc1e7876f7f5fee",
+   "para": "pergunta:5fa53296571415b3",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:4f3ee037830da0c3",
+   "para": "pergunta:f02a48a56e0dc8d6",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:59afa9ac81dcfa47",
+   "para": "pergunta:7a8cedcc7a9294aa",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:5bc8665252126dc1",
+   "para": "pergunta:1aef35f7ac300b81",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:5ca0146ca0ed1a40",
+   "para": "pergunta:21d0fbd60f41d6ec",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:5e3fd350557b45c9",
+   "para": "pergunta:4e0f254c85e404d6",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:608d93a96d2d3a14",
+   "para": "pergunta:ffc38db1dec8de34",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:62698aa45af4778c",
+   "para": "pergunta:107697fc1bf9b8b1",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:658b85aacba9c07b",
+   "para": "pergunta:ccfcc05bf2ba0cee",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:678349d45c4a7ede",
+   "para": "pergunta:9d47900ffb89bbe3",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:6fe32b55ed4667ae",
+   "para": "pergunta:95e128cb6ee15cf0",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:727a3cd8d2da78bd",
+   "para": "pergunta:48adcd09f69ed42a",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:75a126c781be5a20",
+   "para": "pergunta:11b09d62f572d184",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:77ea517514ceee56",
+   "para": "pergunta:ad9990e22b0322cb",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:7da6a35d583520f2",
+   "para": "pergunta:687bd60f096215f3",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:85eba4a668a5fb6c",
+   "para": "pergunta:aab1d004ef95a1a4",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:9302f69cff1fc1bf",
+   "para": "pergunta:0d0ebd5f40875540",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:95ffb1b7d9116bdf",
+   "para": "pergunta:afbdc10e28dadb2b",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:9bcc53bcb9ffd6bd",
+   "para": "pergunta:816bd733c06f2cc9",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:9c17fd7bc4a5ef56",
+   "para": "pergunta:bea21f79096f42cc",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:a0b38d0c56e8b23f",
+   "para": "pergunta:865c618feb052a4b",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:a2ca6629709cbd37",
+   "para": "pergunta:05d390f71b8f8743",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:a42505301a9519ea",
+   "para": "pergunta:aeb17d4e56eecaf8",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:ad0f7b6c059a8762",
+   "para": "pergunta:08d33e16bdcabbf1",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b159d55afc3eb015",
+   "para": "pergunta:3ad193e412d7ab12",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b3473a76da8b50b2",
+   "para": "pergunta:f1bb82937202eb8a",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b4a739a6c6af9377",
+   "para": "pergunta:873da4741e009aca",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b8e295d88cf907ef",
+   "para": "pergunta:f32cfccfc4a96dad",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b99d6045bde50f4c",
+   "para": "pergunta:7f38c8f2d16d0a26",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:bb7c0de85643ee05",
+   "para": "pergunta:e5a896233e6e6645",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:bc51d081d4ca37e9",
+   "para": "pergunta:319f106cbcfeeea6",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:bda447bd193a7d5d",
+   "para": "pergunta:9118f5f9fcebc109",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:c0f1d712d82e295d",
+   "para": "pergunta:dd22898912059c15",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:c2fc1a9f25485774",
+   "para": "pergunta:59ad52e05076132c",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:c6c6a67e35eba96c",
+   "para": "pergunta:d3e4a3569344f096",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:e3eb80e020c12568",
+   "para": "pergunta:0bd85980ce851108",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:e3fbaaf613911943",
+   "para": "pergunta:d630f3d481403c6d",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:e6e30cdad7249d83",
+   "para": "pergunta:81e488894110f44f",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:f031d6964c1b82d9",
+   "para": "pergunta:b3cba0e59924cf04",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:f287ad9fb55a17a2",
+   "para": "pergunta:426fc8ac79350a2c",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:f5c77aa82000de4b",
+   "para": "pergunta:461b408140302ea9",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:face85ae5e850792",
+   "para": "pergunta:f7941229c4ecd9fc",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:fc2e7decc91a5c09",
+   "para": "pergunta:95c2ac7e02260bdf",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:ff5d071d906db91c",
+   "para": "pergunta:de4a5d421a914c1a",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:02b2c3b13e4eeb33",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:053f0caefb774351",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:099448ff9679dbdb",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:09d4a03b801dd6b5",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:0bb036e1f334a2b9",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:0fce1b4e3561b2dc",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:11517de340a99a9a",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:19845d1c51bab282",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:1dfd31864f00f7c6",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:1f457100ba5e905c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2022ee25b04cdb10",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2094c62f6a1fa19a",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:20d71de2cc710ab4",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:224bd88e1deab3ec",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2296b2170676ba53",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:229986e1a3ba2b61",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:22e80e6cbffaae8a",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:22e80e6cbffaae8a",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:23c6f3a5fd08f3e1",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2524d5d89dd224ea",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:269857e5ab1db0f2",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:28bcca2b5894ce6d",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2d4a230fb97929bb",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2e9fadedabb7ef8b",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2fce77942212c192",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:36040a4ce7d0ffc6",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:39c76d0bc260c1e8",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:413c7bf4dfd51611",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4a1ecf72fac9cbae",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4a1ecf72fac9cbae",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4bc1e7876f7f5fee",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4bc1e7876f7f5fee",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4f3ee037830da0c3",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:52410275789b3f58",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:59afa9ac81dcfa47",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:5bc8665252126dc1",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:5ca0146ca0ed1a40",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:5e3fd350557b45c9",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:608d93a96d2d3a14",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:62698aa45af4778c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:658b85aacba9c07b",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:678349d45c4a7ede",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:6fe32b55ed4667ae",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:727a3cd8d2da78bd",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:75a126c781be5a20",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:77ea517514ceee56",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:77ea517514ceee56",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:7da6a35d583520f2",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:85eba4a668a5fb6c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:9302f69cff1fc1bf",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:94fc275897a11d61",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:95ffb1b7d9116bdf",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:95ffb1b7d9116bdf",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:9bcc53bcb9ffd6bd",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:9c17fd7bc4a5ef56",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a0b38d0c56e8b23f",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a2ca6629709cbd37",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a42505301a9519ea",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a42505301a9519ea",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a4c00e80a57e8a8e",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ad0bb5190e5b46c9",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ad0f7b6c059a8762",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ae19bb401ebdaf33",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b159d55afc3eb015",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b2827e993e147476",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b3473a76da8b50b2",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b3473a76da8b50b2",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b4a739a6c6af9377",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b8e295d88cf907ef",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b96262a7b31e4556",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b99d6045bde50f4c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:bb7c0de85643ee05",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:bc51d081d4ca37e9",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:bda447bd193a7d5d",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:bf1a3be0d44de54b",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c0f1d712d82e295d",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c0f1d712d82e295d",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c2fc1a9f25485774",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c6c6a67e35eba96c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ca5d203ef43cc8da",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:d89ceab9d66e964f",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:e3eb80e020c12568",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:e3fbaaf613911943",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:e6e30cdad7249d83",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:f031d6964c1b82d9",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:f031d6964c1b82d9",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:f287ad9fb55a17a2",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:f5c77aa82000de4b",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:face85ae5e850792",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:fc2e7decc91a5c09",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ff5d071d906db91c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
   }
  ]
 }

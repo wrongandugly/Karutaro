@@ -1,6 +1,6 @@
 {
  "robo": "impacto",
- "gerado_em": "2026-12-03T22:13:17+09:00",
+ "gerado_em": "2026-12-03T22:13:35+09:00",
  "regra": "Impacto só a partir de sinal gravado (página detectada alterada pelo robô de validade, flip de veredito gravado pelo vigia ou URL passada por argumento) e de ligação por campo gravado do índice de genealogia. Sem sinal, o relatório sai vazio com a declaração — impacto não se fabrica.",
  "sinais": {
   "validade_paginas_alteradas": 0,
@@ -79,48 +79,19 @@
      "detalhe": "flip de veredito gravado pelo vigia (ハリー・ポッターショップキングズクロス): best_time: sim → nao_diz; access: sim → nao_diz"
     }
    ],
-   "fatos_da_pagina": [
-    "ハリー・ポッターショップキングズクロス — acesso: a fonte oficial não diz",
-    "ハリー・ポッターショップキングズクロス — estacionamento: a fonte oficial não diz",
-    "ハリー・ポッターショップキングズクロス — melhor época: a fonte oficial não diz",
-    "ハリー・ポッターショップキングズクロス — regras: a fonte oficial não diz"
-   ],
-   "fichas_que_usam": [
-    "facts.json::ハリー・ポッターショップキングズクロス"
-   ],
+   "fatos_da_pagina": [],
+   "fichas_que_usam": [],
    "datasets_que_incluem": [
     "dados/dataset-v1.jsonl"
    ],
-   "relatorios_a_reconstruir": [
-    "dados/dataset-v1.jsonl (empacotador)",
-    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
-    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
-    "dados/validade.json (robô de validade)",
-    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
-   ],
-   "metricas_do_painel_a_reconstruir": [
-    "Citação verbatim por categoria (%)",
-    "Fato verificado mais recente",
-    "Fatos com cadeia de procedência completa (%)",
-    "Fatos com citação verbatim (%)",
-    "Fatos dentro da validade (%)",
-    "Fatos sem ligação na genealogia",
-    "Fatos vencidos — precisam revisitar",
-    "Fatos verificados no dataset",
-    "Fila de revisita",
-    "Linhas em quarentena (nome-lixo)",
-    "Participação do NÃO DIZ (%)",
-    "Perguntas do benchmark Japan Ground Truth",
-    "Perguntas na amostra grátis",
-    "URLs-fonte indexadas na genealogia",
-    "Vereditos excluídos por falta de citação",
-    "Verificação mais antiga do banco",
-    "Versão do dataset"
-   ],
+   "relatorios_a_reconstruir": [],
+   "metricas_do_painel_a_reconstruir": [],
    "avaliacoes_afetadas": {
     "benchmark": [],
     "amostra": []
-   }
+   },
+   "no_indice": true,
+   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
   },
   {
    "url": "https://iko-yo.net/facilities?genre_ids%5B%5D=38&prefecture_ids%5B%5D=20",
@@ -299,6 +270,7 @@
     "facts.json::道の駅 六合"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -328,7 +300,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 六合?"
+    ],
     "amostra": []
    }
   },
@@ -500,51 +474,17 @@
      "detalhe": "flip de veredito gravado pelo vigia (ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター): preco: sim → nao_diz"
     }
    ],
-   "fatos_da_pagina": [
-    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — duração: PODE (ver citação)",
-    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — horário: a fonte oficial não diz",
-    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — preço: a fonte oficial não diz",
-    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — reserva: PODE (ver citação)"
-   ],
-   "fichas_que_usam": [
-    "facts.json::ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター"
-   ],
-   "datasets_que_incluem": [
-    "dados/benchmark-v1.jsonl",
-    "dados/dataset-v1.jsonl"
-   ],
-   "relatorios_a_reconstruir": [
-    "dados/dataset-v1.jsonl (empacotador)",
-    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
-    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
-    "dados/validade.json (robô de validade)",
-    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
-   ],
-   "metricas_do_painel_a_reconstruir": [
-    "Citação verbatim por categoria (%)",
-    "Fato verificado mais recente",
-    "Fatos com cadeia de procedência completa (%)",
-    "Fatos com citação verbatim (%)",
-    "Fatos dentro da validade (%)",
-    "Fatos sem ligação na genealogia",
-    "Fatos vencidos — precisam revisitar",
-    "Fatos verificados no dataset",
-    "Fila de revisita",
-    "Linhas em quarentena (nome-lixo)",
-    "Participação do NÃO DIZ (%)",
-    "Perguntas do benchmark Japan Ground Truth",
-    "Perguntas na amostra grátis",
-    "URLs-fonte indexadas na genealogia",
-    "Vereditos excluídos por falta de citação",
-    "Verificação mais antiga do banco",
-    "Versão do dataset"
-   ],
+   "no_indice": true,
+   "fatos_da_pagina": [],
+   "fichas_que_usam": [],
+   "datasets_que_incluem": [],
+   "relatorios_a_reconstruir": [],
+   "metricas_do_painel_a_reconstruir": [],
    "avaliacoes_afetadas": {
-    "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre reserva em ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター?"
-    ],
+    "benchmark": [],
     "amostra": []
-   }
+   },
+   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
   },
   {
    "url": "https://www.hokuriku-michinoeki.jp/contents/station/?sta=000018",
@@ -738,7 +678,8 @@
     "facts.json::草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)"
    ],
    "datasets_que_incluem": [
-    "dados/dataset-v1.jsonl"
+    "dados/dataset-v1.jsonl",
+    "dados/benchmark-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
     "dados/dataset-v1.jsonl (empacotador)",
@@ -767,7 +708,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 草津運動茶屋公園?"
+    ],
     "amostra": []
    }
   },
@@ -790,6 +733,7 @@
     "facts.json::白沢"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -819,7 +763,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 白沢?"
+    ],
     "amostra": []
    }
   },
