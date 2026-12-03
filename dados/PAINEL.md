@@ -1,22 +1,22 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-03T22:26:43+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-03T22:30:16+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-03)_
-- **Fatos verificados no dataset:** 3974 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: linhas_no_arquivo_dataset = 3974; confere_com_metricas = sim
+- **Fatos verificados no dataset:** 3970 _(fonte: dados/metricas.json, data: 2026-12-03)_
+  - conta: linhas_no_arquivo_dataset = 3970; confere_com_metricas = sim
 - **Fatos com citação verbatim (%):** 49.2 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: com_citacao_verbatim = 1954; total_fatos = 3974
+  - conta: com_citacao_verbatim = 1954; total_fatos = 3970
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 94.1; nao_diz: 0.0; procedimento: 100.0 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: politica_local = total: 121; com_citacao: 121; fato_estacao = total: 1343; com_citacao: 1343; preco_datado = total: 440; com_citacao: 414; nao_diz = total: 1994; com_citacao: 0; procedimento = total: 76; com_citacao: 76
+  - conta: politica_local = total: 121; com_citacao: 121; fato_estacao = total: 1343; com_citacao: 1343; preco_datado = total: 440; com_citacao: 414; nao_diz = total: 1990; com_citacao: 0; procedimento = total: 76; com_citacao: 76
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
-- **Participação do NÃO DIZ (%):** 50.2 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: fatos_nao_diz = 1994; total_fatos = 3974
+- **Participação do NÃO DIZ (%):** 50.1 _(fonte: dados/metricas.json, data: 2026-12-03)_
+  - conta: fatos_nao_diz = 1990; total_fatos = 3970
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 158 _(fonte: dados/metricas.json, data: 2026-12-03)_
   - conta: nomes_distintos = 22; gerador_linhas_ignoradas = 0
@@ -60,7 +60,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Memória histórica
 
 - **Retratos datados da memória:** 12 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
-  - conta: corridas_sem_mudanca = 10; fatos_no_ultimo_retrato = 3667
+  - conta: corridas_sem_mudanca = 11; fatos_no_ultimo_retrato = 3667
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -137,7 +137,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 | politica_local | 121 | 121 | 100.0 |
 | fato_estacao | 1343 | 1343 | 100.0 |
 | preco_datado | 440 | 414 | 94.1 |
-| nao_diz | 1994 | 0 | 0.0 |
+| nao_diz | 1990 | 0 | 0.0 |
 | procedimento | 76 | 76 | 100.0 |
 
 Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (49.2%) pra baixo sem ser defeito.

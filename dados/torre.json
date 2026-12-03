@@ -1,7 +1,7 @@
 {
  "robo": "torre",
  "nome": "AGAINDEX Control Tower",
- "gerado_em": "2026-12-03T22:26:44+09:00",
+ "gerado_em": "2026-12-03T22:30:17+09:00",
  "regra": "A torre OBSERVA: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada (Actions, livro de registros, genealogia, filas) — o que não tem fonte entra como degradação/cegueira declarada, nunca como número inventado.",
  "config": {
   "limiar_silencio_horas": 168,
@@ -9,13 +9,13 @@
   "janela_falhas_dias": 7
  },
  "familias_actions": {
-  ".github/workflows/dados.yml": {
-   "familia": ".github/workflows/dados.yml",
-   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
-   "ultima_execucao": "2026-12-03T13:26:34Z",
-   "ultimo_run_id": 47115734532,
+  ".github/workflows/faxina.yml": {
+   "familia": ".github/workflows/faxina.yml",
+   "nome": "Faxina — robô de limpeza e manutenção da frota",
+   "ultima_execucao": "2026-12-03T13:30:17Z",
+   "ultimo_run_id": 47116378704,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 7,
+   "corridas_na_janela_lida": 2,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.0,
@@ -24,12 +24,24 @@
   "dynamic/pages/pages-build-deployment": {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "ultima_execucao": "2026-12-03T13:26:32Z",
-   "ultimo_run_id": 47115728035,
+   "ultima_execucao": "2026-12-03T13:30:17Z",
+   "ultimo_run_id": 47116378233,
    "estado": "em_execucao",
    "corridas_na_janela_lida": 64,
    "falhas_na_janela": 0,
    "parciais_na_janela": 45,
+   "horas_de_silencio": 0.0,
+   "muda": false
+  },
+  ".github/workflows/dados.yml": {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "ultima_execucao": "2026-12-03T13:30:06Z",
+   "ultimo_run_id": 47116343950,
+   "estado": "em_execucao",
+   "corridas_na_janela_lida": 8,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 0,
    "horas_de_silencio": 0.0,
    "muda": false
   },
@@ -99,22 +111,10 @@
    "ultima_execucao": "2026-12-03T12:59:56Z",
    "ultimo_run_id": 47111140959,
    "estado": "falha",
-   "corridas_na_janela_lida": 4,
-   "falhas_na_janela": 2,
+   "corridas_na_janela_lida": 2,
+   "falhas_na_janela": 1,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 0.4,
-   "muda": false
-  },
-  ".github/workflows/faxina.yml": {
-   "familia": ".github/workflows/faxina.yml",
-   "nome": "Faxina — robô de limpeza e manutenção da frota",
-   "ultima_execucao": "2026-12-03T12:30:51Z",
-   "ultimo_run_id": 47106357687,
-   "estado": "completa",
-   "corridas_na_janela_lida": 1,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.9,
+   "horas_de_silencio": 0.5,
    "muda": false
   },
   ".github/workflows/ceu.yml": {
@@ -126,7 +126,7 @@
    "corridas_na_janela_lida": 2,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 0.9,
+   "horas_de_silencio": 1.0,
    "muda": false
   },
   ".github/workflows/jornal-varredura.yml": {
@@ -162,7 +162,7 @@
    "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 4.1,
+   "horas_de_silencio": 4.2,
    "muda": false
   }
  },
@@ -173,6 +173,14 @@
   "em_falha": 1
  },
  "falhas_parciais_recentes": [
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 47115728035,
+   "em": "2026-12-03T13:26:32Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
@@ -572,35 +580,19 @@
    "em": "2026-12-03T09:31:09Z",
    "estado": "parcial",
    "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/procedimentos.yml",
-   "nome": "Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)",
-   "run_id": 47074045421,
-   "em": "2026-12-03T09:14:23Z",
-   "estado": "falha",
-   "conclusao": "failure"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47074043011,
-   "em": "2026-12-03T09:14:23Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
   }
  ],
  "registro_execucoes": {
   "existe": true,
-  "linhas": 12,
+  "linhas": 13,
   "ilegíveis": 0,
   "familias_que_registram": [
    "braco-de-dados"
   ],
   "ultima_do_braco": {
-   "run_id": "47115734532",
-   "inicio": "2026-12-03T13:26:40Z",
-   "fim": "2026-12-03T22:26:44+09:00",
+   "run_id": "47116343950",
+   "inicio": "2026-12-03T13:30:12Z",
+   "fim": "2026-12-03T22:30:17+09:00",
    "estado": "completa",
    "pendencias_geradas": 0
   }
@@ -653,14 +645,14 @@
  },
  "rastreio_exemplo": {
   "arquivo": "dados/dataset-v1.jsonl",
-  "run_id": "47115734532",
+  "run_id": "47116343950",
   "familia": "braco-de-dados",
-  "registrado_em": "2026-12-03T22:26:44+09:00",
-  "hash_da_corrida": "23b112430d2f9dad4a535a2d697954257a3e6bede95f3e36486d51d96b2d13b2",
-  "hash_atual": "23b112430d2f9dad4a535a2d697954257a3e6bede95f3e36486d51d96b2d13b2",
+  "registrado_em": "2026-12-03T22:30:17+09:00",
+  "hash_da_corrida": "a58640196ffb6a139fe0009f05d8b748b7cb41d9da12c5d8766465676c67861f",
+  "hash_atual": "a58640196ffb6a139fe0009f05d8b748b7cb41d9da12c5d8766465676c67861f",
   "confere": true
  },
- "genealogia_gerada_em": "2026-12-03T22:26:44+09:00",
+ "genealogia_gerada_em": "2026-12-03T22:30:17+09:00",
  "degradacoes": [],
  "cegueiras": [
   "Famílias sem epílogo de registro (todas exceto o braço de dados, na v1): a torre vê a corrida (Actions), mas não as entradas/saídas assinadas dela — rastreio de versão só existe onde há registro.",
