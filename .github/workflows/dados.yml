@@ -88,6 +88,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.teste_torre
+      - name: Testes do gerador de treino (pares de comportamento)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.teste_treino
       - name: Empacotador (dataset + métricas + changelog)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -96,6 +100,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m dados.gerador
+      - name: Gerador de treino (pares de comportamento + contraste temporal)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.treino
       - name: Validador (portão de procedência)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -137,4 +145,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia, memoria, grafo e torre" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json dados/grafo.json dados/GRAFO.md dados/torre.json dados/TORRE.md dados/torre/registro-execucoes.jsonl
+          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia, memoria, grafo, torre e treino" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json dados/grafo.json dados/GRAFO.md dados/torre.json dados/TORRE.md dados/torre/registro-execucoes.jsonl treino/pares-v1.jsonl treino/contraste-temporal-v1.jsonl treino/amostra-treino.jsonl treino/resumo.json treino/genealogia-treino.json treino/README.md
