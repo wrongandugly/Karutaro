@@ -26,5 +26,16 @@ jobs:
           git config user.name "karutaro-leitor"
           git config user.email "karutaro@wrongandugly.local"
           git add leitor/relatorio-piloto.json
-          git diff --cached --quiet || git commit -m "leitor: relatorio do piloto da passada de texto"
-          git push
+          if git diff --cached --quiet; then
+            echo "relatorio sem mudanca — nada a gravar"
+            exit 0
+          fi
+          git commit -m "leitor: relatorio do piloto da passada de texto"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            echo "push recusado (a frota andou) — tentativa $i de 5"
+            sleep 10
+          done
+          exit 1
