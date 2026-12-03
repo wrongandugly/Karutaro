@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-03T12:01:36+09:00",
+ "gerado_em": "2026-12-03T12:05:53+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -283,13 +283,13 @@
    "rotulo": "Fatos dentro da validade (%)",
    "valor": 100.0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "fresco": 3185,
+    "fresco": 3522,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 3185,
+    "total_fatos": 3522,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
@@ -303,7 +303,7 @@
    "rotulo": "Fatos vencidos — precisam revisitar",
    "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "vencidos_por_categoria": {
      "fato_estacao": 0,
@@ -318,7 +318,7 @@
    "rotulo": "Fila de revisita",
    "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "paginas_verificadas": 0,
     "paginas_alteradas": 0,
@@ -333,34 +333,34 @@
    "rotulo": "Verificação mais antiga do banco",
    "valor": "2026-11-27",
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "fato": "FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば",
     "categoria": "fato_estacao",
-    "idade_dias": 5
+    "idade_dias": 6
    }
   },
   "genealogia_cobertura_cadeia": {
    "rotulo": "Fatos com cadeia de procedência completa (%)",
    "valor": 100.0,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "fatos_com_cadeia": 3185,
-    "total_fatos": 3185,
+    "fatos_com_cadeia": 3522,
+    "total_fatos": 3522,
     "fatos_sem_ligacao": 0
    },
    "nota": "Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela."
   },
   "genealogia_urls_indexadas": {
    "rotulo": "URLs-fonte indexadas na genealogia",
-   "valor": 785,
+   "valor": 856,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "fichas_indexadas": 879,
+    "fichas_indexadas": 956,
     "fichas_lidas_sem_fato_no_dataset": 11,
-    "perguntas_benchmark_ligadas": 244,
+    "perguntas_benchmark_ligadas": 249,
     "perguntas_amostra_ligadas": 50
    },
    "nota": "URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança."
@@ -369,7 +369,7 @@
    "rotulo": "Fatos sem ligação na genealogia",
    "valor": 0,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "por_motivo": {}
    },
@@ -377,12 +377,12 @@
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 4,
+   "valor": 5,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "corridas_sem_mudanca": 7,
-    "fatos_no_ultimo_retrato": 3038
+    "fatos_no_ultimo_retrato": 3326
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -390,14 +390,14 @@
    "rotulo": "Profundidade da memória (retrato mais antigo)",
    "valor": "2026-12-02",
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "nota": "Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)"
   },
   "memoria_eventos": {
    "rotulo": "Eventos de mudança registrados",
-   "valor": 15,
+   "valor": 19,
    "fonte_arquivo": "dados/memoria/eventos.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "fontes": {
      "changes.json": "lida",
@@ -409,35 +409,35 @@
   },
   "grafo_nos": {
    "rotulo": "Nós no AGAINDEX Knowledge Graph",
-   "valor": 5990,
+   "valor": 6561,
    "fonte_arquivo": "dados/grafo.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "por_tipo": {
      "dataset": 3,
-     "evento": 15,
-     "fato": 3185,
-     "ficha": 879,
-     "fonte": 785,
-     "lugar": 879,
-     "pergunta": 244
+     "evento": 19,
+     "fato": 3522,
+     "ficha": 956,
+     "fonte": 856,
+     "lugar": 956,
+     "pergunta": 249
     }
    },
    "nota": "Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido."
   },
   "grafo_arestas": {
    "rotulo": "Arestas no AGAINDEX Knowledge Graph",
-   "valor": 12225,
+   "valor": 13611,
    "fonte_arquivo": "dados/grafo.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "por_tipo": {
-     "avaliado_por": 244,
-     "extraido_de": 2772,
-     "incluido_em": 3479,
-     "mudou_em": 54,
-     "sobre": 2838,
-     "usado_em": 2838
+     "avaliado_por": 249,
+     "extraido_de": 3109,
+     "incluido_em": 3821,
+     "mudou_em": 70,
+     "sobre": 3181,
+     "usado_em": 3181
     }
    },
    "nota": "Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência."
@@ -446,21 +446,21 @@
    "rotulo": "Fatos do dataset presentes no grafo (%)",
    "valor": 100.0,
    "fonte_arquivo": "dados/grafo.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "fatos_no_grafo": 3185,
-    "fatos_dataset_linhas": 3185,
-    "nao_resolvidos": 50
+    "fatos_no_grafo": 3522,
+    "fatos_dataset_linhas": 3522,
+    "nao_resolvidos": 58
    },
    "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos."
   },
   "torre_familias_ativas": {
    "rotulo": "Famílias com corrida recente (Control Tower)",
-   "valor": 5,
+   "valor": 11,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "observadas": 5,
+    "observadas": 11,
     "mudas": 0,
     "em_falha": 0,
     "limiar_silencio_horas": 168
@@ -471,7 +471,7 @@
    "rotulo": "Saídas órfãs — produzido, nenhum robô consome (Control Tower)",
    "valor": 1,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
     "arquivos": [
      "dados/relatorio-impacto.json"
@@ -481,13 +481,13 @@
   },
   "torre_pendencia_mais_velha": {
    "rotulo": "Pendência mais velha da pilha de difíceis (dias)",
-   "valor": 0.5,
+   "valor": 0.6,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-02",
+   "data": "2026-12-03",
    "base": {
-    "nome": "道の駅 みねはま (秋田県山本郡八峰町)",
-    "desde": "2026-12-02T06:49:25+09:00",
-    "total": 4,
+    "nome": "道の駅 とみうら (千葉県南房総市)",
+    "desde": "2026-12-02T20:59:26+09:00",
+    "total": 3,
     "acima_do_limiar": 0,
     "limiar_dias": 7
    },

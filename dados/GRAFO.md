@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-03T12:01:37+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-03T12:05:53+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -11,28 +11,28 @@ Gerado em 2026-12-03T12:01:37+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 ## Maiores centros — fontes (fatos extraídos)
 
 - 17 fatos — https://www.jalan.net/ranking/onsen/SML_160605.html
-- 7 fatos — https://www.michinoeki-tohoku.com/michinoeki/aomori/389
-- 7 fatos — https://www.michinoeki.app/stations/304
-- 7 fatos — https://kahoku.news/articles/20241128khn000011.html
-- 7 fatos — https://www.sakaimachi.co.jp/
-- 7 fatos — https://x.com/komochi_eki
-- 7 fatos — https://www.akita-tourism.com/member/content/138
-- 7 fatos — https://www.m-kankou.jp/view_spot/250156.html/
-- 7 fatos — https://www.city.kuji.lg.jp/soshiki/sangyokensetsu/1/4/2/1331.html
-- 7 fatos — http://www.namegata-koikoi.com/
+- 7 fatos — https://aomori-tourism.com/spot/detail_364.html
+- 7 fatos — https://www.uenomura.jp/tourism/buy/michinoeki.html
+- 7 fatos — https://www.pref.miyagi.jp/soshiki/nh-sgsin-n/cyokubaijyo-os-sanbongiyamanami.html
+- 7 fatos — https://www.michinoeki-tohoku.com/michinoeki/iwate/2625
+- 7 fatos — http://muratamachi.info/
+- 7 fatos — https://iwatetabi.jp/spots/5771/
+- 7 fatos — https://www.town.sannohe.aomori.jp/soshiki/machidukuri/kankou/1/5348.html
+- 7 fatos — https://akita-fun.jp/spots/92
+- 7 fatos — https://touwanosato.net/
 
 ## Maiores centros — lugares (fatos sobre)
 
 - 100 fatos — 道の駅よしおか温泉 (facts.json::道の駅よしおか温泉)
 - 28 fatos — 道後温泉 (facts.json::道後温泉)
-- 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
-- 12 fatos — アキタファン (facts.json::アキタファン)
-- 12 fatos — 道の駅 大館ゆのさとう温泉 (facts.json::道の駅 大館ゆのさとう温泉)
 - 12 fatos — 宮城県庁 (facts.json::宮城県庁)
+- 12 fatos — 道の駅 大館ゆのさとう温泉 (facts.json::道の駅 大館ゆのさとう温泉)
+- 12 fatos — アキタファン (facts.json::アキタファン)
+- 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 - 12 fatos — 東北「道の駅」連絡会 (facts.json::東北「道の駅」連絡会)
-- 8 fatos — 道の駅 美郷 (facts.json::道の駅 美郷)
 - 8 fatos — 道の駅 (facts.json::道の駅)
-- 8 fatos — 道の駅美郷 (facts.json::道の駅美郷)
+- 8 fatos — アクセス | アキタファン (facts.json::アクセス | アキタファン)
+- 8 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
 
 ## Cobertura e limites declarados
 
