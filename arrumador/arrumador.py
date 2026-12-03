@@ -215,7 +215,9 @@ def reler_fonte(url, buscar=buscar_bytes):
 # ------------------------------------------------------------------
 
 _RE_HORAS = re.compile(
-    r"\d{1,2}[:：]\d{2}\s*[～~〜\-－]\s*\d{1,2}[:：]\d{2}")
+    r"\d{1,2}[:：]\d{2}\s*[～~〜\-－]\s*\d{1,2}[:：]\d{2}"
+    r"|\d{1,2}時(?:\d{1,2}分)?\s*[～~〜\-－]\s*"
+    r"\d{1,2}時(?:\d{1,2}分)?")
 _PALAVRAS_HORARIO = ("営業時間", "開館時間", "受付時間", "利用時間",
                      "開園時間", "営業案内", "開場時間")
 _MARCADORES_FECHAMENTO = ("閉館", "閉鎖", "休館", "臨時休業", "廃止",
@@ -254,12 +256,16 @@ def evidenciar_fechamento(texto):
     quando há marcador literal de fechamento DO LUGAR sem
     horário; (None, None) quando inconclusivo.
 
-    Guardas de contexto (lição da estreia, 2026-12-03):
+    Guardas de contexto (lições da estreia, 2026-12-03):
     marcador em segmento de ESTRADA (国道冬期閉鎖 etc.) é da
     via, não do lugar — não conta; segmento com 定休日 é
-    operação regular — não conta como fechamento; horário e
-    fechamento forte juntos = inconclusivo (fica pro leitor
-    da família), nunca um chute."""
+    operação regular — não conta como fechamento; aviso
+    CONDICIONAL (臨時休業となる場合があります — "pode fechar
+    em alguns casos") é hipótese, não fechamento — não conta;
+    horário e fechamento forte juntos = inconclusivo (fica
+    pro leitor da família), nunca um chute. O horário aceita
+    os dois formatos das páginas oficiais: 9:00～18:00 e
+    9時～17時."""
     seg_horas = _segmento_com(texto, _RE_HORAS, _PALAVRAS_HORARIO)
     seg_regular = None
     seg_fecha = None
@@ -269,6 +275,10 @@ def evidenciar_fechamento(texto):
         if any(p in seg for p in _PALAVRAS_ESTRADA):
             continue
         if "定休日" in seg:
+            continue
+        if any(h in seg for h in ("場合があります",
+                                  "ことがあります",
+                                  "場合がございます")):
             continue
         if any(m in seg for m in _MARCADORES_FECHAMENTO):
             seg_fecha = seg
