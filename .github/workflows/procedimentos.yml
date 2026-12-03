@@ -38,10 +38,12 @@ jobs:
         run: python3 -m procedimentos.teste_procedimentos
       - name: Coleta (teste de Gyoda + onda nacional)
         run: python3 -m procedimentos.coleta
+      - name: Varredura de licenças e termos das fontes
+        run: python3 -m procedimentos.licencas
       - name: Grava os resultados se mudaram
         run: |
           git config user.name "procedimentos-bot"
           git config user.email "procedimentos@againdex"
-          git add procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json
-          git diff --cached --quiet || git commit -m "procedimentos: coleta atualizada (fatos + estacionados)"
+          git add procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json procedimentos/fontes.json procedimentos/licencas.md
+          git diff --cached --quiet || git commit -m "procedimentos: coleta + varredura de licenças atualizadas"
           git push
