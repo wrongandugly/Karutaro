@@ -38,6 +38,16 @@ Esquema do fato (validado por validar_fato e pelo teste):
 Saídas: fatos.json (fatos validados) e estacionados.json (pilha da
 família). Zero IA no portão: a conferência é determinística.
 Rodar: python3 -m procedimentos.coleta [plano] (da raiz do repo).
+
+Ondas (2026-12-03): sem argumento, o leitor roda TODOS os planos
+presentes — plano-gyoda.json (o teste municipal) e
+plano-nacional.json (a onda nacional). Cada onda tem o seu próprio
+orçamento de páginas (TETO_PAGINAS por plano). A onda nacional
+grava também os seus arquivos próprios (fatos-nacionais.json e
+estacionados-nacionais.json); a UNIÃO da família mora em
+fatos.json + estacionados.json, que é o que o empacotador lê —
+fato nacional e fato local convivem no mesmo arquivo, separados
+pelo campo 'nivel', nunca fundidos.
 """
 
 import json
@@ -296,28 +306,87 @@ def executar(plano, fontes, buscar_fn=buscar, hoje=None):
     return fatos, estacionados, stats
 
 
+# plano -> nada (a saída é derivada no rodar): a união da família
+# mora em fatos.json/estacionados.json; a onda nacional grava
+# também fatos-nacionais.json/estacionados-nacionais.json
+ONDAS = ("plano-gyoda.json", "plano-nacional.json")
+PLANO_NACIONAL = "plano-nacional.json"
+
+
+def _ler_lista(caminho):
+    if caminho.exists():
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    return []
+
+
+def _gravar(caminho, registros):
+    caminho.write_text(
+        json.dumps(registros, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+
+
+def _sem_duplicados(registros):
+    vistos, saida = set(), []
+    for r in registros:
+        chave = json.dumps(r, ensure_ascii=False, sort_keys=True)
+        if chave not in vistos:
+            vistos.add(chave)
+            saida.append(r)
+    return saida
+
+
+def rodar(base, nomes=None, buscar_fn=buscar):
+    """Roda as ondas pedidas (ou todas as presentes) e mantém a
+    união da família em fatos.json + estacionados.json. Devolve a
+    lista de stats por onda. buscar_fn é injetável (testes)."""
+    fontes = json.loads((base / "fontes.json").read_text(
+        encoding="utf-8"))
+    if not nomes:
+        nomes = [n for n in ONDAS if (base / n).exists()]
+    resultados = []
+    for plano_nome in nomes:
+        plano = json.loads((base / plano_nome).read_text(
+            encoding="utf-8"))
+        fatos, estacionados, stats = executar(
+            plano, fontes, buscar_fn=buscar_fn)
+        if plano_nome == PLANO_NACIONAL:
+            antigos_est = _ler_lista(
+                base / "estacionados-nacionais.json")
+            _gravar(base / "fatos-nacionais.json", fatos)
+            _gravar(base / "estacionados-nacionais.json",
+                    estacionados)
+            locais = [r for r in _ler_lista(base / "fatos.json")
+                      if r.get("nivel") == "local"]
+            _gravar(base / "fatos.json",
+                    _sem_duplicados(locais + fatos))
+            uniao_est = [e for e in _ler_lista(
+                base / "estacionados.json") if e not in antigos_est]
+            _gravar(base / "estacionados.json",
+                    _sem_duplicados(uniao_est + estacionados))
+        else:
+            nacionais = _ler_lista(base / "fatos-nacionais.json")
+            _gravar(base / "fatos.json",
+                    _sem_duplicados(fatos + nacionais))
+            est_nac = _ler_lista(
+                base / "estacionados-nacionais.json")
+            _gravar(base / "estacionados.json",
+                    _sem_duplicados(estacionados + est_nac))
+        resultados.append((plano_nome, stats, estacionados))
+    return resultados
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     base = Path(__file__).resolve().parent
-    plano_nome = argv[0] if argv else "plano-gyoda.json"
-    fontes = json.loads((base / "fontes.json").read_text(
-        encoding="utf-8"))
-    plano = json.loads((base / plano_nome).read_text(
-        encoding="utf-8"))
-    fatos, estacionados, stats = executar(plano, fontes)
-    (base / "fatos.json").write_text(
-        json.dumps(fatos, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8")
-    (base / "estacionados.json").write_text(
-        json.dumps(estacionados, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8")
-    print(f"procedimentos: {stats['fatos']} fatos "
-          f"({stats['nao_diz']} NÃO DIZ) | "
-          f"{stats['estacionados']} estacionados | "
-          f"{stats['paginas']} páginas oficiais lidas")
-    for e in estacionados:
-        print(f"  estacionado: {e['procedimento']} / {e['item']} "
-              f"— {e['motivo']}")
+    for plano_nome, stats, estacionados in rodar(
+            base, argv or None):
+        print(f"procedimentos [{plano_nome}]: {stats['fatos']} "
+              f"fatos ({stats['nao_diz']} NÃO DIZ) | "
+              f"{stats['estacionados']} estacionados | "
+              f"{stats['paginas']} páginas oficiais lidas")
+        for e in estacionados:
+            print(f"  estacionado: {e['procedimento']} / "
+                  f"{e['item']} — {e['motivo']}")
     return 0
 
 

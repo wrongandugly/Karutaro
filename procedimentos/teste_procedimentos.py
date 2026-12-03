@@ -13,7 +13,10 @@ Cobrem os portões inegociáveis:
   5. PDF estaciona com motivo, sem travar a corrida;
   6. a regra do vencimento fiscal (1º de abril) na validade;
   7. a integração com o empacotador: a categoria 'procedimento'
-     entra no dataset e o nao_diz local vira categoria nao_diz.
+     entra no dataset e o nao_diz local vira categoria nao_diz;
+  8. a união das ondas: a onda nacional grava os arquivos
+     próprios e fatos.json passa a conter local + nacional,
+     sem duplicar em corridas repetidas.
 
 Rodar: python3 -m procedimentos.teste_procedimentos (raiz do repo)
 """
@@ -174,10 +177,43 @@ def teste_integracao_empacotador(tmp=None):
     assert proc["url"] and proc["data_verificacao"] == "2026-12-03"
 
 
+def teste_uniao_ondas():
+    """A onda nacional grava os arquivos próprios E a união da
+    família (fatos.json = local + nacional, níveis separados);
+    rodar de novo não duplica nada."""
+    import json as _json
+    import tempfile
+    base = Path(tempfile.mkdtemp())
+    (base / "fontes.json").write_text(
+        _json.dumps(FONTES, ensure_ascii=False), encoding="utf-8")
+    (base / "plano-gyoda.json").write_text(
+        _json.dumps({"itens": [_item()]}), encoding="utf-8")
+    nac = _item(nivel="nacional", orgao="Agência Digital",
+                fonte="site oficial da Agência Digital",
+                url="https://www.digital.go.jp/policies/mynumber/",
+                procedimento="転出届", campo="canal")
+    (base / "plano-nacional.json").write_text(
+        _json.dumps({"itens": [nac]}), encoding="utf-8")
+    coleta.rodar(base, buscar_fn=_busca_fixture)
+    uniao = _json.loads((base / "fatos.json").read_text(
+        encoding="utf-8"))
+    niveis = sorted(r["nivel"] for r in uniao)
+    assert niveis == ["local", "nacional"], niveis
+    nac_file = _json.loads((base / "fatos-nacionais.json").read_text(
+        encoding="utf-8"))
+    assert len(nac_file) == 1
+    assert nac_file[0]["nivel"] == "nacional"
+    # segunda corrida: a união continua com 2, sem duplicar
+    coleta.rodar(base, buscar_fn=_busca_fixture)
+    uniao2 = _json.loads((base / "fatos.json").read_text(
+        encoding="utf-8"))
+    assert len(uniao2) == 2, len(uniao2)
+
+
 def main():
     testes = [teste_esquema, teste_portao_citacao, teste_camadas,
               teste_estaciona_pdf, teste_vencimento_fiscal,
-              teste_integracao_empacotador]
+              teste_integracao_empacotador, teste_uniao_ondas]
     for t in testes:
         t()
         print(f"ok: {t.__name__}")

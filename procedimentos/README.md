@@ -84,14 +84,93 @@ apontando para o fato/fonte. **O exame não foi rodado nesta
 construção**; a sonda está pronta para a próxima rodada do
 avaliador.
 
+## A ONDA NACIONAL — o quadro nacional (2026-12-03)
+
+Ordem do Fabricio executada pelos robôs: as fontes nacionais
+registradas foram lidas com o mesmo método (`plano-nacional.json`,
+teto declarado de **12 páginas**, uma por tema/órgão) e produziram
+`fatos-nacionais.json`: **53 fatos de nível nacional — 50 provados
+com citação verbatim (100% dos registrados) e 3 NÃO DIZ** — mais
+**2 estacionados** declarados. A união da família mora em
+`fatos.json` (79 fatos: 53 nacionais + 26 de Gyoda, níveis
+separados pelo campo `nivel`).
+
+Por tema:
+
+- **My Number (Agência Digital + J-LIS) — 14 fatos (12 + 2 NÃO
+  DIZ).** O contraste-assinatura: o **cartão** vale até o **10º
+  aniversário** da emissão (menor de 18: 5º); o **certificado
+  eletrônico**, até o **5º**, em qualquer idade. Renovação a
+  partir de 3 meses antes, no município — e **gratuita** (J-LIS).
+  Senha esquecida se redefine no balcão. Perda: suspensão 24/365,
+  reemissão comum exige o 受理番号 da polícia; a **expressa** sai
+  em ~1 semana, pedida em até 30 dias, por **¥2.000** (¥1.800 sem
+  certificado). NÃO DIZ honestos: a contagem de erros que bloqueia
+  a senha e a taxa da reemissão comum **não constam** das páginas
+  nacionais lidas.
+- **Registro de residente (Agência Digital) — 8 fatos.** O
+  引越しワンストップ: desde 2023-02-06 o **転出届 é online em
+  todos os municípios** e dispensa a ida à prefeitura antiga; o
+  **転入届 continua presencial** e vence em **14 dias** da
+  mudança (FAQ oficial) — e não pode ser antecipado. O 転出 é,
+  por lei, **antes** da mudança. Saúde/pensão/cuidados podem
+  exigir trâmites separados mesmo com o serviço online.
+- **Estrangeiro (ISA) — 7 fatos.** 住居地の届出 em **14 dias**
+  (chegada e mudança), **junto** com o 転入/転居 no balcão do
+  município (não é ida à Imigração); procurador com 委任状；
+  reemissão do 在留カード em 14 dias da perda; mudança de
+  nome/nacionalidade em 14 dias **na Imigração**; notificação da
+  instituição (emprego/escola) em 14 dias.
+- **Carteira de motorista (NPA) — 10 fatos.** Mudança de
+  endereço/nome: **sem prazo em dias** — a lei manda fazer
+  **prontamente （速やかに）**; não fazer pode dar **multa de até
+  ¥20.000**. Local/horário/taxa são **delegados** por desenho a
+  cada polícia provincial (fato de delegação, não chute).
+  Conversão de carteira estrangeira: **3 meses** de permanência
+  no país da carteira, isenção **parcial** de provas mediante
+  conferência, **sem procurador**, tradução só por órgão
+  designado (ex.: JAF). Carteira internacional: 1 ano do
+  desembarque ou o vencimento, o menor.
+- **Pensão (JPS) — 5 fatos (4 + 1 NÃO DIZ).** Ao sair do
+  emprego: procedimento de **categoria 1**; o cônjuge dependente
+  perde a categoria 3 junto e faz o mesmo; quem vira dependente
+  faz a categoria 3 **pela empresa do cônjuge**. Mudança de
+  endereço **dispensa** aviso separado se a マイナンバー está
+  ligada ao número de pensão. NÃO DIZ: a página nacional do JPS
+  **não declara o prazo em dias** da troca — o número mora na
+  orientação municipal (camadas, sem fundir).
+- **Auxílio criança (こども家庭庁) — 9 fatos.** O órgão
+  competente é a **Agência das Crianças e Famílias** (o tema saiu
+  do MHLW em 2023; a fonte foi acrescentada ao `fontes.json`,
+  v1.1). Valores: **¥15.000** (<3 anos), **¥10.000** (3 anos até
+  o ensino médio), **¥30.000** do 3º filho. Pedido em **15 dias**
+  do dia seguinte ao nascimento/mudança — **15, não 14** — e o
+  atraso **perde os meses** (sem retroativo). Pagamento nos
+  meses pares, 2 meses por vez.
+
+**Estacionados da onda (2):** o quadro legal direto do **MIC**
+(base registrada retorna 404 e as páginas do ministério são
+Shift_JIS, que o leitor v1 — UTF-8 — não decodifica; os prazos
+foram provados via Agência Digital e ISA) e o **prazo de
+inscrição do seguro nacional de saúde** (o MHLW publica índice
+do sistema e PDFs, sem o prazo em texto corrido — o prazo consta
+da regra de execução e é comunicado por cada município).
+
+E a **sonda nacional** (`sonda-nacional.json`): **47 perguntas**
+(27 diretas, 20 armadilhas) no formato do benchmark, gabarito
+apontando para os fatos nacionais. **Exame não rodado** — pronta
+para a próxima rodada do avaliador, junto com a de Gyoda.
+
 ## Integração
 
 - `dados/empacotador.py`: `de_procedimentos` lê
   `procedimentos/fatos.json` — fato provado entra como categoria
-  `procedimento`; NÃO DIZ local entra como categoria `nao_diz`
+  `procedimento`; NÃO DIZ entra como categoria `nao_diz`
   (a semântica de sempre do dataset). Fato sem citação é excluído
-  e contado. Os fatos de Gyoda entram na **próxima geração** do
-  dataset (o workflow de dados roda sobre a árvore atual).
+  e contado. Desde a onda nacional, `fatos.json` é a **união**
+  das ondas (Gyoda + nacional) mantida pelo leitor; a onda
+  nacional tem também os arquivos próprios
+  (`fatos-nacionais.json`, `estacionados-nacionais.json`).
 - `dados/validade.py`: janela de 365d + o marco fiscal de 1º de
   abril para a categoria.
 - Painel e genealogia absorvem por serem genéricos (conferido:
@@ -102,6 +181,11 @@ avaliador.
 - v1 lê **HTML em texto**; PDF/calendário = estacionado.
 - O teste cobre **um** distrito de coleta (行田地区） como amostra;
   os outros 14 distritos de Gyoda seguem o mesmo molde.
-- As fontes nacionais estão **registradas** (`fontes.json`); a
-  onda nacional de coleta é o próximo passo do piloto, depois da
-  medição de erro da sonda pelo avaliador.
+- O leitor v1 decodifica **UTF-8**: páginas oficiais em
+  Shift_JIS (o caso do MIC) estacionam com motivo até o leitor
+  ganhar decodificação por charset — melhoria anotada, não
+  improvisada.
+- O portal **gov-online** segue registrado mas não foi usado
+  nesta onda: as páginas dos órgãos primários cobriram todos os
+  temas com citação direta (gov-online é divulgação; a regra da
+  família é citar a fonte primária quando ela existe).
