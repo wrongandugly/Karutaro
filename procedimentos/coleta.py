@@ -37,6 +37,12 @@ Portões (os mesmos da frota, sem exceção):
     (cabeçalho HTTP, depois <meta charset>, depois UTF-8 com
     reserva CP932) — páginas Shift_JIS de ministério (MIC) não
     saem mais como lixo pro leitor (ver decodificar_html);
+  - desde 2026-12-03, as primitivas de texto/rede/portão e o
+    registro de fontes moram no NÚCLEO compartilhado
+    (leitor/nucleo.py), generalizadas deste arquivo; este
+    leitor as consome com os mesmos nomes e o mesmo
+    comportamento, fato a fato (a suíte da família é o portão
+    da refatoração);
   - orçamento declarado: TETO_PAGINAS páginas por corrida, pausa
     educada entre buscas; erro de rede numa página estaciona os
     itens dela com motivo e a corrida segue.
@@ -62,12 +68,9 @@ pelo campo 'nivel', nunca fundidos.
 """
 
 import json
-import re
 import sys
 import time
-import urllib.request
 from datetime import datetime, timedelta, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -75,6 +78,14 @@ try:
     from papel import olho as _papel
 except Exception:  # pacote papel/ ausente: PDF estaciona
     _papel = None
+
+# Núcleo compartilhado de leitor de texto (pacote leitor/,
+# 2026-12-03): as primitivas de texto/rede/portão que nasceram
+# NESTE arquivo foram generalizadas pra leitor/nucleo.py, e
+# este leitor passa a consumi-las — os nomes públicos abaixo
+# são os mesmos de sempre (a suíte da família e o licencas.py
+# os usam) e o comportamento é o mesmo, fato a fato.
+from leitor import nucleo as _nucleo
 
 JST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -93,125 +104,34 @@ VEREDITOS = ("registrado", "nao_diz")
 NIVEIS = ("nacional", "local")
 
 
-# ---------- texto da página ----------
+# ---------- texto da página e rede: o núcleo compartilhado ----------
+# As implementações moram em leitor/nucleo.py (generalizadas
+# daqui em 2026-12-03); estes nomes são os aliases públicos
+# que a família sempre expôs — comportamento idêntico.
 
-class _Extrator(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.partes = []
-        self._skip = 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "noscript"):
-            self._skip += 1
-        if tag in ("p", "div", "li", "tr", "h1", "h2", "h3", "h4",
-                   "td", "th", "br"):
-            self.partes.append("\n")
-
-    def handle_endtag(self, tag):
-        if tag in ("script", "style", "noscript") and self._skip:
-            self._skip -= 1
-
-    def handle_data(self, data):
-        if not self._skip:
-            self.partes.append(data)
+texto_de = _nucleo.texto_de
+normalizar = _nucleo.normalizar
+citacao_presente = _nucleo.citacao_presente
+decodificar_html = _nucleo.decodificar_html
+buscar = _nucleo.buscar
+buscar_bytes = _nucleo.buscar_bytes
 
 
-def texto_de(html):
-    """HTML -> texto corrido (sem script/estilo), linhas limpas."""
-    e = _Extrator()
-    e.feed(html)
-    t = "".join(e.partes)
-    t = re.sub(r"[ \t　]+", " ", t)
-    t = re.sub(r"\n\s*\n+", "\n", t)
-    return "\n".join(l.strip() for l in t.splitlines() if l.strip())
-
-
-def normalizar(txt):
-    """Colapsa qualquer sequência de espaços (inclui quebras de
-    linha) num espaço só — a citação é verbatim na frase; a
-    diagramação da página não faz parte da frase."""
-    return re.sub(r"\s+", " ", txt or "").strip()
-
-
-def citacao_presente(citacao, texto_pagina):
-    """O portão: a citação (normalizada) é trecho do texto
-    (normalizado) da página oficial?"""
-    c = normalizar(citacao)
-    if not c:
-        return False
-    return c in normalizar(texto_pagina)
-
-
-# ---------- rede ----------
-
-_CHARSETS_EQUIVALENTES = {
-    "shift_jis": "cp932", "shift-jis": "cp932", "sjis": "cp932",
-    "x-sjis": "cp932", "windows-31j": "cp932",
-}
-
-
-def _charset_declarado(raw, content_type):
-    """O charset declarado da página: primeiro o cabeçalho HTTP,
-    depois o <meta charset> dos primeiros bytes (lidos como
-    ASCII, que é seguro: a declaração é sempre ASCII)."""
-    if content_type:
-        m = re.search(r"charset=([\w\-]+)", content_type, re.I)
-        if m:
-            return m.group(1)
-    m = re.search(rb"charset=[\"']?\s*([\w\-]+)", raw[:4096],
-                  re.I)
-    if m:
-        return m.group(1).decode("ascii", errors="replace")
-    return None
-
-
-def decodificar_html(raw, content_type=None):
-    """Bytes de página -> texto, respeitando o charset declarado
-    (Shift_JIS de ministério vira CP932, o superconjunto que os
-    navegadores usam). Sem declaração: UTF-8, com reserva CP932.
-    A ordem é determinística e o primeiro decode limpo vence."""
-    candidatos = []
-    declarado = _charset_declarado(raw, content_type)
-    if declarado:
-        candidatos.append(declarado)
-    candidatos += ["utf-8", "cp932"]
-    tentados = set()
-    for cs in candidatos:
-        norm = _CHARSETS_EQUIVALENTES.get(cs.lower(), cs.lower())
-        if norm in tentados:
-            continue
-        tentados.add(norm)
-        try:
-            return raw.decode(norm)
-        except (UnicodeDecodeError, LookupError):
-            continue
-    return raw.decode("utf-8", errors="replace")
-
-
-def buscar(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_SEG) as r:
-        return decodificar_html(
-            r.read(), r.headers.get("Content-Type"))
-
-
-def buscar_bytes(url):
-    """Os bytes crus da URL (a rota dos PDFs: quem decodifica é
-    o olho de papel, não o leitor de HTML)."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_SEG) as r:
-        return r.read()
+def _registro(fontes):
+    """O RegistroFontes do núcleo a partir do fontes.json da
+    família: nível 'nacional' com os domínios dos órgãos,
+    nível 'local' com o domínio do município do teste."""
+    niveis = [{"nivel": "nacional",
+               "dominios": dominios_nacionais(fontes)}]
+    teste = fontes.get("fonte_do_teste") or {}
+    if teste.get("dominio"):
+        niveis.append({"nivel": "local",
+                       "dominios": {teste["dominio"]}})
+    return _nucleo.RegistroFontes(niveis)
 
 
 def dominios_oficiais(fontes):
-    doms = set()
-    for f in fontes.get("fontes_nacionais") or []:
-        doms.add(urlparse(f["url_base"]).netloc)
-    teste = fontes.get("fonte_do_teste") or {}
-    if teste.get("dominio"):
-        doms.add(teste["dominio"])
-    return doms
+    return _registro(fontes).dominios()
 
 
 def dominios_nacionais(fontes):
@@ -223,17 +143,9 @@ def nivel_confere(nivel, url, fontes):
     """Portão do veredito EM CAMADAS: fato de nível local só
     nasce de página do município; fato de nível nacional só de
     órgão nacional. Nível e fonte divergentes = o nacional
-    vazando pro local (ou o contrário) — estaciona, nunca funde."""
-    try:
-        dom = urlparse(url or "").netloc
-    except Exception:
-        return False
-    if nivel == "local":
-        return dom == (fontes.get("fonte_do_teste") or {}).get(
-            "dominio")
-    if nivel == "nacional":
-        return dom in dominios_nacionais(fontes)
-    return False
+    vazando pro local (ou o contrário) — estaciona, nunca funde.
+    (A conferência é a do núcleo: RegistroFontes.nivel_confere.)"""
+    return _registro(fontes).nivel_confere(nivel, url)
 
 
 def url_oficial(url, dominios):
