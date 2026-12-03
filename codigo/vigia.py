@@ -61,6 +61,26 @@ def _trecho(texto, maximo=TRECHO_MAX):
     return trecho[-maximo:] if len(trecho) > maximo else trecho
 
 
+_SINAIS_DE_ERRO = ("Traceback", "Error", "FALHOU", "FALHA", "AssertionError")
+
+
+def _prova(texto, maximo=TRECHO_MAX):
+    """A prova de uma falha: as linhas de erro da saída, onde estiverem.
+
+    stdout de subprocesso é bufferizado e o traceback (stderr) pode
+    sair ANTES das linhas 'ok' finais — pegar só o fim da saída
+    esconderia o erro atrás de linhas verdes (visto na estreia,
+    com analise/teste_reparos.py). Quem procura a prova procura o
+    erro: últimas linhas com sinal de erro; sem nenhuma, o fim.
+    """
+    linhas = [ln.rstrip() for ln in (texto or "").splitlines() if ln.strip()]
+    erros = [ln for ln in linhas
+             if any(sinal in ln for sinal in _SINAIS_DE_ERRO)]
+    escolhidas = erros[-3:] if erros else linhas[-3:]
+    trecho = " | ".join(escolhidas)
+    return trecho[-maximo:] if len(trecho) > maximo else trecho
+
+
 def _rodar(comando, cwd, timeout, env_extra=None):
     """Roda um subprocesso com teto de tempo; devolve (ok, duracao, saida)."""
     env = dict(os.environ)
@@ -239,7 +259,7 @@ def _probar_importacao(raiz, caminho):
         ok, duracao, saida = _rodar(comando, raiz, IMPORT_TIMEOUT, env)
     resultado = {"arquivo": relativo, "ok": ok, "duracao_s": duracao}
     if not ok:
-        resultado["motivo"] = _trecho(saida)
+        resultado["motivo"] = _prova(saida)
     return resultado
 
 
@@ -258,7 +278,7 @@ def _rodar_suíte(raiz, caminho):
     resultado = {"arquivo": str(caminho.relative_to(raiz)), "ok": ok,
                  "duracao_s": duracao}
     if not ok:
-        resultado["prova"] = _trecho(saida)
+        resultado["prova"] = _prova(saida)
     return resultado
 
 
