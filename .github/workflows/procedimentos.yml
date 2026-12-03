@@ -1,0 +1,40 @@
+name: Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)
+
+# Família procedimentos/: executa o plano de leitura contra as
+# páginas oficiais registradas (fontes.json) e regenera fatos.json
+# + estacionados.json com os portões da frota (citação verbatim
+# conferida ao vivo, NÃO DIZ sem prova, PDF estaciona). Corrida
+# por push basta nesta v1 — sem agenda própria.
+
+on:
+  push:
+    paths:
+      - 'procedimentos/**'
+      - '.github/workflows/procedimentos.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: procedimentos
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família
+        run: python3 -m procedimentos.teste_procedimentos
+      - name: Coleta (teste de Gyoda)
+        run: python3 -m procedimentos.coleta
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "procedimentos-bot"
+          git config user.email "procedimentos@againdex"
+          git add procedimentos/fatos.json procedimentos/estacionados.json
+          git diff --cached --quiet || git commit -m "procedimentos: coleta atualizada (fatos + estacionados)"
+          git push
