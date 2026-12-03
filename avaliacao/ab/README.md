@@ -54,10 +54,14 @@ retrato; o fixture se regenera rodando `monta_fixture.py`).
 
 ## Como rodar
 
+- **Agenda**: domingo às 02:00 JST (antes da prova principal
+  das 03:00) o workflow `karutaro-avaliacao-ab` roda sozinho.
+  A agenda entrou em 2026-12-03, depois de duas tentativas no
+  dia abortarem por 429 — ver `RELATORIO.md`.
 - **Push** que toque `avaliacao/ab/rodar-ab.json` (ou
-  `workflow_dispatch`) dispara o workflow
-  `karutaro-avaliacao-ab`: testes offline → corrida → commit
-  dos resultados em `avaliacao/ab/resultados/`.
+  `workflow_dispatch`) dispara fora da agenda: testes
+  offline → corrida → commit dos resultados em
+  `avaliacao/ab/resultados/`.
 - Um modelo só: smoke nos candidatos da casa
   (`executor.CANDIDATOS`), o primeiro que responde roda os
   três braços. Tetos/pausas do avaliador; primeiro 429 =
