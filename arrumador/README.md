@@ -113,6 +113,16 @@ família (`arrumador/**/*.py`) e por `workflow_dispatch`.
 ## Limites declarados
 
 - **TETO_OLHO = 0**: campo que só o olho settle fica na fila.
+- A evidência de fechamento tem **guardas de contexto**
+  (lições da estreia, 2026-12-03, cada uma com teste de
+  regressão): fechamento de **estrada** na mesma página não é
+  fechamento do lugar; **定休日** (dia regular) é operação;
+  aviso **condicional** ("pode fechar em alguns casos") é
+  hipótese, não fato; horário aceita `9:00～18:00` e
+  `9時～17時`. As duas primeiras correções de status da
+  estreia nasceram sem essas guardas, foram detectadas na QA
+  do construtor, **anuladas no registro** (preservadas, com
+  `anulado` e o motivo) e os itens, reabertos e reprocessados.
 - A correção de impacto por marcador literal entra em
   `correcoes.json`; **quem a consome no banco da família de
   origem** é o passo seguinte (a genealogia aposenta o antigo
