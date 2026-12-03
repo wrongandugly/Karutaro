@@ -242,27 +242,45 @@ def _recorte(seg, limite=160):
     return seg[:limite]
 
 
+_PALAVRAS_ESTRADA = ("国道", "県道", "道路", "通行", "路線",
+                     "インターチェンジ")
+
+
 def evidenciar_fechamento(texto):
     """Evidência determinística pro critério `closed` (estação
     fechada?): devolve (veredito, citacao) — 'nao' quando há
-    horário de funcionamento sem marcador de fechamento; 'sim'
-    quando há marcador literal de fechamento sem horário;
-    (None, None) quando inconclusivo."""
+    horário de funcionamento ou dia de fechamento REGULAR
+    (定休日 é prova de operação, não de fechamento); 'sim'
+    quando há marcador literal de fechamento DO LUGAR sem
+    horário; (None, None) quando inconclusivo.
+
+    Guardas de contexto (lição da estreia, 2026-12-03):
+    marcador em segmento de ESTRADA (国道冬期閉鎖 etc.) é da
+    via, não do lugar — não conta; segmento com 定休日 é
+    operação regular — não conta como fechamento; horário e
+    fechamento forte juntos = inconclusivo (fica pro leitor
+    da família), nunca um chute."""
     seg_horas = _segmento_com(texto, _RE_HORAS, _PALAVRAS_HORARIO)
+    seg_regular = None
     seg_fecha = None
     for seg in segmentos(texto):
+        if "定休日" in seg and seg_regular is None:
+            seg_regular = seg
+        if any(p in seg for p in _PALAVRAS_ESTRADA):
+            continue
+        if "定休日" in seg:
+            continue
         if any(m in seg for m in _MARCADORES_FECHAMENTO):
             seg_fecha = seg
             break
-    if seg_horas and not seg_fecha:
-        return "nao", _recorte(seg_horas)
-    if seg_fecha and not seg_horas:
-        return "sim", _recorte(seg_fecha)
     if seg_horas and seg_fecha:
-        # os dois sinais: o horário manda se o fechamento for de
-        # uma instalação vizinha — sem contexto seguro, o trecho
-        # do horário é a evidência do lugar em operação.
+        return None, None
+    if seg_horas:
         return "nao", _recorte(seg_horas)
+    if seg_fecha:
+        return "sim", _recorte(seg_fecha)
+    if seg_regular:
+        return "nao", _recorte(seg_regular)
     return None, None
 
 
