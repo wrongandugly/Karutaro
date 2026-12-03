@@ -1,6 +1,6 @@
 {
  "robo": "genealogia",
- "gerado_em": "2026-12-03T12:06:12+09:00",
+ "gerado_em": "2026-12-03T12:43:55+09:00",
  "regra": "Ligação só com campo gravado: fato↔página pelo campo url da linha; pergunta↔fato pelo par (resposta_referencia, url) que o gerador grava; fato↔ficha por (url + nome) da ficha de origem ou pela reconstrução exata da linha; fato↔arquivo-fonte (estatística oficial, que nasce sem url) pela reconstrução exata da linha. Nada é ligado por nome parecido ou chute — o que não casa por campo gravado está em sem_ligacao, contado e listado com o motivo.",
  "fontes_lidas": [
   {
@@ -149,14 +149,14 @@
   "url_sem_ficha": "fato com url, mas nenhuma ficha dos arquivos-fonte (facts.json, ondas do diretório, fichas da análise) casa com (url + nome) gravados"
  },
  "cobertura": {
-  "total_fatos": 3548,
+  "total_fatos": 3601,
   "fatos_com_cadeia_completa": 3522,
-  "cobertura_cadeia_pct": 99.3,
-  "fatos_sem_ligacao": 26,
+  "cobertura_cadeia_pct": 97.8,
+  "fatos_sem_ligacao": 79,
   "sem_ligacao_por_motivo": {
-   "url_sem_ficha": 26
+   "url_sem_ficha": 79
   },
-  "urls_indexadas": 862,
+  "urls_indexadas": 874,
   "fichas_indexadas": 956,
   "fichas_lidas_sem_fato_no_dataset": 11,
   "perguntas_benchmark": {
@@ -205,6 +205,120 @@
    "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — taxa: a fonte oficial não diz",
    "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
    "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — bloqueio_senha: a fonte oficial não diz",
+   "url": "https://www.kojinbango-card.go.jp/card/renewal/",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — taxa_reemissao: a fonte oficial não diz",
+   "url": "https://www.kojinbango-card.go.jp/card/",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo: a fonte oficial não diz",
+   "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — janela_renovacao: a renovação do cartão e do certificado pode ser feita a partir de 3 meses antes do vencimento, no balcão do município do endereço registrado",
+   "url": "https://www.digital.go.jp/policies/mynumber/expiration-date",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_cartao_18mais: cartão de quem tinha 18 anos ou mais na emissão: válido até o 10º aniversário contado da emissão",
+   "url": "https://www.digital.go.jp/policies/mynumber/expiration-date",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_cartao_menor18: cartão de quem tinha menos de 18 anos na emissão: válido até o 5º aniversário contado da emissão",
+   "url": "https://www.digital.go.jp/policies/mynumber/expiration-date",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_certificado: o certificado eletrônico vence no 5º aniversário contado da emissão, em qualquer idade — prazo diferente (mais curto) que o do cartão",
+   "url": "https://www.digital.go.jp/policies/mynumber/expiration-date",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — janela_pedido: o pedido da via expressa deve ser feito no balcão do município em até 30 dias contados da perda do cartão",
+   "url": "https://www.digital.go.jp/policies/mynumber/safety",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — prazo_expresso: pela via expressa (特急発行・交付制度), a reemissão por perda ou roubo sai, em princípio, em 1 semana",
+   "url": "https://www.digital.go.jp/policies/mynumber/safety",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — suspensao_24h: a suspensão temporária do cartão perdido é atendida por telefone 24 horas por dia, 365 dias por ano (フリーダイヤル 0120-95-0178)",
+   "url": "https://www.digital.go.jp/policies/mynumber/safety",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — taxa_expressa: a taxa da reemissão expressa é ¥2.000 (¥1.800 se o certificado eletrônico for dispensado), paga no balcão",
+   "url": "https://www.digital.go.jp/policies/mynumber/safety",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 引越し手続オンラインサービス (serviço online de mudança pelo Myna Portal — quadro nacional) — elegibilidade: pode usar o serviço online quem tem My Number com certificado eletrônico válido (o cartão, o My Number no iPhone ou o certificado eletrônico de smartphone) e se muda dentro do Japão",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 引越し手続オンラインサービス (serviço online de mudança pelo Myna Portal — quadro nacional) — procedimentos_ligados: mesmo usando o serviço online de mudança, procedimentos ligados — seguro nacional de saúde, pensão nacional, seguro de cuidados — podem exigir trâmites separados no município",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — antecipacao: NÃO é possível apresentar o 転入届 antes do dia da mudança, com data futura — o prazo de 14 dias corre do dia em que a pessoa se mudou",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — prazo: o 転入届 deve ser apresentado ao município de destino em até 14 dias contados do dia da mudança (転入日)",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — presencial: o 転入届 continua presencial: a pessoa comparece ao balcão de异动 do município de destino, apresenta o My Number e faz a declaração — o online só cobre o 転出 e o aviso de visita",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — canal_online: desde 6 de fevereiro de 2023, o 転出届 pode ser apresentado online pelo Myna Portal em TODOS os municípios; ao mesmo tempo vai o aviso de visita (来庁予定) ao município de destino",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — dispensa_comparecimento: usando o serviço online, em princípio NÃO é preciso comparecer ao município de saída",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — momento: por lei, o 転出届 é feito ANTES da mudança (あらかじめ) — apresenta-se ao município de saída antes de se mudar",
+   "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
+   "categoria": "procedimento",
    "motivo": "url_sem_ficha"
   },
   {
@@ -332,6 +446,210 @@
    "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
    "categoria": "procedimento",
    "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — alvo: recebe quem cria criança de 0 anos até 31 de março seguinte ao 18º aniversário (o pedido é ao município do endereço atual; servidor público pede ao empregador)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — consequencia_atraso: atrasar o pedido do 児童手当 significa, em princípio, PERDER os meses atrasados (eles não são pagos retroativamente)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — pedido: ao nascer uma criança ou se mudar para o município, é preciso apresentar a 認定請求書 ao município do endereço atual (servidor público: ao empregador) — o auxílio não começa sozinho",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — periodicidade: o pagamento é 6 vezes por ano, nos meses pares (fev, abr, jun, ago, out, dez), cobrindo até o mês anterior (2 meses por vez)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — prazo_nascimento: nasceu uma criança: o pedido （認定請求） deve ser feito ao município do endereço em até 15 dias contados do dia seguinte ao nascimento — são 15 dias, não 14",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — prazo_transferencia: ao se mudar de município: o pedido ao município de destino deve sair em até 15 dias contados do dia seguinte ao dia da mudança (転出予定日)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — regra_inicio: em regra o auxílio é pago a partir do mês SEGUINTE ao do pedido; exceção: se o nascimento/mudança foi perto do fim do mês e o pedido sai em até 15 dias do dia seguinte ao fato, conta do mês do pedido",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — valor_0a2: por criança de 0 a menos de 3 anos: ¥15.000 por mês (do 3º filho em diante: ¥30.000)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — valor_3mais: por criança de 3 anos até a idade de ensino médio (高校生年代): ¥10.000 por mês (do 3º filho em diante: ¥30.000)",
+   "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — integracao_registro: a notificação de endereço à Imigração pode ser feita JUNTO com o 転入届/転居届 do registro de residente, apresentando o 在留カード no mesmo balcão do município — não é uma ida separada à Imigração",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — prazo_mudanca: quem se muda dentro do Japão: em até 14 dias contados da mudança para o novo endereço, levando o 在留カード ao balcão do município de destino",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — prazo_novo_endereco: quem acaba de chegar ao Japão: em até 14 dias contados de fixar o endereço, levando o 在留カード ao balcão do município do endereço",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — quem: em princípio quem faz é o próprio; é possível delegar a um procurador com procuração (委任状)",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 在留カードの再交付申請 (reemissão do cartão de residência — quadro nacional) — prazo_perda: perda, roubo ou extravio do 在留カード: a reemissão deve ser pedida em até 14 dias contados do dia em que se soube da perda (se soube no exterior, do dia da reentrada)",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 所属機関に関する届出 (notificação sobre a instituição (empregador/escola) do residente estrangeiro — quadro nacional) — prazo: quem tem visto de trabalho (ou estudo/treinamento): mudança de nome/endereço da instituição, fechamento, saída (fim do contrato) ou nova instituição devem ser notificados à Imigração em até 14 dias do fato",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "出入国在留管理庁 (Agência de Imigração — ISA) — 氏名等の変更届出 (mudança de nome, nacionalidade etc. do residente estrangeiro — quadro nacional) — prazo: mudança de nome, data de nascimento, sexo ou nacionalidade/região: notificar em até 14 dias ao escritório regional da Imigração (地方出入国在留管理官署) — este NÃO é no município",
+   "url": "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — procedimento_perda: perdeu o cartão: primeiro suspende-se a função do cartão (機能停止); a reemissão é pedida no balcão do município e exige o comprovante do número de受理 (受理番号の控え) emitido pela polícia (delegacia ou kōban) no registro da perda",
+   "url": "https://www.kojinbango-card.go.jp/card/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — senha_esquecida: a renovação do certificado exige digitar as senhas; quem esqueceu a senha pode redefini-la no próprio balcão",
+   "url": "https://www.kojinbango-card.go.jp/card/renewal/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — taxa_renovacao: a renovação do cartão e do certificado eletrônico é GRATUITA",
+   "url": "https://www.kojinbango-card.go.jp/card/renewal/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — validade_quadro_jlis: quadro do J-LIS: o cartão vale até o 10º aniversário da emissão (menores: 5º); o certificado eletrônico, até o 5º aniversário da emissão em qualquer idade",
+   "url": "https://www.kojinbango-card.go.jp/card/",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金の住所変更 (mudança de endereço do segurado da pensão — quadro nacional) — dispensa: ao se mudar, o segurado cuja マイナンバー está ligada ao número básico de pensão (基礎年金番号) em princípio NÃO precisa de notificação separada de endereço à pensão — a mudança se faz pelo registro de residente",
+   "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20120406.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — conjuge: o cônjuge que era dependente (categoria 3) de quem saiu do emprego perde a categoria 3 ao mesmo tempo e também precisa fazer o procedimento de categoria 1",
+   "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — dever: quem sai do emprego (perde o 厚生年金) e não entra logo em outro nem vira dependente: precisa fazer o procedimento de segurado categoria 1 da pensão nacional (国民年金第1号) e pagar as contribuições do período",
+   "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — via_categoria3: quem vira dependente do cônjuge empregado faz o procedimento de categoria 3 POR MEIO do empregador do cônjuge (a papelada vai pela empresa)",
+   "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 国際運転免許証等による運転 (dirigir no Japão com carteira internacional — quadro nacional) — periodo: com a carteira internacional (ou carteira de país com acordo + tradução), pode-se dirigir no Japão por 1 ano contado do desembarque ou até o vencimento da carteira, o que for mais curto",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — condicao_estadia: condição da conversão: depois de tirar a carteira no país de origem, ter permanecido naquele país por 3 meses ou mais no total (provado com os carimbos de entrada/saída do passaporte)",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — isencao_parcial: a conversão NÃO dispensa toda a prova: após a conferência de conhecimentos e habilidade, sendo aprovado, a pessoa é dispensada das provas teórica e prática (学科試験・技能試験) — é isenção parcial mediante confirmação",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — onde: o pedido é feito no centro de carteiras (運転免許センター) da polícia da província do endereço no Japão",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — quem: a conversão NÃO admite procurador: o pedido é obrigatoriamente pessoal",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — traducao: a tradução japonesa da carteira estrangeira só vale se feita por quem a lei designa (o órgão emissor, a instituição consular ou entidade designada pela Comissão Nacional de Segurança Pública — ex.: JAF), mostrando tipos de veículo, validade e condições da carteira",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — consequencia_atraso: não comunicar a mudança de nome/endereço da carteira pode dar multa de até ¥20.000 ou 科料 (道路交通法第121条第1項第10号)",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — detalhe_local: a página nacional da NPA NÃO fixa local, horário nem taxa da mudança de endereço: ela delega os detalhes a cada polícia provincial (運転免許センター etc.) — esses detalhes são nível local por desenho",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — dever: mudou o nome ou o endereço da carteira: a lei manda comunicar PRONTAMENTE (速やかに — sem prazo em dias) ao 公安委員会 do endereço e fazer a anotação da mudança — não existe prazo de 14 dias para a carteira",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — documentos_endereco: para mudar o endereço: o formulário de mudança + UM documento que prove o novo endereço (cópia do 住民票, correspondência postal em seu nome etc.); estrangeiro: só vale 在留カード, 特別永住者証明書 ou 住民票 com os itens específicos",
+   "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
   }
  ],
  "indice": {
@@ -446,16 +764,13 @@
     "diretorio/wave-hokkaido.json::YOU･遊･もり"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.thr.mlit.go.jp/noshiro/douro/mitinoeki/futatui/futatui.htm": {
@@ -811,13 +1126,16 @@
     "facts.json::道の駅あに・マタギの里"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅あに・マタギの里?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅あに・マタギの里?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅あに・マタギの里?"
+   ],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2751/": {
@@ -881,13 +1199,16 @@
     "facts.json::道の駅"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅?"
+   ],
    "metricas_painel": []
   },
   "https://www.ala-date.com/": {
@@ -1788,16 +2109,13 @@
     "facts.json::かわうち湖"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.ichitabi.jp/spot/data.php?p=51": {
@@ -2268,7 +2586,7 @@
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんない?",
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅さんない　ウッディらんど?",
-    "Segundo a fonte oficial, qual é a regra sobre fechamento em 道の駅さんない　ウッディらんど?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅さんない　ウッディらんど?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -2314,7 +2632,7 @@
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre fechamento definitivo em さんりく?",
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんりく?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em さんりく?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -3140,12 +3458,9 @@
     "facts.json::道の駅なかせん「ドンパン節の里」"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em なかせん?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3634,13 +3949,16 @@
     "facts.json::道の駅ひない とっと館"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?"
+   ],
    "metricas_painel": []
   },
   "https://www.michinoeki-hirata.com/": {
@@ -4197,7 +4515,7 @@
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みなかみ水紀行館?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 みなかみ水紀行館?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 みなかみ水紀行館?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4661,16 +4979,10 @@
     "facts.json::道の駅よこはま菜の花プラザ"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅よこはま菜の花プラザ?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅よこはま菜の花プラザ?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.yoshioka-onsen.jp/": {
@@ -4954,16 +5266,13 @@
     "facts.json::アユ躍る清流と甲子柿の里 道の駅釜石仙人峠"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://horigane.co.jp/": {
@@ -6284,7 +6593,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 倉渕?"
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 倉渕?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -6587,12 +6896,9 @@
     "facts.json::十和田市役所"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 十和田市役所?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6616,6 +6922,7 @@
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre fechamento definitivo em 十文字?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 十文字?",
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅十文字 まめでらが〜?"
    ],
    "perguntas_amostra": [],
@@ -7045,7 +7352,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 大崎耕土?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大崎耕土?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -7700,7 +8007,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「川場田園プラザ」?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅「川場田園プラザ」?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -7948,12 +8255,9 @@
     "facts.json::日本海情報交流館　もんじゅ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 日本海情報交流館　もんじゅ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8374,7 +8678,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 森と湖の里ほろかない?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 森と湖の里ほろかない?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -8725,10 +9029,12 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?"
+    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?",
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 物産センター（道の駅かみこあに）?"
    ],
    "perguntas_amostra": [
-    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?"
+    "O que a fonte oficial registra sobre fechamento em 物産センター（道の駅かみこあに）?",
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 物産センター（道の駅かみこあに）?"
    ],
    "metricas_painel": []
   },
@@ -8759,12 +9065,9 @@
     "diretorio/wave-gunma.json::玉村宿"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 玉村宿?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9179,7 +9482,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 石川啄木記念館?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 石川啄木記念館?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -9345,7 +9648,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 種山ヶ原?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 種山ヶ原?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -9707,9 +10010,12 @@
     "facts.json::芦北町立星野富弘美術館"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 芦北町立星野富弘美術館?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9724,12 +10030,9 @@
     "facts.json::花と緑と安らぎの湯　東和温泉"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 花と緑と安らぎの湯　東和温泉?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10446,9 +10749,12 @@
     "facts.json::道の駅 村田"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 村田?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10463,12 +10769,9 @@
     "facts.json::道の駅 村田（愛称：歴史と蔵とふれあいの里）"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 村田（愛称：歴史と蔵とふれあいの里）?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10726,9 +11029,12 @@
     "facts.json::道の駅　パレットピアおおの"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅　パレットピアおおの?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -10743,12 +11049,9 @@
     "facts.json::道の駅　知床・らうす"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅　知床・らうす?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11032,7 +11335,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅かづの あんとらあ?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅かづの あんとらあ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -11272,9 +11575,12 @@
     "facts.json::道の駅ゆ～さ浅虫"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅ゆ～さ浅虫?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11683,9 +11989,12 @@
     "facts.json::道の駅・村田"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅・村田?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -11705,8 +12014,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?",
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅・米山?"
+    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?"
    ],
    "perguntas_amostra": [
     "O que a fonte oficial registra sobre fechamento em 道の駅・米山?"
@@ -12378,16 +12686,13 @@
     "facts.json::釜石仙人峠"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 釜石仙人峠?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 釜石仙人峠?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2732/": {
@@ -12871,13 +13176,16 @@
     "facts.json::Blume Messe Akita"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em Blume Messe Akita?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em Blume Messe Akita?"
+   ],
    "metricas_painel": []
   },
   "https://www.harrypotter.com/discover-experiences/experiences/warner-bros-studio-tour-tokyo-the-making-of-harry-potter": {
@@ -13386,9 +13694,12 @@
     "facts.json::なっぷ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em なっぷ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13598,7 +13909,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッター スタジオツアー東京?"
+    "Segundo a fonte oficial, qual é a regra sobre melhor época em ハリー・ポッター スタジオツアー東京?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -13723,7 +14034,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre fechamento em 七戸町?"
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 七戸町?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -13873,6 +14184,34 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://www.kojinbango-card.go.jp/card/renewal/": {
+   "fatos": [
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — bloqueio_senha: a fonte oficial não diz",
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — senha_esquecida: a renovação do certificado exige digitar as senhas; quem esqueceu a senha pode redefini-la no próprio balcão",
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — taxa_renovacao: a renovação do cartão e do certificado eletrônico é GRATUITA"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.kojinbango-card.go.jp/card/": {
+   "fatos": [
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — procedimento_perda: perdeu o cartão: primeiro suspende-se a função do cartão (機能停止); a reemissão é pedida no balcão do município e exige o comprovante do número de受理 (受理番号の控え) emitido pela polícia (delegacia ou kōban) no registro da perda",
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — taxa_reemissao: a fonte oficial não diz",
+    "地方公共団体情報システム機構 (J-LIS) — マイナンバーカード (cartão My Number — quadro nacional) — validade_quadro_jlis: quadro do J-LIS: o cartão vale até o 10º aniversário da emissão (menores: 5º); o certificado eletrônico, até o 5º aniversário da emissão em qualquer idade"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://onsen.nifty.com/ft-kodure/nagano/": {
    "fatos": [
     "地蔵温泉 十福の湯 — crianças: a fonte oficial não diz",
@@ -13987,9 +14326,12 @@
     "facts.json::宮古島"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮古島?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14004,12 +14346,9 @@
     "facts.json::宮城県大郷町 施設案内"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 宮城県大郷町 施設案内?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14063,10 +14402,10 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 常陸太田市道の駅?"
+    "Segundo a fonte oficial, qual é a regra sobre funcionamento em 常陸太田市道の駅?"
    ],
    "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 常陸太田市道の駅?"
+    "Segundo a fonte oficial, qual é a regra sobre funcionamento em 常陸太田市道の駅?"
    ],
    "metricas_painel": []
   },
@@ -14187,6 +14526,27 @@
    ],
    "perguntas_benchmark": [],
    "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html": {
+   "fatos": [
+    "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — conjuge: o cônjuge que era dependente (categoria 3) de quem saiu do emprego perde a categoria 3 ao mesmo tempo e também precisa fazer o procedimento de categoria 1",
+    "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — dever: quem sai do emprego (perde o 厚生年金) e não entra logo em outro nem vira dependente: precisa fazer o procedimento de segurado categoria 1 da pensão nacional (国民年金第1号) e pagar as contribuições do período",
+    "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo: a fonte oficial não diz",
+    "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — via_categoria3: quem vira dependente do cônjuge empregado faz o procedimento de categoria 3 POR MEIO do empregador do cônjuge (a papelada vai pela empresa)"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo em 日本年金機構 (Serviço de Pensão do Japão?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre JPS) — 国民年金への切替（退職時） (troca para a pensão nacional ao sair do emprego — quadro nacional) — prazo em 日本年金機構 (Serviço de Pensão do Japão?"
+   ],
    "metricas_painel": []
   },
   "https://a-woodyland.jp/pages/10/": {
@@ -14587,16 +14947,13 @@
     "facts.json::道の駅 中山盆地"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 中山盆地?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 中山盆地?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 中山盆地?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.michi-no-eki.jp/stations/search/12/all/all": {
@@ -15364,6 +15721,66 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://www.digital.go.jp/policies/mynumber/expiration-date": {
+   "fatos": [
+    "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — janela_renovacao: a renovação do cartão e do certificado pode ser feita a partir de 3 meses antes do vencimento, no balcão do município do endereço registrado",
+    "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_cartao_18mais: cartão de quem tinha 18 anos ou mais na emissão: válido até o 10º aniversário contado da emissão",
+    "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_cartao_menor18: cartão de quem tinha menos de 18 anos na emissão: válido até o 5º aniversário contado da emissão",
+    "Agência Digital (デジタル庁) — マイナンバーカード (cartão My Number — quadro nacional) — validade_certificado: o certificado eletrônico vence no 5º aniversário contado da emissão, em qualquer idade — prazo diferente (mais curto) que o do cartão"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.digital.go.jp/policies/mynumber/safety": {
+   "fatos": [
+    "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — janela_pedido: o pedido da via expressa deve ser feito no balcão do município em até 30 dias contados da perda do cartão",
+    "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — prazo_expresso: pela via expressa (特急発行・交付制度), a reemissão por perda ou roubo sai, em princípio, em 1 semana",
+    "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — suspensao_24h: a suspensão temporária do cartão perdido é atendida por telefone 24 horas por dia, 365 dias por ano (フリーダイヤル 0120-95-0178)",
+    "Agência Digital (デジタル庁) — マイナンバーカードの再交付（特急発行・交付制度） (reemissão expressa do My Number por perda ou roubo — quadro nacional) — taxa_expressa: a taxa da reemissão expressa é ¥2.000 (¥1.800 se o certificado eletrônico for dispensado), paga no balcão"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.digital.go.jp/policies/moving_onestop_service/": {
+   "fatos": [
+    "Agência Digital (デジタル庁) — 引越し手続オンラインサービス (serviço online de mudança pelo Myna Portal — quadro nacional) — elegibilidade: pode usar o serviço online quem tem My Number com certificado eletrônico válido (o cartão, o My Number no iPhone ou o certificado eletrônico de smartphone) e se muda dentro do Japão",
+    "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — presencial: o 転入届 continua presencial: a pessoa comparece ao balcão de异动 do município de destino, apresenta o My Number e faz a declaração — o online só cobre o 転出 e o aviso de visita",
+    "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — canal_online: desde 6 de fevereiro de 2023, o 転出届 pode ser apresentado online pelo Myna Portal em TODOS os municípios; ao mesmo tempo vai o aviso de visita (来庁予定) ao município de destino",
+    "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — dispensa_comparecimento: usando o serviço online, em princípio NÃO é preciso comparecer ao município de saída"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.digital.go.jp/policies/moving_onestop_service/faq-01": {
+   "fatos": [
+    "Agência Digital (デジタル庁) — 引越し手続オンラインサービス (serviço online de mudança pelo Myna Portal — quadro nacional) — procedimentos_ligados: mesmo usando o serviço online de mudança, procedimentos ligados — seguro nacional de saúde, pensão nacional, seguro de cuidados — podem exigir trâmites separados no município",
+    "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — antecipacao: NÃO é possível apresentar o 転入届 antes do dia da mudança, com data futura — o prazo de 14 dias corre do dia em que a pessoa se mudou",
+    "Agência Digital (デジタル庁) — 転入届 (aviso de entrada em município (tennyū todoke)) — prazo: o 転入届 deve ser apresentado ao município de destino em até 14 dias contados do dia da mudança (転入日)",
+    "Agência Digital (デジタル庁) — 転出届 (aviso de saída de município (tenshutsu todoke)) — momento: por lei, o 転出届 é feito ANTES da mudança (あらかじめ) — apresenta-se ao município de saída antes de se mudar"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.city.gyoda.lg.jp/kurashi/11290.html": {
    "fatos": [
     "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — documentos: levar o cartão e digitar as duas senhas: a alfanumérica (letras maiúsculas + números, 6+ caracteres) e a numérica de 4 dígitos",
@@ -15385,6 +15802,88 @@
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — categorias: 6 fluxos: queimável (燃やせるごみ), não-queimável (燃やせないごみ), volumoso (粗大ごみ), perigoso (有害ごみ), reciclável — latas e vidros (資源物 缶・ビン類) e reciclável — papel e tecido (資源物 紙・布類)",
     "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai": {
+   "fatos": [
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — alvo: recebe quem cria criança de 0 anos até 31 de março seguinte ao 18º aniversário (o pedido é ao município do endereço atual; servidor público pede ao empregador)",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — consequencia_atraso: atrasar o pedido do 児童手当 significa, em princípio, PERDER os meses atrasados (eles não são pagos retroativamente)",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — pedido: ao nascer uma criança ou se mudar para o município, é preciso apresentar a 認定請求書 ao município do endereço atual (servidor público: ao empregador) — o auxílio não começa sozinho",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — periodicidade: o pagamento é 6 vezes por ano, nos meses pares (fev, abr, jun, ago, out, dez), cobrindo até o mês anterior (2 meses por vez)",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — prazo_nascimento: nasceu uma criança: o pedido （認定請求） deve ser feito ao município do endereço em até 15 dias contados do dia seguinte ao nascimento — são 15 dias, não 14",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — prazo_transferencia: ao se mudar de município: o pedido ao município de destino deve sair em até 15 dias contados do dia seguinte ao dia da mudança (転出予定日)",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — regra_inicio: em regra o auxílio é pago a partir do mês SEGUINTE ao do pedido; exceção: se o nascimento/mudança foi perto do fim do mês e o pedido sai em até 15 dias do dia seguinte ao fato, conta do mês do pedido",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — valor_0a2: por criança de 0 a menos de 3 anos: ¥15.000 por mês (do 3º filho em diante: ¥30.000)",
+    "こども家庭庁 (Agência das Crianças e Famílias — CFA) — 児童手当 (auxílio criança (jidō teate) — quadro nacional) — valor_3mais: por criança de 3 anos até a idade de ensino médio (高校生年代): ¥10.000 por mês (do 3º filho em diante: ¥30.000)"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.moj.go.jp/isa/publications/faq/newimmiact_4_port-city.html": {
+   "fatos": [
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — integracao_registro: a notificação de endereço à Imigração pode ser feita JUNTO com o 転入届/転居届 do registro de residente, apresentando o 在留カード no mesmo balcão do município — não é uma ida separada à Imigração",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — prazo_mudanca: quem se muda dentro do Japão: em até 14 dias contados da mudança para o novo endereço, levando o 在留カード ao balcão do município de destino",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — prazo_novo_endereco: quem acaba de chegar ao Japão: em até 14 dias contados de fixar o endereço, levando o 在留カード ao balcão do município do endereço",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 住居地の届出 (notificação de endereço do residente estrangeiro de médio/longo prazo — quadro nacional) — quem: em princípio quem faz é o próprio; é possível delegar a um procurador com procuração (委任状)",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 在留カードの再交付申請 (reemissão do cartão de residência — quadro nacional) — prazo_perda: perda, roubo ou extravio do 在留カード: a reemissão deve ser pedida em até 14 dias contados do dia em que se soube da perda (se soube no exterior, do dia da reentrada)",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 所属機関に関する届出 (notificação sobre a instituição (empregador/escola) do residente estrangeiro — quadro nacional) — prazo: quem tem visto de trabalho (ou estudo/treinamento): mudança de nome/endereço da instituição, fechamento, saída (fim do contrato) ou nova instituição devem ser notificados à Imigração em até 14 dias do fato",
+    "出入国在留管理庁 (Agência de Imigração — ISA) — 氏名等の変更届出 (mudança de nome, nacionalidade etc. do residente estrangeiro — quadro nacional) — prazo: mudança de nome, data de nascimento, sexo ou nacionalidade/região: notificar em até 14 dias ao escritório regional da Imigração (地方出入国在留管理官署) — este NÃO é no município"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.nenkin.go.jp/service/kokunen/kanyu/20120406.html": {
+   "fatos": [
+    "日本年金機構 (Serviço de Pensão do Japão — JPS) — 国民年金の住所変更 (mudança de endereço do segurado da pensão — quadro nacional) — dispensa: ao se mudar, o segurado cuja マイナンバー está ligada ao número básico de pensão (基礎年金番号) em princípio NÃO precisa de notificação separada de endereço à pensão — a mudança se faz pelo registro de residente"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html": {
+   "fatos": [
+    "警察庁 (Agência Nacional de Polícia — NPA) — 国際運転免許証等による運転 (dirigir no Japão com carteira internacional — quadro nacional) — periodo: com a carteira internacional (ou carteira de país com acordo + tradução), pode-se dirigir no Japão por 1 ano contado do desembarque ou até o vencimento da carteira, o que for mais curto",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — condicao_estadia: condição da conversão: depois de tirar a carteira no país de origem, ter permanecido naquele país por 3 meses ou mais no total (provado com os carimbos de entrada/saída do passaporte)",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — isencao_parcial: a conversão NÃO dispensa toda a prova: após a conferência de conhecimentos e habilidade, sendo aprovado, a pessoa é dispensada das provas teórica e prática (学科試験・技能試験) — é isenção parcial mediante confirmação",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — onde: o pedido é feito no centro de carteiras (運転免許センター) da polícia da província do endereço no Japão",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — quem: a conversão NÃO admite procurador: o pedido é obrigatoriamente pessoal",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 外国免許の切替 (conversão de carteira estrangeira para japonesa — quadro nacional) — traducao: a tradução japonesa da carteira estrangeira só vale se feita por quem a lei designa (o órgão emissor, a instituição consular ou entidade designada pela Comissão Nacional de Segurança Pública — ex.: JAF), mostrando tipos de veículo, validade e condições da carteira"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.npa.go.jp/policies/application/license_renewal/japan.html": {
+   "fatos": [
+    "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — consequencia_atraso: não comunicar a mudança de nome/endereço da carteira pode dar multa de até ¥20.000 ou 科料 (道路交通法第121条第1項第10号)",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — detalhe_local: a página nacional da NPA NÃO fixa local, horário nem taxa da mudança de endereço: ela delega os detalhes a cada polícia provincial (運転免許センター etc.) — esses detalhes são nível local por desenho",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — dever: mudou o nome ou o endereço da carteira: a lei manda comunicar PRONTAMENTE (速やかに — sem prazo em dias) ao 公安委員会 do endereço e fazer a anotação da mudança — não existe prazo de 14 dias para a carteira",
+    "警察庁 (Agência Nacional de Polícia — NPA) — 運転免許証の記載事項変更 (mudança de endereço/nome na carteira de motorista — quadro nacional) — documentos_endereco: para mudar o endereço: o formulário de mudança + UM documento que prove o novo endereço (cópia do 住民票, correspondência postal em seu nome etc.); estrangeiro: só vale 在留カード, 特別永住者証明書 ou 住民票 com os itens específicos"
    ],
    "fichas": [],
    "datasets": [

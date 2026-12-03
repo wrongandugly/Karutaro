@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-03T12:06:12+09:00",
+ "gerado_em": "2026-12-03T12:43:55+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,23 +13,23 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 3548,
+   "valor": 3601,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "linhas_no_arquivo_dataset": 3548,
+    "linhas_no_arquivo_dataset": 3601,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-03"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
-   "valor": 49.4,
+   "valor": 50.0,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "com_citacao_verbatim": 1751,
-    "total_fatos": 3548
+    "com_citacao_verbatim": 1801,
+    "total_fatos": 3601
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-03"
@@ -59,12 +59,12 @@
      "com_citacao": 414
     },
     "nao_diz": {
-     "total": 1771,
+     "total": 1774,
      "com_citacao": 0
     },
     "procedimento": {
-     "total": 21,
-     "com_citacao": 21
+     "total": 71,
+     "com_citacao": 71
     }
    },
    "nota": "Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.",
@@ -72,12 +72,12 @@
   },
   "nao_diz_participacao": {
    "rotulo": "Participação do NÃO DIZ (%)",
-   "valor": 49.9,
+   "valor": 49.3,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "fatos_nao_diz": 1771,
-    "total_fatos": 3548
+    "fatos_nao_diz": 1774,
+    "total_fatos": 3601
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-03"
@@ -290,16 +290,17 @@
    "fonte_arquivo": "dados/validade.json",
    "data": "2026-12-03",
    "base": {
-    "fresco": 3522,
+    "fresco": 3548,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 3522,
+    "total_fatos": 3548,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
      "nao_diz": 180,
-     "fato_estacao": 365
+     "fato_estacao": 365,
+     "procedimento": 365
     }
    },
    "nota": "Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco."
@@ -314,7 +315,8 @@
      "fato_estacao": 0,
      "nao_diz": 0,
      "politica_local": 0,
-     "preco_datado": 0
+     "preco_datado": 0,
+     "procedimento": 0
     }
    },
    "nota": "Vencido = precisa revisitar, NUNCA 'errado': o fato continua no dataset, sinalizado; a validade mede o frescor da evidência, não a verdade do fato."
@@ -347,19 +349,19 @@
   },
   "genealogia_cobertura_cadeia": {
    "rotulo": "Fatos com cadeia de procedência completa (%)",
-   "valor": 100.0,
+   "valor": 99.3,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
     "fatos_com_cadeia": 3522,
-    "total_fatos": 3522,
-    "fatos_sem_ligacao": 0
+    "total_fatos": 3548,
+    "fatos_sem_ligacao": 26
    },
    "nota": "Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela."
   },
   "genealogia_urls_indexadas": {
    "rotulo": "URLs-fonte indexadas na genealogia",
-   "valor": 856,
+   "valor": 862,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
@@ -372,22 +374,24 @@
   },
   "genealogia_fatos_sem_ligacao": {
    "rotulo": "Fatos sem ligação na genealogia",
-   "valor": 0,
+   "valor": 26,
    "fonte_arquivo": "dados/genealogia.json",
    "data": "2026-12-03",
    "base": {
-    "por_motivo": {}
+    "por_motivo": {
+     "url_sem_ficha": 26
+    }
    },
    "nota": "Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute."
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 5,
+   "valor": 6,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-03",
    "base": {
-    "corridas_sem_mudanca": 7,
-    "fatos_no_ultimo_retrato": 3326
+    "corridas_sem_mudanca": 8,
+    "fatos_no_ultimo_retrato": 3352
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -414,16 +418,16 @@
   },
   "grafo_nos": {
    "rotulo": "Nós no AGAINDEX Knowledge Graph",
-   "valor": 6561,
+   "valor": 6593,
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
     "por_tipo": {
      "dataset": 3,
      "evento": 19,
-     "fato": 3522,
+     "fato": 3548,
      "ficha": 956,
-     "fonte": 856,
+     "fonte": 862,
      "lugar": 956,
      "pergunta": 249
     }
@@ -432,14 +436,14 @@
   },
   "grafo_arestas": {
    "rotulo": "Arestas no AGAINDEX Knowledge Graph",
-   "valor": 13611,
+   "valor": 13663,
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
     "por_tipo": {
      "avaliado_por": 249,
-     "extraido_de": 3109,
-     "incluido_em": 3821,
+     "extraido_de": 3135,
+     "incluido_em": 3847,
      "mudou_em": 70,
      "sobre": 3181,
      "usado_em": 3181
@@ -453,21 +457,21 @@
    "fonte_arquivo": "dados/grafo.json",
    "data": "2026-12-03",
    "base": {
-    "fatos_no_grafo": 3522,
-    "fatos_dataset_linhas": 3522,
-    "nao_resolvidos": 58
+    "fatos_no_grafo": 3548,
+    "fatos_dataset_linhas": 3548,
+    "nao_resolvidos": 84
    },
    "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos."
   },
   "torre_familias_ativas": {
    "rotulo": "Famílias com corrida recente (Control Tower)",
-   "valor": 11,
+   "valor": 10,
    "fonte_arquivo": "dados/torre.json",
    "data": "2026-12-03",
    "base": {
-    "observadas": 11,
+    "observadas": 10,
     "mudas": 0,
-    "em_falha": 0,
+    "em_falha": 1,
     "limiar_silencio_horas": 168
    },
    "nota": "Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito."

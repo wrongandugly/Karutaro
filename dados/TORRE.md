@@ -1,22 +1,24 @@
 # AGAINDEX Control Tower — saúde da infraestrutura
 
-_Gerado em 2026-12-03T12:06:13+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
+_Gerado em 2026-12-03T12:43:56+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
 
 ## Famílias (histórico do GitHub Actions)
 
-- **Analista — indice (reconstruido do disco)** (`.github/workflows/analista-indice.yml`): última execução 2026-12-03T00:45:14Z — estado **completa** · 2.3h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **karutaro-ceu** (`.github/workflows/ceu.yml`): última execução 2026-12-03T01:08:36Z — estado **completa** · 2.0h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre** (`.github/workflows/dados.yml`): última execução 2026-12-03T03:05:52Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 2 parcial(is) nas últimas 7 dias lidos
-- **karutaro-hunt** (`.github/workflows/hunt.yml`): última execução 2026-12-03T00:17:15Z — estado **completa** · 2.8h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Karutaro jornal — varredura SO FAR** (`.github/workflows/jornal-varredura.yml`): última execução 2026-12-03T01:35:23Z — estado **completa** · 1.5h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Karutaro montador de ondas** (`.github/workflows/montador.yml`): última execução 2026-12-02T20:42:40Z — estado **completa** · 6.4h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Karutaro montagem do diretorio** (`.github/workflows/montagem.yml`): última execução 2026-12-03T00:55:33Z — estado **completa** · 2.2h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)** (`.github/workflows/procedimentos.yml`): última execução 2026-12-03T03:05:40Z — estado **falha** · 0.0h de silêncio · 1 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **seguranca** (`.github/workflows/seguranca.yml`): última execução 2026-12-02T11:52:57Z — estado **completa** · 15.2h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-03T03:06:01Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 29 parcial(is) nas últimas 7 dias lidos
+- **Analista — indice (reconstruido do disco)** (`.github/workflows/analista-indice.yml`): última execução 2026-12-03T03:23:34Z — estado **completa** · 0.3h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **karutaro-ceu** (`.github/workflows/ceu.yml`): última execução 2026-12-03T01:08:36Z — estado **completa** · 2.6h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre** (`.github/workflows/dados.yml`): última execução 2026-12-03T03:43:45Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 2 parcial(is) nas últimas 7 dias lidos
+- **karutaro-hunt** (`.github/workflows/hunt.yml`): última execução 2026-12-03T03:19:18Z — estado **em_execucao** · 0.4h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **Karutaro jornal — varredura SO FAR** (`.github/workflows/jornal-varredura.yml`): última execução 2026-12-03T01:35:23Z — estado **completa** · 2.1h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **Karutaro montador de ondas** (`.github/workflows/montador.yml`): última execução 2026-12-03T03:13:48Z — estado **completa** · 0.5h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **Karutaro montagem do diretorio** (`.github/workflows/montagem.yml`): última execução 2026-12-03T03:06:46Z — estado **completa** · 0.6h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)** (`.github/workflows/procedimentos.yml`): última execução 2026-12-03T03:43:45Z — estado **em_execucao** · 0.0h de silêncio · 1 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **seguranca** (`.github/workflows/seguranca.yml`): última execução 2026-12-02T11:52:57Z — estado **completa** · 15.8h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
+- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-03T03:43:45Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 28 parcial(is) nas últimas 7 dias lidos
 
 ## Falhas e parciais recentes
 
+- 2026-12-03T03:06:24Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47025045924)
+- 2026-12-03T03:06:01Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024993950)
 - 2026-12-03T03:05:53Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024975737)
 - 2026-12-03T03:05:50Z — **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre**: parcial (conclusão do Actions: cancelled, run 47024969206)
 - 2026-12-03T03:05:49Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024968336)
@@ -31,12 +33,10 @@ _Gerado em 2026-12-03T12:06:13+09:00 — a torre observa: nunca controla, nunca 
 - 2026-12-03T03:05:26Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024914984)
 - 2026-12-03T03:05:23Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024908388)
 - 2026-12-03T03:05:19Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024900388)
+- 2026-12-03T03:05:15Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024891389)
 - 2026-12-03T03:05:12Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024882398)
 - 2026-12-03T03:05:08Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024873688)
 - 2026-12-03T03:05:02Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024858925)
-- 2026-12-03T03:04:58Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024850826)
-- 2026-12-03T03:04:27Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024783024)
-- 2026-12-03T03:01:26Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024391859)
 
 ## Saídas órfãs (produzido, nenhum robô consome)
 
@@ -44,16 +44,16 @@ _Gerado em 2026-12-03T12:06:13+09:00 — a torre observa: nunca controla, nunca 
 
 ## Pendências envelhecidas
 
-- Pilha de difíceis: 3 item(ns), 0 acima do limiar de 7 dias. Mais velha: **道の駅 とみうら (千葉県南房総市)** — 0.6 dia(s) (desde 2026-12-02T20:59:26+09:00, motivo OUTRO).
+- Pilha de difíceis: 3 item(ns), 0 acima do limiar de 7 dias. Mais velha: **道の駅 とみうら (千葉県南房総市)** — 0.7 dia(s) (desde 2026-12-02T20:59:26+09:00, motivo OUTRO).
 
 ## Rastreio de versão (exemplo)
 
-- `dados/dataset-v1.jsonl` ← run `47024975557` (braco-de-dados, registrada em 2026-12-03T12:06:13+09:00): hash da corrida `205a9025e350…` · hash atual confere: **sim**
+- `dados/dataset-v1.jsonl` ← run `47029858962` (braco-de-dados, registrada em 2026-12-03T12:43:56+09:00): hash da corrida `5162ec06e2b0…` · hash atual confere: **sim**
 
 ## Registro de execuções (livro)
 
-- 4 linha(s) gravada(s); famílias que registram: braco-de-dados.
-- Última do braço de dados: run `47024975557` — completa, fim 2026-12-03T12:06:13+09:00, 0 pendência(s) gerada(s).
+- 5 linha(s) gravada(s); famílias que registram: braco-de-dados.
+- Última do braço de dados: run `47029858962` — completa, fim 2026-12-03T12:43:56+09:00, 0 pendência(s) gerada(s).
 
 ## Degradações e cegueiras
 
