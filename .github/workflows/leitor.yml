@@ -1,0 +1,31 @@
+name: karutaro-leitor
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'leitor/**'
+      - 'leitura_texto.py'
+      - 'teste_leitura_texto.py'
+      - '.github/workflows/leitor.yml'
+permissions:
+  contents: write
+concurrency: karutaro-leitor
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ferramentas do olho de papel (a suíte de procedimentos as usa)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
+      - name: Testes da família leitor
+        run: python3 -m leitor.teste_leitor
+      - name: Teste da passada de texto (raiz)
+        run: python3 teste_leitura_texto.py
+      - name: Testes de procedimentos (consomem o núcleo)
+        run: python3 -m procedimentos.teste_procedimentos
