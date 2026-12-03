@@ -21,6 +21,17 @@ registrada, e a ordem das perguntas é intercalada por
 (sonda × tipo) em rodízio determinístico — uma parcial cobre
 as duas sondas e os dois tipos na mesma proporção.
 
+RETOMADA (completar a parcial, sem desperdiçar cota): cada
+corrida nova herda as respostas válidas das corridas
+anteriores DA MESMA versão das sondas (mesmo sha) e só chama
+o provedor pelas perguntas que faltam, no MESMO modelo que já
+tinha respostas naquele provedor. Resposta herdada entra no
+relatório com o campo `origem` = a corrida de onde veio (e a
+data original). Se nenhum provedor tem pergunta faltando, a
+corrida nem começa: nada é chamado nem gravado. É esse o
+mecanismo que a agenda diária do workflow usa pra completar
+a prova quando a torneira fecha no meio.
+
 Uso (no repo, a partir da raiz):
     python3 procedimentos/aplicar_sondas.py [--modelos groq,...]
 """
@@ -54,6 +65,14 @@ CONTRATO = "v1"
 
 def agora():
     return datetime.now(JST).isoformat(timespec="seconds")
+
+
+def sha_sondas():
+    """Hash curto das duas sondas — a identidade da versão da
+    prova. A retomada só herda respostas desta mesma versão."""
+    return hashlib.sha256(
+        b"".join(Path(c).read_bytes() for _, c in SONDAS)
+    ).hexdigest()[:16]
 
 
 def carrega_perguntas():
@@ -121,7 +140,7 @@ def _julga_e_registra(rel, mid, perg, crua, retornado):
         "veredito": parsed["veredito"] if parsed else None,
         "valor": parsed["valor"] if parsed else None,
         "resultado": res, "detalhe": det,
-        "data": agora(),
+        "data": agora(), "origem": rel["run_id"],
         "configuracoes": {"temperatura": TEMPERATURA,
                           "contrato": CONTRATO},
     })
@@ -137,7 +156,7 @@ def _registra_falha(rel, mid, perg, detalhe):
         "modelo": mid, "versao_modelo": None,
         "resposta_crua": None, "veredito": None, "valor": None,
         "resultado": "falha_chamada", "detalhe": detalhe,
-        "data": agora(),
+        "data": agora(), "origem": rel["run_id"],
         "configuracoes": {"temperatura": TEMPERATURA,
                           "contrato": CONTRATO},
     })
@@ -185,11 +204,13 @@ def agregar(respostas):
 
 
 def _roda_modelo(rel, prov, modelo, perguntas_ord, transporte,
-                 cfg, primeira=None):
+                 cfg, primeira=None, ja_feitas=frozenset()):
     """A prova num modelo, com a disciplina do avaliador:
     teto, pausa, aborto gracioso no 429, 3 erros seguidos
     param o provedor. `primeira` reaproveita a resposta do
-    smoke como a da primeira pergunta."""
+    smoke como a da primeira pergunta. `ja_feitas` (retomada):
+    ids já respondidos em corrida anterior — pulados sem
+    chamada e sem consumir o teto."""
     mid = f"{prov}/{modelo}"
     cap = cfg["caps"][prov]
     pausa = cfg["pausas"][prov]
@@ -203,6 +224,8 @@ def _roda_modelo(rel, prov, modelo, perguntas_ord, transporte,
         _julga_e_registra(rel, mid, perg0, crua0, ret0)
         inicio = 1
     for perg in perguntas_ord[inicio:]:
+        if perg["id"] in ja_feitas:
+            continue
         if chamadas >= cap:
             estado, motivo = "parcial", f"teto_de_chamadas ({cap})"
             break
@@ -240,25 +263,65 @@ def _roda_modelo(rel, prov, modelo, perguntas_ord, transporte,
     return estado
 
 
+def carrega_anteriores(saida_dir, sha):
+    """Respostas válidas das corridas anteriores DESTA versão
+    das sondas (mesmo sha) + o modelo que rodou por provedor
+    na corrida mais recente. Devolve (por_modelo, prov_mid):
+    por_modelo = {mid: {pergunta_id: registro}} (a mais
+    recente vence), prov_mid = {provedor: mid}."""
+    por_modelo, prov_mid = {}, {}
+    arquivos = sorted(Path(saida_dir).glob("sondas-*.json"))
+    for a in arquivos:
+        try:
+            rel_ant = json.loads(a.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if rel_ant.get("sondas", {}).get("sha256_curto") != sha:
+            continue
+        for mid, minfo in rel_ant.get("modelos", {}).items():
+            prov_mid[minfo["provedor"]] = mid
+        for r in rel_ant.get("respostas", []):
+            if r["resultado"] == "falha_chamada":
+                continue
+            por_modelo.setdefault(r["modelo"], {})[
+                r["pergunta_id"]] = r
+    return por_modelo, prov_mid
+
+
 def executar(saida_dir=SAIDA_DIR, transporte=provedores.texto,
              cfg=None, filtro=None):
     cfg = cfg or harness.config()
     perguntas = carrega_perguntas()
     perguntas_ord = ordem_intercalada(perguntas)
+    total = len(perguntas)
+    sha = sha_sondas()
+    por_modelo, prov_mid = carrega_anteriores(saida_dir, sha)
+
+    def pendente(prov):
+        mid_prev = prov_mid.get(prov)
+        if mid_prev is None:
+            return True
+        return len(por_modelo.get(mid_prev, {})) < total
+
+    alvo = [p for p in cfg["candidatos"]
+            if not filtro or p in filtro]
+    if not any(pendente(p) for p in alvo):
+        print("nada a completar: todas as provas desta versão "
+              "das sondas estão completas")
+        return None, None
+
     stamp = datetime.now(JST).strftime("%Y%m%d-%H%M%S")
     run_id = f"sondas-{stamp}"
-    sha = hashlib.sha256(
-        b"".join(Path(c).read_bytes() for _, c in SONDAS)
-    ).hexdigest()[:16]
     rel = {
         "run_id": run_id, "tipo": "sondas-procedimentos",
         "sondas": {"arquivos": [c.name for _, c in SONDAS],
                    "sha256_curto": sha,
-                   "n_perguntas": len(perguntas)},
+                   "n_perguntas": total},
         "inicio": agora(), "fim": None, "estado": "em_andamento",
         "contrato": CONTRATO,
         "configuracoes": {"temperatura": TEMPERATURA},
         "modelos": {}, "nao_rodaram": [], "respostas": [],
+        "retomada": {},
     }
     saida = Path(saida_dir)
     saida.mkdir(parents=True, exist_ok=True)
@@ -273,6 +336,51 @@ def executar(saida_dir=SAIDA_DIR, transporte=provedores.texto,
     algum_parcial = False
     for prov, candidatos in cfg["candidatos"].items():
         if filtro and prov not in filtro:
+            continue
+        mid_prev = prov_mid.get(prov)
+        herdadas = (por_modelo.get(mid_prev, {})
+                    if mid_prev else {})
+        if mid_prev and herdadas:
+            # RETOMADA: herda as respostas e segue no mesmo
+            # modelo, sem smoke — a primeira pergunta que
+            # falta é a sonda de vida do provedor.
+            for pid in sorted(herdadas):
+                reg = dict(herdadas[pid])
+                if not reg.get("origem"):
+                    reg["origem"] = "corrida-anterior"
+                rel["respostas"].append(reg)
+            rel["retomada"][mid_prev] = len(herdadas)
+            grava()
+            if len(herdadas) >= total:
+                rel["modelos"][mid_prev] = {
+                    "provedor": prov,
+                    "modelo": mid_prev.split("/", 1)[1],
+                    "estado": "completa",
+                    "motivo": "prova completa herdada de "
+                              "corrida anterior",
+                    "chamadas": 0,
+                    "placar": agregar(
+                        [r for r in rel["respostas"]
+                         if r["modelo"] == mid_prev]),
+                }
+                grava()
+                print(f"{mid_prev}: completa (herdada)")
+                continue
+            modelo_prev = mid_prev.split("/", 1)[1]
+            print(f"retomada: {mid_prev} com {len(herdadas)}"
+                  f"/{total} herdadas")
+            estado = _roda_modelo(
+                rel, prov, modelo_prev, perguntas_ord,
+                transporte, cfg,
+                ja_feitas=frozenset(herdadas))
+            if estado != "completa":
+                algum_parcial = True
+            grava()
+            g = rel["modelos"][mid_prev]["placar"]["geral"]
+            print(f"{mid_prev}: {estado} — acerto "
+                  f"{g['acerto_pct']}% alucinações "
+                  f"{g['alucinacoes']} ilegíveis "
+                  f"{g['ilegiveis']}")
             continue
         vencedor, primeira, motivos = None, None, []
         for cand in candidatos:
@@ -412,6 +520,9 @@ def main():
     filtro = ({p.strip() for p in args.modelos.split(",")
                if p.strip()} or None)
     rel, caminho = executar(filtro=filtro)
+    if rel is None:
+        print("placar inalterado (nada a completar)")
+        return 0
     print(f"relatório: {caminho} — estado {rel['estado']}")
     lb = regenera_placar()
     print(f"placar: {lb}")
