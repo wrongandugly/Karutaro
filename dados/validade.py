@@ -91,9 +91,19 @@ JANELAS_DIAS = {
     "politica_local": 180,
     "nao_diz": 180,
     "fato_estacao": 365,
+    "procedimento": 365,
 }
 JANELA_DESCONHECIDA_DIAS = 30   # fora da tabela: a mais curta
 FRACAO_VENCENDO = 0.8           # último 20% da janela
+
+# VENCIMENTO FISCAL (regra nova da família procedimentos,
+# 2026-12-03): categorias listadas aqui vencem TAMBÉM na virada
+# do ano fiscal japonês (1º de abril), mesmo dentro da janela —
+# procedimento público muda na virada do ano fiscal, então o
+# prazo efetivo é min(verificação + janela, próximo 1º de abril).
+VENCIMENTO_FISCAL = {
+    "procedimento": (4, 1),     # (mês, dia) = 1º de abril
+}
 CAP_BUSCAS_AO_VIVO = 20         # teto de fetches por corrida
 PAUSA_BUSCA_SEG = 1.0           # educação entre fetches
 
@@ -114,6 +124,32 @@ def classificar(idade_dias, janela_dias):
     if idade_dias >= FRACAO_VENCENDO * janela_dias:
         return "vencendo"
     return "fresco"
+
+
+def _proximo_marco_fiscal(dv, mes, dia):
+    """Primeiro (mês, dia) ESTRITAMENTE depois de dv — a virada
+    do ano fiscal seguinte à verificação."""
+    from datetime import date as _date
+    cand = _date(dv.year, mes, dia)
+    if cand <= dv:
+        cand = _date(dv.year + 1, mes, dia)
+    return cand
+
+
+def prazo_efetivo(dv, categoria):
+    """Data-limite de validade do fato verificado em dv:
+    min(verificação + janela da categoria, próximo marco fiscal
+    da categoria, se houver). Devolve (limite, janela_efetiva_dias).
+    Categoria sem marco fiscal: limite = verificação + janela."""
+    janela, _ = janela_de(categoria)
+    from datetime import timedelta as _td
+    limite = dv + _td(days=janela)
+    if categoria in VENCIMENTO_FISCAL:
+        marco = _proximo_marco_fiscal(
+            dv, *VENCIMENTO_FISCAL[categoria])
+        if marco < limite:
+            limite = marco
+    return limite, (limite - dv).days
 
 
 def _parse_data(texto):
@@ -164,7 +200,10 @@ def varrer(linhas, hoje):
                 "data_verificacao": l.get("data_verificacao")})
             continue
         idade = (hoje - dv).days
-        estado = classificar(idade, janela)
+        # prazo efetivo: categorias com marco fiscal (procedimento)
+        # vencem na virada do ano fiscal, mesmo dentro da janela
+        _, janela_ef = prazo_efetivo(dv, cat)
+        estado = classificar(idade, janela_ef)
         cont[estado] += 1
         pc[estado] += 1
         if mais_antigo is None or dv < mais_antigo[0]:
@@ -174,8 +213,8 @@ def varrer(linhas, hoje):
                 "fato": l.get("fato"), "categoria": cat,
                 "fonte": l.get("fonte"), "url": l.get("url"),
                 "data_verificacao": l.get("data_verificacao"),
-                "dias_vencido": idade - janela,
-                "_janela": janela,
+                "dias_vencido": idade - janela_ef,
+                "_janela": janela_ef,
                 "pagina_alterada": None,
                 "pagina_motivo": None})
 
