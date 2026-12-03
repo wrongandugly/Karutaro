@@ -23,7 +23,16 @@ Cobrem os portões inegociáveis:
  10. PDF pelo olho de papel: item cuja fonte é PDF com texto
      embutido vira fato com a procedência do método
      (metodo_leitura papel:texto); PDF sem texto legível
-     estaciona com PAPEL_SEM_TEXTO, sem travar a corrida.
+     estaciona com PAPEL_SEM_TEXTO, sem travar a corrida;
+ 11. a varredura de licenças (licencas.py): licença aberta só
+     com o texto citado na página; fonte sem página de termos
+     é nao_diz_licenca (nunca inferido); proibição expressa
+     citada vira termos_restringem; dado aberto sem licença
+     nomeada não chuta a licença; título de página não é
+     citação (frase substantiva ou nada); a licença do canal
+     aberto não funde com o veredito dos termos do site; os
+     campos novos no fontes.json não quebram os
+     consumidores atuais.
 
 Rodar: python3 -m procedimentos.teste_procedimentos (raiz do repo)
 """
@@ -287,11 +296,184 @@ def teste_pdf_via_papel():
                    for e in est2), est2
 
 
+# ---------- a varredura de licenças (licencas.py) ----------
+
+from procedimentos import licencas
+
+_RAIZ_FIC = "https://www.exemplo.go.jp/"
+_PAG_RAIZ = ("<html><body><footer>"
+             "<a href=\"/copyright.html\">著作権・リンクについて</a>"
+             "<a href=\"/opendata.html\">オープンデータ</a>"
+             "</footer></body></html>")
+_PAG_TERMOS_ABERTA = (
+    "<html><body><h1>著作権・リンクについて</h1>"
+    "<p>当サイトのコンテンツは、政府標準利用規約（第2.0版）に"
+    "基づいて利用できます。</p>"
+    "<p>出典を記載すれば、転載や複製も可能です。</p>"
+    "</body></html>")
+_PAG_TERMOS_PROIBE = (
+    "<html><body><h1>このサイトについて</h1>"
+    "<p>当サイトのコンテンツの無断転載を禁止します。</p>"
+    "</body></html>")
+_PAG_OD_CC = (
+    "<html><body><h1>オープンデータ</h1>"
+    "<p>本ページのデータは、クリエイティブ・コモンズ表示4.0"
+    "国際ライセンスのもとで提供します。</p></body></html>")
+_PAG_OD_SEM_LIC = (
+    "<html><body><h1>オープンデータ</h1>"
+    "<p>オープンデータの一覧です。ご自由にお使いください。</p>"
+    "</body></html>")
+
+
+def _busca_mapa(mapa):
+    def fn(url):
+        if url in mapa:
+            return mapa[url]
+        raise RuntimeError(f"sem fixture pra {url}")
+    return fn
+
+
+def _entrada(url_base=_RAIZ_FIC):
+    return {"orgao": "Órgão Fixture", "tema": "fixture",
+            "url_base": url_base}
+
+
+def teste_licenca_aberta_explicita():
+    mapa = {_RAIZ_FIC: _PAG_RAIZ,
+            "https://www.exemplo.go.jp/copyright.html":
+                _PAG_TERMOS_ABERTA,
+            "https://www.exemplo.go.jp/opendata.html": _PAG_OD_CC}
+    res = licencas.varrer_fonte(_entrada(), _busca_mapa(mapa),
+                                "2026-12-03")
+    assert res["veredito_licenca"] == "licenca_aberta_explicita", res
+    t = res["termos"]
+    assert t["url"].endswith("/copyright.html"), t
+    assert "政府標準利用規約" in t["citacao_licenca"], t
+    # o portão: toda citação gravada está na página de verdade
+    assert coleta.citacao_presente(t["citacao_licenca"],
+                                   coleta.texto_de(
+                                       _PAG_TERMOS_ABERTA))
+    d = res["dados_abertos"]
+    assert d["existe"] and "Creative Commons" in d["licenca"], d
+
+
+def teste_licenca_sem_termos_eh_nao_diz():
+    # a raiz não liga página de termos nenhuma: NÃO DIZ, nunca
+    # inferido do silêncio
+    mapa = {_RAIZ_FIC: "<html><body><p>órgão fixture</p>"
+                       "</body></html>"}
+    res = licencas.varrer_fonte(_entrada(), _busca_mapa(mapa),
+                                "2026-12-03")
+    assert res["veredito_licenca"] == "nao_diz_licenca", res
+    assert res["termos"]["url"] == "" and \
+        res["termos"]["citacao"] == ""
+    assert res["dados_abertos"]["existe"] is False
+
+
+def teste_licenca_termos_restringem():
+    raiz = ("<html><body><footer>"
+            "<a href=\"/about.html\">このサイトについて</a>"
+            "</footer></body></html>")
+    mapa = {_RAIZ_FIC: raiz,
+            "https://www.exemplo.go.jp/about.html":
+                _PAG_TERMOS_PROIBE}
+    res = licencas.varrer_fonte(_entrada(), _busca_mapa(mapa),
+                                "2026-12-03")
+    assert res["veredito_licenca"] == "termos_restringem", res
+    assert "無断転載を禁止します" in res["termos"]["citacao"], res
+
+
+def teste_licenca_dado_aberto_sem_licenca_nao_chuta():
+    # página de dado aberto existe, mas NÃO nomeia a licença:
+    # existe=True, licenca fica vazia — detecção só por citação
+    mapa = {_RAIZ_FIC: _PAG_RAIZ,
+            "https://www.exemplo.go.jp/copyright.html":
+                _PAG_TERMOS_PROIBE,
+            "https://www.exemplo.go.jp/opendata.html":
+                _PAG_OD_SEM_LIC}
+    res = licencas.varrer_fonte(_entrada(), _busca_mapa(mapa),
+                                "2026-12-03")
+    d = res["dados_abertos"]
+    assert d["existe"] is True and d["licenca"] == "", d
+
+
+def teste_licenca_titulo_nao_eh_citacao():
+    # a página de termos existe e é lida, mas só tem TÍTULO
+    # sobre o tema (nenhuma frase substantiva): a URL é
+    # registrada, a citação NÃO é inventada e o veredito é
+    # nao_diz_licenca — título não declara nada
+    raiz = ("<html><body><footer>"
+            "<a href=\"/copyright.html\">著作権・リンクについて</a>"
+            "</footer></body></html>")
+    termos = ("<html><body><h1>著作権・リンクについて</h1>"
+              "<p>コンテンツ一覧</p></body></html>")
+    mapa = {_RAIZ_FIC: raiz,
+            "https://www.exemplo.go.jp/copyright.html": termos}
+    res = licencas.varrer_fonte(_entrada(), _busca_mapa(mapa),
+                                "2026-12-03")
+    assert res["termos"]["url"].endswith("/copyright.html"), res
+    assert res["termos"]["citacao"] == "", res
+    assert res["veredito_licenca"] == "nao_diz_licenca", res
+
+
+def teste_licenca_portal_declarado_nao_funde_vereditos():
+    # o site RESTRINGE (termos proíbem) e o canal aberto do
+    # ente é PDL: os dois fatos convivem — o veredito do site
+    # continua termos_restringem e a licença aberta fica no
+    # campo do dado aberto, sem fundir
+    raiz = ("<html><body><footer>"
+            "<a href=\"/about.html\">このサイトについて</a>"
+            "</footer></body></html>")
+    portal = ("<html><body><h1>行田市 | データセット一覧</h1>"
+              "<p>当サイトのデータは「公共データ利用規約"
+              "（第1.0版）」に基づいて利用できます。</p>"
+              "</body></html>")
+    mapa = {_RAIZ_FIC: raiz,
+            "https://www.exemplo.go.jp/about.html":
+                _PAG_TERMOS_PROIBE,
+            "https://portal.exemplo.jp/datasets?org=1": portal}
+    entrada = dict(_entrada(),
+                   portal_dados_abertos=
+                   "https://portal.exemplo.jp/datasets?org=1")
+    res = licencas.varrer_fonte(entrada, _busca_mapa(mapa),
+                                "2026-12-03")
+    assert res["veredito_licenca"] == "termos_restringem", res
+    d = res["dados_abertos"]
+    assert d["existe"] and d["via"] == "portal_declarado", d
+    assert "PDL" in d["licenca"], d
+
+
+def teste_licenca_campos_aditivos_nao_quebram():
+    # os campos novos no fontes.json não quebram os consumidores
+    # atuais da família (coleta ignora campo extra)
+    fontes = {"fontes_nacionais": [
+                  dict(_entrada(),
+                       termos={"url": "x", "citacao": "y",
+                               "veredito": "termos_lidos",
+                               "conferido_em": "2026-12-03"},
+                       dados_abertos={"existe": False})],
+              "fonte_do_teste": {
+                  "dominio": "www.city.gyoda.lg.jp",
+                  "url_base": "https://www.city.gyoda.lg.jp/"}}
+    assert coleta.dominios_oficiais(fontes) == \
+        {"www.exemplo.go.jp", "www.city.gyoda.lg.jp"}
+    assert licencas.VEREDITOS_LICENCA == (
+        "licenca_aberta_explicita", "termos_lidos",
+        "termos_restringem", "nao_diz_licenca")
+
+
 def main():
     testes = [teste_esquema, teste_portao_citacao, teste_camadas,
               teste_estaciona_pdf, teste_vencimento_fiscal,
               teste_integracao_empacotador, teste_uniao_ondas,
-              teste_charset, teste_pdf_via_papel]
+              teste_charset, teste_pdf_via_papel,
+              teste_licenca_aberta_explicita,
+              teste_licenca_sem_termos_eh_nao_diz,
+              teste_licenca_termos_restringem,
+              teste_licenca_dado_aberto_sem_licenca_nao_chuta,
+              teste_licenca_titulo_nao_eh_citacao,
+              teste_licenca_portal_declarado_nao_funde_vereditos,
+              teste_licenca_campos_aditivos_nao_quebram]
     for t in testes:
         t()
         print(f"ok: {t.__name__}")
