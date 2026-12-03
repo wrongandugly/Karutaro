@@ -23,9 +23,20 @@ Portões (os mesmos da frota, sem exceção):
     cidade não diz é nao_diz NO NÍVEL LOCAL, com o quadro nacional
     intacto (o esquema separa os níveis e o empacotador emite o
     nao_diz local como categoria nao_diz);
-  - PDF e imagem NÃO são lidos nesta v1 (TETO_OLHO = 0): item cuja
-    fonte é PDF vai para a pilha da família (estacionados.json)
-    com motivo PDF — estaciona-e-segue, nunca trava a corrida;
+  - PDF desce pela camada compartilhada OLHO DE PAPEL (pacote
+    papel/, 2026-12-03): texto embutido -> OCR com confiança ->
+    estaciona. O portão continua o mesmo (citação verbatim no
+    texto extraído) MAIS o portão de confiança do papel: trecho
+    que só existe em OCR fraco não sustenta fato (estaciona com
+    motivo OCR_FRACO). A procedência do fato grava o método em
+    'metodo_leitura' (papel:texto / papel:ocr + página). PDF
+    ilegível estaciona com motivo, como sempre — estaciona-e-
+    segue, nunca trava a corrida. (TETO_OLHO segue 0: é o teto
+    do olho de API/visão; o olho de papel é CPU nossa, sem cota.)
+  - a decodificação das páginas respeita o CHARSET declarado
+    (cabeçalho HTTP, depois <meta charset>, depois UTF-8 com
+    reserva CP932) — páginas Shift_JIS de ministério (MIC) não
+    saem mais como lixo pro leitor (ver decodificar_html);
   - orçamento declarado: TETO_PAGINAS páginas por corrida, pausa
     educada entre buscas; erro de rede numa página estaciona os
     itens dela com motivo e a corrida segue.
@@ -60,13 +71,19 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
+try:
+    from papel import olho as _papel
+except Exception:  # pacote papel/ ausente: PDF estaciona
+    _papel = None
+
 JST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "Chrome/120.0 Safari/537.36")
 
 TETO_PAGINAS = 12        # páginas oficiais por corrida, no máximo
 PAUSA_SEG = 1.0          # educação entre buscas
-TETO_OLHO = 0            # v1: olho nunca — PDF/imagem estaciona
+TETO_OLHO = 0            # olho de API/visão: nunca — PDF vai
+                         # pelo olho de papel (CPU nossa, papel/)
 TIMEOUT_SEG = 30
 
 CAMPOS_OBRIGATORIOS = ("procedimento", "rotulo", "nivel", "orgao",
@@ -128,10 +145,63 @@ def citacao_presente(citacao, texto_pagina):
 
 # ---------- rede ----------
 
+_CHARSETS_EQUIVALENTES = {
+    "shift_jis": "cp932", "shift-jis": "cp932", "sjis": "cp932",
+    "x-sjis": "cp932", "windows-31j": "cp932",
+}
+
+
+def _charset_declarado(raw, content_type):
+    """O charset declarado da página: primeiro o cabeçalho HTTP,
+    depois o <meta charset> dos primeiros bytes (lidos como
+    ASCII, que é seguro: a declaração é sempre ASCII)."""
+    if content_type:
+        m = re.search(r"charset=([\w\-]+)", content_type, re.I)
+        if m:
+            return m.group(1)
+    m = re.search(rb"charset=[\"']?\s*([\w\-]+)", raw[:4096],
+                  re.I)
+    if m:
+        return m.group(1).decode("ascii", errors="replace")
+    return None
+
+
+def decodificar_html(raw, content_type=None):
+    """Bytes de página -> texto, respeitando o charset declarado
+    (Shift_JIS de ministério vira CP932, o superconjunto que os
+    navegadores usam). Sem declaração: UTF-8, com reserva CP932.
+    A ordem é determinística e o primeiro decode limpo vence."""
+    candidatos = []
+    declarado = _charset_declarado(raw, content_type)
+    if declarado:
+        candidatos.append(declarado)
+    candidatos += ["utf-8", "cp932"]
+    tentados = set()
+    for cs in candidatos:
+        norm = _CHARSETS_EQUIVALENTES.get(cs.lower(), cs.lower())
+        if norm in tentados:
+            continue
+        tentados.add(norm)
+        try:
+            return raw.decode(norm)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
 def buscar(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=TIMEOUT_SEG) as r:
-        return r.read().decode("utf-8", errors="replace")
+        return decodificar_html(
+            r.read(), r.headers.get("Content-Type"))
+
+
+def buscar_bytes(url):
+    """Os bytes crus da URL (a rota dos PDFs: quem decodifica é
+    o olho de papel, não o leitor de HTML)."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT_SEG) as r:
+        return r.read()
 
 
 def dominios_oficiais(fontes):
@@ -230,9 +300,19 @@ def conferir_item(item, texto_pagina):
 
 # ---------- a corrida ----------
 
-def executar(plano, fontes, buscar_fn=buscar, hoje=None):
+def _eh_pdf(url):
+    try:
+        return urlparse(url or "").path.lower().endswith(".pdf")
+    except Exception:
+        return False
+
+
+def executar(plano, fontes, buscar_fn=buscar,
+             buscar_bytes_fn=buscar_bytes, hoje=None):
     """Executa o plano: devolve (fatos, estacionados, stats).
-    buscar_fn é injetável (o teste usa fixture, sem rede)."""
+    buscar_fn/buscar_bytes_fn são injetáveis (o teste usa
+    fixture, sem rede). URL terminada em .pdf desce pelo olho de
+    papel: paginas[url] guarda (texto, resultado_do_papel)."""
     hoje = hoje or datetime.now(JST).strftime("%Y-%m-%d")
     dominios = dominios_oficiais(fontes)
     fatos, estacionados = [], []
@@ -273,13 +353,39 @@ def executar(plano, fontes, buscar_fn=buscar, hoje=None):
             continue
         if url not in paginas:
             if stats["paginas"] >= TETO_PAGINAS:
-                paginas[url] = None
+                paginas[url] = (None, None)
             else:
                 stats["paginas"] += 1
                 try:
-                    paginas[url] = texto_de(buscar_fn(url))
+                    if _eh_pdf(url):
+                        if _papel is None:
+                            raise RuntimeError(
+                                "pacote papel/ indisponível")
+                        res = _papel.extrair(buscar_bytes_fn(url))
+                        legiveis = [p for p in res["paginas"]
+                                    if p["metodo"] != "vazio"]
+                        if not legiveis:
+                            paginas[url] = (None, res)
+                            estacionados.append({
+                                "item": "(PDF inteiro)",
+                                "procedimento":
+                                    item.get("procedimento"),
+                                "url": url,
+                                "motivo": "PAPEL_SEM_TEXTO",
+                                "detalhe": (
+                                    "o olho de papel não extraiu "
+                                    "texto legível (nem camada "
+                                    "embutida nem OCR): " +
+                                    "; ".join(res["avisos"])),
+                            })
+                        else:
+                            paginas[url] = (
+                                _papel.texto_para_portao(res), res)
+                    else:
+                        paginas[url] = (
+                            texto_de(buscar_fn(url)), None)
                 except Exception as e:
-                    paginas[url] = None
+                    paginas[url] = (None, None)
                     estacionados.append({
                         "item": "(página inteira)",
                         "procedimento": item.get("procedimento"),
@@ -289,12 +395,39 @@ def executar(plano, fontes, buscar_fn=buscar, hoje=None):
                     })
                 if buscar_fn is buscar:
                     time.sleep(PAUSA_SEG)
-        texto = paginas.get(url)
+        texto, res_papel = paginas.get(url) or (None, None)
         if texto is None:
             continue
         rec = dict(item)
         rec["data_verificacao"] = hoje
         fato, est = conferir_item(rec, texto)
+        if fato is not None and res_papel is not None:
+            # fonte em PDF: vale TAMBÉM o portão de confiança do
+            # olho de papel, e a procedência grava o método
+            if fato["veredito"] == "registrado":
+                if not _papel.sustenta_fato(
+                        res_papel, fato["citacao"]):
+                    fato, est = None, {
+                        "item": rec.get("campo"),
+                        "procedimento": rec.get("procedimento"),
+                        "url": url,
+                        "motivo": "OCR_FRACO",
+                        "detalhe": (
+                            "a citação só aparece em trecho de "
+                            "OCR com confiança abaixo do mínimo "
+                            "do olho de papel — trecho fraco não "
+                            "sustenta fato; NÃO DIZ ou revisão "
+                            "manual, nunca veredito"),
+                    }
+                else:
+                    metodo, pagina, conf = \
+                        _papel.metodo_do_trecho(
+                            res_papel, fato["citacao"])
+                    fato["metodo_leitura"] = (
+                        f"papel:{metodo} (página {pagina}"
+                        + (f", confiança {conf}"
+                           if conf is not None else "")
+                        + ")")
         if fato is not None:
             fatos.append(fato)
         if est is not None:
