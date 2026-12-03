@@ -11,7 +11,10 @@ Cobrem as regras inegociáveis:
   2. a amostra segue a regra publicada — o alto risco
      (correções do arrumador) está SEMPRE dentro, o sorteio
      é determinístico pela semente e o já-revisado rotaciona
-     pra fora;
+     pra fora — com a v1.1: item SEM CONFERÊNCIA não conta
+     como revisado e volta ao pool da rodada seguinte (só
+     concorda e duvida rotacionam pra fora), inclusive o
+     legado marcado pela v1 (reconciliação pelo histórico);
   3. citação que não confere verbatim na fonte relida gera
      DÚVIDA (com os dois lados gravados);
   4. concordância NÃO gera dúvida;
@@ -433,6 +436,75 @@ def teste_nome_so_na_lista_vira_sem_conferencia():
           "conferência, não dúvida de citação")
 
 
+def teste_sem_conferencia_volta_ao_pool():
+    # v1.1 (decisão do Jarbas, 2026-12-03): sem conferência é
+    # adiamento, não revisão — o item permanece elegível e
+    # volta na rodada seguinte; o conferido sai do pool
+    dataset = [
+        {"fato": "Lugar F — fechamento: NÃO FECHOU "
+                 "(segue aberto)",
+         "categoria": "fato_estacao",
+         "citacao": "営業時間／9:00～19:00",
+         "fonte": "site oficial",
+         "url": "https://fonte.example/fora",
+         "data_verificacao": HOJE},
+        {"fato": "道の駅ニュートロ — cachorro no local: "
+                 "a fonte oficial não diz",
+         "categoria": "nao_diz", "citacao": "",
+         "fonte": "site oficial",
+         "url": "https://fonte.example/neutro",
+         "data_verificacao": HOJE},
+    ]
+    raiz = _arvore(dataset=dataset)
+    chaves = {i["rotulo"]: i["chave"]
+              for i in rv.coletar_producao(raiz, HOJE)}
+    rot_fora = next(r for r in chaves if "Lugar F" in r)
+    rot_neutro = next(r for r in chaves if "ニュートロ" in r)
+    # rodada 1: um sem_conferencia (fonte fora) + um concorda
+    resumo1 = rv.rodar(raiz, agora=AGORA, buscar=buscar_falso)
+    assert resumo1["sem_conferencia"] == 1, resumo1
+    assert resumo1["concorda"] == 1, resumo1
+    registro1 = json.loads(
+        (raiz / "revisor" / "registro.json").read_text(
+            encoding="utf-8"))
+    # só o conferido entrou no mapa de revisados
+    assert chaves[rot_neutro] in registro1["revisados"], \
+        registro1["revisados"]
+    assert chaves[rot_fora] not in registro1["revisados"], \
+        registro1["revisados"]
+    # rodada 2: o sem-conferência VOLTA à amostra; o
+    # conferido, não
+    resumo2 = rv.rodar(raiz, agora=AGORA, buscar=buscar_falso)
+    assert resumo2["amostra"] == 1, resumo2
+    assert resumo2["sem_conferencia"] == 1, resumo2
+    registro2 = json.loads(
+        (raiz / "revisor" / "registro.json").read_text(
+            encoding="utf-8"))
+    rotulos2 = [i["rotulo"] for i in
+                registro2["rodadas"][-1]["itens"]]
+    assert rotulos2 == [rot_fora], rotulos2
+    # legado da v1: registro semeado com o item marcado como
+    # revisado e o histórico dizendo sem_conferencia — a
+    # reconciliação o devolve ao pool
+    raiz2 = _arvore(dataset=[dataset[0]])
+    _escreve(raiz2, "revisor/registro.json", {
+        "rodadas": [{"inicio": HOJE + "T10:00:00+09:00",
+                     "amostra": 1, "concorda": 0,
+                     "duvidas_novas": 0, "sem_conferencia": 1,
+                     "concordancia_pct": None,
+                     "itens": [{"rotulo": rot_fora,
+                                "resultado": "sem_conferencia",
+                                "nota": "fixture do legado v1"}]}],
+        "revisados": {chaves[rot_fora]: HOJE},
+    })
+    resumo3 = rv.rodar(raiz2, agora=AGORA, buscar=buscar_falso)
+    assert resumo3["amostra"] == 1, resumo3
+    assert resumo3["sem_conferencia"] == 1, resumo3
+    print("ok 13 — v1.1: sem conferência permanece elegível "
+          "e volta ao pool (inclusive o legado da v1); "
+          "conferido rotaciona pra fora")
+
+
 def main():
     teste_regra_de_ouro_codigo()
     teste_regra_de_ouro_funcional()
@@ -447,6 +519,7 @@ def main():
     teste_casca_vira_sem_conferencia()
     teste_pagina_de_outro_lugar_vira_sem_conferencia()
     teste_nome_so_na_lista_vira_sem_conferencia()
+    teste_sem_conferencia_volta_ao_pool()
     print("TODOS OS TESTES DO REVISOR PASSARAM")
 
 
