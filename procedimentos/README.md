@@ -239,6 +239,10 @@ desnecessário.
   abril para a categoria.
 - Painel e genealogia absorvem por serem genéricos (conferido:
   categorias são lidas dos arquivos, sem lista fechada nova).
+- O workflow da família (`procedimentos.yml`) instala as
+  ferramentas do olho de papel (poppler + tesseract `jpn`) e
+  roda os testes do `papel/` antes da coleta — a corrida é a
+  prova viva da integração.
 
 ## Limites declarados
 
