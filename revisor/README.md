@@ -42,9 +42,17 @@ A cada rodada, sobre a produção desde a rodada anterior:
   (`dados/dataset-v1.jsonl`) e respostas novas/alteradas de
   `facts.json`, ordenados por `sha256(data|chave)` (semente
   pública, reproduzível), até completar o teto.
-- **Rotação**: item já revisado sai das amostras seguintes;
-  a ficha é a fonte da verdade — fato do dataset cujo
-  (url, campo) já entrou como ficha é pulado.
+- **Rotação (v1.1)**: item com conferência concluída
+  (concorda ou dúvida) sai das amostras seguintes; item
+  **sem conferência NÃO conta como revisado** — volta ao
+  pool da rodada seguinte até ser conferido de fato
+  (decisão do Jarbas de 2026-12-03: na estreia, 12 de 24
+  itens saíram sem conferência e, pela regra da v1, nunca
+  seriam revistos; o histórico das rodadas reconcilia o
+  legado — quem só tem sem conferência no histórico sai
+  do mapa de revisados). A ficha é a fonte da verdade —
+  fato do dataset cujo (url, campo) já entrou como ficha
+  é pulado.
 
 ## A conferência (por caminho independente)
 
@@ -101,7 +109,9 @@ por dois sinais:
 2. **Agenda de segurança** — `cron: '0 6 */2 * *'` = **15:00
    JST dos dias ímpares**: se o sinal falhar, o revisor roda
    no mesmo dia sobre a produção como estiver (a rodada é
-   idempotente pela rotação: item revisado não é re-sorteado).
+   idempotente pela rotação: item conferido não é
+   re-sorteado; o sem-conferência volta até ser conferido
+   — v1.1).
 
 Além dos sinais, roda por push no código da família
 (`revisor/**/*.py`) e por `workflow_dispatch`.
@@ -121,7 +131,8 @@ Além dos sinais, roda por push no código da família
   (gerado; nada é removido — dúvida muda de estado por
   decisão do Jarbas, fora deste robô).
 - `registro.json` — o histórico das rodadas e o mapa de
-  itens já revisados (gerado).
+  itens já conferidos (concorda/dúvida; sem conferência
+  não entra no mapa — v1.1) (gerado).
 
 ## Limites declarados
 
