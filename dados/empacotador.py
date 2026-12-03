@@ -51,7 +51,8 @@ from urllib.parse import urlparse
 from dados.nomes import nome_lixo
 
 VERSAO = "1.0"
-CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado", "nao_diz")
+CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado", "nao_diz",
+              "procedimento")
 
 MESES_PT = {
     1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril", 5: "maio",
@@ -401,8 +402,57 @@ def de_hoteis(raiz, stats, quar):
     return linhas
 
 
+def de_procedimentos(raiz, stats, quar):
+    """Família procedimentos/ (Piloto 'Chegar e Morar', 2026-12-03):
+    fatos estruturados de procedimento público lidos de página
+    oficial (órgão nacional ou prefeitura), um registro por campo
+    (prazo, onde, documentos, taxa...) em procedimentos/fatos.json.
+
+    Regras da família (as mesmas do banco):
+      - veredito 'nao_diz' (a fonte conferida não diz o campo)
+        entra como categoria nao_diz — no nível local, é o veredito
+        em camadas: o quadro nacional fica intacto e o detalhe da
+        cidade é NÃO DIZ, nunca fundido nem chutado;
+      - fato afirmado SEM citação verbatim é excluído e contado
+        (stats['excluidos_sem_citacao']) — nunca maquiado;
+      - registro sem órgão/url/data é ignorado (procedência é
+        obrigatória, como em todas as fontes do empacotador).
+    """
+    linhas = []
+    caminho = raiz / "procedimentos" / "fatos.json"
+    if not caminho.exists():
+        return linhas
+    registros = json.loads(caminho.read_text(encoding="utf-8"))
+    for r in registros:
+        orgao = (r.get("orgao") or "").strip()
+        proc = (r.get("procedimento") or "").strip()
+        campo = (r.get("campo") or "").strip()
+        url = r.get("url") or ""
+        data = _data(r.get("data_verificacao"))
+        if not orgao or not proc or not campo or not url or not data:
+            continue
+        fonte = r.get("fonte") or f"site oficial ({_host(url)})"
+        rotulo = (r.get("rotulo") or "").strip()
+        nome_proc = f"{proc} ({rotulo})" if rotulo else proc
+        if r.get("veredito") == "nao_diz":
+            linhas.append(_linha(
+                f"{orgao} — {nome_proc} — {campo}: "
+                "a fonte oficial não diz",
+                "nao_diz", "", fonte, url, data))
+            continue
+        citacao = (r.get("citacao") or "").strip()
+        valor = (r.get("valor") or "").strip()
+        if not citacao or not valor:
+            stats["excluidos_sem_citacao"] += 1
+            continue
+        linhas.append(_linha(
+            f"{orgao} — {nome_proc} — {campo}: {valor}",
+            "procedimento", citacao, fonte, url, data))
+    return linhas
+
+
 FONTES = (de_facts_json, de_waves, de_precos_varejo,
-          de_indice_vida, de_hoteis)
+          de_indice_vida, de_hoteis, de_procedimentos)
 
 
 def montar(raiz):
