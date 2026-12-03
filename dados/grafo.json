@@ -2,12 +2,12 @@
  "robo": "grafo",
  "nome": "AGAINDEX Knowledge Graph",
  "versao": "1",
- "gerado_em": "2026-12-03T12:05:53+09:00",
+ "gerado_em": "2026-12-03T12:06:13+09:00",
  "regra": "Camada DERIVADA sobre genealogia + memória + dataset — a verdade continua nas fichas e no dataset; o grafo é o mapa, regenerado, nunca editado à mão. Identidade só por chave gravada (fato = par (fato, url); fonte = URL exata; ficha/lugar = o id que a genealogia resolveu; pergunta = o texto). Aresta só com registro: nada de ligar ou fundir por semelhança de nome, proximidade ou inferência — o que não casa por campo gravado fica fora da aresta e contado em nao_resolvidos, com o motivo.",
  "fontes_lidas": [
   {
    "arquivo": "dados/dataset-v1.jsonl",
-   "itens": 3522
+   "itens": 3548
   },
   {
    "arquivo": "dados/benchmark-v1.jsonl",
@@ -19,7 +19,7 @@
   },
   {
    "arquivo": "dados/genealogia.json",
-   "itens": 856
+   "itens": 862
   },
   {
    "arquivo": "dados/painel-qualidade.json",
@@ -36,28 +36,28 @@
   "evento_sem_fato": "evento da memória cuja (url + alvo) não casa com nenhum fato do dataset — não vira nó"
  },
  "resumo": {
-  "total_nos": 6561,
-  "total_arestas": 13611,
+  "total_nos": 6593,
+  "total_arestas": 13663,
   "nos_por_tipo": {
    "dataset": 3,
    "evento": 19,
-   "fato": 3522,
+   "fato": 3548,
    "ficha": 956,
-   "fonte": 856,
+   "fonte": 862,
    "lugar": 956,
    "pergunta": 249
   },
   "arestas_por_tipo": {
    "avaliado_por": 249,
-   "extraido_de": 3109,
-   "incluido_em": 3821,
+   "extraido_de": 3135,
+   "incluido_em": 3847,
    "mudou_em": 70,
    "sobre": 3181,
    "usado_em": 3181
   },
-  "fatos_dataset_linhas": 3522,
-  "fatos_distintos": 3522,
-  "fatos_no_grafo": 3522,
+  "fatos_dataset_linhas": 3548,
+  "fatos_distintos": 3548,
+  "fatos_no_grafo": 3548,
   "linhas_duplicadas_mesma_identidade": 0,
   "fatos_no_grafo_pct": 100.0,
   "fichas_com_fato": 956,
@@ -66,9 +66,10 @@
   "eventos_lidos": 19,
   "eventos_ligados": 19,
   "nao_resolvidos": {
-   "total_registros": 58,
+   "total_registros": 84,
    "por_motivo": {
-    "lugar_mesmo_nome_nao_fundido": 58
+    "lugar_mesmo_nome_nao_fundido": 58,
+    "url_sem_ficha": 26
    },
    "lugares_mesmo_nome": [
     {
@@ -319,6 +320,42 @@
    {
     "url": "https://touwanosato.net/",
     "fatos": 7
+   },
+   {
+    "url": "https://www.town.kanra.lg.jp/s-busan/busan/news/01.html",
+    "fatos": 7
+   },
+   {
+    "url": "https://yamanoideyu.com/gourmet/article.php?p=124",
+    "fatos": 7
+   },
+   {
+    "url": "https://tabelog.com/akita/A0502/A050201/5000273/",
+    "fatos": 7
+   },
+   {
+    "url": "https://iwatetabi.jp/spots/5934/",
+    "fatos": 7
+   },
+   {
+    "url": "https://www.michinoeki.app/stations/304",
+    "fatos": 7
+   },
+   {
+    "url": "http://www.dynac-japan.com/michinoeki-koga/",
+    "fatos": 7
+   },
+   {
+    "url": "https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811",
+    "fatos": 7
+   },
+   {
+    "url": "https://michinoeki-shirube.com/michinoeki/michinoeki-19080/",
+    "fatos": 7
+   },
+   {
+    "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
+    "fatos": 7
    }
   ],
   "lugares": [
@@ -370,6 +407,21 @@
    {
     "lugar": "道の駅 甘楽",
     "ficha": "facts.json::道の駅 甘楽",
+    "fatos": 8
+   },
+   {
+    "lugar": "道の駅 六合",
+    "ficha": "facts.json::道の駅 六合",
+    "fatos": 8
+   },
+   {
+    "lugar": "白沢",
+    "ficha": "facts.json::白沢",
+    "fatos": 8
+   },
+   {
+    "lugar": "道の駅美郷",
+    "ficha": "facts.json::道の駅美郷",
     "fatos": 8
    }
   ]
@@ -2317,6 +2369,12 @@
    "id": "fato:137cd81d9c9e6e9b",
    "tipo": "fato",
    "rotulo": "Warner Bros. Studio Tour Tokyo — estacionamento: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:138674e51ef52c28",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso: a fonte oficial não diz",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -4522,6 +4580,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:2d5001dd714a4dbc",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの再交付 (segunda via do cartão My Number em Gyoda) — taxa: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:2d7591465f5a07de",
    "tipo": "fato",
    "rotulo": "のん 公式サイト — cachorro no local: a fonte oficial não diz",
@@ -4828,9 +4892,21 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:3073befc36d596cb",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — validade_certificado: o certificado eletrônico vence no 5º aniversário contado do pedido do cartão",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:3098d7e742631200",
    "tipo": "fato",
    "rotulo": "宮城県大郷町 施設案内 — fechamento: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:30a4dd76d5baeb47",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -5539,6 +5615,12 @@
    "id": "fato:3904a32dd8b2eee8",
    "tipo": "fato",
    "rotulo": "広島市 — preço de 鶏卵 em outubro de 2026: ¥332",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:392ea090fc11621e",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — taxa: a fonte oficial não diz",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -6952,6 +7034,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:4aa17e57c4c853a1",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:4acd11af2bd00064",
    "tipo": "fato",
    "rotulo": "道の駅・もりおか渋民 — onsen no local: a fonte oficial não diz",
@@ -7135,6 +7223,12 @@
    "id": "fato:4cff17d1d143f1e3",
    "tipo": "fato",
    "rotulo": "新潟市 — preço de ガソリン (1L) em outubro de 2026: ¥169",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:4d034277548d0c49",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — onde: balcão da Divisão do Cidadão (市民課)",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -7642,6 +7736,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:5328d452a5b64fbf",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — documentos: certificado de saída (転出証明書) do município anterior, documento de identidade, cartão My Number (quem tem) e, para estrangeiros, o cartão de residência (在留カード)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:532edd9615197f43",
    "tipo": "fato",
    "rotulo": "白鷹ヤナ公園 — especialidade: Ayu (peixe-doce) do rio Mogami e a yana (armadilha tradicional de pesca): a página oficial afirma que a yana permanente instalada no Mogami é a maior do Japão; o restaurante Ayu Chaya serve pratos de ayu (ayu teishoku, sashimi de ayu) e há experiência de pesca na yana de abril a novembro.",
@@ -7990,6 +8090,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:58a38c4bfba8dbff",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — restricao: a renovação do certificado NÃO é feita aos sábados nem em feriados",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:58ac87b92c0a1696",
    "tipo": "fato",
    "rotulo": "おりつめ — cachorro (pet): a fonte oficial não diz",
@@ -8209,6 +8315,12 @@
    "id": "fato:5b38ac512990b67d",
    "tipo": "fato",
    "rotulo": "草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂) — onsen no local: TEM onsen",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:5b4f28a7a12072eb",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — categorias: 6 fluxos: queimável (燃やせるごみ), não-queimável (燃やせないごみ), volumoso (粗大ごみ), perigoso (有害ごみ), reciclável — latas e vidros (資源物 缶・ビン類) e reciclável — papel e tecido (資源物 紙・布類)",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -9226,6 +9338,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:6738e1bfd0898f53",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — prazo: 14 dias a partir do dia da mudança (転居)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:67402283298cb21c",
    "tipo": "fato",
    "rotulo": "川口市 — preço de うるち米(単一原料米,「コシヒカリ」) (5kg) em outubro de 2026: ¥3,242",
@@ -9364,6 +9482,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:688fb9fc6ba20ee5",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — documentos: quem tem My Number deve levar o cartão ao fazer o 転居届, para a atualização da face do cartão (券面更新)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:68d30b664f89742e",
    "tipo": "fato",
    "rotulo": "盛岡市 — preço de 鶏卵 em outubro de 2026: ¥339",
@@ -9469,6 +9593,12 @@
    "id": "fato:6a25a7beff47ba34",
    "tipo": "fato",
    "rotulo": "みまき — cenário: montanha",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:6a3260d4a57c02cd",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — apoio: a 市民課 tira gratuitamente a foto de rosto para o pedido do cartão (suporte ao pedido)",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -10699,6 +10829,12 @@
    "id": "fato:7911bae94c695d36",
    "tipo": "fato",
    "rotulo": "佐賀市 — preço de ガソリン (1L) em outubro de 2026: ¥179",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:79207fa0c1213aec",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — onde: a entrega (retirada) do cartão é feita na Divisão do Cidadão (市民課)",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -12460,6 +12596,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:8e337d01fa3751f5",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — horario: dias úteis, 8h30–17h15; domingo, 8h30–12h; sem agendamento (ordem de chegada)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:8e5b246d8cc2ea43",
    "tipo": "fato",
    "rotulo": "道の駅『みんまや』 — fechamento: NÃO FECHOU (segue aberto)",
@@ -13576,6 +13718,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:9b41e38a33b1e903",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — onde: balcão da Divisão do Cidadão (市民課), Prefeitura de Gyoda — Honmaru 2-5",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:9b4f861f3be720a8",
    "tipo": "fato",
    "rotulo": "大芝高原 — cenário: montanha",
@@ -14005,6 +14153,12 @@
    "id": "fato:a01b6ccd46efa475",
    "tipo": "fato",
    "rotulo": "高知市 — preço de うるち米(単一原料米,「コシヒカリ」) (5kg) em outubro de 2026: ¥3,272",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:a02f3721a1018325",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — canal: PODE ser feito online pelo Myna Portal (引越しワンストップサービス), em princípio sem ir à prefeitura",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -14971,6 +15125,12 @@
    "id": "fato:ac3946549d0baf2a",
    "tipo": "fato",
    "rotulo": "道の駅 村田（愛称：歴史と蔵とふれあいの里） — cachorro no local: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:ac4ae6356cd45aa1",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — taxa: a fonte oficial não diz",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -16762,6 +16922,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:c294a057b08f0093",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — horario: o 転居届 também é atendido no plantão de domingo (todo domingo, 8h30–12h, exceto virada de ano e dias de fechamento)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:c29f58cb26d21c26",
    "tipo": "fato",
    "rotulo": "宮崎市 — preço de 鶏卵 em outubro de 2026: ¥322",
@@ -17776,6 +17942,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:d036551a90bc2853",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — prazo: 14 dias a partir do dia da mudança (転入)",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:d0411e8893d861ce",
    "tipo": "fato",
    "rotulo": "良寛の里　わしま — especialidade: Saquê local de Washima (inclui a cervejaria modelo do drama 「夏子の酒」) e o soft cream Ganji (ガンジーソフトクリーム)",
@@ -18328,6 +18500,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:d71e64b59df5cbd9",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — documentos: levar o cartão e digitar as duas senhas: a alfanumérica (letras maiúsculas + números, 6+ caracteres) e a numérica de 4 dígitos",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:d740074ba07d15fc",
    "tipo": "fato",
    "rotulo": "大胡温泉　旅館三山センター — onsen no local: a fonte oficial não diz",
@@ -18484,6 +18662,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:d97397da0e144350",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — taxa: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:d987bbab32a1512d",
    "tipo": "fato",
    "rotulo": "道の駅 遠野 風の丘 — onsen no local: a fonte oficial não diz",
@@ -18595,6 +18779,12 @@
    "id": "fato:daad29832793846e",
    "tipo": "fato",
    "rotulo": "知床・らうす — cenário: mar",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:daadf25414c7abd1",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — canal: o pedido do cartão pode ser feito por smartphone, computador, correio ou máquina de fotos para documentos",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -19852,6 +20042,12 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "fato:ea78c9d9d809dc74",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — canal: NÃO é aceito por correio; existe a via especial (特例) para quem tem My Number, sem o certificado de saída em papel",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "fato:ea80ab2df87a979a",
    "tipo": "fato",
    "rotulo": "RVパークsmart 道の駅よしおか温泉 — onsen no local: a fonte oficial não diz",
@@ -19933,6 +20129,12 @@
    "id": "fato:eb8c9e068c3654e2",
    "tipo": "fato",
    "rotulo": "道の駅ことおか　土笛の里 — fechamento: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:ebae2ba59c838323",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — prazo: aceito a partir de cerca de 30 dias antes da mudança",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -20743,6 +20945,12 @@
    "id": "fato:f56132b96c523277",
    "tipo": "fato",
    "rotulo": "道の駅美郷 — cachorro no local: a fonte oficial não diz",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "fato:f56c77c4d1648045",
+   "tipo": "fato",
+   "rotulo": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — quem: o próprio ou o chefe de família; procurador (代理人) precisa de procuração (委任状)",
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
@@ -30304,6 +30512,42 @@
    "origem_arquivo": "dados/dataset-v1.jsonl"
   },
   {
+   "id": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
+   "id": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "tipo": "fonte",
+   "rotulo": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "origem_arquivo": "dados/dataset-v1.jsonl"
+  },
+  {
    "id": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/nangojimusho/shisetsu/3859.html",
    "tipo": "fonte",
    "rotulo": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/nangojimusho/shisetsu/3859.html",
@@ -38248,9 +38492,9 @@
    "origem_arquivo": "facts.json"
   },
   {
-   "id": "pergunta:02ccb1af4968b40e",
+   "id": "pergunta:01ba4c86eb97f3d8",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em なっぷ?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em みわ★ふるさと館　北斗星 （道の駅みわ）?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38290,15 +38534,21 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:0c7c9ada9b73de9f",
+   "id": "pergunta:09f665f0a57507d8",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 象潟?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 みなかみ水紀行館?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:0d0ebd5f40875540",
+   "id": "pergunta:0b8ed8dccdaf4bc6",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dog run em RVパークsmart 道の駅よしおか温泉?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 十和田市役所?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:0c7c9ada9b73de9f",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 象潟?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38314,12 +38564,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:123aa2f9f7c2f96d",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 種山ヶ原?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:1260fc266fb3e1f2",
    "tipo": "pergunta",
    "rotulo": "Quanto custava うるち米(単一原料米,「コシヒカリ」以外) (5kg) em 浜松市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -38332,15 +38576,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:137f579943890644",
+   "id": "pergunta:14ac3d28b077b596",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em おおさき?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:14768cb05ac89f37",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 横浜町?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「川場田園プラザ」?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38362,6 +38600,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:180bb5796723a648",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅東由利?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:1899a8f9820085be",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 広島市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -38377,12 +38621,6 @@
    "id": "pergunta:1a8e4a80113def5b",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 大阪市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:1b45b9ce6e68283e",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「水紀行館」?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38470,6 +38708,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:2b8575baef6ef25a",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 花と緑と安らぎの湯　東和温泉?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:2da920d664269b58",
    "tipo": "pergunta",
    "rotulo": "Quanto custava うるち米(単一原料米,「コシヒカリ」以外) (5kg) em 川崎市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -38506,18 +38750,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:34bc7b528225d9f6",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 みなかみ水紀行館?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:34c83ec8976ed8c8",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅さんない　ウッディらんど?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:36fc5a9fe56f61f3",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em おりつめ?",
@@ -38536,21 +38768,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:3a16935834bbc1ea",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 花巻市?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:3ab271a63f9f8494",
    "tipo": "pergunta",
    "rotulo": "Quanto custava うるち米(単一原料米,「コシヒカリ」以外) (5kg) em 八戸市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:3b6b6fe933bcef7f",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅十文字 まめでらが〜?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38563,12 +38783,6 @@
    "id": "pergunta:3f45a1ab9ec4c0d6",
    "tipo": "pergunta",
    "rotulo": "Quanto custava うるち米(単一原料米,「コシヒカリ」) (5kg) em 水戸市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:3f5e90fb6957c4d3",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 村田（愛称：歴史と蔵とふれあいの里）?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38587,12 +38801,6 @@
    "id": "pergunta:41e93204b049ea08",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 鶏卵 em 山口市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:43815d6160116928",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 三本木?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38626,6 +38834,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:45e4efb01a1d64de",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッター スタジオツアー東京?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:4631a742b25a5470",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅「水紀行館」?",
@@ -38635,12 +38849,6 @@
    "id": "pergunta:468ea974cb8bf114",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre especialidade em 河北?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:4ad6b01f56c6b5e7",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 平泉町ホームページ?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38728,6 +38936,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:5bff8d4bbefce5e7",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em いわて北三陸?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:5c2bdab27920f696",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 厚岸グルメパーク?",
@@ -38758,15 +38972,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:6245a197ba6a9671",
+   "id": "pergunta:63c85a18b9009a35",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅いかりがせき 関の庄(せきのしょう)温泉 御仮屋御殿(おかりやごてん)?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:63e28264fd726df7",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento definitivo em みんまや?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em 道の駅さんない　ウッディらんど?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38779,12 +38987,6 @@
    "id": "pergunta:650f3504879c93cf",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em たろう?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:6635725137ab9afc",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅かづの あんとらあ?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38803,6 +39005,12 @@
    "id": "pergunta:67cc3ad6774b6455",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 牛乳(紙パック入り) em 佐賀市 em outubro de 2026, segundo a fonte oficial registrada?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:6cd2495d2a9921d0",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38836,15 +39044,15 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:71baeb2b25b01164",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅　知床・らうす?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:71e1414e74398f14",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:72a89b4dfc547b50",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 宮城県大郷町 施設案内?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38872,15 +39080,15 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:753b9441249c2899",
+   "id": "pergunta:76ee43f39d9f9794",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅よこはま菜の花プラザ?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅かづの あんとらあ?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:7750167f5250652d",
+   "id": "pergunta:77c1c106450a8ad9",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅東由利?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em 七戸町?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -38944,6 +39152,18 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:8203fd32a35a6002",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅よこはま菜の花プラザ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:8269f0079919ee71",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 村田（愛称：歴史と蔵とふれあいの里）?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:83e594670db320bb",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre especialidade em 今井　恵みの里?",
@@ -38986,9 +39206,21 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:8b7e432d5a75960d",
+   "id": "pergunta:8b57231069f26910",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 月夜野はーべすと?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 倉渕?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:8ba9ac8ea150022c",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em なかせん?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:8c68d6d23189443e",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 中山盆地?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39010,9 +39242,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:8e94f9685171bdf4",
+   "id": "pergunta:913e92d9bc59ec99",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 停止対象サイト一覧?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 石川啄木記念館?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39034,21 +39266,15 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:998808157c175284",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 玉村宿?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:9a429cbcaa72c68c",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em アキタファン?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:9a43153794e42255",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッターショップキングズクロス?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:9c5f058ce9cce71b",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 中山盆地?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39100,12 +39326,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:a274742826ecc03a",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 協和?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:a298a1a69859b03b",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre fechamento em 道の駅「おりつめ」　オドデ館レストラン?",
@@ -39142,6 +39362,18 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:a544e44506631646",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅あに・マタギの里?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:a5f7130a97df981a",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:a644d94c313d32db",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 鶏卵 em 静岡市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -39166,21 +39398,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:a9c237445384f59d",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ふじみ?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:a9d7dd408bfea57d",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 浦安市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:a9dbf6969d2e408b",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 石神の丘美術館?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39193,6 +39413,12 @@
    "id": "pergunta:aab6212878b0ae08",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre cenário em 白山文化の里長滝?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:ae8e1ecc065e3291",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 森と湖の里ほろかない?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39226,12 +39452,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:b4c1302849cfd1b8",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em しずくいろ-shizukuiro-?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:b50ec4fb24716006",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 日立市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -39244,6 +39464,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:b5dc3b4ef1c71f2f",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅十文字 まめでらが〜?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:b633e9a9bc4cb472",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 北九州市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -39253,6 +39479,12 @@
    "id": "pergunta:b6a0f6c20863a77f",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 牛乳(紙パック入り) em 旭川市 em outubro de 2026, segundo a fonte oficial registrada?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:bb25f3175a8abc78",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅とわだ「とわだぴあ」?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39280,9 +39512,21 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:bfb1f7bf829ef849",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:c0039243494ccc24",
    "tipo": "pergunta",
    "rotulo": "Quanto custava ガソリン (1L) em 奈良市 em outubro de 2026, segundo a fonte oficial registrada?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:c31c3386d5b2f37a",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんりく?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39295,12 +39539,6 @@
    "id": "pergunta:c40d1f4d48204141",
    "tipo": "pergunta",
    "rotulo": "Quanto custava うるち米(単一原料米,「コシヒカリ」以外) (5kg) em 那覇市 em outubro de 2026, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:c43ac2f581ac208a",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅とわだ「とわだぴあ」?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39346,15 +39584,15 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:c9adc3220778c763",
+   "id": "pergunta:c97ae6bc57a8018b",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em あきた旅のサポートセンター?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso em Prefeitura de Gyoda (行田市)?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:ca226f06a39be9ce",
+   "id": "pergunta:c9adc3220778c763",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em かわさき?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em あきた旅のサポートセンター?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39430,15 +39668,15 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:d25fdbfa9f063486",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 「甘楽」?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:d2b34c859318a01c",
    "tipo": "pergunta",
    "rotulo": "Quanto custava banho em 尾瀬檜枝岐 em 2026-11-30, segundo a fonte oficial registrada?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:d357a089a92be6b7",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 常陸太田市道の駅?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39454,9 +39692,9 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:d792fe5307d3c8fb",
+   "id": "pergunta:d645fcc530cec6c3",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮城県大郷町 施設案内?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39478,6 +39716,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:dbc19a80ced4ca73",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:dcc4d432379c4ce9",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 鶏卵 em 松江市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -39496,12 +39740,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:dffe91e05a6cfd4e",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em yamase dofukan?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:e1d85699ec79aa0b",
    "tipo": "pergunta",
    "rotulo": "Quanto custava arroz 5kg em Japão (nacional) em 2026-11-16/2026-11-22, segundo a fonte oficial registrada?",
@@ -39511,6 +39749,12 @@
    "id": "pergunta:e303a65281090855",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre fechamento em 道の駅 津軽白神 Beech nishimeya?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:e35bbd2d668d4bf2",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre onsen no local em 大崎耕土?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39535,12 +39779,6 @@
    "id": "pergunta:e608340bfdb96c9b",
    "tipo": "pergunta",
    "rotulo": "Quanto custava banho em 鳥海 em 2026-11-27, segundo a fonte oficial registrada?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:e6125a08f71010fd",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅まくらがの里こが?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39586,12 +39824,6 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:ee1d13d1484cd375",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre fechamento em アラフォーだらけの大運動会?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
    "id": "pergunta:eeb6d8b61ea941e0",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre tatuagem em 星野温泉 トンボの湯?",
@@ -39601,12 +39833,6 @@
    "id": "pergunta:ef22d61990de092b",
    "tipo": "pergunta",
    "rotulo": "O que a fonte oficial registra sobre banho no local em 安曇野松川?",
-   "origem_arquivo": "dados/benchmark-v1.jsonl"
-  },
-  {
-   "id": "pergunta:ef4d09bf21ea0b42",
-   "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 甘楽?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39628,21 +39854,27 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:f2a0ce54f04b5c7f",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 日本海情報交流館　もんじゅ?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:f364cfc64eca3a89",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 赤城の恵?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:f446a159a3d5cac3",
+   "id": "pergunta:f38e924317d03604",
    "tipo": "pergunta",
-   "rotulo": "Quanto custava 鶏卵 em 長野市 em outubro de 2026, segundo a fonte oficial registrada?",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 種山ヶ原?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
-   "id": "pergunta:f44d4c423f5b51a5",
+   "id": "pergunta:f446a159a3d5cac3",
    "tipo": "pergunta",
-   "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大胡温泉　旅館三山センター?",
+   "rotulo": "Quanto custava 鶏卵 em 長野市 em outubro de 2026, segundo a fonte oficial registrada?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39667,6 +39899,12 @@
    "id": "pergunta:f7f7145e3883be11",
    "tipo": "pergunta",
    "rotulo": "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ＲＶパーク応徳温泉　道の駅六合?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
+   "id": "pergunta:f85f6f71c7677983",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅　知床・らうす?",
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
@@ -39718,6 +39956,12 @@
    "origem_arquivo": "dados/benchmark-v1.jsonl"
   },
   {
+   "id": "pergunta:fe113b26f324faf6",
+   "tipo": "pergunta",
+   "rotulo": "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅まくらがの里こが?",
+   "origem_arquivo": "dados/benchmark-v1.jsonl"
+  },
+  {
    "id": "pergunta:fe6dbf5a05e295a6",
    "tipo": "pergunta",
    "rotulo": "Quanto custava 鶏卵 em 富士市 em outubro de 2026, segundo a fonte oficial registrada?",
@@ -39754,18 +39998,28 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:0271de2995df9916",
+   "para": "pergunta:f85f6f71c7677983",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:02b387bfd3312d5f",
    "para": "pergunta:45dbbe8d2d6634d6",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:03dfc3867ae29c79",
-   "para": "pergunta:02ccb1af4968b40e",
+   "de": "fato:04a5e0a8e2ecf40a",
+   "para": "pergunta:8203fd32a35a6002",
    "tipo": "avaliado_por"
   },
   {
    "de": "fato:04ef2570430df6fc",
    "para": "pergunta:b50ec4fb24716006",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:06f6ccda7217f64f",
+   "para": "pergunta:8c68d6d23189443e",
    "tipo": "avaliado_por"
   },
   {
@@ -39784,18 +40038,8 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:07e6f419c6969920",
-   "para": "pergunta:8b7e432d5a75960d",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:08779aaee325099d",
    "para": "pergunta:0df3acd95638fa7f",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:0a50a0c27a93759c",
-   "para": "pergunta:6635725137ab9afc",
    "tipo": "avaliado_por"
   },
   {
@@ -39829,6 +40073,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:0e43bd5e2fd3abc0",
+   "para": "pergunta:01ba4c86eb97f3d8",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:0ffb77d42048e3b9",
    "para": "pergunta:254119db577c82aa",
    "tipo": "avaliado_por"
@@ -39836,6 +40085,11 @@
   {
    "de": "fato:109580c7ca4aa5c2",
    "para": "pergunta:cfca3f14bf16971d",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:138674e51ef52c28",
+   "para": "pergunta:c97ae6bc57a8018b",
    "tipo": "avaliado_por"
   },
   {
@@ -39879,13 +40133,8 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:19767bcb85fd40ec",
-   "para": "pergunta:b4c1302849cfd1b8",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:19aca2107db1e4b9",
-   "para": "pergunta:71baeb2b25b01164",
+   "de": "fato:19e8d6219ef50350",
+   "para": "pergunta:bb25f3175a8abc78",
    "tipo": "avaliado_por"
   },
   {
@@ -39904,18 +40153,8 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:1e9b1ed2814b8c73",
-   "para": "pergunta:7750167f5250652d",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:2029bd85ae0bfe94",
-   "para": "pergunta:34bc7b528225d9f6",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:21faa77326f78e21",
-   "para": "pergunta:f44d4c423f5b51a5",
+   "de": "fato:1f50bfc55716222e",
+   "para": "pergunta:72a89b4dfc547b50",
    "tipo": "avaliado_por"
   },
   {
@@ -39949,6 +40188,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:275ee42b93947518",
+   "para": "pergunta:180bb5796723a648",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:2787b0451809f2f9",
    "para": "pergunta:56d502e8b6dbb388",
    "tipo": "avaliado_por"
@@ -39959,6 +40203,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:2912c820f797dec5",
+   "para": "pergunta:6cd2495d2a9921d0",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:294acb7c7fa11c6c",
    "para": "pergunta:a298a1a69859b03b",
    "tipo": "avaliado_por"
@@ -39966,11 +40215,6 @@
   {
    "de": "fato:294f98dc65c3ea33",
    "para": "pergunta:c62e462a33b17d61",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:29e12df524cd5dc0",
-   "para": "pergunta:c43ac2f581ac208a",
    "tipo": "avaliado_por"
   },
   {
@@ -39996,6 +40240,11 @@
   {
    "de": "fato:2c8ec959ef003e72",
    "para": "pergunta:fa08bead5bbcfd1b",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:2ea7d442f1c156f6",
+   "para": "pergunta:f38e924317d03604",
    "tipo": "avaliado_por"
   },
   {
@@ -40034,11 +40283,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:325307f18fa8168a",
-   "para": "pergunta:3b6b6fe933bcef7f",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:336502afd6b2a1ef",
    "para": "pergunta:85407a6108bb2f2e",
    "tipo": "avaliado_por"
@@ -40049,13 +40293,13 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:34f1f6539f13047c",
-   "para": "pergunta:619e3f72dc89f928",
+   "de": "fato:347a5ad24281b9bd",
+   "para": "pergunta:d357a089a92be6b7",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:3790ef5d16a96faf",
-   "para": "pergunta:4ad6b01f56c6b5e7",
+   "de": "fato:34f1f6539f13047c",
+   "para": "pergunta:619e3f72dc89f928",
    "tipo": "avaliado_por"
   },
   {
@@ -40066,6 +40310,11 @@
   {
    "de": "fato:38369f9187b165d2",
    "para": "pergunta:06e15acd8923b17d",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:3b07d8612a69d3ee",
+   "para": "pergunta:dbc19a80ced4ca73",
    "tipo": "avaliado_por"
   },
   {
@@ -40089,11 +40338,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:3ce6cc758740bff7",
-   "para": "pergunta:3a16935834bbc1ea",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:3e321db554490721",
    "para": "pergunta:c0039243494ccc24",
    "tipo": "avaliado_por"
@@ -40104,18 +40348,13 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:3f55366293267572",
+   "para": "pergunta:76ee43f39d9f9794",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:40192785a0d7764d",
    "para": "pergunta:ed0d25f77af22eb9",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:406b492b19e074e3",
-   "para": "pergunta:6245a197ba6a9671",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:41da0155cbc66105",
-   "para": "pergunta:dffe91e05a6cfd4e",
    "tipo": "avaliado_por"
   },
   {
@@ -40124,8 +40363,8 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:455e662f2cf89383",
-   "para": "pergunta:1b45b9ce6e68283e",
+   "de": "fato:4371eed163d43f6a",
+   "para": "pergunta:8b57231069f26910",
    "tipo": "avaliado_por"
   },
   {
@@ -40134,23 +40373,13 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:4612ed5db3b51386",
+   "para": "pergunta:0b8ed8dccdaf4bc6",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:48edb39111d24e48",
    "para": "pergunta:04976c726bf13eff",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:48fea389d0d59238",
-   "para": "pergunta:ca226f06a39be9ce",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:4a87c954bfa4ba63",
-   "para": "pergunta:a9c237445384f59d",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:4bc05a207ee96006",
-   "para": "pergunta:ef4d09bf21ea0b42",
    "tipo": "avaliado_por"
   },
   {
@@ -40204,6 +40433,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:572c714ce33ec45c",
+   "para": "pergunta:ae8e1ecc065e3291",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:575407adab853503",
    "para": "pergunta:0c7c9ada9b73de9f",
    "tipo": "avaliado_por"
@@ -40244,6 +40478,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:60b14b7b4b8ebe83",
+   "para": "pergunta:a544e44506631646",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:621aa0213816a373",
    "para": "pergunta:beafcac767ef1d6f",
    "tipo": "avaliado_por"
@@ -40254,8 +40493,8 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:64eab48adb17ebf7",
-   "para": "pergunta:137f579943890644",
+   "de": "fato:631c524ba193b3d5",
+   "para": "pergunta:a5f7130a97df981a",
    "tipo": "avaliado_por"
   },
   {
@@ -40279,8 +40518,18 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:682300cdb37d77e2",
+   "para": "pergunta:8ba9ac8ea150022c",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:68d30b664f89742e",
    "para": "pergunta:579e60b09c104d04",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:6a394828c57be003",
+   "para": "pergunta:f2a0ce54f04b5c7f",
    "tipo": "avaliado_por"
   },
   {
@@ -40326,6 +40575,11 @@
   {
    "de": "fato:749237619f8cc5bb",
    "para": "pergunta:24c2fc8a9da3b972",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:75f17545a06ee84e",
+   "para": "pergunta:e35bbd2d668d4bf2",
    "tipo": "avaliado_por"
   },
   {
@@ -40389,16 +40643,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:812dec4d902c04dd",
-   "para": "pergunta:9c5f058ce9cce71b",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:87c064fd08288813",
-   "para": "pergunta:d25fdbfa9f063486",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:87d592745288f2cb",
    "para": "pergunta:b562c0e1a0c6a4b9",
    "tipo": "avaliado_por"
@@ -40424,11 +40668,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:8bab90841ea92835",
-   "para": "pergunta:a9dbf6969d2e408b",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:8d166cde514535a8",
    "para": "pergunta:63fa777da00a4142",
    "tipo": "avaliado_por"
@@ -40436,6 +40675,11 @@
   {
    "de": "fato:8e2707432b5c7669",
    "para": "pergunta:a2f57740f9f80573",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:8f0bbac52a6e571a",
+   "para": "pergunta:b5dc3b4ef1c71f2f",
    "tipo": "avaliado_por"
   },
   {
@@ -40466,11 +40710,6 @@
   {
    "de": "fato:92dd93fd02c0c908",
    "para": "pergunta:ef22d61990de092b",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:9302f69cff1fc1bf",
-   "para": "pergunta:0d0ebd5f40875540",
    "tipo": "avaliado_por"
   },
   {
@@ -40549,11 +40788,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:9e18fccac08a6151",
-   "para": "pergunta:14768cb05ac89f37",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:9e362d652d4e908f",
    "para": "pergunta:67cc3ad6774b6455",
    "tipo": "avaliado_por"
@@ -40574,18 +40808,23 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:a105cb8058877249",
+   "para": "pergunta:2b8575baef6ef25a",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:a209c997b39af0fb",
    "para": "pergunta:a354eb151209c9e8",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:a3232efe1d178398",
-   "para": "pergunta:3f5e90fb6957c4d3",
+   "de": "fato:a4b11d768477d9bb",
+   "para": "pergunta:f609074c65e84b9f",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:a4b11d768477d9bb",
-   "para": "pergunta:f609074c65e84b9f",
+   "de": "fato:a89007f257b2d67a",
+   "para": "pergunta:913e92d9bc59ec99",
    "tipo": "avaliado_por"
   },
   {
@@ -40601,6 +40840,11 @@
   {
    "de": "fato:ac36225792015170",
    "para": "pergunta:131792aeb3ae7c47",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:ac3946549d0baf2a",
+   "para": "pergunta:8269f0079919ee71",
    "tipo": "avaliado_por"
   },
   {
@@ -40624,6 +40868,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:afd7368bb2928699",
+   "para": "pergunta:63c85a18b9009a35",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:b0f25e3c2f8c8a63",
    "para": "pergunta:f364cfc64eca3a89",
    "tipo": "avaliado_por"
@@ -40644,8 +40893,13 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:b474e8275fe2824e",
-   "para": "pergunta:753b9441249c2899",
+   "de": "fato:b5055341afc5e323",
+   "para": "pergunta:fe113b26f324faf6",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:b526d6157cb09c42",
+   "para": "pergunta:45e4efb01a1d64de",
    "tipo": "avaliado_por"
   },
   {
@@ -40689,6 +40943,11 @@
    "tipo": "avaliado_por"
   },
   {
+   "de": "fato:ba19184baa567f4d",
+   "para": "pergunta:d645fcc530cec6c3",
+   "tipo": "avaliado_por"
+  },
+  {
    "de": "fato:bb80cc5b04b030bb",
    "para": "pergunta:4b7f3b058f9143c3",
    "tipo": "avaliado_por"
@@ -40706,6 +40965,11 @@
   {
    "de": "fato:bf1a3be0d44de54b",
    "para": "pergunta:59e3b258df16a7b7",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:c04c0e30ce01df71",
+   "para": "pergunta:998808157c175284",
    "tipo": "avaliado_por"
   },
   {
@@ -40729,13 +40993,13 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:c6881e2ce13b7769",
-   "para": "pergunta:43815d6160116928",
+   "de": "fato:c6e8bcc1a5b43590",
+   "para": "pergunta:e608340bfdb96c9b",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:c6e8bcc1a5b43590",
-   "para": "pergunta:e608340bfdb96c9b",
+   "de": "fato:c8ec6714fdaf7b07",
+   "para": "pergunta:5bff8d4bbefce5e7",
    "tipo": "avaliado_por"
   },
   {
@@ -40746,6 +41010,11 @@
   {
    "de": "fato:ca5d203ef43cc8da",
    "para": "pergunta:22afe1525e071617",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:ca700721ce3deb87",
+   "para": "pergunta:14ac3d28b077b596",
    "tipo": "avaliado_por"
   },
   {
@@ -40764,13 +41033,23 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:cc4cd99c529e384a",
-   "para": "pergunta:63e28264fd726df7",
+   "de": "fato:cccc885de8cd809d",
+   "para": "pergunta:a1bb18e93af64299",
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:cccc885de8cd809d",
-   "para": "pergunta:a1bb18e93af64299",
+   "de": "fato:cd3105df0027f698",
+   "para": "pergunta:09f665f0a57507d8",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:cf4c3f3f74597026",
+   "para": "pergunta:77c1c106450a8ad9",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:d051a1334903986a",
+   "para": "pergunta:bfb1f7bf829ef849",
    "tipo": "avaliado_por"
   },
   {
@@ -40799,11 +41078,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:d443c4b73ae66ee3",
-   "para": "pergunta:8e94f9685171bdf4",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:d49e39ac5214861b",
    "para": "pergunta:f446a159a3d5cac3",
    "tipo": "avaliado_por"
@@ -40826,11 +41100,6 @@
   {
    "de": "fato:d899c7d64b3e11d4",
    "para": "pergunta:877eecdb344b81cb",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:d96f14127b30ff4c",
-   "para": "pergunta:9a43153794e42255",
    "tipo": "avaliado_por"
   },
   {
@@ -40864,16 +41133,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:df59cceeaceda121",
-   "para": "pergunta:ee1d13d1484cd375",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:e1e1708516a4498a",
-   "para": "pergunta:123aa2f9f7c2f96d",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:e5d69f87c238f07f",
    "para": "pergunta:1029d46b73e34eb4",
    "tipo": "avaliado_por"
@@ -40886,16 +41145,6 @@
   {
    "de": "fato:eb31e6fa988aa3b9",
    "para": "pergunta:80f5bfdaab44a0be",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:ebe8ef3b26881c20",
-   "para": "pergunta:a274742826ecc03a",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:eec7c956b26a50fb",
-   "para": "pergunta:e6125a08f71010fd",
    "tipo": "avaliado_por"
   },
   {
@@ -40914,11 +41163,6 @@
    "tipo": "avaliado_por"
   },
   {
-   "de": "fato:ef81eb766801fa68",
-   "para": "pergunta:d792fe5307d3c8fb",
-   "tipo": "avaliado_por"
-  },
-  {
    "de": "fato:efe52b42c6c49ace",
    "para": "pergunta:a85ebdab6960e34f",
    "tipo": "avaliado_por"
@@ -40926,6 +41170,11 @@
   {
    "de": "fato:f1017c11a587edd8",
    "para": "pergunta:cf80d1463bd37132",
+   "tipo": "avaliado_por"
+  },
+  {
+   "de": "fato:f13fa66a77648a44",
+   "para": "pergunta:c31c3386d5b2f37a",
    "tipo": "avaliado_por"
   },
   {
@@ -40946,11 +41195,6 @@
   {
    "de": "fato:f7261ea9e55e39ac",
    "para": "pergunta:41b67b15663a9cad",
-   "tipo": "avaliado_por"
-  },
-  {
-   "de": "fato:f7d0fb9647109db1",
-   "para": "pergunta:34c83ec8976ed8c8",
    "tipo": "avaliado_por"
   },
   {
@@ -49144,6 +49388,136 @@
    "tipo": "extraido_de"
   },
   {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "para": "fato:2d5001dd714a4dbc",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "para": "fato:6a3260d4a57c02cd",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "para": "fato:79207fa0c1213aec",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "para": "fato:daadf25414c7abd1",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "para": "fato:3073befc36d596cb",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "para": "fato:4d034277548d0c49",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "para": "fato:58a38c4bfba8dbff",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "para": "fato:8e337d01fa3751f5",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "para": "fato:d71e64b59df5cbd9",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "para": "fato:30a4dd76d5baeb47",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "para": "fato:4aa17e57c4c853a1",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "para": "fato:5b4f28a7a12072eb",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:138674e51ef52c28",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:5328d452a5b64fbf",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:9b41e38a33b1e903",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:d036551a90bc2853",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:d97397da0e144350",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:ea78c9d9d809dc74",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "para": "fato:f56c77c4d1648045",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "para": "fato:6738e1bfd0898f53",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "para": "fato:688fb9fc6ba20ee5",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "para": "fato:ac4ae6356cd45aa1",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "para": "fato:c294a057b08f0093",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "para": "fato:392ea090fc11621e",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "para": "fato:a02f3721a1018325",
+   "tipo": "extraido_de"
+  },
+  {
+   "de": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "para": "fato:ebae2ba59c838323",
+   "tipo": "extraido_de"
+  },
+  {
    "de": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/nangojimusho/shisetsu/3859.html",
    "para": "fato:02bc32f5ba935303",
    "tipo": "extraido_de"
@@ -56730,6 +57104,11 @@
   },
   {
    "de": "fato:0271de2995df9916",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:0271de2995df9916",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -56850,11 +57229,6 @@
   },
   {
    "de": "fato:03dfc3867ae29c79",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:03dfc3867ae29c79",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -56896,6 +57270,16 @@
   {
    "de": "fato:048ff175711f7e1e",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:04a5e0a8e2ecf40a",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:04a5e0a8e2ecf40a",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -57090,6 +57474,16 @@
   },
   {
    "de": "fato:06f6ccda7217f64f",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:06f6ccda7217f64f",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:06f6ccda7217f64f",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -57206,11 +57600,6 @@
   {
    "de": "fato:07d71a352c990f75",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:07e6f419c6969920",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -57416,11 +57805,6 @@
   {
    "de": "fato:0a4cd207340492b3",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:0a50a0c27a93759c",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -57756,6 +58140,11 @@
   {
    "de": "fato:0e3ac8368b3f1836",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:0e43bd5e2fd3abc0",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -58160,6 +58549,16 @@
   },
   {
    "de": "fato:137cd81d9c9e6e9b",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:138674e51ef52c28",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:138674e51ef52c28",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -58615,11 +59014,6 @@
   },
   {
    "de": "fato:19767bcb85fd40ec",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:19767bcb85fd40ec",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -58635,16 +59029,6 @@
   },
   {
    "de": "fato:19aca2107db1e4b9",
-   "para": "dados/amostra-50.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:19aca2107db1e4b9",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:19aca2107db1e4b9",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -58656,6 +59040,11 @@
   {
    "de": "fato:19dd0fb9e42366a9",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:19e8d6219ef50350",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -59035,11 +59424,6 @@
   },
   {
    "de": "fato:1e9b1ed2814b8c73",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:1e9b1ed2814b8c73",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -59091,6 +59475,11 @@
   {
    "de": "fato:1f457100ba5e905c",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:1f50bfc55716222e",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -59161,11 +59550,6 @@
   {
    "de": "fato:2027766d775c86f3",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:2029bd85ae0bfe94",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -59316,11 +59700,6 @@
   {
    "de": "fato:21ee503de80d8535",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:21faa77326f78e21",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -59755,6 +60134,11 @@
   },
   {
    "de": "fato:275ee42b93947518",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:275ee42b93947518",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -59890,6 +60274,16 @@
   },
   {
    "de": "fato:2912c820f797dec5",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2912c820f797dec5",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2912c820f797dec5",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -59956,11 +60350,6 @@
   {
    "de": "fato:29ba8ec395b93a35",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:29e12df524cd5dc0",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -60199,6 +60588,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:2d5001dd714a4dbc",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:2d7591465f5a07de",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -60311,6 +60705,11 @@
   {
    "de": "fato:2ea11bf82e0eb2f7",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:2ea7d442f1c156f6",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -60484,7 +60883,17 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:3073befc36d596cb",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:3098d7e742631200",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:30a4dd76d5baeb47",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -60615,11 +61024,6 @@
   },
   {
    "de": "fato:325307f18fa8168a",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:325307f18fa8168a",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -60746,6 +61150,16 @@
   {
    "de": "fato:3478af742332a00f",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:347a5ad24281b9bd",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:347a5ad24281b9bd",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -60975,11 +61389,6 @@
   },
   {
    "de": "fato:3790ef5d16a96faf",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:3790ef5d16a96faf",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -61119,6 +61528,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:392ea090fc11621e",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:392f983580d520b0",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -61241,6 +61655,16 @@
   {
    "de": "fato:3b06f3537e026e10",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:3b07d8612a69d3ee",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:3b07d8612a69d3ee",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -61406,11 +61830,6 @@
   {
    "de": "fato:3c8a2129c307a461",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:3ce6cc758740bff7",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -61585,6 +62004,11 @@
   },
   {
    "de": "fato:3f55366293267572",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:3f55366293267572",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -61646,11 +62070,6 @@
   {
    "de": "fato:405778d835333a6f",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:406b492b19e074e3",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -61741,16 +62160,6 @@
   {
    "de": "fato:41ab7f3ad1fb47b9",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:41da0155cbc66105",
-   "para": "dados/amostra-50.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:41da0155cbc66105",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -61866,6 +62275,11 @@
   {
    "de": "fato:436abbf252cf7f9c",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4371eed163d43f6a",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -62010,11 +62424,6 @@
   },
   {
    "de": "fato:455e662f2cf89383",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:455e662f2cf89383",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -62066,6 +62475,11 @@
   {
    "de": "fato:4607014c90be3c58",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4612ed5db3b51386",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -62206,11 +62620,6 @@
   {
    "de": "fato:48edb39111d24e48",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:48fea389d0d59238",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -62375,11 +62784,11 @@
   },
   {
    "de": "fato:4a87c954bfa4ba63",
-   "para": "dados/benchmark-v1.jsonl",
+   "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
-   "de": "fato:4a87c954bfa4ba63",
+   "de": "fato:4aa17e57c4c853a1",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -62446,11 +62855,6 @@
   {
    "de": "fato:4bb9634b9ce6c89f",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:4bc05a207ee96006",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -62545,6 +62949,11 @@
   },
   {
    "de": "fato:4cff17d1d143f1e3",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:4d034277548d0c49",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -63014,6 +63423,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:5328d452a5b64fbf",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:532edd9615197f43",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -63240,6 +63654,11 @@
   },
   {
    "de": "fato:572c714ce33ec45c",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:572c714ce33ec45c",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -63320,6 +63739,11 @@
   },
   {
    "de": "fato:589c9d071d63f101",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:58a38c4bfba8dbff",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -63505,6 +63929,11 @@
   },
   {
    "de": "fato:5b38ac512990b67d",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:5b4f28a7a12072eb",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -63905,6 +64334,11 @@
   },
   {
    "de": "fato:60b14b7b4b8ebe83",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:60b14b7b4b8ebe83",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -64095,6 +64529,11 @@
   },
   {
    "de": "fato:631c524ba193b3d5",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:631c524ba193b3d5",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -64206,16 +64645,6 @@
   {
    "de": "fato:64b643e42c3f0141",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:64eab48adb17ebf7",
-   "para": "dados/amostra-50.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:64eab48adb17ebf7",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -64434,6 +64863,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:6738e1bfd0898f53",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:67402283298cb21c",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -64505,6 +64939,11 @@
   },
   {
    "de": "fato:682300cdb37d77e2",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:682300cdb37d77e2",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -64545,6 +64984,11 @@
   },
   {
    "de": "fato:688c29b6648c6686",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:688fb9fc6ba20ee5",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -64641,6 +65085,16 @@
   {
    "de": "fato:6a25a7beff47ba34",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:6a3260d4a57c02cd",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:6a394828c57be003",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -65495,6 +65949,11 @@
   },
   {
    "de": "fato:75f17545a06ee84e",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:75f17545a06ee84e",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -65755,6 +66214,11 @@
   },
   {
    "de": "fato:7911bae94c695d36",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:79207fa0c1213aec",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -66340,11 +66804,6 @@
   },
   {
    "de": "fato:812dec4d902c04dd",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:812dec4d902c04dd",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -66860,16 +67319,6 @@
   },
   {
    "de": "fato:87c064fd08288813",
-   "para": "dados/amostra-50.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:87c064fd08288813",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:87c064fd08288813",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -67165,11 +67614,6 @@
   },
   {
    "de": "fato:8bab90841ea92835",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:8bab90841ea92835",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -67334,6 +67778,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:8e337d01fa3751f5",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:8e5b246d8cc2ea43",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -67376,6 +67825,11 @@
   {
    "de": "fato:8ef78ffaa6448d15",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:8f0bbac52a6e571a",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -67681,11 +68135,6 @@
   {
    "de": "fato:92f256d1daf56527",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:9302f69cff1fc1bf",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -67996,11 +68445,6 @@
   {
    "de": "fato:965191c0cc20b30f",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:965de8113f4e30be",
-   "para": "dados/amostra-50.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -68369,6 +68813,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:9b41e38a33b1e903",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:9b4f861f3be720a8",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -68625,11 +69074,6 @@
   },
   {
    "de": "fato:9e18fccac08a6151",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:9e18fccac08a6151",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -68784,6 +69228,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:a02f3721a1018325",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:a06ef2009d84152a",
    "para": "dados/amostra-50.jsonl",
    "tipo": "incluido_em"
@@ -68831,6 +69280,11 @@
   {
    "de": "fato:a101c7825858fae7",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a105cb8058877249",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -69026,11 +69480,6 @@
   {
    "de": "fato:a318cc91e9a9bb44",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:a3232efe1d178398",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -69365,6 +69814,11 @@
   },
   {
    "de": "fato:a89007f257b2d67a",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:a89007f257b2d67a",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -69625,6 +70079,16 @@
   },
   {
    "de": "fato:ac3946549d0baf2a",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ac3946549d0baf2a",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ac4ae6356cd45aa1",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -69931,6 +70395,11 @@
   {
    "de": "fato:afcfc64dff2aee77",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:afd7368bb2928699",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -70285,11 +70754,6 @@
   },
   {
    "de": "fato:b474e8275fe2824e",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:b474e8275fe2824e",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -70335,12 +70799,22 @@
   },
   {
    "de": "fato:b5055341afc5e323",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b5055341afc5e323",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
    "de": "fato:b5095928a11fb782",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:b526d6157cb09c42",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -70740,6 +71214,11 @@
   },
   {
    "de": "fato:ba19184baa567f4d",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ba19184baa567f4d",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71120,6 +71599,11 @@
   },
   {
    "de": "fato:c04c0e30ce01df71",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c04c0e30ce01df71",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71240,6 +71724,11 @@
   },
   {
    "de": "fato:c28f0d0b6713ccd5",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c294a057b08f0093",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71530,11 +72019,6 @@
   },
   {
    "de": "fato:c6881e2ce13b7769",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:c6881e2ce13b7769",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71705,6 +72189,11 @@
   },
   {
    "de": "fato:c8ec6714fdaf7b07",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:c8ec6714fdaf7b07",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71781,6 +72270,11 @@
   {
    "de": "fato:ca6a49854d7de643",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:ca700721ce3deb87",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -71920,11 +72414,6 @@
   },
   {
    "de": "fato:cc4cd99c529e384a",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:cc4cd99c529e384a",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -71971,6 +72460,11 @@
   {
    "de": "fato:cd19c8398367f5e7",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:cd3105df0027f698",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -72115,6 +72609,11 @@
   },
   {
    "de": "fato:cf4c3f3f74597026",
+   "para": "dados/benchmark-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:cf4c3f3f74597026",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -72169,8 +72668,23 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:d036551a90bc2853",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:d0411e8893d861ce",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:d051a1334903986a",
+   "para": "dados/amostra-50.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:d051a1334903986a",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -72455,11 +72969,6 @@
   },
   {
    "de": "fato:d443c4b73ae66ee3",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:d443c4b73ae66ee3",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -72674,6 +73183,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:d71e64b59df5cbd9",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:d740074ba07d15fc",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -72820,11 +73334,11 @@
   },
   {
    "de": "fato:d96f14127b30ff4c",
-   "para": "dados/benchmark-v1.jsonl",
+   "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
-   "de": "fato:d96f14127b30ff4c",
+   "de": "fato:d97397da0e144350",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -72930,6 +73444,11 @@
   },
   {
    "de": "fato:daad29832793846e",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:daadf25414c7abd1",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -73225,11 +73744,6 @@
   },
   {
    "de": "fato:df59cceeaceda121",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:df59cceeaceda121",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -73376,11 +73890,6 @@
   {
    "de": "fato:e1da835e7838bf03",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:e1e1708516a4498a",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -74024,6 +74533,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:ea78c9d9d809dc74",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:ea80ab2df87a979a",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -74099,6 +74613,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:ebae2ba59c838323",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:ebd58a4d74395397",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -74106,11 +74625,6 @@
   {
    "de": "fato:ebe5f8867e8d704f",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:ebe8ef3b26881c20",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -74295,11 +74809,6 @@
   },
   {
    "de": "fato:eec7c956b26a50fb",
-   "para": "dados/benchmark-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:eec7c956b26a50fb",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
   },
@@ -74356,16 +74865,6 @@
   {
    "de": "fato:ef5911031fd99659",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:ef81eb766801fa68",
-   "para": "dados/amostra-50.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:ef81eb766801fa68",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -74531,6 +75030,11 @@
   {
    "de": "fato:f12f09ed3c0766b7",
    "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
+   "de": "fato:f13fa66a77648a44",
+   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {
@@ -74844,6 +75348,11 @@
    "tipo": "incluido_em"
   },
   {
+   "de": "fato:f56c77c4d1648045",
+   "para": "dados/dataset-v1.jsonl",
+   "tipo": "incluido_em"
+  },
+  {
    "de": "fato:f579b35bcf2425b2",
    "para": "dados/dataset-v1.jsonl",
    "tipo": "incluido_em"
@@ -75011,11 +75520,6 @@
   {
    "de": "fato:f7cf38889ea5b4b2",
    "para": "dados/dataset-v1.jsonl",
-   "tipo": "incluido_em"
-  },
-  {
-   "de": "fato:f7d0fb9647109db1",
-   "para": "dados/benchmark-v1.jsonl",
    "tipo": "incluido_em"
   },
   {

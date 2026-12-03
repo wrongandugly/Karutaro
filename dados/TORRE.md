@@ -1,6 +1,6 @@
 # AGAINDEX Control Tower — saúde da infraestrutura
 
-_Gerado em 2026-12-03T12:05:54+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
+_Gerado em 2026-12-03T12:06:13+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
 
 ## Famílias (histórico do GitHub Actions)
 
@@ -13,12 +13,13 @@ _Gerado em 2026-12-03T12:05:54+09:00 — a torre observa: nunca controla, nunca 
 - **Karutaro montagem do diretorio** (`.github/workflows/montagem.yml`): última execução 2026-12-03T00:55:33Z — estado **completa** · 2.2h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
 - **Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)** (`.github/workflows/procedimentos.yml`): última execução 2026-12-03T03:05:40Z — estado **falha** · 0.0h de silêncio · 1 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
 - **seguranca** (`.github/workflows/seguranca.yml`): última execução 2026-12-02T11:52:57Z — estado **completa** · 15.2h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **Robô de visão — fotos das páginas oficiais (evidência, não veredito)** (`.github/workflows/visao.yml`): última execução 2026-12-02T11:21:29Z — estado **completa** · 15.7h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-03T03:05:53Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 27 parcial(is) nas últimas 7 dias lidos
+- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-03T03:06:01Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 29 parcial(is) nas últimas 7 dias lidos
 
 ## Falhas e parciais recentes
 
+- 2026-12-03T03:05:53Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024975737)
 - 2026-12-03T03:05:50Z — **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre**: parcial (conclusão do Actions: cancelled, run 47024969206)
+- 2026-12-03T03:05:49Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024968336)
 - 2026-12-03T03:05:46Z — **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre**: parcial (conclusão do Actions: cancelled, run 47024961784)
 - 2026-12-03T03:05:46Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024961280)
 - 2026-12-03T03:05:43Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024954311)
@@ -36,8 +37,6 @@ _Gerado em 2026-12-03T12:05:54+09:00 — a torre observa: nunca controla, nunca 
 - 2026-12-03T03:04:58Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024850826)
 - 2026-12-03T03:04:27Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024783024)
 - 2026-12-03T03:01:26Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47024391859)
-- 2026-12-03T00:55:32Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 47007248405)
-- 2026-12-02T22:50:29Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 46988968342)
 
 ## Saídas órfãs (produzido, nenhum robô consome)
 
@@ -49,12 +48,12 @@ _Gerado em 2026-12-03T12:05:54+09:00 — a torre observa: nunca controla, nunca 
 
 ## Rastreio de versão (exemplo)
 
-- `dados/dataset-v1.jsonl` ← run `47024955075` (braco-de-dados, registrada em 2026-12-03T12:05:54+09:00): hash da corrida `1729bcc63a53…` · hash atual confere: **sim**
+- `dados/dataset-v1.jsonl` ← run `47024975557` (braco-de-dados, registrada em 2026-12-03T12:06:13+09:00): hash da corrida `205a9025e350…` · hash atual confere: **sim**
 
 ## Registro de execuções (livro)
 
 - 4 linha(s) gravada(s); famílias que registram: braco-de-dados.
-- Última do braço de dados: run `47024955075` — completa, fim 2026-12-03T12:05:54+09:00, 0 pendência(s) gerada(s).
+- Última do braço de dados: run `47024975557` — completa, fim 2026-12-03T12:06:13+09:00, 0 pendência(s) gerada(s).
 
 ## Degradações e cegueiras
 

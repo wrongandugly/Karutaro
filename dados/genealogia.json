@@ -1,6 +1,6 @@
 {
  "robo": "genealogia",
- "gerado_em": "2026-12-03T12:05:53+09:00",
+ "gerado_em": "2026-12-03T12:06:12+09:00",
  "regra": "Ligação só com campo gravado: fato↔página pelo campo url da linha; pergunta↔fato pelo par (resposta_referencia, url) que o gerador grava; fato↔ficha por (url + nome) da ficha de origem ou pela reconstrução exata da linha; fato↔arquivo-fonte (estatística oficial, que nasce sem url) pela reconstrução exata da linha. Nada é ligado por nome parecido ou chute — o que não casa por campo gravado está em sem_ligacao, contado e listado com o motivo.",
  "fontes_lidas": [
   {
@@ -149,12 +149,14 @@
   "url_sem_ficha": "fato com url, mas nenhuma ficha dos arquivos-fonte (facts.json, ondas do diretório, fichas da análise) casa com (url + nome) gravados"
  },
  "cobertura": {
-  "total_fatos": 3522,
+  "total_fatos": 3548,
   "fatos_com_cadeia_completa": 3522,
-  "cobertura_cadeia_pct": 100.0,
-  "fatos_sem_ligacao": 0,
-  "sem_ligacao_por_motivo": {},
-  "urls_indexadas": 856,
+  "cobertura_cadeia_pct": 99.3,
+  "fatos_sem_ligacao": 26,
+  "sem_ligacao_por_motivo": {
+   "url_sem_ficha": 26
+  },
+  "urls_indexadas": 862,
   "fichas_indexadas": 956,
   "fichas_lidas_sem_fato_no_dataset": 11,
   "perguntas_benchmark": {
@@ -174,7 +176,164 @@
   "metricas_painel_ligadas_a_alguma_url": 0,
   "nota_metricas": "metricas_painel por URL só lista métricas cuja fonte_arquivo é o arquivo-origem dos fatos daquela URL; as métricas agregadas do braço (dataset, benchmark, painel) não são específicas de uma página e aparecem no relatório de impacto, não aqui."
  },
- "sem_ligacao": [],
+ "sem_ligacao": [
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの再交付 (segunda via do cartão My Number em Gyoda) — taxa: a fonte oficial não diz",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso: a fonte oficial não diz",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — taxa: a fonte oficial não diz",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — taxa: a fonte oficial não diz",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — taxa: a fonte oficial não diz",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "categoria": "nao_diz",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — apoio: a 市民課 tira gratuitamente a foto de rosto para o pedido do cartão (suporte ao pedido)",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — canal: o pedido do cartão pode ser feito por smartphone, computador, correio ou máquina de fotos para documentos",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — onde: a entrega (retirada) do cartão é feita na Divisão do Cidadão (市民課)",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11289.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — documentos: levar o cartão e digitar as duas senhas: a alfanumérica (letras maiúsculas + números, 6+ caracteres) e a numérica de 4 dígitos",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — horario: dias úteis, 8h30–17h15; domingo, 8h30–12h; sem agendamento (ordem de chegada)",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — onde: balcão da Divisão do Cidadão (市民課)",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — restricao: a renovação do certificado NÃO é feita aos sábados nem em feriados",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — validade_certificado: o certificado eletrônico vence no 5º aniversário contado do pedido do cartão",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/11290.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — canal: NÃO é aceito por correio; existe a via especial (特例) para quem tem My Number, sem o certificado de saída em papel",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — documentos: certificado de saída (転出証明書) do município anterior, documento de identidade, cartão My Number (quem tem) e, para estrangeiros, o cartão de residência (在留カード)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — onde: balcão da Divisão do Cidadão (市民課), Prefeitura de Gyoda — Honmaru 2-5",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — prazo: 14 dias a partir do dia da mudança (転入)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — quem: o próprio ou o chefe de família; procurador (代理人) precisa de procuração (委任状)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — canal: PODE ser feito online pelo Myna Portal (引越しワンストップサービス), em princípio sem ir à prefeitura",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — prazo: aceito a partir de cerca de 30 dias antes da mudança",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — documentos: quem tem My Number deve levar o cartão ao fazer o 転居届, para a atualização da face do cartão (券面更新)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — horario: o 転居届 também é atendido no plantão de domingo (todo domingo, 8h30–12h, exceto virada de ano e dias de fechamento)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — prazo: 14 dias a partir do dia da mudança (転居)",
+   "url": "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — categorias: 6 fluxos: queimável (燃やせるごみ), não-queimável (燃やせないごみ), volumoso (粗大ごみ), perigoso (有害ごみ), reciclável — latas e vidros (資源物 缶・ビン類) e reciclável — papel e tecido (資源物 紙・布類)",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  },
+  {
+   "fato": "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530",
+   "url": "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html",
+   "categoria": "procedimento",
+   "motivo": "url_sem_ficha"
+  }
+ ],
  "indice": {
   "http://www.farmus.jp/index.php?ci=10031&f=hp": {
    "fatos": [
@@ -251,8 +410,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークsmart 道の駅よしおか温泉?",
-    "Segundo a fonte oficial, qual é a regra sobre dog run em RVパークsmart 道の駅よしおか温泉?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークsmart 道の駅よしおか温泉?"
    ],
    "perguntas_amostra": [
     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークsmart 道の駅よしおか温泉?"
@@ -288,10 +446,16 @@
     "diretorio/wave-hokkaido.json::YOU･遊･もり"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em YOU･遊･もり?"
+   ],
    "metricas_painel": []
   },
   "https://www.thr.mlit.go.jp/noshiro/douro/mitinoeki/futatui/futatui.htm": {
@@ -322,16 +486,10 @@
     "facts.json::yamase dofukan"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em yamase dofukan?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em yamase dofukan?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "http://www.hokkaido-michinoeki.jp/michinoeki/2870/": {
@@ -653,9 +811,12 @@
     "facts.json::道の駅あに・マタギの里"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅あに・マタギの里?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -720,9 +881,12 @@
     "facts.json::道の駅"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -787,12 +951,9 @@
     "facts.json::道の駅いかりがせき 関の庄(せきのしょう)温泉 御仮屋御殿(おかりやごてん)"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅いかりがせき 関の庄(せきのしょう)温泉 御仮屋御殿(おかりやごてん)?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -959,9 +1120,12 @@
     "facts.json::道の駅いわて北三陸"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em いわて北三陸?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -1150,16 +1314,10 @@
     "facts.json::道の駅おおさき"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em おおさき?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em おおさき?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.miyagi-kankou.or.jp/theme/detail.php?id=11531": {
@@ -1630,10 +1788,16 @@
     "facts.json::かわうち湖"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em かわうち湖?"
+   ],
    "metricas_painel": []
   },
   "https://www.ichitabi.jp/spot/data.php?p=51": {
@@ -1651,12 +1815,9 @@
     "facts.json::道の駅かわさき川の灯"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em かわさき?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -2107,7 +2268,7 @@
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんない?",
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅さんない　ウッディらんど?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅さんない　ウッディらんど?"
+    "Segundo a fonte oficial, qual é a regra sobre fechamento em 道の駅さんない　ウッディらんど?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -2152,7 +2313,8 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "O que a fonte oficial registra sobre fechamento definitivo em さんりく?"
+    "O que a fonte oficial registra sobre fechamento definitivo em さんりく?",
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんりく?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -2928,7 +3090,7 @@
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre fechamento definitivo em とわだ?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅とわだ「とわだぴあ」?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅とわだ「とわだぴあ」?"
    ],
    "perguntas_amostra": [
     "O que a fonte oficial registra sobre fechamento definitivo em とわだ?"
@@ -2978,9 +3140,12 @@
     "facts.json::道の駅なかせん「ドンパン節の里」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em なかせん?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3469,9 +3634,12 @@
     "facts.json::道の駅ひない とっと館"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em ひない?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3639,12 +3807,9 @@
     "facts.json::道の駅ふじみ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ふじみ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -3869,7 +4034,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅まくらがの里こが?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅まくらがの里こが?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4032,7 +4197,7 @@
    ],
    "perguntas_benchmark": [
     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em みなかみ水紀行館?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 みなかみ水紀行館?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 みなかみ水紀行館?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -4218,9 +4383,12 @@
     "facts.json::みわ★ふるさと館　北斗星 （道の駅みわ）"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em みわ★ふるさと館　北斗星 （道の駅みわ）?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -4493,13 +4661,16 @@
     "facts.json::道の駅よこはま菜の花プラザ"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅よこはま菜の花プラザ?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅よこはま菜の花プラザ?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅よこはま菜の花プラザ?"
+   ],
    "metricas_painel": []
   },
   "https://www.yoshioka-onsen.jp/": {
@@ -4783,10 +4954,16 @@
     "facts.json::アユ躍る清流と甲子柿の里 道の駅釜石仙人峠"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em アユ躍る清流と甲子柿の里 道の駅釜石仙人峠?"
+   ],
    "metricas_painel": []
   },
   "http://horigane.co.jp/": {
@@ -5612,12 +5789,9 @@
     "facts.json::道の駅三本木「やまなみ」"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 三本木?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6106,9 +6280,12 @@
     "facts.json::倉渕"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 倉渕?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6410,9 +6587,12 @@
     "facts.json::十和田市役所"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 十和田市役所?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6436,7 +6616,7 @@
    ],
    "perguntas_benchmark": [
     "O que a fonte oficial registra sobre fechamento definitivo em 十文字?",
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅十文字 まめでらが〜?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅十文字 まめでらが〜?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -6456,12 +6636,9 @@
     "facts.json::道の駅協和 四季の森"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 協和?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6864,9 +7041,12 @@
     "facts.json::大崎耕土"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 大崎耕土?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -6928,12 +7108,9 @@
     "facts.json::大胡温泉　旅館三山センター"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 大胡温泉　旅館三山センター?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7519,9 +7696,12 @@
     "facts.json::道の駅「川場田園プラザ」"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「川場田園プラザ」?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7768,9 +7948,12 @@
     "facts.json::日本海情報交流館　もんじゅ"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 日本海情報交流館　もんじゅ?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -7851,12 +8034,9 @@
     "facts.json::月夜野はーべすと"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 月夜野はーべすと?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8087,7 +8267,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅東由利?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅東由利?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -8190,9 +8370,12 @@
     "diretorio/wave-hokkaido.json::森と湖の里ほろかない"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 森と湖の里ほろかない?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8207,12 +8390,9 @@
     "facts.json::横浜町"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 横浜町?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8579,9 +8759,12 @@
     "diretorio/wave-gunma.json::玉村宿"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em 玉村宿?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8600,12 +8783,9 @@
     "facts.json::道の駅甘楽"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 甘楽?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -8995,9 +9175,12 @@
     "facts.json::石川啄木記念館"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 石川啄木記念館?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9043,12 +9226,9 @@
     "facts.json::石神の丘美術館"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 石神の丘美術館?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9165,7 +9345,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 種山ヶ原?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 種山ヶ原?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -9544,9 +9724,12 @@
     "facts.json::花と緑と安らぎの湯　東和温泉"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 花と緑と安らぎの湯　東和温泉?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9623,12 +9806,9 @@
     "facts.json::花巻市"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 花巻市?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -9985,16 +10165,10 @@
     "facts.json::道の駅 「甘楽」"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 「甘楽」?"
-   ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 「甘楽」?"
-   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.walkerplus.com/spot/ar0203s79418/": {
@@ -10293,7 +10467,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 村田（愛称：歴史と蔵とふれあいの里）?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅 村田（愛称：歴史と蔵とふれあいの里）?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -10569,16 +10743,13 @@
     "facts.json::道の駅　知床・らうす"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅　知床・らうす?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅　知床・らうす?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅　知床・らうす?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://visitakita.com/tourist-guide/hotel10/": {
@@ -10647,8 +10818,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅「水紀行館」?",
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅「水紀行館」?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅「水紀行館」?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -10862,7 +11032,7 @@
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅かづの あんとらあ?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅かづの あんとらあ?"
    ],
    "perguntas_amostra": [],
    "metricas_painel": []
@@ -11539,8 +11709,7 @@
     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅・米山?"
    ],
    "perguntas_amostra": [
-    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?",
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 道の駅・米山?"
+    "O que a fonte oficial registra sobre fechamento em 道の駅・米山?"
    ],
    "metricas_painel": []
   },
@@ -12864,6 +13033,71 @@
    "perguntas_amostra": [],
    "metricas_painel": []
   },
+  "https://www.city.gyoda.lg.jp/kurashi/11289.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの再交付 (segunda via do cartão My Number em Gyoda) — taxa: a fonte oficial não diz",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — apoio: a 市民課 tira gratuitamente a foto de rosto para o pedido do cartão (suporte ao pedido)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — canal: o pedido do cartão pode ser feito por smartphone, computador, correio ou máquina de fotos para documentos",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカードの申請 (pedido do cartão My Number (primeira via) em Gyoda) — onde: a entrega (retirada) do cartão é feita na Divisão do Cidadão (市民課)"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7415.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — canal: NÃO é aceito por correio; existe a via especial (特例) para quem tem My Number, sem o certificado de saída em papel",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso: a fonte oficial não diz",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — documentos: certificado de saída (転出証明書) do município anterior, documento de identidade, cartão My Number (quem tem) e, para estrangeiros, o cartão de residência (在留カード)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — onde: balcão da Divisão do Cidadão (市民課), Prefeitura de Gyoda — Honmaru 2-5",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — prazo: 14 dias a partir do dia da mudança (転入)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — quem: o próprio ou o chefe de família; procurador (代理人) precisa de procuração (委任状)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — taxa: a fonte oficial não diz"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre 市民課 — 転入届 (mudança para Gyoda vindo de outro município (tennyū todoke)) — consequencia_atraso em Prefeitura de Gyoda (行田市)?"
+   ],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7417.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — canal: PODE ser feito online pelo Myna Portal (引越しワンストップサービス), em princípio sem ir à prefeitura",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — prazo: aceito a partir de cerca de 30 dias antes da mudança",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転出届 (mudança de Gyoda para outro município (tenshutsu todoke)) — taxa: a fonte oficial não diz"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/mokuteki/hikkoshi/7416.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — documentos: quem tem My Number deve levar o cartão ao fazer o 転居届, para a atualização da face do cartão (券面更新)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — horario: o 転居届 também é atendido no plantão de domingo (todo domingo, 8h30–12h, exceto virada de ano e dias de fechamento)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — prazo: 14 dias a partir do dia da mudança (転居)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — 転居届 (mudança de endereço dentro de Gyoda (tenkyo todoke)) — taxa: a fonte oficial não diz"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
   "https://www.kurumatabi.com/park/rvpark/764.html": {
    "fatos": [
     "RVパークライト道の駅三滝堂 — cachorro no local: a fonte oficial não diz",
@@ -13114,12 +13348,9 @@
     "facts.json::しずくいろ-shizukuiro-"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em しずくいろ-shizukuiro-?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13155,12 +13386,9 @@
     "facts.json::なっぷ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em なっぷ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13247,12 +13475,9 @@
     "facts.json::道の駅みんまや"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre fechamento definitivo em みんまや?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13301,12 +13526,9 @@
     "facts.json::アラフォーだらけの大運動会"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre fechamento em アラフォーだらけの大運動会?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13372,9 +13594,12 @@
     "facts.json::ハリー・ポッター スタジオツアー東京"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッター スタジオツアー東京?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13389,12 +13614,9 @@
     "facts.json::ハリー・ポッターショップキングズクロス"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッターショップキングズクロス?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13497,9 +13719,12 @@
     "facts.json::七戸町"
    ],
    "datasets": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre fechamento em 七戸町?"
+   ],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13544,12 +13769,9 @@
     "facts.json::停止対象サイト一覧"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 停止対象サイト一覧?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -13782,16 +14004,13 @@
     "facts.json::宮城県大郷町 施設案内"
    ],
    "datasets": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮城県大郷町 施設案内?"
+    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 宮城県大郷町 施設案内?"
    ],
-   "perguntas_amostra": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 宮城県大郷町 施設案内?"
-   ],
+   "perguntas_amostra": [],
    "metricas_painel": []
   },
   "https://www.instagram.com/tomihiroartmuseum/": {
@@ -13839,10 +14058,16 @@
     "facts.json::常陸太田市道の駅"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [],
-   "perguntas_amostra": [],
+   "perguntas_benchmark": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 常陸太田市道の駅?"
+   ],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 常陸太田市道の駅?"
+   ],
    "metricas_painel": []
   },
   "https://www.town.hiraizumi.iwate.jp/": {
@@ -13856,12 +14081,9 @@
     "facts.json::平泉町ホームページ"
    ],
    "datasets": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
-   "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 平泉町ホームページ?"
-   ],
+   "perguntas_benchmark": [],
    "perguntas_amostra": [],
    "metricas_painel": []
   },
@@ -14365,13 +14587,16 @@
     "facts.json::道の駅 中山盆地"
    ],
    "datasets": [
+    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "perguntas_benchmark": [
-    "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 中山盆地?"
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 中山盆地?"
    ],
-   "perguntas_amostra": [],
+   "perguntas_amostra": [
+    "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅 中山盆地?"
+   ],
    "metricas_painel": []
   },
   "https://www.michi-no-eki.jp/stations/search/12/all/all": {
@@ -15132,6 +15357,36 @@
    "fichas": [
     "analise/fatos/chubu/shinyu.json"
    ],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/kurashi/11290.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — documentos: levar o cartão e digitar as duas senhas: a alfanumérica (letras maiúsculas + números, 6+ caracteres) e a numérica de 4 dígitos",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — horario: dias úteis, 8h30–17h15; domingo, 8h30–12h; sem agendamento (ordem de chegada)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — onde: balcão da Divisão do Cidadão (市民課)",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — restricao: a renovação do certificado NÃO é feita aos sábados nem em feriados",
+    "Prefeitura de Gyoda (行田市) — 市民課 — マイナンバーカード電子証明書の更新 (renovação do certificado eletrônico do My Number em Gyoda) — validade_certificado: o certificado eletrônico vence no 5º aniversário contado do pedido do cartão"
+   ],
+   "fichas": [],
+   "datasets": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "perguntas_benchmark": [],
+   "perguntas_amostra": [],
+   "metricas_painel": []
+  },
+  "https://www.city.gyoda.lg.jp/kurashi/gomi/katei_gomi/syusyu/5859.html": {
+   "fatos": [
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda — distrito 行田地区) — dias_coleta: no distrito Gyoda (行田地区, ex. Ipponmachi): queimável seg–qua e sex; não-queimável seg e qui; volumoso na 2ª quarta do mês; perigoso na 1ª sexta; reciclável latas/vidros na 1ª e 3ª segundas; papel/tecido no 2º sábado",
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — categorias: 6 fluxos: queimável (燃やせるごみ), não-queimável (燃やせないごみ), volumoso (粗大ごみ), perigoso (有害ごみ), reciclável — latas e vidros (資源物 缶・ビン類) e reciclável — papel e tecido (資源物 紙・布類)",
+    "Prefeitura de Gyoda (行田市) — 環境課 — ごみの分別・収集 (separação e coleta de lixo doméstico de Gyoda) — onde: órgão responsável: Divisão de Meio Ambiente (環境課), tel. 048-556-9530"
+   ],
+   "fichas": [],
    "datasets": [
     "dados/dataset-v1.jsonl"
    ],
