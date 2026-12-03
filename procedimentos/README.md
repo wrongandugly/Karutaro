@@ -225,6 +225,31 @@ retornar 404. O leitor das estações **não** tem o defeito
 resolve charset nativamente) — declarado, sem conserto
 desnecessário.
 
+## A VARREDURA DE LICENÇAS — termos lidos e gravados (2026-12-03)
+
+`licencas.py` lê a **página de termos** de cada fonte do
+registro e a **edição em dado aberto** da mesma informação, e
+grava o veredito **no `fontes.json`** (campos `termos` e
+`dados_abertos` por fonte, aditivos) + o relatório legível em
+**`licencas.md`**. Veredito só do que foi lido e citado
+(citação verbatim conferida ao vivo, o portão de sempre):
+licença aberta explícita (PDL/termos padrão do governo/CC,
+nomeados no texto) · termos lidos · termos restringem ·
+**NÃO DIZ de licença** (sem página legível ou página que não
+declara — nunca inferido do silêncio). A licença do canal
+aberto é da edição aberta e **não funde** com o veredito dos
+termos do site. Resultado da 1ª varredura (11 fontes):
+**7 licenças abertas explícitas** （公共データ利用規約
+adotada nos termos de Digital, MIC ×2, ISA, MHLW, CFA e
+gov-online) · **2 termos lidos** (J-LIS; JPS — que declara
+転載フリー） · **1 termos restringem** (Gyoda: o site proíbe
+expressamente o uso/reprodução sem autorização — e o mesmo
+município publica dado aberto sob PDL no portal de Saitama,
+os dois fatos gravados sem fundir) · **1 NÃO DIZ** (NPA: o
+rodapé com os termos é montado por script e não foi legível
+nesta varredura). A varredura é repetível — roda no workflow
+da família e de novo quando uma fonte nova entrar.
+
 ## Integração
 
 - `dados/empacotador.py`: `de_procedimentos` lê
@@ -261,3 +286,9 @@ desnecessário.
   nesta onda: as páginas dos órgãos primários cobriram todos os
   temas com citação direta (gov-online é divulgação; a regra da
   família é citar a fonte primária quando ela existe).
+- A varredura de licenças cobre os links das páginas da
+  própria fonte + o canal aberto declarado no registro; o
+  portal nacional **DATA GO JP** não respondeu desta rede em
+  2026-12-03 — a ligação fonte a fonte com ele fica pra
+  próxima rodada da varredura (declarado também no
+  `licencas.md`).
