@@ -116,7 +116,19 @@ def t_b22():
                                        for k in nucleo[:6]}}
     check("B22 metade do nucleo passa no portao",
           quarto(metade)["valor"] == 5.0)
-    # regressão Yorozuya (ficha real gravada): 湯4.2 tatuagem3.5 custo3.0
+    # regressão Yorozuya (ficha real gravada): 湯4.2 tatuagem3.5 custo2.0
+    # ATUALIZADO 2026-12-03 (diagnóstico do vigia de código): o custo
+    # esperado era 3.0 quando a suíte nasceu (2026-12-02), mas a banda
+    # gravada na ficha mudou legitimamente na re-corrida do analista
+    # chubu minutos depois: um preço do top-10 do ranking Jalan caiu
+    # de 14.050 para 7.450, a mediana foi de 15.625 para 14.650 e a
+    # razão r = 25.000/14.650 = 1,71 cruzou a faixa de 1,70 da
+    # rubrica (base 2.0 -> 1.0); com os ajustes +0,5 (貸切風呂) e
+    # +0,5 (駐車場無料), o custo correto é 2.0 — é o valor gravado
+    # em fatos/chubu/yorozuya.json e publicado na página. O custo é
+    # volátil por desenho (depende da mediana viva do ranking): se o
+    # analista regenerar a banda, atualizar esta expectativa junto,
+    # conferindo a conta na regra gravada da própria ficha.
     base = Path(__file__).resolve().parent
     d = json.loads((base / "fatos" / "chubu" / "yorozuya.json")
                    .read_text(encoding="utf-8"))
@@ -130,8 +142,8 @@ def t_b22():
     check("B22 regressao Yorozuya 湯 4.2", vals["湯の実力"] == 4.2)
     check("B22 regressao Yorozuya tatuagem 3.5",
           vals["タトゥー対応"] == 3.5)
-    check("B22 regressao Yorozuya custo 3.0",
-          vals["コストパフォーマンス"] == 3.0)
+    check("B22 regressao Yorozuya custo 2.0",
+          vals["コストパフォーマンス"] == 2.0)
 
 
 def t_b24():
