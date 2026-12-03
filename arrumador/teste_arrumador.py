@@ -241,6 +241,16 @@ def teste_fechamento_contexto():
     v, _ = A.evidenciar_fechamento(
         "営業時間 9:00～18:00\n当施設は閉館しました。")
     assert v is None, v
+    # horário no formato japonês (9時～17時) + aviso condicional
+    # de fechamento: o lugar está operando (caso real da
+    # estreia: página da prefeitura de Nakanojo)
+    v, cit = A.evidenciar_fechamento(
+        "営業時間 9時～17時\n定休日 水曜日（年始は休館）\n"
+        "臨時休業となる場合があります。")
+    assert v == "nao", (v, cit)
+    # aviso condicional sozinho não é fechamento
+    v, _ = A.evidenciar_fechamento("臨時休業となる場合があります。")
+    assert v is None, v
     print("ok — fechamento: contexto de estrada/定休日 não vira "
           "fechamento do lugar")
 
