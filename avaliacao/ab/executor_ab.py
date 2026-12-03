@@ -22,6 +22,12 @@ usa corretor.julgar sobre a linha da amostra, localmente.
 
 Um modelo só: smoke nos candidatos da casa (executor.CANDIDATOS,
 na ordem), o primeiro que responde roda os três braços.
+A ordem dos provedores pode ser restringida pela env
+AB_PROVEDORES (lista separada por vírgula) — é o mecanismo
+declarado de "melhor disponibilidade no dia": na 1ª corrida
+(2026-12-03), o Groq respondeu ao smoke mas estourou o limite
+de tokens/minuto na 9ª chamada (cota do dia já gasta pelas
+caças), e a corrida válida rodou com AB_PROVEDORES sem o Groq.
 Disciplina de cota igual à do avaliador: tetos e pausas do
 executor, primeiro 429 = aborto gracioso (corrida parcial
 declarada). Temperatura 0 (provedores.py).
@@ -30,6 +36,7 @@ declarada). Temperatura 0 (provedores.py).
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -195,6 +202,12 @@ def respostas_antigas(pasta, modelo_id):
 def executar(amostra_path, fixture_path, resultados_dir, saida_dir,
              transporte=provedores.texto, cfg=None):
     cfg = cfg or ex.config()
+    ordem_env = os.environ.get("AB_PROVEDORES", "")
+    if ordem_env:
+        pref = [p.strip() for p in ordem_env.split(",") if p.strip()]
+        cfg = dict(cfg)
+        cfg["candidatos"] = {p: cfg["candidatos"][p]
+                             for p in pref if p in cfg["candidatos"]}
     amostra = json.loads(Path(amostra_path).read_text(encoding="utf-8"))
     fixture = json.loads(Path(fixture_path).read_text(encoding="utf-8"))
     fichas = fixture["fichas"]
@@ -216,6 +229,8 @@ def executar(amostra_path, fixture_path, resultados_dir, saida_dir,
                     ).hexdigest()[:16]},
         "modelo": None, "nao_rodaram": [], "registros": [],
         "placar": None,
+        "ordem_provedores": list(cfg["candidatos"]),
+        "ab_provedores_env": ordem_env or None,
     }
     saida = Path(saida_dir)
     saida.mkdir(parents=True, exist_ok=True)
