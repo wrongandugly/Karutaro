@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-03T22:17:33+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-03T22:19:40+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -34,7 +34,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Validade dos dados
 
 - **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-03)_
-  - conta: fresco = 3994; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3994; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
+  - conta: fresco = 3982; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 3982; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
   - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
 - **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-03)_
   - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0; procedimento: 0
@@ -48,10 +48,10 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Genealogia dos dados
 
 - **Fatos com cadeia de procedência completa (%):** 97.9 _(fonte: dados/genealogia.json, data: 2026-12-03)_
-  - conta: fatos_com_cadeia = 3910; total_fatos = 3994; fatos_sem_ligacao = 84
+  - conta: fatos_com_cadeia = 3898; total_fatos = 3982; fatos_sem_ligacao = 84
   - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
-- **URLs-fonte indexadas na genealogia:** 958 _(fonte: dados/genealogia.json, data: 2026-12-03)_
-  - conta: fichas_indexadas = 1033; fichas_lidas_sem_fato_no_dataset = 17; perguntas_benchmark_ligadas = 262; perguntas_amostra_ligadas = 50
+- **URLs-fonte indexadas na genealogia:** 955 _(fonte: dados/genealogia.json, data: 2026-12-03)_
+  - conta: fichas_indexadas = 1030; fichas_lidas_sem_fato_no_dataset = 20; perguntas_benchmark_ligadas = 262; perguntas_amostra_ligadas = 50
   - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
 - **Fatos sem ligação na genealogia:** 84 _(fonte: dados/genealogia.json, data: 2026-12-03)_
   - conta: por_motivo = url_sem_ficha: 84
@@ -59,8 +59,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Memória histórica
 
-- **Retratos datados da memória:** 10 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
-  - conta: corridas_sem_mudanca = 9; fatos_no_ultimo_retrato = 3687
+- **Retratos datados da memória:** 11 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
+  - conta: corridas_sem_mudanca = 9; fatos_no_ultimo_retrato = 3675
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -70,14 +70,14 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Knowledge Graph
 
-- **Nós no AGAINDEX Knowledge Graph:** 7303 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: por_tipo = dataset: 3; evento: 20; fato: 3994; ficha: 1033; fonte: 958; lugar: 1033; pergunta: 262
+- **Nós no AGAINDEX Knowledge Graph:** 7282 _(fonte: dados/grafo.json, data: 2026-12-03)_
+  - conta: por_tipo = dataset: 3; evento: 20; fato: 3982; ficha: 1030; fonte: 955; lugar: 1030; pergunta: 262
   - nota: Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.
-- **Arestas no AGAINDEX Knowledge Graph:** 15397 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: por_tipo = avaliado_por: 262; extraido_de: 3581; incluido_em: 4306; mudou_em: 74; sobre: 3587; usado_em: 3587
+- **Arestas no AGAINDEX Knowledge Graph:** 15349 _(fonte: dados/grafo.json, data: 2026-12-03)_
+  - conta: por_tipo = avaliado_por: 262; extraido_de: 3569; incluido_em: 4294; mudou_em: 74; sobre: 3575; usado_em: 3575
   - nota: Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.
 - **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-03)_
-  - conta: fatos_no_grafo = 3994; fatos_dataset_linhas = 3994; nao_resolvidos = 155
+  - conta: fatos_no_grafo = 3982; fatos_dataset_linhas = 3982; nao_resolvidos = 155
   - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
 
 ## AGAINDEX Control Tower
