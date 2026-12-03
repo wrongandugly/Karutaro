@@ -1,0 +1,60 @@
+name: Procedimentos — onda de Tóquio (metrópole + 23 bairros)
+
+# Onda de Tóquio da família procedimentos/ (ordem do Fabricio,
+# 2026-12-03): os robôs leem a camada metropolitana (東京都庁)
+# e os 23 bairros especiais nos temas do piloto (mudança,
+# lixo, My Number), com os portões da frota — só fonte oficial
+# registrada em fontes-toquio.json, citação verbatim conferida
+# ao vivo, NÃO DIZ sem prova, PDF pelo olho de papel,
+# estaciona-e-segue com orçamento declarado por bairro.
+# Mesmo grupo de concorrência do workflow da família: as duas
+# corridas escrevem em fatos.json, então nunca rodam juntas.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'procedimentos/*toquio*'
+      - 'procedimentos/coleta.py'
+      - 'leitor/**'
+      - 'papel/**'
+      - '.github/workflows/procedimentos-toquio.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: procedimentos
+  cancel-in-progress: false
+
+jobs:
+  coleta-toquio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instala as ferramentas do olho de papel (poppler + tesseract jpn)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
+      - name: Testes do olho de papel
+        run: python3 -m papel.teste_papel
+      - name: Testes do leitor (núcleo + molde de cidades)
+        run: python3 -m leitor.teste_leitor
+      - name: Testes da família
+        run: python3 -m procedimentos.teste_procedimentos
+      - name: Testes da onda de Tóquio
+        run: python3 -m procedimentos.teste_toquio
+      - name: Coleta de Tóquio (metropolitana + 23 bairros)
+        run: python3 -m procedimentos.coleta_toquio
+      - name: Varredura de licenças e termos das fontes de Tóquio
+        run: python3 -m procedimentos.licencas_toquio
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "procedimentos-bot"
+          git config user.email "procedimentos@againdex"
+          git add procedimentos/fatos-toquio.json procedimentos/estacionados-toquio.json procedimentos/resumo-toquio.json procedimentos/sonda-toquio.json procedimentos/fatos.json procedimentos/fontes-toquio.json procedimentos/licencas-toquio.md
+          git diff --cached --quiet || git commit -m "procedimentos: onda de Tóquio atualizada"
+          git push
