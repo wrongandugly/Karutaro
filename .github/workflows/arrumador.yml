@@ -1,0 +1,73 @@
+name: Arrumador — executa os consertos da fila da faxina
+
+# Família arrumador/: o ARRUMADOR consome a fila que o
+# FAXINEIRO publica (faxina/fila-releitura.json) e EXECUTA os
+# consertos relendo a fonte original — citação quebrada se
+# resolve relendo, nunca digitando por cima. Determinístico
+# nas decisões; texto primeiro + olho de papel; TETO_OLHO = 0
+# nesta v1. REGRAS DE OURO: nunca apaga nada; correção é fato
+# novo com procedência (arrumador/correcoes.json) ou estado
+# novo na fila; sem citação nova válida, o antigo não é
+# substituído.
+#
+# Encadeamento (ordem do Fabricio, 2026-12-03: "logo após o
+# faxineiro"):
+#   1. workflow_run — dispara quando a corrida da Faxina
+#      termina (a faxina roda a cada 2 dias, 09:00 JST dos
+#      dias ímpares, e publica a fila atualizada);
+#   2. agenda de segurança — cron '0 3 */2 * *' = 12:00 JST
+#      dos dias ímpares: se o sinal falhar, o arrumador roda
+#      no mesmo dia sobre a fila como estiver (idempotente).
+# O gatilho de push cobre só o CÓDIGO da família e este
+# workflow: as saídas da corrida não redisparam — sem laço.
+
+on:
+  workflow_run:
+    workflows:
+      - "Faxina — robô de limpeza e manutenção da frota"
+    types:
+      - completed
+  schedule:
+    - cron: '0 3 */2 * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'arrumador/**/*.py'
+      - '.github/workflows/arrumador.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arrumador
+  cancel-in-progress: false
+
+jobs:
+  corrida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família
+        run: python3 -m arrumador.teste_arrumador
+      - name: A corrida do arrumador
+        run: python3 -m arrumador.arrumador
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "arrumador-bot"
+          git config user.email "arrumador@againdex"
+          git add arrumador/RELATORIO.md arrumador/registro.json arrumador/correcoes.json faxina/fila-releitura.json facts.json
+          if git diff --cached --quiet; then
+            echo "nada a gravar"
+            exit 0
+          fi
+          git commit -m "arrumador: relatório da corrida"
+          for tentativa in 1 2; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
