@@ -1,0 +1,101 @@
+{
+ "kind": "fato",
+ "want_number": 276,
+ "want_what": "道の駅 那須高原友愛の森 (栃木県那須郡那須町)",
+ "swept_at": "2026-12-03T12:27:29+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 03/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198393, Requested 1754. Please",
+ "quota_abort": true,
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅那須高原友愛の森",
+   "url": "https://www.yuainomori.com/",
+   "domain": "www.yuainomori.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "※ペットについては抱っこをしていただければ入館できます。"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "休 / 無休 \n         営 / 8:00～17:30（4月～9月）  9:00～17:00（10月～3月）"
+    }
+   ],
+   "read_at": "2026-12-03T12:27:29+09:00",
+   "read_pages": [
+    "https://www.yuainomori.com/"
+   ],
+   "endereco": "〒325-0303 栃木県那須郡那須町大字高久乙593-8 ｜ TEL：0287-78-0233"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅那須高原友愛の森】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 3,
+ "sinais_dificeis": {
+  "fetch_falhas": 2,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}
