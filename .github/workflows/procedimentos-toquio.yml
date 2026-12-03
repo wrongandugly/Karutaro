@@ -57,4 +57,9 @@ jobs:
           git config user.email "procedimentos@againdex"
           git add procedimentos/fatos-toquio.json procedimentos/estacionados-toquio.json procedimentos/resumo-toquio.json procedimentos/sonda-toquio.json procedimentos/fatos.json procedimentos/fontes-toquio.json procedimentos/licencas-toquio.md
           git diff --cached --quiet || git commit -m "procedimentos: onda de Tóquio atualizada"
+          for tentativa in 1 2 3 4 5; do
+            if git push; then echo "push ok (tentativa $tentativa)"; break; fi
+            echo "push recusado — a main andou durante a corrida; rebase e nova tentativa"
+            git pull --rebase
+          done
           git push
