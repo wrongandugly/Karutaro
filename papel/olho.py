@@ -102,6 +102,16 @@ def _pdftotext(pdf_bytes, layout=False):
 
 # ---------- degrau 2: OCR ----------
 
+def _limpa_espacos_ocr(texto):
+    """O Tesseract insere espaços dentro de frases japonesas
+    ('第 1 金曜日') que o documento não tem. Limpeza declarada:
+    some o espaço que toca caractere não-ASCII de qualquer lado
+    (espaço entre palavras latinas fica). É pós-processamento do
+    OCR — a camada de texto embutido NÃO passa por isto."""
+    return re.sub(r"(?<=[^\x00-\x7f]) +| +(?=[^\x00-\x7f])", "",
+                  texto or "")
+
+
 def _ocr_pagina(pdf_bytes, numero):
     """Renderiza UMA página (1-based) e roda o Tesseract (jpn).
     Devolve (texto, confianca_media|None). Sem Tesseract,
@@ -124,7 +134,8 @@ def _ocr_pagina(pdf_bytes, numero):
                       "--psm", "6"])
         if txt.returncode != 0:
             return None, None
-        texto = txt.stdout.decode("utf-8", errors="replace")
+        texto = _limpa_espacos_ocr(
+            txt.stdout.decode("utf-8", errors="replace"))
         tsv = _rodar(["tesseract", img, "stdout", "-l", "jpn",
                       "--psm", "6", "tsv"])
         confianca = None
