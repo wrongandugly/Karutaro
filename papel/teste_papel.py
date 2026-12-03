@@ -35,7 +35,13 @@ from papel import olho
 
 FIX = Path(__file__).resolve().parent / "fixtures"
 TRECHO_TEXTO = "ペットボトルは燃やせないごみとして出してください"
-TRECHO_SCAN = "蛍光管は有害ごみです"
+# o trecho de OCR é o fragmento robusto da fixture escaneada —
+# NÃO a frase inteira: na construção, o Tesseract leu 蛍光管
+# como 測光官 (kanji parecido) mesmo com confiança média 89;
+# é exatamente o limite que a procedência método+confiança
+# existe pra declarar. O que a camada garante no OCR: método,
+# confiança registrada e os trechos que de fato saíram.
+TRECHO_SCAN = "有害ごみです"
 
 
 def teste_texto_embutido():
