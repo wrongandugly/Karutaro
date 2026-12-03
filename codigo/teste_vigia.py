@@ -59,7 +59,9 @@ def montar_fixture(raiz):
              "    with open(caminho) as f:\n"
              "        return f.read()\n")
     _escreve(raiz, "ruim/teste_ruim.py",
-             "raise AssertionError('suíte vermelha de propósito')\n")
+             "print('ok linha verde 1')\n"
+             "print('ok linha verde 2')\n"
+             "raise AssertionError('FALHOU: verificação da suíte ruim')\n")
     _escreve(raiz, "solto.py",
              '"""Script de entrada: executaria trabalho ao importar."""\n'
              "raise RuntimeError('se o vigia me importar, o teste tem de falhar')\n")
@@ -113,6 +115,9 @@ def main():
         verifica("ruim: suíte vermelha com prova",
                  len(ruim["suites"]) == 1 and not ruim["suites"][0]["ok"]
                  and bool(ruim["suites"][0].get("prova")))
+        verifica("ruim: a prova nomeia o erro, não as linhas verdes",
+                 "FALHOU" in ruim["suites"][0].get("prova", ""),
+                 ruim["suites"][0].get("prova", ""))
         verifica("ruim: achado do padrão salva.py no open() sem encoding",
                  any(a["tipo"] == "open()" for a in ruim["achados_codificacao"]),
                  str(ruim["achados_codificacao"]))
