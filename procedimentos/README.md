@@ -292,3 +292,68 @@ da família e de novo quando uma fonte nova entrar.
   2026-12-03 — a ligação fonte a fonte com ele fica pra
   próxima rodada da varredura (declarado também no
   `licencas.md`).
+
+## A ONDA DE TÓQUIO — metrópole + 23 bairros (2026-12-03)
+
+Ordem do Fabricio ("Leia a de Tóquio então — você não, os
+robôs"): a primeira cidade lida pelo molde `leitor/cidades.py`
+em produção, e a primeira em DUAS CAMADAS, porque Tóquio não
+é uma prefeitura só. O robô da onda é
+`procedimentos/coleta_toquio.py`; o workflow é
+`.github/workflows/procedimentos-toquio.yml` (mesmo grupo de
+concorrência da família — `fatos.json` é compartilhado).
+
+- **Camada metropolitana** (`camada: "metropolitana"`,
+  `cidade: "東京都"`): o que o governo metropolitano decide —
+  impostos (nos 23 bairros, o 固定資産税 é cobrado pela
+  東京都主税局， NÃO pelo bairro: fato provado com citação da
+  página oficial da 主税局） e habitação metropolitana
+  （都営住宅： seleção regular 4× por ano + seleção mensal).
+  O tema **água** ficou ESTACIONADO por desenho
+  (`FONTE_INACESSIVEL`): o site da 東京都水道局 desconectou de
+  todas as tentativas desta rede — fonte registrada, nenhum
+  fato inventado; fica pra segunda onda.
+- **Camada dos 23 bairros** (`camada: "bairro"`, bairro
+  nomeado em `cidade`): mudança （転入・転居・転出 na prática
+  de cada balcão), lixo e o balcão local do My Number, lidos
+  das páginas oficiais de cada 区 pelo molde de cidades, com
+  orçamento declarado de 8 páginas por bairro.
+- **Fontes**: 27 registradas em `fontes-toquio.json`
+  (4 metropolitanas + 23 bairros), licenças varridas por
+  `licencas_toquio.py` no mesmo padrão da família
+  (`licencas-toquio.md`): 11 termos lidos, 10 termos que
+  restringem, 6 NÃO DIZ de licença, nenhuma licença aberta
+  explícita — silêncio nunca vira inferência.
+- **Cobertura da 1ª corrida** (`resumo-toquio.json`):
+  **196 fatos** (174 provados + 22 NÃO DIZ) — metrópole 4;
+  bairros: mudança 105 (83 provados + 22 NÃO DIZ, a taxa do
+  転入 que quase nenhum bairro publica), lixo 39, My Number
+  48. **7 bairros completos** (Chiyoda, Minato, Shinjuku,
+  Taito, Sumida, Kita, Arakawa), **16 parciais**, **nenhum
+  estacionado por inteiro**. 19 estacionados: 17 de detalhe
+  de lixo (`TABELA_SEM_FRASE` — o calendário por 町/番地 é
+  tabela ou guia por material, sem frase única citável) e os
+  2 da água.
+- **A sonda** (`sonda-toquio.json`): **120 perguntas** — 72
+  diretas, 22 armadilhas de NÃO DIZ e 26 armadilhas-mestras:
+  23× nacional × bairro (o 転出 online nacional NÃO dispensa
+  o 転入 presencial no balcão do bairro), pares de bairros
+  com separação de lixo provadamente diferente (a regra do
+  vizinho não vale) e a do 固定資産税 metropolitano.
+- **Prova dos portões**: na 1ª corrida, Kita-ku estacionou
+  INTEIRO com `FONTE_NAO_OFICIAL` — o registro trazia o
+  domínio errado (`city.kita.tokyo.jp`; o certo é
+  `city.kita.lg.jp`) e o portão barrou os 9 itens em vez de
+  ler fonte não registrada. Registro corrigido, o bairro
+  leu completo na corrida seguinte.
+- **Gravação resiliente**: `fatos.json` é reescrito por duas
+  frentes (família e Tóquio); quando a main anda durante a
+  corrida, o passo de gravação reaplica as saídas da onda
+  sobre a árvore mais nova e refaz a união — sem rebase
+  (rebase conflita no arquivo compartilhado; provado em
+  corrida real em 2026-12-03).
+- **Segunda onda (declarada)**: o tema água (quando a fonte
+  responder); o detalhe de lixo por 町/番地 dos 16 bairros
+  parciais (tabelas e PDFs — papel e, onde nem ele ler,
+  estacionado com motivo); e a profundidade por bairro no
+  padrão de Gyoda.
