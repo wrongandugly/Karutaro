@@ -56,6 +56,18 @@ com seu método e sua confiança:
   na procedência. Prova viva: os 2 PDFs estacionados do teste
   de Gyoda (ver `procedimentos/README.md`).
 
+## Limites observados na construção (declarados)
+
+- **OCR troca kanji parecido mesmo confiante**: na fixture
+  escaneada, o Tesseract leu 蛍光管 como 測光官 com confiança
+  média 89,3. Confiança alta não é certeza — é por isso que
+  fato de OCR carrega método + confiança na procedência e que
+  o portão de confiança é piso, não carimbo.
+- **OCR insere espaços** dentro de frases japonesas
+  ("第 1 金曜日"); a camada os remove quando tocam caractere
+  não-ASCII (limpeza declarada em `olho._limpa_espacos_ocr`) —
+  a camada de texto embutido não passa por limpeza nenhuma.
+
 ## O que o papel NÃO é
 
 - Não substitui o `ocr.py` da raiz (RapidOCR pra **imagem
