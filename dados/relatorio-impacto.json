@@ -1,14 +1,14 @@
 {
  "robo": "impacto",
- "gerado_em": "2026-12-02T18:54:04+09:00",
+ "gerado_em": "2026-12-03T12:01:37+09:00",
  "regra": "Impacto só a partir de sinal gravado (página detectada alterada pelo robô de validade, flip de veredito gravado pelo vigia ou URL passada por argumento) e de ligação por campo gravado do índice de genealogia. Sem sinal, o relatório sai vazio com a declaração — impacto não se fabrica.",
  "sinais": {
   "validade_paginas_alteradas": 0,
-  "vigia_flips": 11,
+  "vigia_flips": 14,
   "urls_argumento": 0,
-  "urls_distintas_com_sinal": 11
+  "urls_distintas_com_sinal": 14
  },
- "total_urls_impactadas": 11,
+ "total_urls_impactadas": 14,
  "declaracao": null,
  "impactos": [
   {
@@ -34,7 +34,6 @@
     "facts.json::道の駅六合"
    ],
    "datasets_que_incluem": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -68,9 +67,62 @@
     "benchmark": [
      "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 六合?"
     ],
-    "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 六合?"
-    ]
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://harrypottershop.jp/?srsltid=AY6E960r4ZJU5k_1IPnSHoF8yQuEnx538RYe2UCpmpSl5UNagFrEBOWc",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-03",
+     "detalhe": "flip de veredito gravado pelo vigia (ハリー・ポッターショップキングズクロス): best_time: sim → nao_diz; access: sim → nao_diz"
+    }
+   ],
+   "fatos_da_pagina": [
+    "ハリー・ポッターショップキングズクロス — acesso: a fonte oficial não diz",
+    "ハリー・ポッターショップキングズクロス — estacionamento: a fonte oficial não diz",
+    "ハリー・ポッターショップキングズクロス — melhor época: a fonte oficial não diz",
+    "ハリー・ポッターショップキングズクロス — regras: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "facts.json::ハリー・ポッターショップキングズクロス"
+   ],
+   "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre estacionamento em ハリー・ポッターショップキングズクロス?"
+    ],
+    "amostra": []
    }
   },
   {
@@ -88,6 +140,62 @@
    ],
    "fichas_que_usam": [
     "facts.json::いこーよ"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-02",
+     "detalhe": "flip de veredito gravado pelo vigia (道の駅ららん藤岡): status: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "ららん藤岡 — cachorro (pet): a fonte oficial não diz",
+    "ららん藤岡 — dormir no carro (pernoite): a fonte oficial não diz",
+    "ららん藤岡 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "道の駅ららん藤岡 — dog run: a fonte oficial não diz",
+    "道の駅ららん藤岡 — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅ららん藤岡 — funcionamento: NÃO (ver citação)",
+    "道の駅ららん藤岡 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-gunma.json::ららん藤岡",
+    "facts.json::道の駅ららん藤岡"
    ],
    "datasets_que_incluem": [
     "dados/dataset-v1.jsonl"
@@ -142,6 +250,7 @@
     "facts.json::六合"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -171,7 +280,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "O que a fonte oficial registra sobre funcionamento em 六合?"
+    ],
     "amostra": []
    }
   },
@@ -246,6 +357,58 @@
     "facts.json::沼田市"
    ],
    "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-02",
+     "detalhe": "flip de veredito gravado pelo vigia (白沢高原温泉「望郷の湯」): status: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "白沢高原温泉「望郷の湯」 — cachorro no local: PODE (ver citação)",
+    "白沢高原温泉「望郷の湯」 — dormir no carro (pernoite): a fonte oficial não diz",
+    "白沢高原温泉「望郷の湯」 — funcionamento: NÃO (ver citação)",
+    "白沢高原温泉「望郷の湯」 — onsen no local: TEM onsen"
+   ],
+   "fichas_que_usam": [
+    "facts.json::白沢高原温泉「望郷の湯」"
+   ],
+   "datasets_que_incluem": [
     "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
@@ -278,30 +441,30 @@
    ],
    "avaliacoes_afetadas": {
     "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 沼田市?"
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
     ],
     "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 沼田市?"
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
     ]
    }
   },
   {
-   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html",
+   "url": "https://www.gotokyo.org/jp/spot/1854/index.html",
    "sinais": [
     {
      "origem": "vigia",
-     "em": "2026-12-02",
-     "detalhe": "flip de veredito gravado pelo vigia (白沢高原温泉「望郷の湯」): status: nao_diz → nao"
+     "em": "2026-12-03",
+     "detalhe": "flip de veredito gravado pelo vigia (ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター): preco: sim → nao_diz"
     }
    ],
    "fatos_da_pagina": [
-    "白沢高原温泉「望郷の湯」 — cachorro no local: PODE (ver citação)",
-    "白沢高原温泉「望郷の湯」 — dormir no carro (pernoite): a fonte oficial não diz",
-    "白沢高原温泉「望郷の湯」 — funcionamento: NÃO (ver citação)",
-    "白沢高原温泉「望郷の湯」 — onsen no local: TEM onsen"
+    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — duração: PODE (ver citação)",
+    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — horário: a fonte oficial não diz",
+    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — preço: a fonte oficial não diz",
+    "ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — reserva: PODE (ver citação)"
    ],
    "fichas_que_usam": [
-    "facts.json::白沢高原温泉「望郷の湯」"
+    "facts.json::ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター"
    ],
    "datasets_que_incluem": [
     "dados/benchmark-v1.jsonl",
@@ -335,7 +498,7 @@
    ],
    "avaliacoes_afetadas": {
     "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 白沢高原温泉「望郷の湯」?"
+     "Segundo a fonte oficial, qual é a regra sobre reserva em ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター?"
     ],
     "amostra": []
    }
@@ -417,7 +580,6 @@
     "facts.json::大胡ヴィレッジ"
    ],
    "datasets_que_incluem": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -452,9 +614,7 @@
      "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em ぐりーんふらわー牧場・大胡?",
      "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?"
     ],
-    "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 大胡ヴィレッジ?"
-    ]
+    "amostra": []
    }
   },
   {
@@ -580,7 +740,6 @@
     "facts.json::ソーラーエコ大胡ぐりーんふらわー牧場"
    ],
    "datasets_que_incluem": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -610,9 +769,7 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [
-     "O que a fonte oficial registra sobre fechamento em ソーラーエコ大胡ぐりーんふらわー牧場?"
-    ],
+    "benchmark": [],
     "amostra": []
    }
   }
