@@ -40,9 +40,13 @@ A AMOSTRA (regra publicada, nunca escolha a dedo):
     (fatos novos do dataset em dados/dataset-v1.jsonl e
     respostas novas/alteradas de facts.json), ordenado por
     sha256(semente|chave) com semente = a data da rodada
-    (pública e reproduzível), até completar o teto. Item já
-    revisado em rodada anterior sai da amostra — a amostra
-    ROTACIONA sobre a produção.
+    (pública e reproduzível), até completar o teto. Item com
+    conferência concluída em rodada anterior (concorda ou
+    duvida) sai da amostra — a amostra ROTACIONA sobre a
+    produção. Item SEM CONFERÊNCIA não conta como revisado
+    (v1.1, decisão do Jarbas de 2026-12-03): sem conferência
+    é adiamento, não revisão — ele volta ao pool da rodada
+    seguinte até ser conferido de fato.
   - A ficha (facts.json) é a fonte da verdade: fato do dataset
     cujo (url, campo) já está na amostra como ficha é pulado.
 
@@ -775,6 +779,20 @@ def rodar(raiz, agora=None, buscar=buscar_bytes, teto_itens=None):
     corte = rodadas[-1]["inicio"][:10] if rodadas else hoje
 
     producao = coletar_producao(raiz, corte)
+    # v1.1 — reconciliação do legado: a v1 marcava como
+    # revisado até quem saiu "sem_conferencia" (na estreia,
+    # 12 de 24). O histórico das rodadas guarda o desfecho de
+    # cada item (por rótulo): quem tem sem_conferencia como
+    # último resultado sai do mapa de revisados e volta ao
+    # pool desta rodada.
+    ultimo_resultado = {}
+    for rodada_antiga in rodadas:
+        for it in rodada_antiga.get("itens", []):
+            ultimo_resultado[it["rotulo"]] = it["resultado"]
+    for item in producao:
+        if ultimo_resultado.get(item["rotulo"]) == \
+                "sem_conferencia":
+            revisados.pop(item["chave"], None)
     amostra, n_candidatos = sortear(producao, revisados, teto, hoje)
     facts = _ler_json(raiz / "facts.json", [])
 
@@ -832,7 +850,12 @@ def rodar(raiz, agora=None, buscar=buscar_bytes, teto_itens=None):
             if duvida["id"] not in ids_existentes:
                 novas_duvidas.append(duvida)
                 ids_existentes.add(duvida["id"])
-        revisados[item["chave"]] = hoje
+        if resultado != "sem_conferencia":
+            revisados[item["chave"]] = hoje
+        # v1.1: "sem_conferencia" NÃO marca o item como
+        # revisado — só concorda e duvida rotacionam pra
+        # fora; o sem-conferência volta ao pool da rodada
+        # seguinte até ser conferido de fato
 
     n_concorda = sum(1 for r in resultados
                      if r["resultado"] == "concorda")
