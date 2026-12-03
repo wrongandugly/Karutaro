@@ -1,0 +1,51 @@
+name: Faxina — robô de limpeza e manutenção da frota
+
+# Família faxina/: o FAXINEIRO roda a ronda de manutenção da
+# frota (texto quebrado, órfãos, impacto com leitor, conferência
+# de contas, pilha velha e duplicatas). Determinístico, zero
+# olho/IA. REGRA DE OURO: nunca apaga nada — quarentena, fila e
+# relatório; grava SÓ dentro de faxina/.
+#
+# Agenda (escolha do Fabricio, 2026-12-03): a cada 2 dias.
+# O cron '0 0 */2 * *' roda às 09:00 JST nos dias ímpares do
+# mês (1, 3, 5, ..., 31) — efeito prático: ~15-16 rondas/mês,
+# intervalo de 1 a 2 dias, nunca mais que 2 (ver faxina/README).
+# O gatilho de push cobre só o CÓDIGO da família (faxina/**/*.py)
+# e este workflow: as saídas da ronda (faxina/*.json e
+# RELATORIO.md) não redisparam a corrida — sem laço.
+
+on:
+  schedule:
+    - cron: '0 0 */2 * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'faxina/**/*.py'
+      - '.github/workflows/faxina.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: faxina
+  cancel-in-progress: false
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família
+        run: python3 -m faxina.teste_faxina
+      - name: A ronda do faxineiro
+        run: python3 -m faxina.faxina
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "faxina-bot"
+          git config user.email "faxina@againdex"
+          git add faxina/RELATORIO.md faxina/fila-releitura.json faxina/quarentena.json faxina/registro.json
+          git diff --cached --quiet || git commit -m "faxina: relatório da ronda"
+          git push
