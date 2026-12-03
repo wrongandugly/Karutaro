@@ -1,0 +1,30 @@
+name: karutaro-piloto-texto
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'leitor/plano-piloto.json'
+      - '.github/workflows/piloto-texto.yml'
+permissions:
+  contents: write
+concurrency: karutaro-piloto-texto
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: A medição em sombra (o portão decide; sair 1 = parou no piloto)
+        continue-on-error: true
+        run: python3 -m leitor.piloto
+      - name: Grava o relatório da medição
+        if: always()
+        run: |
+          git config user.name "karutaro-leitor"
+          git config user.email "karutaro@wrongandugly.local"
+          git add leitor/relatorio-piloto.json
+          git diff --cached --quiet || git commit -m "leitor: relatorio do piloto da passada de texto"
+          git push
