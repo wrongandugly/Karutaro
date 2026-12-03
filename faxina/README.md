@@ -34,6 +34,15 @@ data. **Deleção é decisão humana**, fora do alcance deste robô.
 menos invasivo, declarado): `faxina/fila-releitura.json` é a lista
 publicada; quem enfileira os pedidos nas ondas é o Jarbas.
 
+**Registro de mantidos:** a ronda lê `dados/mantidos.json` — os
+lugares mantidos por decisão registrada do Fabricio (critério
+destino, 2026-12-03). Lugar mantido **não** entra em lista de
+candidatos a aposentadoria nem de órfãos de coleção: no relatório
+ele aparece como "mantido por decisão", não como achado de
+coleção. A decisão trava a candidatura, não o achado de
+qualidade — uma citação quebrada num lugar mantido continua
+indo pra quarentena e pra fila, como qualquer outra.
+
 ## A agenda — a cada 2 dias
 
 Escolha do Fabricio: ronda **a cada 2 dias** (não semanal).
