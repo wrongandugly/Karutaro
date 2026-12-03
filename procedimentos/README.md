@@ -161,6 +161,10 @@ E a **sonda nacional** (`sonda-nacional.json`): **47 perguntas**
 apontando para os fatos nacionais. **Exame não rodado** — pronta
 para a próxima rodada do avaliador, junto com a de Gyoda.
 
+Integração conferida na regeneração seguinte: o dataset passou
+de 3.548 para **3.601 fatos** (+53 = exatamente a onda nacional),
+com a categoria `procedimento` somando os 50 novos provados.
+
 ## Integração
 
 - `dados/empacotador.py`: `de_procedimentos` lê
