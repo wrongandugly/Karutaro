@@ -1,0 +1,123 @@
+# Vigia de código — ronda de saúde do código da frota
+
+Gerado em 2026-12-03 23:20 JST · commit `a7370d5d5c` · determinístico, zero LLM/olho.
+
+## Placar da frota
+
+- **Famílias: 14** — 🟢 11 verdes · 🟡 2 amarelas · 🔴 1 vermelhas
+- **Workflows YAML: 42/42 válidos** (yaml.safe_load em todos)
+- **Import-test: 91/91 módulos importam**
+- **Suítes: 34/35 verdes**
+- **Achados do padrão salva.py (texto sem encoding): 6**
+
+Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado de codificação ou a família não tem suíte · 🔴 import ou suíte falhou. O vigia **não conserta código alheio** — aponta o vermelho com a prova; conserto é trabalho despachado.
+
+## Por família
+
+### 🔴 analise
+
+- Import-test: 18/18 módulos
+- Suíte `analise/teste_motor.py`: ✅ (0.04s)
+- Suíte `analise/teste_reparos.py`: 🔴 (0.08s)
+  - prova: ok B22 metade do nucleo passa no portao | ok B22 regressao Yorozuya 湯 4.2 | ok B22 regressao Yorozuya tatuagem 3.5
+
+### 🟢 arrumador
+
+- Import-test: 2/2 módulos
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.17s)
+
+### 🟢 avaliacao
+
+- Import-test: 6/6 módulos
+- Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.05s)
+- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.06s)
+
+### 🟢 codigo
+
+- Import-test: 2/2 módulos
+- Suíte `codigo/teste_vigia.py`: ✅ (0.11s)
+
+### 🟢 dados
+
+- Import-test: 15/15 módulos
+- Suíte `dados/teste_dados.py`: ✅ (0.04s)
+- Suíte `dados/teste_genealogia.py`: ✅ (0.04s)
+- Suíte `dados/teste_grafo.py`: ✅ (0.05s)
+- Suíte `dados/teste_guarda_mencao.py`: ✅ (0.02s)
+- Suíte `dados/teste_memoria.py`: ✅ (0.11s)
+- Suíte `dados/teste_qualidade.py`: ✅ (0.03s)
+- Suíte `dados/teste_torre.py`: ✅ (0.05s)
+- Suíte `dados/teste_treino.py`: ✅ (0.05s)
+- Suíte `dados/teste_validade.py`: ✅ (0.04s)
+
+### 🟢 faxina
+
+- Import-test: 2/2 módulos
+- Suíte `faxina/teste_faxina.py`: ✅ (0.04s)
+
+### 🟡 jornal
+
+- Import-test: 2/2 módulos
+- Suíte `jornal/teste_jornal.py`: ✅ (0.59s)
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:234` — write_text() de texto sem encoding declarado
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:287` — write_text() de texto sem encoding declarado
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:185` — read_text() de texto sem encoding declarado
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:198` — read_text() de texto sem encoding declarado
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:202` — write_text() de texto sem encoding declarado
+- 🟡 padrão salva.py: `jornal/teste_jornal.py:207` — read_text() de texto sem encoding declarado
+
+### 🟢 leitor
+
+- Import-test: 7/7 módulos
+- Suíte `leitor/teste_leitor.py`: ✅ (0.05s)
+- Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.05s)
+
+### 🟡 mercari-probe
+
+- Import-test: 0/0 módulos
+- Suíte: ⚠️ família sem suíte de testes
+- Script de entrada (fora do portão de importação, por desenho): `mercari-probe/probe.py`
+
+### 🟢 papel
+
+- Import-test: 2/2 módulos
+- Suíte `papel/teste_papel.py`: ✅ (0.66s)
+
+### 🟢 procedimentos
+
+- Import-test: 5/5 módulos
+- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.45s)
+- Suíte `procedimentos/teste_sondas.py`: ✅ (0.22s)
+
+### 🟢 raiz
+
+- Import-test: 26/26 módulos
+- Suíte `test_armadilhas.py`: ✅ (3.83s)
+- Suíte `test_dificeis.py`: ✅ (0.11s)
+- Suíte `test_licoes.py`: ✅ (0.04s)
+- Suíte `test_montagem.py`: ✅ (0.03s)
+- Suíte `test_pacote_b.py`: ✅ (3.93s)
+- Suíte `test_vigia_reparos.py`: ✅ (2.58s)
+- Suíte `teste_coletores.py`: ✅ (0.11s)
+- Suíte `teste_leitura_texto.py`: ✅ (0.05s)
+- Suíte `teste_molde.py`: ✅ (22.26s)
+- Suíte `teste_parser.py`: ✅ (24.47s)
+- Suíte `teste_salva.py`: ✅ (0.15s)
+- Script de entrada (fora do portão de importação, por desenho): `intake.py`
+
+### 🟢 seguranca
+
+- Import-test: 1/1 módulos
+- Suíte `seguranca/teste_zelador.py`: ✅ (0.04s)
+
+### 🟢 visao
+
+- Import-test: 3/3 módulos
+- Suíte `visao/teste_visao.py`: ✅ (0.11s)
+
+---
+Método: os quatro portões do vigia — YAML com parser de verdade,
+import-test real (não só compilação), suítes de todas as famílias
+e o padrão dos incidentes nomeados (ver codigo/README.md).
+O vigia nunca apaga nada e só escreve codigo/RELATORIO.md e
+codigo/resultado.json.
