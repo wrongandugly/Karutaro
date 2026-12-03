@@ -55,11 +55,33 @@ jobs:
         run: |
           git config user.name "procedimentos-bot"
           git config user.email "procedimentos@againdex"
-          git add procedimentos/fatos-toquio.json procedimentos/estacionados-toquio.json procedimentos/resumo-toquio.json procedimentos/sonda-toquio.json procedimentos/fatos.json procedimentos/fontes-toquio.json procedimentos/licencas-toquio.md
+          ARQUIVOS="procedimentos/fatos-toquio.json procedimentos/estacionados-toquio.json procedimentos/resumo-toquio.json procedimentos/sonda-toquio.json procedimentos/fatos.json procedimentos/fontes-toquio.json procedimentos/licencas-toquio.md"
+          git add $ARQUIVOS
           git diff --cached --quiet || git commit -m "procedimentos: onda de Tóquio atualizada"
-          for tentativa in 1 2 3 4 5; do
-            if git push; then echo "push ok (tentativa $tentativa)"; break; fi
-            echo "push recusado — a main andou durante a corrida; rebase e nova tentativa"
-            git pull --rebase
+          if git push; then echo "push direto ok"; exit 0; fi
+          echo "a main andou durante a corrida — reaplicando as saídas sobre a árvore mais nova (sem rebase: fatos.json é reescrito por duas frentes e o rebase conflita)"
+          mkdir -p /tmp/saida-toquio
+          cp procedimentos/fatos-toquio.json procedimentos/estacionados-toquio.json procedimentos/resumo-toquio.json procedimentos/sonda-toquio.json procedimentos/fontes-toquio.json procedimentos/licencas-toquio.md /tmp/saida-toquio/
+          for tentativa in 1 2 3; do
+            git fetch origin
+            git checkout -f -B main origin/main
+            cp /tmp/saida-toquio/fatos-toquio.json /tmp/saida-toquio/estacionados-toquio.json /tmp/saida-toquio/resumo-toquio.json /tmp/saida-toquio/sonda-toquio.json /tmp/saida-toquio/fontes-toquio.json /tmp/saida-toquio/licencas-toquio.md procedimentos/
+            python3 -c '
+          import json, pathlib
+          base = pathlib.Path("procedimentos")
+          tok = json.loads((base / "fatos-toquio.json").read_text(encoding="utf-8"))
+          uni = json.loads((base / "fatos.json").read_text(encoding="utf-8"))
+          vistos, saida = set(), []
+          for r in uni + tok:
+              ch = json.dumps(r, ensure_ascii=False, sort_keys=True)
+              if ch not in vistos:
+                  vistos.add(ch)
+                  saida.append(r)
+          (base / "fatos.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+          '
+            git add $ARQUIVOS
+            git diff --cached --quiet || git commit -m "procedimentos: onda de Tóquio atualizada"
+            if git push; then echo "push ok após reaplicar (tentativa $tentativa)"; exit 0; fi
           done
-          git push
+          echo "push falhou em todas as tentativas"
+          exit 1
