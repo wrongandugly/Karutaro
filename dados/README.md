@@ -365,6 +365,13 @@ qualidade; este braço é a embalagem dessa qualidade como produto.
   domínio ou token no lugar do nome do lugar = quarentena contada
   e listada, jamais silenciosa — e o nome certo nunca é inventado;
   o lugar volta pela releitura da fonte.
+- Lugar aposentado não publica: lugar retirado por decisão
+  registrada (`dados/exclusoes.json`, com motivo e data — ex.:
+  lugar pessoal, 2026-12-03) fica fora do dataset e, por
+  consequência, do benchmark, da amostra e dos pares de treino;
+  as linhas são contadas por lugar em `metricas.json`
+  (`lugares_aposentados`). Aposentadoria é estado reversível por
+  decisão — a fonte nunca é apagada nem editada.
 - Licenciar para todos, exclusividade nunca (lição do caso
   Scale×Meta).
 
