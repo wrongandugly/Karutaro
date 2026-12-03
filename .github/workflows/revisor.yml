@@ -1,0 +1,75 @@
+name: Revisor — segundo leitor independente da frota
+
+# Família revisor/: o REVISOR relê, por caminho independente,
+# uma amostra rotativa da produção desde a última rodada
+# (correções do arrumador sempre — alto risco; fatos novos do
+# dataset e respostas de facts.json por sorteio publicado) e
+# registra DÚVIDAS com os dois lados. Determinístico nas
+# decisões; texto + olho de papel; TETO_OLHO = 0 nesta v1.
+# REGRAS DE OURO: nunca corrige fato nenhum, nunca altera
+# arquivo de outra família, nunca apaga — escreve SÓ em
+# revisor/ (RELATORIO.md, duvidas.json, registro.json). Quem
+# decide é o Jarbas; quem corrige é a família de origem.
+#
+# Encadeamento (o revisor fecha o ciclo de manutenção):
+#   1. workflow_run — dispara quando a corrida do Arrumador
+#      termina (faxina 09:00 JST -> arrumador na sequência ->
+#      revisor depois do arrumador, a cada 2 dias);
+#   2. agenda de segurança — cron '0 6 */2 * *' = 15:00 JST
+#      dos dias ímpares: se o sinal falhar, o revisor roda no
+#      mesmo dia sobre a produção como estiver (a rodada é
+#      idempotente pela rotação: item revisado não volta à
+#      amostra).
+# O gatilho de push cobre só o CÓDIGO da família e este
+# workflow: as saídas da rodada não redisparam — sem laço.
+
+on:
+  workflow_run:
+    workflows:
+      - "Arrumador — executa os consertos da fila da faxina"
+    types:
+      - completed
+  schedule:
+    - cron: '0 6 */2 * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'revisor/**/*.py'
+      - '.github/workflows/revisor.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revisor
+  cancel-in-progress: false
+
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família
+        run: python3 -m revisor.teste_revisor
+      - name: A rodada do revisor
+        run: python3 -m revisor.revisor
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "revisor-bot"
+          git config user.email "revisor@againdex"
+          git add revisor/RELATORIO.md revisor/duvidas.json revisor/registro.json
+          if git diff --cached --quiet; then
+            echo "nada a gravar"
+            exit 0
+          fi
+          git commit -m "revisor: relatório da rodada"
+          for tentativa in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
