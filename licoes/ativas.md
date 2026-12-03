@@ -12,3 +12,5 @@
 > desta pasta.
 
 ## Lições promovidas
+
+- [L-df8c56] Sempre verifique links internos de 'guia', 'instalações' ou 'acesso' se a página principal mencionar a existência de um serviço mas omitir os detalhes operacionais. (prova: https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html)

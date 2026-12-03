@@ -83,8 +83,8 @@
    "quote": "Kuni (103) — preco do onsen esta na pagina da estacao (QA 2026-11-29: o recorte perdia a tabela)",
    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
   },
-  "status": "provisoria",
-  "passes": 2,
+  "status": "promovida",
+  "passes": 3,
   "historico": [
    {
     "at": "2026-12-01T23:01:55+09:00",
@@ -117,6 +117,14 @@
     "base": 4,
     "alvo_ok": true,
     "passe": false
+   },
+   {
+    "at": "2026-12-03T15:53:17+09:00",
+    "passed": 4,
+    "total": 5,
+    "base": 3,
+    "alvo_ok": true,
+    "passe": true
    }
   ],
   "dedo": "df8c56f948f2",
@@ -126,7 +134,8 @@
    "criterio": "banho",
    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
   },
-  "nota_reparo": "2026-12-01: a entrada de historico das 22:50 era do teste da licao do Shibu (colisao de id L001 entre corridas gemeas) e foi devolvida pra licao dela."
+  "nota_reparo": "2026-12-01: a entrada de historico das 22:50 era do teste da licao do Shibu (colisao de id L001 entre corridas gemeas) e foi devolvida pra licao dela.",
+  "promovida_em": "2026-12-03T15:53:17+09:00"
  },
  {
   "id": "L002",
@@ -4600,6 +4609,144 @@
    "caso": "QUERO 272",
    "criterio": "car_sleep",
    "url": "https://akita-fun.jp/spots/601"
+  }
+ },
+ {
+  "id": "L-9f2143",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página menciona “キャンプ泊はできません。” ao responder ao critério car_sleep.",
+  "did": "A leitura interpretou a menção genérica de camping como resposta ao pedido de dormir no carro.",
+  "result": "Concluiu “nao_diz” apesar de a frase não tratar de pernoite em carro.",
+  "lesson": "Verifique se a citação aborda explicitamente o tipo de pernoite solicitado (ex.: carro), não apenas camping genérico.",
+  "evidence": {
+   "quote": "キャンプ泊はできません。",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/akita/2366"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9f2143c2cd7a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 272",
+   "criterio": "car_sleep",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/akita/2366"
+  }
+ },
+ {
+  "id": "L-a2bf6f",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página descreve o RVパークsmart como espaço de pernoite sem motorista, incluindo reserva online e energia elétrica.",
+  "did": "A leitura considerou que a descrição implica permissão para car_sleep.",
+  "result": "Registrou “sim” embora a fonte oficial indique “nao_diz”.",
+  "lesson": "Exija declaração explícita de permissão para pernoite em carro; descrições de instalações não bastam.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "http://www.motegiplaza.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a2bf6ff4c362",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 273",
+   "criterio": "car_sleep",
+   "url": "http://www.motegiplaza.com/"
+  }
+ },
+ {
+  "id": "L-a965f3",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página https://www.motegiplaza.com/ contém a mesma descrição do RVパークsmart.",
+  "did": "A leitura interpretou a descrição como confirmação de car_sleep.",
+  "result": "Registrou “sim” embora a fonte oficial indique “nao_diz”.",
+  "lesson": "Exija declaração explícita de permissão para pernoite em carro; descrições de instalações não bastam.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://www.motegiplaza.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a965f3f0602a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 273",
+   "criterio": "car_sleep",
+   "url": "https://www.motegiplaza.com/"
+  }
+ },
+ {
+  "id": "L-631e2f",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página https://www.michi-no-eki.jp/stations/views/19054 apresenta a mesma descrição do RVパークsmart.",
+  "did": "A leitura considerou a descrição como prova de car_sleep.",
+  "result": "Registrou “sim” embora a fonte oficial indique “nao_diz”.",
+  "lesson": "Exija declaração explícita de permissão para pernoite em carro; descrições de instalações não bastam.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19054"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "631e2fa44a16",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 273",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/19054"
+  }
+ },
+ {
+  "id": "L-acf948",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página https://www.dan-b.com/michi_shirasawa/page1_1.html indica “24時間利用可能なお手洗い”.",
+  "did": "A leitura interpretou a disponibilidade de banheiro como indicação de status geral do local.",
+  "result": "Alterou o veredito para “nao_diz” ao considerar o banheiro como prova de funcionamento total.",
+  "lesson": "Confirme que a informação de status refere‑se ao estabelecimento inteiro, não apenas a um serviço isolado como banheiro.",
+  "evidence": {
+   "quote": "24時間利用可能なお手洗い",
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "acf9485cda3f",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "白沢高原温泉「望郷の湯」",
+   "criterio": "status",
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html"
+  }
+ },
+ {
+  "id": "L-a37cfe",
+  "created_run": "47053412175",
+  "created_at": "2026-12-03T15:52:53+09:00",
+  "situation": "A página https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1 lista horários de funcionamento (“営業時間”).",
+  "did": "A leitura tratou os horários de funcionamento como indicação de status geral do local.",
+  "result": "Alterou o veredito para “nao_diz” ao assumir que horários equivalem a status completo.",
+  "lesson": "Confirme que a informação de status refere‑se ao estabelecimento inteiro, não apenas a horários de funcionamento de setores específicos.",
+  "evidence": {
+   "quote": "営業時間\n9:00 - 18:00（農産物直売所） 9:30 - 17:00 （藤岡市観光案内所）",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a37cfe243e3a",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅ららん藤岡",
+   "criterio": "status",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1"
   }
  }
 ]
