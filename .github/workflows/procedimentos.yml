@@ -42,10 +42,42 @@ jobs:
         run: python3 -m procedimentos.coleta
       - name: Varredura de licenças e termos das fontes
         run: python3 -m procedimentos.licencas
+      # A gravação segue a mesma estratégia da onda de Tóquio:
+      # se a main andar durante a corrida, nada de rebase — as
+      # saídas são reaplicadas sobre a árvore mais nova e a
+      # união de fatos.json (arquivo escrito pelas duas frentes)
+      # é refeita antes de gravar.
       - name: Grava os resultados se mudaram
         run: |
           git config user.name "procedimentos-bot"
           git config user.email "procedimentos@againdex"
-          git add procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json procedimentos/fontes.json procedimentos/licencas.md
+          ARQUIVOS="procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json procedimentos/fontes.json procedimentos/licencas.md"
+          git add $ARQUIVOS
           git diff --cached --quiet || git commit -m "procedimentos: coleta + varredura de licenças atualizadas"
-          git push
+          if git push; then echo "push direto ok"; exit 0; fi
+          echo "a main andou durante a corrida — reaplicando as saídas sobre a árvore mais nova (sem rebase: fatos.json é reescrito por duas frentes e o rebase conflita)"
+          mkdir -p /tmp/saida-procedimentos
+          cp procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json procedimentos/fontes.json procedimentos/licencas.md /tmp/saida-procedimentos/
+          for tentativa in 1 2 3; do
+            git fetch origin
+            git checkout -f -B main origin/main
+            cp /tmp/saida-procedimentos/estacionados.json /tmp/saida-procedimentos/fatos-nacionais.json /tmp/saida-procedimentos/estacionados-nacionais.json /tmp/saida-procedimentos/fontes.json /tmp/saida-procedimentos/licencas.md procedimentos/
+            python3 -c '
+          import json, pathlib
+          base = pathlib.Path("procedimentos")
+          propria = json.loads((pathlib.Path("/tmp/saida-procedimentos") / "fatos.json").read_text(encoding="utf-8"))
+          uni = json.loads((base / "fatos.json").read_text(encoding="utf-8"))
+          vistos, saida = set(), []
+          for r in uni + propria:
+              ch = json.dumps(r, ensure_ascii=False, sort_keys=True)
+              if ch not in vistos:
+                  vistos.add(ch)
+                  saida.append(r)
+          (base / "fatos.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+          '
+            git add $ARQUIVOS
+            git diff --cached --quiet || git commit -m "procedimentos: coleta + varredura de licenças atualizadas"
+            if git push; then echo "push ok após reaplicar (tentativa $tentativa)"; exit 0; fi
+          done
+          echo "push falhou em todas as tentativas"
+          exit 1
