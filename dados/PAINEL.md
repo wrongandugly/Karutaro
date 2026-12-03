@@ -1,22 +1,22 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-03T22:19:40+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-03T22:25:16+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-03)_
-- **Fatos verificados no dataset:** 3982 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: linhas_no_arquivo_dataset = 3982; confere_com_metricas = sim
-- **Fatos com citação verbatim (%):** 49.1 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: com_citacao_verbatim = 1957; total_fatos = 3982
+- **Fatos verificados no dataset:** 3974 _(fonte: dados/metricas.json, data: 2026-12-03)_
+  - conta: linhas_no_arquivo_dataset = 3974; confere_com_metricas = sim
+- **Fatos com citação verbatim (%):** 49.2 _(fonte: dados/metricas.json, data: 2026-12-03)_
+  - conta: com_citacao_verbatim = 1954; total_fatos = 3974
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 94.1; nao_diz: 0.0; procedimento: 100.0 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: politica_local = total: 122; com_citacao: 122; fato_estacao = total: 1345; com_citacao: 1345; preco_datado = total: 440; com_citacao: 414; nao_diz = total: 1999; com_citacao: 0; procedimento = total: 76; com_citacao: 76
+  - conta: politica_local = total: 121; com_citacao: 121; fato_estacao = total: 1343; com_citacao: 1343; preco_datado = total: 440; com_citacao: 414; nao_diz = total: 1994; com_citacao: 0; procedimento = total: 76; com_citacao: 76
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
 - **Participação do NÃO DIZ (%):** 50.2 _(fonte: dados/metricas.json, data: 2026-12-03)_
-  - conta: fatos_nao_diz = 1999; total_fatos = 3982
+  - conta: fatos_nao_diz = 1994; total_fatos = 3974
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 158 _(fonte: dados/metricas.json, data: 2026-12-03)_
   - conta: nomes_distintos = 22; gerador_linhas_ignoradas = 0
@@ -24,8 +24,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 - **Vereditos excluídos por falta de citação:** 2 _(fonte: dados/metricas.json, data: 2026-12-03)_
   - conta: duplicadas_removidas = 20
   - nota: Veredito sem citação verbatim guardada é excluído do dataset e contado — nunca maquiado.
-- **Perguntas do benchmark Japan Ground Truth:** 262 _(fonte: dados/benchmark-resumo.json, data: 2026-12-03)_
-  - conta: alvo_total = 300; falta_total = 38; por_categoria = politica_local: geradas: 82; alvo: 120; falta: 38; preco_datado: geradas: 80; alvo: 80; falta: 0; fato_estacao: geradas: 60; alvo: 60; falta: 0; nao_diz: geradas: 40; alvo: 40; falta: 0
+- **Perguntas do benchmark Japan Ground Truth:** 261 _(fonte: dados/benchmark-resumo.json, data: 2026-12-03)_
+  - conta: alvo_total = 300; falta_total = 39; por_categoria = politica_local: geradas: 81; alvo: 120; falta: 39; preco_datado: geradas: 80; alvo: 80; falta: 0; fato_estacao: geradas: 60; alvo: 60; falta: 0; nao_diz: geradas: 40; alvo: 40; falta: 0
   - nota: A falta é declarada, nunca preenchida com pergunta inventada: categoria que o banco não enche fica faltando no resumo.
 - **Perguntas na amostra grátis:** 50 _(fonte: dados/amostra-50.jsonl, data: 2026-12-03)_
 - **Fato verificado mais recente:** 2026-12-03 _(fonte: dados/dataset-v1.jsonl, data: 2026-12-03)_
@@ -60,7 +60,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Memória histórica
 
 - **Retratos datados da memória:** 11 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
-  - conta: corridas_sem_mudanca = 9; fatos_no_ultimo_retrato = 3675
+  - conta: corridas_sem_mudanca = 10; fatos_no_ultimo_retrato = 3675
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-03)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -134,10 +134,10 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 | categoria | fatos | com citação | % |
 |---|---|---|---|
-| politica_local | 122 | 122 | 100.0 |
-| fato_estacao | 1345 | 1345 | 100.0 |
+| politica_local | 121 | 121 | 100.0 |
+| fato_estacao | 1343 | 1343 | 100.0 |
 | preco_datado | 440 | 414 | 94.1 |
-| nao_diz | 1999 | 0 | 0.0 |
+| nao_diz | 1994 | 0 | 0.0 |
 | procedimento | 76 | 76 | 100.0 |
 
-Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (49.1%) pra baixo sem ser defeito.
+Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (49.2%) pra baixo sem ser defeito.

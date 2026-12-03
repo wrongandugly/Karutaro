@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-03T22:19:40+09:00",
+ "gerado_em": "2026-12-03T22:25:16+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,23 +13,23 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 3982,
+   "valor": 3974,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "linhas_no_arquivo_dataset": 3982,
+    "linhas_no_arquivo_dataset": 3974,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-03"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
-   "valor": 49.1,
+   "valor": 49.2,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "com_citacao_verbatim": 1957,
-    "total_fatos": 3982
+    "com_citacao_verbatim": 1954,
+    "total_fatos": 3974
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-03"
@@ -47,19 +47,19 @@
    "data": "2026-12-03",
    "base": {
     "politica_local": {
-     "total": 122,
-     "com_citacao": 122
+     "total": 121,
+     "com_citacao": 121
     },
     "fato_estacao": {
-     "total": 1345,
-     "com_citacao": 1345
+     "total": 1343,
+     "com_citacao": 1343
     },
     "preco_datado": {
      "total": 440,
      "com_citacao": 414
     },
     "nao_diz": {
-     "total": 1999,
+     "total": 1994,
      "com_citacao": 0
     },
     "procedimento": {
@@ -76,8 +76,8 @@
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-03",
    "base": {
-    "fatos_nao_diz": 1999,
-    "total_fatos": 3982
+    "fatos_nao_diz": 1994,
+    "total_fatos": 3974
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-03"
@@ -107,18 +107,18 @@
   },
   "benchmark_perguntas": {
    "rotulo": "Perguntas do benchmark Japan Ground Truth",
-   "valor": 262,
+   "valor": 261,
    "fonte_arquivo": "dados/benchmark-resumo.json",
    "data": "2026-12-03",
    "gerado_em": "2026-12-03",
    "base": {
     "alvo_total": 300,
-    "falta_total": 38,
+    "falta_total": 39,
     "por_categoria": {
      "politica_local": {
-      "geradas": 82,
+      "geradas": 81,
       "alvo": 120,
-      "falta": 38
+      "falta": 39
      },
      "preco_datado": {
       "geradas": 80,
@@ -391,7 +391,7 @@
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-03",
    "base": {
-    "corridas_sem_mudanca": 9,
+    "corridas_sem_mudanca": 10,
     "fatos_no_ultimo_retrato": 3675
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
