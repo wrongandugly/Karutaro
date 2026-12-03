@@ -240,12 +240,69 @@ def teste_corrida_falsa():
              str(minfo["placar"]))
 
 
+def teste_retomada():
+    print("retomada (parcial → completa → nada a fazer)")
+    import provedores
+
+    def cfg300():
+        return {"candidatos": {"groq": ["modelo-falso"]},
+                "caps": {"groq": 300}, "pausas": {"groq": 0.0}}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        # corrida 1: a torneira fecha na 11ª chamada
+        cont = {"n": 0}
+
+        def fecha_no_meio(prov, modelo, prompt):
+            cont["n"] += 1
+            if cont["n"] > 10:
+                raise provedores.Limite("429 de mentira")
+            return ("VEREDITO: NAO_DIZ\nVALOR: -", modelo)
+
+        rel1, _ = ap.executar(saida_dir=tmp,
+                              transporte=fecha_no_meio,
+                              cfg=cfg300(), filtro={"groq"})
+        m1 = rel1["modelos"]["groq/modelo-falso"]
+        verifica("corrida 1 parcial com 10 válidas",
+                 m1["estado"] == "parcial"
+                 and m1["placar"]["geral"]["total"] == 10,
+                 str(m1["placar"]["geral"]))
+        # corrida 2: herda as 10 e completa as 57 restantes
+        def cheio(prov, modelo, prompt):
+            return ("VEREDITO: NAO_DIZ\nVALOR: -", modelo)
+
+        rel2, _ = ap.executar(saida_dir=tmp, transporte=cheio,
+                              cfg=cfg300(), filtro={"groq"})
+        m2 = rel2["modelos"]["groq/modelo-falso"]
+        verifica("corrida 2 completa com 67",
+                 m2["estado"] == "completa"
+                 and m2["placar"]["geral"]["total"] == 67,
+                 str(m2["placar"]["geral"]))
+        verifica("corrida 2 chamou só as 57 que faltavam",
+                 m2["chamadas"] == 57, str(m2["chamadas"]))
+        verifica("retomada registrada (10 herdadas)",
+                 rel2["retomada"].get("groq/modelo-falso") == 10,
+                 str(rel2["retomada"]))
+        origens = {r["origem"] for r in rel2["respostas"]}
+        verifica("herdadas guardam a origem (corrida 1)",
+                 rel1["run_id"] in origens
+                 and rel2["run_id"] in origens, str(origens))
+        # corrida 3: nada a fazer — nem arquivo novo
+        antes = sorted(Path(tmp).glob("sondas-*.json"))
+        rel3, cam3 = ap.executar(saida_dir=tmp, transporte=cheio,
+                                 cfg=cfg300(), filtro={"groq"})
+        depois = sorted(Path(tmp).glob("sondas-*.json"))
+        verifica("corrida 3 não roda nem grava",
+                 rel3 is None and cam3 is None
+                 and antes == depois)
+
+
 def main():
     teste_prompt_sem_gabarito()
     teste_chaves()
     teste_corretor()
     teste_rodizio()
     teste_corrida_falsa()
+    teste_retomada()
     if FALHAS:
         print(f"\n{len(FALHAS)} FALHA(S): {FALHAS}")
         return 1
