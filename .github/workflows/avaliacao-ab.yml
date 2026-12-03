@@ -24,6 +24,11 @@ jobs:
           python3 avaliacao/ab/teste_ab.py
       - name: A corrida A/B (Places x Againdex)
         env:
+          # Groq fora da ordem em 2026-12-03: estourou o limite
+          # de tokens/minuto na 1ª corrida (cota do dia gasta
+          # pelas caças). Melhor disponibilidade do dia = Gemini.
+          AB_PROVEDORES: "gemini,openrouter,cloudflare"
+          AVALIACAO_PAUSA_GEMINI: "5"
           PYTHONDONTWRITEBYTECODE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
