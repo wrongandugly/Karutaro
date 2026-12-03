@@ -88,6 +88,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from dados.empacotador import _carrega_exclusoes
 from dados.gerador import _RE_PRECO, _partes
 from dados.validade import classificar, janela_de
 
@@ -370,12 +371,30 @@ _LEGIVEL = {"sim": "PODE", "nao": "NÃO PODE",
             "nao_diz": "a fonte oficial não dizia"}
 
 
-def gerar_contraste_viradas(eventos, lugares_bench):
+def _alvo_aposentado(alvo, excl_apos):
+    """True se o alvo é um lugar aposentado por decisão registrada
+    (dados/exclusoes.json): nome exato ou padrão contido no nome.
+    A aposentadoria vale também pro passado: evento de virada de
+    lugar aposentado não cunha par (o holdout não basta — quando o
+    lugar sai do benchmark, o escudo do holdout cai)."""
+    baixo = (alvo or "").lower()
+    for e in excl_apos:
+        if alvo == e["lugar"]:
+            return True
+        for p in e.get("padroes", []):
+            if p and p.lower() in baixo:
+                return True
+    return False
+
+
+def gerar_contraste_viradas(eventos, lugares_bench, excl_apos=None):
     """Um evento de virada rende dois pares: a resposta certa
     ANTES da atualização e a certa DEPOIS (esta com a citação
-    que o evento carrega). Alvo no benchmark = holdout."""
+    que o evento carrega). Alvo no benchmark = holdout; alvo
+    aposentado (dados/exclusoes.json) = fora, contado à parte."""
     pares, excl = [], {"virada_holdout": 0,
-                       "virada_sem_citacao_depois": 0}
+                       "virada_sem_citacao_depois": 0,
+                       "virada_aposentado": 0}
     vistos = set()
     for ev in sorted(eventos, key=lambda e: (e.get("data", ""),
                                              e.get("alvo", ""),
@@ -387,6 +406,9 @@ def gerar_contraste_viradas(eventos, lugares_bench):
             continue
         vistos.add(chave)
         alvo, criterio, data = chave
+        if excl_apos and _alvo_aposentado(alvo, excl_apos):
+            excl["virada_aposentado"] += 1
+            continue
         if alvo in lugares_bench:
             excl["virada_holdout"] += 1
             continue
@@ -570,8 +592,8 @@ def montar(raiz, referencia):
 
     pares, excl = gerar_pares_comportamento(linhas, lugares_bench,
                                             referencia)
-    viradas, excl_v = gerar_contraste_viradas(eventos,
-                                              lugares_bench)
+    viradas, excl_v = gerar_contraste_viradas(
+        eventos, lugares_bench, _carrega_exclusoes(raiz))
     series, info_s = gerar_contraste_series(raiz)
     contraste = viradas + series
     amostra = _espalhadas(pares + contraste, AMOSTRA_ALVO)
