@@ -44,7 +44,7 @@ CAMPOS_PERGUNTA = ("pergunta", "resposta_referencia", "citacao",
                    "fonte", "url", "data_verificacao", "categoria",
                    "dificuldade")
 CATEGORIAS = ("politica_local", "fato_estacao", "preco_datado",
-              "nao_diz")
+              "nao_diz", "procedimento")
 DIFICULDADES = ("baixa", "media", "alta")
 
 
@@ -86,7 +86,8 @@ def validar_dataset(linhas):
             erros.append(f"dataset linha {i}: fonte vazia")
         if not str(l.get("data_verificacao", "")).strip():
             erros.append(f"dataset linha {i}: sem data_verificacao")
-        if (l.get("categoria") in ("politica_local", "fato_estacao")
+        if (l.get("categoria") in ("politica_local", "fato_estacao",
+                                   "procedimento")
                 and not str(l.get("citacao", "")).strip()):
             erros.append(f"dataset linha {i}: {l.get('categoria')} "
                          "sem citação verbatim")
