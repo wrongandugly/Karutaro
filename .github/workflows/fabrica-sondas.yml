@@ -1,0 +1,74 @@
+name: Fábrica de sondas — perguntas por molde a cada onda
+
+# Família procedimentos, passo FÁBRICA DE SONDAS: quando
+# uma onda grava fatos novos, a fábrica gera as perguntas
+# da sonda pelos moldes codificados (diretas por rotação,
+# pares, armadilhas com portões de premissa) e grava SÓ as
+# assinaturas que ainda não existem — nunca duplica.
+# Autochecagem com o corretor da casa antes de gravar:
+# gabarito tem que acertar e toda errada desenhada tem que
+# reprovar. Determinística, zero LLM/olho.
+# REGRAS DE OURO: a sonda é a prova — pergunta nova muda a
+# versão da prova (é o desenho, não acidente); descarte
+# sempre com motivo na leva (levas-fabrica.json).
+#
+# Encadeamento:
+#   1. workflow_run — dispara quando a rodada de
+#      procedimentos termina (as ondas gravam os fatos
+#      dentro daquela rodada; a fábrica lê o estado já
+#      gravado na main);
+#   2. workflow_dispatch — o Jarbas dispara à mão quando
+#      precisar.
+# NÃO mexe no passo de gravação do procedimentos.yml: a
+# fábrica tem workflow próprio justamente pra não brigar
+# com a estratégia anti-corrida da família.
+# Sem texto integral de fonte registrado, a armadilha da
+# categoria ausente nasce fechada (motivo na leva) — é o
+# portão de premissa, não defeito.
+
+on:
+  workflow_run:
+    workflows:
+      - "Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)"
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica-sondas
+  cancel-in-progress: false
+
+jobs:
+  fabrica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família procedimentos
+        run: |
+          python3 -m procedimentos.teste_procedimentos
+          python3 -m procedimentos.teste_fabrica
+      - name: A fábrica em modo armado
+        run: python3 -m procedimentos.fabrica_sondas --armada
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica@againdex"
+          git add procedimentos/sonda-gyoda.json procedimentos/levas-fabrica.json
+          if git diff --cached --quiet; then
+            echo "nada a gravar"
+            exit 0
+          fi
+          git commit -m "procedimentos: leva da fábrica de sondas"
+          for tentativa in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
