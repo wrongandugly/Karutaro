@@ -6719,14 +6719,14 @@
  },
  {
   "id": "L-213132",
-  "created_run": "47274993297",
-  "created_at": "2026-12-04T14:35:44+09:00",
-  "situation": "Consulta sobre carro‑sleep no site indicado, a leitura reutilizou o mesmo texto genérico de RVパークsmart",
-  "did": "Aplicou trecho genérico como se fosse informação do local consultado",
-  "result": "Respondeu \"sim\" contradizendo a resposta oficial \"nao_diz\"",
-  "lesson": "Verifique a origem geográfica da citação antes de aceitá‑la como válida",
+  "created_run": "47270127951",
+  "created_at": "2026-12-04T14:53:01+09:00",
+  "situation": "Leitura de página de turismo/compras (michinoeki.html) para critério car_sleep.",
+  "did": "Confundiu a existência de um serviço de 'RV Park' (estacionamento pago para veículos recreativos) com a permissão para 'car_sleep' (dormir no carro).",
+  "result": "Respondeu 'sim' quando a página apenas descreve uma infraestrutura de estacionamento, sem mencionar explicitamente a permissão para dormir.",
+  "lesson": "Distinga 'estacionamento para RVs' de 'permissão para dormir'. A presença de infraestrutura (elétrica, espaço) não é prova de permissão para pernoite; procure termos explícitos como '車中泊' (car sleep) ou '宿泊' (accommodation) autorizados.",
   "evidence": {
-   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。 RVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。 利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
    "url": "https://www.uenomura.jp/tourism/buy/michinoeki.html"
   },
   "status": "provisoria",
@@ -6742,12 +6742,12 @@
  },
  {
   "id": "L-ada705",
-  "created_run": "47274993297",
-  "created_at": "2026-12-04T14:35:44+09:00",
-  "situation": "Consulta sobre dog no mesmo site, a leitura trouxe descrição de um dog run genérico",
-  "did": "Usou trecho sobre \"ドッグラン 元ゴルフ練習場のドッグラン\" como se fosse informação do local consultado",
-  "result": "Respondeu \"sim\" embora a evidência oficial fosse \"nao_diz\"",
-  "lesson": "Só cite instalações de animais se a fonte explicitamente as relacionar ao local da pergunta",
+  "created_run": "47270127951",
+  "created_at": "2026-12-04T14:53:01+09:00",
+  "situation": "Leitura de página de turismo/compras (michinoeki.html) para critério dog.",
+  "did": "Interpretou a existência de um 'Dog Run' (parque para cães) como prova de que o local aceita cães em todas as áreas ou é 'dog-friendly' no sentido geral de permissão de entrada.",
+  "result": "Respondeu 'sim' para o critério genérico 'dog', mas a prova cita apenas uma área específica (ex-formação de golfe) a 400m do estacionamento, o que não garante a permissão em todo o complexo.",
+  "lesson": "Para critérios de animais, verifique se a menção é à permissão geral de entrada ou apenas à existência de uma área específica (como dog run). Se a prova cita apenas uma área delimitada, a resposta para a permissão geral deve ser 'NÃO DIZ' a menos que haja menção explícita de que cães são bem-vindos em todo o local.",
   "evidence": {
    "quote": "ドッグラン 元ゴルフ練習場のドッグラン 山間で自然に囲まれている ドックランは駐車場から400mほど",
    "url": "https://www.uenomura.jp/tourism/buy/michinoeki.html"
@@ -6834,12 +6834,12 @@
  },
  {
   "id": "L-30f0b2",
-  "created_run": "47274993297",
-  "created_at": "2026-12-04T14:35:44+09:00",
-  "situation": "Consulta sobre se o local está fechado, a leitura citou horário de funcionamento em vez de status de fechamento",
-  "did": "Interpretou horário de abertura/fechamento como indicação de que o local está fechado",
-  "result": "Gerou resposta \"nao\" sem evidência clara, divergindo da resposta oficial \"nao_diz\"",
-  "lesson": "Use apenas declarações explícitas de fechamento; não infera status a partir de horários de operação",
+  "created_run": "47270127951",
+  "created_at": "2026-12-04T14:53:01+09:00",
+  "situation": "Leitura de página de informações locais (dan-b.com) para critério closed.",
+  "did": "Confundiu a presença de horários de funcionamento e dias de fechamento específicos (ex: quinta-feira para o restaurante) com a informação de que o local está atualmente fechado ou inativo.",
+  "result": "Respondeu 'não' (interpretando possivelmente como 'não está fechado' ou 'não há informação de fechamento total'), mas a prova lista horários regulares, o que indica que o local opera normalmente, não que está fechado.",
+  "lesson": "Para o critério 'closed', a presença de horários de funcionamento regulares (ex: 9:00-18:30) é prova de que o local está ABERTO (ou opera), não fechado. Responda 'NÃO DIZ' apenas se não houver nenhuma informação de horário ou status operacional. A existência de dias de fechamento semanal não significa que o local está 'closed' de forma permanente ou atual.",
   "evidence": {
    "quote": "営業時間 \n 売店：9:00～18:30  食堂：11:00～15:00\n休業日 \n 売店：年末年始  食堂：毎週木曜日",
    "url": "https://www.dan-b.com/michi_ueno/page1_1.html"
