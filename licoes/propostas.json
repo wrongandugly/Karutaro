@@ -7245,5 +7245,166 @@
    "criterio": "onsen",
    "url": "https://www.michinoeki-nanbu.com"
   }
+ },
+ {
+  "id": "L-58bd82",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "a menção genérica \"温泉施設\" foi interpretada como confirmação de onsen na estação",
+  "did": "a leitura considerou a simples presença da palavra como prova de onsen disponível",
+  "result": "veredito mudou de \"nao\" para \"sim\" erroneamente",
+  "lesson": "verifique se o texto indica acesso público ao onsen e inclui informação de taxa ou horário; caso contrário classifique como \"nao_diz\"",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18788"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "58bd82a24c21",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 121",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18788"
+  }
+ },
+ {
+  "id": "L-e96ad5",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "texto contém apenas \"温泉施設\" sem detalhes de acesso ao público",
+  "did": "a leitura tratou a menção como prova de onsen na estação",
+  "result": "veredito alterado de \"nao\" para \"sim\" indevidamente",
+  "lesson": "exija evidência de uso público (horário, taxa, instruções) antes de marcar como \"sim\"; se faltar, use \"nao_diz\"",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18808"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e96ad5024b47",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 123",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18808"
+  }
+ },
+ {
+  "id": "L-0fef1a",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "não há citação que comprove a ausência de onsen",
+  "did": "a leitura assumiu \"nao\" sem fonte explícita",
+  "result": "veredito rebaixado para \"nao_diz\"",
+  "lesson": "aceite \"nao\" somente quando houver citação explícita negando a presença; caso contrário registre \"nao_diz\"",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅　上ノ国もんじゅ\", \"criterio\": \"onsen\", \"pergunta\": \"駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://www.gutabi.jp/spot/detail/217"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0fef1a195296",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 124",
+   "criterio": "onsen",
+   "url": "https://www.gutabi.jp/spot/detail/217"
+  }
+ },
+ {
+  "id": "L-0de2a1",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "texto indica que pernoite é proibido no estacionamento da estação",
+  "did": "a leitura ignorou a negação e marcou como permitido",
+  "result": "veredito corrigido de \"sim\" para \"nao\"",
+  "lesson": "procure termos de negação como \"ご遠慮いただいております\" e interprete como proibição explícita",
+  "evidence": {
+   "quote": "当道の駅は休憩施設である為、駐車場など公共空間で宿泊目的のご利用はご遠慮いただいております。",
+   "url": "https://sobetsu-kanko.com/spot/michinoeki"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0de2a188143e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 125",
+   "criterio": "shachuhaku",
+   "url": "https://sobetsu-kanko.com/spot/michinoeki"
+  }
+ },
+ {
+  "id": "L-a0bb02",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "citação menciona onsen em estabelecimento adjacente, não na estação",
+  "did": "a leitura considerou a presença de onsen na própria estação",
+  "result": "veredito rebaixado para \"nao_diz\"",
+  "lesson": "confirme se a referência ao onsen se aplica ao ponto de interesse; se for apenas local adjacente, não conte como presença na estação",
+  "evidence": {
+   "quote": "また、隣接する「ゆーあいの家」では温泉に入ることができます。",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/937/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a0bb02f2b71a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 125",
+   "criterio": "onsen",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/937/"
+  }
+ },
+ {
+  "id": "L-bda9a0",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "citação contém apenas o termo genérico \"温泉施設\" sem indicar acesso ao público",
+  "did": "a leitura assumiu que havia onsen disponível",
+  "result": "veredito rebaixado para \"nao_diz\"",
+  "lesson": "não confie em menções genéricas; exija descrição de acesso, taxa ou horário antes de marcar como \"sim\"",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://michinoeki-shirube.com/michinoeki/michinoeki-18827/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "bda9a00d23a0",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 126",
+   "criterio": "onsen",
+   "url": "https://michinoeki-shirube.com/michinoeki/michinoeki-18827/"
+  }
+ },
+ {
+  "id": "L-e4a21d",
+  "created_run": "47308191533",
+  "created_at": "2026-12-04T19:13:41+09:00",
+  "situation": "citação genérica \"温泉施設\" sem detalhes de uso público",
+  "did": "a leitura interpretou como presença de onsen na estação",
+  "result": "veredito rebaixado para \"nao_diz\"",
+  "lesson": "exija evidência concreta de uso público (horário, taxa, instruções) antes de concluir que há onsen",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/45/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e4a21d06ca68",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 127",
+   "criterio": "onsen",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/45/"
+  }
  }
 ]
