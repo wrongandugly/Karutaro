@@ -55,12 +55,18 @@ ok(H.tokens_of(WANT116["what"]) ==
 tier, reason, _ = classifica(TERROR)
 ok(tier == "fit", "B2/116: TERROR スノーボードブーツ 29cm = fit "
                   f"(veio {tier}: {reason})")
-# os exemplos GRAVADOS do results-116.json passam pelo classificador novo
-res116 = BASE / "results-116.json"
+# os exemplos GRAVADOS da auditoria B2 passam pelo classificador novo.
+# A evidência é a fixture CONGELADA fixtures/results-116-auditoria-b2.json
+# (blob do commit aeea13e, swept_at 2026-11-30: 648 varridos / 0 fits —
+# procedência em fixtures/PROVENIENCIA.md). O results-116.json vivo da
+# raiz é reescrito a cada recaça (2026-12-04: 544/26) e NÃO é a
+# evidência do caso: apontar o check pro vivo foi a falha P2 que o
+# robô diagnostico registra (teste encostado em arquivo vivo).
+res116 = BASE / "fixtures" / "results-116-auditoria-b2.json"
 if res116.exists():
     gravados = json.loads(res116.read_text(encoding="utf-8"))
     ok(gravados.get("fits_total") == 0 and gravados.get("swept") == 648,
-       "B2/116: results-116 gravado confirma 648 varridos / 0 fits")
+       "B2/116: fixture da auditoria confirma 648 varridos / 0 fits")
     for ex in gravados.get("examples", []):
         t_ex, _, _ = classifica(ex)
         if "TERROR" in ex["title"]:
@@ -70,7 +76,7 @@ if res116.exists():
             ok(t_ex != "fit", "B2/116: exemplo gravado fora do "
                               f"assunto segue fora ({t_ex})")
 else:
-    ok(False, "B2/116: results-116.json ausente — caso gravado "
+    ok(False, "B2/116: fixture da auditoria ausente — caso gravado "
               "nao pode ser provado")
 # tamanho com fronteira: 129 e 290 NAO sao 29; 29.0 e 29cm sao
 t129, _, _ = classifica({"title": "スノーボードブーツ 129cm",
