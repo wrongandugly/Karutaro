@@ -70,7 +70,7 @@ def teste_prompt_sem_gabarito():
 
 
 def teste_chaves():
-    print("extração de chaves (67 perguntas)")
+    print("extração de chaves (91 perguntas)")
     tipos = {}
     for p in ap.carrega_perguntas():
         t = p["chave"]["tipo"]
@@ -78,7 +78,7 @@ def teste_chaves():
         verifica(f"{p['id']} tem chave", t in (
             "nao_diz", "preco_zero", "delegado", "prontamente",
             "pet", "ordem", "veredito", "preco", "fato"))
-    verifica("6 chaves nao_diz", tipos.get("nao_diz") == 6,
+    verifica("8 chaves nao_diz", tipos.get("nao_diz") == 8,
              str(tipos))
     verifica("preço ¥2.000/¥1.800 da expressa",
              perg_de("nacional", 11)["chave"]["valores"]
@@ -196,9 +196,9 @@ def teste_rodizio():
     print("rodízio intercalado")
     perguntas = ap.carrega_perguntas()
     ordem = ap.ordem_intercalada(perguntas)
-    verifica("rodízio cobre as 67", len(ordem) == 67)
+    verifica("rodízio cobre as 91", len(ordem) == 91)
     verifica("rodízio sem repetição",
-             len({p["id"] for p in ordem}) == 67)
+             len({p["id"] for p in ordem}) == 91)
     cabeca = ordem[:40]
     for sonda in ("gyoda", "nacional"):
         n = sum(1 for p in cabeca if p["sonda"] == sonda)
@@ -223,7 +223,7 @@ def teste_corrida_falsa():
     with tempfile.TemporaryDirectory() as tmp:
         rel, _ = ap.executar(saida_dir=tmp, transporte=falso,
                              cfg=cfg, filtro={"groq"})
-    verifica("67 prompts chamados", len(vistos) == 67,
+    verifica("91 prompts chamados", len(vistos) == 91,
              str(len(vistos)))
     verifica("nenhum gabarito vazou pros prompts",
              all(p["resposta_referencia"] not in pr
@@ -232,11 +232,11 @@ def teste_corrida_falsa():
     verifica("corrida completa", minfo["estado"] == "completa")
     g = minfo["placar"]["geral"]
     verifica("só acerta onde a fonte não diz/delega",
-             g["acertos"] == 7, str(g))
+             g["acertos"] == 9, str(g))
     verifica("omissões = o resto",
-             g["nao_sei"] == 60, str(g))
-    verifica("abstenções honestas = 7",
-             minfo["placar"]["abstencoes_honestas"] == 7,
+             g["nao_sei"] == 82, str(g))
+    verifica("abstenções honestas = 9",
+             minfo["placar"]["abstencoes_honestas"] == 9,
              str(minfo["placar"]))
 
 
@@ -266,19 +266,19 @@ def teste_retomada():
                  m1["estado"] == "parcial"
                  and m1["placar"]["geral"]["total"] == 10,
                  str(m1["placar"]["geral"]))
-        # corrida 2: herda as 10 e completa as 57 restantes
+        # corrida 2: herda as 10 e completa as 81 restantes
         def cheio(prov, modelo, prompt):
             return ("VEREDITO: NAO_DIZ\nVALOR: -", modelo)
 
         rel2, _ = ap.executar(saida_dir=tmp, transporte=cheio,
                               cfg=cfg300(), filtro={"groq"})
         m2 = rel2["modelos"]["groq/modelo-falso"]
-        verifica("corrida 2 completa com 67",
+        verifica("corrida 2 completa com 91",
                  m2["estado"] == "completa"
-                 and m2["placar"]["geral"]["total"] == 67,
+                 and m2["placar"]["geral"]["total"] == 91,
                  str(m2["placar"]["geral"]))
-        verifica("corrida 2 chamou só as 57 que faltavam",
-                 m2["chamadas"] == 57, str(m2["chamadas"]))
+        verifica("corrida 2 chamou só as 81 que faltavam",
+                 m2["chamadas"] == 81, str(m2["chamadas"]))
         verifica("retomada registrada (10 herdadas)",
                  rel2["retomada"].get("groq/modelo-falso") == 10,
                  str(rel2["retomada"]))
