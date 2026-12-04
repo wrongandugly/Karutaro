@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 107,
  "want_what": "道の駅 みなかみ水紀行館 (群馬県利根郡みなかみ町)",
- "swept_at": "2026-11-30T12:33:52+09:00",
+ "swept_at": "2026-12-04T17:47:35+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -10,21 +10,22 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 3,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/11/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 04/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 2
   }
  ],
+ "passada": "completa",
  "eye": "on",
  "criteria": [
   {
@@ -47,13 +48,33 @@
  "armadilha": [
   {
    "lugar": "道の駅「水紀行館」",
-   "criterio": "dog",
-   "pergunta": "犬は入れますか？ドッグランはありますか？",
+   "criterio": "onsen",
+   "pergunta": "駅または付属ビルに温泉・お風呂はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "sim",
-   "citacao": "隣接する清流公園にはドッグランがあり",
-   "tipo": "fragmento",
+   "citacao": "足湯は冬季休業となるため、利用時期をご確認ください。",
+   "tipo": "negacao",
    "acao": "confirmado"
+  },
+  {
+   "lugar": "道の駅みなかみ水紀行館",
+   "criterio": "onsen",
+   "pergunta": "駅または付属ビルに温泉・お風呂はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "足　湯",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅「水紀行館」",
+   "criterio": "onsen",
+   "pergunta": "駅または付属ビルに温泉・お風呂はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "足湯は冬季休業となるため、利用時期をご確認ください。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -67,7 +88,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -88,14 +110,14 @@
      "quote": "年中無休"
     }
    ],
-   "read_at": "2026-11-30T12:33:52+09:00",
+   "read_at": "2026-12-04T17:47:35+09:00",
    "read_pages": [
     "https://mizunofurusato.com/"
    ]
   },
   {
    "layer": "fora_do_assunto",
-   "name": "道の駅 両神温泉薬師の湯",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
@@ -108,8 +130,8 @@
     {
      "criterion": "car_sleep",
      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
@@ -121,10 +143,10 @@
      "criterion": "closed",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "（営業時間）10：00～20：00"
+     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
     }
    ],
-   "read_at": "2026-11-30T12:33:52+09:00",
+   "read_at": "2026-12-04T17:47:35+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
     "http://www.yoshioka-onsen.jp/",
@@ -132,7 +154,7 @@
     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
     "https://nozawa-onsen.jp/"
    ],
-   "endereco": "埼玉県秩父郡小鹿野町両神薄2380番地"
+   "endereco": "〒379-1617　群馬県利根郡みなかみ町湯原1681-1"
   },
   {
    "layer": "oficial",
@@ -144,7 +166,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -156,145 +179,37 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar? Tem ドッグラン?",
      "verdict": "sim",
-     "quote": "隣接する清流公園にはドッグランがあり"
+     "quote": "隣接する清流公園にはドッグランがあり、自然を感じながら愛犬との時間を楽しめます。"
     },
     {
      "criterion": "closed",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 9:00~17:00（軽食は9：00~16：30）"
+     "quote": "年中無休（水産学習館など一部定休日あり）"
     }
    ],
-   "read_at": "2026-11-30T12:33:52+09:00",
+   "read_at": "2026-12-04T17:47:35+09:00",
    "read_pages": [
     "https://www.enjoy-minakami.jp/spot/8213/",
     "https://www.enjoy-minakami.jp/faq/",
     "https://www.enjoy-minakami.jp/access/"
    ],
    "endereco": "群馬県利根郡みなかみ町湯原1681-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 みなかみ水紀行館",
-   "url": "https://migumi.jp/workplace/mizukikoukan/",
-   "domain": "migumi.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem ドッグラン?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-11-30T12:33:52+09:00",
-   "read_pages": [
-    "https://migumi.jp/workplace/mizukikoukan/"
-   ],
-   "endereco": "〒379-1617  群馬県利根郡みなかみ町湯原1681-1"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "たくみの里",
-   "url": "https://takuminosato.jp/",
-   "domain": "takuminosato.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem ドッグラン?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "本日営業中の施設"
-    }
-   ],
-   "read_at": "2026-11-30T12:33:52+09:00",
-   "read_pages": [
-    "https://takuminosato.jp/",
-    "https://takuminosato.jp/access/",
-    "http://www.sarugakyo-ryokan.com/"
-   ]
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "釈迦の霊泉（奈女沢温泉）",
-   "url": "https://gunma-kanko.jp/spots/400",
-   "domain": "gunma-kanko.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
-     "verdict": "sim",
-     "quote": "現在、素泊まりと日帰り入浴をお受けしております。"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem ドッグラン?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "現在、素泊まりと日帰り入浴をお受けしております。"
-    }
-   ],
-   "read_at": "2026-11-30T12:33:52+09:00",
-   "read_pages": [
-    "https://gunma-kanko.jp/spots/400",
-    "https://gunma-kanko.jp/spots/1311",
-    "https://gunma-kanko.jp/access"
-   ],
-   "endereco": "利根郡みなかみ町湯原1681-1"
   }
  ],
  "answered": 2,
  "verdict": [
-  "Li 3 páginas oficiais — 2 responderam às suas perguntas.",
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
   "【道の駅みなかみ水紀行館】 Tem banho ou onsen na estação ou em prédio anexo Quanto custa: NÃO DIZ · A página publica alguma regra sobre dormir ou pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem ドッグラン: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
   "【道の駅「水紀行館」】 Tem banho ou onsen na estação ou em prédio anexo Quanto custa: NÃO DIZ · A página publica alguma regra sobre dormir ou pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem ドッグラン: PODE · A estação está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 4,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
  }
 }

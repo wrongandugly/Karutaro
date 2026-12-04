@@ -1,46 +1,55 @@
 {
  "want": {
-  "number": 349,
-  "what": "道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町)",
+  "number": 109,
+  "what": "道の駅 草津運動茶屋公園 (群馬県吾妻郡草津町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial:  — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô (teste vigiado) — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-12-04T11:54:07+09:00",
+  "posted_at": "2026-11-29T14:06:39+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-auto · montador · 神奈川県 · passada leve (Pacote B)"
+  "note": "onda-robo-1 · Gunma lote 1 · Jarbas confere todas à mão",
+  "qa_nota": "Releitura de validacao 2026-11-30: regua de fechamento em codigo + filtro de assunto."
  },
  "results": {
   "kind": "fato",
-  "want_number": 349,
-  "want_what": "道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町)",
-  "swept_at": "2026-12-04T15:19:26+09:00",
+  "want_number": 109,
+  "want_what": "道の駅 草津運動茶屋公園 (群馬県吾妻郡草津町)",
+  "swept_at": "2026-12-04T17:49:24+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 4,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 9,
   "rejected": 0,
   "notes": [
-   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+   "3 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 04/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 4
+   },
+   {
+    "name": "Artigos/blogs (contexto, sem selo)",
+    "status": "ok",
+    "found": 3
    }
   ],
-  "passada": "leve",
+  "passada": "completa",
   "eye": "on",
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen?"
+    "label": "Tem onsen e quanto custa?"
    },
    {
     "id": "car_sleep",
@@ -48,28 +57,399 @@
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar?"
+    "label": "Pode levar cachorro? Tem dog run?"
    },
    {
-    "id": "closed",
-    "label": "Estação está fechada?"
+    "id": "status",
+    "label": "Está fechado ou em reforma?"
    }
   ],
-  "places": [],
-  "answered": 0,
-  "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "armadilha": [
+   {
+    "lugar": "道の駅 草津運動茶屋公園",
+    "criterio": "onsen",
+    "pergunta": "駅内または隣接施設に温泉や入浴施設はありますか？料金はどのくらいですか？",
+    "veredito_antigo": "nao",
+    "veredito_novo": "sim",
+    "citacao": "無料でご利用いただける足湯",
+    "tipo": "fragmento",
+    "acao": "corrigido"
+   }
   ],
-  "eye_errors": {},
-  "eye_calls": 0,
+  "places": [
+   {
+    "layer": "oficial",
+    "name": "道の駅 草津運動茶屋公園",
+    "url": "https://michinoeki-932.jp/",
+    "domain": "michinoeki-932.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "sim",
+      "quote": "無料でご利用いただける足湯",
+      "armadilha": "corrigido"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00～17:00 （駐車場・トイレ・公衆電話などは24時間ご利用いただけます）"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://michinoeki-932.jp/",
+     "https://michinoeki-932.jp/service/"
+    ],
+    "endereco": "〒377-1711　 群馬県吾妻郡草津町大字草津2-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "草津運動茶屋公園",
+    "url": "https://www.michi-no-eki.jp/stations/views/19084",
+    "domain": "www.michi-no-eki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00～17:00"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://www.michi-no-eki.jp/stations/views/19084",
+     "https://www.932-onsen.com",
+     "http://www.kusatsu-onsen.ne.jp/"
+    ],
+    "endereco": "377-1711 群馬県吾妻郡草津町大字草津2-1"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅よしおか温泉",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+    "domain": "www.kanto-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "sim",
+      "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "sim",
+      "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒377-1711　群馬県吾妻郡草津町大字草津2-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅　草津運動茶屋公園",
+    "url": "https://agakanren.com/tourism/2214/",
+    "domain": "agakanren.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間  9:00～17:00    定休日  年中無休"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://agakanren.com/tourism/2214/"
+    ],
+    "endereco": "群馬県吾妻郡草津町大字草津2-1 TEL:0279-88-0881"
+   },
+   {
+    "layer": "oficial",
+    "name": "草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)",
+    "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
+    "domain": "www.kusatsu-onsen.ne.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "sim",
+      "quote": "草津温泉を代表する人気の日帰り温泉施設「大滝乃湯」「御座之湯」「西の河原露天風呂」三湯に1回ずつお得に入浴できて、しかも有効期限なしの入湯手形！"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "2026.11.07 草津三湯 【温泉施設】メンテナンス休館のお知らせ"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
+     "http://onsen-kusatsu.com/",
+     "https://www.kusatsu-onsen.ne.jp/access/car.php",
+     "https://www.kusatsu-onsen.ne.jp/live/road.php",
+     "https://www.kusatsu-onsen.ne.jp/access/koutuu.php"
+    ],
+    "endereco": "群馬県吾妻郡草津町大字草津2-1"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道後温泉",
+    "url": "https://tsplus.asahi.co.jp/spot/12500279",
+    "domain": "tsplus.asahi.co.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "sim",
+      "quote": "日本最古といわれる温泉"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "日本最古といわれる温泉がアートを活用したまちづくりで進化中"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://tsplus.asahi.co.jp/spot/12500279",
+     "https://tsplus.asahi.co.jp/articles/guide/",
+     "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
+     "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
+    ]
+   },
+   {
+    "layer": "artigo",
+    "name": "道の駅草津運動茶屋公園",
+    "url": "https://everydayfes.com/kusatsu-undidyayakoen",
+    "domain": "everydayfes.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "sim",
+      "quote": "実際に2019年10月に行ってチェックみましたが、車中泊できます。24時間使用可能なトイレ、駐車場があります。また「車中泊禁止」の看板もありませんでした。"
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "実際に2019年10月に行ってチェックみましたが、車中泊できます。24時間使用可能なトイレ、駐車場があります。"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://everydayfes.com/kusatsu-undidyayakoen",
+     "https://everydayfes.com/oomugidaiennchi",
+     "https://everydayfes.com/koazemizutorinosato-park",
+     "https://everydayfes.com/vanlifespot-ishi-park"
+    ]
+   },
+   {
+    "layer": "artigo",
+    "name": "道の駅 草津運動茶屋公園",
+    "url": "https://syachuhaku-blog.fxtec.info/post-12732/",
+    "domain": "syachuhaku-blog.fxtec.info",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao",
+      "quote": "【除外ランク😅】（高得点だが大きな難点あり。うるさい、料金高い、車中泊禁止と明記、等）"
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "【除外ランク😅】道の駅 草津運動茶屋公園 [標高1225m]（群馬県吾妻郡草津町）車中泊は可能？"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://syachuhaku-blog.fxtec.info/post-12732/",
+     "https://syachuhaku-blog.fxtec.info/category/%e3%80%90%e9%99%a4%e5%a4%96%e3%83%a9%e3%83%b3%e3%82%af%e3%80%91/",
+     "https://yuru-to.net/?lat=36.61458889005218&lon=138.5902226&z=12&tp=255&ek=1&sp=1&li=1",
+     "https://syachuhaku-blog.fxtec.info/post-2645/",
+     "https://syachuhaku-blog.fxtec.info/post-49621/"
+    ]
+   },
+   {
+    "layer": "artigo",
+    "name": "道の駅 草津運動茶屋公園",
+    "url": "https://www.bus-trip.jp/magazine/kankonews/gunma/14918",
+    "domain": "www.bus-trip.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem onsen e quanto custa?",
+      "verdict": "nao",
+      "quote": "日帰り入浴の楽しめる共同浴場や外湯などもあります。"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Pode levar cachorro? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "休館日：無休（臨時休館あり）"
+     }
+    ],
+    "read_at": "2026-12-04T17:49:24+09:00",
+    "read_pages": [
+     "https://www.bus-trip.jp/magazine/kankonews/gunma/14918",
+     "https://www.bus-trip.jp/tips1.html",
+     "https://www.bus-trip.jp/magazine/kankonews/gunma/24930",
+     "https://www.bus-trip.jp/magazine/kankonews/okinawa/25341"
+    ]
+   }
+  ],
+  "answered": 4,
+  "verdict": [
+   "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+   "【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: PODE · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+   "【草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+   "【道の駅　草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+   "Contexto (sem selo): 【道の駅草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
+   "Contexto (sem selo): 【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
+   "Contexto (sem selo): 【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: NÃO PODE · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  ],
+  "eye_errors": {
+   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+  },
+  "eye_calls": 10,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
-   "nav_seguida": false
-  },
-  "estacionada": {
-   "motivo": "OUTRO",
-   "nota": "leitura não completou (sem lugares lidos)"
+   "nav_seguida": true
   }
  },
  "wants": [
@@ -2848,31 +3228,294 @@
    "active": true,
    "kind": "fato",
    "note": "onda-robo-auto · montador · 神奈川県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 350,
+   "what": "道の駅 とみざわ (山梨県南巨摩郡南部町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=0 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 351,
+   "what": "道の駅 甲斐大和 (山梨県甲州市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=1 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 352,
+   "what": "道の駅 なるさわ (山梨県南都留郡鳴沢村)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=2 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 353,
+   "what": "道の駅 みとみ (山梨県山梨市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=3 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 354,
+   "what": "道の駅 しもべ (山梨県南巨摩郡身延町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=4 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 355,
+   "what": "道の駅 とよとみ (山梨県中央市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=5 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 356,
+   "what": "道の駅 にらさき (山梨県韮崎市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=6 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 357,
+   "what": "道の駅 どうし (山梨県南都留郡道志村)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=7 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 358,
+   "what": "道の駅 かつやま (山梨県南都留郡富士河口湖町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=8 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 359,
+   "what": "道の駅 花かげの郷まきおか (山梨県山梨市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=9 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 360,
+   "what": "道の駅 はくしゅう (山梨県北杜市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=10 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 361,
+   "what": "道の駅 富士吉田 (山梨県富士吉田市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=11 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 362,
+   "what": "道の駅 南きよさと (山梨県北杜市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=12 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 363,
+   "what": "道の駅 しらね (山梨県南アルプス市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=13 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 364,
+   "what": "道の駅 こぶちさわ (山梨県北杜市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=14 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 365,
+   "what": "道の駅 みのぶ (山梨県南巨摩郡身延町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=15 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 366,
+   "what": "道の駅 たばやま (山梨県北都留郡丹波山村)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=16 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 367,
+   "what": "道の駅 富士川 (山梨県南巨摩郡富士川町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=17 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 368,
+   "what": "道の駅 こすげ (山梨県北都留郡小菅村)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=18 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 369,
+   "what": "道の駅 つる (山梨県都留市)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=19 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 370,
+   "what": "道の駅 なんぶ (山梨県南巨摩郡南部町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=20 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 371,
+   "what": "道の駅 にしじま和紙の里かみすきパーク (山梨県南巨摩郡身延町)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=21 — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-04T17:05:53+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 山梨県 · passada leve (Pacote B)"
   }
  ],
  "changes": [
   {
-   "name": "MICHINOEKI KAMINOKUNI MONJU",
-   "url": "http://www.n43.net/michinoeki/dounan/kaminokuni.htm",
-   "at": "2026-12-04T15:19:15+09:00",
+   "name": "道の駅　『横綱の里ふくしま』",
+   "url": "https://be-happy-fukushima.com/attractions/michinoeki/",
+   "at": "2026-12-04T17:14:57+09:00",
    "diffs": [
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "from": "nao_diz",
-     "to": "nao",
-     "quote": "10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)"
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "from": "nao",
+     "to": "sim",
+     "quote": "吉岡温泉　ゆとらぎ館"
     }
    ]
   },
   {
-   "name": "道の駅 横綱の里ふくしま",
-   "url": "https://tokubai.co.jp/%E9%81%93%E3%81%AE%E9%A7%85/126239",
-   "at": "2026-12-04T15:19:15+09:00",
+   "name": "道の駅 田園の里うりゅう",
+   "url": "https://takikawa.mypl.net/shop/00000358063/",
+   "at": "2026-12-04T17:14:57+09:00",
    "diffs": [
     {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
+    },
+    {
      "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
+     "label": "Está fechada ou em reforma?",
      "from": "nao",
      "to": "nao_diz",
      "quote": ""
