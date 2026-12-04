@@ -8349,5 +8349,97 @@
    "criterio": "dog",
    "url": "https://reserve.redbean-camp.com/kirara289/landing/rvPark/"
   }
+ },
+ {
+  "id": "L-8f0bf1",
+  "created_run": "47379162110",
+  "created_at": "2026-12-05T02:21:55+09:00",
+  "situation": "A pergunta pedia se há instalação de onsen e taxa de uso, mas a citação menciona apenas um footbath (足湯).",
+  "did": "A leitura interpretou o footbath como onsen e respondeu \"sim\".",
+  "result": "Resposta incorreta (veredito mudou para nao_diz).",
+  "lesson": "Confirme explicitamente a existência de onsen e preço antes de afirmar que há onsen.",
+  "evidence": {
+   "quote": "足湯 天然温泉の足湯に浸かりながら、雄大な景色が楽しめます。",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8f0bf12944ee",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 146",
+   "criterio": "onsen",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  }
+ },
+ {
+  "id": "L-e5fc9d",
+  "created_run": "47379162110",
+  "created_at": "2026-12-05T02:21:55+09:00",
+  "situation": "Critério onsen; outra camada citou um footbath gratuito usando \"天然温泉を利用した無料の足湯\".",
+  "did": "Interpretou o footbath gratuito como onsen e respondeu \"sim\".",
+  "result": "Resposta incorreta (veredito mantido como nao_diz).",
+  "lesson": "Distinga footbath gratuito de onsen pago; só responda \"sim\" se houver onsen com informações de taxa.",
+  "evidence": {
+   "quote": "道の駅の裏側には、天然温泉を利用した無料の足湯があり、旅の疲れを癒しながら、八ッ場あがつま湖の美しい景色を眺めることができます。",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e5fc9dd35fe2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 146",
+   "criterio": "onsen",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  }
+ },
+ {
+  "id": "L-daeb3b",
+  "created_run": "47379162110",
+  "created_at": "2026-12-05T02:21:55+09:00",
+  "situation": "Critério shachuhaku; a citação diz \"車中での休憩・宿泊にもご利用いただけます。\"",
+  "did": "A leitura considerou que a menção a \"休憩・宿泊\" cobre o critério de descanso de carro e respondeu \"sim\".",
+  "result": "Veredito ficou como nao_diz por falta de confirmação explícita de descanso de carro.",
+  "lesson": "Verifique se o texto menciona explicitamente \"休憩\" ou \"車中での休憩\" para o critério shachuhaku antes de afirmar.",
+  "evidence": {
+   "quote": "車中での休憩・宿泊にもご利用いただけます。",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "daeb3b6250e6",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 146",
+   "criterio": "shachuhaku",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  }
+ },
+ {
+  "id": "L-88985e",
+  "created_run": "47379162110",
+  "created_at": "2026-12-05T02:21:55+09:00",
+  "situation": "Critério status; a camada citou apenas \"営業時間\" sem indicar se está aberto ou fechado.",
+  "did": "Interpretou o horário de funcionamento como indicação de status e respondeu \"não\".",
+  "result": "Veredito permaneceu como nao_diz por ausência de informação clara de status.",
+  "lesson": "Procure indicação clara de \"営業中\" ou \"閉店\"; horário de funcionamento não garante status atual.",
+  "evidence": {
+   "quote": "営業時間",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "88985e518b1a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 146",
+   "criterio": "status",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26"
+  }
  }
 ]
