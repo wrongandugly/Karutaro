@@ -116,7 +116,7 @@ def t_b22():
                                        for k in nucleo[:6]}}
     check("B22 metade do nucleo passa no portao",
           quarto(metade)["valor"] == 5.0)
-    # regressão Yorozuya (ficha real gravada): 湯4.2 tatuagem3.5 custo2.0
+    # regressão Yorozuya (ficha real gravada): 湯4.2 tatuagem3.5 custo3.0
     # ATUALIZADO 2026-12-03 (diagnóstico do vigia de código): o custo
     # esperado era 3.0 quando a suíte nasceu (2026-12-02), mas a banda
     # gravada na ficha mudou legitimamente na re-corrida do analista
@@ -129,6 +129,19 @@ def t_b22():
     # volátil por desenho (depende da mediana viva do ranking): se o
     # analista regenerar a banda, atualizar esta expectativa junto,
     # conferindo a conta na regra gravada da própria ficha.
+    # ATUALIZADO 2026-12-04 (diagnóstico do vigia de código, 2ª vez):
+    # a banda mudou legitimamente DE NOVO na re-corrida do analista
+    # chubu de 2026-12-03 23:32 JST (commit f768163) — 3 minutos
+    # depois do ajuste anterior deste teste (def1b51, 23:29 JST). O
+    # preço de 7.450 (o mesmo que tinha caído de 14.050) SAIU do
+    # top-10 do ranking Jalan da área e entrou um de 12.485; a
+    # mediana foi de 14.650 para 14.842,5 e a razão
+    # r = 25.000/14.842,5 = 1,68 recruzou a faixa de 1,70, agora
+    # para baixo (base 1.0 -> 2.0); com os ajustes +0,5 (貸切風呂)
+    # e +0,5 (駐車場無料), o custo correto volta a ser 3.0 — motor,
+    # ficha gravada e página publicada concordam em 3.0 (recomputado
+    # no diagnóstico de 2026-12-04). Mesma lição: custo volátil por
+    # desenho; a expectativa acompanha a banda gravada na ficha.
     base = Path(__file__).resolve().parent
     d = json.loads((base / "fatos" / "chubu" / "yorozuya.json")
                    .read_text(encoding="utf-8"))
@@ -142,8 +155,8 @@ def t_b22():
     check("B22 regressao Yorozuya 湯 4.2", vals["湯の実力"] == 4.2)
     check("B22 regressao Yorozuya tatuagem 3.5",
           vals["タトゥー対応"] == 3.5)
-    check("B22 regressao Yorozuya custo 2.0",
-          vals["コストパフォーマンス"] == 2.0)
+    check("B22 regressao Yorozuya custo 3.0",
+          vals["コストパフォーマンス"] == 3.0)
 
 
 def t_b24():
