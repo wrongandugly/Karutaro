@@ -274,11 +274,10 @@ da família e de novo quando uma fonte nova entrar.
 - A leitura é **HTML em texto + PDF pelo olho de papel**;
   PDF sem texto legível (nem embutido nem OCR) continua
   estacionado, agora com motivo `PAPEL_SEM_TEXTO`.
-- O teste cobre **um** distrito de coleta (行田地区） como amostra;
-  os outros 14 distritos de Gyoda seguem o mesmo molde — a
-  tabela distrital completa (42 páginas) já foi lida pelo
-  papel pra linha de 一本町； a onda dos 15 distritos é a onda
-  de Gyoda completa, que segue aguardando a palavra do Fabricio.
+- ~~O teste cobre **um** distrito de coleta como amostra; os
+  outros 14 aguardam a palavra do Fabricio~~ — resolvido em
+  2026-12-04: a onda Gyoda completa leu os **15 distritos**
+  (ver a seção própria no fim deste README).
 - ~~O leitor v1 decodifica **UTF-8**~~ — resolvido em
   2026-12-03: decodificação por charset construída e testada
   (ver a seção do olho de papel).
@@ -357,3 +356,44 @@ concorrência da família — `fatos.json` é compartilhado).
   parciais (tabelas e PDFs — papel e, onde nem ele ler,
   estacionado com motivo); e a profundidade por bairro no
   padrão de Gyoda.
+
+## A ONDA GYODA COMPLETA — os 15 distritos (2026-12-04)
+
+Palavra do Fabricio ("Pode começar a Gyoda completa",
+2026-12-04): o plano de Gyoda ganhou os 14 itens que faltavam
+e a família passa a ter o calendário de coleta dos **15
+distritos de Gyoda — 15/15**, cada um com os 6 fluxos (queimável,
+não-queimável, volumoso, perigoso, recursos latas/vidros,
+recursos papel/tecido) da tabela distrital oficial
+令和8年度 (`r8chikubetsu.pdf`, 42 páginas, texto embutido —
+olho de papel, `TETO_OLHO = 0` como sempre).
+
+- **Números da corrida** (workflow `procedimentos.yml`, run
+  47236816416, verde): Gyoda vai de 31 para **45 fatos — 40
+  provados + os mesmos 5 NÃO DIZ** do piloto (as taxas e a
+  consequência de atraso que a cidade não declara; nada foi
+  chutado); a família vai de 280 para **294 fatos**; **zero
+  estacionados novos** — o PDF inteiro leu por texto embutido.
+- **O molde é o do piloto**: um fato por distrito
+  (`calendario_distrito_<distrito>`), citando verbatim a linha
+  de abertura da tabela do distrito — a mesma forma do fato de
+  一本町. Nos distritos com linhas por bairro, o valor declara
+  que é o regime da linha de abertura e que a tabela traz
+  exceções pontuais por bairro; nos distritos de linha única
+  （全地区）, a tabela vale pro distrito inteiro.
+- **Os 15**: 忍 · 行田 · 佐間 · 持田 · 星河 · 長野 · 荒木 ·
+  須加 · 北河原 · 埼玉 · 星宮 · 太井 · 下忍 · 太田 · 南河原.
+  O 行田 já estava coberto (fato de 一本町 em PDF + o
+  `dias_coleta` da página-resumo em HTML); os outros 14
+  entraram nesta onda.
+- **Nota de procedência （南河原）**: a linha de dias de
+  南河原 é **idêntica** à de 星宮 na tabela oficial — os dois
+  distritos têm exatamente o mesmo regime. A citação é a
+  mesma frase verbatim (presente nas duas tabelas: pág. 3,
+  星宮； pág. 4, 南河原） e o `metodo_leitura` grava a primeira
+  ocorrência (pág. 3) nos dois fatos; a atribuição por
+  distrito foi conferida na leitura em modo layout da tabela.
+- **A divergência de 一本町 segue intocada**: PDF diz latas/
+  vidros na 1ª segunda; o resumo em HTML dizia 1ª e 3ª — os
+  dois fatos continuam de pé, sem fundir (ver a seção do olho
+  de papel acima).
