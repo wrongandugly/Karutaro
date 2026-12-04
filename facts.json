@@ -196,7 +196,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-04T21:59:32+09:00",
+  "read_at": "2026-12-05T00:47:04+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -7200,11 +7200,11 @@
    {
     "criterion": "status",
     "label": "A estação está fechada ou em reforma?",
-    "verdict": "nao_diz",
-    "quote": ""
+    "verdict": "nao",
+    "quote": "9:00�`17�F30�@"
    }
   ],
-  "read_at": "2026-11-30T12:51:49+09:00",
+  "read_at": "2026-12-05T00:45:27+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -7249,7 +7249,21 @@
    }
   ],
   "want_number": 125,
-  "muni": "有珠郡壮瞥町"
+  "muni": "有珠郡壮瞥町",
+  "last_change": {
+   "name": "道の駅そべつ",
+   "url": "http://sobetsu-fp.co.jp/shisetu01.html",
+   "at": "2026-12-05T00:45:27+09:00",
+   "diffs": [
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "from": "nao_diz",
+     "to": "nao",
+     "quote": "9:00�`17�F30�@"
+    }
+   ]
+  }
  },
  {
   "name": "道の駅そうべつ情報館ｉ（アイ）",
@@ -7354,10 +7368,10 @@
     "criterion": "status",
     "label": "A estação está fechada ou em reforma?",
     "verdict": "nao",
-    "quote": "営業時間 11月16～3月31日火曜休 12月31～1月5日休"
+    "quote": "営業時間  11月16～3月31日火曜休 \n12月31～1月5日休"
    }
   ],
-  "read_at": "2026-11-30T12:51:49+09:00",
+  "read_at": "2026-12-05T00:45:27+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -7637,7 +7651,7 @@
  },
  {
   "name": "道の駅しもにた",
-  "url": "https://michinoeki-shimonita.com/",
+  "url": "http://www.dan-b.com/sh_mitishimonita/",
   "answers": [
    {
     "criterion": "onsen",
@@ -7660,11 +7674,11 @@
    {
     "criterion": "status",
     "label": "Está fechado ou em reforma?",
-    "verdict": "nao",
-    "quote": "定休日 ：毎月第2火曜日（施設全体の定休日）"
+    "verdict": "nao_diz",
+    "quote": ""
    }
   ],
-  "read_at": "2026-12-04T22:05:03+09:00",
+  "read_at": "2026-12-05T00:52:53+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -55567,7 +55581,7 @@
   "muni": "茅ヶ崎市"
  },
  {
-  "name": "美ヶ原温泉旅館組合・白糸の湯",
+  "name": "日帰り温泉白糸の湯",
   "url": "https://utsukushigahara-onsen.com/",
   "answers": [
    {
@@ -55583,7 +55597,7 @@
     "quote": ""
    }
   ],
-  "read_at": "2026-12-04T20:45:56+09:00",
+  "read_at": "2026-12-05T00:47:04+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -62863,5 +62877,735 @@
   "want_number": 390,
   "passada": "leve",
   "muni": "伊豆の国市"
+ },
+ {
+  "name": "潮見坂",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka18.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": "",
+    "armadilha": "numero_fora_da_citacao"
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "年中無休※臨時休業あり"
+   }
+  ],
+  "read_at": "2026-12-05T00:45:41+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 389,
+  "passada": "leve",
+  "muni": "湖西市"
+ },
+ {
+  "name": "下賀茂温泉 湯の花",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka20.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "定休日 \n               年中無休（休憩施設）"
+   }
+  ],
+  "read_at": "2026-12-05T00:45:53+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 391,
+  "passada": "leve",
+  "muni": "賀茂郡南伊豆町"
+ },
+ {
+  "name": "すばしり",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka21.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "営業時間 \n               \n                9：00～20：00/9：00～18：00（11月下旬～3月上旬）\n※足湯営業時間10：00～17：00（3月上旬～11月下旬）\n但し、12月上旬～3月上旬は休業\n定休日 \n               無休"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:02+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 392,
+  "passada": "leve",
+  "muni": "駿東郡小山町"
+ },
+ {
+  "name": "風のマルシェ御前崎",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka22.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao_diz",
+    "quote": ""
+   }
+  ],
+  "read_at": "2026-12-05T00:46:10+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 393,
+  "passada": "leve",
+  "muni": "御前崎市"
+ },
+ {
+  "name": "くるら戸田",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka23.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "定休日 \n               年中無休\n（施設メンテナンス日は除く）"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:20+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 394,
+  "passada": "leve",
+  "muni": "沼津市"
+ },
+ {
+  "name": "伊豆ゲートウェイ函南",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka24.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "定休日 \n                 年中無休"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:28+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 395,
+  "passada": "leve",
+  "muni": "田方郡函南町"
+ },
+ {
+  "name": "道の駅「伊豆月ケ瀬」",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka25.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "定休日 年中無休"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:36+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 396,
+  "passada": "leve",
+  "muni": "伊豆市"
+ },
+ {
+  "name": "そらっと牧之原",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka26.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "定休日 \n               年中無休"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:45+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 397,
+  "passada": "leve",
+  "muni": "牧之原市"
+ },
+ {
+  "name": "ゆとりえせとや",
+  "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka27.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "営業時間 \n               \n                農産物直売所ちょっくら　8：00～16：00\nカフェ　9：00～16：00 \n                陶芸センター　9：00～17：00\n瀬戸谷温泉ゆらく　9：00～21：00"
+   }
+  ],
+  "read_at": "2026-12-05T00:46:53+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 398,
+  "passada": "leve",
+  "muni": "藤枝市"
  }
 ]
