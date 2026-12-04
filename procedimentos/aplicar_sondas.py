@@ -457,7 +457,7 @@ def regenera_placar(saida_dir=SAIDA_DIR, destino=PLACAR):
     linhas = [
         "# Placar das sondas de procedimentos — Japan Ground Truth",
         "",
-        "Aplicação das sondas de `procedimentos/` (Gyoda: 20 "
+        "Aplicação das sondas de `procedimentos/` (Gyoda: 44 "
         "perguntas; nacional: 47) nos modelos gratuitos da "
         "rotação da casa, corrigida pelo corretor determinístico "
         "das sondas. **Uso interno** — publicar é decisão do "
