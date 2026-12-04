@@ -1,38 +1,44 @@
 {
  "want": {
-  "number": 132,
-  "what": "道の駅 ☆ロマン街道しょさんべつ (北海道苫前郡初山別村)",
+  "number": 141,
+  "what": "道の駅 甘楽 (群馬県甘楽郡甘楽町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: http://www.hokkaido-michinoeki.jp/michinoeki/2870/ — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-11-30T10:07:56+09:00",
+  "posted_at": "2026-11-30T13:09:00+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-2 · completa províncias (Niigata/Fukushima/Hokkaido) · Jarbas confere todas à mão"
+  "note": "onda-robo-3 · completa Gunma (as 20 que faltam) · Jarbas confere por amostragem + armadilhas"
  },
  "results": {
   "kind": "fato",
-  "want_number": 132,
-  "want_what": "道の駅 ☆ロマン街道しょさんべつ (北海道苫前郡初山別村)",
-  "swept_at": "2026-12-04T19:12:45+09:00",
+  "want_number": 141,
+  "want_what": "道の駅 甘楽 (群馬県甘楽郡甘楽町)",
+  "swept_at": "2026-12-04T20:16:12+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 7,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 1,
+  "swept": 8,
   "rejected": 0,
   "notes": [
-   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+   "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 04/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 7
+   },
+   {
+    "name": "Artigos/blogs (contexto, sem selo)",
+    "status": "ok",
+    "found": 1
    }
   ],
   "passada": "completa",
@@ -40,68 +46,357 @@
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen e quanto custa?"
+    "label": "Tem banho ou onsen?"
    },
    {
     "id": "shachuhaku",
-    "label": "Tem regras sobre pernoitar no carro?"
+    "label": "Pode pernoitar no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar ou tem área para cães?"
+    "label": "Cachorro pode entrar e tem área própria?"
    },
    {
     "id": "status",
-    "label": "A estação está fechada ou em reforma?"
+    "label": "Está fechada ou em reforma?"
+   }
+  ],
+  "armadilha": [
+   {
+    "lugar": "甘楽",
+    "criterio": "onsen",
+    "pergunta": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "veredito_antigo": "nao",
+    "veredito_novo": "sim",
+    "citacao": "温泉施設",
+    "tipo": "fragmento",
+    "acao": "corrigido"
+   },
+   {
+    "lugar": "道の駅　甘楽",
+    "criterio": "onsen",
+    "pergunta": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+    "veredito_antigo": "nao",
+    "veredito_novo": "nao_diz",
+    "citacao": "",
+    "tipo": "fragmento",
+    "acao": "rebaixado"
    }
   ],
   "places": [
    {
-    "layer": "fora_do_assunto",
-    "name": "初山別村役場",
-    "url": "http://www.vill.shosanbetsu.lg.jp/",
-    "domain": "www.vill.shosanbetsu.lg.jp",
+    "layer": "oficial",
+    "name": "道の駅甘楽",
+    "url": "http://www.town.kanra.gunma.jp/s-busan/busan/news/01.html",
+    "domain": "www.town.kanra.gunma.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho ou onsen?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "shachuhaku",
-      "label": "Tem regras sobre pernoitar no carro?",
+      "label": "Pode pernoitar no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
+      "label": "Cachorro pode entrar e tem área própria?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
-      "verdict": "nao_diz",
-      "quote": ""
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "道の駅甘楽　定休日と営業時間のお知らせ"
      }
     ],
-    "read_at": "2026-12-04T19:12:45+09:00",
+    "read_at": "2026-12-04T20:16:12+09:00",
     "read_pages": [
-     "http://www.vill.shosanbetsu.lg.jp/",
-     "http://www.vill.shosanbetsu.lg.jp/kankoumiryoku/shosanbetsumura/"
+     "http://www.town.kanra.gunma.jp/s-busan/busan/news/01.html"
+    ],
+    "endereco": "〒370-2202 群馬県甘楽郡甘楽町大字小幡444-1 電話：0274-74-5445 ファクス："
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 甘楽",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+    "domain": "www.kanto-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "道の駅 「甘楽」からのお知らせ （過去１カ月以内のものを掲載しています）"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒370-2202　群馬県甘楽郡甘楽町大字小幡444-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 甘楽",
+    "url": "https://www.town.kanra.lg.jp/kanko/spot/busan/index.html",
+    "domain": "www.town.kanra.lg.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "道の駅甘楽　定休日と営業時間のお知らせ"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://www.town.kanra.lg.jp/kanko/spot/busan/index.html"
+    ],
+    "endereco": "群馬県甘楽郡甘楽町大字小幡444-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "甘楽",
+    "url": "https://www.michi-no-eki.jp/stations/views/19097",
+    "domain": "www.michi-no-eki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "sim",
+      "quote": "温泉施設",
+      "armadilha": "corrigido"
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00～18:00（施設により異なる）＜休　1/1＞"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://www.michi-no-eki.jp/stations/views/19097"
+    ],
+    "endereco": "370-2202 群馬県甘楽郡甘楽町大字小幡444-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 甘楽(甘楽町)",
+    "url": "https://kanra-oda.pensions-yoyaku.com/",
+    "domain": "kanra-oda.pensions-yoyaku.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間は売店9:00〜18:00"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://kanra-oda.pensions-yoyaku.com/"
+    ],
+    "endereco": "群馬県甘楽郡甘楽町大字小幡444-1    営業時間  売店9:00〜18:00 2026年10月"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅　甘楽",
+    "url": "https://michinoeki.around-japan.jp/10-Gunma/gunma-22.html",
+    "domain": "michinoeki.around-japan.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "rebaixado"
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 : 9:00～18:00"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://michinoeki.around-japan.jp/10-Gunma/gunma-22.html"
+    ],
+    "endereco": "群馬県甘楽郡甘楽町大字小幡444-1"
+   },
+   {
+    "layer": "artigo",
+    "name": "道の駅甘楽",
+    "url": "https://drive.sapa-highway.com/michinoeki/gunma-kanra-michinoeki/",
+    "domain": "drive.sapa-highway.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao",
+      "quote": "（※近くに日帰り温泉施設もあります）"
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "sim",
+      "quote": "※駐車場でのキャンプ行為や車外での調理は厳禁ですのでマナーを守って利用しましょう。"
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "休館日は原則として元日（1月1日）のみで、年中無休で営業しているため"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://drive.sapa-highway.com/michinoeki/gunma-kanra-michinoeki/"
+    ]
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅甘楽",
+    "url": "https://www.dan-b.com/sh_mitikanra/",
+    "domain": "www.dan-b.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar e tem área própria?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00～18:00 (フードコート10:30～16:30 / 食堂11:30～16:00)"
+     }
+    ],
+    "read_at": "2026-12-04T20:16:12+09:00",
+    "read_pages": [
+     "https://www.dan-b.com/sh_mitikanra/"
     ]
    }
   ],
-  "answered": 0,
+  "answered": 7,
   "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+   "Li 7 páginas oficiais — 7 responderam às suas perguntas.",
+   "【道の駅甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+   "【道の駅 甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+   "【道の駅 甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+   "Contexto (sem selo): 【道の駅甘楽】 Tem banho ou onsen: NÃO PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
   ],
   "eye_errors": {
-   "gemini": "JSONDecodeError code=None: Invalid control character at: line 17 column 23 (char 282)"
+   "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
   },
-  "eye_calls": 2,
+  "eye_calls": 11,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
@@ -3130,23 +3425,16 @@
  ],
  "changes": [
   {
-   "name": "道の駅香りの里たきのうえ",
-   "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html",
-   "at": "2026-12-04T18:37:50+09:00",
+   "name": "今日の相泊温泉",
+   "url": "https://rausu-shiretoko.com/",
+   "at": "2026-12-04T19:42:12+09:00",
    "diffs": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
-    },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "from": "nao_diz",
-     "to": "nao",
-     "quote": "営業時間  特産品案内所 9：00～17：30"
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
     }
    ]
   }
