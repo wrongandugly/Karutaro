@@ -6454,5 +6454,235 @@
    "criterio": "car_sleep",
    "url": "http://minorinosato-togane.com/"
   }
+ },
+ {
+  "id": "L-e95723",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "A página mostrou uma tabela de preços genérica da cidade",
+  "did": "A leitura extraiu o número da tabela como se fosse a tarifa do onsen",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\" por falta de evidência direta",
+  "lesson": "Verifique se o valor citado está explicitamente ligado ao onsen antes de usá‑lo",
+  "evidence": {
+   "quote": "料金表（町外者）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e957235957c7",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 103",
+   "criterio": "onsen",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html"
+  }
+ },
+ {
+  "id": "L-f508e3",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "O texto descreve a existência de um onsen no local, mas não indica preço",
+  "did": "A leitura assumiu que a menção geral confirma tarifa disponível",
+  "result": "Veredito incorreto, passou de \"sim\" para \"nao_diz\"",
+  "lesson": "Só cite preços quando a citação menciona explicitamente o valor da taxa",
+  "evidence": {
+   "quote": "温泉がある道の駅です。敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
+   "url": "https://agakanren.com/tourism/341/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f508e3b48641",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 103",
+   "criterio": "onsen",
+   "url": "https://agakanren.com/tourism/341/"
+  }
+ },
+ {
+  "id": "L-b1ccc8",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "A página lista apenas o nome do onsen dentro do parque",
+  "did": "A leitura tratou o nome como prova de tarifa disponível",
+  "result": "Veredito alterado para \"nao_diz\" por ausência de preço",
+  "lesson": "Não inferir tarifas a partir de nomes; procure a seção de preços específica",
+  "evidence": {
+   "quote": "応徳温泉 くつろぎの湯・足湯（道の駅 六合内）",
+   "url": "https://tabiiro.jp/plan/3351/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b1ccc8b6267a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 103",
+   "criterio": "onsen",
+   "url": "https://tabiiro.jp/plan/3351/"
+  }
+ },
+ {
+  "id": "L-8d84b0",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Informação de um RVパーク de outro local foi usada para responder sobre o estacionamento do local consultado",
+  "did": "A camada secundária citou detalhes de um parque irmão como se fosse do mesmo lugar",
+  "result": "Conflito entre \"nao_diz\" oficial e \"sim\" da camada secundária",
+  "lesson": "Confirme que a fonte refere‑se ao local exato antes de aplicar a informação",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "http://www.michinoeki-ichikawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8d84b02bdbf0",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 325",
+   "criterio": "car_sleep",
+   "url": "http://www.michinoeki-ichikawa.jp/"
+  }
+ },
+ {
+  "id": "L-839a0a",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Mesmo erro de confundir informação de parque irmão com o local solicitado",
+  "did": "Usou a mesma citação de outro RVパーク como prova de carro‑sleep",
+  "result": "Resposta divergente entre \"nao_diz\" e \"sim\"",
+  "lesson": "Sempre verifique o endereço ou nome completo para garantir que a citação corresponde ao local pesquisado",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://www.michinoeki-ichikawa.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "839a0a44665d",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 325",
+   "criterio": "car_sleep",
+   "url": "https://www.michinoeki-ichikawa.jp/"
+  }
+ },
+ {
+  "id": "L-6f5ed6",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Citação de RVパーク de outro local foi usada em rede social como evidência",
+  "did": "A camada secundária citou o mesmo texto de parque irmão para responder",
+  "result": "Conflito entre \"nao_diz\" oficial e \"sim\" da camada secundária",
+  "lesson": "Ao usar fontes de redes sociais, confirme que o conteúdo descreve o local em questão, não outro similar",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://x.com/michinoeki1kw"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6f5ed6ca2c2c",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 325",
+   "criterio": "car_sleep",
+   "url": "https://x.com/michinoeki1kw"
+  }
+ },
+ {
+  "id": "L-ca96c6",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "A página mostrou horário de funcionamento, não informação de fechamento permanente",
+  "did": "A camada secundária citou horário como prova de \"closed\"",
+  "result": "Desacordo entre \"nao_diz\" oficial e \"nao\" da camada secundária",
+  "lesson": "Use apenas fontes que afirmem explicitamente o status de fechamento; horários de abertura não são evidência de fechamento",
+  "evidence": {
+   "quote": "開館時間 9:00 ～ 22:00",
+   "url": "https://x.com/michinoeki1kw"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ca96c654c3bd",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 325",
+   "criterio": "closed",
+   "url": "https://x.com/michinoeki1kw"
+  }
+ },
+ {
+  "id": "L-b6d9d2",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Informação de RVパーク de outro local foi aplicada ao parque verde de Tateyama",
+  "did": "Citação de parque irmão usada como prova de carro‑sleep",
+  "result": "Resposta divergente entre \"nao_diz\" e \"sim\"",
+  "lesson": "Antes de aceitar uma citação, verifique se o nome do estabelecimento e a URL correspondem ao local pesquisado",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。 RVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。 利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://greenfarm-tateyama.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b6d9d28f721f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 326",
+   "criterio": "car_sleep",
+   "url": "https://greenfarm-tateyama.com/"
+  }
+ },
+ {
+  "id": "L-9587c5",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Mesmo erro de confundir parque irmão ao responder sobre carro‑sleep em Maruchiba",
+  "did": "Citação de outro RVパーク usada como evidência",
+  "result": "Conflito entre \"nao_diz\" e \"sim\"",
+  "lesson": "Sempre cruze‑verifique a localização da fonte; não transfira informações de um parque para outro sem confirmação",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。 RVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。 利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://maruchiba.jp/spot/detail_11708.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9587c52fb5d5",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 326",
+   "criterio": "car_sleep",
+   "url": "https://maruchiba.jp/spot/detail_11708.html"
+  }
+ },
+ {
+  "id": "L-4631c9",
+  "created_run": "47259305136",
+  "created_at": "2026-12-04T13:13:02+09:00",
+  "situation": "Citação de RVパーク de outro local usada para responder sobre carro‑sleep em Life‑Style Chiba",
+  "did": "A camada secundária aplicou texto de parque irmão ao local consultado",
+  "result": "Desacordo entre \"nao_diz\" oficial e \"sim\" da camada secundária",
+  "lesson": "Confirme que a URL e o nome do estabelecimento na citação correspondem ao local da pergunta antes de usar como prova",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。 RVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。 利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://life-style.chiba.jp/facility/117/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4631c98ab2a1",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 326",
+   "criterio": "car_sleep",
+   "url": "https://life-style.chiba.jp/facility/117/"
+  }
  }
 ]
