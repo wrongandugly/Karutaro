@@ -1,0 +1,79 @@
+name: Diagnóstico — auto-diagnóstico dos vermelhos do vigia
+
+# Família diagnostico/: o DIAGNÓSTICO lê os vermelhos de
+# cada ronda do vigia de código e aplica a biblioteca de
+# padrões (P1: teste de custo envelhecido do B22 — único
+# remédio, e só na constante do teste; P2: teste encostado
+# em arquivo vivo — detecção). Forma desconhecida vira
+# DÚVIDA com evidência em diagnostico/duvidas.json; quem
+# decide é o Jarbas. Determinístico, zero LLM/olho.
+# REGRAS DE OURO: nunca apaga; escreve SÓ em diagnostico/
+# (RELATORIO.md, duvidas.json, registro.json) e, no remédio
+# P1, na constante de analise/teste_reparos.py.
+#
+# Encadeamento:
+#   1. workflow_run — dispara quando a ronda do Vigia de
+#      código termina (o vigia roda 05:00 JST e a cada push
+#      de .py; o diagnóstico vem logo atrás);
+#   2. agenda de segurança — cron '0 21 * * *' = 06:00 JST
+#      diário: se o sinal falhar, roda sobre a ronda do
+#      vigia como estiver (a ronda é idempotente pela chave
+#      commit+horário da ronda do vigia).
+# O gatilho de push cobre só o CÓDIGO da família e este
+# workflow: as saídas da rodada não redisparam — sem laço.
+# O checkout é completo (fetch-depth 0): o comentário do
+# remédio P1 compara a banda atual da ficha com a anterior
+# pelo histórico git.
+
+on:
+  workflow_run:
+    workflows:
+      - "Vigia de código — portão central e ronda de saúde do código"
+    types:
+      - completed
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'diagnostico/**/*.py'
+      - '.github/workflows/diagnostico.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: diagnostico
+  cancel-in-progress: false
+
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes da família
+        run: python3 -m diagnostico.teste_diagnostico
+      - name: A rodada do diagnóstico
+        run: python3 -m diagnostico.diagnostico
+      - name: Grava os resultados se mudaram
+        run: |
+          git config user.name "diagnostico-bot"
+          git config user.email "diagnostico@againdex"
+          git add diagnostico/RELATORIO.md diagnostico/duvidas.json diagnostico/registro.json analise/teste_reparos.py
+          if git diff --cached --quiet; then
+            echo "nada a gravar"
+            exit 0
+          fi
+          git commit -m "diagnostico: relatório da rodada"
+          for tentativa in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
