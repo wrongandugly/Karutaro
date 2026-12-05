@@ -4,39 +4,39 @@ Rodada de **2026-12-05** (corte de produção: 2026-12-05). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **571**
+- Candidatos na produção desde o corte: **585**
 - Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
 - Leituras de fonte: 23 · chamadas de olho: 0 (teto 0)
-- **Concordância: 100.0%** (17 concordam · 0 viraram dúvida · 7 sem conferência)
+- **Concordância: 90.9%** (10 concordam · 1 viraram dúvida · 13 sem conferência)
 
 ## A amostra, item a item
 
-- ✓ concorda — dataset — サーモンパーク千歳 — especialidade: O salmão do rio Chitose — o complexo abriga o aquário サケのふるさと 千歳水族館, com observação subaquática do rio (citação verbatim na fonte relida)
-- ✓ concorda — dataset — しかべ間歇泉公園 — banho no local: TEM banho (ashiyu) (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 茶倉駅 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 道の駅 甘楽 (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — dataset — 愛ランド湧別 — especialidade: Produtos processados de vieira de Yūbetsu, na loja YOU Shop (citação verbatim na fonte relida)
-- ✓ concorda — dataset — るもい — especialidade: Produtos de かずの子 (ovas de arenque), o símbolo de Rumoi — incluindo o かずの子ジェラート com uma peça inteira por cima (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 奥伊勢木つつ木館 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅さかい (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — nao_diz (A estação está fechada ou em reforma?) (fonte_nao_respondeu: HTTP Error 429: Too Many Requests)
-- ✓ concorda — ficha — 茶臼山高原 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — dataset — 樹海ロード日高 — especialidade: Yamabe ten-soba do restaurante de soba artesanal Tarō (peixe yamame do rio Saru) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — nao_diz (A estação está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — スタジオツアー東京 (Preço dos ingressos?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — 道の駅おおた (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — dataset — 絵本の里けんぶち — especialidade: Soft cream de shiso, sanduíches de frango local e ばあばのキヌアみそ (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 道の駅「伊豆月ケ瀬」 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — dataset — 名水の郷きょうごく — especialidade: Produtos da água famosa de Kyogoku: 京極の名水 (água mineral do ふきだし湧水）, 名水珈琲 e 名水珈琲ゼリー (citação verbatim na fonte relida)
-- ✓ concorda — dataset — にしおこっぺ花夢 — especialidade: Soft cream de leite de vacas criadas a pasto (grass-fed) e conservas de carne de veado e de urso (鹿夢缶・ひぐま缶) (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 奥伊勢木つつ木館 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — dataset — 道の駅八ッ場ふるさと館 — funcionamento: NÃO (ver citação) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — dataset — みついし — especialidade: Konbu de Mitsuishi, famoso no Japão inteiro; também o Ganso Mitsuishi Yōkan (citação verbatim na fonte relida)
+- · sem conferência — ficha — 道の駅「たまつくり」 (Estação está fechada?) (fonte_nao_respondeu: <urlopen error timed out>)
+- · sem conferência — dataset — 道の駅八ッ場ふるさと館 — funcionamento: NÃO (ver citação) (fonte_nao_respondeu: <urlopen error timed out>)
+- · sem conferência — ficha — 信州 渋温泉 (Pode tatuagem?) (fonte_nao_respondeu: <urlopen error timed out>)
 - · sem conferência — ficha — 下諏訪温泉 (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — dataset — とうま — especialidade: Melancia Densuke, vendida na estação na estação do ano, além de melão e milho (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 道の駅 あやま (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — dataset — 道の駅オアシスなんもく — funcionamento: a fonte oficial não diz (campo sem marcador determinístico nesta v1)
+- ✓ concorda — dataset — ハウスヤルビ奈井江 — especialidade: Sorvete artesanal do café (baunilha, milho, abóbora) (citação verbatim na fonte relida)
+- · sem conferência — ficha — ワーナー・ブラザース公式サイト (Horário de funcionamento?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — dataset — つぐ高原グリーンパーク — cachorro (pet): a fonte oficial não diz (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — らんこし・ふるさとの丘 — especialidade: Sorvete artesanal de leite recém-ordenhado e soba de farinha de Rankoshi (ふるさとの丘のそば) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 道の駅かつら (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — びえい「白金ビルケ」 — banho no local: TEM banho (chuveiro) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 菰野 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — nao_diz (Está fechado ou em reforma?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
+- ✓ concorda — ficha — ゆとりえせとや (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — さらべつ — especialidade: Beef curry 'Tokachi Kōfuku-yuki' (prêmio de excelência em feira de alimentos processados) e os produtos de sumomo (ameixa) (citação verbatim na fonte relida)
+- ⚠ DÚVIDA — dataset — 上野 — cachorro (pet): PODE (citação não confere verbatim na fonte relida)
+- · sem conferência — ficha — Página de desafio AWS WAF (não é a página do local) (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — dataset — とうや湖 — cenário: lago (citação verbatim na fonte relida)
+- · sem conferência — ficha — ワーナー・ブラザース公式サイト (Preço dos ingressos?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 
-## Dúvidas abertas (3)
+## Dúvidas abertas (4)
 
 ### 1. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
 
@@ -56,6 +56,12 @@ Rodada de **2026-12-05** (corte de produção: 2026-12-05). O revisor é o segun
 - **No banco:** veredito `nao` · citação: 午前10時～午後7時 最終受付：午後6時　定休日：木曜日
 - **Na releitura:** evidência `sim` · citação: 臨時休業のお知らせ【道の駅たばやま】 · força: literal
 
+### 4. [citacao_nao_confere] dataset — 上野 — cachorro (pet): PODE
+
+- Aberta em 2026-12-05 · campo: dog · fonte: https://www.uenomura.jp/tourism/buy/michinoeki.html
+- **No banco:** veredito `sim` · citação: ドッグラン 元ゴルフ練習場のドッグラン 山間で自然に囲まれている ドックランは駐車場から400mほど
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
 ## Histórico de rodadas
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
@@ -64,6 +70,7 @@ Rodada de **2026-12-05** (corte de produção: 2026-12-05). O revisor é o segun
 | 2026-12-03 | 24 | 6 | 0 | 18 | 100.0% |
 | 2026-12-05 | 24 | 10 | 3 | 11 | 76.9% |
 | 2026-12-05 | 24 | 17 | 0 | 7 | 100.0% |
+| 2026-12-05 | 24 | 10 | 1 | 13 | 90.9% |
 
 ## Limites declarados
 
