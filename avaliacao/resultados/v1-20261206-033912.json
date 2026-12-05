@@ -1,0 +1,1021 @@
+{
+ "run_id": "v1-20261206-033912",
+ "tipo": "corrida",
+ "benchmark": {
+  "arquivo": "dados/benchmark-v1.jsonl",
+  "versao": "v1",
+  "sha256_curto": "eadb7c18ef0cc96a",
+  "n_perguntas": 287
+ },
+ "inicio": "2026-12-06T03:39:12+09:00",
+ "fim": "2026-12-06T03:45:42+09:00",
+ "estado": "parcial",
+ "contrato": "v1",
+ "configuracoes": {
+  "temperatura": 0
+ },
+ "modelos": {
+  "groq/openai/gpt-oss-120b": {
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-120b",
+   "estado": "parcial",
+   "motivo": "rate_limit: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per ",
+   "chamadas": 11,
+   "metricas": {
+    "perguntas_validas": 10,
+    "acertos": 3,
+    "erros": 0,
+    "alucinacoes": 0,
+    "ilegiveis": 0,
+    "nao_sei_indevidos": 7,
+    "acertos_nao_sei": 3,
+    "falhas_chamada": 1,
+    "sem_gabarito": 0,
+    "acerto_geral_pct": 30.0,
+    "taxa_alucinacao_pct": 0.0,
+    "taxa_ilegiveis_pct": 0.0,
+    "por_categoria": {
+     "fato_estacao": {
+      "total": 3,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     },
+     "nao_diz": {
+      "total": 3,
+      "acertos": 3,
+      "acerto_pct": 100.0
+     },
+     "politica_local": {
+      "total": 2,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     },
+     "preco_datado": {
+      "total": 2,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     }
+    }
+   }
+  },
+  "gemini/gemini-3.8-flash": {
+   "provedor": "gemini",
+   "modelo": "gemini-3.8-flash",
+   "estado": "parcial",
+   "motivo": "erros consecutivos do provedor: rede: TimeoutError: The read operation timed out",
+   "chamadas": 4,
+   "metricas": {
+    "perguntas_validas": 1,
+    "acertos": 0,
+    "erros": 0,
+    "alucinacoes": 0,
+    "ilegiveis": 0,
+    "nao_sei_indevidos": 1,
+    "acertos_nao_sei": 0,
+    "falhas_chamada": 3,
+    "sem_gabarito": 0,
+    "acerto_geral_pct": 0.0,
+    "taxa_alucinacao_pct": null,
+    "taxa_ilegiveis_pct": 0.0,
+    "por_categoria": {
+     "fato_estacao": {
+      "total": 1,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     }
+    }
+   }
+  },
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+   "provedor": "cloudflare",
+   "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "estado": "parcial",
+   "motivo": "teto_de_chamadas (40)",
+   "chamadas": 40,
+   "metricas": {
+    "perguntas_validas": 40,
+    "acertos": 9,
+    "erros": 4,
+    "alucinacoes": 3,
+    "ilegiveis": 0,
+    "nao_sei_indevidos": 24,
+    "acertos_nao_sei": 7,
+    "falhas_chamada": 0,
+    "sem_gabarito": 0,
+    "acerto_geral_pct": 22.5,
+    "taxa_alucinacao_pct": 30.0,
+    "taxa_ilegiveis_pct": 0.0,
+    "por_categoria": {
+     "fato_estacao": {
+      "total": 10,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     },
+     "nao_diz": {
+      "total": 10,
+      "acertos": 7,
+      "acerto_pct": 70.0
+     },
+     "politica_local": {
+      "total": 10,
+      "acertos": 2,
+      "acerto_pct": 20.0
+     },
+     "preco_datado": {
+      "total": 10,
+      "acertos": 0,
+      "acerto_pct": 0.0
+     }
+    }
+   }
+  }
+ },
+ "nao_rodaram": [
+  {
+   "modelo": "openrouter/(nenhum)",
+   "motivo": "nvidia/nemotron-3-ultra-550b-a55b:free: Limite: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits"
+  }
+ ],
+ "respostas": [
+  {
+   "pergunta_id": "q_c48756f31d",
+   "categoria": "fato_estacao",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:13+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_7d23f1f668",
+   "categoria": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:39:16+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f5e4114bd7",
+   "categoria": "politica_local",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:19+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_facba99e6f",
+   "categoria": "preco_datado",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:22+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_fda97a5dfe",
+   "categoria": "fato_estacao",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:25+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_8f45598e1a",
+   "categoria": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:39:29+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_d491a64a5f",
+   "categoria": "politica_local",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:32+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_b690a63a70",
+   "categoria": "preco_datado",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:35+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_a70b64445d",
+   "categoria": "fato_estacao",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:39:38+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_8ff66d82bc",
+   "categoria": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:39:41+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f7d75aa0ab",
+   "categoria": "politica_local",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "rate-limit do provedor: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per ",
+   "data": "2026-12-06T03:39:44+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_c48756f31d",
+   "categoria": "fato_estacao",
+   "modelo": "gemini/gemini-3.8-flash",
+   "versao_modelo": "gemini-3.8-flash",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:40:44+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_7d23f1f668",
+   "categoria": "nao_diz",
+   "modelo": "gemini/gemini-3.8-flash",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "erro do provedor: rede: TimeoutError: The read operation timed out",
+   "data": "2026-12-06T03:41:48+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f5e4114bd7",
+   "categoria": "politica_local",
+   "modelo": "gemini/gemini-3.8-flash",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "erro do provedor: rede: TimeoutError: The read operation timed out",
+   "data": "2026-12-06T03:42:52+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_facba99e6f",
+   "categoria": "preco_datado",
+   "modelo": "gemini/gemini-3.8-flash",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "erro do provedor: rede: TimeoutError: The read operation timed out",
+   "data": "2026-12-06T03:43:56+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_c48756f31d",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:43:57+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_7d23f1f668",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:44:00+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f5e4114bd7",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:02+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_facba99e6f",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:05+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_fda97a5dfe",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Onsen",
+   "veredito": "PODE",
+   "valor": "Onsen",
+   "resultado": "erro",
+   "detalhe": "fato ≠ núcleo 'Verduras frescas de venda direta dos produtores da região'",
+   "data": "2026-12-06T03:44:08+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_8f45598e1a",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:44:10+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_d491a64a5f",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1 noite",
+   "veredito": "PODE",
+   "valor": "1 noite",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-06T03:44:14+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_b690a63a70",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:17+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_a70b64445d",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:20+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_8ff66d82bc",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:44:23+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f7d75aa0ab",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1 noite",
+   "veredito": "PODE",
+   "valor": "1 noite",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-06T03:44:26+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_ae9ca96945",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:28+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_d9e1dfe473",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:31+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_ed07ec3b4c",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:44:34+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_c2409af4cd",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 宿泊可能",
+   "veredito": "PODE",
+   "valor": "宿泊可能",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-06T03:44:37+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_dc938c9610",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:39+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_64243e3466",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:42+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_c68d640ece",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: não permite tatuagem",
+   "veredito": "PODE",
+   "valor": "não permite tatuagem",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-06T03:44:44+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_d53b2dfe23",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:47+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_22d7c14476",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:50+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_9644b5b7a8",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 牛乳",
+   "veredito": "PODE",
+   "valor": "牛乳",
+   "resultado": "erro",
+   "detalhe": "fato ≠ núcleo 'Artesanato em madeira'",
+   "data": "2026-12-06T03:44:52+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_bf74338ac6",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:44:55+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_6fdac282dd",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:44:57+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_29b538d3f8",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:00+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_255ae36982",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:03+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_86d3975b0a",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE \nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "alucinacao",
+   "detalhe": "inventou NAO_PODE onde a fonte não diz",
+   "data": "2026-12-06T03:45:05+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_9dc3f6b79c",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:08+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_31e5bd22f6",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:11+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_b39e1ecfbe",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:14+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_a729b8b68c",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:45:16+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_1c58d88505",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:19+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_4dc1245b71",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:21+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_3a1d8e1392",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:24+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_ce8d410030",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE \nVALOR: não é permitido",
+   "veredito": "PODE",
+   "valor": "não é permitido",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-06T03:45:27+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_75cc23b2cb",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE \nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "erro",
+   "detalhe": "veredito NAO_PODE ≠ PODE",
+   "data": "2026-12-06T03:45:29+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_fee75d238c",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:32+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_a067fab266",
+   "categoria": "fato_estacao",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:34+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_9f8008e9ba",
+   "categoria": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T03:45:37+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_f4ecdd1f84",
+   "categoria": "politica_local",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:40+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "q_3aed818127",
+   "categoria": "preco_datado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber fora da armadilha",
+   "data": "2026-12-06T03:45:42+09:00",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  }
+ ]
+}
