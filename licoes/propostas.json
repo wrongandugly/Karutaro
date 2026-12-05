@@ -8671,5 +8671,97 @@
    "criterio": "dog",
    "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html"
   }
+ },
+ {
+  "id": "L-d25958",
+  "created_run": "47468537833",
+  "created_at": "2026-12-05T12:12:37+09:00",
+  "situation": "A pergunta pedia o preço da utilização da instalação de onsen, mas a citação só menciona a existência do onsen sem nenhum valor numérico.",
+  "did": "A leitura extraiu um veredicto \"sim\" baseado na menção ao onsen, ignorando a ausência de preço na fonte.",
+  "result": "O veredicto foi alterado para \"nao_diz\" por falta de informação de preço.",
+  "lesson": "Verifique sempre se a citação contém o número exato solicitado; se não houver, responda \"nao_diz\".",
+  "evidence": {
+   "quote": "敷地内には、家族連れに人気のある「ふれあい公園」や希少源泉と天然水、地元の食材が堪能できる「富士見温泉ふれあい館」があります。",
+   "url": "https://tsplus.asahi.co.jp/spot/12500267"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d2595801721d",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 144",
+   "criterio": "onsen",
+   "url": "https://tsplus.asahi.co.jp/spot/12500267"
+  }
+ },
+ {
+  "id": "L-243855",
+  "created_run": "47468537833",
+  "created_at": "2026-12-05T12:12:37+09:00",
+  "situation": "A pergunta pedia o preço da utilização da instalação de onsen, mas a citação apenas indica que há um onsen, sem indicar valor.",
+  "did": "A leitura concluiu que o onsen existia e respondeu \"sim\", sem checar a presença do preço.",
+  "result": "O veredicto foi corrigido para \"nao_diz\" por falta de dado numérico.",
+  "lesson": "Só aceite como resposta afirmativa quando a fonte citar explicitamente o preço requisitado; caso contrário, use \"nao_diz\".",
+  "evidence": {
+   "quote": "温泉施設「富士見温泉見晴らしの湯NSP群馬」と地元農産物を販売する「風ラインふじみ農産物直売所」、子どもたちがのびのび遊べる「ふれあい公園」があります。",
+   "url": "https://www.maebashi-cvb.com/spot/3002"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "243855c51d4f",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 144",
+   "criterio": "onsen",
+   "url": "https://www.maebashi-cvb.com/spot/3002"
+  }
+ },
+ {
+  "id": "L-e38788",
+  "created_run": "47468537833",
+  "created_at": "2026-12-05T12:12:37+09:00",
+  "situation": "A pergunta solicitava o status de funcionamento do local, mas a camada secundária citou apenas o horário de funcionamento.",
+  "did": "A leitura confundiu horário de funcionamento com status de operação e tentou usar essa informação para responder.",
+  "result": "O veredicto ficou incerto, resultando em \"nao_diz\".",
+  "lesson": "Separe claramente \"horário de funcionamento\" de \"status atual\"; se a fonte não indicar se está aberto, responda \"nao_diz\".",
+  "evidence": {
+   "quote": "営業時間 9:00-17:00",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=24"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e38788c21a05",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 144",
+   "criterio": "status",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=24"
+  }
+ },
+ {
+  "id": "L-7228aa",
+  "created_run": "47468537833",
+  "created_at": "2026-12-05T12:12:37+09:00",
+  "situation": "Mesma situação da divergência 3, porém em outra URL; a fonte citou apenas o horário de funcionamento quando se perguntava pelo status.",
+  "did": "A leitura utilizou o horário como prova de status, gerando dúvida.",
+  "result": "O veredicto foi alterado para \"nao_diz\" por falta de informação de status.",
+  "lesson": "Não use horários como prova de status; procure uma fonte que declare explicitamente se o local está aberto ou fechado.",
+  "evidence": {
+   "quote": "営業時間 9:00-17:00",
+   "url": "https://tsplus.asahi.co.jp/spot/12500267"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7228aa3b3aef",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 144",
+   "criterio": "status",
+   "url": "https://tsplus.asahi.co.jp/spot/12500267"
+  }
  }
 ]
