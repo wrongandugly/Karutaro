@@ -265,21 +265,36 @@ r4 = M.montar(str(tmp2))
 ok(r4["adicionados"] == 0,
    "montador: segunda passada e idempotente")
 
-# ---------- (iv) estado real do repo: fila cheia nao monta ----------
+# ---------- (iv) estado CONGELADO do repo: fila cheia nao monta ----------
+# Ate 2026-12-04 esta secao lia os arquivos VIVOS da raiz
+# (wants/facts/cadastro/leve/results-*.json). As ondas da manha
+# os reescrevem sem parar: em 2026-12-05 a enfileirada das 04:46
+# pos o QUERO 349 em leve.json no meio da comparacao e a suite
+# quebrou sem nada errado no Pacote B — a doenca P2 (teste
+# encostado em arquivo vivo). Decisao 2026-12-05: a secao le a
+# fixture fixtures/pacote-b/ (copias byte a byte da raiz no
+# commit 8905618; procedencia em fixtures/pacote-b/
+# PROVENIENCIA.md). As assercoes sao as mesmas; so a fonte dos
+# insumos parou no tempo. A recomputacao independente usa o
+# leve.json DA FIXTURE — o mesmo insumo que o montar() le
+# (antes era set() fixo: a comparacao so fechava enquanto o
+# leve.json vivo estava vazio).
 _repo = Path(__file__).resolve().parent
-if (_repo / "wants.json").exists() \
-        and (_repo / "cadastro-michi.json").exists():
-    _w = json.loads((_repo / "wants.json").read_text(encoding="utf-8"))
-    _f = json.loads((_repo / "facts.json").read_text(encoding="utf-8")) \
-        if (_repo / "facts.json").exists() else []
-    _res = M.numeros_resultados(str(_repo))
-    _prof = M.profundidade_fila_profunda(_w, _f, _res, set())
-    _r = M.montar(str(_repo), dry_run=True)
+_fix = _repo / "fixtures" / "pacote-b"
+if (_fix / "wants.json").exists() \
+        and (_fix / "cadastro-michi.json").exists():
+    _w = json.loads((_fix / "wants.json").read_text(encoding="utf-8"))
+    _f = json.loads((_fix / "facts.json").read_text(encoding="utf-8")) \
+        if (_fix / "facts.json").exists() else []
+    _res = M.numeros_resultados(str(_fix))
+    _leve_fix = set(M.carregar_fila(str(_fix), "leve.json"))
+    _prof = M.profundidade_fila_profunda(_w, _f, _res, _leve_fix)
+    _r = M.montar(str(_fix), dry_run=True)
     ok(_r["profundidade"] == len(_prof),
-       f"montador real: profundidade profunda = {len(_prof)}")
+       f"montador fixture: profundidade profunda = {len(_prof)}")
     if len(_prof) >= M.LIMITE_FILA:
         ok(_r["adicionados"] == 0 and _r["modo"] is None,
-           "montador real: fila funda cheia NAO enfileira nada")
+           "montador fixture: fila funda cheia NAO enfileira nada")
 
 print()
 if FALHAS:

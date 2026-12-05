@@ -32,3 +32,12 @@ robô `diagnostico/` registra: teste encostado em arquivo vivo).
   evidência do caso.
 - **Congelada em:** 2026-12-04, no remédio P2 do
   auto-diagnóstico (família `diagnostico/`).
+
+## pacote-b/ (subpasta)
+
+Estado congelado da raiz (cadastro, wants, facts, leve e os
+`results-*.json`) que a seção (iv) de `test_pacote_b.py`
+lê — congelado em 2026-12-05, pela mesma lição P2: a
+seção lia os arquivos vivos e a onda das 04:46 mudou a
+fila no meio da comparação. Procedência completa em
+`pacote-b/PROVENIENCIA.md`.
