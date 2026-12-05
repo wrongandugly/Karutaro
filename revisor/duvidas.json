@@ -26,6 +26,66 @@
     "fundamento": "a citação 「駐車場、トイレは24時間利用できます。（休止中、臨時休業を除く）」 afirma operação 24h; o fechamento aparece só dentro da exceção condicional — hipótese, não fechamento do lugar (mesma classe dos 2 fechamentos anulados na estreia do arrumador)",
     "acao": "correção de impacto anulada em arrumador/correcoes.json (registro preservado, marcado anulado com o motivo) e item reaberto em faxina/fila-releitura.json; conferência de consumo: nenhum fato do banco (facts.json e dados/dataset-v1.jsonl) carrega o veredito errado — o closed do lugar segue nao_diz; a correção nunca foi consumida"
    }
+  },
+  {
+   "aberta_em": "2026-12-05",
+   "rodada": "2026-12-05",
+   "estado": "aberta",
+   "id": "a883f57baadf106d",
+   "tipo": "correcao_nao_aplicada",
+   "item": "correção mojibake — 道の駅そべつ",
+   "url": "http://sobetsu-fp.co.jp/shisetu01.html",
+   "campo": "closed",
+   "banco": {
+    "veredito": "nao",
+    "citacao": "9:00～17：30",
+    "aplicado_em": null
+   },
+   "releitura": {
+    "citacao": null,
+    "corrigido_por": null,
+    "nota": "o facts.json não mostra a correção como o registro do arrumador declara"
+   }
+  },
+  {
+   "aberta_em": "2026-12-05",
+   "rodada": "2026-12-05",
+   "estado": "aberta",
+   "id": "6f16f8a3810d00c4",
+   "tipo": "veredito_contra_evidencia",
+   "item": "correção impacto — 北陸「道の駅」",
+   "url": "https://www.hokuriku-michinoeki.jp/contents/station/?sta=000018",
+   "campo": "closed",
+   "banco": {
+    "veredito": "sim",
+    "citacao": "駐車場、トイレは24時間利用できます。（休止中、臨時休業を除く）"
+   },
+   "releitura": {
+    "evidencia": "nao",
+    "citacao": "駐車場、トイレは24時間利用できます。（休止中、臨時休業を除く）",
+    "metodo": "texto"
+   },
+   "forca": "mole"
+  },
+  {
+   "aberta_em": "2026-12-05",
+   "rodada": "2026-12-05",
+   "estado": "aberta",
+   "id": "ba059b1218180dbc",
+   "tipo": "veredito_contra_evidencia",
+   "item": "ficha — 丹波山温泉 のめこい湯 道の駅たばやま (Estação está fechada?)",
+   "url": "http://www.nomekoiyu.com/",
+   "campo": "closed",
+   "banco": {
+    "veredito": "nao",
+    "citacao": "午前10時～午後7時 最終受付：午後6時　定休日：木曜日"
+   },
+   "releitura": {
+    "evidencia": "sim",
+    "citacao": "臨時休業のお知らせ【道の駅たばやま】",
+    "metodo": "texto"
+   },
+   "forca": "literal"
   }
  ]
 }
