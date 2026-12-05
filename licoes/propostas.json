@@ -10511,5 +10511,97 @@
    "criterio": "dog",
    "url": "https://yoshimoto.jp/tourism/takeyama/"
   }
+ },
+ {
+  "id": "L-e58a84",
+  "created_run": "47527538895",
+  "created_at": "2026-12-05T23:35:59+09:00",
+  "situation": "A leitura consultou a página https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=7 e inferiu que o local permite pernoite em carro",
+  "did": "Interpretou informação genérica de estacionamento como permissão para dormir no carro",
+  "result": "Veredito alterado para \"sim\" (mas deveria ser \"nao_diz\")",
+  "lesson": "Só conclua car_sleep se houver declaração explícita de pernoite no carro",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=7"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e58a84aa2da6",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅よしおか温泉",
+   "criterio": "car_sleep",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=7"
+  }
+ },
+ {
+  "id": "L-895dff",
+  "created_run": "47527538895",
+  "created_at": "2026-12-05T23:35:59+09:00",
+  "situation": "A leitura consultou a página https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=8 e inferiu que o local permite pernoite em carro",
+  "did": "Interpretou informação genérica de estacionamento como permissão para dormir no carro",
+  "result": "Veredito alterado para \"sim\" (mas deveria ser \"nao_diz\")",
+  "lesson": "Só conclua car_sleep se houver declaração explícita de pernoite no carro",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=8"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "895dffcf1cc9",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅よしおか温泉",
+   "criterio": "car_sleep",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=8"
+  }
+ },
+ {
+  "id": "L-b17cf7",
+  "created_run": "47527538895",
+  "created_at": "2026-12-05T23:35:59+09:00",
+  "situation": "A leitura consultou a página https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=9 e encontrou a expressão \"温泉施設\"",
+  "did": "Confundiu menção genérica de instalações de onsen com a presença de banho onsen disponível",
+  "result": "Veredito alterado para \"nao_diz\" (mas foi marcado como \"sim\")",
+  "lesson": "Exija confirmação explícita de que o local oferece banho onsen, não apenas que possui instalações relacionadas",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=9"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b17cf7d16d2c",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅よしおか温泉",
+   "criterio": "onsen",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=9"
+  }
+ },
+ {
+  "id": "L-9bd887",
+  "created_run": "47527538895",
+  "created_at": "2026-12-05T23:35:59+09:00",
+  "situation": "A leitura consultou a página https://oyakotabimap.com/nagano_onsen/ e inferiu que crianças são permitidas",
+  "did": "Interpretou descrição genérica como permissão para crianças",
+  "result": "Veredito alterado para \"sim\" (mas deveria ser \"nao_diz\")",
+  "lesson": "Procure afirmação explícita sobre aceitação de crianças antes de marcar como permitido",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://oyakotabimap.com/nagano_onsen/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9bd88794b410",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "枇杷の湯",
+   "criterio": "criancas",
+   "url": "https://oyakotabimap.com/nagano_onsen/"
+  }
  }
 ]
