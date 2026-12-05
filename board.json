@@ -1,37 +1,45 @@
 {
  "want": {
-  "number": 183,
-  "what": "道の駅 いまべつ (青森県東津軽郡今別町)",
+  "number": 143,
+  "what": "道の駅 オアシスなんもく (群馬県甘楽郡南牧村)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.michinoeki-tohoku.com/michinoeki/aomori/365 — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=23 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-11-30T13:12:00+09:00",
+  "posted_at": "2026-11-30T13:09:00+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-4 · Tohoku completo + Tochigi/Chiba · fila contínua · Jarbas confere por amostragem + armadilhas"
+  "note": "onda-robo-3 · completa Gunma (as 20 que faltam) · Jarbas confere por amostragem + armadilhas"
  },
  "results": {
   "kind": "fato",
-  "want_number": 183,
-  "want_what": "道の駅 いまべつ (青森県東津軽郡今別町)",
-  "swept_at": "2026-12-05T09:06:59+09:00",
+  "want_number": 143,
+  "want_what": "道の駅 オアシスなんもく (群馬県甘楽郡南牧村)",
+  "swept_at": "2026-12-05T10:05:27+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 2,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 8,
   "rejected": 0,
   "notes": [
+   "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+   "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 05/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 4
+   },
+   {
+    "name": "Artigos/blogs (contexto, sem selo)",
+    "status": "ok",
+    "found": 1
    }
   ],
   "passada": "completa",
@@ -42,33 +50,339 @@
     "label": "Tem banho ou onsen?"
    },
    {
-    "id": "car_sleep",
+    "id": "shachuhaku",
     "label": "Pode dormir no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar?"
+    "label": "Cachorro pode entrar ou tem dog run?"
    },
    {
-    "id": "closed",
-    "label": "Estação está fechada?"
+    "id": "status",
+    "label": "Está fechado ou em reforma?"
    }
   ],
-  "places": [],
-  "answered": 0,
+  "places": [
+   {
+    "layer": "oficial",
+    "name": "道の駅オアシスなんもく",
+    "url": "https://nanmoku.ne.jp/lifehealth/koukyou/oasis/",
+    "domain": "nanmoku.ne.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間／9:00～17:00 定 休 日／直売所 毎週火曜日 年末年始 食堂 火曜日 年末年始"
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://nanmoku.ne.jp/lifehealth/koukyou/oasis/",
+     "https://nanmoku.ne.jp/accessmap"
+    ]
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅オアシスなんもく",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=23",
+    "domain": "www.kanto-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=23",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒370-2803　群馬県甘楽郡南牧村大字千原3-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅オアシスなんもく",
+    "url": "http://oasis.nanmoku.jp/",
+    "domain": "oasis.nanmoku.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao",
+      "quote": "定休日：毎週火曜日、年末年始 営業時間はの 道の駅のTwitterアカウント をご参照ください。"
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "http://oasis.nanmoku.jp/",
+     "http://oasis.nanmoku.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/"
+    ],
+    "endereco": "群馬県甘楽郡南牧村千原3-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅オアシスなんもく",
+    "url": "https://www.shimonita.jp/sightseeing/jp/michi-no-eki/520",
+    "domain": "www.shimonita.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://www.shimonita.jp/sightseeing/jp/michi-no-eki/520",
+     "https://www.shimonita.jp/access/",
+     "https://www.shimonita.jp/michi-no-eki/jpn/transportation/"
+    ],
+    "endereco": "〒370-2803 群馬県甘楽郡南牧村大字千原３−１"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "まちものがたり 愛媛県 道後温泉",
+    "url": "https://tsplus.asahi.co.jp/spot/2900052",
+    "domain": "tsplus.asahi.co.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://tsplus.asahi.co.jp/spot/2900052",
+     "https://tsplus.asahi.co.jp/articles/guide/",
+     "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
+     "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅 ガチャピンズラリー",
+    "url": "https://gachapinsrally.com/kantou/topics/topics-detail.php?id=140",
+    "domain": "gachapinsrally.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://gachapinsrally.com/kantou/topics/topics-detail.php?id=140",
+     "https://gachapinsrally.com/faq.html"
+    ]
+   },
+   {
+    "layer": "artigo",
+    "name": "道の駅よしおか温泉",
+    "url": "https://kaelife.hondaaccess.jp/entry/20230424_02",
+    "domain": "kaelife.hondaaccess.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://kaelife.hondaaccess.jp/entry/20230424_02",
+     "https://www.kirara289.jp/",
+     "https://www.yoshioka-onsen.jp/",
+     "https://rvparksmart.jp/rv-smart/yunoyama-onsen.html",
+     "https://rvparksmart.jp/rv-smart/ichibankan.html"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅よしおか温泉",
+    "url": "https://www.yoshioka-onsen.jp/",
+    "domain": "www.yoshioka-onsen.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuhaku",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar ou tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechado ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-05T10:05:27+09:00",
+    "read_pages": [
+     "https://www.yoshioka-onsen.jp/"
+    ]
+   }
+  ],
+  "answered": 2,
   "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+   "Li 4 páginas oficiais — 2 responderam às suas perguntas.",
+   "【道の駅オアシスなんもく】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar ou tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+   "【道の駅オアシスなんもく】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar ou tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE"
   ],
   "eye_errors": {},
-  "eye_calls": 0,
+  "eye_calls": 12,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
-   "nav_seguida": false
-  },
-  "estacionada": {
-   "motivo": "OUTRO",
-   "nota": "leitura não completou (sem lugares lidos)"
+   "nav_seguida": true
   }
  },
  "wants": [
@@ -3599,13 +3913,27 @@
  ],
  "changes": [
   {
-   "name": "道の駅さとみ",
-   "url": "https://www.kanko-hitachiota.com/page/page001945.html",
-   "at": "2026-12-05T08:40:56+09:00",
+   "name": "道の駅さかい",
+   "url": "https://www.sakaimachi.co.jp/",
+   "at": "2026-12-05T09:46:02+09:00",
    "diffs": [
     {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=3",
+   "at": "2026-12-05T09:46:02+09:00",
+   "diffs": [
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "from": "sim",
      "to": "nao_diz",
      "quote": ""
