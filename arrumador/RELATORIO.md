@@ -1,30 +1,9 @@
 # ARRUMADOR — relatório da corrida
 
-_Corrida de 2026-12-05T10:10:53+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
+_Corrida de 2026-12-05T12:55:44+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
 
-- Pendentes na fila ao abrir: **26** · processados: **25** · consertados: **3** · conferidos sem mudança: **6** · restantes: **17**
-- Leituras de fonte: 23 · chamadas de olho: 0 (teto 0) · teto de itens: 25
-
-## Consertados
-
-- **道の駅そべつ** (mojibake, facts.json)
-  - antes: `9:00�`17�F30�@`
-  - depois: `9:00～17：30`
-- **道の駅そべつ** (mojibake, facts.json)
-  - antes: `9:00�`17�F30�@`
-  - depois: `9:00～17：30`
-- **北陸「道の駅」** (impacto, https://www.hokuriku-michinoeki.jp/contents/station/?sta=000018)
-  - antes: `flip de veredito gravado pelo vigia (北陸「道の駅」): closed: nao → nao_diz`
-  - depois: `closed: fonte voltou a dizer 'sim' (marcador literal) — fato novo em correcoes.json`
-
-## Conferidos sem mudança
-
-- **ららん藤岡** (https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1) — status: releitura consistente com 'nao'
-- **道の駅ららん藤岡** (https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1) — status: releitura consistente com 'nao'
-- **沼田市** (https://www.city.numata.gunma.jp/kanko/shirasawa/1001827.html) — onsen: releitura consistente com 'nao_diz'
-- **ぐりーんふらわー牧場・大胡** (https://www.kohalab.com/ogo-gf-bokujo/about/) — closed: releitura consistente com 'nao'
-- **大胡ヴィレッジ** (https://www.kohalab.com/ogo-gf-bokujo/about/) — closed: releitura consistente com 'nao'
-- **道の駅六合（くに）** (https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html) — onsen: releitura consistente com 'sim'; status: releitura consistente com 'nao'
+- Pendentes na fila ao abrir: **17** · processados: **17** · consertados: **0** · conferidos sem mudança: **0** · restantes: **17**
+- Leituras de fonte: 16 · chamadas de olho: 0 (teto 0) · teto de itens: 25
 
 ## Os que ficam (com o motivo)
 
@@ -44,6 +23,6 @@ _Corrida de 2026-12-05T10:10:53+09:00 (JST) — o arrumador executa os consertos
 - **車中泊ノート** (impacto, https://shachuhaku-note.com/spots/gunma/c4169b41f/michinoeki-kawabadenenpuraza) — car_sleep: fonte voltou a dizer 'nao' (marcador literal) — fato novo em correcoes.json; status: releitura sem evidência pro veredito 'nao' — inconclusivo
 - **https://www.gotokyo.org/jp/spot/1854/index.html** (impacto, https://www.gotokyo.org/jp/spot/1854/index.html) — preco: sem marcador determinístico nesta v1 — requer o leitor da família
 - **草津運動茶屋公園** (impacto, https://www.kusatsu-onsen.ne.jp/kankou/1680.php) — onsen: divergência mole ('sim') — registrada, item fica
-- **草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)** (impacto, https://www.kusatsu-onsen.ne.jp/kankou/1680.php) — teto de itens da corrida — fica pra próxima
+- **草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)** (impacto, https://www.kusatsu-onsen.ne.jp/kankou/1680.php) — onsen: divergência mole ('sim') — registrada, item fica
 
 As correções completas, com procedência, estão em `arrumador/correcoes.json`; os estados da fila, em `faxina/fila-releitura.json` (nada é removido — resolvido é estado, não deleção).
