@@ -1,0 +1,103 @@
+{
+ "kind": "fato",
+ "want_number": 144,
+ "want_what": "道の駅 ふじみ (群馬県前橋市)",
+ "swept_at": "2026-12-05T02:54:18+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 05/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen e quanto custa?"
+  },
+  {
+   "id": "shachuhaku",
+   "label": "Pode pernoitar no carro (車中泊)?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar e tem dog run?"
+  },
+  {
+   "id": "status",
+   "label": "Está fechada ou em reforma?"
+  }
+ ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: sem fim — todas fora do turno",
+ "quota_abort": true,
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅 ふじみ",
+   "url": "https://www.maebashi-cvb.com/spot/3002",
+   "domain": "www.maebashi-cvb.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間  【富士見温泉】 ＜温泉＞ 　月～金曜　10:00-20:00 (19:30が最終入館) 　土・日曜・祝日　11:00-21:00 (20:30が最終入館)"
+    }
+   ],
+   "read_at": "2026-12-05T02:54:18+09:00",
+   "read_pages": [
+    "https://www.maebashi-cvb.com/spot/3002",
+    "https://www.maebashi-cvb.com/access",
+    "https://www.city.maebashi.gunma.jp/bunka_sports_kanko/kanko/3/13829.html"
+   ],
+   "endereco": "〒371-0105　群馬県前橋市富士見町石井1569-1    電話番号   027-230-555"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅 ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 3,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}

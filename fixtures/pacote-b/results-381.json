@@ -1,0 +1,99 @@
+{
+ "kind": "fato",
+ "want_number": 381,
+ "want_what": "道の駅 川根温泉 (静岡県島田市)",
+ "swept_at": "2026-12-04T23:36:29+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 04/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "「道の駅」川根温泉",
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka10.html",
+   "domain": "www.cbr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "コテージや車中泊サイトといった宿泊施設まで備えた複合施設です。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 \n               9:00〜19:00/9:00〜16:30（道の駅売店）\n定休日 \n               火曜日（祝日の場合、翌日）"
+    }
+   ],
+   "read_at": "2026-12-04T23:36:29+09:00",
+   "read_pages": [
+    "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka10.html"
+   ],
+   "endereco": "静岡県島田市川根町笹間渡220"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【「道の駅」川根温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 1,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": false
+ }
+}
