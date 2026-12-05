@@ -1,40 +1,40 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-05** (corte de produção: 2026-12-03). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-05** (corte de produção: 2026-12-05). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **2179**
-- Amostra revisada: **24** (alto risco: 3 · teto da rodada: 24)
-- Leituras de fonte: 24 · chamadas de olho: 0 (teto 0)
-- **Concordância: 76.9%** (10 concordam · 3 viraram dúvida · 11 sem conferência)
+- Candidatos na produção desde o corte: **571**
+- Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
+- Leituras de fonte: 23 · chamadas de olho: 0 (teto 0)
+- **Concordância: 100.0%** (17 concordam · 0 viraram dúvida · 7 sem conferência)
 
 ## A amostra, item a item
 
-- ⚠ DÚVIDA — correção mojibake — 道の駅そべつ (a correção não aparece aplicada no facts.json)
-- ✓ concorda — correção impacto — 車中泊ノート (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ⚠ DÚVIDA — correção impacto — 北陸「道の駅」 (a evidência relida contradiz o veredito gravado)
-- ✓ concorda — ficha — 道の駅 みぶ (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅しらね (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 協和 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅よしおか温泉 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 ロマン街道 しょさんべつ - 初山別村その他 ... - 食べログ食べログhttps://tabelog.com>...>豊富・サロベツ原野周辺 道の駅 (Tem regras sobre pernoitar no carro?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- · sem conferência — ficha — 木の香 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 小坂七滝ワイナリー (Estação está fechada?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ⚠ DÚVIDA — ficha — 丹波山温泉 のめこい湯 道の駅たばやま (Estação está fechada?) (a evidência relida contradiz o veredito gravado)
-- · sem conferência — ficha — 道の駅　ローズマリー公園 (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅 知床・らうす (Está fechada ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — dataset — サーモンパーク千歳 — especialidade: O salmão do rio Chitose — o complexo abriga o aquário サケのふるさと 千歳水族館, com observação subaquática do rio (citação verbatim na fonte relida)
+- ✓ concorda — dataset — しかべ間歇泉公園 — banho no local: TEM banho (ashiyu) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 茶倉駅 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 道の駅 甘楽 (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 開国下田みなと (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — あきた旅のサポートセンター (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅おおうち (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 やいた (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 思川 (Tem banho ou onsen?) (fonte_nao_respondeu: HTTP Error 503: Service Unavailable)
-- ✓ concorda — dataset — 那須与一の郷 — dormir no carro (pernoite): a fonte oficial não diz (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅 鴨川オーシャンパーク (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — ゆとりえせとや (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — にしお岡ノ山 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — dataset — 愛ランド湧別 — especialidade: Produtos processados de vieira de Yūbetsu, na loja YOU Shop (citação verbatim na fonte relida)
+- ✓ concorda — dataset — るもい — especialidade: Produtos de かずの子 (ovas de arenque), o símbolo de Rumoi — incluindo o かずの子ジェラート com uma peça inteira por cima (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 奥伊勢木つつ木館 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅さかい (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — nao_diz (A estação está fechada ou em reforma?) (fonte_nao_respondeu: HTTP Error 429: Too Many Requests)
+- ✓ concorda — ficha — 茶臼山高原 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — 樹海ロード日高 — especialidade: Yamabe ten-soba do restaurante de soba artesanal Tarō (peixe yamame do rio Saru) (citação verbatim na fonte relida)
+- · sem conferência — ficha — スタジオツアー東京 (Preço dos ingressos?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅おおた (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — dataset — 絵本の里けんぶち — especialidade: Soft cream de shiso, sanduíches de frango local e ばあばのキヌアみそ (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 道の駅「伊豆月ケ瀬」 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — dataset — 名水の郷きょうごく — especialidade: Produtos da água famosa de Kyogoku: 京極の名水 (água mineral do ふきだし湧水）, 名水珈琲 e 名水珈琲ゼリー (citação verbatim na fonte relida)
+- ✓ concorda — dataset — にしおこっぺ花夢 — especialidade: Soft cream de leite de vacas criadas a pasto (grass-fed) e conservas de carne de veado e de urso (鹿夢缶・ひぐま缶) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 奥伊勢木つつ木館 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — dataset — 道の駅八ッ場ふるさと館 — funcionamento: NÃO (ver citação) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — dataset — みついし — especialidade: Konbu de Mitsuishi, famoso no Japão inteiro; também o Ganso Mitsuishi Yōkan (citação verbatim na fonte relida)
+- · sem conferência — ficha — 下諏訪温泉 (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — dataset — とうま — especialidade: Melancia Densuke, vendida na estação na estação do ano, além de melão e milho (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 道の駅 あやま (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — dataset — 道の駅オアシスなんもく — funcionamento: a fonte oficial não diz (campo sem marcador determinístico nesta v1)
 
 ## Dúvidas abertas (3)
 
@@ -63,6 +63,7 @@ Rodada de **2026-12-05** (corte de produção: 2026-12-03). O revisor é o segun
 | 2026-12-03 | 24 | 11 | 1 | 12 | 91.7% |
 | 2026-12-03 | 24 | 6 | 0 | 18 | 100.0% |
 | 2026-12-05 | 24 | 10 | 3 | 11 | 76.9% |
+| 2026-12-05 | 24 | 17 | 0 | 7 | 100.0% |
 
 ## Limites declarados
 
