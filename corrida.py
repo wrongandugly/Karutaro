@@ -44,6 +44,17 @@ def main():
     for w in wants:
         if not w.get("pedido_id") or not w.get("active", True):
             continue
+        # Fora da (re)caça por decisão registrada
+        # (dados/exclusoes.json): a pista expressa também pula
+        # — foi uma entrega marcada requer_reclassificacao que
+        # manteve o QUERO 116 sendo recaçado (caso B26).
+        _excl = hunter._recaca_excluido(w.get("number"))
+        if _excl:
+            hunter.log(f"corrida: QUERO Nº {w.get('number')} "
+                       f"PULADO — fora da (re)caça por decisão "
+                       f"registrada ({_excl.get('data', '?')}): "
+                       f"{_excl.get('motivo', '')}")
+            continue
         res_file = BASE / f"results-{w.get('number')}.json"
         if res_file.exists():
             try:

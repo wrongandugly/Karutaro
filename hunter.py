@@ -6115,6 +6115,59 @@ def hunt_fact(want):
     return base
 
 
+# ---------------- exclusao da (re)caca por decisao ----------------
+# QUEROs fora da (re)caça por decisão registrada em
+# dados/exclusoes.json (chave "quereres": lista de {numero,
+# querer, motivo, data}) — o mesmo espírito das aposentadorias
+# de lugares do dataset: exclusão explícita, reversível
+# (apagar a entrada devolve o QUERO à caça) e com motivo.
+# Arquivo ausente/ilegível = nenhuma exclusão: a caça segue
+# completa, como sempre seguiu.
+EXCLUSOES_FILE = BASE / "dados" / "exclusoes.json"
+
+
+def _exclusoes_recaca():
+    """{numero: registro} dos QUEROs fora da (re)caça."""
+    try:
+        bruto = json.loads(EXCLUSOES_FILE.read_text(
+            encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(bruto, dict):
+        return {}
+    out = {}
+    for e in bruto.get("quereres", []):
+        if isinstance(e, dict) and isinstance(
+                e.get("numero"), int):
+            out[e["numero"]] = e
+    return out
+
+
+def _recaca_excluido(numero):
+    """O registro de exclusão do QUERO, ou None se ele caça."""
+    return _exclusoes_recaca().get(numero)
+
+
+def _fila_da_caca(wants):
+    """A fila do turno: QUEROs ativos com 'what', MENOS os fora
+    da (re)caça por decisão registrada — cada pulo é logado
+    com o motivo, pra trilha ficar no hunter.log."""
+    excl = _exclusoes_recaca()
+    fila = []
+    for w in wants:
+        if not (w.get("active") and w.get("what")):
+            continue
+        reg = excl.get(w.get("number"))
+        if reg:
+            log(f"QUERO Nº {w.get('number')}: PULADO — fora da "
+                f"(re)caça por decisão registrada "
+                f"({reg.get('data', '?')}): "
+                f"{reg.get('motivo', '')}")
+            continue
+        fila.append(w)
+    return fila
+
+
 def main():
     import hashlib
     # Limite macio do turno (auditoria de velocidade 2026-11-30):
@@ -6153,7 +6206,7 @@ def main():
             f"MUDOU: 【{c['name']}】 " + " · ".join(
                 f"{d['label']}: {d['from']}->{d['to']}"
                 for d in c["diffs"]) + f" - {c['url']}")
-    active = [w for w in wants if w.get("active") and w.get("what")]
+    active = _fila_da_caca(wants)
     if not active:
         log("no active wants — robot idle")
         _shout(shouts)
