@@ -1,7 +1,7 @@
 {
  "robo": "torre",
  "nome": "AGAINDEX Control Tower",
- "gerado_em": "2026-12-03T22:30:17+09:00",
+ "gerado_em": "2026-12-05T10:27:51+09:00",
  "regra": "A torre OBSERVA: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada (Actions, livro de registros, genealogia, filas) — o que não tem fonte entra como degradação/cegueira declarada, nunca como número inventado.",
  "config": {
   "limiar_silencio_horas": 168,
@@ -9,14 +9,14 @@
   "janela_falhas_dias": 7
  },
  "familias_actions": {
-  ".github/workflows/faxina.yml": {
-   "familia": ".github/workflows/faxina.yml",
-   "nome": "Faxina — robô de limpeza e manutenção da frota",
-   "ultima_execucao": "2026-12-03T13:30:17Z",
-   "ultimo_run_id": 47116378704,
+  ".github/workflows/diagnostico.yml": {
+   "familia": ".github/workflows/diagnostico.yml",
+   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
+   "ultima_execucao": "2026-12-05T01:27:45Z",
+   "ultimo_run_id": 47461487535,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 2,
-   "falhas_na_janela": 0,
+   "corridas_na_janela_lida": 4,
+   "falhas_na_janela": 2,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.0,
    "muda": false
@@ -24,59 +24,59 @@
   "dynamic/pages/pages-build-deployment": {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "ultima_execucao": "2026-12-03T13:30:17Z",
-   "ultimo_run_id": 47116378233,
+   "ultima_execucao": "2026-12-05T01:27:43Z",
+   "ultimo_run_id": 47461483244,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 64,
+   "corridas_na_janela_lida": 35,
    "falhas_na_janela": 0,
-   "parciais_na_janela": 45,
+   "parciais_na_janela": 14,
    "horas_de_silencio": 0.0,
    "muda": false
   },
   ".github/workflows/dados.yml": {
    "familia": ".github/workflows/dados.yml",
    "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
-   "ultima_execucao": "2026-12-03T13:30:06Z",
-   "ultimo_run_id": 47116343950,
+   "ultima_execucao": "2026-12-05T01:27:41Z",
+   "ultimo_run_id": 47461479718,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 8,
+   "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.0,
    "muda": false
   },
-  ".github/workflows/leitor.yml": {
-   "familia": ".github/workflows/leitor.yml",
-   "nome": "karutaro-leitor",
-   "ultima_execucao": "2026-12-03T13:22:34Z",
-   "ultimo_run_id": 47115036871,
-   "estado": "completa",
+  ".github/workflows/codigo.yml": {
+   "familia": ".github/workflows/codigo.yml",
+   "nome": "Vigia de código — portão central e ronda de saúde do código",
+   "ultima_execucao": "2026-12-05T01:27:41Z",
+   "ultimo_run_id": 47461479672,
+   "estado": "em_execucao",
    "corridas_na_janela_lida": 4,
-   "falhas_na_janela": 1,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 1,
+   "horas_de_silencio": 0.0,
+   "muda": false
+  },
+  ".github/workflows/montagem.yml": {
+   "familia": ".github/workflows/montagem.yml",
+   "nome": "Karutaro montagem do diretorio",
+   "ultima_execucao": "2026-12-05T01:23:35Z",
+   "ultimo_run_id": 47461037714,
+   "estado": "completa",
+   "corridas_na_janela_lida": 18,
+   "falhas_na_janela": 0,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.1,
    "muda": false
   },
-  ".github/workflows/analista-indice.yml": {
-   "familia": ".github/workflows/analista-indice.yml",
-   "nome": "Analista — indice (reconstruido do disco)",
-   "ultima_execucao": "2026-12-03T13:15:53Z",
-   "ultimo_run_id": 47113880396,
+  ".github/workflows/revisor.yml": {
+   "familia": ".github/workflows/revisor.yml",
+   "nome": "Revisor — segundo leitor independente da frota",
+   "ultima_execucao": "2026-12-05T01:11:01Z",
+   "ultimo_run_id": 47459633433,
    "estado": "completa",
-   "corridas_na_janela_lida": 2,
+   "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.2,
-   "muda": false
-  },
-  ".github/workflows/piloto-texto.yml": {
-   "familia": ".github/workflows/piloto-texto.yml",
-   "nome": "karutaro-piloto-texto",
-   "ultima_execucao": "2026-12-03T13:11:07Z",
-   "ultimo_run_id": 47113057530,
-   "estado": "completa",
-   "corridas_na_janela_lida": 3,
-   "falhas_na_janela": 2,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.3,
    "muda": false
@@ -84,85 +84,85 @@
   ".github/workflows/arrumador.yml": {
    "familia": ".github/workflows/arrumador.yml",
    "nome": "Arrumador — executa os consertos da fila da faxina",
-   "ultima_execucao": "2026-12-03T13:04:32Z",
-   "ultimo_run_id": 47111946441,
+   "ultima_execucao": "2026-12-05T01:10:23Z",
+   "ultimo_run_id": 47459564237,
    "estado": "completa",
-   "corridas_na_janela_lida": 5,
-   "falhas_na_janela": 2,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.4,
-   "muda": false
-  },
-  ".github/workflows/montagem.yml": {
-   "familia": ".github/workflows/montagem.yml",
-   "nome": "Karutaro montagem do diretorio",
-   "ultima_execucao": "2026-12-03T13:03:29Z",
-   "ultimo_run_id": 47111765259,
-   "estado": "completa",
-   "corridas_na_janela_lida": 4,
+   "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 0.4,
+   "horas_de_silencio": 0.3,
    "muda": false
   },
-  ".github/workflows/procedimentos.yml": {
-   "familia": ".github/workflows/procedimentos.yml",
-   "nome": "Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)",
-   "ultima_execucao": "2026-12-03T12:59:56Z",
-   "ultimo_run_id": 47111140959,
-   "estado": "falha",
-   "corridas_na_janela_lida": 2,
-   "falhas_na_janela": 1,
+  ".github/workflows/faxina.yml": {
+   "familia": ".github/workflows/faxina.yml",
+   "nome": "Faxina — robô de limpeza e manutenção da frota",
+   "ultima_execucao": "2026-12-05T01:10:07Z",
+   "ultimo_run_id": 47459531123,
+   "estado": "completa",
+   "corridas_na_janela_lida": 1,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 0,
+   "horas_de_silencio": 0.3,
+   "muda": false
+  },
+  ".github/workflows/analista-indice.yml": {
+   "familia": ".github/workflows/analista-indice.yml",
+   "nome": "Analista — indice (reconstruido do disco)",
+   "ultima_execucao": "2026-12-05T00:54:56Z",
+   "ultimo_run_id": 47457784493,
+   "estado": "completa",
+   "corridas_na_janela_lida": 9,
+   "falhas_na_janela": 0,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.5,
-   "muda": false
-  },
-  ".github/workflows/ceu.yml": {
-   "familia": ".github/workflows/ceu.yml",
-   "nome": "karutaro-ceu",
-   "ultima_execucao": "2026-12-03T12:30:38Z",
-   "ultimo_run_id": 47106318792,
-   "estado": "completa",
-   "corridas_na_janela_lida": 2,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 1.0,
-   "muda": false
-  },
-  ".github/workflows/jornal-varredura.yml": {
-   "familia": ".github/workflows/jornal-varredura.yml",
-   "nome": "Karutaro jornal — varredura SO FAR",
-   "ultima_execucao": "2026-12-03T11:57:34Z",
-   "ultimo_run_id": 47100900047,
-   "estado": "completa",
-   "corridas_na_janela_lida": 2,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 1.5,
    "muda": false
   },
   ".github/workflows/hunt.yml": {
    "familia": ".github/workflows/hunt.yml",
    "nome": "karutaro-hunt",
-   "ultima_execucao": "2026-12-03T11:39:37Z",
-   "ultimo_run_id": 47098054578,
+   "ultima_execucao": "2026-12-05T00:45:18Z",
+   "ultimo_run_id": 47456653200,
    "estado": "completa",
-   "corridas_na_janela_lida": 1,
+   "corridas_na_janela_lida": 9,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 1.8,
+   "horas_de_silencio": 0.7,
+   "muda": false
+  },
+  ".github/workflows/jornal-varredura.yml": {
+   "familia": ".github/workflows/jornal-varredura.yml",
+   "nome": "Karutaro jornal — varredura SO FAR",
+   "ultima_execucao": "2026-12-05T00:39:10Z",
+   "ultimo_run_id": 47455915486,
+   "estado": "completa",
+   "corridas_na_janela_lida": 9,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 0,
+   "horas_de_silencio": 0.8,
+   "muda": false
+  },
+  ".github/workflows/ceu.yml": {
+   "familia": ".github/workflows/ceu.yml",
+   "nome": "karutaro-ceu",
+   "ultima_execucao": "2026-12-05T00:02:34Z",
+   "ultimo_run_id": 47451415226,
+   "estado": "completa",
+   "corridas_na_janela_lida": 7,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 0,
+   "horas_de_silencio": 1.4,
    "muda": false
   },
   ".github/workflows/montador.yml": {
    "familia": ".github/workflows/montador.yml",
    "nome": "Karutaro montador de ondas",
-   "ultima_execucao": "2026-12-03T09:19:08Z",
-   "ultimo_run_id": 47074826146,
+   "ultima_execucao": "2026-12-04T19:45:59Z",
+   "ultimo_run_id": 47411692563,
    "estado": "completa",
    "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 4.2,
+   "horas_de_silencio": 5.7,
    "muda": false
   }
  },
@@ -170,429 +170,157 @@
   "observadas": 13,
   "com_corrida_recente": 13,
   "mudas": 0,
-  "em_falha": 1
+  "em_falha": 0
  },
  "falhas_parciais_recentes": [
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47115728035,
-   "em": "2026-12-03T13:26:32Z",
+   "run_id": 47461479431,
+   "em": "2026-12-05T01:27:41Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/codigo.yml",
+   "nome": "Vigia de código — portão central e ronda de saúde do código",
+   "run_id": 47461464693,
+   "em": "2026-12-05T01:27:32Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47115477915,
-   "em": "2026-12-03T13:25:06Z",
+   "run_id": 47461464603,
+   "em": "2026-12-05T01:27:32Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47114499171,
-   "em": "2026-12-03T13:19:31Z",
+   "run_id": 47461450999,
+   "em": "2026-12-05T01:27:25Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47114136683,
-   "em": "2026-12-03T13:17:24Z",
+   "run_id": 47461440454,
+   "em": "2026-12-05T01:27:18Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47114090468,
-   "em": "2026-12-03T13:17:08Z",
+   "run_id": 47461037380,
+   "em": "2026-12-05T01:23:34Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47114039315,
-   "em": "2026-12-03T13:16:50Z",
+   "run_id": 47459552646,
+   "em": "2026-12-05T01:10:18Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47114003451,
-   "em": "2026-12-03T13:16:37Z",
+   "run_id": 47453240968,
+   "em": "2026-12-05T00:17:09Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47113450311,
-   "em": "2026-12-03T13:13:27Z",
+   "run_id": 47446115763,
+   "em": "2026-12-04T23:21:48Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47113407138,
-   "em": "2026-12-03T13:13:12Z",
+   "run_id": 47436019764,
+   "em": "2026-12-04T22:12:45Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47113399819,
-   "em": "2026-12-03T13:13:10Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47113392144,
-   "em": "2026-12-03T13:13:07Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111944927,
-   "em": "2026-12-03T13:04:32Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/arrumador.yml",
-   "nome": "Arrumador — executa os consertos da fila da faxina",
-   "run_id": 47111937562,
-   "em": "2026-12-03T13:04:29Z",
+   "familia": ".github/workflows/diagnostico.yml",
+   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
+   "run_id": 47432279173,
+   "em": "2026-12-04T21:49:11Z",
    "estado": "falha",
    "conclusao": "failure"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47111936422,
-   "em": "2026-12-03T13:04:29Z",
+   "run_id": 47425846163,
+   "em": "2026-12-04T21:09:48Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111931294,
-   "em": "2026-12-03T13:04:27Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111923554,
-   "em": "2026-12-03T13:04:24Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/piloto-texto.yml",
-   "nome": "karutaro-piloto-texto",
-   "run_id": 47111767342,
-   "em": "2026-12-03T13:03:30Z",
+   "familia": ".github/workflows/diagnostico.yml",
+   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
+   "run_id": 47421128019,
+   "em": "2026-12-04T20:41:22Z",
    "estado": "falha",
    "conclusao": "failure"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47111531812,
-   "em": "2026-12-03T13:02:06Z",
+   "run_id": 47414748539,
+   "em": "2026-12-04T20:04:03Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47111494101,
-   "em": "2026-12-03T13:01:53Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/arrumador.yml",
-   "nome": "Arrumador — executa os consertos da fila da faxina",
-   "run_id": 47111487660,
-   "em": "2026-12-03T13:01:51Z",
-   "estado": "falha",
-   "conclusao": "failure"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111487000,
-   "em": "2026-12-03T13:01:51Z",
+   "run_id": 47397206641,
+   "em": "2026-12-04T18:23:28Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47111481329,
-   "em": "2026-12-03T13:01:49Z",
+   "run_id": 47386214520,
+   "em": "2026-12-04T17:22:01Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 47111472420,
-   "em": "2026-12-03T13:01:46Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/piloto-texto.yml",
-   "nome": "karutaro-piloto-texto",
-   "run_id": 47111151843,
-   "em": "2026-12-03T13:00:00Z",
-   "estado": "falha",
-   "conclusao": "failure"
-  },
-  {
-   "familia": ".github/workflows/leitor.yml",
-   "nome": "karutaro-leitor",
-   "run_id": 47111146230,
-   "em": "2026-12-03T12:59:58Z",
-   "estado": "falha",
-   "conclusao": "failure"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111145151,
-   "em": "2026-12-03T12:59:57Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/procedimentos.yml",
-   "nome": "Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)",
-   "run_id": 47111140959,
-   "em": "2026-12-03T12:59:56Z",
-   "estado": "falha",
-   "conclusao": "failure"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111138599,
-   "em": "2026-12-03T12:59:55Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111132747,
-   "em": "2026-12-03T12:59:53Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111126754,
-   "em": "2026-12-03T12:59:51Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111121360,
-   "em": "2026-12-03T12:59:49Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111108106,
-   "em": "2026-12-03T12:59:44Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111101916,
-   "em": "2026-12-03T12:59:41Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111096595,
-   "em": "2026-12-03T12:59:39Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111090788,
-   "em": "2026-12-03T12:59:37Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111085120,
-   "em": "2026-12-03T12:59:35Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111078222,
-   "em": "2026-12-03T12:59:33Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111072463,
-   "em": "2026-12-03T12:59:31Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47111016144,
-   "em": "2026-12-03T12:59:10Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47110998650,
-   "em": "2026-12-03T12:59:04Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47110993102,
-   "em": "2026-12-03T12:59:02Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47110985961,
-   "em": "2026-12-03T12:58:59Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47110980390,
-   "em": "2026-12-03T12:58:57Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106388023,
-   "em": "2026-12-03T12:31:02Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106355152,
-   "em": "2026-12-03T12:30:50Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106339801,
-   "em": "2026-12-03T12:30:45Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106332557,
-   "em": "2026-12-03T12:30:42Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106324646,
-   "em": "2026-12-03T12:30:40Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47106315164,
-   "em": "2026-12-03T12:30:37Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47105090935,
-   "em": "2026-12-03T12:23:12Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 47076817468,
-   "em": "2026-12-03T09:31:09Z",
+   "run_id": 47374904197,
+   "em": "2026-12-04T16:20:53Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   }
  ],
  "registro_execucoes": {
   "existe": true,
-  "linhas": 13,
+  "linhas": 14,
   "ilegíveis": 0,
   "familias_que_registram": [
    "braco-de-dados"
   ],
   "ultima_do_braco": {
-   "run_id": "47116343950",
-   "inicio": "2026-12-03T13:30:12Z",
-   "fim": "2026-12-03T22:30:17+09:00",
+   "run_id": "47461479718",
+   "inicio": "2026-12-05T01:27:46Z",
+   "fim": "2026-12-05T10:27:51+09:00",
    "estado": "completa",
    "pendencias_geradas": 0
   }
@@ -609,50 +337,66 @@
   "limiar_dias": 7,
   "pilha_dificeis": {
    "existe": true,
-   "total": 3,
+   "total": 10,
    "acima_do_limiar": 0,
    "mais_velha": {
-    "nome": "道の駅 三芳村 (千葉県南房総市)",
-    "want_number": 299,
-    "motivo": "OUTRO",
-    "desde": "2026-12-02T21:02:07+09:00",
-    "dias": 1.1
+    "nome": "Onsen em Nagano",
+    "want_number": 2,
+    "motivo": "TEMPO",
+    "desde": "2026-12-04T10:38:12+09:00",
+    "dias": 1.0
    }
   },
   "ultimo_turno_caca": {
-   "em": "2026-12-03T21:23:01+09:00",
-   "lidas_ok": 12,
-   "nao_diz_concluidas": 0,
-   "concluidas_todas_nao_diz": 0,
-   "estacionadas": 0,
-   "estacionadas_por_motivo": {},
-   "pilha_total": 3,
+   "em": "2026-12-05T10:23:20+09:00",
+   "lidas_ok": 4,
+   "nao_diz_concluidas": 1,
+   "concluidas_todas_nao_diz": 1,
+   "estacionadas": 4,
+   "estacionadas_por_motivo": {
+    "OUTRO": 1,
+    "TEMPO": 1,
+    "DIVERGENCIA": 1,
+    "ANEXO": 1
+   },
+   "pilha_total": 10,
    "pilha_por_motivo": {
-    "OUTRO": 3
+    "TEMPO": 1,
+    "OUTRO": 6,
+    "SITE_FORA": 1,
+    "DIVERGENCIA": 1,
+    "ANEXO": 1
    },
    "refaz": false,
    "nota_metrica_nao_diz": "concluidas_todas_nao_diz = entregas completas com answered==0 (100% NÃO DIZ em todos os critérios); nao_diz_concluidas é o nome antigo da MESMA conta, mantido por compatibilidade",
-   "pilha_refazer": 3,
-   "pilha_acionavel": 3,
+   "pilha_refazer": 10,
+   "pilha_acionavel": 10,
    "pilha_orfas": 0,
    "acionaveis_want_numbers": [
-    299,
-    304,
-    312
+    2,
+    349,
+    168,
+    175,
+    176,
+    183,
+    191,
+    192,
+    144,
+    145
    ],
    "orfas_want_numbers": []
   }
  },
  "rastreio_exemplo": {
   "arquivo": "dados/dataset-v1.jsonl",
-  "run_id": "47116343950",
+  "run_id": "47461479718",
   "familia": "braco-de-dados",
-  "registrado_em": "2026-12-03T22:30:17+09:00",
-  "hash_da_corrida": "a58640196ffb6a139fe0009f05d8b748b7cb41d9da12c5d8766465676c67861f",
-  "hash_atual": "a58640196ffb6a139fe0009f05d8b748b7cb41d9da12c5d8766465676c67861f",
+  "registrado_em": "2026-12-05T10:27:51+09:00",
+  "hash_da_corrida": "6eb6dd0acc791db699bff43d221de0eac3cdb812979be4200875c76cebaeaed2",
+  "hash_atual": "6eb6dd0acc791db699bff43d221de0eac3cdb812979be4200875c76cebaeaed2",
   "confere": true
  },
- "genealogia_gerada_em": "2026-12-03T22:30:17+09:00",
+ "genealogia_gerada_em": "2026-12-05T10:27:51+09:00",
  "degradacoes": [],
  "cegueiras": [
   "Famílias sem epílogo de registro (todas exceto o braço de dados, na v1): a torre vê a corrida (Actions), mas não as entradas/saídas assinadas dela — rastreio de versão só existe onde há registro.",
