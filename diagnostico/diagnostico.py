@@ -43,8 +43,14 @@ provado + regra escrita, como no laço de lições):
   congelada em `fixtures/results-116-auditoria-b2.json`
   (remédio aplicado em 2026-12-04). O papel do diagnóstico
   neste padrão é DETECÇÃO: se o check voltar a falhar, a
-  dúvida sobe com os dois lados (vivo × fixture) e a
-  recomendação — sem editar suíte de ninguém.
+  dúvida sobe com a integridade da fixture (648/0 + a
+  procedência registrada em fixtures/PROVENIENCIA.md) e a
+  recomendação — sem editar suíte de ninguém. Invariante
+  de 2026-12-05: a fixture é a evidência; o vivo é livre
+  (reescrito a cada recaça) e o diagnóstico NÃO o lê nesta
+  checagem — ler o vivo foi o que quebrou o próprio teste
+  desta família em 2026-12-05 (a evidência da dúvida
+  afirmava os números do vivo de ontem, 544/26).
 
 Uso (da raiz do repo):
     python3 -m diagnostico.diagnostico
@@ -465,26 +471,38 @@ def _trata_raiz(raiz, suite, data, remedios, duvidas, notas):
     for nome in sorted(set(re.findall(r"^FAIL (.+)$", saida,
                                       flags=re.M))):
         if nome.startswith("B2/116"):
-            vivo = _ler_json(raiz / "results-116.json", {})
+            # Invariante P2 (2026-12-05): a evidência é a
+            # FIXTURE — integridade (648/0) + procedência. O
+            # results-116.json VIVO da raiz NÃO é lido aqui:
+            # ele é reescrito a cada recaça e número dele não
+            # prova nada sobre o caso B2.
             fixture = _ler_json(
                 raiz / "fixtures" / "results-116-auditoria-b2.json",
                 {})
+            integra = (fixture.get("swept") == 648
+                       and fixture.get("fits_total") == 0
+                       and fixture.get("want_number") == 116)
             duvidas.append(_duvida(
                 "p2_arquivo_vivo",
                 "test_vigia_reparos.py — check B2/116",
                 {"falha": nome,
-                 "vivo_results_116": {
-                     "swept": vivo.get("swept"),
-                     "fits_total": vivo.get("fits_total"),
-                     "swept_at": vivo.get("swept_at")},
                  "fixture_auditoria": {
                      "swept": fixture.get("swept"),
                      "fits_total": fixture.get("fits_total"),
-                     "swept_at": fixture.get("swept_at")}},
-                "a evidência da auditoria B2 vive congelada na "
-                "fixture; se o check voltou a ler o arquivo vivo "
-                "da raiz, apontar o check pra fixture — o "
-                "diagnostico não edita suíte alheia", data))
+                     "swept_at": fixture.get("swept_at"),
+                     "want_number": fixture.get("want_number")},
+                 "fixture_integra": integra,
+                 "procedencia": "fixtures/PROVENIENCIA.md "
+                                "(blob aeea13e: results-116.json "
+                                "de 2026-11-30)"},
+                "a evidência da auditoria B2 é a fixture "
+                "congelada (648 varridos / 0 fits, procedência "
+                "em fixtures/PROVENIENCIA.md); o vivo da raiz é "
+                "livre e não entra nesta checagem — com a "
+                "fixture íntegra, a regressão está no check ou "
+                "no classificador; sem integridade, a fixture "
+                "foi tocada. O diagnostico não edita suíte "
+                "alheia", data))
         else:
             duvidas.append(_duvida(
                 "forma_desconhecida",

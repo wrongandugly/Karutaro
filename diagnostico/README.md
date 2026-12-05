@@ -86,8 +86,14 @@ congelada em `fixtures/results-116-auditoria-b2.json`
 
 O papel do diagnóstico neste padrão é **detecção**: se o
 check voltar a falhar, sobe a dúvida `p2_arquivo_vivo` com
-os dois lados (vivo × fixture) e a recomendação — sem
-editar suíte de ninguém.
+a integridade da fixture (648/0 + a procedência
+registrada) e a recomendação — sem editar suíte de
+ninguém. **Invariante de 2026-12-05:** a fixture é a
+evidência; o vivo é livre (reescrito a cada recaça) e o
+diagnóstico **não o lê** nesta checagem — a primeira
+versão subia os dois lados (vivo × fixture) e o próprio
+teste da família quebrou quando a recaça de 2026-12-05
+mudou o vivo de 544/26 para 553/24.
 
 ### Fora da biblioteca
 

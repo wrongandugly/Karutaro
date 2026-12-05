@@ -7,8 +7,10 @@ padrões codifica:
   mediana 14.650 (r = 1,71) e custo certo 2.0 nas três pernas;
 - B22 episódio 2 (2026-12-04): constante 2.0 velha, banda com
   mediana 14.842,5 (r = 1,68) e custo certo 3.0 nas três pernas;
-- o caso 116 (P2): o check B2/116 contra o arquivo vivo
-  (544/26) × a fixture congelada da auditoria (648/0).
+- o caso 116 (P2): o check B2/116 afirma a integridade
+  da fixture congelada da auditoria (648/0 + procedência);
+  o results-116.json vivo da raiz NÃO é lido — o tmp do
+  caso nem o tem (invariante de 2026-12-05).
 E os caminhos de dúvida: perna divergente (zero alteração),
 lugar fora do registro, forma desconhecida e a rodada
 idempotente. As suítes de verdade são substituídas por dublês
@@ -185,21 +187,24 @@ def teste_p1_idempotente():
 
 
 def teste_p2_deteccao():
-    print("P2: check B2/116 contra o vivo vira dúvida com os "
-          "dois lados")
+    print("P2: check B2/116 vira dúvida com a fixture íntegra; "
+          "o vivo NÃO é lido")
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        shutil.copy(RAIZ / "results-116.json",
-                    tmp / "results-116.json")
+        # De propósito SEM results-116.json no tmp: se o motor
+        # voltasse a ler o vivo, a checagem quebrava aqui —
+        # é a prova do desacoplamento (invariante 2026-12-05).
         (tmp / "fixtures").mkdir()
         shutil.copy(
             RAIZ / "fixtures" / "results-116-auditoria-b2.json",
             tmp / "fixtures" / "results-116-auditoria-b2.json")
+        shutil.copy(RAIZ / "fixtures" / "PROVENIENCIA.md",
+                    tmp / "fixtures" / "PROVENIENCIA.md")
         dg._rodar_suite = lambda raiz, alvo: (
-            False, "FAIL B2/116: results-116 gravado confirma "
+            False, "FAIL B2/116: fixture da auditoria confirma "
                    "648 varridos / 0 fits\n1 FALHA(S)")
         remedios, duvidas, notas = [], [], []
-        dg._trata_raiz(tmp, {}, "2026-12-04", remedios, duvidas,
+        dg._trata_raiz(tmp, {}, "2026-12-05", remedios, duvidas,
                        notas)
         verifica("nenhum remédio (P2 nunca edita)",
                  remedios == [])
@@ -208,14 +213,13 @@ def teste_p2_deteccao():
                  and duvidas[0]["tipo"] == "p2_arquivo_vivo",
                  str(duvidas))
         ev = duvidas[0]["evidencia"] if duvidas else {}
-        verifica("evidência: vivo 544/26 × fixture 648/0",
-                 ev.get("vivo_results_116", {}).get("swept") == 544
-                 and ev.get("vivo_results_116", {})
-                 .get("fits_total") == 26
-                 and ev.get("fixture_auditoria", {})
+        verifica("evidência: fixture 648/0 íntegra, sem o vivo",
+                 ev.get("fixture_auditoria", {})
                  .get("swept") == 648
                  and ev.get("fixture_auditoria", {})
-                 .get("fits_total") == 0, str(ev))
+                 .get("fits_total") == 0
+                 and ev.get("fixture_integra") is True
+                 and "vivo_results_116" not in ev, str(ev))
 
 
 def teste_forma_desconhecida_e_idempotencia():
