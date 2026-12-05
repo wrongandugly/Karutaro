@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 148,
  "want_what": "道の駅 くらぶち小栗の里 (群馬県高崎市)",
- "swept_at": "2026-12-01T05:28:48+09:00",
+ "swept_at": "2026-12-05T21:01:04+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,15 +13,16 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 05/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -44,10 +45,22 @@
    "label": "Estação está fechada?"
   }
  ],
+ "armadilha": [
+  {
+   "lugar": "くらぶち小栗の里",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "温泉施設",
+   "tipo": "fragmento",
+   "acao": "corrigido"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
-   "name": "くらぶち小栗の里",
+   "name": "「道の駅」くらぶち小栗の里",
    "url": "http://www.kurabuchi-oguri.com/",
    "domain": "www.kurabuchi-oguri.com",
    "answers": [
@@ -73,16 +86,57 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "【営業時間】9:00 ～ 18:00"
+     "quote": "【営業時間】9:00～18:00"
     }
    ],
-   "read_at": "2026-12-01T05:28:48+09:00",
+   "read_at": "2026-12-05T21:01:04+09:00",
    "read_pages": [
     "http://www.kurabuchi-oguri.com/",
     "http://www.kurabuchi-oguri.com/facility.html",
     "http://www.kurabuchi-oguri.com/access.html"
    ],
    "endereco": "〒370-3402 群馬県高崎市倉渕町三ノ倉２９６−１"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+    }
+   ],
+   "read_at": "2026-12-05T21:01:04+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒370-3402　群馬県高崎市倉渕町三ノ倉296-1"
   },
   {
    "layer": "oficial",
@@ -112,10 +166,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "【営業時間】9:00 ～ 18:00"
+     "quote": "【営業時間】9:00～18:00"
     }
    ],
-   "read_at": "2026-12-01T05:28:48+09:00",
+   "read_at": "2026-12-05T21:01:04+09:00",
    "read_pages": [
     "https://www.kurabuchi-oguri.com/",
     "https://www.kurabuchi-oguri.com/facility.html",
@@ -124,16 +178,17 @@
    "endereco": "〒370-3402 群馬県高崎市倉渕町三ノ倉２９６−１"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
-   "domain": "www.kanto-michinoeki.jp",
+   "layer": "oficial",
+   "name": "くらぶち小栗の里",
+   "url": "https://www.michi-no-eki.jp/stations/views/19104",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "sim",
-     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+     "quote": "温泉施設",
+     "armadilha": "corrigido"
     },
     {
      "criterion": "car_sleep",
@@ -151,22 +206,18 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "＜営業時間＞8:30～17:00"
+     "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2026-12-01T05:28:48+09:00",
+   "read_at": "2026-12-05T21:01:04+09:00",
    "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
+    "https://www.michi-no-eki.jp/stations/views/19104"
    ],
-   "endereco": "埼玉県秩父郡小鹿野町両神薄2380番地"
+   "endereco": "370-3402 群馬県高崎市倉渕町三ノ倉296-1"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "倉渕",
+   "layer": "oficial",
+   "name": "道の駅くらぶち小栗の里",
    "url": "https://www.city.takasaki.gunma.jp/page/5658.html",
    "domain": "www.city.takasaki.gunma.jp",
    "answers": [
@@ -192,10 +243,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "24時間利用可能なトイレと休憩コーナーもあります。"
+     "quote": "施設には、販売店舗（ふるさと市場）や食堂（おもてなし処　小栗）のほか、展示室、作業室、料理教室や多目的ホールなど地域コミュニティ施設も充実しています。"
     }
    ],
-   "read_at": "2026-12-01T05:28:48+09:00",
+   "read_at": "2026-12-05T21:01:04+09:00",
    "read_pages": [
     "https://www.city.takasaki.gunma.jp/page/5658.html",
     "https://www.city.takasaki.gunma.jp/site/userguide/25563.html",
@@ -235,60 +286,27 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-01T05:28:48+09:00",
+   "read_at": "2026-12-05T21:01:04+09:00",
    "read_pages": [
     "https://www.takasaki-kankoukyoukai.or.jp/?p=7311"
    ],
    "endereco": "高崎市倉渕町三ノ倉296-1"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道後温泉",
-   "url": "https://tsplus.asahi.co.jp/spot/12500252",
-   "domain": "tsplus.asahi.co.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-01T05:28:48+09:00",
-   "read_pages": [
-    "https://tsplus.asahi.co.jp/spot/12500252",
-    "https://tsplus.asahi.co.jp/articles/guide/",
-    "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
-    "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
-   ]
   }
  ],
- "answered": 2,
+ "answered": 4,
  "verdict": [
-  "Li 3 páginas oficiais — 2 responderam às suas perguntas.",
-  "【くらぶち小栗の里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【「道の駅」くらぶち小栗の里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "【「道の駅」くらぶち小栗の里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【「道の駅」くらぶち小栗の里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【くらぶち小栗の里】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
- "eye_calls": 8
+ "eye_calls": 7,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }
