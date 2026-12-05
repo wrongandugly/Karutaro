@@ -10649,5 +10649,97 @@
    "criterio": "dog",
    "url": "https://www.kurumatabi.com/park/rvpark/1172.html"
   }
+ },
+ {
+  "id": "L-5c0d81",
+  "created_run": "47550973987",
+  "created_at": "2026-12-06T03:40:03+09:00",
+  "situation": "Leitura de página de mapa/diretório de Michi-no-Eki para verificar se está fechado.",
+  "did": "Interpretou a ausência de uma declaração explícita de 'fechado' ou 'encerrado' como prova de que o local NÃO está fechado (veredito 'nao').",
+  "result": "Veredito incorreto ('nao') quando a página não fornece informação suficiente para afirmar o status operacional.",
+  "lesson": "Em páginas de diretórios ou mapas, a ausência de menção a 'fechamento' ou 'encerramento' não é prova de que o local está aberto; se não houver confirmação explícita de operação, o veredito deve ser 'nao_diz'.",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=6"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5c0d81573064",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅よしおか温泉",
+   "criterio": "closed",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=0&single_name=6"
+  }
+ },
+ {
+  "id": "L-45e4b8",
+  "created_run": "47550973987",
+  "created_at": "2026-12-06T03:40:03+09:00",
+  "situation": "Leitura de página de parque de RV para verificar existência de onsen.",
+  "did": "Interpretou a ausência de menção a 'onsen' ou 'banho quente' na descrição do parque como prova de que NÃO há onsen (veredito 'nao').",
+  "result": "Veredito incorreto ('nao') quando a página não fornece informação suficiente para negar a existência do recurso.",
+  "lesson": "A ausência de menção a um recurso específico (como onsen) em uma página de parque ou estadia não é prova de que o recurso não existe; se não houver confirmação explícita de presença ou ausência, o veredito deve ser 'nao_diz'.",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://www.kurumatabi.com/park/rvpark/1172.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "45e4b878d88e",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "RVパーク 道の駅尾瀬かたしな",
+   "criterio": "onsen",
+   "url": "https://www.kurumatabi.com/park/rvpark/1172.html"
+  }
+ },
+ {
+  "id": "L-69c924",
+  "created_run": "47550973987",
+  "created_at": "2026-12-06T03:40:03+09:00",
+  "situation": "Leitura de página de parque de RV para verificar permissão de dormir no carro.",
+  "did": "Interpretou a ausência de uma proibição explícita ou a presença de vagas de RV como prova de que é permitido dormir no carro (veredito 'sim').",
+  "result": "Veredito incorreto ('sim') quando a página não fornece informação suficiente para afirmar a permissão.",
+  "lesson": "A existência de vagas de RV ou a ausência de proibição explícita não é prova de que dormir no carro é permitido; se não houver confirmação explícita de permissão, o veredito deve ser 'nao_diz'.",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://www.kurumatabi.com/park/rvpark/1172.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "69c9242afd8e",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "RVパーク 道の駅尾瀬かたしな",
+   "criterio": "car_sleep",
+   "url": "https://www.kurumatabi.com/park/rvpark/1172.html"
+  }
+ },
+ {
+  "id": "L-7d201a",
+  "created_run": "47550973987",
+  "created_at": "2026-12-06T03:40:03+09:00",
+  "situation": "Leitura de página oficial de Michi-no-Eki para verificar existência de onsen.",
+  "did": "Afirmou a existência de onsen (veredito 'sim') com base em evidência insuficiente ou mal interpretada.",
+  "result": "Veredito incorreto ('sim') quando a página não fornece prova explícita e inequívoca da existência do onsen.",
+  "lesson": "Para afirmar a existência de um recurso (como onsen), é necessária uma menção explícita e inequívoca na página; a ausência de menção ou menções genéricas não constituem prova para um veredito 'sim'.",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19562"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7d201ab85fc1",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "黒井山グリーンパーク",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19562"
+  }
  }
 ]
