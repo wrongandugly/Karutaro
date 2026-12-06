@@ -1,6 +1,6 @@
 # Vigia de código — ronda de saúde do código da frota
 
-Gerado em 2026-12-06 05:39 JST · commit `7694210fb0` · determinístico, zero LLM/olho.
+Gerado em 2026-12-07 05:38 JST · commit `637da6a412` · determinístico, zero LLM/olho.
 
 ## Placar da frota
 
@@ -18,18 +18,18 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 
 - Import-test: 18/18 módulos
 - Suíte `analise/teste_motor.py`: ✅ (0.05s)
-- Suíte `analise/teste_reparos.py`: ✅ (0.11s)
+- Suíte `analise/teste_reparos.py`: ✅ (0.1s)
 
 ### 🟢 arrumador
 
 - Import-test: 2/2 módulos
-- Suíte `arrumador/teste_arrumador.py`: ✅ (0.14s)
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.1s)
 
 ### 🟢 avaliacao
 
 - Import-test: 6/6 módulos
 - Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.06s)
-- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.07s)
+- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.06s)
 
 ### 🟢 codigo
 
@@ -40,29 +40,29 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 
 - Import-test: 15/15 módulos
 - Suíte `dados/teste_dados.py`: ✅ (0.05s)
-- Suíte `dados/teste_genealogia.py`: ✅ (0.06s)
-- Suíte `dados/teste_grafo.py`: ✅ (0.07s)
+- Suíte `dados/teste_genealogia.py`: ✅ (0.05s)
+- Suíte `dados/teste_grafo.py`: ✅ (0.06s)
 - Suíte `dados/teste_guarda_mencao.py`: ✅ (0.03s)
-- Suíte `dados/teste_memoria.py`: ✅ (0.06s)
+- Suíte `dados/teste_memoria.py`: ✅ (0.05s)
 - Suíte `dados/teste_qualidade.py`: ✅ (0.04s)
-- Suíte `dados/teste_torre.py`: ✅ (0.07s)
-- Suíte `dados/teste_treino.py`: ✅ (0.06s)
+- Suíte `dados/teste_torre.py`: ✅ (0.06s)
+- Suíte `dados/teste_treino.py`: ✅ (0.05s)
 - Suíte `dados/teste_validade.py`: ✅ (0.05s)
 
 ### 🟢 diagnostico
 
 - Import-test: 2/2 módulos
-- Suíte `diagnostico/teste_diagnostico.py`: ✅ (0.08s)
+- Suíte `diagnostico/teste_diagnostico.py`: ✅ (0.07s)
 
 ### 🟢 faxina
 
 - Import-test: 2/2 módulos
-- Suíte `faxina/teste_faxina.py`: ✅ (0.06s)
+- Suíte `faxina/teste_faxina.py`: ✅ (0.05s)
 
 ### 🟡 jornal
 
 - Import-test: 2/2 módulos
-- Suíte `jornal/teste_jornal.py`: ✅ (0.25s)
+- Suíte `jornal/teste_jornal.py`: ✅ (0.22s)
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:234` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:287` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:185` — read_text() de texto sem encoding declarado
@@ -73,7 +73,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 leitor
 
 - Import-test: 7/7 módulos
-- Suíte `leitor/teste_leitor.py`: ✅ (0.07s)
+- Suíte `leitor/teste_leitor.py`: ✅ (0.06s)
 - Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.06s)
 
 ### 🟡 mercari-probe
@@ -85,31 +85,31 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 papel
 
 - Import-test: 2/2 módulos
-- Suíte `papel/teste_papel.py`: ✅ (0.88s)
+- Suíte `papel/teste_papel.py`: ✅ (0.87s)
 
 ### 🟢 procedimentos
 
 - Import-test: 8/8 módulos
-- Suíte `procedimentos/teste_fabrica.py`: ✅ (0.1s)
-- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.52s)
+- Suíte `procedimentos/teste_fabrica.py`: ✅ (0.09s)
+- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.48s)
 - Suíte `procedimentos/teste_sondas.py`: ✅ (0.33s)
-- Suíte `procedimentos/teste_toquio.py`: ✅ (0.08s)
+- Suíte `procedimentos/teste_toquio.py`: ✅ (0.07s)
 
 ### 🟢 raiz
 
 - Import-test: 26/26 módulos
 - Suíte `test_armadilhas.py`: ✅ (3.88s)
 - Suíte `test_dificeis.py`: ✅ (0.14s)
-- Suíte `test_licoes.py`: ✅ (0.06s)
-- Suíte `test_montagem.py`: ✅ (0.04s)
+- Suíte `test_licoes.py`: ✅ (0.05s)
+- Suíte `test_montagem.py`: ✅ (0.03s)
 - Suíte `test_pacote_b.py`: ✅ (4.16s)
 - Suíte `test_recaca_exclusao.py`: ✅ (0.13s)
 - Suíte `test_vigia_reparos.py`: ✅ (2.62s)
-- Suíte `teste_coletores.py`: ✅ (0.14s)
+- Suíte `teste_coletores.py`: ✅ (0.13s)
 - Suíte `teste_leitura_texto.py`: ✅ (0.06s)
-- Suíte `teste_molde.py`: ✅ (27.3s)
-- Suíte `teste_parser.py`: ✅ (26.79s)
-- Suíte `teste_salva.py`: ✅ (0.24s)
+- Suíte `teste_molde.py`: ✅ (29.48s)
+- Suíte `teste_parser.py`: ✅ (28.22s)
+- Suíte `teste_salva.py`: ✅ (0.19s)
 - Script de entrada (fora do portão de importação, por desenho): `intake.py`
 
 ### 🟢 revisor
