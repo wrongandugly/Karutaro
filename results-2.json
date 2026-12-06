@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 2,
  "want_what": "Onsen em Nagano",
- "swept_at": "2026-12-06T21:38:21+09:00",
+ "swept_at": "2026-12-06T22:52:56+09:00",
  "fits": [],
  "fits_total": 0,
  "near": [],
@@ -35,9 +35,33 @@
    "label": "Pode tatuagem?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198842, Requested 2881. Please",
+ "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
  "quota_abort": true,
  "places": [
+  {
+   "layer": "oficial",
+   "name": "美ヶ原温泉旅館協同組合",
+   "url": "https://utsukushigahara-onsen.com/",
+   "domain": "utsukushigahara-onsen.com",
+   "answers": [
+    {
+     "criterion": "crianca",
+     "label": "Pode crianças?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "tattoo",
+     "label": "Pode tatuagem?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-06T22:52:56+09:00",
+   "read_pages": [
+    "https://utsukushigahara-onsen.com/"
+   ]
+  },
   {
    "layer": "oficial",
    "name": "信州 渋温泉",
@@ -57,7 +81,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T21:38:21+09:00",
+   "read_at": "2026-12-06T22:52:56+09:00",
    "read_pages": [
     "https://shibuonsen.net/",
     "https://shibuonsen.net/guide/day-use-onsen/",
@@ -68,7 +92,7 @@
   },
   {
    "layer": "oficial",
-   "name": "南信州 昼神温泉公式観光サイト",
+   "name": "南信州 昼神温泉",
    "url": "https://hirugamionsen.jp/",
    "domain": "hirugamionsen.jp",
    "answers": [
@@ -85,7 +109,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T21:38:21+09:00",
+   "read_at": "2026-12-06T22:52:56+09:00",
    "read_pages": [
     "https://hirugamionsen.jp/",
     "https://hirugamionsen.jp/access/",
@@ -94,9 +118,9 @@
   },
   {
    "layer": "oficial",
-   "name": "高峰温泉",
-   "url": "https://www.takamine.co.jp/",
-   "domain": "www.takamine.co.jp",
+   "name": "岡谷温泉",
+   "url": "https://db.go-nagano.net/go-search/result/tag_id=438",
+   "domain": "db.go-nagano.net",
    "answers": [
     {
      "criterion": "crianca",
@@ -111,47 +135,23 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T21:38:21+09:00",
+   "read_at": "2026-12-06T22:52:56+09:00",
    "read_pages": [
-    "https://www.takamine.co.jp/",
-    "https://www.takamine.co.jp/faq/",
-    "https://www.takamine.co.jp/access/"
-   ]
-  },
-  {
-   "layer": "oficial",
-   "name": "【公式】白骨温泉",
-   "url": "https://www.shirahone.org/",
-   "domain": "www.shirahone.org",
-   "answers": [
-    {
-     "criterion": "crianca",
-     "label": "Pode crianças?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "tattoo",
-     "label": "Pode tatuagem?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
+    "https://db.go-nagano.net/go-search/result/tag_id=438",
+    "https://db.go-nagano.net/area-guide/",
+    "https://db.go-nagano.net/travel-guide/",
+    "https://db.go-nagano.net/topics_detail6/id=1694"
    ],
-   "read_at": "2026-12-06T21:38:21+09:00",
-   "read_pages": [
-    "https://www.shirahone.org/",
-    "https://shirahone.org/story",
-    "https://shirahone.org/accommodation/public-open-air-bath",
-    "https://shirahone.org/interview",
-    "https://shirahone.org/blog"
-   ]
+   "endereco": "岡谷市長地権現町4丁目1-24"
   }
  ],
  "answered": 0,
  "verdict": [
   "Li 4 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
  "eye_calls": 11,
  "sinais_dificeis": {
   "fetch_falhas": 0,
