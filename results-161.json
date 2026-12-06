@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 161,
  "want_what": "道の駅 林林館 (宮城県登米市)",
- "swept_at": "2026-12-06T10:33:36+09:00",
+ "swept_at": "2026-12-06T18:03:18+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,16 +13,15 @@
  "swept": 5,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -45,7 +44,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "eye_error": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)",
  "armadilha": [
   {
    "lugar": "林林館",
@@ -60,8 +59,8 @@
  ],
  "places": [
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅 源氏ボタルの里",
+   "layer": "oficial",
+   "name": "道の駅",
    "url": "http://rinrinkan.jp/",
    "domain": "rinrinkan.jp",
    "answers": [
@@ -87,12 +86,50 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00〜17:00 年中無休"
+     "quote": "9:00〜17:00 年中無休"
     }
    ],
-   "read_at": "2026-12-06T10:33:36+09:00",
+   "read_at": "2026-12-06T18:03:18+09:00",
    "read_pages": [
     "http://rinrinkan.jp/",
+    "https://rinrinkan.jp/access/",
+    "https://rinrinkan.jp/guide/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅",
+   "url": "https://rinrinkan.jp/",
+   "domain": "rinrinkan.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "9:00〜17:00 年中無休"
+    }
+   ],
+   "read_at": "2026-12-06T18:03:18+09:00",
+   "read_pages": [
+    "https://rinrinkan.jp/",
     "https://rinrinkan.jp/access/",
     "https://rinrinkan.jp/guide/"
    ]
@@ -129,48 +166,11 @@
      "quote": "営業時間 9:00～17:00〔施設により異なる〕"
     }
    ],
-   "read_at": "2026-12-06T10:33:36+09:00",
+   "read_at": "2026-12-06T18:03:18+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18965"
    ],
    "endereco": "987-0901 宮城県登米市東和町米川字六反33-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅・林林館",
-   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/200",
-   "domain": "www.michinoeki-tohoku.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "無休"
-    }
-   ],
-   "read_at": "2026-12-06T10:33:36+09:00",
-   "read_pages": [
-    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/200"
-   ],
-   "endereco": "宮城県登米市東和町米川字六反33−1  MAP"
   },
   {
    "layer": "oficial",
@@ -200,10 +200,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "年中無休"
+     "quote": "定休日    年中無休"
     }
    ],
-   "read_at": "2026-12-06T10:33:36+09:00",
+   "read_at": "2026-12-06T18:03:18+09:00",
    "read_pages": [
     "https://www.tome-city.com/pages/158/"
    ],
@@ -211,7 +211,7 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 林林館「森の茶屋」",
+   "name": "道の駅　林林館「森の茶屋」",
    "url": "https://www.city.tome.miyagi.jp/kanko/tourism/see/tokusan/shop_065.html",
    "domain": "www.city.tome.miyagi.jp",
    "answers": [
@@ -237,10 +237,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "年末年始"
+     "quote": "売店9時00分～17時00分\nレストラン10時00分～14時00分\n休業日 \n\t\t\t 年末年始"
     }
    ],
-   "read_at": "2026-12-06T10:33:36+09:00",
+   "read_at": "2026-12-06T18:03:18+09:00",
    "read_pages": [
     "https://www.city.tome.miyagi.jp/kanko/tourism/see/tokusan/shop_065.html",
     "https://www.city.tome.miyagi.jp/shisetsuannai/index.html",
@@ -250,15 +250,16 @@
    "endereco": "を入力して検索ボタンをクリックしてください。目的地は登米市役所の住所になっています。"
   }
  ],
- "answered": 4,
+ "answered": 5,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【林林館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅・林林館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅林林館「森の茶屋」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "【道の駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【林林館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens",
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
  },
  "eye_calls": 6,
  "sinais_dificeis": {
