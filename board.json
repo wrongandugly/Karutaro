@@ -1,46 +1,40 @@
 {
  "want": {
-  "number": 123,
-  "what": "道の駅 YOU･遊･もり (北海道茅部郡森町)",
+  "number": 191,
+  "what": "道の駅 こどまり (青森県北津軽郡中泊町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: http://www.hokkaido-michinoeki.jp/michinoeki/641/ — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.michinoeki-tohoku.com/michinoeki/aomori/380 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-11-30T10:07:56+09:00",
+  "posted_at": "2026-11-30T13:12:00+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-2 · completa províncias (Niigata/Fukushima/Hokkaido) · Jarbas confere todas à mão"
+  "note": "onda-robo-4 · Tohoku completo + Tochigi/Chiba · fila contínua · Jarbas confere por amostragem + armadilhas"
  },
  "results": {
   "kind": "fato",
-  "want_number": 123,
-  "want_what": "道の駅 YOU･遊･もり (北海道茅部郡森町)",
-  "swept_at": "2026-12-06T20:11:21+09:00",
+  "want_number": 191,
+  "want_what": "道の駅 こどまり (青森県北津軽郡中泊町)",
+  "swept_at": "2026-12-06T20:58:37+09:00",
   "fits": [],
-  "fits_total": 6,
+  "fits_total": 5,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 7,
+  "swept": 6,
   "rejected": 0,
   "notes": [
    "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
    "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-   "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
-   "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+   "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 6
-   },
-   {
-    "name": "Artigos/blogs (contexto, sem selo)",
-    "status": "ok",
-    "found": 1
+    "found": 5
    }
   ],
   "passada": "completa",
@@ -51,197 +45,74 @@
     "label": "Tem banho ou onsen?"
    },
    {
-    "id": "shachuhaku",
-    "label": "Pode pernoitar no carro?"
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar e tem área própria?"
+    "label": "Cachorro pode entrar?"
    },
    {
-    "id": "status",
-    "label": "Está fechada ou em reforma?"
+    "id": "closed",
+    "label": "Estação está fechada?"
    }
   ],
   "armadilha": [
    {
-    "lugar": "YOU･遊･もり",
+    "lugar": "こどまり",
     "criterio": "onsen",
-    "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-    "veredito_antigo": "nao",
-    "veredito_novo": "sim",
+    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "nao_diz",
     "citacao": "温泉施設",
-    "tipo": "fragmento",
-    "acao": "corrigido"
-   }
-  ],
-  "places_quarentena": [
-   {
-    "name": "nao_diz",
-    "motivo": "token_interno",
-    "url": "http://www.town.hokkaido-mori.lg.jp/"
+    "tipo": "numero_fora_da_citacao",
+    "acao": "rebaixado"
    }
   ],
   "places": [
    {
     "layer": "oficial",
-    "name": "道の駅 YOU・遊・もり",
-    "url": "https://www.hakobura.jp/spots/717",
-    "domain": "www.hakobura.jp",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen?",
-      "verdict": "nao",
-      "quote": "国道5号線沿い、森町にある道の駅。"
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "利用時間 9:00～17:30（3月21日～10月20日。それ以外は17:00まで）"
-     }
-    ],
-    "read_at": "2026-12-06T20:11:21+09:00",
-    "read_pages": [
-     "https://www.hakobura.jp/spots/717",
-     "https://www.hakobura.jp/tickets",
-     "https://www.hakobura.jp/access",
-     "https://www.hakobura.jp/access-get-around"
-    ],
-    "endereco": "北海道茅部郡森町字上台町326-18"
-   },
-   {
-    "layer": "oficial",
-    "name": "森町　道の駅YOU・遊・もり",
-    "url": "https://mori-locationmatch.net/michi-no-eki-mori/",
-    "domain": "mori-locationmatch.net",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "休館日　年末年始 開館時間　9時～１７時30分（３／２１～１０／２１）、９時～１７時（１０／２１～３／２０）"
-     }
-    ],
-    "read_at": "2026-12-06T20:11:21+09:00",
-    "read_pages": [
-     "https://mori-locationmatch.net/michi-no-eki-mori/",
-     "https://mori-locationmatch.net/category/building/station/"
-    ],
-    "endereco": "茅部郡森町字上台町326-18（国道5号沿い） 森駅から車で６分 休館日　年末年始 開館時間　9時～"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅　ＹＯＵ・遊・もり",
-    "url": "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
-    "domain": "onumakouen.com",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "営業時間: (3月～10月)9:00～18:00、(11月～2月）9:00～17:30"
-     }
-    ],
-    "read_at": "2026-12-06T20:11:21+09:00",
-    "read_pages": [
-     "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
-     "http://onumakouen.com/zh-hant/access/"
-    ],
-    "endereco": "茅部郡森町字上台町326"
-   },
-   {
-    "layer": "oficial",
-    "name": "YOU･遊･もり",
-    "url": "https://www.michi-no-eki.jp/stations/views/18808",
+    "name": "こどまり",
+    "url": "https://www.michi-no-eki.jp/stations/views/18919",
     "domain": "www.michi-no-eki.jp",
     "answers": [
      {
       "criterion": "onsen",
       "label": "Tem banho ou onsen?",
-      "verdict": "sim",
-      "quote": "温泉施設",
-      "armadilha": "corrigido"
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "numero_fora_da_citacao"
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
+      "label": "Cachorro pode entrar?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
+      "criterion": "closed",
+      "label": "Estação está fechada?",
       "verdict": "nao",
-      "quote": "営業時間 9:00～17:30（3/21～10/20） 9:00～17:00（10/21～3/20）"
+      "quote": "営業時間 9:00～17:00(冬季閉鎖11月上旬～4月下旬）"
      }
     ],
-    "read_at": "2026-12-06T20:11:21+09:00",
+    "read_at": "2026-12-06T20:58:37+09:00",
     "read_pages": [
-     "https://www.michi-no-eki.jp/stations/views/18808"
+     "https://www.michi-no-eki.jp/stations/views/18919"
     ],
-    "endereco": "049-2311 北海道茅部郡森町字上台町326-18"
+    "endereco": "037-0300 青森県北津軽郡中泊町大字小泊字折腰内45"
    },
    {
     "layer": "oficial",
-    "name": "道の駅 YOU・遊・もり (オニウシ公園）",
-    "url": "https://hakodate-kankou.com/spot/13023/",
-    "domain": "hakodate-kankou.com",
+    "name": "道の駅こどまり「ポントマリ」",
+    "url": "https://aomori-tourism.com/spot/detail_429.html",
+    "domain": "aomori-tourism.com",
     "answers": [
      {
       "criterion": "onsen",
@@ -250,78 +121,38 @@
       "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
+      "label": "Cachorro pode entrar?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
+      "criterion": "closed",
+      "label": "Estação está fechada?",
       "verdict": "nao",
-      "quote": "営業時間  9:00～17:30（3/21～10/20）\n9:00～17:00（10/21～3/20）"
+      "quote": "営業時間\n\t\t\t\t\t\t 物産販売所 9:00～17:00\nレストラン 11:00～15:00(ラストオーダー15分前)"
      }
     ],
-    "read_at": "2026-12-06T20:11:21+09:00",
+    "read_at": "2026-12-06T20:58:37+09:00",
     "read_pages": [
-     "https://hakodate-kankou.com/spot/13023/",
-     "https://hakodate-kankou.com/areaguide/",
-     "https://hakodate-kankou.com/access-shigai/",
-     "https://hakodate-kankou.com/access-spot/"
+     "https://aomori-tourism.com/spot/detail_429.html",
+     "https://aomori-tourism.com/faq",
+     "https://aomori-tourism.com/access/index.html",
+     "https://aomori-tourism.com/guide/index.html"
     ],
-    "endereco": "森町字上台町326-18"
-   },
-   {
-    "layer": "artigo",
-    "name": "道の駅 YOU・遊・もり",
-    "url": "https://syachuhaku-blog.fxtec.info/post-37959/",
-    "domain": "syachuhaku-blog.fxtec.info",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen?",
-      "verdict": "nao",
-      "quote": "入浴施設：無し 0点"
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "sim",
-      "quote": "車中泊やめろ的な掲示無し"
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "2026年7月再訪、特に状況変化無し、普通に車中泊可能"
-     }
-    ],
-    "read_at": "2026-12-06T20:11:21+09:00",
-    "read_pages": [
-     "https://syachuhaku-blog.fxtec.info/post-37959/",
-     "https://yuru-to.net/?lat=42.099406644770994&lon=140.5676703&z=12&tp=255&ek=1&sp=1&li=1",
-     "https://syachuhaku-blog.fxtec.info/post-375/",
-     "https://syachuhaku-blog.fxtec.info/post-7396/",
-     "https://syachuhaku-blog.fxtec.info/post-3678/"
-    ]
+    "endereco": "青森県北津軽郡中泊町大字小泊字折腰内45"
    },
    {
     "layer": "oficial",
-    "name": "道の駅　YOU・遊・もり",
-    "url": "https://tabelog.com/hokkaido/A0105/A010502/1028284/",
-    "domain": "tabelog.com",
+    "name": "道の駅 こどまり(ポントマリ)",
+    "url": "https://www.aomori-yamaka.com/",
+    "domain": "www.aomori-yamaka.com",
     "answers": [
      {
       "criterion": "onsen",
@@ -330,42 +161,159 @@
       "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar e tem área própria?",
+      "label": "Cachorro pode entrar?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "営業時間"
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "sim",
+      "quote": "営業期間： 4月中旬～11月上旬まで（冬季閉館）"
      }
     ],
-    "read_at": "2026-12-06T20:11:21+09:00",
+    "read_at": "2026-12-06T20:58:37+09:00",
     "read_pages": [
-     "https://tabelog.com/hokkaido/A0105/A010502/1028284/"
-    ]
+     "https://www.aomori-yamaka.com/",
+     "https://www.aomori-yamaka.com/access/",
+     "https://www.aomori-yamaka.com/yurayura-restaurant/",
+     "http://www.aomori-yamaka.com/wp/access/"
+    ],
+    "endereco": "〒037-0300 青森県北津軽郡中泊町大字小泊字折腰内45"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅こどまり「ポントマリ」",
+    "url": "https://www.town.nakadomari.lg.jp/soshikikarasagasu/suisanshokokankoka/gyomuannai/1/3/949.html",
+    "domain": "www.town.nakadomari.lg.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "営業時間： 9時～ 17時"
+     }
+    ],
+    "read_at": "2026-12-06T20:58:37+09:00",
+    "read_pages": [
+     "https://www.town.nakadomari.lg.jp/soshikikarasagasu/suisanshokokankoka/gyomuannai/1/3/949.html",
+     "https://www.town.nakadomari.lg.jp/soshikikarasagasu/suisanshokokankoka/gyomuannai/index.html",
+     "https://www.town.nakadomari.lg.jp/soshikikarasagasu/suisanshokokankoka/gyomuannai/1/index.html",
+     "https://www.town.nakadomari.lg.jp/soshikikarasagasu/suisanshokokankoka/gyomuannai/1/3/index.html"
+    ],
+    "endereco": "青森県北津軽郡中泊町大字小泊字折腰内45番地"
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "中泊町文化観光交流協会",
+    "url": "https://nakadomari-ctea.jp/archives/sightseeing/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%93%E3%81%A9%E3%81%BE%E3%82%8A%E3%80%8C%E3%83%9D%E3%83%B3%E3%83%88%E3%83%9E%E3%83%AA%E3%80%8D",
+    "domain": "nakadomari-ctea.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00～17:00 4月中旬～11月上旬まで"
+     }
+    ],
+    "read_at": "2026-12-06T20:58:37+09:00",
+    "read_pages": [
+     "https://nakadomari-ctea.jp/archives/sightseeing/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%93%E3%81%A9%E3%81%BE%E3%82%8A%E3%80%8C%E3%83%9D%E3%83%B3%E3%83%88%E3%83%9E%E3%83%AA%E3%80%8D",
+     "https://nakadomari-ctea.jp/access"
+    ],
+    "endereco": "中泊町大字小泊字折腰内45"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅こどまり「ポントマリ」",
+    "url": "https://www.trip-tsugaru.com/tour/581/",
+    "domain": "www.trip-tsugaru.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao",
+      "quote": "休業日 \n                 無"
+     }
+    ],
+    "read_at": "2026-12-06T20:58:37+09:00",
+    "read_pages": [
+     "https://www.trip-tsugaru.com/tour/581/",
+     "https://www.trip-tsugaru.com/access"
+    ],
+    "endereco": "青森県北津軽郡中泊町大字小泊字折腰内45"
    }
   ],
-  "answered": 6,
+  "answered": 5,
   "verdict": [
-   "Li 6 páginas oficiais — 6 responderam às suas perguntas.",
-   "【道の駅 YOU・遊・もり】 Tem banho ou onsen: NÃO PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-   "【森町　道の駅YOU・遊・もり】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-   "【道の駅　ＹＯＵ・遊・もり】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-   "Contexto (sem selo): 【道の駅 YOU・遊・もり】 Tem banho ou onsen: NÃO PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+   "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+   "【こどまり】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+   "【道の駅こどまり「ポントマリ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+   "【道の駅 こどまり(ポントマリ)】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: PODE"
   ],
-  "eye_errors": {
-   "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
-  },
-  "eye_calls": 10,
+  "eye_errors": {},
+  "eye_calls": 6,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
@@ -5207,20 +5155,5 @@
    "note": "onda-robo-auto · montador · 京都府 · passada leve (Pacote B)"
   }
  ],
- "changes": [
-  {
-   "name": "道の駅村田 物産交流センター",
-   "url": "https://www.instagram.com/michinoekimurata/",
-   "at": "2026-12-06T19:39:50+09:00",
-   "diffs": [
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
-    }
-   ]
-  }
- ]
+ "changes": []
 }

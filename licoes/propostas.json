@@ -331,17 +331,17 @@
  },
  {
   "id": "L-3d1b37",
-  "created_run": "46663141970",
-  "created_at": "2026-12-01T23:07:03+09:00",
-  "situation": "A página menciona o termo '温泉施設' (instalação de onsen) como um tópico ou categoria, mas não fornece detalhes operacionais ou preços.",
-  "did": "O robô interpretou a presença do termo como prova de existência de um onsen funcional.",
-  "result": "Veredito 'sim' baseado em menção genérica.",
-  "lesson": "Mecanismo de erro: Confusão entre 'menção de categoria' e 'prova de existência'. Ao encontrar termos como '温泉施設' ou '入浴施設', ignore-os se não houver acompanhamento de dados operacionais (preço, horário ou descrição de uso). Se o termo for apenas um rótulo de seção, o veredito deve ser 'nao_diz'.",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação contém apenas \"温泉施設\" sem detalhes sobre funcionamento ou tarifação.",
+  "did": "A leitura tratou a menção como prova de onsen disponível.",
+  "result": "Veredito alterado para \"nao_diz\".",
+  "lesson": "Exija que a fonte forneça a informação exata solicitada; caso contrário, registre \"nao_diz\".",
   "evidence": {
    "quote": "温泉施設",
    "url": "https://www.michi-no-eki.jp/stations/views/18919"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "3d1b3764682b",
@@ -12082,6 +12082,213 @@
    "caso": "QUERO 119",
    "criterio": "onsen",
    "url": "https://r290tochio.jp/"
+  }
+ },
+ {
+  "id": "L-d2f1ed",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação contém apenas a palavra \"ドッグラン\" sem afirmar que há um espaço ou que é permitido levar cães.",
+  "did": "A leitura interpretou a menção genérica como confirmação de presença/permissão.",
+  "result": "Veredito mantido como \"sim\" apesar de falta de evidência explícita.",
+  "lesson": "Exija que a citação declare explicitamente a existência ou a permissão do recurso antes de aceitar como \"sim\".",
+  "evidence": {
+   "quote": "ドッグラン",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/531/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d2f1edbc576e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 122",
+   "criterio": "dog",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/531/"
+  }
+ },
+ {
+  "id": "L-34400e",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação apresenta apenas \"ドッグラン\" sem indicar disponibilidade ou permissão para pets.",
+  "did": "A leitura tratou a menção genérica como resposta afirmativa.",
+  "result": "Veredito mantido como \"sim\" sem comprovação concreta.",
+  "lesson": "Só aceite \"sim\" se a fonte afirmar claramente que o serviço está disponível ou permitido.",
+  "evidence": {
+   "quote": "ドッグラン",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E5%8E%9A%E5%B2%B8%E3%82%B0%E3%83%AB%E3%83%A1%E3%83%91%E3%83%BC%E3%82%AF"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "34400e1bbe6e",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 122",
+   "criterio": "dog",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E5%8E%9A%E5%B2%B8%E3%82%B0%E3%83%AB%E3%83%A1%E3%83%91%E3%83%BC%E3%82%AF"
+  }
+ },
+ {
+  "id": "L-f48a1e",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação menciona \"女川駅舎内の温浴施設「女川温泉ゆぽっぽ」\" mas não traz preço nem confirma acesso ao público.",
+  "did": "A leitura assumiu que a presença da instalação implica disponibilidade e preço.",
+  "result": "Veredito rebaixado para \"nao_diz\" por falta de dados específicos.",
+  "lesson": "Verifique se a citação contém exatamente a informação solicitada (ex.: preço, acesso); caso contrário, classifique como \"nao_diz\".",
+  "evidence": {
+   "quote": "女川駅舎内の温浴施設「女川温泉ゆぽっぽ」",
+   "url": "https://www.michi-no-eki.jp/stations/views/19965"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f48a1e416221",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 168",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19965"
+  }
+ },
+ {
+  "id": "L-61087e",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação contém apenas \"温泉施設\" sem detalhes sobre existência ou custo.",
+  "did": "A leitura inferiu que há onsen e preço apesar da ausência de dados concretos.",
+  "result": "Veredito alterado para \"nao_diz\" por insuficiência de evidência.",
+  "lesson": "Exija que a fonte indique explicitamente a presença do onsen e, se necessário, o preço antes de marcar como \"sim\".",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18903"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "61087e43437b",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 175",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18903"
+  }
+ },
+ {
+  "id": "L-09732e",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação apresenta somente \"温泉施設\" sem comprovar existência ou tarifação.",
+  "did": "Interpretou a menção genérica como confirmação de onsen.",
+  "result": "Veredito rebaixado para \"nao_diz\".",
+  "lesson": "Só registre \"sim\" quando a fonte confirmar claramente a disponibilidade e, se aplicável, o custo do serviço.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18904"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "09732e3cecd0",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 176",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18904"
+  }
+ },
+ {
+  "id": "L-017b0c",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A citação limita‑se a \"温泉施設\" sem indicar se está aberto ao público ou o preço.",
+  "did": "Assumiu que a simples menção equivale a resposta afirmativa.",
+  "result": "Veredito mudado para \"nao_diz\".",
+  "lesson": "Confirme explicitamente a informação requerida (ex.: acesso, preço) antes de aceitar como afirmativa.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18911"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "017b0cd3157b",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 183",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18911"
+  }
+ },
+ {
+  "id": "L-5ff3b7",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\"; outra camada citou regra de silêncio noturna, que não responde à pergunta sobre estacionamento noturno.",
+  "did": "Considerou a informação auxiliar como resposta ao critério \"shachuu\".",
+  "result": "Confusão entre resposta oficial e comentário irrelevante.",
+  "lesson": "Priorize a resposta oficial e aceite apenas trechos que respondam diretamente à pergunta; descarte informações auxiliares que não tratam do critério.",
+  "evidence": {
+   "quote": "夜間駐車の際は騒音等迷惑行為はしないでください。",
+   "url": "https://r290tochio.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5ff3b79d42c3",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 119",
+   "criterio": "shachuu",
+   "url": "https://r290tochio.jp/"
+  }
+ },
+ {
+  "id": "L-c95fb4",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\"; outra camada citou \"館内へはペットを連れて入場できません。（介助犬等は可）\" que nega entrada de pets, mas não responde ao critério de dog run.",
+  "did": "Interpretou a negação como resposta ao critério \"dog\".",
+  "result": "Resposta inconsistente com a pergunta original.",
+  "lesson": "Use apenas a resposta oficial; se ela for \"nao_diz\", registre assim, mesmo que outras camadas ofereçam informações relacionadas porém não respondam ao critério específico.",
+  "evidence": {
+   "quote": "館内へはペットを連れて入場できません。（介助犬等は可）",
+   "url": "https://r290tochio.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "c95fb4add24e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 119",
+   "criterio": "dog",
+   "url": "https://r290tochio.jp/"
+  }
+ },
+ {
+  "id": "L-aff998",
+  "created_run": "47645094543",
+  "created_at": "2026-12-06T21:03:47+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\"; outra camada citou a existência de um onsen próximo, mas não confirma se há instalação no local da pergunta.",
+  "did": "Considerou a menção de onsen nas proximidades como resposta ao critério \"onsen\".",
+  "result": "Classificação errônea de disponibilidade.",
+  "lesson": "Mantenha \"nao_diz\" quando a fonte oficial não confirma o critério; ignore referências a instalações vizinhas que não estejam no local em questão.",
+  "evidence": {
+   "quote": "越後とちお温泉 おいらこの湯 距離：1.1km・車3分",
+   "url": "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "aff9981baf74",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 119",
+   "criterio": "onsen",
+   "url": "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html"
   }
  }
 ]
