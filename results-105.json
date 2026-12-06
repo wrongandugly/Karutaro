@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 105,
  "want_what": "道の駅 上州おにし (群馬県藤岡市)",
- "swept_at": "2026-12-05T18:45:06+09:00",
+ "swept_at": "2026-12-06T18:56:59+09:00",
  "fits": [],
  "fits_total": 4,
  "near": [],
@@ -10,18 +10,20 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 05/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -44,6 +46,25 @@
    "label": "Estação está fechada ou em reforma?"
   }
  ],
+ "armadilha": [
+  {
+   "lugar": "上州おにし",
+   "criterio": "onsen",
+   "pergunta": "この駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.gunlabo.net/shop/shop.shtml?s=7412"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -55,7 +76,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen? Quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -76,7 +98,7 @@
      "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2026-12-05T18:45:06+09:00",
+   "read_at": "2026-12-06T18:56:59+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19080"
    ],
@@ -113,7 +135,7 @@
      "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-05T18:45:06+09:00",
+   "read_at": "2026-12-06T18:56:59+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=4",
     "http://www.yoshioka-onsen.jp/",
@@ -154,7 +176,7 @@
      "quote": "営業時間    \n   午前9時～午後5時"
     }
    ],
-   "read_at": "2026-12-05T18:45:06+09:00",
+   "read_at": "2026-12-06T18:56:59+09:00",
    "read_pages": [
     "https://www.city.fujioka.gunma.jp/soshiki/onisisogoshisho/nigiwaikanko/3/mitinoekizyousyuuonisi.html",
     "https://www.city.fujioka.gunma.jp/shiseijoho/fujiokashinoshokai/2/3049.html"
@@ -192,7 +214,7 @@
      "quote": "営業時間 午前9時～午後5時"
     }
    ],
-   "read_at": "2026-12-05T18:45:06+09:00",
+   "read_at": "2026-12-06T18:56:59+09:00",
    "read_pages": [
     "http://www8.wind.ne.jp/tanofujiokakouiki/page_kan_fuji/fuji_19.html"
    ],
@@ -229,63 +251,28 @@
      "quote": "【営業時間】 \n 売店・譲原石器時代住居跡：9:00〜17:00\n暖炉亭：月水木金 11:00〜14:00、土日祝 11:00〜15:00\n※どの施設も毎週火曜日定休。"
     }
    ],
-   "read_at": "2026-12-05T18:45:06+09:00",
+   "read_at": "2026-12-06T18:56:59+09:00",
    "read_pages": [
     "https://www.tabirai.net/localinfo/article/article-35988/",
     "https://www.tabirai.net/s/faq/",
     "https://www.tabirai.net/faq/"
    ],
    "endereco": "】群馬県藤岡市譲原1089-2"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 上州おにし",
-   "url": "https://tabelog.com/gunma/A1005/A100502/10007511/",
-   "domain": "tabelog.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen? Quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Permite pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-05T18:45:06+09:00",
-   "read_pages": [
-    "https://tabelog.com/gunma/A1005/A100502/10007511/"
-   ],
-   "endereco": "群馬県    藤岡市  譲原 1089-2"
   }
  ],
  "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【上州おにし】 Tem banho ou onsen Quanto custa: NÃO DIZ · Permite pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Estação está fechada ou em reforma: NÃO PODE",
   "【道の駅上州おにし】 Tem banho ou onsen Quanto custa: NÃO DIZ · Permite pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Estação está fechada ou em reforma: NÃO PODE",
   "【道の駅上州おにし（体験学習館ＭＡＧ）】 Tem banho ou onsen Quanto custa: NÃO DIZ · Permite pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Estação está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 7,
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
