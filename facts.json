@@ -18363,11 +18363,11 @@
    {
     "criterion": "closed",
     "label": "Estação está fechada?",
-    "verdict": "nao",
-    "quote": "冬季閉鎖があるため訪問前に営業をご確認ください。"
+    "verdict": "sim",
+    "quote": "冬期閉鎖あり（11月上旬〜4月中旬予定、厳密な日程未確認）"
    }
   ],
-  "read_at": "2026-12-01T19:06:53+09:00",
+  "read_at": "2026-12-07T06:08:15+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -18417,7 +18417,21 @@
   ],
   "want_number": 174,
   "passada": "completa",
-  "muni": "黒石市"
+  "muni": "黒石市",
+  "last_change": {
+   "name": "虹の湖",
+   "url": "https://goodones.jp/station/niji-no-ko/",
+   "at": "2026-12-07T06:08:15+09:00",
+   "diffs": [
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "from": "nao",
+     "to": "sim",
+     "quote": "冬期閉鎖あり（11月上旬〜4月中旬予定、厳密な日程未確認）"
+    }
+   ]
+  }
  },
  {
   "name": "道の駅 公式ホームページ 全国「道の駅」連絡会",
@@ -19595,8 +19609,8 @@
    {
     "criterion": "onsen",
     "label": "Tem banho ou onsen?",
-    "verdict": "sim",
-    "quote": "温泉施設"
+    "verdict": "nao_diz",
+    "quote": ""
    },
    {
     "criterion": "car_sleep",
@@ -19617,7 +19631,7 @@
     "quote": "営業時間 9:00～18:00"
    }
   ],
-  "read_at": "2026-12-01T19:05:03+09:00",
+  "read_at": "2026-12-07T06:08:15+09:00",
   "layer": "fora_do_assunto",
   "criteria": [
    {
@@ -19667,7 +19681,21 @@
   ],
   "want_number": 173,
   "passada": "completa",
-  "muni": "三戸郡階上町"
+  "muni": "三戸郡階上町",
+  "last_change": {
+   "name": "雪のふるさと　やすづか",
+   "url": "https://www.michi-no-eki.jp/stations/view/442",
+   "at": "2026-12-07T06:08:15+09:00",
+   "diffs": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "from": "sim",
+     "to": "nao_diz",
+     "quote": ""
+    }
+   ]
+  }
  },
  {
   "name": "浅虫温泉",
@@ -78241,5 +78269,492 @@
   "want_number": 582,
   "passada": "leve",
   "muni": "三木市"
+ },
+ {
+  "name": "神鍋高原",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/kannabe.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "sim",
+    "quote": "料金：大人（中学生以上）800円（税込） 小人（3歳〜小学生）500円（税込）"
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "sim",
+    "quote": "神鍋高原キャンプ場 (車で約1分) (開) 9:00～17:00（4月～11月頃）",
+    "sazonal": ":00~17:00(4月~11月頃)"
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "現在（〜令和8年5月末予定）は仮設店舗にて営業中"
+   }
+  ],
+  "read_at": "2026-12-07T06:08:32+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 550,
+  "passada": "leve",
+  "muni": "豊岡市"
+ },
+ {
+  "name": "道の駅やぶCOINOBA VILLAGE",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/yabu.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "開設時間 10：00～20：00（定休日なし）"
+   }
+  ],
+  "read_at": "2026-12-07T06:08:44+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 552,
+  "passada": "leve",
+  "muni": "養父市"
+ },
+ {
+  "name": "但馬楽座",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/tanbarakuza.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "sim",
+    "quote": "湯快温泉 \n            (開) 8:00～22:00 (21:30受付終了)\n(休)無休 \n            (料)大人500円　小人300円"
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "開設時間 \n                                 7:00～22:00\n（ホテルのフロントは7:00～22:00）\n休館日/無休 \n※1/1のみ12:00からの営業"
+   }
+  ],
+  "read_at": "2026-12-07T06:08:56+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 553,
+  "passada": "leve",
+  "muni": "養父市"
+ },
+ {
+  "name": "みなみ波賀",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/minamihaga.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao",
+    "quote": "フォレスト・ステーション波賀 （車で15分）\n標高1,016mの丘陵地に位置し、オートキャンプ・温泉（東山温泉）・コテージ村などがあり大自然とふれあう事ができます。"
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "【レストラン】\n平日 11:00～15:00（14：30 L.O.）\n土日祝 9:00～19:00（18：00 L.O.）\n【売店】 \n9:00～18:00（土日祝は19:00閉店）"
+   }
+  ],
+  "read_at": "2026-12-07T06:09:05+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 554,
+  "passada": "leve",
+  "muni": "宍粟市"
+ },
+ {
+  "name": "道の駅「しんぐう」",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/shinguu.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "開設時間 \n                                 物産館　　　 9:00～19:00\nレストラン　11:00～21:0\n休館日/火曜日、(12/30～1/2）"
+   }
+  ],
+  "read_at": "2026-12-07T06:09:17+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 555,
+  "passada": "leve",
+  "muni": "たつの市"
+ },
+ {
+  "name": "多可町",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/hyogo/rutoyonniinanakami.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "開設時間 9:00～17:00 8:00～17:00（日曜日） 休館日/水曜日、年末年始"
+   }
+  ],
+  "read_at": "2026-12-07T06:09:25+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 556,
+  "passada": "leve",
+  "muni": "多可郡多可町"
  }
 ]
