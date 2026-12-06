@@ -2,15 +2,15 @@
  "kind": "fato",
  "want_number": 138,
  "want_what": "道の駅 霊山たけやま (群馬県吾妻郡中之条町)",
- "swept_at": "2026-12-07T00:07:30+09:00",
+ "swept_at": "2026-12-07T08:05:48+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 0,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 1,
  "rejected": 0,
  "notes": [
   "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
@@ -20,7 +20,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -43,7 +43,7 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: sem fim — todas fora do turno",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198879, Requested 1562. Please",
  "quota_abort": true,
  "places": [
   {
@@ -77,58 +77,23 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-07T00:07:30+09:00",
+   "read_at": "2026-12-07T08:05:48+09:00",
    "read_pages": [
     "https://www.town.nakanojo.gunma.jp/site/mithinoeki-takeyama/",
     "https://www.town.nakanojo.gunma.jp/site/userguide/",
     "https://www.town.nakanojo.gunma.jp/site/userguide/list135-174.html",
     "https://www.town.nakanojo.gunma.jp/life/sub/10"
    ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅霊山たけやま",
-   "url": "https://www.michinoekireizantakeyama.com/",
-   "domain": "www.michinoekireizantakeyama.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao",
-     "quote": "※道の駅は車中泊、テント張りを禁止しております。BBQも厳禁です！！ また、有料車中泊スペースもございません。最寄りの宿泊施設をご利用ください。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 4月〜11月　9:00〜17:00 12月〜3月　9:00〜16:00"
-    }
-   ],
-   "read_at": "2026-12-07T00:07:30+09:00",
-   "read_pages": [
-    "https://www.michinoekireizantakeyama.com/"
-   ]
   }
  ],
- "answered": 1,
+ "answered": 0,
  "verdict": [
-  "Li 2 páginas oficiais — 1 respondeu às suas perguntas.",
-  "【道の駅霊山たけやま】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO PODE · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 1 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
- "eye_errors": {},
- "eye_calls": 5,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 4,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
