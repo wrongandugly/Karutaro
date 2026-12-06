@@ -12635,5 +12635,51 @@
    "criterio": "status",
    "url": "https://www.town.nakanojo.gunma.jp/site/mithinoeki-takeyama/"
   }
+ },
+ {
+  "id": "L-886dcd",
+  "created_run": "47670464743",
+  "created_at": "2026-12-07T01:40:03+09:00",
+  "situation": "O robô leu um texto que menciona regras gerais sobre cães e concluiu que a informação responde à pergunta específica",
+  "did": "Interpretou a menção genérica de uso de guia e recolhimento de fezes como prova direta para a questão",
+  "result": "Alterou o veredito para \"sim\" indevidamente",
+  "lesson": "Verifique se a citação aborda explicitamente o contexto da pergunta antes de usá‑la como evidência",
+  "evidence": {
+   "quote": "犬は、必ずヒモをつけて散歩させ、フンは飼い主がきちんと持ち帰りましょう。",
+   "url": "https://www.m-kankou.jp/view_spot/250156.html/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "886dcd5263c3",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "南三陸観光ポータルサイト",
+   "criterio": "dog",
+   "url": "https://www.m-kankou.jp/view_spot/250156.html/"
+  }
+ },
+ {
+  "id": "L-0f4d1c",
+  "created_run": "47670464743",
+  "created_at": "2026-12-07T01:40:03+09:00",
+  "situation": "O robô encontrou uma frase sobre o número de lojas em operação e a usou para responder se o local está fechado",
+  "did": "Interpretou a informação de \"29店舗で営業中\" como indicativo de fechamento ou não do estabelecimento",
+  "result": "Manteve o veredito \"nao\" sem base adequada",
+  "lesson": "Confirme que a evidência citada trata diretamente do atributo consultado (ex.: status aberto/fechado) e não de dados auxiliares",
+  "evidence": {
+   "quote": "現在29店舗で営業中！",
+   "url": "https://www.m-kankou.jp/view_spot/250156.html/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0f4d1c11c8d4",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "南三陸観光ポータルサイト",
+   "criterio": "closed",
+   "url": "https://www.m-kankou.jp/view_spot/250156.html/"
+  }
  }
 ]
