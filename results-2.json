@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 2,
  "want_what": "Onsen em Nagano",
- "swept_at": "2026-12-06T07:59:55+09:00",
+ "swept_at": "2026-12-06T08:58:05+09:00",
  "fits": [],
  "fits_total": 0,
  "near": [],
@@ -10,7 +10,7 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 6,
  "rejected": 0,
  "notes": [
   "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
@@ -20,7 +20,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -35,8 +35,12 @@
    "label": "Pode tatuagem?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199028, Requested 2830. Please",
- "quota_abort": true,
+ "estacionada": {
+  "motivo": "TEMPO",
+  "nota": "orcamento de 12 chamadas de olho estourou sem completar a leitura"
+ },
+ "parcial": true,
+ "eye_error": "estacionada: orcamento de olho",
  "places": [
   {
    "layer": "oficial",
@@ -57,7 +61,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T07:59:55+09:00",
+   "read_at": "2026-12-06T08:58:05+09:00",
    "read_pages": [
     "https://shibuonsen.net/",
     "https://shibuonsen.net/guide/day-use-onsen/",
@@ -68,7 +72,7 @@
   },
   {
    "layer": "oficial",
-   "name": "南信州 昼神温泉",
+   "name": "南信州 昼神温泉公式観光サイト",
    "url": "https://hirugamionsen.jp/",
    "domain": "hirugamionsen.jp",
    "answers": [
@@ -85,11 +89,39 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T07:59:55+09:00",
+   "read_at": "2026-12-06T08:58:05+09:00",
    "read_pages": [
     "https://hirugamionsen.jp/",
     "https://hirugamionsen.jp/access/",
     "https://hirugamionsen.jp/news/information/%e5%b2%90%e9%98%9c%e7%9c%8c%e4%b8%ad%e6%b4%a5%e5%b7%9d%e9%a7%85%e3%81%8b%e3%82%89%e3%81%ae%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9%e3%80%8c%e5%ae%9a%e6%9c%9f%e5%91%a8%e9%81%8a%e3%83%90%e3%82%b9-%e9%a3%af/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "【公式】白骨温泉",
+   "url": "https://www.shirahone.org/",
+   "domain": "www.shirahone.org",
+   "answers": [
+    {
+     "criterion": "crianca",
+     "label": "Pode crianças?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "tattoo",
+     "label": "Pode tatuagem?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-06T08:58:05+09:00",
+   "read_pages": [
+    "https://www.shirahone.org/",
+    "https://shirahone.org/story",
+    "https://shirahone.org/accommodation/public-open-air-bath",
+    "https://shirahone.org/interview",
+    "https://shirahone.org/blog"
    ]
   },
   {
@@ -111,7 +143,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T07:59:55+09:00",
+   "read_at": "2026-12-06T08:58:05+09:00",
    "read_pages": [
     "https://www.takamine.co.jp/",
     "https://www.takamine.co.jp/faq/",
@@ -120,9 +152,9 @@
   },
   {
    "layer": "oficial",
-   "name": "白骨温泉",
-   "url": "https://www.shirahone.org/",
-   "domain": "www.shirahone.org",
+   "name": "別所温泉",
+   "url": "https://www.bessho-spa.jp/",
+   "domain": "www.bessho-spa.jp",
    "answers": [
     {
      "criterion": "crianca",
@@ -137,22 +169,49 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-06T07:59:55+09:00",
+   "read_at": "2026-12-06T08:58:05+09:00",
    "read_pages": [
-    "https://www.shirahone.org/",
-    "https://shirahone.org/story",
-    "https://shirahone.org/accommodation/public-open-air-bath",
-    "https://shirahone.org/interview",
-    "https://shirahone.org/blog"
+    "https://www.bessho-spa.jp/",
+    "https://www.bessho-spa.jp/acc.html",
+    "http://www.bessho-onsen.jp/",
+    "https://www.bessho-spa.jp/sight/guide.html"
+   ],
+   "endereco": "〒386-1431 長野県上田市別所温泉1853-3"
+  },
+  {
+   "layer": "oficial",
+   "name": "蓼科親湯温泉",
+   "url": "https://www.tateshina-shinyu.com/",
+   "domain": "www.tateshina-shinyu.com",
+   "answers": [
+    {
+     "criterion": "crianca",
+     "label": "Pode crianças?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "tattoo",
+     "label": "Pode tatuagem?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-06T08:58:05+09:00",
+   "read_pages": [
+    "https://www.tateshina-shinyu.com/",
+    "https://www.tateshina-shinyu.com/faq",
+    "https://www.tateshina-shinyu.com/access",
+    "https://www.tateshina-shinyu.com/touristguide"
    ]
   }
  ],
  "answered": 0,
  "verdict": [
-  "Li 4 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 6 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
  "eye_errors": {},
- "eye_calls": 11,
+ "eye_calls": 12,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
