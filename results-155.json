@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 155,
  "want_what": "道の駅 三本木 (宮城県大崎市)",
- "swept_at": "2026-12-06T10:44:05+09:00",
+ "swept_at": "2026-12-06T12:46:30+09:00",
  "fits": [],
- "fits_total": 0,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,7 +13,6 @@
  "swept": 1,
  "rejected": 0,
  "notes": [
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
  ],
@@ -21,7 +20,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 0
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -44,14 +43,14 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197623, Requested 3094. Please",
  "quota_abort": true,
  "places": [
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅 三本木 やまなみ",
-   "url": "http://www.sanbongi.jp/",
-   "domain": "www.sanbongi.jp",
+   "layer": "oficial",
+   "name": "三本木",
+   "url": "https://www.michi-no-eki.jp/stations/views/18959",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -75,25 +74,25 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "[年中無休]"
+     "quote": "営業時間 \n                 9:00～18:00"
     }
    ],
-   "read_at": "2026-12-06T10:44:05+09:00",
+   "read_at": "2026-12-06T12:46:30+09:00",
    "read_pages": [
-    "http://www.sanbongi.jp/",
-    "http://www.sanbongi.jp/publics/index/2/"
+    "https://www.michi-no-eki.jp/stations/views/18959"
    ],
-   "endereco": "〒989-6321"
+   "endereco": "989-6321 宮城県大崎市三本木字大豆坂63-13"
   }
  ],
- "answered": 0,
+ "answered": 1,
  "verdict": [
-  "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【三本木】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
- "eye_calls": 3,
+ "eye_calls": 5,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
