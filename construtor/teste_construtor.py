@@ -427,6 +427,16 @@ def transporte_transf_quebrado(prov, mod, prompt):
     return _bloco(PROG_TRANSF_QUEBRADO), mod
 
 
+def transporte_transf_cru(prov, mod, prompt):
+    """Olho que devolve o programa SEM a cerca ```python
+    (a lição da 1ª corrida da prova no Actions)."""
+    return "Segue o programa:\n" + PROG_TRANSF_OK, mod
+
+
+def transporte_transf_prosa(prov, mod, prompt):
+    return "Desculpe, não consigo escrever esse programa.", mod
+
+
 _seq_conserto = {"n": 0}
 
 
@@ -591,6 +601,48 @@ with tempfile.TemporaryDirectory() as td:
           desfecho == "PARADO"
           and not (raiz / "construtor" / "transformacoes"
                    / "teste-transf.py").exists())
+
+# Extração do programa: cerca, código cru e prosa (a 1ª
+# corrida da prova no Actions parou porque os olhos
+# responderam sem o bloco cercado — e o relatório perdeu as
+# tentativas; os dois consertos estão cobertos aqui).
+check("transf código: bloco cercado extraído",
+      ex._codigo_da_resposta("```python\nprint(1)\n```")
+      == "print(1)")
+check("transf código: programa cru sem cerca aceito",
+      (ex._codigo_da_resposta(
+          "Segue o programa:\nimport json\n"
+          "print(json.dumps({}))") or "")
+      .startswith("import json"))
+check("transf código: prosa não vira programa",
+      ex._codigo_da_resposta(
+          "Não consigo escrever esse programa.") is None)
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_cru,
+                        pausas=PAUSAS0)
+    check("transf olho cru: programa sem cerca roda e publica",
+          desfecho == "PRONTO")
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    rec.write_text(receita_md(spec_transf(
+        limites={"max_chamadas_olho": 4, "max_tentativas": 1,
+                 "tempo_max_seg": 300})), encoding="utf-8")
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_prosa,
+                        pausas=PAUSAS0)
+    rels = list((raiz / "construtor" / "relatorios").glob("*.md"))
+    rel_txt = rels[0].read_text(encoding="utf-8") if rels else ""
+    check("transf vermelho: relatório PRESERVA a tentativa e a "
+          "resposta do olho",
+          desfecho == "PARADO" and "Tentativa 1" in rel_txt
+          and "começo da resposta" in rel_txt
+          and "Desculpe" in rel_txt)
 
 print()
 if FALHAS:
