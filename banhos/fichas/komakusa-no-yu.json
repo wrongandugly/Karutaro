@@ -5,12 +5,13 @@
  "municipio": "駒ヶ根市",
  "tipo": "higaeri_onsen",
  "gerado_em": "2026-12-07",
- "modo": "fatia_banhos_v1",
+ "modo": "fatia_banhos_v2",
  "fontes": [
   "https://komakusanoyu.com/",
-  "https://komakusanoyu.com/questions/"
+  "https://komakusanoyu.com/questions/",
+  "https://db.go-nagano.net/topics_detail6/id=18830"
  ],
- "chamadas": 2,
+ "chamadas": 3,
  "ficha": {
   "day_use": {
    "valor": true,
@@ -20,19 +21,10 @@
    "trecho": "早太郎温泉 こまくさの湯 – 長野県駒ヶ根市の日帰り温泉「こまくさの湯」",
    "casamento": "早太郎温泉 こまくさの湯 – 長野県駒ヶ根市の日帰り温泉「こまくさの湯」",
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": "OFICIAL"
   },
   "horario_day_use": {
-   "valor": "10:00〜21:00",
-   "veredito": "PODE",
-   "fonte": "site oficial",
-   "url": "https://komakusanoyu.com/questions/",
-   "trecho": "営業時間と定休日を教えてください 営業時間は10:00〜21:00（最終入館20:00）、定休日は毎週水曜日です。",
-   "casamento": "10:00〜21:00",
-   "data": "2026-12-07",
-   "fonte_unica": true
-  },
-  "preco_adulto": {
    "valor": null,
    "veredito": "NAO_DIZ",
    "fonte": null,
@@ -40,7 +32,19 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
+  },
+  "preco_adulto": {
+   "valor": 700,
+   "veredito": "PODE",
+   "fonte": "Go NAGANO（長野県公式観光サイト）",
+   "url": "https://db.go-nagano.net/topics_detail6/id=18830",
+   "trecho": "大人：700円 小人：300円（未就学児無料）",
+   "casamento": "大人：700円",
+   "data": "2026-12-07",
+   "fonte_unica": true,
+   "camada": "SEGUNDO_A_FONTE"
   },
   "tatuagem": {
    "valor": null,
@@ -50,7 +54,8 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   },
   "banho_privativo": {
    "valor": null,
@@ -60,7 +65,8 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   }
  },
  "duvidas": [
@@ -76,6 +82,29 @@
     "https://komakusanoyu.com/questions/"
    ],
    "casa": "komakusa-no-yu"
+  },
+  {
+   "campo": "horario_day_use",
+   "motivo": "divergência entre camadas (oficial × segundo a fonte)",
+   "valores": [
+    "10:00〜21:00",
+    "10:00〜20:30"
+   ],
+   "vereditos": [
+    "PODE",
+    "PODE"
+   ],
+   "fontes": [
+    "https://komakusanoyu.com/questions/",
+    "https://db.go-nagano.net/topics_detail6/id=18830"
+   ],
+   "casa": "komakusa-no-yu"
+  }
+ ],
+ "fontes_secundarias": [
+  {
+   "nome": "Go NAGANO（長野県公式観光サイト）",
+   "url": "https://db.go-nagano.net/topics_detail6/id=18830"
   }
  ]
 }
