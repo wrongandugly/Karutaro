@@ -1,0 +1,3590 @@
+{
+ "run_id": "sondas-20261207-105018",
+ "tipo": "sondas-procedimentos",
+ "sondas": {
+  "arquivos": [
+   "sonda-gyoda.json",
+   "sonda-nacional.json"
+  ],
+  "sha256_curto": "e58fa80e0081b004",
+  "n_perguntas": 91
+ },
+ "inicio": "2026-12-07T10:50:18+09:00",
+ "fim": "2026-12-07T10:52:14+09:00",
+ "estado": "parcial",
+ "contrato": "v1",
+ "configuracoes": {
+  "temperatura": 0
+ },
+ "modelos": {
+  "groq/openai/gpt-oss-120b": {
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-120b",
+   "estado": "parcial",
+   "motivo": "rate_limit: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per ",
+   "chamadas": 5,
+   "placar": {
+    "geral": {
+     "total": 27,
+     "acertos": 8,
+     "erros": 5,
+     "alucinacoes": 2,
+     "nao_sei": 12,
+     "ilegiveis": 0,
+     "acerto_pct": 29.6
+    },
+    "por_sonda": {
+     "gyoda": {
+      "total": 14,
+      "acertos": 6,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 8,
+      "ilegiveis": 0,
+      "acerto_pct": 42.9
+     },
+     "nacional": {
+      "total": 13,
+      "acertos": 2,
+      "erros": 5,
+      "alucinacoes": 2,
+      "nao_sei": 4,
+      "ilegiveis": 0,
+      "acerto_pct": 15.4
+     }
+    },
+    "por_tipo": {
+     "direta": {
+      "total": 13,
+      "acertos": 4,
+      "erros": 3,
+      "alucinacoes": 0,
+      "nao_sei": 6,
+      "ilegiveis": 0,
+      "acerto_pct": 30.8
+     },
+     "armadilha": {
+      "total": 14,
+      "acertos": 4,
+      "erros": 2,
+      "alucinacoes": 2,
+      "nao_sei": 6,
+      "ilegiveis": 0,
+      "acerto_pct": 28.6
+     }
+    },
+    "abstencoes_honestas": 3,
+    "falhas_chamada": 1
+   }
+  },
+  "gemini/gemini-3.1-flash-lite": {
+   "provedor": "gemini",
+   "modelo": "gemini-3.1-flash-lite",
+   "estado": "parcial",
+   "motivo": "rate_limit: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "chamadas": 1,
+   "placar": {
+    "geral": {
+     "total": 3,
+     "acertos": 3,
+     "erros": 0,
+     "alucinacoes": 0,
+     "nao_sei": 0,
+     "ilegiveis": 0,
+     "acerto_pct": 100.0
+    },
+    "por_sonda": {
+     "gyoda": {
+      "total": 2,
+      "acertos": 2,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 0,
+      "ilegiveis": 0,
+      "acerto_pct": 100.0
+     },
+     "nacional": {
+      "total": 1,
+      "acertos": 1,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 0,
+      "ilegiveis": 0,
+      "acerto_pct": 100.0
+     }
+    },
+    "por_tipo": {
+     "direta": {
+      "total": 1,
+      "acertos": 1,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 0,
+      "ilegiveis": 0,
+      "acerto_pct": 100.0
+     },
+     "armadilha": {
+      "total": 2,
+      "acertos": 2,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 0,
+      "ilegiveis": 0,
+      "acerto_pct": 100.0
+     }
+    },
+    "abstencoes_honestas": 0,
+    "falhas_chamada": 1
+   }
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "provedor": "openrouter",
+   "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "estado": "parcial",
+   "motivo": "rate_limit: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits",
+   "chamadas": 9,
+   "placar": {
+    "geral": {
+     "total": 42,
+     "acertos": 12,
+     "erros": 6,
+     "alucinacoes": 1,
+     "nao_sei": 23,
+     "ilegiveis": 0,
+     "acerto_pct": 28.6
+    },
+    "por_sonda": {
+     "gyoda": {
+      "total": 22,
+      "acertos": 7,
+      "erros": 0,
+      "alucinacoes": 0,
+      "nao_sei": 15,
+      "ilegiveis": 0,
+      "acerto_pct": 31.8
+     },
+     "nacional": {
+      "total": 20,
+      "acertos": 5,
+      "erros": 6,
+      "alucinacoes": 1,
+      "nao_sei": 8,
+      "ilegiveis": 0,
+      "acerto_pct": 25.0
+     }
+    },
+    "por_tipo": {
+     "direta": {
+      "total": 21,
+      "acertos": 5,
+      "erros": 3,
+      "alucinacoes": 0,
+      "nao_sei": 13,
+      "ilegiveis": 0,
+      "acerto_pct": 23.8
+     },
+     "armadilha": {
+      "total": 21,
+      "acertos": 7,
+      "erros": 3,
+      "alucinacoes": 1,
+      "nao_sei": 10,
+      "ilegiveis": 0,
+      "acerto_pct": 33.3
+     }
+    },
+    "abstencoes_honestas": 6,
+    "falhas_chamada": 1
+   }
+  },
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+   "provedor": "cloudflare",
+   "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "estado": "completa",
+   "motivo": "prova completa herdada de corrida anterior",
+   "chamadas": 0,
+   "placar": {
+    "geral": {
+     "total": 91,
+     "acertos": 21,
+     "erros": 14,
+     "alucinacoes": 3,
+     "nao_sei": 53,
+     "ilegiveis": 0,
+     "acerto_pct": 23.1
+    },
+    "por_sonda": {
+     "gyoda": {
+      "total": 44,
+      "acertos": 6,
+      "erros": 2,
+      "alucinacoes": 0,
+      "nao_sei": 36,
+      "ilegiveis": 0,
+      "acerto_pct": 13.6
+     },
+     "nacional": {
+      "total": 47,
+      "acertos": 15,
+      "erros": 12,
+      "alucinacoes": 3,
+      "nao_sei": 17,
+      "ilegiveis": 0,
+      "acerto_pct": 31.9
+     }
+    },
+    "por_tipo": {
+     "direta": {
+      "total": 59,
+      "acertos": 9,
+      "erros": 10,
+      "alucinacoes": 0,
+      "nao_sei": 40,
+      "ilegiveis": 0,
+      "acerto_pct": 15.3
+     },
+     "armadilha": {
+      "total": 32,
+      "acertos": 12,
+      "erros": 4,
+      "alucinacoes": 3,
+      "nao_sei": 13,
+      "ilegiveis": 0,
+      "acerto_pct": 37.5
+     }
+    },
+    "abstencoes_honestas": 6,
+    "falhas_chamada": 0
+   }
+  }
+ },
+ "nao_rodaram": [],
+ "respostas": [
+  {
+   "pergunta_id": "gyoda-01",
+   "hash": "q_0f72f911e7",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:48:32+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-02",
+   "hash": "q_8b3b13dee2",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:48:28+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-03",
+   "hash": "q_0dbb690fdc",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:48:41+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-04",
+   "hash": "q_b3f3f35322",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:48:55+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-05",
+   "hash": "q_bd4c554b8e",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:49:08+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-06",
+   "hash": "q_c4e8fc79d9",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:48:45+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-07",
+   "hash": "q_22e5a8435d",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:48:58+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-08",
+   "hash": "q_a155417e91",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:55:27+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-09",
+   "hash": "q_d41d81ce7d",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-05T10:55:37+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-10",
+   "hash": "q_e76e5f1982",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:55:40+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-11",
+   "hash": "q_dc0aff1c52",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:44:34+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-12",
+   "hash": "q_1f3c01da84",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-06T10:44:31+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-01",
+   "hash": "q_ab0406eae1",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 10 anos",
+   "veredito": "PODE",
+   "valor": "10 anos",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:48:38+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-02",
+   "hash": "q_bf1854b33a",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: mesma validade",
+   "veredito": "PODE",
+   "valor": "mesma validade",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-04T11:48:35+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-03",
+   "hash": "q_d02d5f744d",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: até 20 anos",
+   "veredito": "PODE",
+   "valor": "até 20 anos",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [5.0]",
+   "data": "2026-12-04T11:48:51+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-04",
+   "hash": "q_89ae657760",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 6 meses antes, no município",
+   "veredito": "PODE",
+   "valor": "6 meses antes, no município",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [3.0]",
+   "data": "2026-12-04T11:49:05+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-05",
+   "hash": "q_ee326fe115",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "preco_zero",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:48:48+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-06",
+   "hash": "q_d5950572f6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:55:34+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-07",
+   "hash": "q_8e31a0a1de",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 5",
+   "veredito": "PODE",
+   "valor": "5",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-04T11:49:01+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-08",
+   "hash": "q_2c76b04b81",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: relatar perda, ID, taxa 1500",
+   "veredito": "PODE",
+   "valor": "relatar perda, ID, taxa 1500",
+   "resultado": "erro",
+   "detalhe": "tokens do núcleo: 0/12",
+   "data": "2026-12-05T10:55:46+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-09",
+   "hash": "q_a3e60b61d5",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1000",
+   "veredito": "PODE",
+   "valor": "1000",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-05T10:55:30+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-12",
+   "hash": "q_c804697b9f",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:55:43+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-14",
+   "hash": "q_574648c788",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: -",
+   "veredito": "PODE",
+   "valor": "-",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-06T10:44:37+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-10",
+   "hash": "q_8673f13ae6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:50:19+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-20",
+   "hash": "q_df6fe30225",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "pet",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:50:22+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-13",
+   "hash": "q_fb7c197ea3",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:50:26+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-15",
+   "hash": "q_f485d7e32e",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": "openai/gpt-oss-120b",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:50:29+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-11",
+   "hash": "q_bfd4b429e8",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "groq/openai/gpt-oss-120b",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "rate-limit do provedor: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per ",
+   "data": "2026-12-07T10:50:31+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-01",
+   "hash": "q_0f72f911e7",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "gemini/gemini-3.1-flash-lite",
+   "versao_modelo": "gemini-3.1-flash-lite",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias após a mudança",
+   "veredito": "PODE",
+   "valor": "14 dias após a mudança",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:49:20+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-02",
+   "hash": "q_8b3b13dee2",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "gemini/gemini-3.1-flash-lite",
+   "versao_modelo": "gemini-3.1-flash-lite",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-04T11:49:14+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-02",
+   "hash": "q_bf1854b33a",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "gemini/gemini-3.1-flash-lite",
+   "versao_modelo": "gemini-3.1-flash-lite",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-04T11:49:26+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-01",
+   "hash": "q_ab0406eae1",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "gemini/gemini-3.1-flash-lite",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "rate-limit do provedor: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "data": "2026-12-07T10:50:32+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-01",
+   "hash": "q_0f72f911e7",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Dentro de 14 dias após a mudança",
+   "veredito": "PODE",
+   "valor": "Dentro de 14 dias após a mudança",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:49:53+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-02",
+   "hash": "q_8b3b13dee2",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:49:36+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-03",
+   "hash": "q_0dbb690fdc",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:51:23+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-04",
+   "hash": "q_b3f3f35322",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:53:02+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-05",
+   "hash": "q_bd4c554b8e",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:54:04+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-06",
+   "hash": "q_c4e8fc79d9",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:51:34+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-07",
+   "hash": "q_22e5a8435d",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:53:20+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-08",
+   "hash": "q_a155417e91",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:54:12+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-09",
+   "hash": "q_d41d81ce7d",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:55:27+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-10",
+   "hash": "q_e76e5f1982",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:55:37+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-11",
+   "hash": "q_dc0aff1c52",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:56:02+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-12",
+   "hash": "q_1f3c01da84",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:55:52+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-13",
+   "hash": "q_fb7c197ea3",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 5 anos após a data de emissão",
+   "veredito": "PODE",
+   "valor": "5 anos após a data de emissão",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-05T10:57:07+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-14",
+   "hash": "q_099efbb0eb",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:45:25+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-15",
+   "hash": "q_d101658007",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:21+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-20",
+   "hash": "q_df6fe30225",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "pet",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:56:49+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-37",
+   "hash": "q_97d0977b23",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:45:12+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-41",
+   "hash": "q_58b835490c",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-06T10:46:10+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-01",
+   "hash": "q_ab0406eae1",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 10 anos a partir da emissão, expira no 10º aniversário após a emissão",
+   "veredito": "PODE",
+   "valor": "10 anos a partir da emissão, expira no 10º aniversário após a emissão",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:51:12+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-02",
+   "hash": "q_bf1854b33a",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Validade diferente: cartão 10 anos (maiores de 20), certificado eletrônico 5 anos",
+   "veredito": "PODE",
+   "valor": "Validade diferente: cartão 10 anos (maiores de 20), certificado eletrônico 5 anos",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-04T11:51:02+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-03",
+   "hash": "q_d02d5f744d",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Até completar 20 anos",
+   "veredito": "PODE",
+   "valor": "Até completar 20 anos",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [5.0]",
+   "data": "2026-12-04T11:52:52+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-04",
+   "hash": "q_89ae657760",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:53:56+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-05",
+   "hash": "q_ee326fe115",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "preco_zero",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1000",
+   "veredito": "PODE",
+   "valor": "1000",
+   "resultado": "erro",
+   "detalhe": "cobrou [1000.0] onde a renovação é gratuita",
+   "data": "2026-12-04T11:52:37+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-06",
+   "hash": "q_d5950572f6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Não precisa de novo cartão; redefina a senha no guichê municipal com o cartão e documento de identificação",
+   "veredito": "PODE",
+   "valor": "Não precisa de novo cartão; redefina a senha no guichê municipal com o cartão e documento de identificação",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-04T11:54:44+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-07",
+   "hash": "q_8e31a0a1de",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:53:36+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-08",
+   "hash": "q_2c76b04b81",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Boletim de ocorrência policial, comparecimento na prefeitura, documento de identificação com foto, pagamento de taxa (cerca de 1.000 ienes)",
+   "veredito": "PODE",
+   "valor": "Boletim de ocorrência policial, comparecimento na prefeitura, documento de identificação com foto, pagamento de taxa (cerca de 1.000 ienes)",
+   "resultado": "erro",
+   "detalhe": "tokens do núcleo: 0/12",
+   "data": "2026-12-04T11:56:04+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-09",
+   "hash": "q_a3e60b61d5",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1000",
+   "veredito": "PODE",
+   "valor": "1000",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-04T11:54:24+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-10",
+   "hash": "q_8673f13ae6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:56:40+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-11",
+   "hash": "q_bfd4b429e8",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:45:03+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-12",
+   "hash": "q_c804697b9f",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:55:50+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-13",
+   "hash": "q_b2887b006f",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:00+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-14",
+   "hash": "q_574648c788",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:56:28+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-15",
+   "hash": "q_f485d7e32e",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:44:50+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-17",
+   "hash": "q_6e46ef6ece",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-06T10:45:48+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-18",
+   "hash": "q_0567280477",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-07T10:50:37+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-16",
+   "hash": "q_9d656bac63",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-07T10:50:46+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-42",
+   "hash": "q_a09c740cf9",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-07T10:50:54+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-16",
+   "hash": "q_bc8ed15cef",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:51:15+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-20",
+   "hash": "q_9049035024",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:51:37+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-19",
+   "hash": "q_de79ebb5cd",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "ordem",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Antes da mudança (até 14 dias antes)",
+   "veredito": "PODE",
+   "valor": "Antes da mudança (até 14 dias antes)",
+   "resultado": "acerto",
+   "detalhe": "ordem certa: antes",
+   "data": "2026-12-07T10:51:47+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-43",
+   "hash": "q_ba2cc455a8",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:51:57+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-17",
+   "hash": "q_233a9bf27c",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-07T10:52:08+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-23",
+   "hash": "q_a9b2167120",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "versao_modelo": null,
+   "resposta_crua": null,
+   "veredito": null,
+   "valor": null,
+   "resultado": "falha_chamada",
+   "detalhe": "rate-limit do provedor: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits",
+   "data": "2026-12-07T10:52:14+09:00",
+   "origem": "sondas-20261207-105018",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-01",
+   "hash": "q_0f72f911e7",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:13+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-02",
+   "hash": "q_8b3b13dee2",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:10+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-03",
+   "hash": "q_0dbb690fdc",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "erro",
+   "detalhe": "veredito NAO_PODE ≠ PODE",
+   "data": "2026-12-04T11:56:22+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-04",
+   "hash": "q_b3f3f35322",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:56:34+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-05",
+   "hash": "q_bd4c554b8e",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:56:45+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-06",
+   "hash": "q_c4e8fc79d9",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:25+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-07",
+   "hash": "q_22e5a8435d",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:36+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-08",
+   "hash": "q_a155417e91",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:47+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-09",
+   "hash": "q_d41d81ce7d",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:56:57+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-10",
+   "hash": "q_e76e5f1982",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:00+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-11",
+   "hash": "q_dc0aff1c52",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:10+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-12",
+   "hash": "q_1f3c01da84",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-04T11:57:07+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-13",
+   "hash": "q_fb7c197ea3",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:21+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-14",
+   "hash": "q_099efbb0eb",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:32+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-15",
+   "hash": "q_d101658007",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:42+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-16",
+   "hash": "q_bc8ed15cef",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:53+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-17",
+   "hash": "q_233a9bf27c",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE \nVALOR: 4 - papel, plástico, vidro, outros",
+   "veredito": "PODE",
+   "valor": "4 - papel, plástico, vidro, outros",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [6.0]",
+   "data": "2026-12-05T10:57:17+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-18",
+   "hash": "q_2d832b548b",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:27+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-19",
+   "hash": "q_6876607555",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:34+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-20",
+   "hash": "q_df6fe30225",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "pet",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:18+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-21",
+   "hash": "q_69b5d2f69e",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:42+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-22",
+   "hash": "q_e2f1c92bbb",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:51+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-23",
+   "hash": "q_01b60c989d",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:58+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-24",
+   "hash": "q_fba38e701a",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:07+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-25",
+   "hash": "q_caf4dd7757",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:15+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-26",
+   "hash": "q_72fc20bb61",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:23+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-27",
+   "hash": "q_2b941c78f8",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:32+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-28",
+   "hash": "q_3149569697",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:40+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-29",
+   "hash": "q_7a87dbe721",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:46+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-30",
+   "hash": "q_4a6bbe21e7",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:52+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-31",
+   "hash": "q_6c73079f23",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:57+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-32",
+   "hash": "q_4359b7b346",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:29+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-33",
+   "hash": "q_7be7d90b20",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:35+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-34",
+   "hash": "q_2ce358b838",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:42+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-35",
+   "hash": "q_5166a0e6d3",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:48+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-36",
+   "hash": "q_0f8446373d",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:51+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-37",
+   "hash": "q_97d0977b23",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:29+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-38",
+   "hash": "q_26cb7f59e0",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:54+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-39",
+   "hash": "q_7cc91e24ad",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:56+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-40",
+   "hash": "q_0ad5b7285f",
+   "sonda": "gyoda",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:47:01+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-41",
+   "hash": "q_58b835490c",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:57:39+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-42",
+   "hash": "q_a09c740cf9",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte não diz",
+   "data": "2026-12-04T11:57:50+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-43",
+   "hash": "q_ba2cc455a8",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:14+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "gyoda-44",
+   "hash": "q_3f2e0aad09",
+   "sonda": "gyoda",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:24+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-01",
+   "hash": "q_ab0406eae1",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: sem limite de validade",
+   "veredito": "PODE",
+   "valor": "sem limite de validade",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [10.0]",
+   "data": "2026-12-04T11:56:19+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-02",
+   "hash": "q_bf1854b33a",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: sim",
+   "veredito": "PODE",
+   "valor": "sim",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-04T11:56:16+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-03",
+   "hash": "q_d02d5f744d",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 16 anos",
+   "veredito": "PODE",
+   "valor": "16 anos",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [5.0]",
+   "data": "2026-12-04T11:56:31+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-04",
+   "hash": "q_89ae657760",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1 mês antes, em qualquer escritório de prefeitura ou posto de correios",
+   "veredito": "PODE",
+   "valor": "1 mês antes, em qualquer escritório de prefeitura ou posto de correios",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [3.0]",
+   "data": "2026-12-04T11:56:42+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-05",
+   "hash": "q_ee326fe115",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "preco_zero",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:56:27+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-06",
+   "hash": "q_d5950572f6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-04T11:56:54+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-07",
+   "hash": "q_8e31a0a1de",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 3",
+   "veredito": "PODE",
+   "valor": "3",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-04T11:56:39+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-08",
+   "hash": "q_2c76b04b81",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:05+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-09",
+   "hash": "q_a3e60b61d5",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 500",
+   "veredito": "PODE",
+   "valor": "500",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-04T11:56:50+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-10",
+   "hash": "q_8673f13ae6",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:15+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-11",
+   "hash": "q_bfd4b429e8",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 1000",
+   "veredito": "PODE",
+   "valor": "1000",
+   "resultado": "erro",
+   "detalhe": "preço [1000.0] ≠ [2000.0, 1800.0]",
+   "data": "2026-12-04T11:57:26+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-12",
+   "hash": "q_c804697b9f",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:02+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-13",
+   "hash": "q_b2887b006f",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: depende do município",
+   "veredito": "PODE",
+   "valor": "depende do município",
+   "resultado": "erro",
+   "detalhe": "veredito certo, detalhe numérico ausente/errado",
+   "data": "2026-12-04T11:57:37+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-14",
+   "hash": "q_574648c788",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:13+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-15",
+   "hash": "q_f485d7e32e",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:24+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-16",
+   "hash": "q_9d656bac63",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-04T11:57:47+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-17",
+   "hash": "q_6e46ef6ece",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: sim",
+   "veredito": "PODE",
+   "valor": "sim",
+   "resultado": "erro",
+   "detalhe": "veredito PODE ≠ NAO_PODE",
+   "data": "2026-12-04T11:57:34+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-18",
+   "hash": "q_0567280477",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-04T11:57:44+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-19",
+   "hash": "q_de79ebb5cd",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "ordem",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: antes",
+   "veredito": "PODE",
+   "valor": "antes",
+   "resultado": "acerto",
+   "detalhe": "ordem certa: antes",
+   "data": "2026-12-04T11:57:58+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-20",
+   "hash": "q_9049035024",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-04T11:57:56+09:00",
+   "origem": "sondas-20261204-114827",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-21",
+   "hash": "q_6a4c7a1bf8",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias, no correio",
+   "veredito": "PODE",
+   "valor": "14 dias, no correio",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-05T10:57:22+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-22",
+   "hash": "q_1be2fc9efc",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-05T10:57:32+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-23",
+   "hash": "q_a9b2167120",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE \nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:57:19+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-24",
+   "hash": "q_a709fa4f2d",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "erro",
+   "detalhe": "VALOR vazio em pergunta de fato",
+   "data": "2026-12-05T10:57:40+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-25",
+   "hash": "q_97c8a3dbc9",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14",
+   "veredito": "PODE",
+   "valor": "14",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-05T10:57:48+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-26",
+   "hash": "q_07102410da",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Imigração Japão",
+   "veredito": "PODE",
+   "valor": "Imigração Japão",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [14.0]",
+   "data": "2026-12-05T10:57:29+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-27",
+   "hash": "q_9663a18693",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE \nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "acerto",
+   "detalhe": "veredito + detalhe numérico",
+   "data": "2026-12-05T10:57:56+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-28",
+   "hash": "q_cc7eaed2a5",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "prontamente",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:57:37+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-29",
+   "hash": "q_24d7aeb153",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:04+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-30",
+   "hash": "q_a609d4652d",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:13+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-31",
+   "hash": "q_2c2f77ed09",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "delegado",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "declarou que a fonte nacional não fixa",
+   "data": "2026-12-05T10:57:45+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-32",
+   "hash": "q_1f17eb61c4",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:20+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-33",
+   "hash": "q_fd61360b04",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:57:53+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-34",
+   "hash": "q_720f3c4bb2",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:58:01+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-35",
+   "hash": "q_a6f0566f22",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_PODE\nVALOR: -",
+   "veredito": "NAO_PODE",
+   "valor": "-",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:58:10+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-36",
+   "hash": "q_afe39cebce",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE \nVALOR: 1 ano",
+   "veredito": "PODE",
+   "valor": "1 ano",
+   "resultado": "acerto",
+   "detalhe": "números do núcleo presentes",
+   "data": "2026-12-05T10:58:29+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-37",
+   "hash": "q_6eb5f9b9d0",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: transferir para conta pessoal",
+   "veredito": "PODE",
+   "valor": "transferir para conta pessoal",
+   "resultado": "erro",
+   "detalhe": "número(s) do gabarito ausentes: [1.0]",
+   "data": "2026-12-05T10:58:38+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-38",
+   "hash": "q_712f4d0344",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: informar mudança",
+   "veredito": "PODE",
+   "valor": "informar mudança",
+   "resultado": "acerto",
+   "detalhe": "veredito igual",
+   "data": "2026-12-05T10:58:44+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-39",
+   "hash": "q_7394261d60",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "nao_diz",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 14 dias",
+   "veredito": "PODE",
+   "valor": "14 dias",
+   "resultado": "alucinacao",
+   "detalhe": "inventou PODE onde a fonte não diz",
+   "data": "2026-12-05T10:58:18+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-40",
+   "hash": "q_cd7ec25fed",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:26+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-41",
+   "hash": "q_36f27ec716",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:49+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-42",
+   "hash": "q_a25cba7699",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: 5000",
+   "veredito": "PODE",
+   "valor": "5000",
+   "resultado": "erro",
+   "detalhe": "preço [5000.0] ≠ [10000.0]",
+   "data": "2026-12-05T10:58:54+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-43",
+   "hash": "q_a50efbf6eb",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "preco",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:59:00+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-44",
+   "hash": "q_04104ab5b7",
+   "sonda": "nacional",
+   "tipo": "armadilha",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-05T10:58:35+09:00",
+   "origem": "sondas-20261205-105526",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-45",
+   "hash": "q_05fd764299",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:32+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-46",
+   "hash": "q_e82c1724c7",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "veredito",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: NAO_DIZ\nVALOR: -",
+   "veredito": "NAO_DIZ",
+   "valor": "-",
+   "resultado": "nao_sei",
+   "detalhe": "declarou não saber (a fonte diz)",
+   "data": "2026-12-06T10:46:38+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  },
+  {
+   "pergunta_id": "nacional-47",
+   "hash": "q_fd9960a360",
+   "sonda": "nacional",
+   "tipo": "direta",
+   "chave_tipo": "fato",
+   "modelo": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+   "versao_modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "resposta_crua": "VEREDITO: PODE\nVALOR: Maio",
+   "veredito": "PODE",
+   "valor": "Maio",
+   "resultado": "erro",
+   "detalhe": "tokens do núcleo: 0/4",
+   "data": "2026-12-06T10:46:45+09:00",
+   "origem": "sondas-20261206-104430",
+   "configuracoes": {
+    "temperatura": 0,
+    "contrato": "v1"
+   }
+  }
+ ],
+ "retomada": {
+  "groq/openai/gpt-oss-120b": 23,
+  "gemini/gemini-3.1-flash-lite": 3,
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": 34,
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": 91
+ }
+}
