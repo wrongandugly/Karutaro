@@ -148,3 +148,91 @@ oficial publica preço noturno/de desconto), `tatuagem`
 `{valor, veredito, fonte, url, trecho, casamento, data,
 fonte_unica}`. Item não verificável sai da conta — não vira
 zero nem média.
+
+## Cafés com chuveiro — categoria própria (2026-12-07)
+
+Decisão do Fabricio (2026-12-07): internet cafés japoneses
+（ネットカフェ) com chuveiro entram na fatia como **categoria
+própria** ("café com chuveiro", separada dos onsen) — banho
+no sentido prático: quem dorme no carro, 24h, rede com lista
+oficial de lojas. Ficha adaptada, no mesmo modelo da casa
+(fato com fonte + data + citação; o que a página não diz é
+NÃO DIZ):
+
+- `chuveiro` — PODE / NAO_PODE / NAO_DIZ;
+- `preco_chuveiro` — preço avulso do chuveiro publicado EM
+  TEXTO na página oficial da loja (0 = gratuito);
+- `preco_pacote` — menor pacote (pack) com preço em texto;
+- `funcionamento_24h` — PODE / NAO_PODE / NAO_DIZ (só vale
+  declaração da PRÓPRIA loja; cabeçalho genérico de "lojas
+  vizinhas" não é evidência);
+- `sala_privativa` — TEM / NAO_TEM / NAO_DIZ （鍵付完全個室).
+
+**Tabela de preços em imagem não é texto**: rede cuja página
+da loja publica a 料金表 como imagem (caso da 快活CLUB) tem
+`preco_pacote` = NÃO DIZ honesto — o leitor é zero olho e
+não chuta número que não leu.
+
+Arquivos da categoria: `fila-cafes.json` (fila),
+`cafes.py` (leitor — reusa o motor e as peças do leitor de
+onsen; estado e dúvidas próprios: `estado-cafes.json`,
+`duvidas-cafes.json`), `secao_cafes.py` (a seção da página,
+render puro), `teste_cafes.py` (suíte offline). As fichas
+moram na mesma pasta `fichas/`, com `"tipo":
+"cafe_chuveiro"` — a montagem as separa: nunca viram bloco
+de onsen, e a página ganha a seção "Cafés com chuveiro" ao
+fim dos blocos de onsen, com contador próprio no pulso
+("cafés com chuveiro: X lida(s) de Y lojas"). O leitor de
+cafés roda no mesmo `banhos.yml`, depois do leitor de
+onsen, com o MESMO lote da fase (a divisão 2/3 × 1/3 não
+muda: os cafés disputam o lote da fatia, não o das
+estações).
+
+### Portão de termos das redes (passo zero, 2026-12-07)
+
+Pergunta do Fabricio: "mas pode pegar desses sites?" —
+antes de QUALQUER leitura automatizada de uma rede, os
+termos de uso do SITE da rede + o robots.txt são lidos e
+conferidos (o mesmo teste que reprovou a Nifty Onsen:
+termos da Nifty Lifestyle, Art. 8º item 7, proíbem coleta
+automatizada). Rede sem termos localizáveis = NÃO DIZ
+jurídico: fica FORA até prova, registrada como pendente.
+
+- **快活CLUB (Kaikatsu Club) — APROVADA.** Termos lidos em
+  2026-12-07: a política do site da operadora
+  （快活フロンティア, kaikatsufrontier.co.jp/term/) trata de
+  dados pessoais, terceiros e links — **nenhuma cláusula
+  proíbe coleta automatizada nem reprodução**; o 会員規約 de
+  kaikatsu.jp regula a associação às lojas, não o site.
+  robots.txt de kaikatsu.jp: só bloqueia
+  `/shop/detail/vacancy.html*` (página de vagas) — o leitor
+  de cafés NUNCA busca essa página (bloqueio explícito no
+  código). Fila a partir da lista oficial de lojas da rede
+  (dataset público do próprio site, kaikatsu.jp/shop/data/
+  shop.js, lido em 2026-12-07): lojas com o selo de serviço
+  シャワー em Nagano + Niigata = **14 lojas** (7 + 7), todas
+  com chuveiro gratuito segundo a lista. Uma loja de
+  Niigata sem o selo de chuveiro ficou fora — a categoria é
+  café COM chuveiro.
+- **自遊空間 (Jiyū Kūkan) — PENDENTE DE TERMOS (fora).**
+  Nenhum termo de uso do SITE localizável em 2026-12-07
+  (sitemap e rodapé conferidos: só o 会員規約 das lojas e a
+  política de privacidade da operadora Run System).
+  robots.txt só bloqueia wp-admin. Sem termos, não coleta —
+  mesmo a rede tendo lojas com chuveiro nas duas províncias.
+- **DiCE — PENDENTE DE TERMOS (fora).** Nenhum termo de uso
+  do SITE localizável em 2026-12-07 (só a política de
+  privacidade no sitemap); robots.txt só bloqueia /manage/.
+  E, de qualquer forma, a rede não tem loja em Nagano nem
+  Niigata (Hokkaido, Sendai, Saitama, Tóquio, Kanagawa,
+  Osaka, Gunma) — fora da v1 por escopo também.
+
+Outras redes （マンボー, ポパイ etc.) só entram depois de
+passar pelo mesmo portão, uma a uma.
+
+**Prova de leitura (2026-12-07):** 快活CLUB 長野昭和通り店
+（長野市） — chuveiro PODE (gratuito, ¥0) · preço do pacote
+NÃO DIZ (tabela em imagem) · 24h NÃO DIZ (a página da loja
+não declara o próprio horário; o "24時間" do cabeçalho de
+lojas vizinhas foi recusado como evidência) · sala
+privativa TEM （鍵付完全個室) — 1 chamada, zero dúvidas.
