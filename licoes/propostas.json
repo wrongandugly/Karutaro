@@ -13825,5 +13825,235 @@
    "criterio": "onsen",
    "url": "https://michikeru.com/kusatsundochayakoen/"
   }
+ },
+ {
+  "id": "L-201543",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "A página do R290とちお não menciona onsen nem banho",
+  "did": "Assumiu \"não\" sem evidência explícita",
+  "result": "Veredito \"nao\" incorreto",
+  "lesson": "Quando o texto não mencionar explicitamente onsen, registre como \"nao_diz\" em vez de assumir \"nao\"",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅R290とちお\", \"criterio\": \"onsen\", \"pergunta\": \"駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2015433fe25a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 119",
+   "criterio": "onsen",
+   "url": "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html"
+  }
+ },
+ {
+  "id": "L-37d4b9",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "A página da 厚岸グルメパーク não traz informação sobre permissão de cães ou dog‑run",
+  "did": "Concluiu \"sim\" sem fonte que confirmasse",
+  "result": "Veredito \"sim\" incorreto, mudado para \"nao_diz\"",
+  "lesson": "Só registre \"sim\" se houver menção explícita ao critério; caso contrário use \"nao_diz\"",
+  "evidence": {
+   "quote": "{\"lugar\": \"厚岸グルメパーク\", \"criterio\": \"dog\", \"pergunta\": \"ペットの同伴は可能ですか？また、ドッグランはありますか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado_sem_olho\"}",
+   "url": "https://goodones.jp/station/akkeshi-gourmet-park/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "37d4b9c19aa8",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 122",
+   "criterio": "dog",
+   "url": "https://goodones.jp/station/akkeshi-gourmet-park/"
+  }
+ },
+ {
+  "id": "L-e9dde4",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "A página de YOU･遊･もり contém a expressão \"温泉施設\" mas a leitura não a capturou",
+  "did": "Não encontrou a menção e respondeu \"nao\"",
+  "result": "Veredito \"nao\" corrigido para \"sim\"",
+  "lesson": "Faça busca de palavras‑chave como 温泉, 入浴 em todo o conteúdo da página, inclusive em descrições e notas",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/view/23"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e9dde453aad9",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 123",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/view/23"
+  }
+ },
+ {
+  "id": "L-4ec5f8",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Camada secundária usou comentário de exclusão (\"車中泊禁止と明記\") como prova de proibição de carro‑sleep",
+  "did": "Baseou o veredito em fonte secundária, não na página oficial",
+  "result": "Veredito \"nao\" sem evidência primária",
+  "lesson": "Baseie veredictos apenas em fontes oficiais ou diretamente citadas; ignore avaliações ou notas que não provêm da própria página do local",
+  "evidence": {
+   "quote": "【除外ランク😅】（高得点だが大きな難点あり。うるさい、料金高い、車中泊禁止と明記、等）",
+   "url": "https://www.michi-no-eki.jp/stations/views/19084"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4ec5f8325ebf",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/19084"
+  }
+ },
+ {
+  "id": "L-029ecb",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Mesmo caso de carro‑sleep, a fonte usada foi comentário de exclusão em site de Kusatsu Onsen",
+  "did": "Utilizou comentário como prova de proibição",
+  "result": "Veredito \"nao\" sem fonte primária",
+  "lesson": "Baseie veredictos apenas em fontes oficiais ou diretamente citadas; ignore avaliações ou notas que não provêm da própria página do local",
+  "evidence": {
+   "quote": "【除外ランク😅】（高得点だが大きな難点あり。うるさい、料金高い、車中泊禁止と明記、等）",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "029ecb8a853f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php"
+  }
+ },
+ {
+  "id": "L-00fc9e",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Site agakanren.com menciona \"無料でご利用いただける足湯\" mas o critério é onsen completo",
+  "did": "Interpretou footbath como onsen e respondeu \"sim\"",
+  "result": "Veredito \"sim\" questionável",
+  "lesson": "Verifique se a instalação corresponde exatamente ao critério (onsen) e não apenas a amenidades relacionadas como footbath",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://agakanren.com/tourism/2214/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "00fc9e6e178d",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://agakanren.com/tourism/2214/"
+  }
+ },
+ {
+  "id": "L-a28fad",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Para carro‑sleep, a camada secundária usou novamente comentário de exclusão como prova",
+  "did": "Baseou‑se em fonte secundária ao invés da página oficial",
+  "result": "Veredito \"nao\" sem evidência direta",
+  "lesson": "Baseie veredictos apenas em fontes oficiais ou diretamente citadas; ignore avaliações ou notas que não provêm da própria página do local",
+  "evidence": {
+   "quote": "【除外ランク😅】（高得点だが大きな難点あり。うるさい、料金高い、車中泊禁止と明記、等）",
+   "url": "https://agakanren.com/tourism/2214/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a28fadef029c",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://agakanren.com/tourism/2214/"
+  }
+ },
+ {
+  "id": "L-08b8d1",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Site agakanren.com indica \"無料でご利用いただける足湯\" mas o critério é onsen completo",
+  "did": "Considerou footbath como onsen e respondeu \"sim\"",
+  "result": "Veredito \"sim\" potencialmente incorreto",
+  "lesson": "Confirme que a amenidade citada corresponde ao critério solicitado (onsen) antes de marcar como \"sim\"",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "08b8d1919e78",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  }
+ },
+ {
+  "id": "L-09b20b",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Para carro‑sleep, a camada secundária usou comentário de exclusão como prova de proibição",
+  "did": "Baseou‑se em fonte não‑oficial",
+  "result": "Veredito \"nao\" sem evidência direta",
+  "lesson": "Use apenas fontes oficiais ou diretamente citadas para decidir; descarte notas de terceiros que não provêm da página do local",
+  "evidence": {
+   "quote": "【除外ランク😅】（高得点だが大きな難点あり。うるさい、料金高い、車中泊禁止と明記、等）",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "09b20b04ce54",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  }
+ },
+ {
+  "id": "L-c53a2c",
+  "created_run": "47805125270",
+  "created_at": "2026-12-07T20:36:12+09:00",
+  "situation": "Site descreve RVパークsmart como espaço de pernoite com reserva online, mas o veredito oficial foi \"nao_diz\"",
+  "did": "Outra camada marcou \"sim\" com base na descrição",
+  "result": "Possível divergência sobre se o critério \"shachuhaku\" está atendido",
+  "lesson": "Cheque se a descrição menciona explicitamente reserva, pagamento e uso para pernoite; só então registre \"sim\", caso contrário mantenha \"nao_diz\"",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://satomono.jp/market/10203/19024/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "c53a2cbcfef0",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 110",
+   "criterio": "shachuhaku",
+   "url": "https://satomono.jp/market/10203/19024/"
+  }
  }
 ]
