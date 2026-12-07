@@ -39,6 +39,7 @@ Uso:
 """
 
 import argparse
+import ast
 import fnmatch
 import hashlib
 import json
@@ -833,15 +834,39 @@ Instruções livres da receita (valem dentro das regras acima):
 
 def _codigo_da_resposta(txt):
     """O programa da resposta do olho: o primeiro bloco
-    ```python (ou ``` genérico). None se não houver bloco."""
+    ```python (ou ``` genérico); sem bloco, aceita a resposta
+    crua se, da primeira linha de código em diante, ela
+    COMPILAR como Python (ast.parse) — modelo que devolve o
+    programa sem cerca não reprova a obra por formatação
+    (lição da 1ª corrida da prova, 2026-12-07: os olhos
+    responderam sem o bloco cercado nas 4 tentativas). None
+    se nada disso servir."""
     m = re.search(r"```(?:python|py)\s*\n(.*?)```", txt or "",
                   re.S)
     if not m:
         m = re.search(r"```\s*\n(.*?)```", txt or "", re.S)
-    if not m:
-        return None
-    codigo = m.group(1).strip()
-    return codigo or None
+    if m:
+        codigo = m.group(1).strip()
+        return codigo or None
+    linhas = (txt or "").strip().splitlines()
+    for i, linha in enumerate(linhas):
+        if re.match(r"\s*(import |from |#|def |class )", linha):
+            candidato = "\n".join(linhas[i:]).strip()
+            try:
+                ast.parse(candidato)
+            except SyntaxError:
+                continue
+            return candidato
+    return None
+
+
+def _parado_info(motivo, info):
+    """Parado carregando o info parcial da obra — o relatório
+    de um vermelho precisa mostrar as tentativas e o olho,
+    não só o motivo final."""
+    e = Parado(motivo)
+    e.info = info
+    return e
 
 
 def _expandir_globs(raiz, padroes):
@@ -1083,8 +1108,9 @@ def executar_transformacao(spec, instrucoes, raiz=RAIZ,
         for tent in range(1, lim["max_tentativas"] + 1):
             restante = lim["tempo_max_seg"] - (relogio() - inicio)
             if restante <= 0:
-                raise Parado(f"tempo máximo "
-                             f"({lim['tempo_max_seg']}s) estourado")
+                raise _parado_info(
+                    f"tempo máximo ({lim['tempo_max_seg']}s) "
+                    "estourado", info)
             correcao = ""
             if ultimo_erro:
                 correcao = (
@@ -1102,15 +1128,20 @@ def executar_transformacao(spec, instrucoes, raiz=RAIZ,
                 regras=regras,
                 instrucoes=(instrucoes or "(nenhuma)")[:2000],
                 correcao=correcao)
-            crua = olho.chamar(prompt)
+            try:
+                crua = olho.chamar(prompt)
+            except Parado as e:
+                raise _parado_info(str(e), info)
             codigo = _codigo_da_resposta(crua)
             reg = {"tentativa": tent, "erros": []}
             info["tentativas"].append(reg)
             if codigo is None:
                 reg["erros"].append(
-                    "olho não devolveu um bloco ```python "
-                    "legível — dúvida registrada, tentativa "
-                    "contada")
+                    "olho não devolveu um programa legível "
+                    "(nem bloco cercado, nem código cru que "
+                    "compile) — dúvida registrada, tentativa "
+                    "contada; começo da resposta: "
+                    + repr((crua or "")[:200]))
                 ultimo_erro = reg["erros"][0]
                 codigo_ant = ""
                 continue
@@ -1137,10 +1168,10 @@ def executar_transformacao(spec, instrucoes, raiz=RAIZ,
             info["saidas_gravadas"] = sorted(mudados)
             info["gabarito_ok"] = True
             return info
-    raise Parado(
+    raise _parado_info(
         f"a transformação não passou nas suítes/gabarito em "
         f"{lim['max_tentativas']} tentativa(s) — último erro: "
-        f"{ultimo_erro}")
+        f"{ultimo_erro}", info)
 
 
 def reexecutar(rid, raiz=RAIZ):
@@ -1420,6 +1451,8 @@ def rodar(receita_path, raiz=RAIZ, buscar=buscar_padrao,
             desfecho = "PRONTO"
         except Parado as e:
             desfecho, motivo = "PARADO", str(e)
+            if getattr(e, "info", None) is not None:
+                info = e.info  # o relatório mostra as tentativas
         except Exception as e:  # erro interno: relatório e para
             desfecho, motivo = "PARADO", \
                 f"erro interno: {type(e).__name__}: {e}"
