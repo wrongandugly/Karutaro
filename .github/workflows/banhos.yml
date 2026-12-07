@@ -1,0 +1,59 @@
+name: Banhos — leitor de onsen de uso diurno
+
+# Fatia de banhos (decisão do Fabricio, 2026-12-07): lê as
+# páginas oficiais dos onsen de uso diurno de Nagano+Niigata
+# (fila própria, banhos/fila.json) e grava só nas suas pastas
+# (banhos/fichas, banhos/estado.json, banhos/duvidas.json) —
+# nenhum outro robô escreve nestes arquivos.
+#
+# Divisão com peso e prazo: até 30/12/2026 os banhos são a
+# linha principal (2 corridas/hora, lote da fase); depois de
+# 30/12 o lote cai pra 1 (reequilíbrio pras estações); com as
+# estações 1.234/1.234, a fatia volta a lote cheio (regra da
+# virada — ver banhos/README.md e leitor.fase()).
+#
+# Agenda: minutos 07/37 — desencontrados dos ciclos das
+# estações (caça :15/:45, montagem :05/:20/:35/:50) e do
+# vigia (05:00 JST). A leitura é zero-olho (determinística):
+# não consome a cota de olho das estações.
+
+on:
+  push:
+    paths:
+      - 'banhos/fila.json'
+      - 'banhos/leitor.py'
+      - 'banhos/teste_banhos.py'
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suíte da fatia de banhos (portão — vermelho trava a leitura)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_banhos
+      - name: Leitor roda a fatia de banhos
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.leitor
+      - name: Grava fichas, estado e dúvidas da fatia
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "banhos: fichas, estado e duvidas" banhos/fichas banhos/estado.json banhos/duvidas.json
