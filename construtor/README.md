@@ -52,6 +52,7 @@ empurrada; nenhuma corrida por relógio.
 | `saida` | caminho da entrega dentro do repo |
 | `limites` | tetos DUROS por corrida: `max_chamadas_olho`, `max_paginas`, `max_candidatos`, `tempo_max_seg` — estourar qualquer um para a obra sem publicar |
 | `minimo_confirmados` | (fila-semente) mínimo de candidatos confirmados pra semente valer publicação |
+| `minimo_por_fonte` | (fila-semente, opcional) mínimo de confirmados de CADA fonte aprovada — metade da receita não se declara pronta |
 | `pronto_quando` | o que constitui "pronto" (a parte mecânica — portões, tetos, mínimo — o executor confere) |
 
 O texto livre depois do bloco JSON são instruções pro olho,
