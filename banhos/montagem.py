@@ -18,6 +18,18 @@ honesto (lidas de quantas na fila), .qa com perguntas em
 negrito, caixa .comment "KARUTARO, O CAÇADOR" e .seal de
 fonte no fim de cada ficha.
 
+IDEMPOTENTE: a saída é função pura das entradas (as datas vêm
+das fichas, nunca do relógio) — se nada mudou, nada é gravado.
+
+Uso: python3 -m banhos.montagem [--dry-run]
+
+A seção "Cafés com chuveiro" (categoria própria da fatia,
+banhos/secao_cafes.py) entra na mesma página quando há fila
+de cafés (banhos/fila-cafes.json): montar() recebe o par
+(lugares, fichas) da categoria e anexa a seção renderizada
+por banhos/secao_cafes.py — as fichas de café (tipo
+cafe_chuveiro) NUNCA entram no fluxo dos onsen.
+
 CAMADA ROTULADA (decisão do Fabricio, 2026-12-07): cada fato
 mostra a camada de onde veio — OFICIAL (página oficial da
 casa) ou SEGUNDO A FONTE (fonte pública nomeada, com nome e
@@ -25,11 +37,6 @@ data). A camada secundária nunca se disfarça de oficial: o
 rótulo vai na linha de fonte de cada fato e o texto da
 resposta nomeia quem declarou. Ficha antiga sem o campo
 `camada` é OFICIAL por construção (a v1 só lia a oficial).
-
-IDEMPOTENTE: a saída é função pura das entradas (as datas vêm
-das fichas, nunca do relógio) — se nada mudou, nada é gravado.
-
-Uso: python3 -m banhos.montagem [--dry-run]
 """
 import html
 import json
@@ -91,8 +98,41 @@ def carregar():
             print(f"montagem banhos: ficha ignorada ({arq.name})",
                   file=sys.stderr)
             continue
+        if ficha.get("tipo") == "cafe_chuveiro":
+            continue  # categoria própria: seção separada
         fichas[ficha["id"]] = ficha
     return lugares, fichas
+
+
+def carregar_cafes():
+    """(lugares da fila de cafés, fichas de café por id) —
+    ([], {}) quando a categoria ainda não tem fila."""
+    fila = _load(FICHAS_DIR.parent / "fila-cafes.json", {}) or {}
+    lugares = fila.get("lugares") or []
+    fichas = {}
+    for arq in sorted(FICHAS_DIR.glob("*.json")):
+        ficha = _load(arq)
+        if not ficha or ficha.get("tipo") != "cafe_chuveiro" \
+                or not ficha.get("id") or not ficha.get("ficha"):
+            continue
+        fichas[ficha["id"]] = ficha
+    return lugares, fichas
+
+
+def _render_cafes(lugares_c, fichas_c):
+    """Renderiza a seção dos cafés (banhos/secao_cafes.py).
+    Defensivo: módulo ausente/quebrado devolve ('', '') e a
+    página dos onsen sai mesmo assim — a suíte dos cafés
+    (banhos.teste_cafes) é o portão da seção."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "secao_cafes", BASE / "secao_cafes.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.render(lugares_c, fichas_c)
+    except Exception:
+        return "", ""
 
 
 def _secundaria(fato):
@@ -290,8 +330,10 @@ def _bloco_casa(ficha, lugar):
     return "\n".join(h)
 
 
-def montar(lugares, fichas):
-    """Função pura: (fila, fichas) → HTML da página."""
+def montar(lugares, fichas, cafes=None):
+    """Função pura: (fila, fichas) → HTML da página.
+    cafes=(lugares, fichas) da categoria café com chuveiro
+    anexa a seção própria ao fim dos blocos de onsen."""
     por_id = {c.get("id"): c for c in lugares}
     lidas = [fichas[i] for i in sorted(fichas) if i in por_id]
     orfas = [fichas[i] for i in sorted(fichas) if i not in por_id]
@@ -327,15 +369,22 @@ def montar(lugares, fichas):
                     f'<div class="line">{_esc(c.get("nome"))} '
                     f'<span class="meta">{_esc(c.get("municipio"))}'
                     f'{link}</span></div>')
+    cafes_html, cafes_pulse = "", ""
+    if cafes is not None:
+        cafes_html, cafes_pulse = _render_cafes(cafes[0], cafes[1])
+
     if orfas:
         corpo.append("<h2>Outras leituras</h2>")
         for f in orfas:
             corpo.append(_bloco_casa(f, None))
 
+    if cafes_html:
+        corpo.append(cafes_html)
+
     pulse = (f"hoje · <b>{n_lidas} ficha(s) lida(s)</b> · "
              f"<b>de {len(lugares)} casas na fila</b> · "
              "Nagano + Niigata · camada verificada crescendo "
-             "casa a casa")
+             "casa a casa" + cafes_pulse)
     seal = (
         "Fonte de cada ficha: a página oficial da própria casa, "
         "lida e carimbada pelo Karutaro — cada fato traz fonte, "
@@ -379,9 +428,11 @@ def montar(lugares, fichas):
 def main():
     dry = "--dry-run" in sys.argv
     lugares, fichas = carregar()
-    pagina = montar(lugares, fichas)
+    cafes = carregar_cafes()
+    pagina = montar(lugares, fichas, cafes)
     print(f"montagem banhos: {len(fichas)} ficha(s) lida(s), "
-          f"{len(lugares)} casa(s) na fila")
+          f"{len(lugares)} casa(s) na fila; cafés com chuveiro: "
+          f"{len(cafes[1])} lida(s) de {len(cafes[0])} loja(s)")
     if dry:
         print("dry-run: nada gravado")
         return 0
