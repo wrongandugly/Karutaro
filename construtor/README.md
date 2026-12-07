@@ -196,8 +196,48 @@ pelo workflow, ponta a ponta (push → suíte-portão → executor
    parcial por desenho, e a fila da fatia pode pedir uma
    receita de continuação.
 
-O que o piloto **ainda não sabe fazer**: só conhece a classe
-`fila-semente`; não interpreta termos de uso em texto corrido
+## Prova da classe `transformacao` (2026-12-07) — provada no Actions, com um conserto no meio
+
+A receita `transformacao-pictogramas` pedia o impossível de
+disfarçar: reproduzir a camada de pictogramas já publicada
+nas fichas (94 estações, 164 pictogramas) com o gabarito mais
+duro que há — as 27 ondas **byte a byte idênticas**.
+
+1. **1ª corrida** (13:28 JST): PARADO nas 4 tentativas — os
+   olhos responderam **sem o bloco de código cercado**, e a
+   extração do programa só aceitava bloco cercado. Um segundo
+   defeito apareceu no mesmo relatório: o vermelho perdia as
+   tentativas (o `info` da obra não chegava ao relatório).
+2. **Conserto**: a extração aceita também o programa cru, se
+   compilar (`ast.parse`); o erro de "sem programa" registra o
+   começo da resposta do olho; e o `Parado` da classe carrega
+   o `info` — relatório de vermelho agora mostra tentativas e
+   olho. Regressões na suíte (61 → 66 checagens).
+3. **2ª corrida** (13:32 JST): **PRONTO na 1ª tentativa.** O
+   gpt-oss-120b estava em 429 (cota de domingo) e a rotação
+   passou pro **qwen3.8-27b (Groq)**, que escreveu o programa
+   numa chamada só: 120 linhas, só biblioteca padrão,
+   autocontido como a receita mandava. Suíte da ativação
+   verde, gabarito atingido, e **nenhuma saída regravada** —
+   o programa reproduziu o estado publicado byte a byte. O
+   programa mora em `transformacoes/transformacao-pictogramas.py`:
+   quando chegarem evidências novas, `--reexecutar
+   transformacao-pictogramas` refaz a camada sem olho.
+
+O que a classe **ainda não sabe fazer**: a transformação é
+sempre um programa Python sobre arquivos do repo — nada de
+rede, nada de olho no meio da execução (o olho só escreve o
+programa, antes); o gabarito precisa ser objetivo (contagem
+ou arquivo idêntico) — transformação sem gabarito
+computável, a receita nem valida; e o programa roda com as
+permissões do workflow, então a cerca das `saidas` + suítes
++ gabarito são os portões — receita de transformação pede a
+mesma confiança de uma receita comum, porque o programa
+publicado fica no repo pra conferência.
+
+O que o piloto **ainda não sabe fazer**: conhecia só a classe
+`fila-semente` (a `transformacao` chegou depois — ver acima);
+não interpreta termos de uso em texto corrido
 (o portão é mecânico — robots + acessibilidade — e a
 liberação de fonte nova continua decisão humana na receita);
 não lê as casas (isso é do leitor da fatia); o julgamento do
