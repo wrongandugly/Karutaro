@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""
+banhos/montagem.py — o montador da página pública dos banhos.
+
+A página pública da fatia de banhos (aprovada pelo Fabricio em
+2026-12-07): monta diretorio/banhos.html A PARTIR das fichas
+lidas (banhos/fichas/*.json) e da fila (banhos/fila.json) —
+nada de HTML escrito à mão. Cada casa lida entra com nome,
+município/província, veredito por campo (day-use, horário,
+preço, tatuagem, banho privativo), fonte + data + citação de
+cada fato, no modelo PODE / NÃO PODE / NÃO DIZ da casa. Casa
+da fila ainda não lida entra SÓ como nome na fila de leitura
+— sem veredito nenhum (o que não foi lido não vira veredito).
+
+Visual: o mesmo da página das estações (montagem.py da raiz)
+— masthead AGAINDEX, .wrap de 680px, .pulse com o contador
+honesto (lidas de quantas na fila), .qa com perguntas em
+negrito, caixa .comment "KARUTARO, O CAÇADOR" e .seal de
+fonte no fim de cada ficha.
+
+IDEMPOTENTE: a saída é função pura das entradas (as datas vêm
+das fichas, nunca do relógio) — se nada mudou, nada é gravado.
+
+Uso: python3 -m banhos.montagem [--dry-run]
+"""
+import html
+import json
+import sys
+from pathlib import Path
+from urllib.parse import quote as _quote
+
+BASE = Path(__file__).resolve().parent          # banhos/
+RAIZ = BASE.parent
+FICHAS_DIR = BASE / "fichas"
+FILA = BASE / "fila.json"
+SAIDA = RAIZ / "diretorio" / "banhos.html"
+
+# ordem JIS (norte → sul), igual à página das estações
+PREFS = [("新潟県", "Niigata"), ("長野県", "Nagano")]
+PT_OF = dict(PREFS)
+
+CAMPOS = ("day_use", "horario_day_use", "preco_adulto",
+          "tatuagem", "banho_privativo")
+
+BANDA_TATUAGEM = {
+    "livre": "a página oficial libera, sem condição publicada",
+    "adesivo": "só coberta com adesivo/seal, segundo a página oficial",
+    "so_no_privativo": "só no banho privativo, segundo a página oficial",
+    "proibido": "a página oficial proíbe",
+}
+
+
+def _load(path, default=None):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def _fmt_data(iso):
+    if not iso:
+        return ""
+    parte = str(iso)[:10]
+    a = parte.split("-")
+    if len(a) == 3 and all(x.isdigit() for x in a):
+        return f"{a[2]}/{a[1]}/{a[0]}"
+    return str(iso)
+
+
+def _esc(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def carregar():
+    """(lugares da fila, fichas por id) — fichas inválidas são
+    ignoradas com aviso no stderr, nunca chutadas."""
+    fila = _load(FILA, {}) or {}
+    lugares = fila.get("lugares") or []
+    fichas = {}
+    for arq in sorted(FICHAS_DIR.glob("*.json")):
+        ficha = _load(arq)
+        if not ficha or not ficha.get("id") or not ficha.get("ficha"):
+            print(f"montagem banhos: ficha ignorada ({arq.name})",
+                  file=sys.stderr)
+            continue
+        fichas[ficha["id"]] = ficha
+    return lugares, fichas
+
+
+def _evidencia(fato):
+    """Linha de fonte de um fato: fonte + link + data + citação
+    verbatim. Fato NAO_DIZ não tem evidência — devolve ''."""
+    if not fato or fato.get("veredito") in (None, "NAO_DIZ"):
+        return ""
+    partes = []
+    if fato.get("fonte"):
+        partes.append(_esc(fato["fonte"]))
+    if fato.get("url"):
+        partes.append(
+            f'<a href="{_esc(fato["url"])}" target="_blank" '
+            f'rel="noopener">página oficial</a>')
+    if fato.get("data"):
+        partes.append("lido em " + _fmt_data(fato["data"]))
+    linha = " · ".join(partes)
+    if fato.get("trecho"):
+        linha += f'<br>Trecho: 「{_esc(fato["trecho"])}」'
+    return f'<div class="note">Fonte: {linha}</div>'
+
+
+def _qa(pergunta, resposta, fato=None):
+    return (f'<div><span class="q">{pergunta}</span><br>{resposta}'
+            f'{_evidencia(fato)}</div>')
+
+
+def _resp_day_use(fato):
+    v = (fato or {}).get("veredito")
+    if v == "PODE":
+        return ("<b>PODE</b> — a página oficial anuncia visita sem "
+                "pernoite （日帰り）.")
+    if v == "NAO_PODE":
+        return ("<b>NÃO PODE</b> — a página oficial diz que não "
+                "recebe visita sem pernoite.")
+    return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
+            "resolve o day-use.")
+
+
+def _resp_horario(fato):
+    fato = fato or {}
+    if fato.get("veredito") == "PODE" and fato.get("valor"):
+        return (f"<b>{_esc(fato['valor'])}</b> — horário do day-use "
+                "publicado na página oficial.")
+    return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
+            "publica o horário do day-use de forma conclusiva.")
+
+
+def _resp_preco(fato):
+    fato = fato or {}
+    if fato.get("veredito") == "PODE" and fato.get("valor") is not None:
+        r = f"<b>¥{int(fato['valor']):,}</b> (adulto)"
+        alt = fato.get("preco_alternativo") or []
+        if alt:
+            r += (" — a página oficial publica também preço "
+                  "noturno/de desconto: "
+                  + ", ".join(f"¥{int(x):,}" for x in alt) + ".")
+        return r
+    return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas o "
+            "preço do adulto não ficou conclusivo nela.")
+
+
+def _resp_tatuagem(fato):
+    fato = fato or {}
+    v = fato.get("veredito")
+    banda = BANDA_TATUAGEM.get(fato.get("valor") or "", "")
+    if v == "PODE":
+        return "<b>PODE</b> — " + (banda or "a página oficial libera") + "."
+    if v == "PODE_COM_CONDICAO":
+        return ("<b>PODE, COM CONDIÇÃO</b> — "
+                + (banda or "a página oficial impõe uma condição") + ".")
+    if v == "NAO_PODE":
+        return "<b>NÃO PODE</b> — a página oficial proíbe tatuagem."
+    return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
+            "publica a regra de tatuagem.")
+
+
+def _resp_privativo(fato):
+    fato = fato or {}
+    if fato.get("valor") == "TEM":
+        return ("<b>TEM</b> — a página oficial anuncia banho "
+                "privativo （貸切風呂).")
+    if fato.get("valor") == "NAO_TEM":
+        return ("<b>NÃO TEM</b> — a página oficial diz que não há "
+                "banho privativo.")
+    return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
+            "resolve o banho privativo.")
+
+
+def _bloco_casa(ficha, lugar):
+    """O bloco completo de uma casa LIDA: título, .qa com os
+    cinco campos e a caixa do Karutaro."""
+    f = ficha["ficha"]
+    nome = ficha.get("nome") or (lugar or {}).get("nome") or ficha["id"]
+    pref = ficha.get("prefeitura") or (lugar or {}).get("prefeitura") or ""
+    muni = ficha.get("municipio") or (lugar or {}).get("municipio") or ""
+    url_of = (lugar or {}).get("url_oficial") or (
+        (ficha.get("fontes") or [None])[0])
+    maps = ("https://www.google.com/maps/search/?api=1&query="
+            + _quote(f"{nome} {pref}{muni}"))
+    h = [f'<h2 id="{_esc(ficha["id"])}">{_esc(nome)}</h2>']
+    h.append(f'<div class="meta">日帰り温泉 · {_esc(pref)} '
+             f'{_esc(PT_OF.get(pref, ""))} · {_esc(muni)}</div>')
+    h.append('<div class="qa">')
+    h.append(_qa("Onde fica?",
+                 f'{_esc(muni)} ({_esc(pref)}) — '
+                 f'<a href="{_esc(maps)}" target="_blank" '
+                 f'rel="noopener">Abrir no Google Maps →</a>'))
+    if url_of:
+        curto = url_of.replace("https://", "").replace("http://", "")
+        h.append(_qa("Site oficial",
+                     f'<a href="{_esc(url_of)}" target="_blank" '
+                     f'rel="noopener">{_esc(curto)}</a>'))
+    else:
+        h.append(_qa("Site oficial",
+                     "Não consta — a leitura partiu das fontes "
+                     "guardadas na ficha."))
+    h.append(_qa("Recebe visita sem pernoite (day-use)?",
+                 _resp_day_use(f.get("day_use")), f.get("day_use")))
+    h.append(_qa("Horário do day-use?",
+                 _resp_horario(f.get("horario_day_use")),
+                 f.get("horario_day_use")))
+    h.append(_qa("Quanto custa (adulto)?",
+                 _resp_preco(f.get("preco_adulto")),
+                 f.get("preco_adulto")))
+    h.append(_qa("Tatuagem pode?",
+                 _resp_tatuagem(f.get("tatuagem")), f.get("tatuagem")))
+    h.append(_qa("Tem banho privativo （貸切風呂)?",
+                 _resp_privativo(f.get("banho_privativo")),
+                 f.get("banho_privativo")))
+    h.append("</div>")
+    lido = _fmt_data(ficha.get("gerado_em"))
+    txt = (f"Ficha lida na página oficial em {lido}: day-use, "
+           "horário, preço, tatuagem e banho privativo conferidos "
+           "na fonte, com as citações guardadas. O que a página "
+           "não diz, continua NÃO DIZ.")
+    if ficha.get("duvidas"):
+        txt += (" <b>Há divergência registrada nesta ficha</b> — "
+                "os campos afetados ficam NÃO DIZ até a decisão "
+                "do Jarbas.")
+    h.append(f'<div class="comment"><div class="who">KARUTARO, '
+             f'O CAÇADOR</div>{txt}</div>')
+    return "\n".join(h)
+
+
+def montar(lugares, fichas):
+    """Função pura: (fila, fichas) → HTML da página."""
+    por_id = {c.get("id"): c for c in lugares}
+    lidas = [fichas[i] for i in sorted(fichas) if i in por_id]
+    orfas = [fichas[i] for i in sorted(fichas) if i not in por_id]
+    na_fila = [c for c in lugares if c.get("id") not in fichas]
+    n_lidas = len(lidas) + len(orfas)
+    datas = [f.get("gerado_em") or "" for f in fichas.values()]
+    montado_em = _fmt_data(max(datas)) if datas else ""
+
+    corpo = []
+    for pref, pt in PREFS:
+        do_pref = [f for f in lidas if f.get("prefeitura") == pref]
+        fila_pref = [c for c in na_fila if c.get("prefeitura") == pref]
+        if not do_pref and not fila_pref:
+            continue
+        corpo.append(f"<h2>{_esc(pref)} {pt}</h2>")
+        corpo.append(
+            f'<div class="meta">{len(do_pref)} lida(s) · '
+            f'{len(fila_pref)} na fila de leitura</div>')
+        for f in do_pref:
+            corpo.append(_bloco_casa(f, por_id.get(f["id"])))
+        if fila_pref:
+            corpo.append('<div class="meta" style="margin-top:10px">'
+                         '<b>Na fila de leitura</b> — nome e site '
+                         'oficial da lista pública; nenhum veredito '
+                         'ainda:</div>')
+            for c in fila_pref:
+                link = ""
+                if c.get("url_oficial"):
+                    link = (f' · <a href="{_esc(c["url_oficial"])}" '
+                            f'target="_blank" rel="noopener">site '
+                            f'oficial</a>')
+                corpo.append(
+                    f'<div class="line">{_esc(c.get("nome"))} '
+                    f'<span class="meta">{_esc(c.get("municipio"))}'
+                    f'{link}</span></div>')
+    if orfas:
+        corpo.append("<h2>Outras leituras</h2>")
+        for f in orfas:
+            corpo.append(_bloco_casa(f, None))
+
+    pulse = (f"hoje · <b>{n_lidas} ficha(s) lida(s)</b> · "
+             f"<b>de {len(lugares)} casas na fila</b> · "
+             "Nagano + Niigata · camada verificada crescendo "
+             "casa a casa")
+    seal = (
+        "Fonte de cada ficha: a página oficial da própria casa, "
+        "lida e carimbada pelo Karutaro — cada fato traz fonte, "
+        "data e citação. NÃO existe registro oficial único de "
+        "onsen: a fila desta página nasce de listas públicas "
+        "nomeáveis (turismo oficial das províncias e municípios, "
+        "associações de onsen), registradas casa a casa em "
+        "banhos/fila.json. Onde a página oficial não diz, a "
+        "ficha diz NÃO DIZ — a gente não inventa."
+        + (f" Página montada automaticamente pelo Karutaro a "
+           f"partir do próprio banco de leituras, em {montado_em}."
+           if montado_em else ""))
+
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGAINDEX — Banhos: onsen de uso diurno de Nagano e Niigata</title>
+<style>{CSS}</style></head><body><div class="wrap">
+<div class="mast">AGAINDEX</div>
+
+<h1>Banhos — onsen de uso diurno</h1>
+<div class="meta">O painel dos onsen de excursão （日帰り温泉） de Nagano e Niigata: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
+<div class="pulse">{pulse}</div>
+<div class="meta" style="margin:10px 0">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
+
+{chr(10).join(corpo)}
+
+<div class="seal">{seal}</div>
+</div>
+</body></html>
+"""
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    lugares, fichas = carregar()
+    pagina = montar(lugares, fichas)
+    print(f"montagem banhos: {len(fichas)} ficha(s) lida(s), "
+          f"{len(lugares)} casa(s) na fila")
+    if dry:
+        print("dry-run: nada gravado")
+        return 0
+    atual = SAIDA.read_text(encoding="utf-8") if SAIDA.exists() else None
+    if atual == pagina:
+        print("sem mudança: página idêntica, nada gravado")
+        return 0
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text(pagina, encoding="utf-8")
+    print(f"gravado: {SAIDA.relative_to(RAIZ)}")
+    return 0
+
+
+CSS = """
+ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}
+ .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
+ .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}
+ h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}
+ .pulse{color:#333;font-size:13px;border:1px dashed #999;padding:6px 8px;margin:10px 0}
+ a{color:#00e;text-decoration:underline;cursor:pointer}
+ .cols{columns:2;column-gap:28px}.cols div{break-inside:avoid;padding:2px 0}
+ .line{padding:7px 0;border-bottom:1px solid #ddd}
+ .meta{font-size:13px;color:#333}
+ .tag{display:inline-block;background:#000;color:#fff;font-size:11px;padding:1px 6px;margin-right:4px}
+ .qa{margin:10px 0}.qa div{padding:6px 0;border-bottom:1px solid #eee}
+ .q{font-weight:bold}
+ .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}
+ .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}
+ .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}
+ .back{font-size:13px}.note{font-size:12.5px;color:#555}
+ .big{font-size:17px;font-weight:bold}
+"""
+
+
+if __name__ == "__main__":
+    sys.exit(main())
