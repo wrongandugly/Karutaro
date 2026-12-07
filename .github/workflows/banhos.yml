@@ -23,6 +23,8 @@ on:
       - 'banhos/fila.json'
       - 'banhos/leitor.py'
       - 'banhos/teste_banhos.py'
+      - 'banhos/montagem.py'
+      - 'banhos/teste_montagem.py'
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
@@ -51,9 +53,17 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.leitor
-      - name: Grava fichas, estado e dúvidas da fatia
+      - name: Suíte da montagem dos banhos (portão da página)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_montagem
+      - name: Monta a página pública dos banhos (das fichas)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.montagem
+      - name: Grava fichas, estado, dúvidas e a página dos banhos
         if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: fichas, estado e duvidas" banhos/fichas banhos/estado.json banhos/duvidas.json
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json diretorio/banhos.html
