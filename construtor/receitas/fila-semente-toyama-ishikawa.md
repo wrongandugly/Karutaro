@@ -53,9 +53,18 @@ para se algo mudar.
     "tempo_max_seg": 1500
   },
   "minimo_confirmados": 10,
-  "pronto_quando": "banhos/fila-toyama-ishikawa.json gravado com pelo menos 10 candidatos confirmados (nome e município presentes na página de detalhe; URL oficial = href real do âncora 公式 da página), cada um com fonte_lista nomeada, marcado como semente não lida."
+  "minimo_por_fonte": 3,
+  "pronto_quando": "banhos/fila-toyama-ishikawa.json gravado com pelo menos 10 candidatos confirmados (nome e município presentes na página de detalhe; URL oficial = href real do âncora 公式 da página), cada um com fonte_lista nomeada, marcado como semente não lida — e pelo menos 3 confirmados de CADA fonte aprovada (minimo_por_fonte): metade da receita não se declara pronta."
 }
 ```
+
+Correção (2026-12-07, após a 1ª corrida): a primeira corrida
+declarou PRONTO só com Ishikawa — um bug do casamento de
+robots do executor fez a regra `/*?q=` do info-toyama.com
+casar com tudo e reprovou Toyama no portão, sem ser verdade
+(a liberação humana acima estava certa). Corrigido: casamento
+por segmentos (semântica real do robots.txt) + regressões na
+suíte + o campo `minimo_por_fonte` nesta spec.
 
 Contexto pras páginas de detalhe: as duas listas misturam
 casas de banho concretas com páginas de área/onsen inteiro,
