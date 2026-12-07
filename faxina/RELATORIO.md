@@ -1,67 +1,110 @@
 # FAXINA — relatório da ronda
 
-_Rodada de 2026-12-05 10:10 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
+_Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
 
 ## 1 · Texto quebrado (mojibake)
 
-- Citações varridas: **4693** em 25 arquivo(s).
-- Citações quebradas achadas nesta ronda: **5** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
+- Citações varridas: **5962** em 31 arquivo(s).
+- Citações quebradas achadas nesta ronda: **8** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
+  - `dados/dataset-v1.jsonl` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
+  - `dados/dataset-v1.jsonl` · 道の駅そべつ · caractere_de_substituicao · “9:00�`17�F30�@”
+  - `dados/dataset-v1.jsonl` · 道の駅木更津 うまくたの里 · caractere_de_substituicao · “12/28��1/5�ޤǤ��̿�����ˤ����������ȯ����̳�Ϥ��٤ߤȤʤ�ޤ���”
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
   - `facts.json` · 道の駅そべつ · caractere_de_substituicao · “9:00�`17�F30�@”
   - `facts.json` · 道の駅そべつ · caractere_de_substituicao · “9:00�`17�F30�@”
   - `facts.json` · 道の駅木更津 うまくたの里 · caractere_de_substituicao · “12/28��1/5�ޤǤ��̿�����ˤ����������ȯ����̳�Ϥ��٤ߤȤʤ�ޤ���”
-- Em quarentena agora: **5** item(ns).
+- Em quarentena agora: **8** item(ns).
 
 ## 2 · Órfãos (torre de controle)
 
 - Órfãos atuais: **1** (idade medida pelo histórico do faxineiro):
-  - `dados/relatorio-impacto.json` (produtor: impacto) — 2 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
+  - `dados/relatorio-impacto.json` (produtor: impacto) — 4 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
 
 ## 3 · Impacto com leitor
 
-- O relatório de impacto foi consumido: **21** pedido(s) de releitura gerados a partir dos sinais de mudança (fila, origem "impacto"). O relatório deixa de ser órfão na prática: tem um consumidor com trabalho. (A torre pode continuar listando-o até o mapa de fluxo dela ser atualizado — decisão do Jarbas.)
+- O relatório de impacto foi consumido: **59** pedido(s) de releitura gerados a partir dos sinais de mudança (fila, origem "impacto"). O relatório deixa de ser órfão na prática: tem um consumidor com trabalho. (A torre pode continuar listando-o até o mapa de fluxo dela ser atualizado — decisão do Jarbas.)
 
 ## 4 · Conferência de contas (diretório)
 
-- Montadas recalculadas das fichas: **648**.
+- Montadas recalculadas das fichas: **758**.
 - O resumo do montador confere com a recalculagem independente, campo a campo.
 
 ## 5 · Pilha velha e duplicatas
 
-- Estacionados das estações: 10; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
+- Estacionados das estações: 13; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
 - Nenhum estacionado acima de 7 dias.
-- Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 3970 linha(s).
+- Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 6374 linha(s).
 
 ## Fila de releitura
 
-- Pendentes: **26** · resolvidos acumulados: 8 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
-  - [impacto] 六合 · flip de veredito gravado pelo vigia (道の駅六合): onsen: nao_diz → sim; status: nao_diz → nao · desde 2026-12-03
-  - [impacto] 道の駅六合 · flip de veredito gravado pelo vigia (道の駅六合): onsen: nao_diz → sim; status: nao_diz → nao · desde 2026-12-03
-  - [impacto] いこーよ · flip de veredito gravado pelo vigia (いこーよ): child: sim → nao_diz · desde 2026-12-03
-  - [impacto] ららん藤岡 · flip de veredito gravado pelo vigia (道の駅ららん藤岡): status: nao_diz → nao · desde 2026-12-03
-  - [impacto] 道の駅ららん藤岡 · flip de veredito gravado pelo vigia (道の駅ららん藤岡): status: nao_diz → nao · desde 2026-12-03
-  - [impacto] 六合 · flip de veredito gravado pelo vigia (六合): onsen: sim → nao_diz; status: sim → nao · desde 2026-12-03
-  - [impacto] 道の駅 六合 · flip de veredito gravado pelo vigia (道の駅 六合): status: nao_diz → nao · desde 2026-12-03
-  - [impacto] 沼田市 · flip de veredito gravado pelo vigia (沼田市): onsen: sim → nao_diz · desde 2026-12-03
-  - [impacto] 白沢高原温泉「望郷の湯」 · flip de veredito gravado pelo vigia (白沢高原温泉「望郷の湯」): status: nao_diz → nao · desde 2026-12-03
-  - [impacto] 星野温泉 トンボの湯 · flip de veredito gravado pelo vigia (星野温泉 トンボの湯): tatuagem: nao_diz → sim; crianca: nao_diz → sim · desde 2026-12-03
-  - [impacto] ぐりーんふらわー牧場・大胡 · flip de veredito gravado pelo vigia (大胡ヴィレッジ): closed: nao_diz → nao · desde 2026-12-03
-  - [impacto] 大胡ヴィレッジ · flip de veredito gravado pelo vigia (大胡ヴィレッジ): closed: nao_diz → nao · desde 2026-12-03
-  - [impacto] 白沢 · flip de veredito gravado pelo vigia (白沢): onsen: sim → nao_diz · desde 2026-12-03
-  - [impacto] 道の駅六合（くに） · flip de veredito gravado pelo vigia (道の駅六合（くに）): onsen: nao_diz → sim; status: nao_diz → nao · desde 2026-12-03
-  - [impacto] ソーラーエコ大胡ぐりーんふらわー牧場 · flip de veredito gravado pelo vigia (ソーラーエコ大胡ぐりーんふらわー牧場): closed: sim → nao · desde 2026-12-03
-  - [impacto] https://harrypottershop.jp/?srsltid=AY6E960r4ZJU5k_1IPnSHoF8yQuEnx538RYe2UCpmpSl5UNagFrEBOWc · flip de veredito gravado pelo vigia (ハリー・ポッターショップキングズクロス): best_time: sim → nao_diz; access: sim → nao_diz · desde 2026-12-03
-  - [impacto] 車中泊ノート · flip de veredito gravado pelo vigia (車中泊ノート): car_sleep: sim → nao_diz; status: nao_diz → nao · desde 2026-12-03
-  - [impacto] https://www.gotokyo.org/jp/spot/1854/index.html · flip de veredito gravado pelo vigia (ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター): preco: sim → nao_diz · desde 2026-12-03
-  - [impacto] 北陸「道の駅」 · flip de veredito gravado pelo vigia (北陸「道の駅」): closed: nao → nao_diz · desde 2026-12-03
-  - [impacto] 草津運動茶屋公園 · flip de veredito gravado pelo vigia (草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)): onsen: sim → nao_diz · desde 2026-12-03
-  - [impacto] 草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂) · flip de veredito gravado pelo vigia (草津三湯 (大滝乃湯・御座之湯・西の河原露天風呂)): onsen: sim → nao_diz · desde 2026-12-03
+- Pendentes: **66** · resolvidos acumulados: 30 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
-  - [mojibake] 道の駅そべつ · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] 道の駅そべつ · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] 道の駅木更津 うまくたの里 · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
+  - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-07
+  - [mojibake] 道の駅そべつ · citacao_quebrada:caractere_de_substituicao · desde 2026-12-07
+  - [mojibake] 道の駅木更津 うまくたの里 · citacao_quebrada:caractere_de_substituicao · desde 2026-12-07
+  - [impacto] 芦北町立星野富弘美術館 · flip de veredito gravado pelo vigia (芦北町立星野富弘美術館): status: nao → nao_diz · desde 2026-12-07
+  - [impacto] 村田 · flip de veredito gravado pelo vigia (道の駅村田): closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 道の駅村田 · flip de veredito gravado pelo vigia (道の駅村田): closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 道の駅そべつ · flip de veredito gravado pelo vigia (道の駅そべつ): status: nao_diz → nao · desde 2026-12-07
+  - [impacto] かつら · flip de veredito gravado pelo vigia (道の駅かつら): onsen: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅かつら · flip de veredito gravado pelo vigia (道の駅かつら): onsen: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅 村田（愛称：歴史と蔵とふれあいの里） · flip de veredito gravado pelo vigia (道の駅 村田（愛称：歴史と蔵とふれあいの里）): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] https://ameblo.jp/george-itagoshi/entry-12898620559.html · flip de veredito gravado pelo vigia (道の駅香りの里たきのうえ): onsen: nao → nao_diz; status: nao_diz → nao · desde 2026-12-07
+  - [impacto] 道の駅　『横綱の里ふくしま』 · flip de veredito gravado pelo vigia (道の駅　『横綱の里ふくしま』): onsen: nao → sim · desde 2026-12-07
+  - [impacto] https://goldsky.biz/romainkaidoushosanbetsu/ · flip de veredito gravado pelo vigia (☆ロマン街道しょさんべつ): onsen: sim → nao_diz; shachuhaku: sim → nao_diz · desde 2026-12-07
+  - [impacto] 虹の湖 · flip de veredito gravado pelo vigia (虹の湖): closed: nao → sim · desde 2026-12-07
+  - [impacto] 虹の湖 · flip de veredito gravado pelo vigia (虹の湖): closed: nao → sim · desde 2026-12-07
+  - [impacto] 上野 · flip de veredito gravado pelo vigia (上野): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 釈迦の霊泉（奈女沢温泉） · flip de veredito gravado pelo vigia (釈迦の霊泉（奈女沢温泉）): onsen: sim → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅自然体感しむかっぷ · flip de veredito gravado pelo vigia (道の駅自然体感しむかっぷ): status: nao_diz → nao · desde 2026-12-07
+  - [impacto] 道の駅村田 · flip de veredito gravado pelo vigia (道の駅村田): closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 枇杷の湯 · flip de veredito gravado pelo vigia (枇杷の湯): criancas: sim → nao_diz · desde 2026-12-07
+  - [impacto] 知床羅臼町観光協会 · flip de veredito gravado pelo vigia (今日の相泊温泉): status: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅 甘楽 · flip de veredito gravado pelo vigia (道の駅 甘楽): status: nao → nao_diz · desde 2026-12-07
+  - [impacto] 新郷グリーンパーク · flip de veredito gravado pelo vigia (新郷グリーンパーク): onsen: nao_diz → sim · desde 2026-12-07
+  - [impacto] https://tabelog.com/gunma/A1005/A100501/10015978/ · flip de veredito gravado pelo vigia (nao_diz): status: nao_diz → nao · desde 2026-12-07
+  - [impacto] https://takikawa.mypl.net/shop/00000358063/ · flip de veredito gravado pelo vigia (道の駅 田園の里うりゅう): onsen: nao → nao_diz; shachuhaku: nao → nao_diz; dog: nao → nao_diz; status: nao → nao_diz · desde 2026-12-07
+  - [impacto] たくみの里 · flip de veredito gravado pelo vigia (たくみの里): dog: nao_diz → sim; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] https://tokubai.co.jp/%E9%81%93%E3%81%AE%E9%A7%85/126239 · flip de veredito gravado pelo vigia (道の駅 横綱の里ふくしま): status: nao → nao_diz · desde 2026-12-07
+  - [impacto] むつ市役所 · flip de veredito gravado pelo vigia (むつ市役所): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 倉渕 · flip de veredito gravado pelo vigia (倉渕): onsen: nao_diz → sim; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 米山 · flip de veredito gravado pelo vigia (道の駅米山　ふる里センターY・Y): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅米山　ふる里センターY・Y · flip de veredito gravado pelo vigia (道の駅米山　ふる里センターY・Y): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅村田 物産交流センター · flip de veredito gravado pelo vigia (道の駅村田 物産交流センター): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] さとみ · flip de veredito gravado pelo vigia (道の駅さとみ): dog: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅さとみ · flip de veredito gravado pelo vigia (道の駅さとみ): dog: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅よしおか温泉 · flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 路田里はなやま · flip de veredito gravado pelo vigia (道の駅 はなやま): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅 はなやま · flip de veredito gravado pelo vigia (道の駅 はなやま): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] RVパーク 道の駅尾瀬かたしな · flip de veredito gravado pelo vigia (RVパーク 道の駅尾瀬かたしな): onsen: nao → nao_diz; car_sleep: sim → nao_diz; dog: nao_diz → sim · desde 2026-12-07
+  - [impacto] RVパークライト道の駅三滝堂 · flip de veredito gravado pelo vigia (RVパークライト道の駅三滝堂): car_sleep: nao → nao_diz · desde 2026-12-07
+  - [impacto] さんさん南三陸 · flip de veredito gravado pelo vigia (南三陸観光ポータルサイト): dog: nao_diz → sim; closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 南三陸観光ポータルサイト · flip de veredito gravado pelo vigia (南三陸観光ポータルサイト): dog: nao_diz → sim; closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 雪のふるさと　やすづか · flip de veredito gravado pelo vigia (雪のふるさと　やすづか): onsen: sim → nao_diz · desde 2026-12-07
+  - [impacto] 風の丘米山 · flip de veredito gravado pelo vigia (風の丘米山): onsen: nao_diz → sim · desde 2026-12-07
+  - [impacto] 黒井山グリーンパーク · flip de veredito gravado pelo vigia (黒井山グリーンパーク): onsen: sim → nao_diz · desde 2026-12-07
+  - [impacto] ごか · flip de veredito gravado pelo vigia (道の駅ごか): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅ごか · flip de veredito gravado pelo vigia (道の駅ごか): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅・路田里（ろうたりい）はなやま · flip de veredito gravado pelo vigia (道の駅・路田里（ろうたりい）はなやま): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅・米山 · flip de veredito gravado pelo vigia (道の駅・米山): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅・さんさん南三陸 · flip de veredito gravado pelo vigia (道の駅・さんさん南三陸): closed: nao_diz → nao · desde 2026-12-07
+  - [impacto] 大崎耕土 · flip de veredito gravado pelo vigia (大崎耕土): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 宮城県庁 · flip de veredito gravado pelo vigia (宮城県庁): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] さかい · flip de veredito gravado pelo vigia (道の駅さかい): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅さかい · flip de veredito gravado pelo vigia (道の駅さかい): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 道の駅 甘楽 · flip de veredito gravado pelo vigia (道の駅 甘楽): status: nao → nao_diz · desde 2026-12-07
+  - [impacto] Joubon no sato · flip de veredito gravado pelo vigia (Joubon no sato): closed: nao → nao_diz · desde 2026-12-07
 
 ## 6 · Lugares mantidos por decisão
 
@@ -71,6 +114,7 @@ _Rodada de 2026-12-05 10:10 JST — robô determinístico, zero olho. O faxineir
   - 富弘美術館 — **mantido por decisão** (critério destino, 2026-12-03): museu (Gunma) associado a complexo de estação — destino do visitante
   - 石神の丘美術館 — **mantido por decisão** (critério destino, 2026-12-03): museu dentro do complexo da estação 石神の丘 — parte da experiência dela
   - 芦北町立星野富弘美術館 — **mantido por decisão** (critério destino, 2026-12-03): museu municipal autônomo — destino em si, pelo critério como aprovado
+- Destes, apareceram nos achados desta ronda: 芦北町立星野富弘美術館. O achado de qualidade continua valendo; o que a decisão trava é a candidatura de coleção.
 
 ## Histórico das rondas
 
@@ -79,3 +123,4 @@ _Rodada de 2026-12-05 10:10 JST — robô determinístico, zero olho. O faxineir
 | 2026-12-03T21:30 | 8 | 17 | 25 | 1 | 0 |
 | 2026-12-03T22:31 | 0 | 21 | 21 | 1 | 0 |
 | 2026-12-05T10:10 | 5 | 21 | 26 | 1 | 0 |
+| 2026-12-07T09:59 | 8 | 59 | 66 | 1 | 0 |
