@@ -109,3 +109,46 @@ estourado, semente fraca: a obra **para**, grava o relatório
 com o motivo e **não publica entrega nenhuma**. O workflow
 termina verde com o relatório commitado — quem lê o relatório
 decide o próximo passo. Dúvida nunca vira chute.
+
+## Piloto (2026-12-07) — provado no Actions, com um bug no meio
+
+A receita `fila-semente-toyama-ishikawa` rodou **duas vezes**
+pelo workflow, ponta a ponta (push → suíte-portão → executor
+→ salva):
+
+1. **1ª corrida** (run 47739587175, 12:02–12:06 JST):
+   PRONTO **só com Ishikawa** (15 casas). Um bug MEU no
+   casamento de robots (a regra `/*?q=` casava com qualquer
+   caminho, porque o trecho antes do `*` é vazio) reprovou
+   Toyama no portão — sem ser verdade: a liberação humana da
+   receita estava certa. A conferência do Jarbas pegou: o
+   relatório mostrava a reprovação e a metade faltando.
+2. **Conserto**: casamento de robots por segmentos (a
+   semântica real: `*` casa qualquer sequência, os segmentos
+   precisam aparecer em ordem), regressões na suíte (38 → 44
+   checagens) e um campo novo na spec, `minimo_por_fonte` —
+   fonte aprovada que rende pouco demais derruba a obra, pra
+   nenhuma metade se declarar pronta.
+3. **2ª corrida** (run 47740296817, 12:08–12:12 JST):
+   PRONTO completo — as duas fontes aprovadas no portão e
+   `banhos/fila-toyama-ishikawa.json` com **11 casas**
+   (4 Toyama + 7 Ishikawa), cada uma com nome/município
+   conferidos na página de detalhe e URL oficial do âncora
+   公式. O olho foi o Cloudflare (Llama-4-Scout) nas 21
+   chamadas boas: Groq, Gemini e OpenRouter estavam em 429
+   (cota de domingo gasta pelas caças) e a rotação absorveu,
+   com cada falha registrada no relatório. 9 detalhes de
+   Ishikawa ficaram **não julgados** pelo teto de candidatos
+   (24) — declarados um a um no relatório; a semente é
+   parcial por desenho, e a fila da fatia pode pedir uma
+   receita de continuação.
+
+O que o piloto **ainda não sabe fazer**: só conhece a classe
+`fila-semente`; não interpreta termos de uso em texto corrido
+(o portão é mecânico — robots + acessibilidade — e a
+liberação de fonte nova continua decisão humana na receita);
+não lê as casas (isso é do leitor da fatia); o julgamento do
+olho varia entre corridas em casos de fronteira (uma página
+de área com 総湯 foi excluída numa corrida e confirmada na
+outra — a semente é marcada não lida justamente porque a
+leitura de verdade, com a doutrina completa, vem depois).
