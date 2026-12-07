@@ -34,14 +34,21 @@ Uso:
   python3 -m construtor.executor --pendentes
   python3 -m construtor.executor --receita construtor/receitas/<id>.md
   python3 -m construtor.executor --listar-entregas
+  python3 -m construtor.executor --reexecutar <id>   (só
+      transformação: roda o programa guardado, sem olho)
 """
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import os
 import re
+import shlex
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -71,7 +78,7 @@ CANDIDATOS = {
 PAUSAS = {"groq": 2.5, "gemini": 4.0, "openrouter": 6.0,
           "cloudflare": 2.0}
 
-CLASSES = ("fila-semente",)
+CLASSES = ("fila-semente", "transformacao")
 
 # Domínios que nunca são o "site oficial" de uma casa (portais,
 # redes sociais, mapas) — se o âncora 公式 apontar pra um deles,
@@ -122,10 +129,11 @@ def parse_receita(texto):
 
 
 def valida_receita(spec):
-    """Lista de problemas da spec (vazia = receita válida)."""
+    """Lista de problemas da spec (vazia = receita válida).
+    Campos comuns + os campos da classe da receita."""
     problemas = []
-    for campo in ("id", "classe", "titulo", "objetivo", "fontes",
-                  "saida", "limites", "pronto_quando"):
+    for campo in ("id", "classe", "titulo", "objetivo", "limites",
+                  "pronto_quando"):
         if campo not in spec:
             problemas.append(f"campo obrigatório ausente: {campo}")
     if problemas:
@@ -135,7 +143,25 @@ def valida_receita(spec):
     if spec["classe"] not in CLASSES:
         problemas.append(
             f"classe desconhecida: {spec['classe']!r} "
-            f"(o piloto sabe: {', '.join(CLASSES)})")
+            f"(o construtor sabe: {', '.join(CLASSES)})")
+        return problemas
+    if not isinstance(spec["limites"], dict):
+        problemas.append("limites: não é objeto")
+        return problemas
+    if spec["classe"] == "fila-semente":
+        problemas += _valida_fila_semente(spec)
+    elif spec["classe"] == "transformacao":
+        problemas += _valida_transformacao(spec)
+    return problemas
+
+
+def _valida_fila_semente(spec):
+    problemas = []
+    for campo in ("fontes", "saida"):
+        if campo not in spec:
+            problemas.append(f"campo obrigatório ausente: {campo}")
+    if problemas:
+        return problemas
     fontes = spec["fontes"]
     if not isinstance(fontes, list) or not fontes:
         problemas.append("fontes: lista vazia ou ausente")
@@ -174,6 +200,96 @@ def valida_receita(spec):
             if not isinstance(v, int) or v < 0:
                 problemas.append(f"{campo}: inteiro >= 0 esperado "
                                  f"(veio {v!r})")
+    return problemas
+
+
+def _caminho_ok(caminho):
+    """Caminho (ou glob) relativo, dentro do repo."""
+    return (isinstance(caminho, str) and bool(caminho)
+            and not caminho.startswith("/")
+            and ".." not in Path(caminho).parts)
+
+
+def _valida_transformacao(spec):
+    problemas = []
+    for campo in ("entradas", "transformacao", "saidas", "suites",
+                  "gabarito"):
+        if campo not in spec:
+            problemas.append(f"campo obrigatório ausente: {campo}")
+    if problemas:
+        return problemas
+    entradas = spec["entradas"]
+    if not isinstance(entradas, list) or not entradas:
+        problemas.append("entradas: lista vazia ou ausente")
+    else:
+        for e in entradas:
+            if not _caminho_ok(e):
+                problemas.append(
+                    f"entradas: caminho fora do repo: {e!r}")
+    tr = spec["transformacao"]
+    if not isinstance(tr, dict) \
+            or not str(tr.get("descricao") or "").strip():
+        problemas.append("transformacao: objeto com 'descricao' "
+                         "não vazia é obrigatório")
+    elif "regras" in tr and not (
+            isinstance(tr["regras"], list)
+            and all(isinstance(r, str) for r in tr["regras"])):
+        problemas.append("transformacao.regras: lista de textos "
+                         "esperada")
+    saidas = spec["saidas"]
+    if not isinstance(saidas, list) or not saidas:
+        problemas.append("saidas: lista vazia ou ausente")
+    else:
+        for s in saidas:
+            if not _caminho_ok(s):
+                problemas.append(
+                    f"saidas: caminho fora do repo: {s!r}")
+        if len(set(map(str, saidas))) != len(saidas):
+            problemas.append("saidas: caminhos repetidos")
+    suites = spec["suites"]
+    if not isinstance(suites, list) or not all(
+            isinstance(s, str) and s.strip() for s in suites):
+        problemas.append("suites: lista de comandos (textos) "
+                         "esperada")
+    gab = spec["gabarito"]
+    if not isinstance(gab, dict) \
+            or not (gab.get("identicos") or gab.get("contagens")):
+        problemas.append("gabarito: objeto com 'identicos' e/ou "
+                         "'contagens' é obrigatório")
+    else:
+        for p in gab.get("identicos") or []:
+            if not _caminho_ok(p):
+                problemas.append("gabarito.identicos: caminho "
+                                 f"fora do repo: {p!r}")
+        for i, chk in enumerate(gab.get("contagens") or []):
+            if not isinstance(chk, dict) \
+                    or not _caminho_ok(chk.get("glob")) \
+                    or not isinstance(chk.get("campo"), str):
+                problemas.append(f"gabarito.contagens[{i}]: "
+                                 "'glob' e 'campo' obrigatórios")
+                continue
+            for campo in ("com_campo", "soma"):
+                v = chk.get(campo)
+                if not isinstance(v, int) or v < 0:
+                    problemas.append(
+                        f"gabarito.contagens[{i}].{campo}: "
+                        f"inteiro >= 0 esperado (veio {v!r})")
+            pr = chk.get("por_rotulo")
+            if pr is not None and not (
+                    isinstance(pr, dict)
+                    and all(isinstance(k, str)
+                            and isinstance(v, int)
+                            for k, v in pr.items())):
+                problemas.append(
+                    f"gabarito.contagens[{i}].por_rotulo: "
+                    "objeto rótulo->inteiro esperado")
+    lim = spec["limites"]
+    for campo in ("max_chamadas_olho", "max_tentativas",
+                  "tempo_max_seg"):
+        v = lim.get(campo)
+        if not isinstance(v, int) or v <= 0:
+            problemas.append(f"limites.{campo}: inteiro positivo "
+                             f"obrigatório (veio {v!r})")
     return problemas
 
 
@@ -680,6 +796,484 @@ def executar_fila_semente(spec, instrucoes, buscar=buscar_padrao,
 
 
 # ----------------------------------------------------------------
+# Classe transformacao: o olho ESCREVE o programa da
+# transformação (Python); o executor roda o programa numa
+# CÓPIA do repo, confere as suítes da receita e o gabarito
+# objetivo; verde publica programa + saídas, vermelho para
+# sem publicar. O programa publicado
+# (construtor/transformacoes/<id>.py) é a obra durável:
+# reexecutar a mesma transformação depois NÃO precisa de
+# olho (--reexecutar) — roda o programa guardado pelo mesmo
+# caminho de verificação.
+# ----------------------------------------------------------------
+
+PROMPT_TRANSFORMACAO = """Você é o olho-programador do construtor-robô da frota Karutaro. A tarefa: escrever UM programa Python 3 completo que executa a transformação de dados descrita abaixo. O programa roda com o diretório de trabalho na RAIZ do repositório.
+
+Responda SOMENTE com um bloco ```python contendo o programa inteiro, sem texto antes ou depois do bloco.
+
+Regras do programa (invioláveis — descumprir reprova a obra):
+- Só biblioteca padrão do Python 3; sem rede; sem entrada interativa; termina sozinho, sem esperar nada.
+- Lê SOMENTE os arquivos de entrada declarados e grava SOMENTE os arquivos de saída declarados (caminhos relativos à raiz). Tocar em qualquer outro arquivo reprova a obra.
+- Determinístico: mesma entrada -> mesma saída, byte a byte. Nada de data/hora atual, aleatoriedade ou ordem incerta.
+- Ao gravar JSON, use json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\\n", e só escreva o arquivo se o conteúdo novo diferir do atual.
+
+Spec da obra (JSON):
+{spec}
+
+Amostra estrutural das entradas (extraída deterministicamente dos arquivos reais — é nela que você conhece os campos):
+{amostra}
+
+Descrição da transformação:
+{descricao}
+{regras}
+Instruções livres da receita (valem dentro das regras acima):
+{instrucoes}
+{correcao}"""
+
+
+def _codigo_da_resposta(txt):
+    """O programa da resposta do olho: o primeiro bloco
+    ```python (ou ``` genérico). None se não houver bloco."""
+    m = re.search(r"```(?:python|py)\s*\n(.*?)```", txt or "",
+                  re.S)
+    if not m:
+        m = re.search(r"```\s*\n(.*?)```", txt or "", re.S)
+    if not m:
+        return None
+    codigo = m.group(1).strip()
+    return codigo or None
+
+
+def _expandir_globs(raiz, padroes):
+    """Expande caminhos/globs relativos à raiz: lista ordenada
+    de caminhos relativos (posix) de arquivos existentes."""
+    achados = set()
+    for pad in padroes or []:
+        for m in raiz.glob(pad):
+            if m.is_file():
+                achados.add(m.relative_to(raiz).as_posix())
+    return sorted(achados)
+
+
+def _amostra_estrutural(raiz, entradas, teto=6000):
+    """Resumo estrutural determinístico das entradas pro
+    prompt do olho: por padrão de entrada, até 2 arquivos; JSON
+    vira chaves + exemplo de item, texto vira o começo."""
+    partes = []
+    for pad in entradas:
+        for rel in _expandir_globs(raiz, [pad])[:2]:
+            p = raiz / rel
+            if p.suffix != ".json":
+                partes.append(
+                    f"{rel}: " + p.read_text(
+                        encoding="utf-8", errors="replace")[:400])
+                continue
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                partes.append(f"{rel}: JSON ilegível")
+                continue
+            resumo = {"arquivo": rel}
+            if isinstance(doc, dict):
+                resumo["chaves_topo"] = sorted(doc)
+                for k, v in doc.items():
+                    if isinstance(v, list) and v \
+                            and isinstance(v[0], dict):
+                        resumo[f"lista_{k}"] = {
+                            "itens": len(v),
+                            "chaves_item": sorted(v[0]),
+                            "exemplo": v[0]}
+                        break
+                else:
+                    resumo["valores"] = {
+                        k: v for k, v in doc.items()
+                        if not isinstance(v, (list, dict))}
+            else:
+                resumo["tipo"] = "lista"
+                if doc and isinstance(doc[0], dict):
+                    resumo["chaves_item"] = sorted(doc[0])
+                    resumo["exemplo"] = doc[0]
+            partes.append(json.dumps(resumo, ensure_ascii=False,
+                                     default=str)[:1800])
+    return "\n".join(partes)[:teto] or "(sem amostra)"
+
+
+def _arvore(raiz):
+    """{caminho_relativo: sha256} de todos os arquivos da
+    árvore (sem .git, sem __pycache__) — a foto pra detectar
+    o que um programa mudou."""
+    saida = {}
+    for p in sorted(raiz.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(raiz).as_posix()
+        if rel.startswith(".git/") \
+                or "__pycache__" in rel.split("/"):
+            continue
+        saida[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return saida
+
+
+def _casa_saida(rel, padroes):
+    return any(fnmatch.fnmatch(rel, pad) or rel == pad
+               for pad in padroes)
+
+
+def _verificar_gabarito(gabarito, raiz, snap_identicos, copia):
+    """Verificação objetiva do gabarito na CÓPIA pós-corrida.
+    Devolve a lista de problemas (vazia = gabarito atingido).
+
+    - identicos: cada arquivo do glob precisa estar byte a
+      byte igual ao snapshot da raiz ANTES da corrida.
+    - contagens: por glob de JSONs, conta itens da lista com
+      o campo presente (com_campo), soma os tamanhos do campo
+      (soma) e confere a distribuição por rótulo dos subitens
+      (por_rotulo, chave 'rotulo' ou a de campo_rotulo)."""
+    problemas = []
+    for padrao in gabarito.get("identicos") or []:
+        for rel in _expandir_globs(raiz, [padrao]):
+            alvo = copia / rel
+            if not alvo.exists():
+                problemas.append(
+                    f"gabarito: {rel} sumiu na cópia "
+                    "(identicos exige o arquivo intacto)")
+            elif alvo.read_bytes() != snap_identicos[rel]:
+                problemas.append(
+                    f"gabarito: {rel} difere do estado de "
+                    "referência (identicos)")
+    for chk in gabarito.get("contagens") or []:
+        com, soma, por_rot = 0, 0, {}
+        chave_rot = chk.get("campo_rotulo", "rotulo")
+        for rel in _expandir_globs(copia, [chk["glob"]]):
+            try:
+                doc = json.loads(
+                    (copia / rel).read_text(encoding="utf-8"))
+            except Exception as e:
+                problemas.append(
+                    f"gabarito: {rel} ilegível na cópia: {e}")
+                continue
+            itens = doc.get(chk["lista"]) if chk.get("lista") \
+                else doc
+            if not isinstance(itens, list):
+                problemas.append(
+                    f"gabarito: {rel} sem a lista "
+                    f"{chk.get('lista')!r}")
+                continue
+            for it in itens:
+                if isinstance(it, dict) and it.get(chk["campo"]):
+                    com += 1
+                    soma += len(it[chk["campo"]])
+                    for sub in it[chk["campo"]]:
+                        if isinstance(sub, dict) \
+                                and chave_rot in sub:
+                            r = sub[chave_rot]
+                            por_rot[r] = por_rot.get(r, 0) + 1
+        if com != chk["com_campo"]:
+            problemas.append(
+                f"gabarito: {chk['glob']} tem {com} item(ns) "
+                f"com {chk['campo']} (esperado "
+                f"{chk['com_campo']})")
+        if soma != chk["soma"]:
+            problemas.append(
+                f"gabarito: {chk['glob']} soma {soma} em "
+                f"{chk['campo']} (esperado {chk['soma']})")
+        for r, n in (chk.get("por_rotulo") or {}).items():
+            if por_rot.get(r, 0) != n:
+                problemas.append(
+                    f"gabarito: {chk['glob']} tem "
+                    f"{por_rot.get(r, 0)} de {r} (esperado {n})")
+        for r in por_rot:
+            if r not in (chk.get("por_rotulo") or {}):
+                problemas.append(
+                    f"gabarito: {chk['glob']} tem rótulo "
+                    f"inesperado {r} ({por_rot[r]})")
+    return problemas
+
+
+def _tentar_programa(spec, programa, raiz, snap_identicos,
+                     timeout_seg):
+    """Roda o programa numa cópia fresca da raiz, depois as
+    suítes da receita e o gabarito. Devolve (erros, mudados):
+    mudados é {caminho_relativo: bytes} das saídas declaradas
+    alteradas/criadas — vazio se nada mudou OU se houve erro.
+    Nada fora da cópia é tocado."""
+    with tempfile.TemporaryDirectory() as td:
+        copia = Path(td) / "copia"
+        shutil.copytree(
+            raiz, copia,
+            ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        antes = _arvore(copia)
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(programa)], cwd=copia,
+                capture_output=True, text=True,
+                timeout=max(10, int(timeout_seg)), env=env)
+        except subprocess.TimeoutExpired:
+            return [f"programa estourou o tempo "
+                    f"({int(timeout_seg)}s)"], {}
+        if proc.returncode != 0:
+            cauda = (proc.stderr or proc.stdout
+                     or "").strip()[-1500:]
+            return [f"programa saiu com código "
+                    f"{proc.returncode}: {cauda}"], {}
+        depois = _arvore(copia)
+        mudados_rel = sorted(
+            r for r in set(antes) | set(depois)
+            if antes.get(r) != depois.get(r))
+        fora = [r for r in mudados_rel
+                if not _casa_saida(r, spec["saidas"])]
+        if fora:
+            return ["programa tocou fora das saídas "
+                    "declaradas: " + ", ".join(fora)], {}
+        apagadas = [r for r in mudados_rel if r not in depois]
+        if apagadas:
+            return ["programa apagou saída(s) declarada(s): "
+                    + ", ".join(apagadas)], {}
+        erros = []
+        for cmd in spec["suites"]:
+            try:
+                p2 = subprocess.run(
+                    shlex.split(cmd), cwd=copia,
+                    capture_output=True, text=True,
+                    timeout=max(10, int(timeout_seg)), env=env)
+            except subprocess.TimeoutExpired:
+                erros.append(f"suíte estourou o tempo: {cmd}")
+                continue
+            if p2.returncode != 0:
+                cauda = (p2.stderr or p2.stdout
+                         or "").strip()[-800:]
+                erros.append(
+                    f"suíte reprovada ({cmd}): {cauda}")
+        if erros:
+            return erros, {}
+        probs = _verificar_gabarito(spec["gabarito"], raiz,
+                                     snap_identicos, copia)
+        if probs:
+            return probs, {}
+        mudados = {r: (copia / r).read_bytes()
+                   for r in mudados_rel}
+        return [], mudados
+
+
+def executar_transformacao(spec, instrucoes, raiz=RAIZ,
+                           transporte=transporte_padrao,
+                           pausas=None, relogio=time.time):
+    """Executa a obra de transformação. No verde, publica o
+    programa em construtor/transformacoes/<id>.py e as saídas
+    alteradas na raiz, e devolve info. Levanta Parado
+    (vermelho/dúvida) sem publicar nada."""
+    lim = spec["limites"]
+    inicio = relogio()
+    olho = Olho(lim["max_chamadas_olho"], transporte=transporte,
+                pausas=pausas)
+    info = {"olho": olho, "tentativas": [], "programa": None,
+            "saidas_gravadas": [], "gabarito_ok": False}
+    snap = {r: (raiz / r).read_bytes() for r in _expandir_globs(
+        raiz, spec["gabarito"].get("identicos") or [])}
+    amostra = _amostra_estrutural(raiz, spec["entradas"])
+    tr = spec["transformacao"]
+    regras = ""
+    if tr.get("regras"):
+        regras = ("\nRegras da transformação:\n" + "\n".join(
+            f"- {r}" for r in tr["regras"]) + "\n")
+    ultimo_erro, codigo_ant = "", ""
+    with tempfile.TemporaryDirectory() as td:
+        programa = Path(td) / "programa.py"
+        for tent in range(1, lim["max_tentativas"] + 1):
+            restante = lim["tempo_max_seg"] - (relogio() - inicio)
+            if restante <= 0:
+                raise Parado(f"tempo máximo "
+                             f"({lim['tempo_max_seg']}s) estourado")
+            correcao = ""
+            if ultimo_erro:
+                correcao = (
+                    "\nA tentativa anterior FALHOU. O programa "
+                    "que você escreveu:\n```python\n"
+                    + codigo_ant[:4000]
+                    + "\n```\nErros apurados pelo executor:\n"
+                    + ultimo_erro
+                    + "\nEscreva o programa CORRIGIDO, "
+                      "inteiro, de novo.\n")
+            prompt = PROMPT_TRANSFORMACAO.format(
+                spec=json.dumps(spec, ensure_ascii=False,
+                                indent=1),
+                amostra=amostra, descricao=tr["descricao"],
+                regras=regras,
+                instrucoes=(instrucoes or "(nenhuma)")[:2000],
+                correcao=correcao)
+            crua = olho.chamar(prompt)
+            codigo = _codigo_da_resposta(crua)
+            reg = {"tentativa": tent, "erros": []}
+            info["tentativas"].append(reg)
+            if codigo is None:
+                reg["erros"].append(
+                    "olho não devolveu um bloco ```python "
+                    "legível — dúvida registrada, tentativa "
+                    "contada")
+                ultimo_erro = reg["erros"][0]
+                codigo_ant = ""
+                continue
+            codigo_ant = codigo
+            programa.write_text(codigo, encoding="utf-8")
+            erros, mudados = _tentar_programa(
+                spec, programa, raiz, snap, restante)
+            if erros:
+                reg["erros"] = erros
+                ultimo_erro = "\n".join(erros)
+                continue
+            destino = (raiz / "construtor" / "transformacoes"
+                       / f"{spec['id']}.py")
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(
+                codigo if codigo.endswith("\n")
+                else codigo + "\n", encoding="utf-8")
+            for rel, conteudo in mudados.items():
+                alvo = raiz / rel
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_bytes(conteudo)
+            info["programa"] = ("construtor/transformacoes/"
+                                f"{spec['id']}.py")
+            info["saidas_gravadas"] = sorted(mudados)
+            info["gabarito_ok"] = True
+            return info
+    raise Parado(
+        f"a transformação não passou nas suítes/gabarito em "
+        f"{lim['max_tentativas']} tentativa(s) — último erro: "
+        f"{ultimo_erro}")
+
+
+def reexecutar(rid, raiz=RAIZ):
+    """Reexecuta SEM olho o programa guardado de uma receita
+    de transformação: mesmo caminho de verificação (cópia,
+    suítes, gabarito), publicando as saídas no verde. Devolve
+    'PRONTO'/'PARADO' (utilitário manual — não mexe no
+    estado nem grava relatório)."""
+    spec = None
+    pasta = raiz / "construtor" / "receitas"
+    for arq in sorted(pasta.glob("*.md")):
+        if arq.name.startswith("_"):
+            continue
+        try:
+            cand, _ = parse_receita(
+                arq.read_text(encoding="utf-8"))
+        except Parado:
+            continue
+        if cand.get("id") == rid:
+            spec = cand
+            break
+    if spec is None:
+        print(f"reexecutar: receita {rid!r} não encontrada")
+        return "PARADO"
+    if spec.get("classe") != "transformacao":
+        print(f"reexecutar: {rid} não é da classe transformacao")
+        return "PARADO"
+    problemas = valida_receita(spec)
+    if problemas:
+        print("reexecutar: receita inválida: "
+              + "; ".join(problemas))
+        return "PARADO"
+    programa = (raiz / "construtor" / "transformacoes"
+                / f"{rid}.py")
+    if not programa.exists():
+        print(f"reexecutar: programa guardado não existe: "
+              f"{programa}")
+        return "PARADO"
+    snap = {r: (raiz / r).read_bytes() for r in _expandir_globs(
+        raiz, spec["gabarito"].get("identicos") or [])}
+    erros, mudados = _tentar_programa(
+        spec, programa, raiz, snap,
+        spec["limites"]["tempo_max_seg"])
+    if erros:
+        print(f"{rid}: PARADO (reexecução) — "
+              + "; ".join(erros))
+        return "PARADO"
+    for rel, conteudo in mudados.items():
+        alvo = raiz / rel
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_bytes(conteudo)
+    print(f"{rid}: PRONTO (reexecução sem olho; "
+          f"{len(mudados)} arquivo(s) regravado(s))")
+    return "PRONTO"
+
+
+def relatorio_transformacao_md(spec, desfecho, motivo, info,
+                               inicio, fim):
+    lim = spec["limites"]
+    linhas = [
+        f"# Relatório do construtor — {spec['id']}",
+        "",
+        f"- Receita: `construtor/receitas/{spec['id']}.md` "
+        f"(classe {spec['classe']})",
+        f"- Título: {spec.get('titulo', '(sem título)')}",
+        f"- Início: {inicio} · Fim: {fim}",
+        f"- **Desfecho: {desfecho}**"
+        + (f" — {motivo}" if motivo else ""),
+        "",
+        "## Tentativas",
+    ]
+    tents = (info or {}).get("tentativas", [])
+    if tents:
+        for t in tents:
+            if t["erros"]:
+                linhas.append(f"- Tentativa {t['tentativa']}: "
+                              "reprovada")
+                for e in t["erros"]:
+                    linhas.append(f"  - {e}")
+            else:
+                linhas.append(f"- Tentativa {t['tentativa']}: "
+                              "**verde** (suítes + gabarito)")
+    else:
+        linhas.append("- nenhuma (a obra parou antes do olho)")
+    olho = (info or {}).get("olho")
+    linhas += ["", "## Olho"]
+    if olho is not None:
+        if olho.uso:
+            for u in olho.uso:
+                linhas.append(f"- {u['provedor']}/{u['modelo']}: "
+                              f"{u['chamadas']} chamada(s)")
+        else:
+            linhas.append("- nenhum modelo respondeu")
+        linhas.append(f"- Total: {olho.chamadas} chamada(s) "
+                      f"(teto {lim.get('max_chamadas_olho', '—')})")
+        for f in olho.falhas:
+            linhas.append(f"- falha: {f}")
+    gab = spec.get("gabarito") or {}
+    linhas += ["", "## Gabarito",
+               f"- identicos: "
+               f"{', '.join(gab.get('identicos') or []) or '—'}",
+               f"- contagens: "
+               f"{len(gab.get('contagens') or [])} "
+               "verificação(ões)",
+               f"- gabarito atingido: "
+               f"{'sim' if (info or {}).get('gabarito_ok') else 'não'}",
+               "", "## Limites",
+               f"- Tentativas: {len(tents)} "
+               f"(teto {lim.get('max_tentativas', '—')})",
+               f"- Tempo máximo da receita: "
+               f"{lim.get('tempo_max_seg', '—')}s",
+               "", "## Entrega"]
+    if desfecho == "PRONTO":
+        linhas.append(f"- Programa: `{(info or {}).get('programa')}` "
+                      "(guardado — reexecuta sem olho)")
+        grav = (info or {}).get("saidas_gravadas", [])
+        if grav:
+            linhas.append(f"- Saídas regravadas "
+                          f"({len(grav)}): "
+                          + ", ".join(f"`{g}`" for g in grav))
+        else:
+            linhas.append("- Saídas: nenhuma regravada — o "
+                          "programa reproduziu o estado já "
+                          "publicado, byte a byte")
+    else:
+        linhas.append("- **nenhuma entrega publicada** "
+                      "(vermelho/dúvida: só este relatório "
+                      "foi gravado)")
+    linhas.append("")
+    return "\n".join(linhas)
+
+
+# ----------------------------------------------------------------
 # Relatório da obra + estado + orquestração
 # ----------------------------------------------------------------
 
@@ -817,6 +1411,10 @@ def rodar(receita_path, raiz=RAIZ, buscar=buscar_padrao,
                     spec, instrucoes, buscar=buscar,
                     transporte=transporte, direto=direto,
                     pausas=pausas)
+            elif spec["classe"] == "transformacao":
+                info = executar_transformacao(
+                    spec, instrucoes, raiz=raiz,
+                    transporte=transporte, pausas=pausas)
             else:  # valida_receita já barra; defesa em profundidade
                 raise Parado(f"classe sem executor: {spec['classe']}")
             desfecho = "PRONTO"
@@ -826,7 +1424,7 @@ def rodar(receita_path, raiz=RAIZ, buscar=buscar_padrao,
             desfecho, motivo = "PARADO", \
                 f"erro interno: {type(e).__name__}: {e}"
     fim = agora()
-    if desfecho == "PRONTO":
+    if desfecho == "PRONTO" and spec["classe"] == "fila-semente":
         entrega = {
             "gerado_em": hoje(), "fatia": "banhos",
             "semente": True, "lida": False,
@@ -844,16 +1442,30 @@ def rodar(receita_path, raiz=RAIZ, buscar=buscar_padrao,
         destino.write_text(
             json.dumps(entrega, ensure_ascii=False, indent=1),
             encoding="utf-8")
-    (rel_dir / rel_nome).write_text(
-        relatorio_md(spec, desfecho, motivo, info, inicio, fim),
-        encoding="utf-8")
-    estado.setdefault("receitas", {})[spec["id"]] = {
+    # Na classe transformacao, o próprio executor já publicou
+    # programa + saídas na raiz (no verde); aqui só relatório
+    # e estado.
+    if spec.get("classe") == "transformacao":
+        rel_texto = relatorio_transformacao_md(
+            spec, desfecho, motivo, info, inicio, fim)
+    else:
+        rel_texto = relatorio_md(spec, desfecho, motivo, info,
+                                 inicio, fim)
+    (rel_dir / rel_nome).write_text(rel_texto, encoding="utf-8")
+    registro = {
         "estado": "pronto" if desfecho == "PRONTO" else "parado",
         "atualizado_em": fim,
         "relatorio": f"construtor/relatorios/{rel_nome}",
-        "saida": spec["saida"] if desfecho == "PRONTO" else None,
+        "saida": None,
         "motivo": motivo,
     }
+    if desfecho == "PRONTO":
+        if spec["classe"] == "transformacao":
+            registro["saida"] = info["programa"]
+            registro["saidas"] = spec["saidas"]
+        else:
+            registro["saida"] = spec["saida"]
+    estado.setdefault("receitas", {})[spec["id"]] = registro
     _gravar_estado(raiz, estado)
     print(f"{spec['id']}: {desfecho}" + (f" — {motivo}" if motivo else ""))
     return desfecho
@@ -884,11 +1496,23 @@ def pendentes(raiz=RAIZ):
 
 
 def listar_entregas(raiz=RAIZ):
+    """Caminhos das entregas das receitas prontas (o workflow
+    grava um por um): a 'saida' da receita e, na classe
+    transformacao, também os arquivos das 'saidas' (globs
+    expandidos contra a raiz)."""
     estado = _ler_estado(raiz)
+    vistos = set()
     for r in estado.get("receitas", {}).values():
-        if r.get("estado") == "pronto" and r.get("saida"):
-            if (raiz / r["saida"]).exists():
-                print(r["saida"])
+        if r.get("estado") != "pronto":
+            continue
+        if r.get("saida") and (raiz / r["saida"]).exists() \
+                and r["saida"] not in vistos:
+            vistos.add(r["saida"])
+            print(r["saida"])
+        for rel in _expandir_globs(raiz, r.get("saidas") or []):
+            if rel not in vistos:
+                vistos.add(rel)
+                print(rel)
 
 
 def main(argv=None):
@@ -898,9 +1522,15 @@ def main(argv=None):
     ap.add_argument("--receita", help="roda uma receita (caminho)")
     ap.add_argument("--listar-entregas", action="store_true",
                     help="imprime as saídas das receitas prontas")
+    ap.add_argument("--reexecutar",
+                    help="reexecuta SEM olho o programa guardado "
+                         "de uma receita de transformação (id)")
     args = ap.parse_args(argv)
     if args.listar_entregas:
         listar_entregas()
+        return 0
+    if args.reexecutar:
+        reexecutar(args.reexecutar)
         return 0
     if args.receita:
         rodar(Path(args.receita))
