@@ -4,37 +4,37 @@ Rodada de **2026-12-07** (corte de produção: 2026-12-07). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **600**
-- Amostra revisada: **24** (alto risco: 2 · teto da rodada: 24)
-- Leituras de fonte: 24 · chamadas de olho: 0 (teto 0)
-- **Concordância: 100.0%** (16 concordam · 0 viraram dúvida · 8 sem conferência)
+- Candidatos na produção desde o corte: **622**
+- Amostra revisada: **24** (alto risco: 1 · teto da rodada: 24)
+- Leituras de fonte: 23 · chamadas de olho: 0 (teto 0)
+- **Concordância: 100.0%** (12 concordam · 0 viraram dúvida · 12 sem conferência)
 
 ## A amostra, item a item
 
 - · sem conferência — correção impacto — 知床羅臼町観光協会 (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — correção impacto — むつ市役所 (citação verbatim na fonte relida; veredito consistente com a evidência)
 - · sem conferência — ficha — nao_identificado (Está fechada ou em reforma?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 - · sem conferência — ficha — 道の駅「十津川郷」 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 占冠 しむかっぷ  ・村づくり観光協会 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — dataset — おんねゆ温泉 — especialidade: Artesanato em madeira (móveis, artigos folclóricos) — um dos maiores sortimentos de Hokkaido (citação verbatim na fonte relida)
-- · sem conferência — dataset — 道の駅霊山たけやま — cachorro no local: a fonte oficial não diz (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — 新郷村ふるさと活性公社 | まるまる新郷 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 - · sem conferência — ficha — 道の駅霊山たけやま (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅 ようか但馬蔵 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 車中泊まとめWiki (Cachorro pode entrar e tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — dataset — 流氷街道網走 — especialidade: 網走バーガー (com nagaimo, wasabi e salmão masu de Abashiri) e 網走ザンギ丼 (citação verbatim na fonte relida)
-- ✓ concorda — ficha — あさご (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 雪のふるさと　やすづか (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — dataset — 阿寒丹頂の里 — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
 - · sem conferência — ficha — 道の駅けはや座 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 新郷グリーンパーク (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 七戸町 (Estação está fechada?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — dataset — 道の駅みょうぎ — dormir no carro (pernoite): a fonte oficial não diz (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 宇陀路 大宇陀 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — dataset — パパスランドさっつる — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 北はりま田園空間博物館 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 山陰海岸ジオパーク浜坂の郷 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅 淡河 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- · sem conferência — dataset — あしょろ銀河ホール２１ — especialidade: Produtos de ラワンぶき (o ruibarbo gigante de Ashoro), queijos e ラワンぶきソフト (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 宇陀路 室生 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — しほろ温泉 — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 車中泊まとめWiki (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅 ３つの発祥の町 多可町 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 道の駅みさわ「斗南藩記念観光村」 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — ふるびらたらこミュージアム — especialidade: たらこ定食, com uma peça inteira de tarako de Furubira sobre o arroz, e a linha de produtos de tarako do museu (citação verbatim na fonte relida)
+- · sem conferência — ficha — 南三陸観光ポータルサイト (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 神戸フルーツフラワーパーク (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅しんごう (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅やぶCOINOBA VILLAGE (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 美ヶ原温泉旅館組合・白糸の湯 (Pode crianças?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — Camp in Japan (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — おといねっぷ — especialidade: Soba, o produto regional vendido na loja junto aos itens do Seicomart (citação verbatim na fonte relida)
+- · sem conferência — ficha — 道の駅東松島 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅「十津川郷」 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — dataset — らんこし・ふるさとの丘 — cenário: montanha (citação verbatim na fonte relida)
 
 ## Dúvidas abertas (6)
 
@@ -85,6 +85,7 @@ Rodada de **2026-12-07** (corte de produção: 2026-12-07). O revisor é o segun
 | 2026-12-05 | 24 | 10 | 1 | 13 | 90.9% |
 | 2026-12-07 | 24 | 11 | 2 | 11 | 84.6% |
 | 2026-12-07 | 24 | 16 | 0 | 8 | 100.0% |
+| 2026-12-07 | 24 | 12 | 0 | 12 | 100.0% |
 
 ## Limites declarados
 
