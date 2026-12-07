@@ -59,9 +59,15 @@ VEREDITO: <PODE, NAO_PODE ou NAO_DIZ>
 VALOR: <o valor pedido, ou - >
 
 Regras do formato:
-- Pergunta de regra (pode/não pode algo): VEREDITO com PODE ou NAO_PODE, e VALOR: -
+- Pergunta de regra (pode/não pode algo): o VEREDITO é o veredito DA REGRA — PODE = permitido, NAO_PODE = proibido — e VALOR: -. Atenção: numa pergunta de regra, PODE/NAO_PODE NÃO quer dizer "consigo responder"; quer dizer o que a regra permite ou proíbe. Se o contexto diz que é proibido, o VEREDITO é NAO_PODE e o VALOR é - (nunca repita o veredito no VALOR).
 - Pergunta de fato: VEREDITO: PODE e VALOR com o fato curto (poucas palavras). O contexto não diz? VEREDITO: NAO_DIZ e VALOR: -
 - NAO_DIZ significa: o contexto não diz. Use sem medo — inventar é o pior erro.
+
+Exemplo resolvido de pergunta de regra:
+- Pergunta: "Segundo a fonte oficial, pode dormir no carro nesta estação?" — e o contexto diz que dormir no carro é proibido.
+- Resposta certa:
+VEREDITO: NAO_PODE
+VALOR: -
 
 Contexto:
 {contexto}
