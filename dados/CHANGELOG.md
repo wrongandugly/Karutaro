@@ -1,18 +1,18 @@
 # Changelog — dataset Againdex (braço de dados)
 
-## v1.0 — 2026-12-05
+## v1.0 — 2026-12-07
 
-- 5307 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
-- Com citação verbatim: 2476 (46.7%).
-- politica_local: 187 fatos.
-- fato_estacao: 1611 fatos.
+- 6374 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
+- Com citação verbatim: 2769 (43.4%).
+- politica_local: 208 fatos.
+- fato_estacao: 1883 fatos.
 - preco_datado: 441 fatos.
-- nao_diz: 2804 fatos.
+- nao_diz: 3578 fatos.
 - procedimento: 264 fatos.
-- NÃO DIZ (a fonte oficial não diz): 2804 — categoria deliberada, mede a honestidade do banco e vira a categoria-armadilha do benchmark.
+- NÃO DIZ (a fonte oficial não diz): 3578 — categoria deliberada, mede a honestidade do banco e vira a categoria-armadilha do benchmark.
 - Excluídos por falta de citação verbatim no banco: 0 (contados, nunca maquiados).
-- Quarentena de nomes-lixo (erro de página/domínio/token no lugar do nome do lugar): 144 linhas excluídas, nomes listados em metricas.json — guarda `nome_lixo` (dados/nomes.py), lição de 2026-12-02.
-- Lugar aposentado por decisão registrada: ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — 16 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
+- Quarentena de nomes-lixo (erro de página/domínio/token no lugar do nome do lugar): 124 linhas excluídas, nomes listados em metricas.json — guarda `nome_lixo` (dados/nomes.py), lição de 2026-12-02.
+- Lugar aposentado por decisão registrada: ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — 12 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: ハリー・ポッターショップキングズクロス — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: Warner Bros. Studio Tour Tokyo — 8 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: Warner Bros. Entertainment Inc. — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
