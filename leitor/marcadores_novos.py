@@ -4,7 +4,11 @@ marcadores (2026-12-03): o programa くるま旅 (JRVA) e o
 marcador literal ペット同伴可.
 
 Este módulo NÃO é produção: é o instrumento de medição do
-piloto (leitor/piloto_marcadores.py). Ele classifica
+piloto (leitor/piloto_marcadores.py). Única exceção, desde
+2026-12-07: a K1-v3 foi PROMOVIDA — a regra oficial mora em
+leitor/marcadores.py e o `casar_lista_v3` daqui delega pra
+ela (a implementação medida fica guardada em
+`_casar_lista_v3_medida`, de referência). Ele classifica
 OCORRÊNCIAS dos dois marcadores em textos de páginas, com
 guardas de contexto — a lição do arrumador e do piloto
 anterior é que MENÇÃO NÃO É PROVA:
@@ -350,7 +354,23 @@ def casar_lista_v3(nome_estacao, muni, texto_lista):
     LUGAR — はしかみ, おだいとう, しもつま, おながわ —
     eram instalações de terceiros na mesma cidade, e as de
     loja de conveniência idem). Município confirma; mais
-    de uma confirmada é ambíguo, nunca aceito."""
+    de uma confirmada é ambíguo, nunca aceito.
+
+    PROMOVIDA em 2026-12-07: a regra oficial mora em
+    leitor/marcadores.py (casar_lista_kurumatabi_v3 +
+    fato_kurumatabi). Esta função DELEGA pra lá — o piloto
+    mede a mesma regra que a produção usa, sem segunda
+    cópia pra derivar."""
+    from . import marcadores
+    return marcadores.casar_lista_kurumatabi_v3(
+        nome_estacao, muni, texto_lista)
+
+
+def _casar_lista_v3_medida(nome_estacao, muni, texto_lista):
+    """A implementação como foi MEDIDA no piloto (2026-12-03),
+    guardada de referência histórica. Não é mais executada:
+    quem roda é a cópia promovida em leitor/marcadores.py,
+    via a delegação acima."""
     alvo = _norm_nome(nome_estacao)
     if not alvo:
         return {"estado": "fora"}
