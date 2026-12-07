@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 126,
  "want_what": "道の駅 横綱の里ふくしま (北海道松前郡福島町)",
- "swept_at": "2026-12-06T20:53:19+09:00",
+ "swept_at": "2026-12-08T07:26:22+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 2,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -45,6 +45,8 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: sem fim — todas fora do turno",
+ "quota_abort": true,
  "armadilha": [
   {
    "lugar": "横綱の里ふくしま",
@@ -54,22 +56,46 @@
    "veredito_novo": "nao_diz",
    "citacao": "",
    "tipo": "fragmento",
-   "acao": "rebaixado"
-  }
- ],
- "places_quarentena": [
-  {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "http://www.town.fukushima.hokkaido.jp/"
-  },
-  {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "https://www.michi-no-eki.jp/"
+   "acao": "rebaixado_sem_olho"
   }
  ],
  "places": [
+  {
+   "layer": "fora_do_assunto",
+   "name": "Fukushima Town",
+   "url": "http://www.town.fukushima.hokkaido.jp/",
+   "domain": "www.town.fukushima.hokkaido.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Tem regra sobre pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-08T07:26:22+09:00",
+   "read_pages": [
+    "http://www.town.fukushima.hokkaido.jp/"
+   ]
+  },
   {
    "layer": "oficial",
    "name": "横綱の里ふくしま",
@@ -81,7 +107,7 @@
      "label": "Tem banho ou onsen e quanto custa?",
      "verdict": "nao_diz",
      "quote": "",
-     "armadilha": "rebaixado"
+     "armadilha": "rebaixado_sem_olho"
     },
     {
      "criterion": "shachuhaku",
@@ -102,7 +128,7 @@
      "quote": "開館時間 9：00～17：00"
     }
    ],
-   "read_at": "2026-12-06T20:53:19+09:00",
+   "read_at": "2026-12-08T07:26:22+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/973/",
     "https://hokkaido-michinoeki.jp/stamprally2026",
@@ -110,134 +136,15 @@
     "https://hokkaido-michinoeki.jp/michiekiinfo/fukushimainfo/53409/"
    ],
    "endereco": "等一覧"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅　『横綱の里ふくしま』",
-   "url": "https://be-happy-fukushima.com/attractions/michinoeki/",
-   "domain": "be-happy-fukushima.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Tem regra sobre pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間                   \n                   \n                                            9:00～17:00"
-    }
-   ],
-   "read_at": "2026-12-06T20:53:19+09:00",
-   "read_pages": [
-    "https://be-happy-fukushima.com/attractions/michinoeki/",
-    "https://be-happy-fukushima.com/access"
-   ],
-   "endereco": "北海道松前郡福島町字福島143番地1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 横綱の里ふくしま",
-   "url": "https://www.hakobura.jp/spots/718",
-   "domain": "www.hakobura.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "国道228号線沿い、北海道福島町の中心部にある道の駅。"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Tem regra sobre pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "利用時間 9:00～17:00"
-    }
-   ],
-   "read_at": "2026-12-06T20:53:19+09:00",
-   "read_pages": [
-    "https://www.hakobura.jp/spots/718",
-    "https://www.hakobura.jp/tickets",
-    "https://www.hakobura.jp/access",
-    "https://www.hakobura.jp/access-get-around"
-   ],
-   "endereco": "北海道松前郡福島町福島143-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅　横綱の里ふくしま（福島町特産品センター）",
-   "url": "https://www.gutabi.jp/spot/detail/99",
-   "domain": "www.gutabi.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "「横綱 千代の山・千代の富士記念館」を併設し、国道228号線沿いにある道の駅「横綱の里ふくしま」。"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Tem regra sobre pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "9:00～17:00、3月17日～11月30日（無休）、11月16日～3月16日（冬期休館）"
-    }
-   ],
-   "read_at": "2026-12-06T20:53:19+09:00",
-   "read_pages": [
-    "https://www.gutabi.jp/spot/detail/99"
-   ],
-   "endereco": "松前郡福島町福島143-1"
   }
  ],
- "answered": 4,
+ "answered": 1,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【横綱の里ふくしま】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-  "【道の駅　『横綱の里ふくしま』】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-  "【道の駅 横綱の里ふくしま】 Tem banho ou onsen e quanto custa: NÃO PODE · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【横綱の里ふくしま】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
- },
- "eye_calls": 9,
+ "eye_errors": {},
+ "eye_calls": 5,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
