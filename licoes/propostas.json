@@ -13664,5 +13664,166 @@
    "criterio": "car_sleep",
    "url": "https://www.kohalab.com/ogo-gf-bokujo/about/"
   }
+ },
+ {
+  "id": "L-39bf66",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A página recomenda \"混雑する週末・祝日・学校の長期休暇中は特に早めの入場予約をおすすめします。\"",
+  "did": "Interpretou a recomendação genérica como um horário específico de melhor entrada",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Só responda \"best_time\" se a fonte indicar um horário ou período concreto; recomendações gerais devem gerar \"nao_diz\"",
+  "evidence": {
+   "quote": "混雑する週末・祝日・学校の長期休暇中は特に早めの入場予約をおすすめします。",
+   "url": "https://www.funliday.com/posts/harry-potter-studio-tour-report-for-japanese/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "39bf668ddaac",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 114",
+   "criterio": "best_time",
+   "url": "https://www.funliday.com/posts/harry-potter-studio-tour-report-for-japanese/"
+  }
+ },
+ {
+  "id": "L-cf51e6",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A página não contém nenhuma citação sobre onsen",
+  "did": "Assumiu que a ausência de informação significava \"nao\"",
+  "result": "Veredito mudou de \"nao\" para \"nao_diz\"",
+  "lesson": "Quando a fonte não menciona o critério, responda \"nao_diz\" em vez de inferir ausência",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅　上州おにし\", \"criterio\": \"onsen\", \"pergunta\": \"この駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://michinoeki.around-japan.jp/10-Gunma/gunma-05.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "cf51e672091f",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 105",
+   "criterio": "onsen",
+   "url": "https://michinoeki.around-japan.jp/10-Gunma/gunma-05.html"
+  }
+ },
+ {
+  "id": "L-62faf4",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A citação \"足湯も揃う\" foi interpretada como existência de onsen",
+  "did": "Equiparou foot bath (足湿) a onsen completo",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Distinga foot bath de onsen; só conte onsen se houver banho completo de água termal",
+  "evidence": {
+   "quote": "足湯も揃う",
+   "url": "https://michikeru.com/minakamimizukikokan/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "62faf4045d5d",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 107",
+   "criterio": "onsen",
+   "url": "https://michikeru.com/minakamimizukikokan/"
+  }
+ },
+ {
+  "id": "L-56bb97",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A página menciona apenas \"温泉施設\" sem indicar que está dentro do local perguntado",
+  "did": "Assumiu que a menção genérica de \"instalação de onsen\" confirmava a presença no local",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Verifique se a referência ao onsen está explicitamente vinculada ao local da pergunta; caso contrário, responda \"nao_diz\"",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://hosp.jp/michi-no-eki/s/358.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "56bb97b8b860",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 108",
+   "criterio": "onsen",
+   "url": "https://hosp.jp/michi-no-eki/s/358.html"
+  }
+ },
+ {
+  "id": "L-87ef5e",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A citação \"日帰り温泉「望郷の湯」\" foi tratada como onsen no local",
+  "did": "Considerou um onsen próximo como se fosse parte da estação",
+  "result": "Veredito mudou de \"sim\" para \"nao_diz\"",
+  "lesson": "Confirme que o onsen está dentro da estação ou instalação consultada, não apenas nas proximidades",
+  "evidence": {
+   "quote": "日帰り温泉「望郷の湯」",
+   "url": "https://michikeru.com/shirasawa/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "87ef5e2e6a03",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 108",
+   "criterio": "onsen",
+   "url": "https://michikeru.com/shirasawa/"
+  }
+ },
+ {
+  "id": "L-3e6999",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A página indica \"無料でご利用いただける足湯\"",
+  "did": "Interpretou foot bath como onsen e mudou o veredito de \"nao\" para \"sim\"",
+  "result": "Veredito corrigido para \"sim\"",
+  "lesson": "Defina claramente se foot bath conta como onsen; se o critério exigir banho completo, responda \"nao_diz\" quando houver apenas foot bath",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://syachuhaku-blog.fxtec.info/post-12732/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "3e6999faf2a0",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://syachuhaku-blog.fxtec.info/post-12732/"
+  }
+ },
+ {
+  "id": "L-235b65",
+  "created_run": "47792796425",
+  "created_at": "2026-12-07T19:20:43+09:00",
+  "situation": "A página não traz nenhuma informação sobre onsen",
+  "did": "Manteve o veredito \"nao\" apesar da falta de dados",
+  "result": "Veredito mudou de \"nao\" para \"nao_diz\"",
+  "lesson": "Na ausência de menção ao critério, use \"nao_diz\" em vez de assumir ausência",
+  "evidence": {
+   "quote": "{\"lugar\": \"草津運動茶屋公園\", \"criterio\": \"onsen\", \"pergunta\": \"駅内または隣接施設に温泉や入浴施設はありますか？料金はどのくらいですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "235b653222b0",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://michikeru.com/kusatsundochayakoen/"
+  }
  }
 ]
