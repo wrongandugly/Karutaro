@@ -24,6 +24,11 @@ o que já virou molde.
   workflow): parse/validação da receita, portão de termos,
   tetos, comportamento de parada, validação de candidato e o
   caminho verde — tudo com buscar/olho falsificados, sem rede.
+- `transformacoes/<id>.py` — os programas que o olho escreveu
+  pras receitas da classe `transformacao` e que passaram no
+  gabarito. São a obra durável: reexecutar a mesma
+  transformação depois roda o programa guardado, **sem olho**
+  (`python3 -m construtor.executor --reexecutar <id>`).
 - `estado.json` — o caderno do construtor: por receita, o
   último desfecho (`pronto`/`parado`), quando, o relatório e a
   saída. Receita `pronto` não roda de novo; `parado` continua
@@ -45,15 +50,20 @@ empurrada; nenhuma corrida por relógio.
 | Campo | O que é |
 |---|---|
 | `id` | slug da obra (= nome do arquivo, sem `.md`) |
-| `classe` | a classe de obra (hoje só `fila-semente`) |
+| `classe` | a classe de obra: `fila-semente` ou `transformacao` |
 | `estado` | `pendente` = aguardando o construtor |
 | `titulo`, `objetivo` | o que a obra é e pra quê |
-| `fontes` | entradas nomeadas: `nome` (quem publica a lista), `prefeitura`, `entradas` (URLs das páginas de lista), `padrao_detalhe` (regex do URL de detalhe de cada casa) |
-| `saida` | caminho da entrega dentro do repo |
-| `limites` | tetos DUROS por corrida: `max_chamadas_olho`, `max_paginas`, `max_candidatos`, `tempo_max_seg` — estourar qualquer um para a obra sem publicar |
+| `fontes` | (fila-semente) entradas nomeadas: `nome` (quem publica a lista), `prefeitura`, `entradas` (URLs das páginas de lista), `padrao_detalhe` (regex do URL de detalhe de cada casa) |
+| `saida` | (fila-semente) caminho da entrega dentro do repo |
+| `limites` | tetos DUROS por corrida — fila-semente: `max_chamadas_olho`, `max_paginas`, `max_candidatos`, `tempo_max_seg`; transformacao: `max_chamadas_olho`, `max_tentativas`, `tempo_max_seg` — estourar qualquer um para a obra sem publicar |
 | `minimo_confirmados` | (fila-semente) mínimo de candidatos confirmados pra semente valer publicação |
 | `minimo_por_fonte` | (fila-semente, opcional) mínimo de confirmados de CADA fonte aprovada — metade da receita não se declara pronta |
-| `pronto_quando` | o que constitui "pronto" (a parte mecânica — portões, tetos, mínimo — o executor confere) |
+| `entradas` | (transformacao) arquivos/globs do repo que o programa pode LER |
+| `transformacao` | (transformacao) objeto com `descricao` (o que o programa faz) e `regras` (lista de regras exatas — é daqui que sai a fidelidade da transformação) |
+| `saidas` | (transformacao) os ÚNICOS arquivos/globs que o programa pode gravar — tocar fora deles reprova a obra |
+| `suites` | (transformacao) comandos de teste que rodam na cópia depois do programa (todos precisam passar) |
+| `gabarito` | (transformacao) a verificação objetiva: `identicos` (globs que precisam sair byte a byte iguais ao estado anterior) e/ou `contagens` (por glob de JSONs: quantos itens têm o campo, soma dos tamanhos, distribuição por rótulo) |
+| `pronto_quando` | o que constitui "pronto" (a parte mecânica — portões, tetos, gabarito — o executor confere) |
 
 O texto livre depois do bloco JSON são instruções pro olho,
 **dentro** das regras da classe: instrução nenhuma afrouxa
@@ -88,6 +98,49 @@ fatia, depois). Passos:
    `id`, `nome`, `municipio`, `prefeitura`, `url_oficial`,
    `fonte_lista{nome,url}`), marcada `semente: true`,
    `lida: false`, `gerado_por: construtor`.
+
+## A classe `transformacao` (a segunda classe, 2026-12-07)
+
+Transformação determinística de arquivos do repo: a receita
+diz **o quê** (descrição + regras exatas), e quem escreve o
+programa é o olho. O mecanismo:
+
+1. **O olho escreve o programa**: recebe a spec, uma amostra
+   estrutural determinística das entradas (chaves e um item
+   de exemplo de cada arquivo — é assim que ele conhece os
+   campos sem ninguém colar arquivo na mão) e as regras da
+   receita, e devolve UM programa Python completo, só
+   biblioteca padrão.
+2. **O executor testa numa cópia**: roda o programa numa
+   cópia descartável do repo e confere, nesta ordem — o
+   programa saiu limpo; **não tocou em nada fora das
+   `saidas` declaradas** (a cerca é mecânica: compara a
+   árvore inteira, arquivo a arquivo, antes e depois); as
+   `suites` da receita passam; o **gabarito** confere
+   (arquivos `identicos` byte a byte + contagens objetivas).
+3. **Conserto dentro do teto**: reprovou, o erro volta pro
+   olho com o programa anterior e ele reescreve — até
+   `max_tentativas`. Cada tentativa e cada erro ficam no
+   relatório. Esgotou = **parado, sem publicar nada**.
+4. **Verde publica**: o programa vai pra
+   `transformacoes/<id>.py` e as saídas alteradas pra raiz.
+   Reproduzir o estado já publicado é verde legítimo: saída
+   nenhuma regravada, e o relatório diz isso.
+
+**Reexecução sem olho**: o programa guardado é a
+transformação. `python3 -m construtor.executor --reexecutar
+<id>` roda o programa pelo MESMO caminho de verificação
+(cópia, suítes, gabarito) e publica as saídas no verde — sem
+chamar olho nenhum. É o caminho pra refazer a transformação
+quando as entradas mudarem (ex.: chegaram evidências novas
+de foto): a receita não muda, o programa não muda, só o dado.
+
+O que uma receita de transformação pede do Jarbas: a
+**descrição exata** (os campos, a normalização, a
+serialização — a fidelidade mora nas `regras`), as `saidas`
+certas (a cerca) e um **gabarito que um computador confere**
+(contagens e/ou arquivos idênticos). Sem gabarito objetivo, a
+receita nem valida.
 
 ## Olhos (os mesmos da frota, nenhuma chave nova)
 
