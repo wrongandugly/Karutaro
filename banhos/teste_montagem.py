@@ -6,8 +6,10 @@ Exercita o montador (banhos/montagem.py) com fichas e fila
 sintéticas: o contador honesto do .pulse, o veredito de cada
 campo (PODE / PODE_COM_CONDICAO / NÃO PODE / NÃO DIZ), preço
 com alternativo, fonte+data+citação na evidência, casa da
-fila sem veredito, escape de HTML e a pureza da função
-(montar duas vezes = a mesma página).
+fila sem veredito, escape de HTML, a pureza da função
+(montar duas vezes = a mesma página) e a CAMADA ROTULADA
+(rótulo [OFICIAL] × [SEGUNDO A FONTE] por fato, com a fonte
+secundária nomeada — nunca disfarçada de oficial).
 
 Rodar: python3 -m banhos.teste_montagem
 """
@@ -111,9 +113,56 @@ def teste_nao_diz():
            "Trecho:" not in pagina)
 
 
+def _fato_sec(valor, veredito, trecho="trecho da fonte pública"):
+    return {"valor": valor, "veredito": veredito,
+            "fonte": "Lista Pública de Teste",
+            "url": "https://lista.jp/casa", "trecho": trecho,
+            "casamento": "x", "data": "2026-12-07",
+            "fonte_unica": True, "camada": "SEGUNDO_A_FONTE"}
+
+
+def teste_camada_rotulada():
+    ficha = dict(FICHA)
+    ficha["ficha"] = dict(FICHA["ficha"])
+    ficha["ficha"]["tatuagem"] = _fato_sec(
+        "adesivo", "PODE_COM_CONDICAO",
+        "タトゥーはカバーシールで隠せば入浴できます")
+    ficha["fontes_secundarias"] = [
+        {"nome": "Lista Pública de Teste",
+         "url": "https://lista.jp/casa"}]
+    pagina = montagem.montar(FILA[:1], {"casa-teste": ficha})
+    _check("fato secundário carrega o rótulo [SEGUNDO A FONTE]",
+           "[SEGUNDO A FONTE]" in pagina)
+    _check("fato oficial carrega o rótulo [OFICIAL]",
+           "[OFICIAL]" in pagina)
+    _check("evidência secundária nomeia a fonte e linka como "
+           "'página da fonte'",
+           "Lista Pública de Teste" in pagina
+           and "página da fonte" in pagina)
+    _check("resposta da tatuagem nomeia a fonte pública",
+           "segundo a fonte pública Lista Pública de Teste"
+           in pagina)
+    _check("caixa do Karutaro explica a camada rotulada",
+           "Camada rotulada" in pagina
+           and "a página oficial da casa não os declara" in pagina)
+    ficha2 = dict(FICHA)
+    ficha2["ficha"] = {c: _nao_diz() for c in montagem.CAMPOS}
+    ficha2["fontes_secundarias"] = [
+        {"nome": "Lista Pública de Teste",
+         "url": "https://lista.jp/casa"}]
+    pagina2 = montagem.montar(FILA[:1], {"casa-teste": ficha2})
+    _check("NÃO DIZ com secundária consultada diz que nenhuma "
+           "camada resolve",
+           "nem a página oficial nem a fonte pública nomeada"
+           in pagina2)
+    _check("NÃO DIZ continua sem evidência nem com camada",
+           "Trecho:" not in pagina2)
+
+
 def main():
     teste_pagina()
     teste_nao_diz()
+    teste_camada_rotulada()
     if _FALHAS:
         print(f"\n{len(_FALHAS)} FALHA(S): {_FALHAS}")
         return 1
