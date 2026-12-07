@@ -18,17 +18,18 @@ honesto (lidas de quantas na fila), .qa com perguntas em
 negrito, caixa .comment "KARUTARO, O CAÇADOR" e .seal de
 fonte no fim de cada ficha.
 
+CAMADA ROTULADA (decisão do Fabricio, 2026-12-07): cada fato
+mostra a camada de onde veio — OFICIAL (página oficial da
+casa) ou SEGUNDO A FONTE (fonte pública nomeada, com nome e
+data). A camada secundária nunca se disfarça de oficial: o
+rótulo vai na linha de fonte de cada fato e o texto da
+resposta nomeia quem declarou. Ficha antiga sem o campo
+`camada` é OFICIAL por construção (a v1 só lia a oficial).
+
 IDEMPOTENTE: a saída é função pura das entradas (as datas vêm
 das fichas, nunca do relógio) — se nada mudou, nada é gravado.
 
 Uso: python3 -m banhos.montagem [--dry-run]
-
-A seção "Cafés com chuveiro" (categoria própria da fatia,
-banhos/secao_cafes.py) entra na mesma página quando há fila
-de cafés (banhos/fila-cafes.json): montar() recebe o par
-(lugares, fichas) da categoria e anexa a seção renderizada
-por banhos/secao_cafes.py — as fichas de café (tipo
-cafe_chuveiro) NUNCA entram no fluxo dos onsen.
 """
 import html
 import json
@@ -50,10 +51,10 @@ CAMPOS = ("day_use", "horario_day_use", "preco_adulto",
           "tatuagem", "banho_privativo")
 
 BANDA_TATUAGEM = {
-    "livre": "a página oficial libera, sem condição publicada",
-    "adesivo": "só coberta com adesivo/seal, segundo a página oficial",
-    "so_no_privativo": "só no banho privativo, segundo a página oficial",
-    "proibido": "a página oficial proíbe",
+    "livre": "tatuagem liberada, sem condição publicada",
+    "adesivo": "só com a tatuagem coberta por adesivo/seal",
+    "so_no_privativo": "só no banho privativo",
+    "proibido": "tatuagem proibida",
 }
 
 
@@ -90,55 +91,40 @@ def carregar():
             print(f"montagem banhos: ficha ignorada ({arq.name})",
                   file=sys.stderr)
             continue
-        if ficha.get("tipo") == "cafe_chuveiro":
-            continue  # categoria própria: seção separada
         fichas[ficha["id"]] = ficha
     return lugares, fichas
 
 
-def carregar_cafes():
-    """(lugares da fila de cafés, fichas de café por id) —
-    ([], {}) quando a categoria ainda não tem fila."""
-    fila = _load(FICHAS_DIR.parent / "fila-cafes.json", {}) or {}
-    lugares = fila.get("lugares") or []
-    fichas = {}
-    for arq in sorted(FICHAS_DIR.glob("*.json")):
-        ficha = _load(arq)
-        if not ficha or ficha.get("tipo") != "cafe_chuveiro" \
-                or not ficha.get("id") or not ficha.get("ficha"):
-            continue
-        fichas[ficha["id"]] = ficha
-    return lugares, fichas
+def _secundaria(fato):
+    return bool(fato) and fato.get("camada") == "SEGUNDO_A_FONTE"
 
 
-def _render_cafes(lugares_c, fichas_c):
-    """Renderiza a seção dos cafés (banhos/secao_cafes.py).
-    Defensivo: módulo ausente/quebrado devolve ('', '') e a
-    página dos onsen sai mesmo assim — a suíte dos cafés
-    (banhos.teste_cafes) é o portão da seção."""
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "secao_cafes", BASE / "secao_cafes.py")
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        return mod.render(lugares_c, fichas_c)
-    except Exception:
-        return "", ""
+def _quem(fato):
+    """Quem declarou o fato, em linguagem da página: a página
+    oficial da casa, ou a fonte pública nomeada (camada
+    SEGUNDO A FONTE — nunca disfarçada de oficial)."""
+    if _secundaria(fato):
+        return f"a fonte pública {fato.get('fonte') or 'nomeada'}"
+    return "a página oficial"
 
 
 def _evidencia(fato):
-    """Linha de fonte de um fato: fonte + link + data + citação
-    verbatim. Fato NAO_DIZ não tem evidência — devolve ''."""
+    """Linha de fonte de um fato, COM O RÓTULO DA CAMADA:
+    [OFICIAL] ou [SEGUNDO A FONTE] + nome da fonte + link +
+    data + citação verbatim. Fato NAO_DIZ não tem evidência
+    — devolve ''."""
     if not fato or fato.get("veredito") in (None, "NAO_DIZ"):
         return ""
-    partes = []
+    sec = _secundaria(fato)
+    rotulo = "SEGUNDO A FONTE" if sec else "OFICIAL"
+    partes = [f"[{rotulo}]"]
     if fato.get("fonte"):
         partes.append(_esc(fato["fonte"]))
     if fato.get("url"):
+        link_txt = "página da fonte" if sec else "página oficial"
         partes.append(
             f'<a href="{_esc(fato["url"])}" target="_blank" '
-            f'rel="noopener">página oficial</a>')
+            f'rel="noopener">{link_txt}</a>')
     if fato.get("data"):
         partes.append("lido em " + _fmt_data(fato["data"]))
     linha = " · ".join(partes)
@@ -152,64 +138,84 @@ def _qa(pergunta, resposta, fato=None):
             f'{_evidencia(fato)}</div>')
 
 
-def _resp_day_use(fato):
+def _resp_day_use(fato, consultou=False):
     v = (fato or {}).get("veredito")
     if v == "PODE":
-        return ("<b>PODE</b> — a página oficial anuncia visita sem "
+        return (f"<b>PODE</b> — {_quem(fato)} anuncia visita sem "
                 "pernoite （日帰り）.")
     if v == "NAO_PODE":
-        return ("<b>NÃO PODE</b> — a página oficial diz que não "
+        return (f"<b>NÃO PODE</b> — {_quem(fato)} diz que não "
                 "recebe visita sem pernoite.")
+    if consultou:
+        return ("<b>NÃO DIZ</b> — nem a página oficial nem a "
+                "fonte pública nomeada resolvem o day-use.")
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
             "resolve o day-use.")
 
 
-def _resp_horario(fato):
+def _resp_horario(fato, consultou=False):
     fato = fato or {}
     if fato.get("veredito") == "PODE" and fato.get("valor"):
-        return (f"<b>{_esc(fato['valor'])}</b> — horário do day-use "
-                "publicado na página oficial.")
+        return (f"<b>{_esc(fato['valor'])}</b> — horário do "
+                f"day-use segundo {_quem(fato)}.")
+    if consultou:
+        return ("<b>NÃO DIZ</b> — nem a página oficial nem a "
+                "fonte pública nomeada publicam o horário do "
+                "day-use de forma conclusiva.")
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
             "publica o horário do day-use de forma conclusiva.")
 
 
-def _resp_preco(fato):
+def _resp_preco(fato, consultou=False):
     fato = fato or {}
     if fato.get("veredito") == "PODE" and fato.get("valor") is not None:
         r = f"<b>¥{int(fato['valor']):,}</b> (adulto)"
         alt = fato.get("preco_alternativo") or []
         if alt:
-            r += (" — a página oficial publica também preço "
+            r += (f" — {_quem(fato)} publica também preço "
                   "noturno/de desconto: "
                   + ", ".join(f"¥{int(x):,}" for x in alt) + ".")
         return r
+    if consultou:
+        return ("<b>NÃO DIZ</b> — o preço do adulto não ficou "
+                "conclusivo em nenhuma das camadas lidas.")
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas o "
             "preço do adulto não ficou conclusivo nela.")
 
 
-def _resp_tatuagem(fato):
+def _resp_tatuagem(fato, consultou=False):
     fato = fato or {}
     v = fato.get("veredito")
     banda = BANDA_TATUAGEM.get(fato.get("valor") or "", "")
     if v == "PODE":
-        return "<b>PODE</b> — " + (banda or "a página oficial libera") + "."
+        return ("<b>PODE</b> — " + (banda or "tatuagem liberada")
+                + f", segundo {_quem(fato)}.")
     if v == "PODE_COM_CONDICAO":
         return ("<b>PODE, COM CONDIÇÃO</b> — "
-                + (banda or "a página oficial impõe uma condição") + ".")
+                + (banda or "há uma condição publicada")
+                + f", segundo {_quem(fato)}.")
     if v == "NAO_PODE":
-        return "<b>NÃO PODE</b> — a página oficial proíbe tatuagem."
+        return f"<b>NÃO PODE</b> — {_quem(fato)} proíbe tatuagem."
+    if consultou:
+        return ("<b>NÃO DIZ</b> — nem a página oficial nem a "
+                "fonte pública nomeada publicam a regra de "
+                "tatuagem.")
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
             "publica a regra de tatuagem.")
 
 
-def _resp_privativo(fato):
+def _resp_privativo(fato, consultou=False):
     fato = fato or {}
     if fato.get("valor") == "TEM":
-        return ("<b>TEM</b> — a página oficial anuncia banho "
+        return (f"<b>TEM</b> — {_quem(fato)} anuncia banho "
                 "privativo （貸切風呂).")
     if fato.get("valor") == "NAO_TEM":
-        return ("<b>NÃO TEM</b> — a página oficial diz que não há "
+        return (f"<b>NÃO TEM</b> — {_quem(fato)} diz que não há "
                 "banho privativo.")
+    if consultou:
+        return ("<b>NÃO DIZ</b> — nem a página oficial nem a "
+                "fonte pública nomeada resolvem o banho "
+                "privativo.")
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas não "
             "resolve o banho privativo.")
 
@@ -242,18 +248,21 @@ def _bloco_casa(ficha, lugar):
         h.append(_qa("Site oficial",
                      "Não consta — a leitura partiu das fontes "
                      "guardadas na ficha."))
+    consultou = bool(ficha.get("fontes_secundarias"))
     h.append(_qa("Recebe visita sem pernoite (day-use)?",
-                 _resp_day_use(f.get("day_use")), f.get("day_use")))
+                 _resp_day_use(f.get("day_use"), consultou),
+                 f.get("day_use")))
     h.append(_qa("Horário do day-use?",
-                 _resp_horario(f.get("horario_day_use")),
+                 _resp_horario(f.get("horario_day_use"), consultou),
                  f.get("horario_day_use")))
     h.append(_qa("Quanto custa (adulto)?",
-                 _resp_preco(f.get("preco_adulto")),
+                 _resp_preco(f.get("preco_adulto"), consultou),
                  f.get("preco_adulto")))
     h.append(_qa("Tatuagem pode?",
-                 _resp_tatuagem(f.get("tatuagem")), f.get("tatuagem")))
+                 _resp_tatuagem(f.get("tatuagem"), consultou),
+                 f.get("tatuagem")))
     h.append(_qa("Tem banho privativo （貸切風呂)?",
-                 _resp_privativo(f.get("banho_privativo")),
+                 _resp_privativo(f.get("banho_privativo"), consultou),
                  f.get("banho_privativo")))
     h.append("</div>")
     lido = _fmt_data(ficha.get("gerado_em"))
@@ -261,6 +270,17 @@ def _bloco_casa(ficha, lugar):
            "horário, preço, tatuagem e banho privativo conferidos "
            "na fonte, com as citações guardadas. O que a página "
            "não diz, continua NÃO DIZ.")
+    secs = [f_.get("nome") for f_ in ficha.get("fontes_secundarias")
+            or []]
+    campos_sec = [c for c in CAMPOS
+                  if _secundaria(f.get(c))]
+    if campos_sec:
+        txt += (" <b>Camada rotulada:</b> os campos marcados "
+                "[SEGUNDO A FONTE] vieram da fonte pública "
+                + ", ".join(_esc(s) for s in secs if s)
+                + " — a página oficial da casa não os declara; "
+                "quando a leitura oficial os alcançar, ela "
+                "confirma ou corrige.")
     if ficha.get("duvidas"):
         txt += (" <b>Há divergência registrada nesta ficha</b> — "
                 "os campos afetados ficam NÃO DIZ até a decisão "
@@ -270,10 +290,8 @@ def _bloco_casa(ficha, lugar):
     return "\n".join(h)
 
 
-def montar(lugares, fichas, cafes=None):
-    """Função pura: (fila, fichas) → HTML da página.
-    cafes=(lugares, fichas) da categoria café com chuveiro
-    anexa a seção própria ao fim dos blocos de onsen."""
+def montar(lugares, fichas):
+    """Função pura: (fila, fichas) → HTML da página."""
     por_id = {c.get("id"): c for c in lugares}
     lidas = [fichas[i] for i in sorted(fichas) if i in por_id]
     orfas = [fichas[i] for i in sorted(fichas) if i not in por_id]
@@ -309,22 +327,15 @@ def montar(lugares, fichas, cafes=None):
                     f'<div class="line">{_esc(c.get("nome"))} '
                     f'<span class="meta">{_esc(c.get("municipio"))}'
                     f'{link}</span></div>')
-    cafes_html, cafes_pulse = "", ""
-    if cafes is not None:
-        cafes_html, cafes_pulse = _render_cafes(cafes[0], cafes[1])
-
     if orfas:
         corpo.append("<h2>Outras leituras</h2>")
         for f in orfas:
             corpo.append(_bloco_casa(f, None))
 
-    if cafes_html:
-        corpo.append(cafes_html)
-
     pulse = (f"hoje · <b>{n_lidas} ficha(s) lida(s)</b> · "
              f"<b>de {len(lugares)} casas na fila</b> · "
              "Nagano + Niigata · camada verificada crescendo "
-             "casa a casa" + cafes_pulse)
+             "casa a casa")
     seal = (
         "Fonte de cada ficha: a página oficial da própria casa, "
         "lida e carimbada pelo Karutaro — cada fato traz fonte, "
@@ -333,7 +344,14 @@ def montar(lugares, fichas, cafes=None):
         "nomeáveis (turismo oficial das províncias e municípios, "
         "associações de onsen), registradas casa a casa em "
         "banhos/fila.json. Onde a página oficial não diz, a "
-        "ficha diz NÃO DIZ — a gente não inventa."
+        "ficha diz NÃO DIZ — a gente não inventa. "
+        "<b>Camadas:</b> fato [OFICIAL] veio da página oficial "
+        "da casa; fato [SEGUNDO A FONTE] veio da fonte pública "
+        "nomeada na evidência (a oficial não declara aquele "
+        "campo) — a leitura oficial, quando chega, confirma ou "
+        "corrige a camada secundária. Fonte que proíbe coleta "
+        "automatizada nos termos fica fora da leitura (registro "
+        "em banhos/fontes_secundarias.json)."
         + (f" Página montada automaticamente pelo Karutaro a "
            f"partir do próprio banco de leituras, em {montado_em}."
            if montado_em else ""))
@@ -361,11 +379,9 @@ def montar(lugares, fichas, cafes=None):
 def main():
     dry = "--dry-run" in sys.argv
     lugares, fichas = carregar()
-    cafes = carregar_cafes()
-    pagina = montar(lugares, fichas, cafes)
+    pagina = montar(lugares, fichas)
     print(f"montagem banhos: {len(fichas)} ficha(s) lida(s), "
-          f"{len(lugares)} casa(s) na fila; cafés com chuveiro: "
-          f"{len(cafes[1])} lida(s) de {len(cafes[0])} loja(s)")
+          f"{len(lugares)} casa(s) na fila")
     if dry:
         print("dry-run: nada gravado")
         return 0
