@@ -30,6 +30,7 @@ teto ou validação.
     "tempo_max_seg": 1500
   },
   "minimo_confirmados": 10,
+  "minimo_por_fonte": 3,
   "pronto_quando": "Descrição do que constitui a obra pronta (o executor confere a parte mecânica: portões, tetos e o mínimo de confirmados)."
 }
 ```
