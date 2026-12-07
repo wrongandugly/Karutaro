@@ -56,6 +56,54 @@ sobre = M._sobrepor(dict(REC_ONDA), novo)
 ok(sobre["name"] == "南ふらの",
    "B33: _sobrepor (classica+releitura) carrega o nome do cadastro")
 
+# ---------- camada de pictogramas (visto em foto, 2026-12-07) --
+import json as _json
+import tempfile as _tempfile
+
+PIC = [{"rotulo": "loja", "foto_url": "https://foto/loja.jpg",
+        "data": "2026-12-02", "fonte": "https://oficial.example/"}]
+with _tempfile.TemporaryDirectory() as _tmp:
+    _base_real = M.BASE
+    try:
+        from pathlib import Path as _P
+        (_P(_tmp) / "visao").mkdir()
+        (_P(_tmp) / "visao" / "pictogramas.json").write_text(
+            _json.dumps({"estacoes": [
+                {"estacao_id": "akita:かづの", "wave": "akita",
+                 "nome": "かづの", "municipio": "鹿角市",
+                 "pictogramas": PIC}]}, ensure_ascii=False),
+            encoding="utf-8")
+        M.BASE = _P(_tmp)
+        _entry = {"pref": "秋田県", "nome": "かづの",
+                  "cad_nome": "かづの", "municipio": "鹿角市"}
+        _idx, _ = M.indice_registro([_entry])
+        _recs = {0: {"name": "かづの",
+                     "pet": {"verdict": "nao_diz", "quote": ""}}}
+        _n = M._sobrepor_pictogramas(_recs, [_entry], _idx)
+        ok(_n == 1 and _recs[0].get("pictogramas_foto") == PIC,
+           "pictogramas: o índice da visão é sobreposto à ficha "
+           "casada (província+município+nome)")
+        ok(_recs[0]["pet"]["verdict"] == "nao_diz",
+           "pictogramas: a camada NÃO toca em veredito nenhum")
+    finally:
+        M.BASE = _base_real
+
+# ---------- a página renderiza a fileira de pictogramas --------
+_entry_pg = {"pref": "秋田県", "nome": "かづの", "municipio": "鹿角市",
+             "ano": 2000, "mes": 5, "leitura": "かづの", "leva": 2,
+             "site": "", "maps": ""}
+_rec_pg = {"name": "かづの", "pictogramas_foto": PIC,
+           "pet": {"verdict": "nao_diz", "quote": ""}}
+_pagina = M._pagina([_entry_pg], {0: _rec_pg},
+                    {0: {"lido_em": "2026-12-02"}}, {})
+ok('"pic": [{"rotulo": "loja"' in _pagina
+   and "https://foto/loja.jpg" in _pagina,
+   "pictogramas: a ficha da página carrega a camada com a foto")
+ok("VISTO EM FOTO — NÃO É VEREDITO" in _pagina
+   and "picRow" in _pagina and "picbox" in _pagina,
+   "pictogramas: a página traz a fileira rotulada (visto em "
+   "foto, não é veredito)")
+
 print()
 if FALHAS:
     print(f"FALHOU: {len(FALHAS)} teste(s): {FALHAS}")
