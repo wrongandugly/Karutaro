@@ -179,3 +179,18 @@ município + exatamente uma confirmada, produzindo o fato
 duas citações (a entrada da lista + a definição do
 programa, com a ressalva de休業 visível). K2 e P ficam
 fora. Nenhum fato foi alterado por este piloto.
+
+## Promoção — executada em 2026-12-07 (decisão do Fabricio)
+
+A recomendação acima foi executada: **somente a K1-v3**
+foi promovida. A regra oficial mora agora em
+`leitor/marcadores.py` (`casar_lista_kurumatabi_v3` +
+`fato_kurumatabi`, com a cadeia de duas citações e a
+ressalva), coberta pela suíte de produção
+(`leitor/teste_leitor.py`); o `casar_lista_v3` deste
+instrumento **delega** pra ela — o piloto mede a mesma
+regra que a produção usa, e a implementação como foi
+medida fica guardada em `_casar_lista_v3_medida`, de
+referência histórica. K2 e P seguem fora. Nenhum fato de
+ficha foi alterado pela promoção: quem busca a lista ao
+vivo e aplica o fato nas fichas é o passo seguinte.
