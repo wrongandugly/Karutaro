@@ -5,7 +5,11 @@ A busca é substituída por páginas falsas (monkeypatch em
 leitor.busca.buscar) e cada regra da doutrina é exercitada:
 extração dos 4 campos da ficha-modelo, NÃO DIZ honesto,
 divergência -> NÃO DIZ + dúvida, validador de procedência,
-teto de 12 chamadas por ficha e as três fases da repartição.
+teto de 12 chamadas por ficha, as três fases da repartição
+e a CAMADA ROTULADA (rótulo OFICIAL × SEGUNDO A FONTE,
+precedência da oficial, divergência entre camadas -> NÃO
+DIZ + dúvida, portão de termos das fontes secundárias —
+com o registro substituído por um de teste).
 
 Rodar: python3 -m banhos.teste_banhos
 """
@@ -281,6 +285,193 @@ def teste_horario_geral_vence_temporada():
            str(ficha["ficha"]["horario_day_use"]) + str(ficha["duvidas"]))
 
 
+_REG_TESTE = {
+    "lista.example": {"host": "lista.example",
+                      "nome": "Lista Pública de Teste",
+                      "status": "APROVADA"},
+    "onsen.nifty.com": {"host": "onsen.nifty.com",
+                        "nome": "ニフティ温泉",
+                        "status": "REPROVADA"},
+}
+
+
+def _ler_com_registro(casa, paginas):
+    """Como _ler_com_paginas, mas com o registro do portão de
+    termos substituído pelo de teste. Devolve (ficha, urls
+    buscadas) — pra provar o que NÃO foi buscado."""
+    buscadas = []
+
+    def fake_buscar(url, usar_jina=True):
+        buscadas.append(url)
+        if url in paginas:
+            return _pagina(paginas[url])
+        raise busca.BuscaFalhou(f"fake_404 {url}")
+    orig_b = busca.buscar
+    orig_r = leitor._registro_fontes
+    busca.buscar = fake_buscar
+    leitor._registro_fontes = lambda: dict(_REG_TESTE)
+    try:
+        return leitor.ler_casa(casa), buscadas
+    finally:
+        busca.buscar = orig_b
+        leitor._registro_fontes = orig_r
+
+
+def teste_camada_secundaria_preenche():
+    print("[11] camada SEGUNDO A FONTE preenche a lacuna da oficial")
+    casa = {"id": "fake-camadas", "nome": "湯（偽）",
+            "prefeitura": "長野県", "municipio": "某市",
+            "url_oficial": "https://fake.example/cam/",
+            "fonte_lista": {"nome": "Lista Pública de Teste (completa)",
+                            "url": "https://lista.example/cam"}}
+    oficial = ("<html><body><p>開館時間： 10時〜22時</p>"
+               "<p>入浴料金 大人650円</p></body></html>")
+    secundaria = ("<html><body><p>タトゥーのある方はカバーシールで"
+                  "隠していただければ入浴できます。</p></body></html>")
+    ficha, _busc = _ler_com_registro(casa, {
+        casa["url_oficial"]: oficial,
+        "https://lista.example/cam": secundaria})
+    f = ficha["ficha"]
+    _check("tatuagem vem da secundária, rotulada",
+           f["tatuagem"]["veredito"] == "PODE_COM_CONDICAO"
+           and f["tatuagem"]["valor"] == "adesivo"
+           and f["tatuagem"]["camada"] == "SEGUNDO_A_FONTE"
+           and f["tatuagem"]["fonte"] == "Lista Pública de Teste",
+           str(f["tatuagem"]))
+    _check("campo oficial segue OFICIAL",
+           f["preco_adulto"]["camada"] == "OFICIAL"
+           and f["preco_adulto"]["fonte"] == "site oficial")
+    _check("sem sustento em nenhuma camada: privativo NAO_DIZ",
+           f["banho_privativo"]["veredito"] == "NAO_DIZ"
+           and f["banho_privativo"]["camada"] is None)
+    _check("fonte secundária registrada na ficha",
+           ficha["fontes_secundarias"] == [
+               {"nome": "Lista Pública de Teste",
+                "url": "https://lista.example/cam"}],
+           str(ficha["fontes_secundarias"]))
+    _check("chamadas somam as camadas (1 oficial + 1 secundária)",
+           ficha["chamadas"] == 2, str(ficha["chamadas"]))
+
+
+def teste_precedencia_oficial():
+    print("[12] precedência: camadas concordando, fica a OFICIAL")
+    casa = {"id": "fake-prec", "nome": "湯（偽）",
+            "prefeitura": "長野県", "municipio": "某市",
+            "url_oficial": "https://fake.example/prec/",
+            "fonte_lista": {"nome": "Lista Pública de Teste",
+                            "url": "https://lista.example/prec"}}
+    oficial = "<html><body><p>入浴料金 大人800円</p></body></html>"
+    secundaria = ("<html><body><p>入浴料金 大人800円</p>"
+                  "<p>貸切風呂がございます。</p></body></html>")
+    ficha, _b = _ler_com_registro(casa, {
+        casa["url_oficial"]: oficial,
+        "https://lista.example/prec": secundaria})
+    f = ficha["ficha"]
+    _check("preço concordante fica OFICIAL (não a secundária)",
+           f["preco_adulto"]["valor"] == 800
+           and f["preco_adulto"]["camada"] == "OFICIAL",
+           str(f["preco_adulto"]))
+    _check("lacuna do privativo preenchida pela secundária",
+           f["banho_privativo"]["valor"] == "TEM"
+           and f["banho_privativo"]["camada"] == "SEGUNDO_A_FONTE",
+           str(f["banho_privativo"]))
+    _check("acordo não gera dúvida",
+           not any("camadas" in (d.get("motivo") or "")
+                   for d in ficha["duvidas"]), str(ficha["duvidas"]))
+
+
+def teste_divergencia_entre_camadas():
+    print("[13] divergência entre camadas -> NÃO DIZ + dúvida")
+    casa = {"id": "fake-divcam", "nome": "湯（偽）",
+            "prefeitura": "新潟県", "municipio": "某町",
+            "url_oficial": "https://fake.example/divcam/",
+            "fonte_lista": {"nome": "Lista Pública de Teste",
+                            "url": "https://lista.example/divcam"}}
+    oficial = "<html><body><p>入浴料金 大人800円</p></body></html>"
+    secundaria = "<html><body><p>入浴料金 大人900円</p></body></html>"
+    ficha, _b = _ler_com_registro(casa, {
+        casa["url_oficial"]: oficial,
+        "https://lista.example/divcam": secundaria})
+    _check("preço em disputa entre camadas vira NAO_DIZ",
+           ficha["ficha"]["preco_adulto"]["veredito"] == "NAO_DIZ",
+           str(ficha["ficha"]["preco_adulto"]))
+    _check("dúvida de divergência entre camadas gravada",
+           any(d["campo"] == "preco_adulto"
+               and "camadas" in d["motivo"]
+               and d["valores"] == [800, 900]
+               for d in ficha["duvidas"]), str(ficha["duvidas"]))
+
+
+def teste_portao_de_termos():
+    print("[14] portão de termos: reprovada e desconhecida NÃO entram")
+    oficial = "<html><body><p>静かな湯です。</p></body></html>"
+    secundaria = ("<html><body><p>タトゥーのある方も入浴できます。"
+                  "</p></body></html>")
+    casa_nifty = {"id": "fake-nifty", "nome": "湯（偽）",
+                  "prefeitura": "長野県", "municipio": "某市",
+                  "url_oficial": "https://fake.example/nifty/",
+                  "fonte_lista": {
+                      "nome": "ニフティ温泉",
+                      "url": "https://onsen.nifty.com/x/"}}
+    ficha, buscadas = _ler_com_registro(casa_nifty, {
+        casa_nifty["url_oficial"]: oficial,
+        "https://onsen.nifty.com/x/": secundaria})
+    _check("Nifty NUNCA é buscada (reprovada nominal)",
+           not any("onsen.nifty.com" in u for u in buscadas),
+           str(buscadas))
+    _check("sem a fonte reprovada, a lacuna fica NAO_DIZ",
+           ficha["ficha"]["tatuagem"]["veredito"] == "NAO_DIZ"
+           and ficha["fontes_secundarias"] == [])
+    casa_desc = dict(casa_nifty, id="fake-desc",
+                     url_oficial="https://fake.example/desc/",
+                     fonte_lista={"nome": "Desconhecida",
+                                  "url": "https://desc.example/x"})
+    ficha2, buscadas2 = _ler_com_registro(casa_desc, {
+        casa_desc["url_oficial"]: oficial,
+        "https://desc.example/x": secundaria})
+    _check("fonte fora do registro também NÃO é buscada (default-deny)",
+           not any("desc.example" in u for u in buscadas2)
+           and ficha2["ficha"]["tatuagem"]["veredito"] == "NAO_DIZ")
+    orig_r = leitor._registro_fontes
+    leitor._registro_fontes = lambda: dict(_REG_TESTE)
+    try:
+        ok_n, _n, _m = leitor.fonte_secundaria_aprovada(
+            {"nome": "ニフティ温泉", "url": "https://onsen.nifty.com/x/"})
+        ok_a, nome_a, _m2 = leitor.fonte_secundaria_aprovada(
+            {"nome": "Lista (nome longo da fila)",
+             "url": "https://lista.example/cam"})
+        ok_s, _n3, _m3 = leitor.fonte_secundaria_aprovada(None)
+    finally:
+        leitor._registro_fontes = orig_r
+    _check("portão reprova a Nifty e aprova a registrada",
+           ok_n is False and ok_a is True
+           and nome_a == "Lista Pública de Teste" and ok_s is False)
+
+
+def teste_orcamento_soma_camadas():
+    print("[15] orçamento de 12 soma as duas camadas (secundária cede)")
+    links = "".join(
+        f'<a href="/p{i}">料金のご案内{i}</a>' for i in range(15))
+    oficial = f"<html><body>{links}<p>静かな湯です。</p></body></html>"
+    casa = {"id": "fake-orc", "nome": "湯（偽）",
+            "prefeitura": "長野県", "municipio": "某市",
+            "url_oficial": "https://fake.example/orc/",
+            "fonte_lista": {"nome": "Lista Pública de Teste",
+                            "url": "https://lista.example/orc"}}
+    paginas = {casa["url_oficial"]: oficial,
+               "https://lista.example/orc":
+                   "<html><body><p>タトゥー可です。</p></body></html>"}
+    for i in range(15):
+        paginas[f"https://fake.example/p{i}"] = \
+            "<html><body><p>湯</p></body></html>"
+    ficha, _b = _ler_com_registro(casa, paginas)
+    _check("leitura fecha no teto de 12, sem estourar",
+           ficha["chamadas"] == 12, str(ficha["chamadas"]))
+    _check("sem orçamento, a secundária não entra (lacuna fica)",
+           ficha["ficha"]["tatuagem"]["veredito"] == "NAO_DIZ"
+           and ficha["fontes_secundarias"] == [])
+
+
 def main():
     teste_extracao_completa()
     teste_condicao_e_ausencia()
@@ -292,6 +483,11 @@ def main():
     teste_pergunta_faq_nao_e_regra()
     teste_preco_tabela()
     teste_horario_geral_vence_temporada()
+    teste_camada_secundaria_preenche()
+    teste_precedencia_oficial()
+    teste_divergencia_entre_camadas()
+    teste_portao_de_termos()
+    teste_orcamento_soma_camadas()
     if _FALHAS:
         print(f"\n{len(_FALHAS)} FALHA(S): {_FALHAS}")
         return 1
