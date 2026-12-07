@@ -1,6 +1,6 @@
 {
  "robo": "impacto",
- "gerado_em": "2026-12-07T09:40:55+09:00",
+ "gerado_em": "2026-12-07T13:08:01+09:00",
  "regra": "Impacto só a partir de sinal gravado (página detectada alterada pelo robô de validade, flip de veredito gravado pelo vigia ou URL passada por argumento) e de ligação por campo gravado do índice de genealogia. Sem sinal, o relatório sai vazio com a declaração — impacto não se fabrica.",
  "sinais": {
   "validade_paginas_alteradas": 0,
@@ -319,6 +319,7 @@
     "facts.json::道の駅　『横綱の里ふくしま』"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -348,7 +349,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "O que a fonte oficial registra sobre funcionamento em 道の駅　『横綱の里ふくしま』?"
+    ],
     "amostra": []
    }
   },
@@ -497,6 +500,61 @@
    ],
    "fichas_que_usam": [
     "facts.json::釈迦の霊泉（奈女沢温泉）"
+   ],
+   "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 釈迦の霊泉（奈女沢温泉）?"
+    ],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-07",
+     "detalhe": "flip de veredito gravado pelo vigia (星野リゾート 奥入瀬渓流ホテル): onsen: sim → nao_diz; dog: sim → nao_diz; closed: nao → nao_diz"
+    }
+   ],
+   "fatos_da_pagina": [
+    "星野リゾート 奥入瀬渓流ホテル — cachorro no local: a fonte oficial não diz",
+    "星野リゾート 奥入瀬渓流ホテル — dormir no carro (pernoite): a fonte oficial não diz",
+    "星野リゾート 奥入瀬渓流ホテル — fechamento: a fonte oficial não diz",
+    "星野リゾート 奥入瀬渓流ホテル — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "facts.json::星野リゾート 奥入瀬渓流ホテル"
    ],
    "datasets_que_incluem": [
     "dados/dataset-v1.jsonl"
@@ -653,7 +711,6 @@
     "facts.json::枇杷の湯"
    ],
    "datasets_que_incluem": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -683,9 +740,7 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre tatuagem em 枇杷の湯?"
-    ],
+    "benchmark": [],
     "amostra": []
    }
   },
@@ -854,17 +909,52 @@
      "detalhe": "flip de veredito gravado pelo vigia (nao_diz): status: nao_diz → nao"
     }
    ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
+   "fatos_da_pagina": [
+    "しもにた — cachorro (pet): a fonte oficial não diz",
+    "しもにた — dormir no carro (pernoite): a fonte oficial não diz",
+    "しもにた — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "道の駅 しもにた — cachorro no local: a fonte oficial não diz",
+    "道の駅 しもにた — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅 しもにた — funcionamento: NÃO (ver citação)",
+    "道の駅 しもにた — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-gunma.json::しもにた",
+    "facts.json::道の駅 しもにた"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
    "avaliacoes_afetadas": {
     "benchmark": [],
     "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
+   }
   },
   {
    "url": "https://takikawa.mypl.net/shop/00000358063/",
@@ -941,27 +1031,6 @@
     ],
     "amostra": []
    }
-  },
-  {
-   "url": "https://tokubai.co.jp/%E9%81%93%E3%81%AE%E9%A7%85/126239",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-04",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅 横綱の里ふくしま): status: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
   },
   {
    "url": "https://www.city.mutsu.lg.jp/bunka/nihonichi/michinoeki_kawauchiko.html",
@@ -1090,7 +1159,6 @@
     "facts.json::道の駅米山　ふる里センターY・Y"
    ],
    "datasets_que_incluem": [
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -1120,9 +1188,7 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅米山　ふる里センターY・Y?"
-    ],
+    "benchmark": [],
     "amostra": []
    }
   },
@@ -1780,7 +1846,6 @@
     "facts.json::RVパークライト道の駅三滝堂"
    ],
    "datasets_que_incluem": [
-    "dados/amostra-50.jsonl",
     "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
@@ -1812,11 +1877,9 @@
    ],
    "avaliacoes_afetadas": {
     "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークライト道の駅三滝堂?"
+     "Segundo a fonte oficial, qual é a regra sobre fechamento em RVパークライト道の駅三滝堂?"
     ],
-    "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em RVパークライト道の駅三滝堂?"
-    ]
+    "amostra": []
    }
   },
   {
@@ -1874,7 +1937,8 @@
    "avaliacoes_afetadas": {
     "benchmark": [
      "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em さんさん南三陸?",
-     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 南三陸観光ポータルサイト?"
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 南三陸観光ポータルサイト?",
+     "O que a fonte oficial registra sobre fechamento definitivo em さんさん南三陸?"
     ],
     "amostra": []
    }
