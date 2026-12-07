@@ -2,19 +2,18 @@
  "kind": "fato",
  "want_number": 121,
  "want_what": "道の駅 南ふらの (北海道空知郡南富良野町)",
- "swept_at": "2026-12-08T02:54:50+09:00",
+ "swept_at": "2026-12-08T04:46:04+09:00",
  "fits": [],
- "fits_total": 0,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "9 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
@@ -22,7 +21,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -45,20 +44,8 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 137s",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198055, Requested 3136. Please",
  "quota_abort": true,
- "armadilha": [
-  {
-   "lugar": "南ふらの",
-   "criterio": "onsen",
-   "pergunta": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -87,11 +74,11 @@
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "道の駅南ふらの 駐車場改良工事の実施について"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-08T02:54:50+09:00",
+   "read_at": "2026-12-08T04:46:04+09:00",
    "read_pages": [
     "http://town.minamifurano.hokkaido.jp/"
    ]
@@ -106,8 +93,156 @@
      "criterion": "onsen",
      "label": "Tem banho/onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00（6～9月は19:00まで）"
+    }
+   ],
+   "read_at": "2026-12-08T04:46:04+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18788"
+   ],
+   "endereco": "079-2403 北海道空知郡南富良野町字幾寅687"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 南ふらの",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/222/",
+   "domain": "hokkaido-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "sim",
+     "quote": "そして、ドッグランも完備しています。"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "sim",
+     "quote": "2026年11月2日 臨時休館のお知らせ"
+    }
+   ],
+   "read_at": "2026-12-08T04:46:04+09:00",
+   "read_pages": [
+    "https://hokkaido-michinoeki.jp/michinoeki/222/",
+    "https://hokkaido-michinoeki.jp/stamprally2026",
+    "https://hokkaido-michinoeki.jp/michiekiinfo/minamifuranoinfo/41032/"
+   ],
+   "endereco": "等一覧"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 南ふらの",
+   "url": "https://minamifurano-kousya.com/",
+   "domain": "minamifurano-kousya.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "sim",
+     "quote": "ドッグランも完備。 ぜひ、愛犬と一緒に遊びに来て下さい。"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間を見る（PDF）"
+    }
+   ],
+   "read_at": "2026-12-08T04:46:04+09:00",
+   "read_pages": [
+    "https://minamifurano-kousya.com/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "複合商業施設（道の駅を核としたまちの賑わい拠点施設）",
+   "url": "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
+   "domain": "www.town.minamifurano.hokkaido.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間：9：00～18：00（年中無休）"
+    }
+   ],
+   "read_at": "2026-12-08T04:46:04+09:00",
+   "read_pages": [
+    "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
+    "https://www.town.minamifurano.hokkaido.jp/sightseeing/access/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "南富良野まちづくり観光協会",
+   "url": "https://www.minamifurano.jp/",
+   "domain": "www.minamifurano.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "shachuu",
@@ -128,21 +263,21 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-08T02:54:50+09:00",
+   "read_at": "2026-12-08T04:46:04+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/18788"
-   ],
-   "endereco": "079-2403 北海道空知郡南富良野町字幾寅687"
+    "https://www.minamifurano.jp/"
+   ]
   }
  ],
- "answered": 0,
+ "answered": 3,
  "verdict": [
-  "Li 1 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: PODE",
+  "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
- },
- "eye_calls": 3,
+ "eye_errors": {},
+ "eye_calls": 11,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
