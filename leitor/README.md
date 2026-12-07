@@ -22,6 +22,19 @@ leitores de 2026-12-03 (ordem do Fabricio), em duas frentes.
   ficam em silêncio. **Fechamento e preço nunca são desta
   camada** — é a regra dos outros resolvedores
   determinísticos da frota (parser de ícones, molde Kanto).
+- **`marcadores.py` (fim do módulo) — a regra K1-v3 do
+  くるま旅 (JRVA), PROMOVIDA em 2026-12-07.** Não lê a
+  página da estação: casa o nome dela com a **lista oficial
+  do programa** (kurumatabi.com/rvpark/list.html), só na
+  forma `道の駅<nome>`, com o município confirmando e
+  exatamente uma confirmada — a única regra do piloto de
+  marcadores que passou no portão (precisão 100% + cadeia
+  de citação completa; ver `PILOTO-MARCADORES.md`). Produz
+  o fato "membro do programa くるま旅 (JRVA)" com as duas
+  citações e a ressalva de 休業 do programa. K1 v1/v2, K2
+  e P NÃO foram promovidos. Quem busca a lista ao vivo e
+  aplica o fato nas fichas é o passo seguinte: a regra está
+  pronta, o aplicador ainda não existe.
 - **`leitura_texto.py` (na raiz, ao lado do parser e do
   molde) — a passada de texto do hunter.** O `hunt_fact`
   consulta os marcadores por página oficial, funde as
