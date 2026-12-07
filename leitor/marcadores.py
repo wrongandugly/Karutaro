@@ -28,6 +28,12 @@ marcador se a frase for longa) — quem consome confere a citação
 no texto com o portão do núcleo (citacao_presente) ou com a
 coleira do hunter (_quote_ok); marcador cuja citação não
 confere NÃO sai daqui (a conferência é refeita no resolver).
+
+No fim do módulo mora a segunda regra de produção, de outra
+natureza: a **K1-v3 do programa くるま旅 (JRVA)**, promovida
+do piloto de marcadores em 2026-12-07 — ela não lê a página
+da estação, casa o nome dela com a LISTA OFICIAL do programa.
+Ver a seção própria abaixo.
 """
 
 import re
@@ -171,3 +177,140 @@ def ambiguos(texto):
         if any(t in (texto or "") for t in regra["termos"]):
             out.append(tema)
     return out
+
+
+# ----------------------------------------------------------------
+# Regra K1-v3 — o programa くるま旅 (JRVA) pela LISTA OFICIAL.
+# PROMOVIDA em 2026-12-07 (decisão do Fabricio): é a única
+# regra do piloto de marcadores que passou no portão
+# (precisão 100% na amostra verificada + cadeia de citação
+# completa — leitor/PILOTO-MARCADORES.md). K1 v1/v2, K2 e P
+# NÃO foram promovidos e seguem só no instrumento do piloto
+# (leitor/marcadores_novos.py).
+#
+# Não é regra de página: casa o nome da estação com uma
+# ENTRADA da lista oficial do programa
+# (kurumatabi.com/rvpark/list.html), na forma restrita que a
+# verificação manual validou — só a entrada que se nomeia
+# '道の駅<nome da estação>' (a convenção do programa pras
+# instalações DA estação), com o município confirmando e
+# exatamente uma confirmada. As nomeadas pelo LUGAR
+# （はしかみ, おだいとう, しもつま, おながわ) eram instalações
+# de terceiros na mesma cidade; as de loja de conveniência
+# idem — nome+município frouxo NÃO distingue esses casos.
+# Ambíguo nunca é aceito.
+#
+# O fato que ela produz é "membro do programa くるま旅
+# (JRVA)" — nunca um PODE seco de pernoite — com a cadeia de
+# duas citações: a entrada da lista (o elo do fato) + a
+# definição do programa (o elo da regra), com a ressalva de
+# 休業 do próprio programa visível.
+# ----------------------------------------------------------------
+
+KURUMATABI_LISTA_URL = "https://www.kurumatabi.com/rvpark/list.html"
+# A frase-definição do programa, verbatim do site oficial
+# (banner de kurumatabi.com, conferida ao vivo em 2026-12-03):
+KURUMATABI_DEFINICAO = (
+    "くるま旅施設は、車中泊可能な駐車場です。"
+    "キャンプ行為はできません。マナーを守ってご利用ください。")
+# A ressalva do próprio programa, verbatim:
+KURUMATABI_RESSALVA = "休業中のくるま旅施設がございます"
+
+# Tipos de instalação que NÃO são a estação: o コンビニ
+# RVパーク é o estacionamento de uma loja de conveniência
+# que por acaso fica no mesmo município.
+_KURUMATABI_TIPOS_NAO_ESTACAO = ("コンビニ", "ローソン")
+
+
+def _norm_nome_kurumatabi(nome):
+    """Normaliza um nome pra casar ficha x lista: tira os
+    prefixos genéricos (道の駅, RVパーク) e espaços."""
+    n = (nome or "").replace("　", "").replace(" ", "")
+    for prefixo in ("道の駅", "RVパーク", "ＲＶパーク",
+                    "rvパーク"):
+        if n.startswith(prefixo):
+            n = n[len(prefixo):]
+    return n.strip("「」『』")
+
+
+def entradas_lista_kurumatabi(texto_lista):
+    """Extrai as entradas da lista oficial: pares
+    (linha do nome da instalação, linha do endereço) na
+    ordem do texto extraído da página da lista."""
+    linhas = [l.strip() for l in (texto_lista or "").splitlines()
+              if l.strip()]
+    entradas = []
+    for i, linha in enumerate(linhas):
+        if "パーク" in linha or "くるま旅" in linha:
+            endereco = ""
+            for j in range(i + 1, min(i + 3, len(linhas))):
+                if re.search(r"(都|道|府|県).*(市|町|村|区)", linhas[j]):
+                    endereco = linhas[j]
+                    break
+            entradas.append({"instalacao": linha,
+                             "endereco": endereco})
+    return entradas
+
+
+def casar_lista_kurumatabi_v3(nome_estacao, muni, texto_lista):
+    """A regra K1-v3 PROMOVIDA (a especificação medida no
+    piloto, byte a byte): só casa a entrada que se nomeia
+    '道の駅<nome da estação>'; município confirma; mais de
+    uma confirmada é ambíguo, nunca aceito. Devolve:
+      {"estado": "casa", "entrada": {...}, "homonimas": n}
+      {"estado": "ambiguo", "candidatas": [...]}
+      {"estado": "fora"}"""
+    alvo = _norm_nome_kurumatabi(nome_estacao)
+    if not alvo:
+        return {"estado": "fora"}
+    # as candidatas nascem da FORMA do nome (a entrada se
+    # nomeia '道の駅<nome>'), não de casamento frouxo — que
+    # perde até nomes curtos embutidos (六合 em
+    # '応徳温泉 道の駅六合')
+    candidatas = [e for e in entradas_lista_kurumatabi(texto_lista)
+                  if ("道の駅" + alvo)
+                  in _norm_nome_kurumatabi(e["instalacao"])
+                  and not any(t in e["instalacao"]
+                              for t in _KURUMATABI_TIPOS_NAO_ESTACAO)]
+    if not candidatas:
+        return {"estado": "fora"}
+    muni_norm = (muni or "").replace(" ", "").replace("　", "")
+    confirmadas = [e for e in candidatas
+                   if muni_norm and muni_norm in
+                   e["endereco"].replace(" ", "")]
+    if len(confirmadas) == 1:
+        return {"estado": "casa", "entrada": confirmadas[0],
+                "homonimas": len(candidatas) - 1}
+    if len(confirmadas) > 1:
+        return {"estado": "ambiguo", "candidatas": candidatas}
+    return {"estado": "ambiguo", "candidatas": candidatas}
+
+
+def fato_kurumatabi(nome_estacao, muni, texto_lista):
+    """O fato que a K1-v3 produz quando casa — e SÓ quando
+    casa (fora ou ambíguo devolvem None): "membro do
+    programa くるま旅 (JRVA)", com a cadeia de duas citações
+    e a ressalva do programa. Quem aplica o fato carimba a
+    data da leitura da lista."""
+    r = casar_lista_kurumatabi_v3(nome_estacao, muni, texto_lista)
+    if r["estado"] != "casa":
+        return None
+    e = r["entrada"]
+    entrada_txt = e["instalacao"]
+    if e["endereco"]:
+        entrada_txt += " — " + e["endereco"]
+    return {
+        "fato": "membro do programa くるま旅 (JRVA)",
+        "regra": "K1-v3",
+        "instalacao": e["instalacao"],
+        "endereco": e["endereco"],
+        "citacoes": [
+            {"elo": "fato (a entrada da lista oficial)",
+             "texto": entrada_txt,
+             "fonte": KURUMATABI_LISTA_URL},
+            {"elo": "regra (a definição do programa)",
+             "texto": KURUMATABI_DEFINICAO,
+             "fonte": "https://www.kurumatabi.com/"},
+        ],
+        "ressalva": KURUMATABI_RESSALVA,
+    }
