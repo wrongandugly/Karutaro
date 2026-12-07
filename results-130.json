@@ -2,24 +2,31 @@
  "kind": "fato",
  "want_number": 130,
  "want_what": "道の駅 知床・らうす (北海道目梨郡羅臼町)",
- "swept_at": "2026-12-07T02:06:29+09:00",
+ "swept_at": "2026-12-07T09:05:12+09:00",
  "fits": [],
- "fits_total": 0,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 8,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 07/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 4
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
    "found": 1
   }
@@ -44,16 +51,93 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198853, Requested 1787. Please",
- "quota_abort": true,
- "places_quarentena": [
+ "armadilha": [
   {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "http://www.rausu-town.jp/"
+   "lugar": "知床・らうす",
+   "criterio": "onsen",
+   "pergunta": "道の駅の施設内または併設施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "fora_do_assunto",
+   "name": "羅臼町役場",
+   "url": "http://www.rausu-town.jp/",
+   "domain": "www.rausu-town.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "http://www.rausu-town.jp/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 知床・らうす",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2217/",
+   "domain": "hokkaido-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "休館日 \n \n年末年始（12月30日～1月5日）\n開館時間 \n 9：00～17：00（4月～10月）\n10：00～16：00（11月～3月）"
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "https://hokkaido-michinoeki.jp/michinoeki/2217/",
+    "https://hokkaido-michinoeki.jp/stamprally2026"
+   ],
+   "endereco": "等一覧"
+  },
   {
    "layer": "fora_do_assunto",
    "name": "羅臼町",
@@ -85,7 +169,7 @@
      "quote": "営業時間 9:00～17:00（4月～10月）、10:00～16:00（11月～3月）"
     }
    ],
-   "read_at": "2026-12-07T02:06:29+09:00",
+   "read_at": "2026-12-07T09:05:12+09:00",
    "read_pages": [
     "https://kanko.rausu-town.jp/spots/view/34",
     "https://kanko.rausu-town.jp/pages/view/access"
@@ -94,8 +178,8 @@
   },
   {
    "layer": "oficial",
-   "name": "知床羅臼町観光協会",
-   "url": "https://rausu-shiretoko.com/",
+   "name": "道の駅「知床・らうす」",
+   "url": "https://rausu-shiretoko.com/kitchen-car/",
    "domain": "rausu-shiretoko.com",
    "answers": [
     {
@@ -123,22 +207,178 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-07T02:06:29+09:00",
+   "read_at": "2026-12-07T09:05:12+09:00",
    "read_pages": [
-    "https://rausu-shiretoko.com/",
+    "https://rausu-shiretoko.com/kitchen-car/",
     "https://rausu-shiretoko.com/faq/",
     "https://rausu-shiretoko.com/tour-guide/",
-    "https://rausu-shiretoko.com/access/access-rausu/",
-    "https://www.facebook.com/aidomarionsen/posts/pfbid02bgbB3E9MBVZfFS7U5Pf46Ca2H5zCg8wh2U8LLWXpwhHhr7hU3cH4iwJkyFEyZCBFl"
+    "https://rausu-shiretoko.com/access/access-rausu/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "知床・らうす",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/63/",
+   "domain": "hokkaidodo.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間・定休日は季節で変わることがあるので、出かける前に公式ページでご確認ください。"
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "https://hokkaidodo.jp/michi-no-eki/s/63/"
+   ],
+   "endereco": "〒086-1833  北海道目梨郡羅臼町本町361-1    電話番号   0153-87-3330"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "不明（404ページ）",
+   "url": "https://gurutto.hokkaido-maas.jp/spot/spot.html?id=da3d1063-5aaa-4922-a18f-e20d9ccdd5c3",
+   "domain": "gurutto.hokkaido-maas.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "https://gurutto.hokkaido-maas.jp/spot/spot.html?id=da3d1063-5aaa-4922-a18f-e20d9ccdd5c3",
+    "https://gurutto.hokkaido-maas.jp/spot/'https:/www.google.com/maps/dir/?api=1&destination='+ spot.mapPlace +'&travelmode=transit'"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 知床・らうす",
+   "url": "https://syachuhaku-blog.fxtec.info/post-5189/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao",
+     "quote": "入浴施設♨️、コンビニ・スーパー🛒等は、車で少し走ればいくつかある。"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-5189/",
+    "https://syachuhaku-blog.fxtec.info/category/%e3%80%90%e9%99%a4%e5%a4%96%e3%83%a9%e3%83%b3%e3%82%af%e3%80%91/",
+    "https://yuru-to.net/?lat=44.01702498754419&lon=145.19191915312024&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-5349/",
+    "https://syachuhaku-blog.fxtec.info/post-5347/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 知床･らうす",
+   "url": "https://tabelog.com/hokkaido/A0112/A011204/1022750/",
+   "domain": "tabelog.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "■ 営業時間 9:00～17:00(4月下旬～11月初旬頃) 夏季限定営業"
+    }
+   ],
+   "read_at": "2026-12-07T09:05:12+09:00",
+   "read_pages": [
+    "https://tabelog.com/hokkaido/A0112/A011204/1022750/"
    ]
   }
  ],
- "answered": 0,
+ "answered": 3,
  "verdict": [
-  "Li 1 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
+  "【道の駅 知床・らうす】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【知床・らうす】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅 知床･らうす】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 知床・らうす】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou."
  ],
- "eye_errors": {},
- "eye_calls": 6,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 11,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
