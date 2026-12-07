@@ -79,3 +79,8 @@ Instruções livres pro olho-programador:
 - Se uma evidência clara não casar com ficha nenhuma, o
   programa simplesmente não a grava (nesta prova, todas as 94
   estações casam — o gabarito cobra exatamente isso).
+- 1ª corrida (2026-12-07 13:28): PARADO — os olhos
+  responderam sem o bloco de código cercado nas 4 tentativas.
+  O executor foi consertado (aceita programa cru que compila;
+  o relatório preserva as tentativas e o começo da resposta)
+  e esta republicação é o re-disparo da prova.
