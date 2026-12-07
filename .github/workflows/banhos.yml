@@ -25,6 +25,10 @@ on:
       - 'banhos/teste_banhos.py'
       - 'banhos/montagem.py'
       - 'banhos/teste_montagem.py'
+      - 'banhos/fila-cafes.json'
+      - 'banhos/cafes.py'
+      - 'banhos/secao_cafes.py'
+      - 'banhos/teste_cafes.py'
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
@@ -53,6 +57,14 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.leitor
+      - name: Suíte dos cafés com chuveiro (portão — vermelho trava a leitura da categoria)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_cafes
+      - name: Leitor roda a categoria cafés com chuveiro
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.cafes
       - name: Suíte da montagem dos banhos (portão da página)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -66,4 +78,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json diretorio/banhos.html
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html
