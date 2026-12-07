@@ -14607,5 +14607,74 @@
    "criterio": "closed",
    "url": "https://hirakawa-gurume.com/hirakawa-onsen/okariyagoten"
   }
+ },
+ {
+  "id": "L-e9568e",
+  "created_run": "47883055924",
+  "created_at": "2026-12-08T03:24:38+09:00",
+  "situation": "A leitura buscava o status da estação e encontrou um aviso de obra no estacionamento.",
+  "did": "Interpretou a menção genérica da obra como informação de status.",
+  "result": "Retornou \"nao\" em vez de \"nao_diz\".",
+  "lesson": "Verifique sempre se a fonte aborda explicitamente o atributo consultado antes de inferir.",
+  "evidence": {
+   "quote": "道の駅南ふらの 駐車場改良工事の実施について",
+   "url": "https://www.michi-no-eki.jp/stations/views/18788"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e9568eacd435",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 121",
+   "criterio": "status",
+   "url": "https://www.michi-no-eki.jp/stations/views/18788"
+  }
+ },
+ {
+  "id": "L-b92453",
+  "created_run": "47883055924",
+  "created_at": "2026-12-08T03:24:38+09:00",
+  "situation": "A leitura mudou o veredito para \"nao\" sem apresentar citação.",
+  "did": "Registrou um veredito sem evidência textual.",
+  "result": "Resultado duvidoso, pois não há prova citada.",
+  "lesson": "Exija citação explícita para qualquer mudança de veredito; caso contrário, mantenha \"nao_diz\".",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://aomoritravelmap.com/jp/index.php?c=scenic&m=detail&scenic_id=105&column_id=28"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b924532456a0",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅よこはま菜の花プラザ",
+   "criterio": "closed",
+   "url": "https://aomoritravelmap.com/jp/index.php?c=scenic&m=detail&scenic_id=105&column_id=28"
+  }
+ },
+ {
+  "id": "L-d07dac",
+  "created_run": "47883055924",
+  "created_at": "2026-12-08T03:24:38+09:00",
+  "situation": "A leitura alterou o veredito para \"nao\" sem citar fonte.",
+  "did": "Alterou o status sem evidência.",
+  "result": "Veredito incorreto por falta de prova.",
+  "lesson": "Sempre anexe a citação que sustenta a conclusão; sem ela, registre \"nao_diz\".",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://www.town.yokohama.lg.jp/index.cfm/7,0,19,html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d07dacc155e1",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "横浜町",
+   "criterio": "closed",
+   "url": "https://www.town.yokohama.lg.jp/index.cfm/7,0,19,html"
+  }
  }
 ]
