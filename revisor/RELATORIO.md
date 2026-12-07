@@ -1,40 +1,40 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-07** (corte de produção: 2026-12-05). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-07** (corte de produção: 2026-12-07). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **2530**
+- Candidatos na produção desde o corte: **600**
 - Amostra revisada: **24** (alto risco: 2 · teto da rodada: 24)
 - Leituras de fonte: 24 · chamadas de olho: 0 (teto 0)
-- **Concordância: 84.6%** (11 concordam · 2 viraram dúvida · 11 sem conferência)
+- **Concordância: 100.0%** (16 concordam · 0 viraram dúvida · 8 sem conferência)
 
 ## A amostra, item a item
 
-- ⚠ DÚVIDA — correção mojibake — 道の駅そべつ (a correção não aparece aplicada no facts.json)
 - · sem conferência — correção impacto — 知床羅臼町観光協会 (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — dataset — ２７５つきがた — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
-- ✓ concorda — ficha — 南三陸さんさん商店街 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — みつ (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 高島市 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅　YOU・遊・もり (Pode pernoitar no carro?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- · sem conferência — ficha — 道の駅検索サイト (新潟県・富山県・石川県) (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — dataset — くるま旅クラブ — funcionamento: NÃO (ver citação) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅よしおか温泉 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — correção impacto — むつ市役所 (citação verbatim na fonte relida; veredito consistente com a evidência)
 - · sem conferência — ficha — nao_identificado (Está fechada ou em reforma?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — dataset — くろほね・やまびこ — fechamento definitivo: NÃO FECHOU (segue aberto) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — アグリパーク竜王 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 道の駅よしおか温泉 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ⚠ DÚVIDA — dataset — みかわ — cenário: montanha (citação não confere verbatim na fonte relida)
-- ✓ concorda — ficha — マチテラス日進 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 片品村役場 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅「矢瀬親水公園」 (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 道の駅 赤神 (石川県輪島市) (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 風のマルシェ御前崎 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅東浦ターミナルパーク (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅「たまつくり」 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅霊山たけやま (Cachorro pode entrar e tem área para cães?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅 農匠の郷やくの (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- · sem conferência — ficha — 道の駅「十津川郷」 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 占冠 しむかっぷ  ・村づくり観光協会 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — おんねゆ温泉 — especialidade: Artesanato em madeira (móveis, artigos folclóricos) — um dos maiores sortimentos de Hokkaido (citação verbatim na fonte relida)
+- · sem conferência — dataset — 道の駅霊山たけやま — cachorro no local: a fonte oficial não diz (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 新郷村ふるさと活性公社 | まるまる新郷 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 道の駅霊山たけやま (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅 ようか但馬蔵 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 車中泊まとめWiki (Cachorro pode entrar e tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — 流氷街道網走 — especialidade: 網走バーガー (com nagaimo, wasabi e salmão masu de Abashiri) e 網走ザンギ丼 (citação verbatim na fonte relida)
+- ✓ concorda — ficha — あさご (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 雪のふるさと　やすづか (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — 阿寒丹頂の里 — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
+- · sem conferência — ficha — 道の駅けはや座 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 新郷グリーンパーク (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 七戸町 (Estação está fechada?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — dataset — 道の駅みょうぎ — dormir no carro (pernoite): a fonte oficial não diz (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 宇陀路 大宇陀 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — dataset — パパスランドさっつる — banho no local: TEM banho (onsen) (citação verbatim na fonte relida)
+- ✓ concorda — ficha — 北はりま田園空間博物館 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 山陰海岸ジオパーク浜坂の郷 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅 淡河 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
 
 ## Dúvidas abertas (6)
 
@@ -84,6 +84,7 @@ Rodada de **2026-12-07** (corte de produção: 2026-12-05). O revisor é o segun
 | 2026-12-05 | 24 | 17 | 0 | 7 | 100.0% |
 | 2026-12-05 | 24 | 10 | 1 | 13 | 90.9% |
 | 2026-12-07 | 24 | 11 | 2 | 11 | 84.6% |
+| 2026-12-07 | 24 | 16 | 0 | 8 | 100.0% |
 
 ## Limites declarados
 
