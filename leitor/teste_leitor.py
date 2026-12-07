@@ -12,6 +12,11 @@ Sem rede: tudo é fixture. O que cada grupo prova:
     conflito sim×nao NÃO resolve; pergunta de FAQ NÃO resolve;
     citação fora do texto não sai (a frase devolvida está no
     texto por construção — o portão reconferiu);
+  - K1-v3 promovida: a regra da lista oficial do くるま旅
+    casa só a forma 道の駅<nome> com município confirmando;
+    falso amigo nomeado pelo lugar e konbini NÃO casam;
+    ambíguo nunca aceita; o fato sai com as duas citações
+    e a ressalva do programa;
   - cidades (o molde): plano de fixture executa nos três
     temas; fonte fora do registro estaciona; fato sem
     citação estaciona; nível nacional num plano de cidade
@@ -139,6 +144,67 @@ for x in res:
           nucleo.citacao_presente(
               x["quote"],
               "ペット同伴 × です。車中泊は禁止です。"))
+
+# ---------------- K1-v3 promovida (くるま旅, lista oficial) ----------------
+print("K1-v3 (promovida 2026-12-07):")
+LISTA_K1 = """くるま旅施設一覧
+RVパーク 道の駅ならは
+福島県双葉郡楢葉町山田岡字大堤入22番地の1
+RVパーク 道の駅しらぬか 恋問館
+北海道白糠郡白糠町恋問3丁目2番地1
+ＲＶパーク応徳温泉 道の駅六合
+群馬県吾妻郡中之条町小雨21-1
+コンビニRVパーク ローソン とみうら店
+千葉県南房総市富浦町原岡
+RVパークみちのくはしかみ
+青森県三戸郡階上町道仏字笹畑53-15
+RVパーク 道の駅あいおい
+北海道網走郡津別町字相生
+RVパーク 道の駅あいおい
+青森県青森市浪岡大字"""
+r = marcadores.casar_lista_kurumatabi_v3("ならは", "双葉郡楢葉町",
+                                         LISTA_K1)
+check("K1-v3: 道の駅ならは casa (a estação nova do piloto)",
+      r["estado"] == "casa"
+      and "ならは" in r["entrada"]["instalacao"])
+r = marcadores.casar_lista_kurumatabi_v3("六合", "吾妻郡中之条町",
+                                         LISTA_K1)
+check("K1-v3: nome curto embutido casa (応徳温泉 道の駅六合)",
+      r["estado"] == "casa")
+r = marcadores.casar_lista_kurumatabi_v3("はしかみ", "三戸郡階上町",
+                                         LISTA_K1)
+check("K1-v3: falso amigo nomeado pelo LUGAR NÃO casa",
+      r["estado"] == "fora")
+r = marcadores.casar_lista_kurumatabi_v3("とみうら", "南房総市",
+                                         LISTA_K1)
+check("K1-v3: estacionamento de konbini NÃO casa",
+      r["estado"] == "fora")
+r = marcadores.casar_lista_kurumatabi_v3("あいおい", "網走郡津別町",
+                                         LISTA_K1)
+check("K1-v3: homônima de outro município não bloqueia",
+      r["estado"] == "casa" and r["homonimas"] == 1)
+LISTA_K1_AMB = """RVパーク 道の駅あいおい
+北海道網走郡津別町字相生
+RVパークsmart 道の駅あいおい
+北海道網走郡津別町字達美"""
+r = marcadores.casar_lista_kurumatabi_v3("あいおい", "網走郡津別町",
+                                         LISTA_K1_AMB)
+check("K1-v3: duas confirmadas no mesmo município = ambíguo",
+      r["estado"] == "ambiguo")
+f = marcadores.fato_kurumatabi("ならは", "双葉郡楢葉町", LISTA_K1)
+check("K1-v3: o fato é o programa JRVA, nunca PODE seco",
+      f and f["fato"] == "membro do programa くるま旅 (JRVA)"
+      and f["regra"] == "K1-v3")
+check("K1-v3: cadeia de duas citações + ressalva visível",
+      f and len(f["citacoes"]) == 2
+      and "ならは" in f["citacoes"][0]["texto"]
+      and f["citacoes"][1]["texto"] == marcadores.KURUMATABI_DEFINICAO
+      and f["ressalva"] == marcadores.KURUMATABI_RESSALVA)
+check("K1-v3: sem casamento, sem fato (falso amigo e ambíguo)",
+      marcadores.fato_kurumatabi("はしかみ", "三戸郡階上町",
+                                 LISTA_K1) is None
+      and marcadores.fato_kurumatabi("あいおい", "網走郡津別町",
+                                     LISTA_K1_AMB) is None)
 
 # ---------------- cidades (o molde) ----------------
 print("cidades (molde):")
