@@ -14679,17 +14679,17 @@
  },
  {
   "id": "L-f8d279",
-  "created_run": "47902431246",
-  "created_at": "2026-12-08T05:19:31+09:00",
-  "situation": "A leitura tentou afirmar que o local está fechado sem citar a informação de horário.",
-  "did": "Não buscou ou não citou a seção de horário de funcionamento na página.",
-  "result": "O veredito foi alterado para NÃO DIZ por falta de evidência.",
-  "lesson": "Sempre procure e cite explicitamente a informação de horário ou status na fonte; se não houver, responda NÃO DIZ.",
+  "created_run": "47915216898",
+  "created_at": "2026-12-08T06:24:03+09:00",
+  "situation": "A página da Wikipedia não mostrava horário de funcionamento ao buscar por fechamento",
+  "did": "A leitura procurou apenas a palavra \"closed\" sem localizar a seção de horário",
+  "result": "Concluiu \"não diz\" apesar de o horário estar presente",
+  "lesson": "Procure explicitamente por termos como \"営業時間\" ou intervalos de horário antes de decidir que a informação falta",
   "evidence": {
    "quote": "8:40 - 17:00",
    "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "f8d2795c328e",
@@ -14700,5 +14700,51 @@
    "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84"
   },
   "motivo": "lesson afirma veredito/conclusao (padrao: responda\\s+(sempre\\s+)?(sim|nao|não)\\b) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-15ad7b",
+  "created_run": "47915216898",
+  "created_at": "2026-12-08T06:24:03+09:00",
+  "situation": "A fonte sobre 道後温泉 não continha menção explícita de onsen",
+  "did": "A leitura assumiu que era onsen sem citar texto",
+  "result": "Respondeu \"sim\" sem evidência",
+  "lesson": "Só afirme \"sim\" se encontrar a palavra \"温泉\" ou sinônimos no texto; caso contrário responda \"não diz\"",
+  "evidence": {
+   "quote": "veredito mudou sim -> nao_diz citando: ",
+   "url": "https://tsplus.asahi.co.jp/spot/3100110"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "15ad7b7ab812",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道後温泉",
+   "criterio": "onsen",
+   "url": "https://tsplus.asahi.co.jp/spot/3100110"
+  }
+ },
+ {
+  "id": "L-ee1f76",
+  "created_run": "47915216898",
+  "created_at": "2026-12-08T06:24:03+09:00",
+  "situation": "A mesma página não indicava se o local está fechado",
+  "did": "A leitura declarou que não está fechado sem citar",
+  "result": "Respondeu \"não\" sem evidência",
+  "lesson": "Verifique termos de fechamento como \"営業終了\" ou \"閉店\"; se ausentes, responda \"não diz\"",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://tsplus.asahi.co.jp/spot/3100110"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ee1f7624f296",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道後温泉",
+   "criterio": "closed",
+   "url": "https://tsplus.asahi.co.jp/spot/3100110"
+  }
  }
 ]
