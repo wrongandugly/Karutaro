@@ -1,6 +1,6 @@
 # Licenças e termos das fontes de Tóquio — família procedimentos
 
-Varredura de 2026-12-03: a página de termos e a edição em dado aberto de cada fonte que a frota lê, conferidas ao vivo, com citação verbatim. Fonte sem veredito de licença fica marcada — igual ao NÃO DIZ dos fatos.
+Varredura de 2026-12-07: a página de termos e a edição em dado aberto de cada fonte que a frota lê, conferidas ao vivo, com citação verbatim. Fonte sem veredito de licença fica marcada — igual ao NÃO DIZ dos fatos.
 
 O veredito registra **o que os termos dizem** (lido e citado), não parecer jurídico: a nossa leitura de uso continua a do desenho — fato extraído não é obra, a citação é prova interna, texto/foto/PDF da fonte nunca viram mercadoria.
 
