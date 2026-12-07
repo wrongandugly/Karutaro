@@ -1,110 +1,315 @@
 {
  "want": {
-  "number": 601,
-  "what": "道の駅 きなりの郷下北山 (奈良県吉野郡下北山村)",
+  "number": 103,
+  "what": "道の駅 六合 (群馬県吾妻郡中之条町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/nara/Kinarinosato_Shimokitayama.html — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô (teste vigiado) — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-12-07T10:59:41+09:00",
+  "posted_at": "2026-11-29T14:06:39+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
+  "note": "onda-robo-1 · Gunma lote 1 · Jarbas confere todas à mão"
  },
  "results": {
   "kind": "fato",
-  "want_number": 601,
-  "want_what": "道の駅 きなりの郷下北山 (奈良県吉野郡下北山村)",
-  "swept_at": "2026-12-07T14:56:41+09:00",
+  "want_number": 103,
+  "want_what": "道の駅 六合 (群馬県吾妻郡中之条町)",
+  "swept_at": "2026-12-07T17:30:27+09:00",
   "fits": [],
-  "fits_total": 1,
+  "fits_total": 4,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 1,
+  "swept": 5,
   "rejected": 0,
   "notes": [
-   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 07/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 1
+    "found": 4
    }
   ],
-  "passada": "leve",
+  "passada": "completa",
   "eye": "on",
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen?"
+    "label": "Tem banho ou onsen? Quanto custa?"
    },
    {
     "id": "car_sleep",
-    "label": "Pode dormir no carro?"
+    "label": "É permitido dormir no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar?"
+    "label": "Cachorro pode entrar? Tem dog run?"
    },
    {
-    "id": "closed",
-    "label": "Estação está fechada?"
+    "id": "status",
+    "label": "A estação está fechada ou em reforma?"
+   }
+  ],
+  "armadilha": [
+   {
+    "lugar": "道の駅 六合",
+    "criterio": "onsen",
+    "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "nao_diz",
+    "citacao": "敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
+    "tipo": "numero_fora_da_citacao",
+    "acao": "rebaixado"
+   },
+   {
+    "lugar": "ＲＶパーク応徳温泉　道の駅六合",
+    "criterio": "onsen",
+    "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "nao_diz",
+    "citacao": "日帰り温泉や宿泊施設を備え",
+    "tipo": "numero_fora_da_citacao",
+    "acao": "rebaixado"
+   },
+   {
+    "lugar": "道の駅六合",
+    "criterio": "onsen",
+    "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "nao_diz",
+    "citacao": "敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
+    "tipo": "numero_fora_da_citacao",
+    "acao": "rebaixado"
+   }
+  ],
+  "places_quarentena": [
+   {
+    "name": "nao_diz",
+    "motivo": "token_interno",
+    "url": "https://www.michi-no-eki.jp/"
    }
   ],
   "places": [
    {
-    "layer": "oficial",
-    "name": "きなりの郷下北山",
-    "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/nara/Kinarinosato_Shimokitayama.html",
-    "domain": "www.kkr.mlit.go.jp",
+    "layer": "fora_do_assunto",
+    "name": "道の駅よしおか温泉",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
+    "domain": "www.kanto-michinoeki.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen?",
+      "label": "Tem banho ou onsen? Quanto custa?",
       "verdict": "sim",
-      "quote": "きなりの湯 平日 15:00-20:30"
+      "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
      },
      {
       "criterion": "car_sleep",
-      "label": "Pode dormir no carro?",
+      "label": "É permitido dormir no carro?",
+      "verdict": "sim",
+      "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     }
+    ],
+    "read_at": "2026-12-07T17:30:27+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒377-1704　群馬県吾妻郡中之条町大字小雨22"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅六合（くに）",
+    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+    "domain": "www.town.nakanojo.gunma.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen? Quanto custa?",
+      "verdict": "sim",
+      "quote": "料金表（町内者） \n \n \n 対象\n料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、65歳以上\n200円 \n \n \n 一般町内者\n300円 \n \n \n \n \n 料金表（町外者）\n対象 \n 料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、障害者\n300円 \n \n \n 一般町外者\n500円"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "É permitido dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar?",
+      "label": "Cachorro pode entrar? Tem dog run?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "closed",
-      "label": "Estação está fechada?",
-      "verdict": "nao_diz",
-      "quote": ""
+      "criterion": "status",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9時～17時 \n 定休日 水曜日（年始は休館）"
      }
     ],
-    "read_at": "2026-12-07T14:56:41+09:00",
+    "read_at": "2026-12-07T17:30:27+09:00",
     "read_pages": [
-     "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/nara/Kinarinosato_Shimokitayama.html"
+     "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+     "https://www.town.nakanojo.gunma.jp/site/userguide/",
+     "https://www.town.nakanojo.gunma.jp/site/userguide/list135-174.html",
+     "https://www.town.nakanojo.gunma.jp/life/sub/10"
     ],
-    "endereco": "奈良県吉野郡下北山上池原1026"
+    "endereco": "群馬県吾妻郡中之条町大字小雨29"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 六合",
+    "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
+    "domain": "nakanojo-kanko.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "numero_fora_da_citacao"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "É permitido dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。"
+     }
+    ],
+    "read_at": "2026-12-07T17:30:27+09:00",
+    "read_pages": [
+     "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
+     "https://nakanojo-kanko.jp/kuni/access"
+    ]
+   },
+   {
+    "layer": "oficial",
+    "name": "ＲＶパーク応徳温泉　道の駅六合",
+    "url": "https://www.kurumatabi.com/park/rvpark/686.html",
+    "domain": "www.kurumatabi.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "numero_fora_da_citacao"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "É permitido dormir no carro?",
+      "verdict": "sim",
+      "quote": "くるま旅施設は、車中泊可能な駐車場です。"
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "5月31日より営業を再開いたしました。"
+     }
+    ],
+    "read_at": "2026-12-07T17:30:27+09:00",
+    "read_pages": [
+     "https://www.kurumatabi.com/park/rvpark/686.html",
+     "https://www.kurumatabi.com/faq/",
+     "https://www.kurumatabi.com/faq/club.html",
+     "https://www.kurumatabi.com/faq/tsuwamono.html"
+    ],
+    "endereco": "〒377-1704　群馬県吾妻郡中之条町小雨21-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅六合",
+    "url": "https://agakanren.com/tourism/341/",
+    "domain": "agakanren.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": "",
+      "armadilha": "numero_fora_da_citacao"
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "É permitido dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "道の駅ですから、駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。"
+     }
+    ],
+    "read_at": "2026-12-07T17:30:27+09:00",
+    "read_pages": [
+     "https://agakanren.com/tourism/341/"
+    ]
    }
   ],
-  "answered": 1,
+  "answered": 4,
   "verdict": [
-   "Li 1 página oficial — 1 respondeu às suas perguntas.",
-   "【きなりの郷下北山】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO DIZ"
+   "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+   "【道の駅六合（くに）】 Tem banho ou onsen Quanto custa: PODE · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+   "【道の駅 六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+   "【ＲＶパーク応徳温泉　道の駅六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: PODE · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
   ],
-  "eye_errors": {},
-  "eye_calls": 1,
+  "eye_errors": {
+   "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+  },
+  "eye_calls": 7,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
-   "nav_seguida": false
+   "nav_seguida": true
   }
  },
  "wants": [
@@ -5657,20 +5862,5 @@
    "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
   }
  ],
- "changes": [
-  {
-   "name": "トーサムグリーンパーク",
-   "url": "http://www.tosam.co.jp/",
-   "at": "2026-12-07T14:55:15+09:00",
-   "diffs": [
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
-    }
-   ]
-  }
- ]
+ "changes": []
 }
