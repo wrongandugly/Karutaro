@@ -19,9 +19,33 @@ vizinho ou ilustrativa. Por isso a saída deste robô diz sempre
 - produz só `evidencias.json` (a fila de evidências, com
   procedência completa) e `relatorio.json` (as contagens).
 
-Evidência virar veredito é o **passo de ativação futuro**, com
+Evidência virar veredito segue sendo um **passo futuro**, com
 amostragem de QA do Jarbas — fora desta v1, como foi com o
 guarda de menção e com a fila do robô de validade.
+
+## A camada de pictogramas (ativação aprovada em 2026-12-07)
+
+Decisão do Fabricio: as evidências **claras** viram **pictogramas
+rotulados** nas fichas do diretório — camada própria, "visto em
+foto", ao lado dos critérios. Não é veredito, não alimenta
+critério nenhum (banheiro de foto é WC, não é o banho/onsen da
+ficha) e não muda nenhum PODE/NÃO PODE/NÃO DIZ.
+
+- `ativacao_pictogramas.py` lê `evidencias.json`, fica só com
+  as claras (uma foto por rótulo e estação), grava o campo
+  `pictogramas_foto` nas fichas (`diretorio/wave-*.json`) e o
+  índice `pictogramas.json` — é do índice que o montador do
+  diretório sobrepõe a camada a cada remontagem.
+- `amostra-pictogramas.json` é a amostra de conferência (as
+  primeiras ativações, com o link de cada foto) pra QA humana.
+- `pictogramas-exclusoes.json` é a lista da QA: evidência clara
+  que a foto desmente sai da camada, com o motivo — a evidência
+  em si continua no `evidencias.json`.
+- Primeira ativação (2026-12-07): **94 estações, 164
+  pictogramas** (loja 56 · estacionamento 49 · restaurante 41 ·
+  área de piquenique 10 · banheiro 8 · dog run 0 — nenhuma
+  evidência clara de dog run até aqui; a regra é a mesma e o
+  pictograma nasce sozinho quando houver).
 
 ## A linha de produção
 
