@@ -5,15 +5,22 @@
  "municipio": "白馬村",
  "tipo": "higaeri_onsen",
  "gerado_em": "2026-12-07",
- "modo": "fatia_banhos_v1",
+ "modo": "fatia_banhos_v2",
  "fontes": [
   "https://hakuba-happo-onsen.jp/dayuse/",
   "https://hakuba-happo-onsen.jp/about/",
   "https://hakuba-happo-onsen.jp/",
   "https://hakuba-happo-onsen.jp/blog/topics/33/",
-  "https://hakuba-happo-onsen.jp/blog/topics/35/"
+  "https://hakuba-happo-onsen.jp/blog/topics/35/",
+  "https://www.vill.hakuba.nagano.jp/hotspring/"
  ],
- "chamadas": 5,
+ "fontes_secundarias": [
+  {
+   "nome": "白馬村公式観光サイト",
+   "url": "https://www.vill.hakuba.nagano.jp/hotspring/"
+  }
+ ],
+ "chamadas": 6,
  "ficha": {
   "day_use": {
    "valor": true,
@@ -23,17 +30,19 @@
    "trecho": "日帰り温泉 | 《日帰り温泉施設》白馬八方温泉【公式】",
    "casamento": "日帰り温泉 | 《日帰り温泉施設》白馬八方温泉【公式】",
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": "OFICIAL"
   },
   "horario_day_use": {
-   "valor": "08:00〜17:00",
-   "veredito": "PODE",
-   "fonte": "site oficial",
-   "url": "https://hakuba-happo-onsen.jp/dayuse/",
-   "trecho": "営業時間 8:00～17:00",
-   "casamento": "8:00～17:00",
+   "valor": null,
+   "veredito": "NAO_DIZ",
+   "fonte": null,
+   "url": null,
+   "trecho": null,
+   "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   },
   "preco_adulto": {
    "valor": null,
@@ -43,7 +52,8 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   },
   "tatuagem": {
    "valor": null,
@@ -53,7 +63,8 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   },
   "banho_privativo": {
    "valor": null,
@@ -63,7 +74,8 @@
    "trecho": null,
    "casamento": null,
    "data": "2026-12-07",
-   "fonte_unica": true
+   "fonte_unica": true,
+   "camada": null
   }
  },
  "duvidas": [
@@ -76,6 +88,39 @@
    ],
    "fontes": [
     "https://hakuba-happo-onsen.jp/dayuse/"
+   ],
+   "casa": "mimizuku-no-yu"
+  },
+  {
+   "campo": "preco_adulto",
+   "motivo": "preços base distintos nas páginas oficiais",
+   "valores": [
+    750,
+    800,
+    900,
+    1000,
+    1500
+   ],
+   "fontes": [
+    "https://www.vill.hakuba.nagano.jp/hotspring/"
+   ],
+   "camada": "SEGUNDO_A_FONTE",
+   "casa": "mimizuku-no-yu"
+  },
+  {
+   "campo": "horario_day_use",
+   "motivo": "divergência entre camadas (oficial × segundo a fonte)",
+   "valores": [
+    "08:00〜17:00",
+    "09:00〜17:00"
+   ],
+   "vereditos": [
+    "PODE",
+    "PODE"
+   ],
+   "fontes": [
+    "https://hakuba-happo-onsen.jp/dayuse/",
+    "https://www.vill.hakuba.nagano.jp/hotspring/"
    ],
    "casa": "mimizuku-no-yu"
   }
