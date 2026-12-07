@@ -18,6 +18,20 @@ e a doutrina do colhedor multifontes (colhedor.py):
   NÃO DIZ no campo + dúvida gravada em banhos/duvidas.json;
 - validador de procedência: número sem o trecho que o sustenta
   NÃO entra na ficha (aborta o campo, vira NÃO DIZ + dúvida);
+- CAMADA ROTULADA (decisão do Fabricio, 2026-12-07): cada fato
+  carrega a camada de onde veio — OFICIAL (página oficial da
+  casa; o veredito forte) ou SEGUNDO A FONTE (fonte pública
+  nomeada da fila — associação de turismo, portal, prefeitura
+  — com nome + data). Campo que a página oficial NÃO declara
+  pode ser preenchido pela fonte secundária da casa, DESDE
+  que ela tenha passado no PORTÃO DE TERMOS (registro em
+  banhos/fontes_secundarias.json: termos/robots checados;
+  proibição expressa de coleta automatizada = REPROVADA —
+  a Nifty Onsen está fora nominalmente). Resolução por campo:
+  oficial sozinha manda; secundária preenche a lacuna;
+  as duas concordando = fica a oficial; as duas DISCORDANDO
+  = NÃO DIZ + dúvida gravada (a doutrina do colhedor aplicada
+  entre camadas). O teto de 12 chamadas soma as duas camadas;
 - ZERO olho (LLM): extração determinística por padrão de texto,
   como o colhedor. A fatia não consome a cota de olho das
   estações — a repartição de capacidade é por CADÊNCIA (ver
@@ -59,7 +73,18 @@ FILA = BASE / "fila.json"
 ESTADO = BASE / "estado.json"
 DUVIDAS = BASE / "duvidas.json"
 FICHAS = BASE / "fichas"
+FONTES_SEC = BASE / "fontes_secundarias.json"
 RESUMO_ESTACOES = RAIZ / "diretorio" / "resumo.json"
+
+CAMADA_OFICIAL = "OFICIAL"
+CAMADA_SECUNDARIA = "SEGUNDO_A_FONTE"
+
+# Defesa extra do portão (além do registro): hosts proibidos
+# nominalmente pela decisão do Fabricio de 2026-12-07 — os
+# termos da Nifty Lifestyle (Art. 8º item 7) proíbem scraping/
+# crawling sem permissão. NUNCA coletar destes hosts.
+_HOSTS_PROIBIDOS = {"onsen.nifty.com", "www.nifty.com",
+                    "nifty.com"}
 
 MAX_CHAMADAS = 12          # teto de buscas de página por ficha
 LOTE_PRINCIPAL = 4         # até 30/12: banhos = linha principal
@@ -117,6 +142,44 @@ class Orcamento:
         self.usadas += 1
         self.urls.append(url)
         return busca.buscar(url)
+
+
+# ------------------------------------------------------------------
+# Portão de termos das fontes secundárias (camada rotulada)
+# ------------------------------------------------------------------
+
+def _registro_fontes():
+    """O registro do portão: {host: entrada}. Fonte sem entrada
+    ou sem status APROVADA está FORA (default-deny)."""
+    reg = _ler_json(FONTES_SEC, {"fontes": []})
+    return {f.get("host"): f for f in reg.get("fontes", [])
+            if f.get("host")}
+
+
+def fonte_secundaria_aprovada(fonte_lista):
+    """Portão de termos da fonte secundária de UMA casa (a
+    fonte_lista da fila). Devolve (aprovada, nome_curto, motivo
+    da recusa). Aprovada = host no registro com status APROVADA
+    (termos/robots checados, sem proibição expressa de coleta
+    automatizada). Nifty: reprovada nominal, em código e no
+    registro — nunca coletar."""
+    if not fonte_lista or not fonte_lista.get("url"):
+        return False, None, "casa sem fonte_lista na fila"
+    host = urllib.parse.urlparse(
+        fonte_lista["url"]).netloc.lower()
+    if host in _HOSTS_PROIBIDOS:
+        return False, None, (
+            "host proibido nominalmente (portão de termos: "
+            "coleta automatizada proibida pelos termos da fonte)")
+    entrada = _registro_fontes().get(host)
+    if not entrada:
+        return False, None, (
+            "fonte fora do registro do portão (default-deny: "
+            "sem checagem de termos registrada, não entra)")
+    if entrada.get("status") != "APROVADA":
+        return False, None, entrada.get("motivo") or \
+            "reprovada no portão de termos"
+    return True, entrada.get("nome") or fonte_lista.get("nome"), None
 
 
 def _texto_de_html(html_txt):
@@ -182,20 +245,30 @@ def _eh_pergunta(fr):
         or ("？" in fr and "か" in fr)
 
 
-def _fato(valor, veredito, url, trecho, casamento):
+def _fato(valor, veredito, url, trecho, casamento, ctx=None):
+    """Um fato com a camada rotulada: ctx=None é a camada
+    OFICIAL (página oficial da casa); ctx={'nome': ...} é a
+    camada SEGUNDO A FONTE, com o nome da fonte pública."""
+    if ctx:
+        return {"valor": valor, "veredito": veredito,
+                "fonte": ctx["nome"], "url": url,
+                "trecho": trecho, "casamento": casamento,
+                "data": HOJE, "fonte_unica": True,
+                "camada": CAMADA_SECUNDARIA}
     return {"valor": valor, "veredito": veredito,
             "fonte": "site oficial", "url": url,
             "trecho": trecho, "casamento": casamento,
-            "data": HOJE, "fonte_unica": True}
+            "data": HOJE, "fonte_unica": True,
+            "camada": CAMADA_OFICIAL}
 
 
 def _nao_diz():
     return {"valor": None, "veredito": "NAO_DIZ", "fonte": None,
             "url": None, "trecho": None, "casamento": None,
-            "data": HOJE, "fonte_unica": True}
+            "data": HOJE, "fonte_unica": True, "camada": None}
 
 
-def _extrai_preco(paginas):
+def _extrai_preco(paginas, ctx=None):
     """Preço do adulto. Devolve (fato, duvidas). Mais de um preço
     base distinto entre páginas oficiais = divergência.
 
@@ -238,7 +311,7 @@ def _extrai_preco(paginas):
     if not base:
         return _nao_diz(), duvidas
     valor, (fr, cas, url) = next(iter(base.items()))
-    fato = _fato(valor, "PODE", url, fr, cas)
+    fato = _fato(valor, "PODE", url, fr, cas, ctx)
     if noturno:
         fato["preco_alternativo"] = sorted(noturno)
     return fato, duvidas
@@ -270,7 +343,7 @@ _SUB_HORARIO = ("年末年始", "年末", "年始", "特別", "レストラン",
                 "福祉風呂", "個室", "プール", "サウナ", "宴会")
 
 
-def _extrai_horario(paginas):
+def _extrai_horario(paginas, ctx=None):
     """Horário de funcionamento/day-use. Preferência de escopo
     (como o colhedor): o intervalo da linha GERAL da casa
     (営業時間/開館時間 sem marcador de sub-facility nem de
@@ -322,7 +395,7 @@ def _extrai_horario(paginas):
                 "fontes": sorted({v[2] for v in balde.values()})}]
         if len(balde) == 1:
             valor, (fr, cas, url) = next(iter(balde.items()))
-            return _fato(valor, "PODE", url, fr, cas), []
+            return _fato(valor, "PODE", url, fr, cas, ctx), []
     return _nao_diz(), []
 
 
@@ -332,7 +405,7 @@ _NEG_TAT = ("お断り", "禁止", "不可", "できません", "出来ません
 _COND_TAT = ("カバーシール", "シール", "隠し", "覆っ", "覆う", "ラッシュガード")
 
 
-def _extrai_tatuagem(paginas):
+def _extrai_tatuagem(paginas, ctx=None):
     """Regra de tatuagem: PODE / PODE_COM_CONDICAO / NAO_PODE /
     NAO_DIZ — classificações conflitantes = NÃO DIZ + dúvida."""
     classes = {}
@@ -365,11 +438,11 @@ def _extrai_tatuagem(paginas):
             "valores": sorted(c[0] for c in classes),
             "fontes": sorted({v[1] for v in classes.values()})}]
     (veredito, banda), (fr, url) = next(iter(classes.items()))
-    fato = _fato(banda, veredito, url, fr, fr)
+    fato = _fato(banda, veredito, url, fr, fr, ctx)
     return fato, []
 
 
-def _extrai_privativo(paginas):
+def _extrai_privativo(paginas, ctx=None):
     """Banho privativo (貸切風呂): TEM / NAO_TEM / NAO_DIZ."""
     achados = {}
     for url, frags in paginas:
@@ -395,10 +468,10 @@ def _extrai_privativo(paginas):
             "fontes": sorted({v[1] for v in achados.values()})}]
     valor, (fr, url) = next(iter(achados.items()))
     return _fato(valor, "PODE" if valor == "TEM" else "NAO_PODE",
-                 url, fr, fr), []
+                 url, fr, fr, ctx), []
 
 
-def _extrai_day_use(paginas):
+def _extrai_day_use(paginas, ctx=None):
     """A casa recebe visita sem pernoite? (o universo da fatia)"""
     for url, frags in paginas:
         for fr in frags:
@@ -406,13 +479,13 @@ def _extrai_day_use(paginas):
                     n in fr for n in ("実施しておりません",
                                       "行っておりません",
                                       "お受けしておりません")):
-                return _fato(False, "NAO_PODE", url, fr, fr), []
+                return _fato(False, "NAO_PODE", url, fr, fr, ctx), []
     for url, frags in paginas:
         for fr in frags:
             if any(k in fr for k in
                    ("日帰り入浴", "日帰り温泉", "立ち寄り湯",
                     "日帰り利用", "日帰りプラン")):
-                return _fato(True, "PODE", url, fr, fr), []
+                return _fato(True, "PODE", url, fr, fr, ctx), []
     return _nao_diz(), []
 
 
@@ -452,12 +525,57 @@ def validar(ficha):
 
 
 # ------------------------------------------------------------------
+# Resolução entre camadas (a doutrina aplicada campo a campo)
+# ------------------------------------------------------------------
+
+_EXTRATORES = (("day_use", _extrai_day_use),
+               ("horario_day_use", _extrai_horario),
+               ("preco_adulto", _extrai_preco),
+               ("tatuagem", _extrai_tatuagem),
+               ("banho_privativo", _extrai_privativo))
+
+
+def _concordam(a, b):
+    """Duas camadas concordam quando veredito E valor batem."""
+    return a.get("veredito") == b.get("veredito") and \
+        a.get("valor") == b.get("valor")
+
+
+def _resolver_campo(nome, fato_of, fato_sec):
+    """Resolve UM campo entre as camadas. Devolve (fato, duvidas):
+    - secundária calada (ou nem consultada): fica a oficial;
+    - oficial calada: a secundária preenche, rotulada;
+    - as duas falando e concordando: fica a OFICIAL
+      (precedência — a oficial confirma a secundária);
+    - as duas falando e DISCORDANDO: NÃO DIZ + dúvida
+      (divergência entre camadas, doutrina do colhedor)."""
+    if fato_sec is None or fato_sec.get("veredito") == "NAO_DIZ":
+        return fato_of, []
+    if fato_of.get("veredito") == "NAO_DIZ":
+        return fato_sec, []
+    if _concordam(fato_of, fato_sec):
+        return fato_of, []
+    return _nao_diz(), [{
+        "campo": nome,
+        "motivo": "divergência entre camadas "
+                  "(oficial × segundo a fonte)",
+        "valores": [fato_of.get("valor"), fato_sec.get("valor")],
+        "vereditos": [fato_of.get("veredito"),
+                      fato_sec.get("veredito")],
+        "fontes": [fato_of.get("url"), fato_sec.get("url")]}]
+
+
+# ------------------------------------------------------------------
 # Leitura de UMA casa
 # ------------------------------------------------------------------
 
 def ler_casa(casa, orc=None):
     """Busca a página oficial (+ internas de preço/regra dentro
-    do orçamento), extrai os campos e monta a ficha validada."""
+    do orçamento), extrai os campos e monta a ficha validada.
+    Campo que a camada oficial deixa NÃO DIZ pode ser buscado
+    na camada SEGUNDO A FONTE (a fonte_lista da casa, se ela
+    passou no portão de termos) — dentro do MESMO orçamento
+    de 12 chamadas somando as duas camadas."""
     orc = orc or Orcamento()
     res = orc.buscar(casa["url_oficial"])
     paginas = [(casa["url_oficial"],
@@ -482,21 +600,61 @@ def ler_casa(casa, orc=None):
         "municipio": casa.get("municipio"),
         "tipo": "higaeri_onsen",
         "gerado_em": HOJE,
-        "modo": "fatia_banhos_v1",
+        "modo": "fatia_banhos_v2",
         "fontes": [u for u, _ in paginas],
+        "fontes_secundarias": [],
         "chamadas": orc.usadas,
         "ficha": {},
         "duvidas": [],
     }
     duvidas = []
-    for nome, extrator in (("day_use", _extrai_day_use),
-                           ("horario_day_use", _extrai_horario),
-                           ("preco_adulto", _extrai_preco),
-                           ("tatuagem", _extrai_tatuagem),
-                           ("banho_privativo", _extrai_privativo)):
+    oficiais = {}
+    for nome, extrator in _EXTRATORES:
         fato, duv = extrator(paginas)
+        oficiais[nome] = fato
+        duvidas += duv
+
+    # --- camada SEGUNDO A FONTE: só se sobrou lacuna e a fonte
+    # da casa passou no portão de termos ---
+    lacunas = [n for n, f in oficiais.items()
+               if f["veredito"] == "NAO_DIZ"]
+    secundarios = {}
+    if lacunas:
+        aprovada, nome_fonte, _motivo = \
+            fonte_secundaria_aprovada(casa.get("fonte_lista"))
+        if aprovada:
+            url_sec = casa["fonte_lista"]["url"]
+            frags_sec = None
+            for u, fr in paginas:
+                if u == url_sec:
+                    frags_sec = fr     # já lida como oficial
+                    break
+            if frags_sec is None and orc.usadas < orc.teto:
+                try:
+                    r3 = orc.buscar(url_sec)
+                    frags_sec = _fragmentos(
+                        _texto_de_html(r3["texto"]))
+                except Exception:
+                    frags_sec = None   # fonte fora do ar: lacuna fica
+            if frags_sec is not None:
+                ctx = {"nome": nome_fonte}
+                ficha["fontes_secundarias"].append(
+                    {"nome": nome_fonte, "url": url_sec})
+                if url_sec not in ficha["fontes"]:
+                    ficha["fontes"].append(url_sec)
+                for nome, extrator in _EXTRATORES:
+                    fato_s, duv_s = extrator(
+                        [(url_sec, frags_sec)], ctx)
+                    secundarios[nome] = fato_s
+                    for d in duv_s:
+                        d["camada"] = CAMADA_SECUNDARIA
+                    duvidas += duv_s
+    for nome, _extrator in _EXTRATORES:
+        fato, duv = _resolver_campo(
+            nome, oficiais[nome], secundarios.get(nome))
         ficha["ficha"][nome] = fato
         duvidas += duv
+    ficha["chamadas"] = orc.usadas
     duvidas += validar(ficha)
     for d in duvidas:
         d["casa"] = casa["id"]
