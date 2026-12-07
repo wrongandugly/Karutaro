@@ -9,7 +9,11 @@ do A/B). Cobre: parse e validação da receita, portão de termos
 validação de candidato (nome/município precisam estar na
 página; URL oficial só vem do âncora 公式), o caminho verde
 ponta a ponta via rodar(), a idempotência das pendentes e o
---listar-entregas.
+--listar-entregas. E a classe transformacao: validação da
+spec (entradas/saidas/gabarito), o verde com programa
+guardado, a cerca das saídas (escrever fora = vermelho sem
+publicar), o laço de conserto do olho dentro do teto de
+tentativas e a reexecução sem olho (--reexecutar).
 """
 
 import io
@@ -377,6 +381,216 @@ with tempfile.TemporaryDirectory() as td:
     check("pendentes: _MODELO ignorado",
           all(p.name != "_MODELO.md"
               for p in ex.pendentes(raiz=raiz)))
+
+# ------------------------- classe transformacao -------------------------
+
+PROG_TRANSF_OK = '''
+import json
+from pathlib import Path
+ev = json.loads(Path("mini/evidencias.json").read_text(encoding="utf-8"))
+por = {}
+for e in ev["evidencias"]:
+    if e.get("clareza") != "clara":
+        continue
+    por.setdefault(e["estacao"], []).append({"rotulo": e["rotulo"]})
+fp = Path("mini/fichas.json")
+doc = json.loads(fp.read_text(encoding="utf-8"))
+for st in doc["stations"]:
+    if st["name"] in por:
+        st["pictogramas_foto"] = por[st["name"]]
+fp.write_text(json.dumps(doc, ensure_ascii=False, indent=1,
+                         sort_keys=True) + "\\n", encoding="utf-8")
+'''
+
+PROG_TRANSF_FORA = '''
+from pathlib import Path
+p = Path("mini/evidencias.json")
+p.write_text(p.read_text(encoding="utf-8") + " ", encoding="utf-8")
+'''
+
+PROG_TRANSF_QUEBRADO = "isto nao e python ((("
+
+
+def _bloco(codigo):
+    return "```python\n" + codigo.strip() + "\n```"
+
+
+def transporte_transf_ok(prov, mod, prompt):
+    return _bloco(PROG_TRANSF_OK), mod
+
+
+def transporte_transf_fora(prov, mod, prompt):
+    return _bloco(PROG_TRANSF_FORA), mod
+
+
+def transporte_transf_quebrado(prov, mod, prompt):
+    return _bloco(PROG_TRANSF_QUEBRADO), mod
+
+
+_seq_conserto = {"n": 0}
+
+
+def transporte_transf_conserta(prov, mod, prompt):
+    _seq_conserto["n"] += 1
+    if _seq_conserto["n"] == 1:
+        return _bloco(PROG_TRANSF_QUEBRADO), mod
+    return _bloco(PROG_TRANSF_OK), mod
+
+
+def spec_transf(**kw):
+    spec = {
+        "id": "teste-transf", "classe": "transformacao",
+        "estado": "pendente", "titulo": "Teste transformação",
+        "objetivo": "testar a classe transformacao",
+        "entradas": ["mini/evidencias.json", "mini/fichas.json"],
+        "transformacao": {
+            "descricao": "agrupa as evidências claras por "
+                         "estação e grava pictogramas_foto "
+                         "nas fichas",
+            "regras": ["só clareza 'clara' entra"]},
+        "saidas": ["mini/fichas.json"],
+        "suites": [],
+        "gabarito": {
+            "identicos": ["mini/evidencias.json"],
+            "contagens": [{
+                "glob": "mini/fichas.json", "lista": "stations",
+                "campo": "pictogramas_foto", "com_campo": 1,
+                "soma": 2,
+                "por_rotulo": {"loja": 1, "banheiro": 1}}]},
+        "limites": {"max_chamadas_olho": 4, "max_tentativas": 2,
+                    "tempo_max_seg": 300},
+        "pronto_quando": "gabarito atingido",
+    }
+    spec.update(kw)
+    return spec
+
+
+def monta_raiz_transf(raiz):
+    (raiz / "mini").mkdir(parents=True)
+    (raiz / "mini" / "evidencias.json").write_text(json.dumps(
+        {"evidencias": [
+            {"estacao": "A", "rotulo": "loja",
+             "clareza": "clara"},
+            {"estacao": "A", "rotulo": "banheiro",
+             "clareza": "clara"},
+            {"estacao": "A", "rotulo": "loja",
+             "clareza": "ambigua"}]}, ensure_ascii=False),
+        encoding="utf-8")
+    (raiz / "mini" / "fichas.json").write_text(json.dumps(
+        {"stations": [{"name": "A"}, {"name": "B"}]},
+        ensure_ascii=False), encoding="utf-8")
+    (raiz / "construtor" / "receitas").mkdir(parents=True)
+    rec = raiz / "construtor" / "receitas" / "teste-transf.md"
+    rec.write_text(receita_md(spec_transf()), encoding="utf-8")
+    return rec
+
+
+check("transf: validação boa sem problemas",
+      ex.valida_receita(spec_transf()) == [])
+_sem_gab = spec_transf()
+del _sem_gab["gabarito"]
+check("transf: sem gabarito detectado",
+      any("gabarito" in p for p in ex.valida_receita(_sem_gab)))
+check("transf: saída fora do repo detectada",
+      any("saidas" in p for p in ex.valida_receita(
+          spec_transf(saidas=["../fora.json"]))))
+check("transf: sem entradas detectado",
+      any("entradas" in p for p in ex.valida_receita(
+          spec_transf(entradas=[]))))
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_ok,
+                        pausas=PAUSAS0)
+    check("transf verde: desfecho PRONTO", desfecho == "PRONTO")
+    prog = raiz / "construtor" / "transformacoes" / "teste-transf.py"
+    check("transf verde: programa guardado", prog.exists())
+    fichas = json.loads((raiz / "mini" / "fichas.json")
+                        .read_text(encoding="utf-8"))
+    por_nome = {s["name"]: s for s in fichas["stations"]}
+    check("transf verde: campo gravado só onde há evidência",
+          len(por_nome["A"].get("pictogramas_foto", [])) == 2
+          and "pictogramas_foto" not in por_nome["B"])
+    estado = json.loads((raiz / "construtor" / "estado.json")
+                        .read_text(encoding="utf-8"))
+    reg = estado["receitas"]["teste-transf"]
+    check("transf verde: estado aponta programa + saidas",
+          reg["estado"] == "pronto"
+          and reg["saida"] == "construtor/transformacoes/teste-transf.py"
+          and reg["saidas"] == ["mini/fichas.json"])
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        ex.listar_entregas(raiz=raiz)
+    check("transf verde: listar-entregas inclui programa e saída",
+          "construtor/transformacoes/teste-transf.py"
+          in buf.getvalue()
+          and "mini/fichas.json" in buf.getvalue())
+    rels = list((raiz / "construtor" / "relatorios").glob("*.md"))
+    rel_txt = rels[0].read_text(encoding="utf-8") if rels else ""
+    check("transf verde: relatório com tentativas e gabarito",
+          "Tentativa 1" in rel_txt and "verde" in rel_txt
+          and "gabarito atingido: sim" in rel_txt)
+    # reexecução sem olho: apaga o campo e o programa guardado
+    # restaura — sem transporte nenhum envolvido.
+    for s in fichas["stations"]:
+        s.pop("pictogramas_foto", None)
+    (raiz / "mini" / "fichas.json").write_text(
+        json.dumps(fichas, ensure_ascii=False), encoding="utf-8")
+    check("transf reexecutar: PRONTO sem olho",
+          ex.reexecutar("teste-transf", raiz=raiz) == "PRONTO")
+    fichas2 = json.loads((raiz / "mini" / "fichas.json")
+                         .read_text(encoding="utf-8"))
+    check("transf reexecutar: campo restaurado",
+          len(fichas2["stations"][0]
+              .get("pictogramas_foto", [])) == 2)
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_fora,
+                        pausas=PAUSAS0)
+    check("transf vermelho: escrever fora das saídas para",
+          desfecho == "PARADO")
+    fichas = json.loads((raiz / "mini" / "fichas.json")
+                        .read_text(encoding="utf-8"))
+    check("transf vermelho: NENHUMA saída publicada",
+          all("pictogramas_foto" not in s
+              for s in fichas["stations"])
+          and not (raiz / "construtor" / "transformacoes"
+                   / "teste-transf.py").exists())
+    rels = list((raiz / "construtor" / "relatorios").glob("*.md"))
+    check("transf vermelho: relatório acusa a cerca das saídas",
+          len(rels) == 1 and "fora das saídas" in
+          rels[0].read_text(encoding="utf-8"))
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    _seq_conserto["n"] = 0
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_conserta,
+                        pausas=PAUSAS0)
+    rels = list((raiz / "construtor" / "relatorios").glob("*.md"))
+    rel_txt = rels[0].read_text(encoding="utf-8") if rels else ""
+    check("transf conserto: 1ª quebrada, 2ª verde = PRONTO",
+          desfecho == "PRONTO" and "Tentativa 2" in rel_txt)
+
+with tempfile.TemporaryDirectory() as td:
+    raiz = Path(td)
+    rec = monta_raiz_transf(raiz)
+    rec.write_text(receita_md(spec_transf(
+        limites={"max_chamadas_olho": 4, "max_tentativas": 1,
+                 "tempo_max_seg": 300})), encoding="utf-8")
+    desfecho = ex.rodar(rec, raiz=raiz,
+                        transporte=transporte_transf_quebrado,
+                        pausas=PAUSAS0)
+    check("transf teto: tentativas esgotadas param sem publicar",
+          desfecho == "PARADO"
+          and not (raiz / "construtor" / "transformacoes"
+                   / "teste-transf.py").exists())
 
 print()
 if FALHAS:
