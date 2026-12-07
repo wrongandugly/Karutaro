@@ -179,6 +179,29 @@ ev = ex.portao_fonte(fonte, lambda u: (_ for _ in ()).throw(
 check("portão: entradas inacessíveis reprovam",
       ev["veredito"] == "reprovada")
 
+# Regressão da 1ª corrida do piloto (2026-12-07): a regra
+# '/*?q=' do robots real do info-toyama.com NÃO pode casar
+# uma página sem query — o casamento é por segmentos, com
+# '*' casando qualquer sequência.
+check("robots: '/*?q=' não casa página sem query",
+      ex._casa_regra("/*?q=", "/stories/onsen") is False)
+check("robots: '/*?q=' casa a busca com query",
+      ex._casa_regra("/*?q=", "/busca?q=onsen") is True)
+check("robots: prefixo simples casa",
+      ex._casa_regra("/attractions/", "/attractions/101") is True)
+check("robots: '/' casa tudo",
+      ex._casa_regra("/", "/qualquer/coisa") is True)
+
+
+def direto_query_rules(url):
+    return 200, ("User-agent: *\nDisallow: /*?q=\n"
+                 "Disallow: /*&q=\nDisallow: /*?rtc\n")
+
+
+ev = ex.portao_fonte(fonte, buscar_fake, direto=direto_query_rules)
+check("portão: robots de query (estilo info-toyama) aprova "
+      "entrada sem query", ev["veredito"] == "aprovada", str(ev))
+
 # ------------------------- extração determinística -------------------------
 
 check("url_oficial: âncora 公式 externa",
@@ -255,6 +278,35 @@ try:
 except ex.Parado as e:
     check("teto: páginas estourado para a obra", "teto" in str(e),
           str(e))
+
+# Mínimo por fonte: fonte aprovada que rende zero derruba a
+# obra (a lição da 1ª corrida do piloto: metade da receita
+# não se declara pronta).
+ENTRADA_B = "https://turismo.example.jp/vazia"
+PAGINAS_B = dict(PAGINAS)
+PAGINAS_B[ENTRADA_B] = "<html><body>sem links de detalhe</body></html>"
+
+
+def buscar_fake_b(url):
+    if url in PAGINAS_B:
+        return PAGINAS_B[url]
+    raise Exception(f"BuscaFalhou fake: {url}")
+
+
+spec_mp = spec_base()
+spec_mp["fontes"] = [
+    spec_base()["fontes"][0],
+    {"nome": "Turismo Vazio (oficial)", "prefeitura": "富山県",
+     "entradas": [ENTRADA_B], "padrao_detalhe": r"/attractions/\d+"}]
+spec_mp["minimo_por_fonte"] = 1
+try:
+    ex.executar_fila_semente(
+        spec_mp, "", buscar=buscar_fake_b,
+        transporte=transporte_bom, direto=direto_ok, pausas=PAUSAS0)
+    check("mínimo por fonte: fonte zerada para a obra", False)
+except ex.Parado as e:
+    check("mínimo por fonte: fonte zerada para a obra",
+          "mínimo por fonte" in str(e), str(e))
 
 # ------------------------- rodar(): arquivos -------------------------
 
