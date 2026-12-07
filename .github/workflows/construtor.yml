@@ -1,0 +1,72 @@
+name: Construtor — obras-padrão por receita
+
+# Construtor-robô da frota (decisão do Fabricio, 2026-12-07):
+# recebe uma RECEITA (spec escrita pelo Jarbas em
+# construtor/receitas/) e executa a obra-padrão sozinho, na
+# cota gratuita (Actions + olhos da rotação da frota), pra
+# tirar as obras repetitivas da cota do Jarbas — a ele ficam
+# a receita e a conferência.
+#
+# Gatilho: push em construtor/receitas/** (o PAT do Jarbas não
+# tem permissão de dispatch; na frota, push é o gatilho).
+# SEM agenda de propósito: o construtor só trabalha quando
+# uma receita é empurrada — nenhuma corrida por relógio.
+#
+# Portões: a suíte offline do construtor roda antes e vermelho
+# trava tudo; dentro da obra, verde publica a entrega +
+# relatório, vermelho/dúvida NÃO publica nada (só o relatório
+# com o motivo, em construtor/relatorios/).
+#
+# Segredos: os MESMOS da frota (os olhos de texto da
+# avaliação) — nenhuma chave nova.
+
+on:
+  push:
+    paths:
+      - 'construtor/receitas/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: construtor
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suíte offline do construtor (portão — vermelho trava a obra)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m construtor.teste_construtor
+      - name: Executor roda as receitas pendentes
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 -m construtor.executor --pendentes
+      - name: Grava relatórios e estado do construtor
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "construtor: relatorios e estado" construtor/relatorios construtor/estado.json
+      - name: Grava as entregas das obras prontas
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          for f in $(python3 -m construtor.executor --listar-entregas); do
+            python3 salva.py "construtor: entrega $f" "$f"
+          done
