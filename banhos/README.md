@@ -29,7 +29,14 @@ não entrou no banho, e a ficha diz só o que a fonte diz.
   sem procedência, não entra. Semente de 10 casas em
   2026-12-07 e expansão no mesmo dia (+16 Nagano, +11
   Niigata = **37 casas**), verificadas uma a uma — ver
-  "Fontes da fila" abaixo.
+  "Fontes da fila" abaixo. A `fonte_lista` de cada casa é
+  também a candidata à camada SEGUNDO A FONTE da ficha
+  (ver "A CAMADA ROTULADA" abaixo).
+- `fontes_secundarias.json` — o **registro do portão de
+  termos**: cada fonte secundária com status APROVADA /
+  REPROVADA, motivo e data da checagem (termos + robots
+  lidos ao vivo). O leitor só consulta fonte APROVADA;
+  sem registro, não entra.
 - `estado.json` — feitos / estacionados (com motivo) /
   última corrida. Nenhum outro robô escreve nestes arquivos.
 - `fichas/<id>.json` — a saída: uma ficha por casa, gerada
@@ -39,7 +46,9 @@ não entrou no banho, e a ficha diz só o que a fonte diz.
   com a palavra do Fabricio): monta a página DAS FICHAS
   (nada de HTML à mão), no visual da página das estações —
   contador honesto no topo (lidas de quantas na fila),
-  veredito por campo com fonte + data + citação, casa da
+  veredito por campo com fonte + data + citação **e o
+  rótulo da camada de cada fato** ([OFICIAL] × [SEGUNDO A
+  FONTE]), casa da
   fila só como nome, sem veredito. Roda no workflow da
   fatia, depois do leitor: ficha nova entra, a página se
   regenera sozinha. `teste_montagem.py` é a suíte offline
@@ -130,8 +139,10 @@ a casa certa, com a correção registrada na nota dela.
 
 - **Teto de 12 chamadas de página por ficha**
   (`MAX_CHAMADAS` — o padrão da casa): página oficial +
-  internas de preço/regra do mesmo site. Estourou ou falhou
-  = casa **estacionada com motivo**, nunca chutada.
+  internas de preço/regra do mesmo site **+ a página da
+  fonte secundária, quando consultada — o teto soma as
+  duas camadas**. Estourou ou falhou = casa **estacionada
+  com motivo**, nunca chutada.
 - Busca educada herdada do motor: ≥ 4 s entre pedidos ao
   mesmo host, cache por corrida, UA honesto.
 - Lote por corrida conforme a fase (acima); agenda em
@@ -146,8 +157,89 @@ oficial publica preço noturno/de desconto), `tatuagem`
 `so_no_privativo`, `livre` — / NAO_PODE / NAO_DIZ) e
 `banho_privativo` (TEM / NAO_TEM / NAO_DIZ). Cada fato:
 `{valor, veredito, fonte, url, trecho, casamento, data,
-fonte_unica}`. Item não verificável sai da conta — não vira
+fonte_unica, camada}` — o campo `camada` é o rótulo da
+seção abaixo (`OFICIAL`, `SEGUNDO_A_FONTE` ou `null` num
+NÃO DIZ). Item não verificável sai da conta — não vira
 zero nem média.
+
+## A CAMADA ROTULADA (decisão do Fabricio, 2026-12-07)
+
+A ficha tem **duas camadas de fato, sempre rotuladas** —
+extensão do modelo REGRA × PRÁTICA da casa: o objetivo é
+trazer a informação, mesmo que ela não seja oficial; o que
+não pode é ela vir disfarçada.
+
+- **OFICIAL** — lido da página oficial da casa, com data.
+  É o veredito forte, o que o leitor sempre fez.
+- **SEGUNDO A FONTE** — fato vindo de fonte pública
+  nomeada (a `fonte_lista` da casa na fila: associação de
+  turismo, portal especializado, prefeitura), com **nome
+  da fonte + data**. Entra só onde a página oficial NÃO
+  declara o campo, e só se a fonte passou no **portão de
+  termos** (abaixo).
+
+Resolução por campo (em `leitor._resolver_campo`): oficial
+sozinha manda; secundária preenche a lacuna; as duas
+concordando, fica a oficial (ela confirma a secundária);
+as duas **discordando = NÃO DIZ + dúvida gravada** em
+`duvidas.json` — a doutrina do colhedor aplicada entre
+camadas. A leitura oficial, quando chega ou se renova,
+confirma ou corrige a camada secundária. Na página, cada
+fato mostra o rótulo `[OFICIAL]` ou `[SEGUNDO A FONTE]` na
+linha de fonte, e o texto da resposta nomeia quem declarou
+— a camada secundária nunca se apresenta como oficial.
+Texto e foto de portal nunca são copiados: entra o fato,
+com a citação de procedência guardada na ficha.
+
+**Prova ao vivo (2026-12-07):** na 楓の湯 (kaede-no-yu,
+Yamanouchi), a página oficial declarou horário e preço,
+mas não o day-use; quem preencheu foi a camada secundária
+— `day_use` PODE **[SEGUNDO A FONTE: Go NAGANO]**. E a
+doutrina mordeu onde devia: em katakurakan e mimizuku-no-yu
+as camadas divergiram no horário (e o preço divergiu
+dentro das páginas) — os campos ficaram NÃO DIZ com as
+dúvidas gravadas pras decisões do Jarbas.
+
+### Portão de termos das fontes secundárias
+
+Antes de qualquer fonte virar camada, os **termos e o
+robots.txt** dela são checados atrás de proibição expressa
+de coleta automatizada (scraping/crawling) — o teste que
+reprovou a **Nifty Onsen**: os termos da Nifty Lifestyle
+(共通利用規約， Art. 8º item 7) proíbem scraping/crawling
+sem permissão, e o Art. 11 veda a republicação comercial
+do conteúdo. Registro vivo em
+`banhos/fontes_secundarias.json` (o leitor consulta o
+registro a cada leitura; **sem registro ou sem APROVADA,
+a fonte não entra** — default-deny; a Nifty está bloqueada
+também em código, nominalmente).
+
+Checagem de 2026-12-07 (termos/robots lidos ao vivo):
+
+| Fonte (host) | Resultado |
+|---|---|
+| ニフティ温泉 (onsen.nifty.com) | **REPROVADA** — Art. 8º item 7 dos termos da Nifty Lifestyle; porta futura = parceria/permissão |
+| Go NAGANO (db.go-nagano.net) | APROVADA — robots sem bloqueio; sem proibição expressa localizada |
+| にいがた観光ナビ (niigata-kankou.or.jp) | APROVADA — site-policy lida, sem proibição expressa |
+| 白骨温泉公式サイト (shirahone.org) | APROVADA — política lida, sem proibição expressa |
+| 上田市公式HP (www.city.ueda.nagano.jp) | APROVADA — guia de uso lido, sem proibição expressa |
+| 弥彦観光協会 (www.e-yahiko.com) | APROVADA — sem robots/termos localizados com proibição |
+| 越後湯沢観光ナビ (www.e-yuzawa.gr.jp) | APROVADA — privacidade lida, sem proibição expressa |
+| 日本秘湯を守る会 (www.hitou.or.jp) | APROVADA — página de uso lida, sem proibição expressa |
+| 魚沼市観光協会 (www.iine-uonuma.jp) | APROVADA — privacidade lida, sem proibição expressa |
+| 公営国民宿舎 (www.kokumin-shukusha.or.jp) | APROVADA — sem robots/termos localizados com proibição |
+| ながの観光net (www.nagano-cvb.or.jp) | APROVADA — privacidade lida (só dados pessoais), sem proibição expressa |
+| 小布施文化観光協会 (www.obusekanko.jp) | APROVADA — privacidade lida, sem proibição expressa |
+| 村上市観光協会 (www.sake3.com) | APROVADA — robots sem bloqueio; sem proibição expressa localizada |
+| 諏訪市観光協会 (www.suwakanko.jp) | APROVADA — política lida, sem proibição expressa |
+| 十日町市観光協会 (www.tokamachishikankou.jp) | APROVADA — privacidade lida, sem proibição expressa |
+| 湯沢町公式HP (www.town.yuzawa.lg.jp) | APROVADA — sem robots/termos localizados com proibição |
+| 白馬村公式観光サイト (www.vill.hakuba.nagano.jp) | APROVADA — política/termos lidos, sem proibição expressa |
+| さど観光ナビ (www.visitsado.com) | APROVADA — sem robots/termos localizados com proibição |
+
+"APROVADA" vale só pra camada rotulada (fato com nome +
+data, sem copiar texto/foto) e cai se os termos da fonte
+mudarem — re-checar antes de confiar de novo.
 
 ## Cafés com chuveiro — categoria própria (2026-12-07)
 
