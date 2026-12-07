@@ -168,6 +168,12 @@ def valida_receita(spec):
     saida = str(spec["saida"])
     if saida.startswith("/") or ".." in Path(saida).parts:
         problemas.append(f"saida fora do repo: {saida!r}")
+    for campo in ("minimo_confirmados", "minimo_por_fonte"):
+        if campo in spec:
+            v = spec[campo]
+            if not isinstance(v, int) or v < 0:
+                problemas.append(f"{campo}: inteiro >= 0 esperado "
+                                 f"(veio {v!r})")
     return problemas
 
 
@@ -227,10 +233,24 @@ def regras_robots(txt):
 
 
 def _casa_regra(regra, caminho):
-    """Prefixo com curinga simples: o trecho antes do primeiro
-    '*' precisa ser prefixo de caminho+query."""
-    prefixo = regra.split("*", 1)[0]
-    return caminho.startswith(prefixo)
+    """Casa um padrão Disallow com caminho+query, na semântica
+    do robots.txt: '*' casa qualquer sequência; o primeiro
+    segmento (se a regra não começa com '*') precisa ser
+    prefixo do caminho, e os demais segmentos precisam
+    aparecer em ordem. Ex.: a regra '/*?q=' só casa caminhos
+    que CONTÊM '?q=' — '/stories/onsen' não casa."""
+    segs = regra.split("*")
+    if not caminho.startswith(segs[0]):
+        return False
+    resto = caminho[len(segs[0]):]
+    for seg in segs[1:]:
+        if not seg:
+            continue
+        i = resto.find(seg)
+        if i < 0:
+            return False
+        resto = resto[i + len(seg):]
+    return True
 
 
 def _prefixo_literal(padrao):
@@ -552,6 +572,7 @@ def executar_fila_semente(spec, instrucoes, buscar=buscar_padrao,
     lugares, urls_vistas = [], set()
     for fonte, url_det in detalhes:
         if len(lugares) + len(info["excluidos"]) >= lim["max_candidatos"]:
+            info["fora_do_teto"] = info.get("fora_do_teto", 0) + 1
             info["excluidos"].append(
                 {"url": url_det, "motivo": "fora do teto de candidatos "
                                            "da receita (não julgado)"})
@@ -640,6 +661,19 @@ def executar_fila_semente(spec, instrucoes, buscar=buscar_padrao,
             f"só {len(lugares)} candidato(s) confirmado(s) "
             f"(mínimo da receita: {minimo}) — semente fraca demais "
             "pra publicar; os motivos estão no relatório")
+    minimo_fonte = int(spec.get("minimo_por_fonte", 0))
+    if minimo_fonte:
+        for ev in info["fontes"]:
+            if ev["veredito"] != "aprovada":
+                continue
+            n = sum(1 for l in lugares
+                    if l["fonte_lista"]["nome"] == ev["nome"])
+            if n < minimo_fonte:
+                raise Parado(
+                    f"fonte aprovada rendeu só {n} confirmado(s) "
+                    f"(mínimo por fonte da receita: {minimo_fonte}): "
+                    f"{ev['nome']} — obra pela metade não se "
+                    "declara pronta; os motivos estão no relatório")
     lugares.sort(key=lambda l: (l["prefeitura"], l["municipio"],
                                 l["nome"]))
     return lugares, info
@@ -683,7 +717,7 @@ def relatorio_md(spec, desfecho, motivo, info, inicio, fim):
                f"- Páginas buscadas: {(info or {}).get('paginas_buscadas', 0)}"
                f" (teto {lim['max_paginas']})",
                f"- Candidatos julgados: "
-               f"{len((info or {}).get('confirmados', [])) + len((info or {}).get('excluidos', []))}"
+               f"{len((info or {}).get('confirmados', [])) + len((info or {}).get('excluidos', [])) - (info or {}).get('fora_do_teto', 0)}"
                f" (teto {lim['max_candidatos']})",
                f"- Tempo máximo da receita: {lim['tempo_max_seg']}s",
                "", "## Confirmados"]
