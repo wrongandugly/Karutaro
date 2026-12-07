@@ -1,6 +1,6 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-07T13:08:01+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-07T13:08:37+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
@@ -14,12 +14,12 @@ Gerado em 2026-12-07T13:08:01+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 - 15 fatos — https://www.city.gyoda.lg.jp/material/files/group/18/r8chikubetsu.pdf
 - 11 fatos — https://www.kirara289.jp/
 - 9 fatos — https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai
-- 7 fatos — https://www.uenomura.jp/tourism/buy/michinoeki.html
-- 7 fatos — https://aomori-tourism.com/spot/detail_318.html
-- 7 fatos — https://michishonan.official.ec/
-- 7 fatos — https://x.com/michinoeki1kw
-- 7 fatos — https://www.cbr.mlit.go.jp/michinoeki/mie/mie05.html
-- 7 fatos — https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/shiga/konzenosatorittou.html
+- 7 fatos — https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/kyoto/tanbamakesu.html
+- 7 fatos — https://maruchiba.jp/spot/detail_10365.html
+- 7 fatos — https://maruchiba.jp/spot/detail_10257.html
+- 7 fatos — https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/shiga/ainotsuchiyama.html
+- 7 fatos — https://www.pref.miyagi.jp/soshiki/nh-sgsin-n/cyokubaijyo-os-michinoekiosaki.html
+- 7 fatos — https://www.city.kuji.lg.jp/soshiki/shokokanko/1/1/5/1522.html
 
 ## Maiores centros — lugares (fatos sobre)
 
@@ -30,8 +30,8 @@ Gerado em 2026-12-07T13:08:01+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 - 24 fatos — 道の駅 (facts.json::道の駅)
 - 20 fatos — 道の駅おが (facts.json::道の駅おが)
 - 16 fatos — 道の駅霊山たけやま (facts.json::道の駅霊山たけやま)
-- 12 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
-- 12 fatos — 道の駅上野 (facts.json::道の駅上野)
+- 12 fatos — 道の駅 大館ゆのさとう温泉 (facts.json::道の駅 大館ゆのさとう温泉)
+- 12 fatos — 宮城県庁 (facts.json::宮城県庁)
 - 12 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 
 ## Cobertura e limites declarados
