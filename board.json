@@ -1,9 +1,9 @@
 {
  "want": {
-  "number": 126,
-  "what": "道の駅 横綱の里ふくしま (北海道松前郡福島町)",
+  "number": 121,
+  "what": "道の駅 南ふらの (北海道空知郡南富良野町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: http://www.hokkaido-michinoeki.jp/michinoeki/973/ — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: http://www.hokkaido-michinoeki.jp/michinoeki/222/ — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
   "posted_at": "2026-11-30T10:07:56+09:00",
   "active": true,
@@ -12,28 +12,36 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 126,
-  "want_what": "道の駅 横綱の里ふくしま (北海道松前郡福島町)",
-  "swept_at": "2026-12-08T10:10:40+09:00",
+  "want_number": 121,
+  "want_what": "道の駅 南ふらの (北海道空知郡南富良野町)",
+  "swept_at": "2026-12-08T11:10:59+09:00",
   "fits": [],
-  "fits_total": 4,
+  "fits_total": 3,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 6,
+  "swept": 9,
   "rejected": 0,
   "notes": [
-   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+   "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+   "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+   "10 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 4
+    "found": 3
+   },
+   {
+    "name": "Artigos/blogs (contexto, sem selo)",
+    "status": "ok",
+    "found": 1
    }
   ],
   "passada": "completa",
@@ -41,260 +49,388 @@
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen e quanto custa?"
+    "label": "Tem banho/onsen e quanto custa?"
    },
    {
-    "id": "shachuhaku",
-    "label": "Tem regra sobre pernoitar no carro?"
+    "id": "shachuu",
+    "label": "Há regras sobre dormir no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar ou tem área para cães?"
+    "label": "Cachorro pode entrar? Tem dog run?"
    },
    {
     "id": "status",
-    "label": "A estação está fechada ou em reforma?"
+    "label": "Está fechada ou em reforma?"
+   }
+  ],
+  "armadilha": [
+   {
+    "lugar": "南ふらの",
+    "criterio": "onsen",
+    "pergunta": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+    "veredito_antigo": "nao",
+    "veredito_novo": "nao_diz",
+    "citacao": "",
+    "tipo": "fragmento",
+    "acao": "rebaixado"
+   }
+  ],
+  "places_quarentena": [
+   {
+    "name": "não_diz",
+    "motivo": "token_interno",
+    "url": "https://www.bus-trip.jp/magazine/kankonews/hokkaido/13916"
    }
   ],
   "places": [
    {
     "layer": "fora_do_assunto",
-    "name": "福島町公式サイト",
-    "url": "http://www.town.fukushima.hokkaido.jp/",
-    "domain": "www.town.fukushima.hokkaido.jp",
+    "name": "南富良野町",
+    "url": "http://town.minamifurano.hokkaido.jp/",
+    "domain": "town.minamifurano.hokkaido.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho/onsen e quanto custa?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
+      "label": "Cachorro pode entrar? Tem dog run?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
+      "label": "Está fechada ou em reforma?",
       "verdict": "nao_diz",
       "quote": ""
      }
     ],
-    "read_at": "2026-12-08T10:10:40+09:00",
+    "read_at": "2026-12-08T11:10:59+09:00",
     "read_pages": [
-     "http://www.town.fukushima.hokkaido.jp/"
+     "http://town.minamifurano.hokkaido.jp/"
     ]
    },
    {
     "layer": "oficial",
-    "name": "横綱の里ふくしま",
-    "url": "https://hokkaido-michinoeki.jp/michinoeki/973/",
-    "domain": "hokkaido-michinoeki.jp",
+    "name": "南ふらの",
+    "url": "https://www.michi-no-eki.jp/stations/views/18788",
+    "domain": "www.michi-no-eki.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho/onsen e quanto custa?",
       "verdict": "nao_diz",
-      "quote": ""
+      "quote": "",
+      "armadilha": "rebaixado"
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
+      "label": "Cachorro pode entrar? Tem dog run?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
+      "label": "Está fechada ou em reforma?",
       "verdict": "nao",
-      "quote": "休館日 年末年始（12月29日～1月3日） 開館時間 9：00～17：00"
+      "quote": "営業時間 9:00～17:00（6～9月は19:00まで）"
      }
     ],
-    "read_at": "2026-12-08T10:10:40+09:00",
+    "read_at": "2026-12-08T11:10:59+09:00",
     "read_pages": [
-     "https://hokkaido-michinoeki.jp/michinoeki/973/",
+     "https://www.michi-no-eki.jp/stations/views/18788"
+    ],
+    "endereco": "079-2403 北海道空知郡南富良野町字幾寅687"
+   },
+   {
+    "layer": "oficial",
+    "name": "南ふらの",
+    "url": "https://hokkaido-michinoeki.jp/michinoeki/222/",
+    "domain": "hokkaido-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho/onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "sim",
+      "quote": "そして、ドッグランも完備しています。"
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "2025年4月26日にリニューアルオープンしました。"
+     }
+    ],
+    "read_at": "2026-12-08T11:10:59+09:00",
+    "read_pages": [
+     "https://hokkaido-michinoeki.jp/michinoeki/222/",
      "https://hokkaido-michinoeki.jp/stamprally2026",
-     "https://hokkaido-michinoeki.jp/michiekiinfo/fukushimainfo/60348/",
-     "https://hokkaido-michinoeki.jp/michiekiinfo/fukushimainfo/53409/"
+     "https://hokkaido-michinoeki.jp/michiekiinfo/minamifuranoinfo/41032/"
     ],
     "endereco": "等一覧"
    },
    {
     "layer": "oficial",
-    "name": "道の駅　『横綱の里ふくしま』",
-    "url": "https://be-happy-fukushima.com/attractions/michinoeki/",
-    "domain": "be-happy-fukushima.com",
+    "name": "道の駅 南ふらの",
+    "url": "https://minamifurano-kousya.com/",
+    "domain": "minamifurano-kousya.com",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho/onsen e quanto custa?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
-      "verdict": "nao_diz",
-      "quote": ""
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "sim",
+      "quote": "ドッグランも完備。"
      },
      {
       "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
+      "label": "Está fechada ou em reforma?",
       "verdict": "nao",
-      "quote": "営業時間 9:00～17:00 定休日 年末年始休業（12月30日～1月4日）"
+      "quote": "※「なんぷアドベンチャーパーク」は積雪のため冬期間閉鎖いたします。"
      }
     ],
-    "read_at": "2026-12-08T10:10:40+09:00",
+    "read_at": "2026-12-08T11:10:59+09:00",
     "read_pages": [
-     "https://be-happy-fukushima.com/attractions/michinoeki/",
-     "https://be-happy-fukushima.com/access"
-    ],
-    "endereco": "北海道松前郡福島町字福島143番地1"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅 横綱の里ふくしま",
-    "url": "https://www.hakobura.jp/spots/718",
-    "domain": "www.hakobura.jp",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "利用時間\n                    \n                    \n                     9:00～17:00　※トイレは24時間利用可能\n休日\n                    \n                    \n                     年末年始（12/30～1/4）　※記念館は12月1日～3月16日まで冬期休館"
-     }
-    ],
-    "read_at": "2026-12-08T10:10:40+09:00",
-    "read_pages": [
-     "https://www.hakobura.jp/spots/718",
-     "https://www.hakobura.jp/tickets",
-     "https://www.hakobura.jp/access",
-     "https://www.hakobura.jp/access-get-around"
-    ],
-    "endereco": "北海道松前郡福島町福島143-1"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅　横綱の里ふくしま（福島町特産品センター）",
-    "url": "https://www.gutabi.jp/spot/detail/99",
-    "domain": "www.gutabi.jp",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "定休日・営業時間 定休日／年末年始（12月29日～1月3日） 営業時間／9:00～17:00"
-     }
-    ],
-    "read_at": "2026-12-08T10:10:40+09:00",
-    "read_pages": [
-     "https://www.gutabi.jp/spot/detail/99"
-    ],
-    "endereco": "松前郡福島町福島143-1"
+     "https://minamifurano-kousya.com/"
+    ]
    },
    {
     "layer": "fora_do_assunto",
-    "name": "道の駅を探す",
-    "url": "https://www.michi-no-eki.jp/",
-    "domain": "www.michi-no-eki.jp",
+    "name": "複合商業施設（道の駅を核としたまちの賑わい拠点施設）",
+    "url": "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
+    "domain": "www.town.minamifurano.hokkaido.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho/onsen e quanto custa?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Tem regra sobre pernoitar no carro?",
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar ou tem área para cães?",
+      "label": "Cachorro pode entrar? Tem dog run?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "status",
-      "label": "A estação está fechada ou em reforma?",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "令和４年４月２７日開業"
+     }
+    ],
+    "read_at": "2026-12-08T11:10:59+09:00",
+    "read_pages": [
+     "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
+     "https://www.town.minamifurano.hokkaido.jp/sightseeing/access/"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "Minami Furano",
+    "url": "https://www.minamifurano.jp/",
+    "domain": "www.minamifurano.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho/onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "南富良野まちづくり観光協会"
+     }
+    ],
+    "read_at": "2026-12-08T11:10:59+09:00",
+    "read_pages": [
+     "https://www.minamifurano.jp/"
+    ]
+   },
+   {
+    "layer": "artigo",
+    "name": "Karutaro",
+    "url": "https://syachuhaku-blog.fxtec.info/post-3842/",
+    "domain": "syachuhaku-blog.fxtec.info",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho/onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "休業中のくるま旅施設がございます。"
+     }
+    ],
+    "read_at": "2026-12-08T11:10:59+09:00",
+    "read_pages": [
+     "https://syachuhaku-blog.fxtec.info/post-3842/",
+     "https://yuru-to.net/?lat=43.169570843899336&lon=142.57231866607844&z=12&tp=255&ek=1&sp=1&li=1",
+     "https://www.kurumatabi.com/rvpark/",
+     "https://syachuhaku-blog.fxtec.info/post-2184/",
+     "https://syachuhaku-blog.fxtec.info/post-3848/"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "Karutaro",
+    "url": "https://www.youtube.com/watch?v=OPf_3m15gJQ",
+    "domain": "www.youtube.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho/onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
       "verdict": "nao_diz",
       "quote": ""
      }
     ],
-    "read_at": "2026-12-08T10:10:40+09:00",
+    "read_at": "2026-12-08T11:10:59+09:00",
     "read_pages": [
-     "https://www.michi-no-eki.jp/",
-     "https://www.michi-no-eki.jp/stations/search/10/all/all"
+     "https://www.youtube.com/watch?v=OPf_3m15gJQ"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "karutaro | TAKIBI（タキビ）",
+    "url": "https://www.takibi-reservation.style/media/writing/karutaro/",
+    "domain": "www.takibi-reservation.style",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho/onsen e quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "shachuu",
+      "label": "Há regras sobre dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem dog run?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "status",
+      "label": "Está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "karutaro | TAKIBI（タキビ） | キャンプ・グランピングなどアウトドアの総合情報サイト"
+     }
+    ],
+    "read_at": "2026-12-08T11:10:59+09:00",
+    "read_pages": [
+     "https://www.takibi-reservation.style/media/writing/karutaro/"
     ]
    }
   ],
-  "answered": 4,
+  "answered": 3,
   "verdict": [
-   "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-   "【横綱の里ふくしま】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-   "【道の駅　『横綱の里ふくしま』】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-   "【道の駅 横綱の里ふくしま】 Tem banho ou onsen e quanto custa: NÃO DIZ · Tem regra sobre pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+   "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+   "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+   "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
+   "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
+   "Contexto (sem selo): 【Karutaro】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
   ],
-  "eye_errors": {},
-  "eye_calls": 8,
+  "eye_errors": {
+   "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+  },
+  "eye_calls": 12,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
@@ -5882,22 +6018,18 @@
    "active": true,
    "kind": "fato",
    "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
+  },
+  {
+   "number": 605,
+   "what": "道の駅 クロスウェイなかまち (奈良県奈良県)",
+   "ceiling": null,
+   "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/nara/Crossway_Nakamachi.html — e siga os links até o site próprio da estação, se houver.",
+   "deadline": null,
+   "posted_at": "2026-12-08T10:59:35+09:00",
+   "active": true,
+   "kind": "fato",
+   "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
   }
  ],
- "changes": [
-  {
-   "name": "道の駅つる",
-   "url": "https://1000nentsuru.com/",
-   "at": "2026-12-08T09:40:21+09:00",
-   "diffs": [
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "from": "sim",
-     "to": "nao_diz",
-     "quote": ""
-    }
-   ]
-  }
- ]
+ "changes": []
 }

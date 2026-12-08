@@ -2,25 +2,26 @@
  "kind": "fato",
  "want_number": 127,
  "want_what": "道の駅 香りの里たきのうえ (北海道紋別郡滝上町)",
- "swept_at": "2026-12-08T04:50:28+09:00",
+ "swept_at": "2026-12-08T11:17:50+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -43,8 +44,29 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198911, Requested 1664. Please",
- "quota_abort": true,
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "香りの里たきのうえ",
+   "criterio": "dog",
+   "pergunta": "ペットの入館は可能ですか？また、ドッグランは併設されていますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅香りの里たきのうえ",
+   "criterio": "onsen",
+   "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao",
+   "citacao": "シャワー、温泉 なし",
+   "tipo": "fragmento",
+   "acao": "confirmado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -68,16 +90,17 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar e tem área para cães?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "rebaixado"
     },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "sim",
-     "quote": "道の駅「香りの里たきのうえ」臨時休業のお知らせ"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-08T04:50:28+09:00",
+   "read_at": "2026-12-08T11:17:50+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/1016/",
     "https://hokkaido-michinoeki.jp/stamprally2026"
@@ -112,28 +135,145 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "開館時間：9時00分～17時30分"
+     "quote": "休館日：年末年始（12月30日～1月3日）9月30日・3月31日 開館時間：9時00分～17時30分"
     }
    ],
-   "read_at": "2026-12-08T04:50:28+09:00",
+   "read_at": "2026-12-08T11:17:50+09:00",
    "read_pages": [
     "https://town.takinoue.hokkaido.jp/shokai/shisetsu/kankou/michinoeki.html",
     "https://town.takinoue.hokkaido.jp/accessibility.html",
     "https://town.takinoue.hokkaido.jp/kanko/access/map_jikoku.html"
    ],
    "endereco": "〒099-5602　紋別郡滝上町旭町"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅「香りの里たきのうえ」",
+   "url": "https://takinoue.com/post-366/",
+   "domain": "takinoue.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "sim",
+     "quote": "屋外ドッグラン（5〜10月）",
+     "sazonal": "屋外ドッグラン(5〜10月)"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "年中無休（但し特産品コーナーは年末年始、棚卸日は休み）"
+    }
+   ],
+   "read_at": "2026-12-08T11:17:50+09:00",
+   "read_pages": [
+    "https://takinoue.com/post-366/",
+    "https://takinoue.com/guide/",
+    "https://takinoue.com/access/"
+   ],
+   "endereco": "滝上町旭町（国道273号線沿い）"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅香りの里たきのうえ",
+   "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html",
+   "domain": "ameblo.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao",
+     "quote": "シャワー、温泉 なし"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 特産品案内所 9：00～17：30 レストラン 11：15～14：00、17：00～21：00"
+    }
+   ],
+   "read_at": "2026-12-08T11:17:50+09:00",
+   "read_pages": [
+    "https://ameblo.jp/george-itagoshi/entry-12898620559.html"
+   ],
+   "endereco": "北海道紋別郡滝上町旭町 \t\t \t\t \t\t\t 路線名：国道273号 \t\t \t\t \t\t\t TEL"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅香りの里たきのうえ",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E9%A6%99%E3%82%8A%E3%81%AE%E9%87%8C%E3%81%9F%E3%81%8D%E3%81%AE%E3%81%86%E3%81%88",
+   "domain": "ja.wikipedia.org",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "年末年始"
+    }
+   ],
+   "read_at": "2026-12-08T11:17:50+09:00",
+   "read_pages": [
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E9%A6%99%E3%82%8A%E3%81%AE%E9%87%8C%E3%81%9F%E3%81%8D%E3%81%AE%E3%81%86%E3%81%88"
+   ],
+   "endereco": "〒   099-5602  北海道紋別郡滝上町  旭町     座標"
   }
  ],
- "answered": 2,
+ "answered": 4,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: PODE",
-  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅「香りの里たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: PODE · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅香りの里たきのうえ】 Tem banho ou onsen: NÃO PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 5,
+ "eye_errors": {
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+ },
+ "eye_calls": 8,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }

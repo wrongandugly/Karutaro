@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 121,
  "want_what": "道の駅 南ふらの (北海道空知郡南富良野町)",
- "swept_at": "2026-12-08T09:43:45+09:00",
+ "swept_at": "2026-12-08T11:10:59+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,8 +13,10 @@
  "swept": 9,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "3 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
   "10 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
@@ -22,12 +24,12 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 3
   },
   {
    "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
-   "found": 3
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -50,12 +52,25 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "estacionada": {
-  "motivo": "TEMPO",
-  "nota": "orcamento de 12 chamadas de olho estourou sem completar a leitura"
- },
- "parcial": true,
- "eye_error": "estacionada: orcamento de olho",
+ "armadilha": [
+  {
+   "lugar": "南ふらの",
+   "criterio": "onsen",
+   "pergunta": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "não_diz",
+   "motivo": "token_interno",
+   "url": "https://www.bus-trip.jp/magazine/kankonews/hokkaido/13916"
+  }
+ ],
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -88,7 +103,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "http://town.minamifurano.hokkaido.jp/"
    ]
@@ -103,7 +118,8 @@
      "criterion": "onsen",
      "label": "Tem banho/onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "rebaixado"
     },
     {
      "criterion": "shachuu",
@@ -124,7 +140,7 @@
      "quote": "営業時間 9:00～17:00（6～9月は19:00まで）"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18788"
    ],
@@ -132,7 +148,7 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 南ふらの",
+   "name": "南ふらの",
    "url": "https://hokkaido-michinoeki.jp/michinoeki/222/",
    "domain": "hokkaido-michinoeki.jp",
    "answers": [
@@ -158,10 +174,10 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "休館日\n年末年始（12月31日～1月2日）\n開館時間 \n  道の駅、売店  \n　9：00～17：00（4月～5月、10月～3月）\n9：00～18：00（6月、9月）\n9：00～19：00（7月、8月）"
+     "quote": "2025年4月26日にリニューアルオープンしました。"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/222/",
     "https://hokkaido-michinoeki.jp/stamprally2026",
@@ -191,23 +207,23 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar? Tem dog run?",
      "verdict": "sim",
-     "quote": "ドッグランも完備。ぜひ、愛犬と一緒に遊びに来て下さい。"
+     "quote": "ドッグランも完備。"
     },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "詳しい営業時間等はこちらをご覧ください 営業時間を見る（PDF）"
+     "quote": "※「なんぷアドベンチャーパーク」は積雪のため冬期間閉鎖いたします。"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://minamifurano-kousya.com/"
    ]
   },
   {
-   "layer": "oficial",
-   "name": "道の駅南ふらの",
+   "layer": "fora_do_assunto",
+   "name": "複合商業施設（道の駅を核としたまちの賑わい拠点施設）",
    "url": "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
    "domain": "www.town.minamifurano.hokkaido.jp",
    "answers": [
@@ -233,10 +249,10 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "※2024年12月：道の駅を核としたまちの賑わい拠点施設　営業時間一覧"
+     "quote": "令和４年４月２７日開業"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://www.town.minamifurano.hokkaido.jp/sightseeing/%E8%A4%87%E5%90%88%E5%95%86%E6%A5%AD%E6%96%BD%E8%A8%AD%EF%BC%88%E9%81%93%E3%81%AE%E9%A7%85%E3%82%92%E6%A0%B8%E3%81%A8%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A1%E3%81%AE%E8%B3%91%E3%82%8F%E3%81%84%E6%8B%A0/",
     "https://www.town.minamifurano.hokkaido.jp/sightseeing/access/"
@@ -244,7 +260,7 @@
   },
   {
    "layer": "fora_do_assunto",
-   "name": "Npo法人南富良野まちづくり観光協会",
+   "name": "Minami Furano",
    "url": "https://www.minamifurano.jp/",
    "domain": "www.minamifurano.jp",
    "answers": [
@@ -269,58 +285,18 @@
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "南富良野まちづくり観光協会"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://www.minamifurano.jp/"
    ]
   },
   {
    "layer": "artigo",
-   "name": "かなやま湖オートキャンプ場・かなやま湖畔キャンプ場",
-   "url": "https://www.bus-trip.jp/magazine/kankonews/hokkaido/13916",
-   "domain": "www.bus-trip.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho/onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "「かなやま湖保養センター」に大浴場があり、入浴時間は、12時から午後6時まで、5月から10月までは12時から午後8時まで、大人500円、小学生250円、幼児は100円です。"
-    },
-    {
-     "criterion": "shachuu",
-     "label": "Há regras sobre dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem dog run?",
-     "verdict": "sim",
-     "quote": "管理棟近くに広いドッグランがあり、愛犬家から好評です。"
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-08T09:43:45+09:00",
-   "read_pages": [
-    "https://www.bus-trip.jp/magazine/kankonews/hokkaido/13916",
-    "https://www.bus-trip.jp/tips1.html",
-    "https://minamifurano-kousya.com/camp.php",
-    "https://www.bus-trip.jp/magazine/kankonews/hokkaido/25153",
-    "https://www.bus-trip.jp/magazine/kankonews/hokkaido/24413"
-   ]
-  },
-  {
-   "layer": "artigo",
-   "name": "RVパーク（くるま旅公式WEBサイト）",
+   "name": "Karutaro",
    "url": "https://syachuhaku-blog.fxtec.info/post-3842/",
    "domain": "syachuhaku-blog.fxtec.info",
    "answers": [
@@ -345,11 +321,11 @@
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "休業中のくるま旅施設がございます。"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
     "https://syachuhaku-blog.fxtec.info/post-3842/",
     "https://yuru-to.net/?lat=43.169570843899336&lon=142.57231866607844&z=12&tp=255&ek=1&sp=1&li=1",
@@ -359,10 +335,46 @@
    ]
   },
   {
-   "layer": "artigo",
-   "name": "十勝岳温泉 湯元凌雲閣",
-   "url": "https://www.nap-camp.com/mag/7382",
-   "domain": "www.nap-camp.com",
+   "layer": "fora_do_assunto",
+   "name": "Karutaro",
+   "url": "https://www.youtube.com/watch?v=OPf_3m15gJQ",
+   "domain": "www.youtube.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-08T11:10:59+09:00",
+   "read_pages": [
+    "https://www.youtube.com/watch?v=OPf_3m15gJQ"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "karutaro | TAKIBI（タキビ）",
+   "url": "https://www.takibi-reservation.style/media/writing/karutaro/",
+   "domain": "www.takibi-reservation.style",
    "answers": [
     {
      "criterion": "onsen",
@@ -386,29 +398,26 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 8:00～19:00（最終受付18:30）"
+     "quote": "karutaro | TAKIBI（タキビ） | キャンプ・グランピングなどアウトドアの総合情報サイト"
     }
    ],
-   "read_at": "2026-12-08T09:43:45+09:00",
+   "read_at": "2026-12-08T11:10:59+09:00",
    "read_pages": [
-    "https://www.nap-camp.com/mag/7382",
-    "https://onsen.nifty.com/furano-onsen/onsen000163/",
-    "https://onsen.nifty.com/furano-onsen/onsen000231/",
-    "https://onsen.nifty.com/furano-onsen/onsen000165/",
-    "https://onsen.nifty.com/furano-onsen/onsen000164/"
+    "https://www.takibi-reservation.style/media/writing/karutaro/"
    ]
   }
  ],
- "answered": 4,
+ "answered": 3,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
   "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
   "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
-  "Contexto (sem selo): 【かなやま湖オートキャンプ場・かなやま湖畔キャンプ場】 Tem banho/onsen e quanto custa: PODE · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou.",
-  "Contexto (sem selo): 【十勝岳温泉 湯元凌雲閣】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "Contexto (sem selo): 【Karutaro】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+ },
  "eye_calls": 12,
  "sinais_dificeis": {
   "fetch_falhas": 0,

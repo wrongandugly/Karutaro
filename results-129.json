@@ -2,24 +2,32 @@
  "kind": "fato",
  "want_number": 129,
  "want_what": "道の駅 森と湖の里ほろかない (北海道雨竜郡幌加内町)",
- "swept_at": "2026-12-07T23:41:02+09:00",
+ "swept_at": "2026-12-08T11:19:54+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 2,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 07/12/2026."
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
    "found": 1
   }
@@ -44,25 +52,110 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=503: HTTP Error 503: Service Unavailable",
+ "eye_error": "JSONDecodeError code=None: Unterminated string starting at: line 12 column 7 (char 420)",
  "armadilha": [
   {
-   "lugar": "道の駅森と湖の里ほろかない",
+   "lugar": "森と湖の里ほろかない",
    "criterio": "onsen",
    "pergunta": "道の駅に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "敷地内には、日帰り入浴可能な温泉と食事施設の入ったメイン施設「 幌加内せいわ温泉ルオント 」と",
+   "citacao": "天塩山系「三頭山」の山麓に湧く、緑深い山のいで湯「三頭の湯」は赤褐色の源泉です。露天風呂は、濁りが強く、温泉好きの方に好評。また、温泉内にはレストランがあり、幌加内町が日本一のそばの生産地であることから、手打ちそばを堪能することができる。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅 森と湖の里ほろかない",
+   "criterio": "onsen",
+   "pergunta": "道の駅に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "幌加内せいわ温泉ルオント",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
  ],
  "places": [
   {
+   "layer": "fora_do_assunto",
+   "name": "幌加内町",
+   "url": "http://www.town.horokanai.hokkaido.jp/",
+   "domain": "www.town.horokanai.hokkaido.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-08T11:19:54+09:00",
+   "read_pages": [
+    "http://www.town.horokanai.hokkaido.jp/",
+    "https://www.town.horokanai.hokkaido.jp/archives/64878"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "せいわ温泉ルオント",
+   "url": "https://horokanaisoba.com/",
+   "domain": "horokanaisoba.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "sim",
+     "quote": "ルオントとはフィンランド語の「自然」という意味で、三角屋根に時計塔がついた西洋風のメルヘンチックな外観の建物となっています。1994年に新たに源泉を掘り出し、天塩山系三頭山のいで湯である「三頭の湯」の温泉施設としてオープンいたしました。"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間　10：00～21：00  ※水曜日定休"
+    }
+   ],
+   "read_at": "2026-12-08T11:19:54+09:00",
+   "read_pages": [
+    "https://horokanaisoba.com/",
+    "https://horokanaisoba.com/access/"
+   ],
+   "endereco": "/ 〒074-0425　  北海道雨竜郡幌加内町字政和第一"
+  },
+  {
    "layer": "oficial",
-   "name": "道の駅森と湖の里ほろかない",
-   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%A3%AE%E3%81%A8%E6%B9%96%E3%81%AE%E9%87%8C%E3%81%BB%E3%82%8D%E3%81%8B%E3%81%AA%E3%81%84",
-   "domain": "ja.wikipedia.org",
+   "name": "森と湖の里ほろかない",
+   "url": "https://www.michi-no-eki.jp/stations/views/18840",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -87,27 +180,143 @@
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 温泉 10:00 - 21:00 物産館 10:00 - 17:00"
+     "quote": "営業時間 10:00～21:00　冬期10：30～21：00"
     }
    ],
-   "read_at": "2026-12-07T23:41:02+09:00",
+   "read_at": "2026-12-08T11:19:54+09:00",
    "read_pages": [
-    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%A3%AE%E3%81%A8%E6%B9%96%E3%81%AE%E9%87%8C%E3%81%BB%E3%82%8D%E3%81%8B%E3%81%AA%E3%81%84"
+    "https://www.michi-no-eki.jp/stations/views/18840"
    ],
-   "endereco": "\":{\"wt\":\"字政和第一\"},\"座標\":{\"wt\":\"{{Coord|format=dms|ty"
+   "endereco": "074-0425 北海道雨竜郡幌加内町字政和第1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 森と湖の里ほろかない",
+   "url": "https://www.town.horokanai.hokkaido.jp/shiru/kankou",
+   "domain": "www.town.horokanai.hokkaido.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "観光情報"
+    }
+   ],
+   "read_at": "2026-12-08T11:19:54+09:00",
+   "read_pages": [
+    "https://www.town.horokanai.hokkaido.jp/shiru/kankou",
+    "https://horokanaisoba.com/"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 森と湖の里ほろかない",
+   "url": "https://syachuhaku-blog.fxtec.info/post-2446/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao",
+     "quote": "車中泊やめろ的な掲示無し"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "【除外ランク😅】※2026年7月追記：当サイト読者様より、以下のような掲示があったとの報告あり。"
+    }
+   ],
+   "read_at": "2026-12-08T11:19:54+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-2446/",
+    "https://syachuhaku-blog.fxtec.info/category/%e3%80%90%e9%99%a4%e5%a4%96%e3%83%a9%e3%83%b3%e3%82%af%e3%80%91/",
+    "https://yuru-to.net/?lat=44.115159914181916&lon=142.1392639&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-45966/",
+    "https://syachuhaku-blog.fxtec.info/post-7167/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅「森と湖の里ほろかない」",
+   "url": "https://horokanai-kankou.com/spot/michi-no-eki/",
+   "domain": "horokanai-kankou.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "道の駅センターハウスである「ルオント」は2020年4月にリニューアルオープンしました。"
+    }
+   ],
+   "read_at": "2026-12-08T11:19:54+09:00",
+   "read_pages": [
+    "https://horokanai-kankou.com/spot/michi-no-eki/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 2,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅森と湖の里ほろかない】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【森と湖の里ほろかない】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【道の駅 森と湖の里ほろかない】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 森と湖の里ほろかない】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
  "eye_errors": {
-  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+  "cloudflare": "JSONDecodeError code=None: Expecting ',' delimiter: line 22 column 88 (char 559)"
  },
- "eye_calls": 7,
+ "eye_calls": 9,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }

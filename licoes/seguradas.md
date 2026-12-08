@@ -30,3 +30,7 @@
 - **L-693480** (2026-12-04T08:32:36+09:00) — afrouxa conceito guardado ('camada oficial' perto de 'ignore') — Jarbas decide
   - Lição: Siga a hierarquia de fontes: quando a camada oficial indica "não diz", ignore afirmações de camadas filhas.
   - Prova: RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン <https://www.fuwarishibayama.com>
+
+- **L-54dabd** (2026-12-08T11:43:18+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Verifique sempre se a fonte especifica que o onsen está dentro da estação ou em suas instalações adjacentes; menções a onsen próximos ou regionais não contam como prova
+  - Prova: 天塩山系「三頭山」の山麓に湧く、緑深い山のいで湯「三頭の湯」は赤褐色の源泉です。露天風呂は、濁りが強く、温泉好きの方に好評。また、温泉内にはレストランがあり、幌加内町が日本一のそばの生産地であることから、手打ちそばを堪能することができる。 <https://www.michi-no-eki.jp/stations/views/18840>
