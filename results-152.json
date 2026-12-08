@@ -2,32 +2,26 @@
  "kind": "fato",
  "want_number": 152,
  "want_what": "道の駅 まえばし赤城 (群馬県前橋市)",
- "swept_at": "2026-12-06T09:10:07+09:00",
+ "swept_at": "2026-12-08T22:23:30+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 0,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 7,
+ "swept": 1,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 6
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
+   "found": 0
   }
  ],
  "passada": "completa",
@@ -50,96 +44,25 @@
    "label": "Estação está fechada?"
   }
  ],
- "armadilha": [
-  {
-   "lugar": "道の駅まえばし赤城",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "お風呂 （まえばし赤城の湯）               癒しと至福の贅沢時間",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅まえばし赤城",
-   "criterio": "dog",
-   "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "sim",
-   "citacao": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ",
-   "tipo": "fragmento",
-   "acao": "confirmado"
-  },
-  {
-   "lugar": "道の駅まえばし赤城",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温浴施設のまえばし赤城の湯がある。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "HTTPError code=503: HTTP Error 503: Service Unavailable",
  "places": [
   {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://maebashi-akagi.jp/",
-   "domain": "maebashi-akagi.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "sim",
-     "quote": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "現在の駐車場状況 空"
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://maebashi-akagi.jp/",
-    "https://maebashi-akagi.jp/faq/",
-    "https://maebashi-akagi.jp/facilities/",
-    "https://maebashi-akagi.jp/access/"
-   ]
-  },
-  {
-   "layer": "oficial",
-   "name": "まえばし赤城",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
     },
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
@@ -150,11 +73,11 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
     }
    ],
-   "read_at": "2026-12-06T09:10:07+09:00",
+   "read_at": "2026-12-08T22:23:30+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
     "http://www.yoshioka-onsen.jp/",
@@ -163,205 +86,18 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒371-0048　群馬県前橋市田口町36番地"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://www.maebashi-cvb.com/spot/8811",
-   "domain": "www.maebashi-cvb.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 9:30-15:00    休業日  年末年始（12月30日～1月3日）"
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://www.maebashi-cvb.com/spot/8811",
-    "https://www.maebashi-cvb.com/access"
-   ],
-   "endereco": "〒371-0048　群馬県前橋市田口町36　道の駅まえばし赤城内    電話番号   027-212"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅「まえばし赤城」",
-   "url": "https://rsmj.co.jp/",
-   "domain": "rsmj.co.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://rsmj.co.jp/"
-   ],
-   "endereco": "群馬県前橋市古市町118"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 まえばし赤城",
-   "url": "https://page.line.me/969jteyx",
-   "domain": "page.line.me",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "各店舗の営業時間は、施設案内ページをご覧ください。"
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://page.line.me/969jteyx"
-   ]
-  },
-  {
-   "layer": "artigo",
-   "name": "道の駅 (群馬県・駐車場499台・入浴施設あり)",
-   "url": "https://www.gltjp.com/ja/directory/item/16522/",
-   "domain": "www.gltjp.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "そして、数ある道の駅でも珍しいのが入浴施設を備えており、旅の汗がながせること。浴場には女性唯一のペンキ絵師・田中みずきさんによるペンキ絵の赤城山の背景画が描かれて、ビジュアルも楽しみながらリラックスできる内容だ。"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "sim",
-     "quote": "店内へのペットを連れてのご入店はご遠慮いただいております（盲導犬同伴の入店は可能）。ペットとお食事ができるテラス席がございますので、ご利用ください。"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://www.gltjp.com/ja/directory/item/16522/",
-    "https://www.gltjp.com/ja/catalog/directory/traffic/"
-   ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://shachuhaku-note.com/spots/gunma/c316a93f9/michinoeki-maebashiakagi",
-   "domain": "shachuhaku-note.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "入浴してそのまま休めるため、車中泊の拠点に向いています。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao",
-     "quote": "道の駅まえばし赤城では、店内へのワンちゃん・ペットを連れてのご入店はご遠慮いただいております。"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間は 9時 〜 22時 。休館日は12月30日〜1月3日"
-    }
-   ],
-   "read_at": "2026-12-06T09:10:07+09:00",
-   "read_pages": [
-    "https://shachuhaku-note.com/spots/gunma/c316a93f9/michinoeki-maebashiakagi"
-   ]
   }
  ],
- "answered": 4,
+ "answered": 0,
  "verdict": [
-  "Li 6 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅まえばし赤城】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE",
-  "【道の駅まえばし赤城】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 まえばし赤城】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "Contexto (sem selo): 【道の駅 (群馬県・駐車場499台・入浴施設あり)】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou."
+  "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
- "eye_errors": {},
- "eye_calls": 10,
+ "eye_errors": {
+  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 2,
+  "fetch_falhas": 3,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
