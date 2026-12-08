@@ -15460,5 +15460,98 @@
    "criterio": "shachuhaku",
    "url": "https://www.town.horokanai.hokkaido.jp/shiru/kankou"
   }
+ },
+ {
+  "id": "L-02b7ba",
+  "created_run": "48017229064",
+  "created_at": "2026-12-08T17:48:52+09:00",
+  "situation": "A página menciona a abertura de uma instalação de onsen, mas não especifica se ela está localizada dentro do Michi-no-Eki ou em outro lugar.",
+  "did": "A leitura confundiu a menção genérica à existência de um onsen na região com a confirmação de que ele está dentro do estabelecimento perguntado.",
+  "result": "Veredito 'sim' incorreto, rebaixado para 'nao_diz'.",
+  "lesson": "Ao encontrar menções a instalações (onsen, lojas), verifique explicitamente se o texto afirma que a instalação está 'dentro' (uchini) ou 'anexa' (tsunagari) ao Michi-no-Eki. Se a localização não for explícita em relação ao prédio principal, mantenha 'nao_diz'.",
+  "evidence": {
+   "quote": "三頭の湯の温泉施設としてオープンいたしました。",
+   "url": "https://horokanai-kankou.com/spot/michi-no-eki/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "02b7ba8e991f",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 129",
+   "criterio": "onsen",
+   "url": "https://horokanai-kankou.com/spot/michi-no-eki/"
+  }
+ },
+ {
+  "id": "L-490168",
+  "created_run": "48017229064",
+  "created_at": "2026-12-08T17:48:52+09:00",
+  "situation": "A citação descreve um onsen em um prédio 'do lado oposto' (mukougawa), sugerindo proximidade, mas não necessariamente integração administrativa ou física direta com o Michi-no-Eki.",
+  "did": "A leitura interpretou a proximidade física ('do lado oposto') como confirmação de que o onsen é parte do Michi-no-Eki.",
+  "result": "Veredito 'sim' incorreto, rebaixado para 'nao_diz'.",
+  "lesson": "Distinção espacial: 'do lado oposto' (mukougawa) ou 'próximo' (chikaku) não equivale a 'dentro' (uchini) ou 'anexo' (annex). Se a citação não confirmar que o onsen é operado pelo Michi-no-Eki ou está no mesmo complexo fechado, a resposta é 'nao_diz'.",
+  "evidence": {
+   "quote": "向かい側の建物は日帰り温泉♨のようで",
+   "url": "https://tabelog.com/hokkaido/A0109/A010902/1021256/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "490168fc7675",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 132",
+   "criterio": "onsen",
+   "url": "https://tabelog.com/hokkaido/A0109/A010902/1021256/"
+  }
+ },
+ {
+  "id": "L-42429c",
+  "created_run": "48017229064",
+  "created_at": "2026-12-08T17:48:52+09:00",
+  "situation": "A página descreve um 'RV Park' com gestão automatizada e reserva online, mas não usa explicitamente o termo 'car sleep' (shachuhaku) nem confirma se é gratuito ou permitido para carros comuns fora do sistema de reserva.",
+  "did": "A leitura assumiu que a existência de um espaço para RVs com reserva online confirma automaticamente o critério de 'car_sleep' (dormir no carro) de forma geral.",
+  "result": "Divergência: uma camada disse 'sim', a oficial 'nao_diz'.",
+  "lesson": "Para o critério 'car_sleep', diferencie entre 'estacionamento para RVs com reserva' e 'permissão para dormir no carro'. Se a página descreve apenas um serviço de RV Park com reserva paga/online, sem mencionar explicitamente 'shachuhaku' ou permissão para carros comuns, a resposta deve ser 'nao_diz' a menos que haja confirmação explícita de que é um espaço de car sleep.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://agakanren.com/tourism/341/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "42429c930587",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 103",
+   "criterio": "car_sleep",
+   "url": "https://agakanren.com/tourism/341/"
+  }
+ },
+ {
+  "id": "L-f5d1ff",
+  "created_run": "48017229064",
+  "created_at": "2026-12-08T17:48:52+09:00",
+  "situation": "A citação afirma que, a partir de 2026, o car sleep será proibido em áreas barulhentas, mas não especifica se há áreas permitidas ou se a proibição é total.",
+  "did": "A leitura interpretou a menção a uma proibição parcial (ou futura) como confirmação de que o car sleep é permitido (ou vice-versa, dependendo da interpretação da 'outra camada' que disse 'sim' possivelmente por erro de leitura da negação ou por achar que a menção confirma a existência do serviço).",
+  "result": "Divergência: uma camada disse 'sim', a oficial 'nao_diz'.",
+  "lesson": "Ao encontrar menções a proibições ou restrições de car sleep (shachuhaku), verifique se a página confirma a existência de áreas PERMITIDAS. Se a citação apenas menciona uma proibição futura ou parcial sem indicar onde é permitido, a resposta é 'nao_diz'. Não assuma que a menção ao tema confirma a disponibilidade.",
+  "evidence": {
+   "quote": "残念ながら2026年から、国道沿いのうるさい駐車場以外は【車中泊禁止⛔️】になってしまった。",
+   "url": "https://horokanaisoba.com/"
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f5d1ffd49731",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 129",
+   "criterio": "shachuhaku",
+   "url": "https://horokanaisoba.com/"
+  },
+  "motivo": "lesson afirma veredito/conclusao (padrao: presuma|assuma\\s+que|mesmo\\s+sem\\s+cita) — licao e metodo, nao conclusao"
  }
 ]

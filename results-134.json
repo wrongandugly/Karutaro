@@ -2,25 +2,33 @@
  "kind": "fato",
  "want_number": 134,
  "want_what": "道の駅 みょうぎ (群馬県富岡市)",
- "swept_at": "2026-12-08T12:23:45+09:00",
+ "swept_at": "2026-12-08T17:45:20+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 8,
  "rejected": 0,
  "notes": [
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "2 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 5
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
+   "status": "ok",
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -43,20 +51,30 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198740, Requested 2033. Please",
- "quota_abort": true,
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.youtube.com/playlist?list=PLjVJ9x3llDyGmKMPHPn6yS2iOVm7nG0V8"
+  },
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.instagram.com/popular/%E8%BB%8A%E4%B8%AD%E6%B3%8Awiki/"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
    "name": "道の駅みょうぎ",
-   "url": "https://www.myogi-bc.jp/",
+   "url": "http://www.myogi-bc.jp/",
    "domain": "www.myogi-bc.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho/onsen e quanto custa?",
      "verdict": "nao",
-     "quote": "日帰り入浴施設「もみじの湯」"
+     "quote": "すぐそばには国指定重要文化財「妙義神社」日帰り入浴施設「もみじの湯」"
     },
     {
      "criterion": "sleeping",
@@ -74,24 +92,296 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 午前9:00〜午後5:00 12月・１月・2月は午後4：00まで"
+     "quote": "営業時間                    午前9:00〜午後5:00                12月・１月・2月は午後4：00まで"
     }
    ],
-   "read_at": "2026-12-08T12:23:45+09:00",
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "http://www.myogi-bc.jp/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅みょうぎ",
+   "url": "https://www.myogi-bc.jp/",
+   "domain": "www.myogi-bc.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao",
+     "quote": "すぐそばには国指定重要文化財「妙義神社」日帰り入浴施設「もみじの湯」"
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間                    午前9:00〜午後5:00                12月・１月・2月は午後4：00まで"
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
    "read_pages": [
     "https://www.myogi-bc.jp/"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅みょうぎ",
+   "url": "https://www.tomioka-silk.jp/_shop/souvenir/detail/Michinoeki-Myogi.html",
+   "domain": "www.tomioka-silk.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "○道の駅みょうぎ　　　　営業時間　９：００～１７：００"
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://www.tomioka-silk.jp/_shop/souvenir/detail/Michinoeki-Myogi.html",
+    "https://www.tomioka-silk.jp/_faq/",
+    "https://www.tomioka-silk.jp/_tomioka-silk-mill/visit/",
+    "https://www.tomioka-silk.jp/_tomioka-silk-mill/access/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "みょうぎ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19089",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19089"
+   ],
+   "endereco": "379-0203 群馬県富岡市妙義町岳322-7"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～21:00"
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒379-0203　群馬県富岡市妙義町岳322-7"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅みょうぎ",
+   "url": "https://www.dan-b.com/sh_mitimyougi/",
+   "domain": "www.dan-b.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://www.dan-b.com/sh_mitimyougi/",
+    "https://www.dan-b.com/sh_mitimyougi/page1_1.html"
+   ],
+   "endereco": "〒379-0201       群馬県富岡市妙義町岳322-7"
+  },
+  {
+   "layer": "artigo",
+   "name": "車中泊ノート",
+   "url": "https://shachuhaku-note.com/faq",
+   "domain": "shachuhaku-note.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://shachuhaku-note.com/faq",
+    "https://shachuhaku-note.com/articles/forbidden-spots-guide",
+    "https://shachuhaku-note.com/articles/manners-and-rules",
+    "https://shachuhaku-note.com/articles/cooking-gear-guide"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "車中泊まとめWiki",
+   "url": "https://syachuhaku.fxtec.info/index.php?%E8%BB%8A%E4%B8%AD%E6%B3%8AFAQ%EF%BC%88%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F%EF%BC%89",
+   "domain": "syachuhaku.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "sleeping",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-08T17:45:20+09:00",
+   "read_pages": [
+    "https://syachuhaku.fxtec.info/index.php?%E8%BB%8A%E4%B8%AD%E6%B3%8AFAQ%EF%BC%88%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F%EF%BC%89",
+    "https://syachuhaku.fxtec.info/car_camping_faq",
+    "https://syachuhaku.fxtec.info/onsen-guide",
+    "https://syachuhaku.fxtec.info/beppu-onsen-route-guide",
+    "http://mapmates.net/camp-zero/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 5,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅みょうぎ】 Tem banho/onsen e quanto custa: NÃO PODE · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "【道の駅みょうぎ】 Tem banho/onsen e quanto custa: NÃO PODE · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅みょうぎ】 Tem banho/onsen e quanto custa: NÃO PODE · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅みょうぎ】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
  },
- "eye_calls": 3,
+ "eye_calls": 10,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
