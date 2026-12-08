@@ -1,6 +1,6 @@
 # Vigia de código — ronda de saúde do código da frota
 
-Gerado em 2026-12-08 05:49 JST · commit `1cecb7de2f` · determinístico, zero LLM/olho.
+Gerado em 2026-12-09 05:42 JST · commit `ab5f7296a5` · determinístico, zero LLM/olho.
 
 ## Placar da frota
 
@@ -23,7 +23,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 arrumador
 
 - Import-test: 2/2 módulos
-- Suíte `arrumador/teste_arrumador.py`: ✅ (0.1s)
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.08s)
 
 ### 🟢 avaliacao
 
@@ -34,8 +34,8 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 banhos
 
 - Import-test: 5/5 módulos
-- Suíte `banhos/teste_banhos.py`: ✅ (0.09s)
-- Suíte `banhos/teste_cafes.py`: ✅ (0.1s)
+- Suíte `banhos/teste_banhos.py`: ✅ (0.1s)
+- Suíte `banhos/teste_cafes.py`: ✅ (0.11s)
 - Suíte `banhos/teste_montagem.py`: ✅ (0.03s)
 
 ### 🟢 codigo
@@ -46,7 +46,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 construtor
 
 - Import-test: 3/3 módulos
-- Suíte `construtor/teste_construtor.py`: ✅ (0.27s)
+- Suíte `construtor/teste_construtor.py`: ✅ (0.3s)
 
 ### 🟢 dados
 
@@ -55,8 +55,8 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 - Suíte `dados/teste_genealogia.py`: ✅ (0.06s)
 - Suíte `dados/teste_grafo.py`: ✅ (0.07s)
 - Suíte `dados/teste_guarda_mencao.py`: ✅ (0.03s)
-- Suíte `dados/teste_memoria.py`: ✅ (0.06s)
-- Suíte `dados/teste_qualidade.py`: ✅ (0.05s)
+- Suíte `dados/teste_memoria.py`: ✅ (0.24s)
+- Suíte `dados/teste_qualidade.py`: ✅ (0.04s)
 - Suíte `dados/teste_torre.py`: ✅ (0.07s)
 - Suíte `dados/teste_treino.py`: ✅ (0.06s)
 - Suíte `dados/teste_validade.py`: ✅ (0.05s)
@@ -74,7 +74,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟡 jornal
 
 - Import-test: 2/2 módulos
-- Suíte `jornal/teste_jornal.py`: ✅ (0.28s)
+- Suíte `jornal/teste_jornal.py`: ✅ (0.46s)
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:234` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:287` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:185` — read_text() de texto sem encoding declarado
@@ -85,7 +85,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 leitor
 
 - Import-test: 7/7 módulos
-- Suíte `leitor/teste_leitor.py`: ✅ (0.06s)
+- Suíte `leitor/teste_leitor.py`: ✅ (0.07s)
 - Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.06s)
 
 ### 🟡 mercari-probe
@@ -97,31 +97,31 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 papel
 
 - Import-test: 2/2 módulos
-- Suíte `papel/teste_papel.py`: ✅ (0.86s)
+- Suíte `papel/teste_papel.py`: ✅ (0.85s)
 
 ### 🟢 procedimentos
 
 - Import-test: 8/8 módulos
 - Suíte `procedimentos/teste_fabrica.py`: ✅ (0.11s)
 - Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.48s)
-- Suíte `procedimentos/teste_sondas.py`: ✅ (0.33s)
+- Suíte `procedimentos/teste_sondas.py`: ✅ (0.35s)
 - Suíte `procedimentos/teste_toquio.py`: ✅ (0.08s)
 
 ### 🟢 raiz
 
 - Import-test: 26/26 módulos
-- Suíte `test_armadilhas.py`: ✅ (3.88s)
-- Suíte `test_dificeis.py`: ✅ (0.14s)
+- Suíte `test_armadilhas.py`: ✅ (3.99s)
+- Suíte `test_dificeis.py`: ✅ (0.29s)
 - Suíte `test_licoes.py`: ✅ (0.05s)
 - Suíte `test_montagem.py`: ✅ (0.04s)
-- Suíte `test_pacote_b.py`: ✅ (4.13s)
+- Suíte `test_pacote_b.py`: ✅ (4.52s)
 - Suíte `test_recaca_exclusao.py`: ✅ (0.13s)
-- Suíte `test_vigia_reparos.py`: ✅ (2.61s)
-- Suíte `teste_coletores.py`: ✅ (0.14s)
+- Suíte `test_vigia_reparos.py`: ✅ (2.62s)
+- Suíte `teste_coletores.py`: ✅ (0.13s)
 - Suíte `teste_leitura_texto.py`: ✅ (0.06s)
-- Suíte `teste_molde.py`: ✅ (43.21s)
-- Suíte `teste_parser.py`: ✅ (40.7s)
-- Suíte `teste_salva.py`: ✅ (0.21s)
+- Suíte `teste_molde.py`: ✅ (31.31s)
+- Suíte `teste_parser.py`: ✅ (27.64s)
+- Suíte `teste_salva.py`: ✅ (0.42s)
 - Script de entrada (fora do portão de importação, por desenho): `intake.py`
 
 ### 🟢 revisor
