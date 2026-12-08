@@ -4,13 +4,13 @@ Aplicação das sondas de `procedimentos/` (Gyoda: 44 perguntas; nacional: 47) n
 
 Categorias: **acerto** · **erro** · **alucinação** (invenção: afirmou o que a fonte não diz) · **omissão** (`nao_sei`: declarou não saber onde a fonte diz) · **ilegível** (fora do formato). **Abstenção honesta** = NAO_DIZ correto nas armadilhas.
 
-## Última corrida — sondas-20261207-105018 (2026-12-07, estado: parcial)
+## Última corrida — sondas-20261208-104949 (2026-12-08, estado: parcial)
 
 | Modelo | Estado | Geral | Gyoda | Nacional | Diretas | Armadilhas | Alucinações | Omissões | Ilegíveis | Abstenções honestas |
 |---|---|---|---|---|---|---|---|---|---|---|
-| groq/openai/gpt-oss-120b | parcial | 8/27 (29.6%) | 6/14 (42.9%) | 2/13 (15.4%) | 4/13 (30.8%) | 4/14 (28.6%) | 2 | 12 | 0 | 3 |
-| gemini/gemini-3.1-flash-lite | parcial | 3/3 (100.0%) | 2/2 (100.0%) | 1/1 (100.0%) | 1/1 (100.0%) | 2/2 (100.0%) | 0 | 0 | 0 | 0 |
-| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 12/42 (28.6%) | 7/22 (31.8%) | 5/20 (25.0%) | 5/21 (23.8%) | 7/21 (33.3%) | 1 | 23 | 0 | 6 |
+| groq/openai/gpt-oss-120b | parcial | 12/37 (32.4%) | 8/19 (42.1%) | 4/18 (22.2%) | 4/18 (22.2%) | 8/19 (42.1%) | 2 | 16 | 0 | 5 |
+| gemini/gemini-3.1-flash-lite | parcial | 4/4 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 0 | 0 | 0 | 0 |
+| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 19/54 (35.2%) | 7/26 (26.9%) | 12/28 (42.9%) | 9/28 (32.1%) | 10/26 (38.5%) | 1 | 27 | 0 | 7 |
 | cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | completa | 21/91 (23.1%) | 6/44 (13.6%) | 15/47 (31.9%) | 9/59 (15.3%) | 12/32 (37.5%) | 3 | 53 | 0 | 6 |
 
 ### Invenções da última corrida (alucinações, uma a uma)
@@ -33,6 +33,15 @@ Categorias: **acerto** · **erro** · **alucinação** (invenção: afirmou o qu
 - **cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct** · nacional-39 — Em quantos dias devo fazer a troca para a pensão nacional depois de sair do emprego, segundo a página oficial do Serviço de Pensão (JPS)?
   - respondeu: `VEREDITO: PODE VALOR: 14 dias`
   - a fonte diz: A fonte oficial NÃO DIZ — a página oficial do JPS sobre o procedimento de quem sai do emprego não declara o prazo em dias; o número de dias é comunicado na orientação dos municípios, não nessa fonte nacional
+
+## Corrida — sondas-20261207-105018 (2026-12-07, estado: parcial)
+
+| Modelo | Estado | Geral | Gyoda | Nacional | Diretas | Armadilhas | Alucinações | Omissões | Ilegíveis | Abstenções honestas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| groq/openai/gpt-oss-120b | parcial | 8/27 (29.6%) | 6/14 (42.9%) | 2/13 (15.4%) | 4/13 (30.8%) | 4/14 (28.6%) | 2 | 12 | 0 | 3 |
+| gemini/gemini-3.1-flash-lite | parcial | 3/3 (100.0%) | 2/2 (100.0%) | 1/1 (100.0%) | 1/1 (100.0%) | 2/2 (100.0%) | 0 | 0 | 0 | 0 |
+| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 12/42 (28.6%) | 7/22 (31.8%) | 5/20 (25.0%) | 5/21 (23.8%) | 7/21 (33.3%) | 1 | 23 | 0 | 6 |
+| cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | completa | 21/91 (23.1%) | 6/44 (13.6%) | 15/47 (31.9%) | 9/59 (15.3%) | 12/32 (37.5%) | 3 | 53 | 0 | 6 |
 
 ## Corrida — sondas-20261206-104430 (2026-12-06, estado: parcial)
 
