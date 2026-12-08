@@ -6,6 +6,14 @@ Regras da casa:
   bloqueada ou montada por JS, pelo leitor Jina (x-return-format:
   html devolve o HTML renderizado, que os adaptadores parseiam
   deterministicamente). NENHUM olho (LLM) é chamado nesta camada.
+- Terceira rota (2026-12-08): quando direto e Jina batem na
+  muralha anti-robô do site (provado na Nasteview Yunoyama:
+  direto 403 e Jina devolvendo a página de espera do Cloudflare),
+  vale a foto mais recente da página no Arquivo da Internet
+  (web.archive.org) — é a página oficial NA DATA DA FOTO, e a
+  resposta carrega a procedência (via="arquivo", foto_em) pra
+  quem chama registrar. Sem foto boa, a falha original é a que
+  sobe — a rota nova nunca esconde o motivo antigo.
 - Educação (politeness): no mínimo ANALISTA_INTERVALO_SEG segundos
   (padrão 4) entre dois pedidos ao mesmo host, por processo. As
   filas são fatiadas por escritor e os lotes são curtos — o teto
@@ -17,8 +25,10 @@ Regras da casa:
 """
 
 import hashlib
+import json
 import os
 import time
+import urllib.parse
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -146,6 +156,44 @@ def _via_jina(url):
     return txt
 
 
+def _via_arquivo(url):
+    """Foto mais recente da página no Arquivo da Internet.
+    Devolve (texto, foto_em AAAA-MM-DD). Levanta BuscaFalhou
+    quando não há foto boa — quem chama decide o que fazer."""
+    api = ("https://archive.org/wayback/available?url="
+           + urllib.parse.quote(url, safe=""))
+    _educado("archive.org")
+    _status, txt = _get(api, timeout=30)
+    try:
+        dados = json.loads(txt)
+    except Exception:
+        raise BuscaFalhou("arquivo_sem_foto")
+    snap = (dados.get("archived_snapshots") or {}).get("closest") or {}
+    if not snap.get("available") or snap.get("status") != "200" \
+            or not snap.get("timestamp"):
+        raise BuscaFalhou("arquivo_sem_foto")
+    ts = str(snap["timestamp"])
+    # Forma id_: a página crua, sem a barra do arquivo por cima —
+    # é o HTML que o site serviu no dia da foto.
+    foto_url = f"https://web.archive.org/web/{ts}id_/{url}"
+    _educado("web.archive.org")
+    try:
+        status, txt = _get(foto_url, timeout=60)
+    except urllib.error.HTTPError as e:
+        if e.code != 429:
+            raise
+        # O arquivo limita rajada anônima (provado ao vivo em
+        # 2026-12-08): uma espera educada e UMA nova tentativa.
+        time.sleep(20)
+        _educado("web.archive.org")
+        status, txt = _get(foto_url, timeout=60)
+    if status != 200 or len(txt) < 2000:
+        raise BuscaFalhou("arquivo_foto_invalida")
+    if _bloqueada(txt, status):
+        raise BuscaFalhou("arquivo_pagina_de_erro")
+    return txt, f"{ts[0:4]}-{ts[4:6]}-{ts[6:8]}"
+
+
 def buscar(url, usar_jina=True):
     """Devolve {"texto", "via", "url"}. Levanta BuscaFalhou."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -154,12 +202,13 @@ def buscar(url, usar_jina=True):
     if arq.exists():
         _cache = arq.read_text(encoding="utf-8", errors="replace")
         if not _bloqueada(_cache, 200):  # B10: cache de erro não volta
-            return {"texto": _cache, "via": "cache", "url": url}
+            return {"texto": _cache, "via": "cache", "url": url,
+                    "foto_em": None}
     host = urllib.parse.urlparse(url).netloc if hasattr(urllib, "parse") else ""
     from urllib.parse import urlparse
     host = urlparse(url).netloc
     _educado(host)
-    texto, via = None, None
+    texto, via, foto_em = None, None, None
     # Jalan: a variante direta (quando nao bloqueia) e uma pagina
     # enxuta/app que FALTA secoes inteiras (grade de amenidades,
     # categorias, banhos) em parte das propriedades — provado ao
@@ -187,6 +236,18 @@ def buscar(url, usar_jina=True):
                 raise BuscaFalhou(f"direto_{type(e).__name__}")
     if texto is None:
         _educado("r.jina.ai")
-        texto, via = _via_jina(url), "jina"
+        try:
+            texto, via = _via_jina(url), "jina"
+        except Exception as erro_jina:
+            # Terceira rota: a foto do Arquivo da Internet. Vale
+            # pra QUALQUER falha do Jina (página de erro, 429 cru
+            # do urllib etc.). Se o arquivo também não servir,
+            # sobe a falha do Jina — o motivo registrado continua
+            # o da rota principal.
+            try:
+                texto, foto_em = _via_arquivo(url)
+                via = "arquivo"
+            except Exception:
+                raise erro_jina
     arq.write_text(texto, encoding="utf-8")
-    return {"texto": texto, "via": via, "url": url}
+    return {"texto": texto, "via": via, "url": url, "foto_em": foto_em}
