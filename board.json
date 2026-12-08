@@ -1,9 +1,9 @@
 {
  "want": {
-  "number": 140,
-  "what": "道の駅 赤城の恵 (群馬県前橋市)",
+  "number": 147,
+  "what": "道の駅 中山盆地 (群馬県吾妻郡高山村)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20 — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=27 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
   "posted_at": "2026-11-30T13:09:00+09:00",
   "active": true,
@@ -12,29 +12,29 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 140,
-  "want_what": "道の駅 赤城の恵 (群馬県前橋市)",
-  "swept_at": "2026-12-08T20:17:17+09:00",
+  "want_number": 147,
+  "want_what": "道の駅 中山盆地 (群馬県吾妻郡高山村)",
+  "swept_at": "2026-12-08T21:15:43+09:00",
   "fits": [],
-  "fits_total": 5,
+  "fits_total": 0,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 6,
+  "swept": 5,
   "rejected": 0,
   "notes": [
    "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-   "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-   "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+   "4 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+   "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 5
+    "found": 0
    }
   ],
   "passada": "completa",
@@ -42,293 +42,220 @@
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen e quanto custa?"
+    "label": "Tem banho ou onsen?"
    },
    {
-    "id": "shachuhaku",
-    "label": "Pode pernoitar no carro?"
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar e tem dog run?"
+    "label": "Cachorro pode entrar?"
    },
    {
-    "id": "status",
-    "label": "Está fechada ou em reforma?"
-   }
-  ],
-  "armadilha": [
-   {
-    "lugar": "道の駅 赤城の恵",
-    "criterio": "onsen",
-    "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
-    "veredito_antigo": "sim",
-    "veredito_novo": "nao_diz",
-    "citacao": "道の駅内の日帰り温泉「あいのやまの湯」",
-    "tipo": "numero_fora_da_citacao",
-    "acao": "rebaixado"
-   },
-   {
-    "lugar": "道の駅　赤城の恵",
-    "criterio": "onsen",
-    "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
-    "veredito_antigo": "sim",
-    "veredito_novo": "nao_diz",
-    "citacao": "温泉・レストラン「あいのやまの湯」",
-    "tipo": "numero_fora_da_citacao",
-    "acao": "rebaixado"
+    "id": "closed",
+    "label": "Estação está fechada?"
    }
   ],
   "places": [
    {
     "layer": "fora_do_assunto",
+    "name": "道の駅 霊山たけやま",
+    "url": "http://www.takayama-kanko.jp/",
+    "domain": "www.takayama-kanko.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-08T21:15:43+09:00",
+    "read_pages": [
+     "http://www.takayama-kanko.jp/",
+     "http://www.takayama-kanko.jp/access.html"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅 霊山たけやま",
+    "url": "https://www.takayama-kanko.jp/",
+    "domain": "www.takayama-kanko.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-08T21:15:43+09:00",
+    "read_pages": [
+     "https://www.takayama-kanko.jp/",
+     "https://www.takayama-kanko.jp/access.html"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅　中山盆地",
+    "url": "https://takayama-promotion.jp/",
+    "domain": "takayama-promotion.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-08T21:15:43+09:00",
+    "read_pages": [
+     "https://takayama-promotion.jp/",
+     "https://takayama-promotion.jp/pages/faq"
+    ],
+    "endereco": "への発送は現在行っておりません\","
+   },
+   {
+    "layer": "fora_do_assunto",
     "name": "道の駅よしおか温泉",
-    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=27",
     "domain": "www.kanto-michinoeki.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "sim",
-      "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+      "label": "Tem banho ou onsen?",
+      "verdict": "nao_diz",
+      "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
       "verdict": "sim",
       "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
+      "label": "Cachorro pode entrar?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
+      "criterion": "closed",
+      "label": "Estação está fechada?",
       "verdict": "nao",
       "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
      }
     ],
-    "read_at": "2026-12-08T20:17:17+09:00",
+    "read_at": "2026-12-08T21:15:43+09:00",
     "read_pages": [
-     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=27",
      "http://www.yoshioka-onsen.jp/",
      "http://www.ootakionsen.co.jp/",
      "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
      "https://nozawa-onsen.jp/"
     ],
-    "endereco": "〒371-0001　群馬県前橋市荻窪町437-11"
+    "endereco": "〒377-0702　群馬県吾妻郡高山村大字中山2357-1"
    },
    {
-    "layer": "oficial",
-    "name": "道の駅 赤城の恵",
-    "url": "https://www.dan-b.com/sh_ajisai/",
-    "domain": "www.dan-b.com",
+    "layer": "fora_do_assunto",
+    "name": "道の駅霊山たけやま",
+    "url": "https://www.astron.pref.gunma.jp/events/1405roadside.html",
+    "domain": "www.astron.pref.gunma.jp",
     "answers": [
      {
       "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
+      "label": "Tem banho ou onsen?",
       "verdict": "nao_diz",
-      "quote": "",
-      "armadilha": "numero_fora_da_citacao"
+      "quote": ""
      },
      {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
+      "criterion": "car_sleep",
+      "label": "Pode dormir no carro?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
+      "label": "Cachorro pode entrar?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "【味菜】9:30～18:00　【あいのやまの湯】11:00～20:00"
+      "criterion": "closed",
+      "label": "Estação está fechada?",
+      "verdict": "nao_diz",
+      "quote": ""
      }
     ],
-    "read_at": "2026-12-08T20:17:17+09:00",
+    "read_at": "2026-12-08T21:15:43+09:00",
     "read_pages": [
-     "https://www.dan-b.com/sh_ajisai/",
-     "https://www.dan-b.com/sh_ajisai/page1_1.html"
-    ],
-    "endereco": "〒371-0001       群馬県前橋市荻窪町437-11"
-   },
-   {
-    "layer": "oficial",
-    "name": "赤城の恵",
-    "url": "https://www.michi-no-eki.jp/stations/views/19096",
-    "domain": "www.michi-no-eki.jp",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "sim",
-      "quote": "温泉施設11:00~20:00"
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "温泉施設11:00~20:00　農産物直売所9:30~18:00　情報提供コーナー10:00~17:00"
-     }
-    ],
-    "read_at": "2026-12-08T20:17:17+09:00",
-    "read_pages": [
-     "https://www.michi-no-eki.jp/stations/views/19096"
-    ],
-    "endereco": "371-0001 群馬県前橋市荻窪町437-11"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅　赤城の恵",
-    "url": "https://www.maebashi-cvb.com/spot/3003",
-    "domain": "www.maebashi-cvb.com",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "nao_diz",
-      "quote": "",
-      "armadilha": "numero_fora_da_citacao"
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "営業時間  【あいのやまの湯】11:00-20:00 　 【農産物直売所・味菜】9:30-18:00（12月～1月は17:00まで） 【情報提供コーナー】10:00-17:00"
-     }
-    ],
-    "read_at": "2026-12-08T20:17:17+09:00",
-    "read_pages": [
-     "https://www.maebashi-cvb.com/spot/3003",
-     "https://www.maebashi-cvb.com/access"
-    ],
-    "endereco": "〒371-0001　群馬県前橋市荻窪町437-11    電話番号   027-288-0378 （"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅まえばし赤城",
-    "url": "https://maebashi-akagi.jp/facilities",
-    "domain": "maebashi-akagi.jp",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "sim",
-      "quote": "17 まえばし赤城の湯 昭和レトロな温浴施設でリラックス 営業時間 9:00〜22:00 （最終入館 21:30）"
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "営業時間 9:00〜22:00 （最終入館 21:30）"
-     }
-    ],
-    "read_at": "2026-12-08T20:17:17+09:00",
-    "read_pages": [
-     "https://maebashi-akagi.jp/facilities",
-     "https://maebashi-akagi.jp/faq",
-     "https://maebashi-akagi.jp/access",
-     "https://maebashi-akagi.jp/enjoy/eat/king-god"
-    ],
-    "endereco": "〒371-0048 群馬県前橋市田口町36番地"
-   },
-   {
-    "layer": "oficial",
-    "name": "道の駅 赤城の恵",
-    "url": "https://www.nap-camp.com/mag/spot/100110",
-    "domain": "www.nap-camp.com",
-    "answers": [
-     {
-      "criterion": "onsen",
-      "label": "Tem banho ou onsen e quanto custa?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "shachuhaku",
-      "label": "Pode pernoitar no carro?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "dog",
-      "label": "Cachorro pode entrar e tem dog run?",
-      "verdict": "nao_diz",
-      "quote": ""
-     },
-     {
-      "criterion": "status",
-      "label": "Está fechada ou em reforma?",
-      "verdict": "nao",
-      "quote": "営業時間 ／ あいのやまの湯（温泉）11:00〜20:00（最終入館19:30）／農産物直売所「味菜」9:30〜18:00"
-     }
-    ],
-    "read_at": "2026-12-08T20:17:17+09:00",
-    "read_pages": [
-     "https://www.nap-camp.com/mag/spot/100110",
-     "https://www.nap-camp.com/faq",
-     "https://www.nap-camp.com/mag/122439"
-    ],
-    "endereco": "〒371-0001 群馬県前橋市荻窪町437-11"
+     "https://www.astron.pref.gunma.jp/events/1405roadside.html"
+    ]
    }
   ],
-  "answered": 5,
+  "answered": 0,
   "verdict": [
-   "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
-   "【道の駅 赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-   "【赤城の恵】 Tem banho ou onsen e quanto custa: PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-   "【道の駅　赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
   ],
-  "eye_errors": {
-   "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
-  },
-  "eye_calls": 6,
+  "eye_errors": {},
+  "eye_calls": 8,
   "sinais_dificeis": {
-   "fetch_falhas": 0,
+   "fetch_falhas": 2,
    "pdf_falhas": 0,
    "nav_seguida": true
   }
@@ -5938,41 +5865,5 @@
    "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
   }
  ],
- "changes": [
-  {
-   "name": "おおの",
-   "url": "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/04_oono.html",
-   "at": "2026-12-08T19:42:40+09:00",
-   "diffs": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "from": "nao_diz",
-     "to": "sim",
-     "quote": "温泉 \n\t\t\t\t\tおおの「健康の湯」"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "from": "nao_diz",
-     "to": "nao",
-     "quote": "営業時間 9:00～18:00"
-    }
-   ]
-  },
-  {
-   "name": "道の駅　パレットピアおおの",
-   "url": "https://www.kankou-gifu.jp/spot/detail_6010.html",
-   "at": "2026-12-08T19:42:40+09:00",
-   "diffs": [
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
-    }
-   ]
-  }
- ]
+ "changes": []
 }

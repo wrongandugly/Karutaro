@@ -15944,5 +15944,235 @@
    "criterio": "status",
    "url": "http://www.town.kaminokuni.lg.jp/"
   }
+ },
+ {
+  "id": "L-0b67cf",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "A leitura encontrou a palavra \"ドッグラン\" em um fragmento e assumiu que cães são permitidos no local.",
+  "did": "Interpretou a menção genérica de dog run como confirmação de presença de cães.",
+  "result": "Veredito mantido como \"sim\" sem confirmar a política de acompanhantes.",
+  "lesson": "Verifique se a menção de dog run indica permissão de cães ou apenas existência de área de recreação; procure termos como \"同伴可\" ou \"ペット可\".",
+  "evidence": {
+   "quote": "ドッグラン",
+   "url": "https://nakanojo-kanko.jp/spots/%E9%81%93%E3%81%AE%E9%A7%85-%E9%9C%8A%E5%B1%B1%E3%81%9F%E3%81%91%E3%82%84%E3%81%BE/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0b67cf7ff3ee",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 138",
+   "criterio": "dog",
+   "url": "https://nakanojo-kanko.jp/spots/%E9%81%93%E3%81%AE%E9%A7%85-%E9%9C%8A%E5%B1%B1%E3%81%9F%E3%81%91%E3%82%84%E3%81%BE/"
+  }
+ },
+ {
+  "id": "L-02d5a9",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "A leitura encontrou \"足湯\" e concluiu que há onsen.",
+  "did": "Equiparou footbath a onsen completo.",
+  "result": "Veredito alterado para \"sim\" indevidamente.",
+  "lesson": "Distinga footbath (足湯) de onsen completo; só responda \"sim\" se houver termos como \"温泉\" ou \"入浴施設\" que indiquem banho completo.",
+  "evidence": {
+   "quote": "足湯",
+   "url": "https://www.vill.showa.gunma.jp/kurashi/kurashi/kokyosshisetsu/2017-0330-1111-1.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "02d5a9dece43",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 142",
+   "criterio": "onsen",
+   "url": "https://www.vill.showa.gunma.jp/kurashi/kurashi/kokyosshisetsu/2017-0330-1111-1.html"
+  }
+ },
+ {
+  "id": "L-449cf7",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Não houve citação de onsen; a leitura manteve \"nao\" mas depois rebaixou para \"nao_diz\".",
+  "did": "Assumiu ausência de informação como ausência de onsen.",
+  "result": "Veredito final \"nao_diz\" sem evidência.",
+  "lesson": "Exija citação explícita de termos como \"温泉\", \"入浴\" ou \"足湯\" antes de afirmar presença ou ausência; caso contrário, use \"nao_diz\".",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅 八ッ場ふるさと館\", \"criterio\": \"onsen\", \"pergunta\": \"道の駅八ッ場ふるさと館に温泉施設はありますか？また、入浴料金はいくらですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://tabelog.com/gunma/A1004/A100402/10013284/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "449cf7204b01",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 146",
+   "criterio": "onsen",
+   "url": "https://tabelog.com/gunma/A1004/A100402/10013284/"
+  }
+ },
+ {
+  "id": "L-125a26",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um onsen próximo a 6.1 km.",
+  "did": "Confundiu onsen próximo com onsen no local.",
+  "result": "Inconsistência entre camadas.",
+  "lesson": "Confirme se a instalação está dentro do recinto do local; menções de \"近くの\" indicam proximidade, não presença.",
+  "evidence": {
+   "quote": "近くの入浴施設 沢渡温泉共同浴場 温泉 約6.1km",
+   "url": "https://www.town.nakanojo.gunma.jp/site/mithinoeki-takeyama/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "125a26167d50",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 138",
+   "criterio": "onsen",
+   "url": "https://www.town.nakanojo.gunma.jp/site/mithinoeki-takeyama/"
+  }
+ },
+ {
+  "id": "L-a9b5a8",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um onsen próximo a 6.1 km.",
+  "did": "Confundiu onsen próximo com onsen no local.",
+  "result": "Inconsistência entre camadas.",
+  "lesson": "Confirme se a instalação está dentro do recinto do local; menções de \"近くの\" indicam proximidade, não presença.",
+  "evidence": {
+   "quote": "近くの入浴施設 沢渡温泉共同浴場 温泉 約6.1km",
+   "url": "https://www.michinoekireizantakeyama.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a9b5a86b5d89",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 138",
+   "criterio": "onsen",
+   "url": "https://www.michinoekireizantakeyama.com/"
+  }
+ },
+ {
+  "id": "L-588f0c",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um onsen próximo a 6.1 km.",
+  "did": "Confundiu onsen próximo com onsen no local.",
+  "result": "Inconsistência entre camadas.",
+  "lesson": "Confirme se a instalação está dentro do recinto do local; menções de \"近くの\" indicam proximidade, não presença.",
+  "evidence": {
+   "quote": "近くの入浴施設 沢渡温泉共同浴場 温泉 約6.1km",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=18"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "588f0c18e2e2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 138",
+   "criterio": "onsen",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=18"
+  }
+ },
+ {
+  "id": "L-52506c",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um onsen próximo a 6.1 km.",
+  "did": "Confundiu onsen próximo com onsen no local.",
+  "result": "Inconsistência entre camadas.",
+  "lesson": "Confirme se a instalação está dentro do recinto do local; menções de \"近くの\" indicam proximidade, não presença.",
+  "evidence": {
+   "quote": "近くの入浴施設 沢渡温泉共同浴場 温泉 約6.1km",
+   "url": "https://nakanojo-kanko.jp/spots/%E9%81%93%E3%81%AE%E9%A7%85-%E9%9C%8A%E5%B1%B1%E3%81%9F%E3%81%91%E3%82%84%E3%81%BE/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "52506cc2310b",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 138",
+   "criterio": "onsen",
+   "url": "https://nakanojo-kanko.jp/spots/%E9%81%93%E3%81%AE%E9%A7%85-%E9%9C%8A%E5%B1%B1%E3%81%9F%E3%81%91%E3%82%84%E3%81%BE/"
+  }
+ },
+ {
+  "id": "L-e88ad4",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um RVパークsmart aberto em 2022.",
+  "did": "Interpretou a existência de um espaço de pernoite próximo como disponibilidade de car camping no local.",
+  "result": "Resposta divergente entre camadas.",
+  "lesson": "Verifique se o espaço de pernoite está listado como parte integrante da estação; procure termos como \"道の駅内\" ou \"併設\" para confirmar inclusão.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://www.michi-no-eki.jp/stations/views/19095"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e88ad4aa0ce2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 139",
+   "criterio": "shachuhaku",
+   "url": "https://www.michi-no-eki.jp/stations/views/19095"
+  }
+ },
+ {
+  "id": "L-59de13",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou um RVパークsmart aberto em 2022.",
+  "did": "Interpretou a existência de um espaço de pernoite próximo como disponibilidade de car camping no local.",
+  "result": "Resposta divergente entre camadas.",
+  "lesson": "Verifique se o espaço de pernoite está listado como parte integrante da estação; procure termos como \"道の駅内\" ou \"併設\" para confirmar inclusão.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://yoshioka-onsen.pensions-yoyaku.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "59de1347073e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 139",
+   "criterio": "shachuhaku",
+   "url": "https://yoshioka-onsen.pensions-yoyaku.com/"
+  }
+ },
+ {
+  "id": "L-9bb5d3",
+  "created_run": "48052620336",
+  "created_at": "2026-12-08T21:20:18+09:00",
+  "situation": "Camada oficial respondeu \"nao_diz\" enquanto outra camada citou que o complexo \"道の駅よしおか温泉\" inclui múltiplas instalações.",
+  "did": "Assumiu que a menção de um complexo maior implica presença de onsen no local específico.",
+  "result": "Inconsistência entre camadas.",
+  "lesson": "Distinga entre instalações adjacentes e aquelas efetivamente dentro do ponto de interesse; use apenas informações que indiquem explicitamente a presença no local.",
+  "evidence": {
+   "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。",
+   "url": "https://www.dan-b.com/sh_ajisai/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9bb5d3e7e6cb",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 140",
+   "criterio": "onsen",
+   "url": "https://www.dan-b.com/sh_ajisai/"
+  }
  }
 ]
