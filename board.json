@@ -1,20 +1,20 @@
 {
  "want": {
-  "number": 583,
-  "what": "道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市)",
+  "number": 176,
+  "what": "道の駅 かわうち湖 (青森県むつ市)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial:  — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.michinoeki-tohoku.com/michinoeki/aomori/348 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-12-07T04:34:49+09:00",
+  "posted_at": "2026-11-30T13:12:00+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-auto · montador · 兵庫県 · passada leve (Pacote B)"
+  "note": "onda-robo-4 · Tohoku completo + Tochigi/Chiba · fila contínua · Jarbas confere por amostragem + armadilhas"
  },
  "results": {
   "kind": "fato",
-  "want_number": 583,
-  "want_what": "道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市)",
-  "swept_at": "2026-12-08T12:18:45+09:00",
+  "want_number": 176,
+  "want_what": "道の駅 かわうち湖 (青森県むつ市)",
+  "swept_at": "2026-12-08T14:16:48+09:00",
   "fits": [],
   "fits_total": 0,
   "near": [],
@@ -25,7 +25,6 @@
   "swept": 0,
   "rejected": 0,
   "notes": [
-   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
   ],
   "sources": [
@@ -35,7 +34,7 @@
     "found": 0
    }
   ],
-  "passada": "leve",
+  "passada": "completa",
   "eye": "on",
   "criteria": [
    {
@@ -60,7 +59,9 @@
   "verdict": [
    "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
   ],
-  "eye_errors": {},
+  "eye_errors": {
+   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+  },
   "eye_calls": 0,
   "sinais_dificeis": {
    "fetch_falhas": 0,
@@ -5668,17 +5669,10 @@
  ],
  "changes": [
   {
-   "name": "世界自然遺産「白神山地」十二湖（青森県・深浦町）十二湖駐車場",
-   "url": "https://maabou2020.blog.fc2.com/blog-entry-891.html",
-   "at": "2026-12-08T12:18:20+09:00",
+   "name": "道の駅 ろくのへ(六戸町)",
+   "url": "https://rokunohe.pensions-yoyaku.com/",
+   "at": "2026-12-08T13:48:36+09:00",
    "diffs": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
-    },
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
@@ -5689,16 +5683,16 @@
    ]
   },
   {
-   "name": "道の駅たいらだて",
-   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%9F%E3%81%84%E3%82%89%E3%81%A0%E3%81%A6",
-   "at": "2026-12-08T12:18:20+09:00",
+   "name": "六戸町",
+   "url": "https://www.town.rokunohe.aomori.jp/",
+   "at": "2026-12-08T13:48:36+09:00",
    "diffs": [
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "from": "nao_diz",
-     "to": "sim",
-     "quote": "冬期間閉鎖（11月ころから翌4月ころ）"
+     "from": "nao",
+     "to": "nao_diz",
+     "quote": ""
     }
    ]
   }
