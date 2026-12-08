@@ -577,7 +577,18 @@ def ler_casa(casa, orc=None):
     passou no portão de termos) — dentro do MESMO orçamento
     de 12 chamadas somando as duas camadas."""
     orc = orc or Orcamento()
+    # Procedência: página lida pela foto do Arquivo da Internet
+    # (terceira rota da busca) entra na ficha com a data da foto —
+    # o fato é da página oficial, mas da data da foto, não de hoje.
+    leitura_arquivo = []
+
+    def _nota_arquivo(res_busca, url):
+        if res_busca.get("via") == "arquivo":
+            leitura_arquivo.append(
+                {"url": url, "foto_em": res_busca.get("foto_em")})
+
     res = orc.buscar(casa["url_oficial"])
+    _nota_arquivo(res, casa["url_oficial"])
     paginas = [(casa["url_oficial"],
                 _fragmentos(_texto_de_html(res["texto"])))]
     for url in _links_internos(res["texto"], casa["url_oficial"]):
@@ -591,6 +602,7 @@ def ler_casa(casa, orc=None):
             # (Provado na prova de 2026-12-07: um interno 404 levava
             # ao fallback Jina, cujo 429 derrubava a ficha inteira.)
             continue
+        _nota_arquivo(r2, url)
         paginas.append((url, _fragmentos(_texto_de_html(r2["texto"]))))
 
     ficha = {
@@ -602,6 +614,7 @@ def ler_casa(casa, orc=None):
         "gerado_em": HOJE,
         "modo": "fatia_banhos_v2",
         "fontes": [u for u, _ in paginas],
+        "leitura_arquivo": leitura_arquivo,
         "fontes_secundarias": [],
         "chamadas": orc.usadas,
         "ficha": {},
@@ -632,6 +645,7 @@ def ler_casa(casa, orc=None):
             if frags_sec is None and orc.usadas < orc.teto:
                 try:
                     r3 = orc.buscar(url_sec)
+                    _nota_arquivo(r3, url_sec)
                     frags_sec = _fragmentos(
                         _texto_de_html(r3["texto"]))
                 except Exception:
