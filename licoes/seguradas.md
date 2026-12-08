@@ -34,3 +34,7 @@
 - **L-54dabd** (2026-12-08T11:43:18+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Verifique sempre se a fonte especifica que o onsen está dentro da estação ou em suas instalações adjacentes; menções a onsen próximos ou regionais não contam como prova
   - Prova: 天塩山系「三頭山」の山麓に湧く、緑深い山のいで湯「三頭の湯」は赤褐色の源泉です。露天風呂は、濁りが強く、温泉好きの方に好評。また、温泉内にはレストランがあり、幌加内町が日本一のそばの生産地であることから、手打ちそばを堪能することができる。 <https://www.michi-no-eki.jp/stations/views/18840>
+
+- **L-27ae91** (2026-12-09T04:57:42+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Verifique sempre se o texto afirma explicitamente a permissão para dormir no carro, não apenas a existência de instalações para camping‑car
+  - Prova: キャンピングカーサイト（有料）4区画 <https://iwatetabi.jp/spots/5934/>
