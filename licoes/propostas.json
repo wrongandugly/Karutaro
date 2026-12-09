@@ -17141,5 +17141,212 @@
    "criterio": "onsen",
    "url": "https://tsplus.asahi.co.jp/spot/3500146"
   }
+ },
+ {
+  "id": "L-fa06b3",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "A leitura respondeu \"sim\" para a presença de cães sem nenhuma citação de fonte.",
+  "did": "Assumiu a resposta sem evidência explícita.",
+  "result": "Veredito incorreto (nao_diz).",
+  "lesson": "Sempre procure uma citação explícita que confirme a informação antes de afirmar.",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅尾瀬かたしな\", \"criterio\": \"dog\", \"pergunta\": \"犬の入場は可能ですか？ドッグランはありますか？\", \"veredito_antigo\": \"sim\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E5%B0%BE%E7%80%AC%E3%81%8B%E3%81%9F%E3%81%97%E3%81%AA"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "fa06b325ae03",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 151",
+   "criterio": "dog",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E5%B0%BE%E7%80%AC%E3%81%8B%E3%81%9F%E3%81%97%E3%81%AA"
+  }
+ },
+ {
+  "id": "L-af9585",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "A camada secundária citou informações de um RVパーク de outra estação ao responder sobre \"car_sleep\".",
+  "did": "Usou fonte de outro local como prova para o local em questão.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Confirme que a fonte citada refere‑se ao mesmo ponto de parada antes de utilizá‑la.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19104"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "af958571052a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 148",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/19104"
+  }
+ },
+ {
+  "id": "L-025b87",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Mesma situação da divergência 3, mas com URL diferente.",
+  "did": "Aplicou a mesma citação de outro local ao ponto em análise.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Sempre verifique se a citação corresponde ao local consultado antes de adotá‑la como prova.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://www.city.takasaki.gunma.jp/page/5658.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "025b8759b8ea",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 148",
+   "criterio": "car_sleep",
+   "url": "https://www.city.takasaki.gunma.jp/page/5658.html"
+  }
+ },
+ {
+  "id": "L-920921",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Para o critério \"closed\" a camada secundária citou horário de funcionamento ao invés de informação de fechamento.",
+  "did": "Interpretou horário de funcionamento como indicação de fechamento total.",
+  "result": "Veredito \"nao\" equivocado (nao_diz).",
+  "lesson": "Procure expressão explícita de \"fechado\" ou \"休業\" ao avaliar se o local está fechado.",
+  "evidence": {
+   "quote": "【営業時間】9:00～18:00\n【定休日】第二木曜日",
+   "url": "https://www.city.takasaki.gunma.jp/page/5658.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "920921e4c300",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 148",
+   "criterio": "closed",
+   "url": "https://www.city.takasaki.gunma.jp/page/5658.html"
+  }
+ },
+ {
+  "id": "L-09eebd",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Novamente, usou a mesma citação de RVパーク de outra estação para responder \"car_sleep\".",
+  "did": "Transferiu informação de outro ponto sem checar a correspondência.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Confirme a pertinência da fonte ao local antes de utilizá‑la como evidência.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://www.takasaki-kankoukyoukai.or.jp/?p=7311"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "09eebd582109",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 148",
+   "criterio": "car_sleep",
+   "url": "https://www.takasaki-kankoukyoukai.or.jp/?p=7311"
+  }
+ },
+ {
+  "id": "L-3d1853",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Para \"closed\" a camada secundária citou horário de funcionamento como se fosse informação de fechamento.",
+  "did": "Equivocou horário de funcionamento com dia de fechamento.",
+  "result": "Veredito \"nao\" indevido (nao_diz).",
+  "lesson": "Busque declaração explícita de dia de fechamento ao responder critério \"closed\".",
+  "evidence": {
+   "quote": "【営業時間】9:00～18:00\n【定休日】第二木曜日",
+   "url": "https://www.takasaki-kankoukyoukai.or.jp/?p=7311"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "3d1853ffc626",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 148",
+   "criterio": "closed",
+   "url": "https://www.takasaki-kankoukyoukai.or.jp/?p=7311"
+  }
+ },
+ {
+  "id": "L-80c741",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Usou novamente a citação de RVパーク de outra estação para \"car_sleep\".",
+  "did": "Aplicou fonte de outro ponto sem validar a correspondência.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Sempre confirme que a fonte citada descreve o mesmo estabelecimento antes de usá‑la.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "http://agatsumakyo.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "80c741a3cada",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 149",
+   "criterio": "car_sleep",
+   "url": "http://agatsumakyo.jp/"
+  }
+ },
+ {
+  "id": "L-1f434d",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Mesmo erro de usar citação de outro RVパーク para \"car_sleep\" com URL https.",
+  "did": "Transferiu informação de outro local sem verificação.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Verifique a correspondência entre a citação e o local consultado antes de aceitar como prova.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認くださ",
+   "url": "https://agatsumakyo.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1f434d454e2d",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 149",
+   "criterio": "car_sleep",
+   "url": "https://agatsumakyo.jp/"
+  }
+ },
+ {
+  "id": "L-db7050",
+  "created_run": "48198979787",
+  "created_at": "2026-12-09T10:28:43+09:00",
+  "situation": "Para \"dog\" a camada secundária citou um dog run de outro estabelecimento (AGATSUMA SANADA NINJYA World).",
+  "did": "Assumiu que a presença de dog run em outro local vale para o ponto em questão.",
+  "result": "Veredito \"sim\" indevido (nao_diz).",
+  "lesson": "Confirme que a referência ao dog run pertence ao mesmo ponto antes de concluir que cães são permitidos.",
+  "evidence": {
+   "quote": "AGATSUMA SANADA NINJYA World、ドッグラン",
+   "url": "https://agatsumakyo.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "db7050978287",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 149",
+   "criterio": "dog",
+   "url": "https://agatsumakyo.jp/"
+  }
  }
 ]
