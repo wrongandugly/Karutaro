@@ -4,37 +4,37 @@ Rodada de **2026-12-09** (corte de produção: 2026-12-09). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **228**
-- Amostra revisada: **24** (alto risco: 2 · teto da rodada: 24)
-- Leituras de fonte: 20 · chamadas de olho: 0 (teto 0)
-- **Concordância: 91.7%** (11 concordam · 1 viraram dúvida · 12 sem conferência)
+- Candidatos na produção desde o corte: **236**
+- Amostra revisada: **24** (alto risco: 1 · teto da rodada: 24)
+- Leituras de fonte: 19 · chamadas de olho: 0 (teto 0)
+- **Concordância: 100.0%** (4 concordam · 0 viraram dúvida · 20 sem conferência)
 
 ## A amostra, item a item
 
 - · sem conferência — correção impacto — 知床羅臼町観光協会 (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — correção impacto — むつ市役所 (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 南信州 昼神温泉公式観光サイト (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — Moku2 Land (Pode dormir no carro?) (fonte_nao_respondeu: <urlopen error [Errno -3] Temporary failure in name resolution>)
 - · sem conferência — ficha — 道の駅まえばし赤城 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — 道後温泉 (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅・たろう (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 道の駅みやもり (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 道の駅 津山 もくもくランド (Tem banho ou onsen?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
 - · sem conferência — ficha — 複合商業施設（道の駅を核としたまちの賑わい拠点施設） (Tem banho/onsen e quanto custa?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 白骨温泉 (Pode crianças?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅 種山ヶ原 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 道の駅 にしね (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 南富良野町 (Cachorro pode entrar? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 道の駅 にしね (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 道後温泉 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Estação está fechada?) (citação não confere verbatim na fonte relida)
 - · sem conferência — ficha — 道の駅 津山 もくもくランド (Cachorro pode entrar?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- ✓ concorda — ficha — 道の駅 七ヶ宿 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅のだ (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
 - · sem conferência — ficha — Karutaro (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 南信州 昼神温泉 (Pode crianças?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 南信州 昼神温泉 (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — Karutaro (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅 南ふらの (Tem banho/onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 森町 道の駅YOU・遊・もり (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅「たのはた」思惟の風 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅・大谷海岸 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅くらぶち小栗の里 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 別所温泉観光協会 (Pode tatuagem?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅・大谷海岸 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅いわいずみ (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — nao_diz (Estação está fechada?) (fonte_nao_respondeu: HTTP Error 404: Not Found)
+- · sem conferência — ficha — Sobetsu Fresh Plaza (Tem banho ou onsen e quanto custa?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 道の駅そうべつ情報館i（アイ） (Cachorro pode entrar e tem área própria?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — nao_diz (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 
 ## Dúvidas abertas (10)
 
@@ -118,6 +118,7 @@ Rodada de **2026-12-09** (corte de produção: 2026-12-09). O revisor é o segun
 | 2026-12-07 | 24 | 12 | 0 | 12 | 100.0% |
 | 2026-12-09 | 24 | 9 | 3 | 12 | 75.0% |
 | 2026-12-09 | 24 | 11 | 1 | 12 | 91.7% |
+| 2026-12-09 | 24 | 4 | 0 | 20 | 100.0% |
 
 ## Limites declarados
 
