@@ -1,0 +1,49 @@
+name: Radar OSM — descoberta de banhos (OpenStreetMap)
+
+# Radar de DESCOBERTA da fatia de banhos (pedido do Fabricio,
+# 2026-12-09): varre o OpenStreetMap (dados livres, sem chave)
+# pelas prefeituras ativas e grava os candidatos em
+# banhos/fila-radar-osm-*.json. Nenhum fato entra desta fonte:
+# o leitor da fatia confirma tudo na página oficial da casa.
+#
+# Agenda: segunda 04:00 JST (domingo 19:00 UTC) — longe dos
+# ciclos dos banhos (:07/:37) e do vigia (05:00 JST).
+# Uso leve do Overpass: 4 consultas por semana, com folga
+# entre elas; se uma instância falhar, o robô tenta a próxima
+# e, no pior caso, a corrida da semana seguinte tenta de novo.
+
+on:
+  push:
+    paths:
+      - 'banhos/radar_osm.py'
+      - '.github/workflows/radar-osm.yml'
+  schedule:
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-osm
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Radar varre o OpenStreetMap
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.radar_osm
+      - name: Grava as filas do radar OSM
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "radar-osm: candidatos de banhos (descoberta OSM)" banhos/fila-radar-osm-nagano.json banhos/fila-radar-osm-niigata.json banhos/fila-radar-osm-yamagata.json banhos/fila-radar-osm-fukushima.json
