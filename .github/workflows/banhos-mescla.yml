@@ -1,0 +1,43 @@
+# Mesclador de banhos — ponte descoberta -> leitura.
+# Os arquivos de descoberta (sementes e radares) gravam
+# banhos/fila-*.json; o leitor só lê banhos/fila.json. Este
+# workflow roda a cada push nesses arquivos, injeta os candidatos
+# novos na fila (banhos/mescla.py) e publica banhos/fila.json —
+# cujo push dispara o leitor (banhos.yml). Sem loop: fila.json
+# não casa com o padrão fila-*.json dos gatilhos.
+name: Banhos — mescla de candidatos
+
+on:
+  push:
+    paths:
+      - "banhos/fila-*.json"
+      - "banhos/mescla.py"
+      - ".github/workflows/banhos-mescla.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos-mescla
+  cancel-in-progress: false
+
+jobs:
+  mesclar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Importa o mesclador
+        run: python3 -c "import banhos.mescla"
+      - name: Mescla candidatos na fila de leitura
+        run: python3 -m banhos.mescla
+      - name: Publica a fila se mudou
+        run: |
+          if git diff --quiet -- banhos/fila.json; then
+            echo "fila sem mudança — nada a publicar"
+          else
+            python3 salva.py "Banhos: mescla automática de candidatos na fila de leitura" banhos/fila.json
+          fi
