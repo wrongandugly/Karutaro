@@ -1,0 +1,107 @@
+{
+ "algoritmo": "banhos/preco_imagem.py — leitor de tabela de preços em imagem",
+ "provado_em": "2026-12-09",
+ "metodo": "O algoritmo de produção (detecção de candidatas, ordenação por forma, prompt, parse, extrator determinístico dos cafés, confirmação por 2ª transcrição) rodou sobre páginas e imagens REAIS de 5 lojas 快活CLUB. Transporte do olho nesta prova: Gemini (gemini-3.1-flash-lite, um dos modelos do rodízio da frota) via conector; em produção, visao.olho.olhar com o mesmo prompt.",
+ "verdade_de_campo": "Rota independente do olho: o JSON oficial de preços da rede (https://www.kaikatsu.jp/public/<loja>.json — texto estruturado que alimenta a tabela renderizada por JS no site oficial) + leitura visual do construtor de cada imagem.",
+ "incidente_que_endureceu_o_algoritmo": "Na 1ª corrida deste gabarito (antes da confirmação), o caso 新発田 devolveu 870 — valor que NÃO existe na tabela (a transcrição variou). Daí a regra: fato de imagem só entra com duas transcrições independentes da mesma imagem extraindo o mesmo valor. Na corrida final, os 3 casos positivos confirmaram e os 2 defensivos recusaram.",
+ "resultado": "5/5 casos",
+ "casos": [
+  {
+   "loja": "kaikatsu-nagano-showa-dori",
+   "nome": "快活CLUB 長野昭和通り店",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20389.html",
+   "esperado": 650,
+   "obtido": 650,
+   "passou": true,
+   "verdade_de_campo": "JSON oficial /public/20389.json: menor pacote (open,平日,3h) = 650; leitura visual do construtor da imagem: 3時間パック 650円 — concordam",
+   "chamadas_olho": 2,
+   "duvidas": [],
+   "imagem": "https://www.kaikatsu.jp/shop/images/2024/20389_20241209.png",
+   "trecho": "3時間パック 650円 1,100円 1,370円",
+   "confirmado": true,
+   "transcricoes_brutas": [
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など) ※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース・ファミリールーム ダーツ・ビリヤード カラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 230円 290円 350円\",\n    \"以降10分ごと 80円 100円 140円\",\n    \"3時間パック 650円 1,100円 1,370円\",\n    \"6時間パック 1,050円 1,760円 2,340円\",\n    \"9時間パック 1,380円 2,310円 2,770円\",\n    \"12時間パック 1,640円 2,750円 3,300円\",\n    \"15時間パック 2,040円 3,410円 4,100円\",\n    \"18時間パック 2,400円 4,070円 4,880円\",\n    \"21時間パック 2,700円 4,510円 5,390円\",\n    \"24時間パック 2,820円 4,730円 5,680円\",\n    \"ナイト8時間パック→ナイト12時間パック 1,050円 1,800円 2,340円\",\n    \"PM8:00~AM4:00までのご入店から8→12時間\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でファミリールームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でカラオケをご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}",
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など) ※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース・ファミリールーム ダーツ・ビリヤード カラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 230円 290円 350円\",\n    \"以降10分ごと 80円 100円 140円\",\n    \"3時間パック 650円 1,100円 1,370円\",\n    \"6時間パック 1,050円 1,760円 2,340円\",\n    \"9時間パック 1,380円 2,310円 2,770円\",\n    \"12時間パック 1,640円 2,750円 3,300円\",\n    \"15時間パック 2,040円 3,410円 4,100円\",\n    \"18時間パック 2,400円 4,070円 4,880円\",\n    \"21時間パック 2,700円 4,510円 5,390円\",\n    \"24時間パック 2,820円 4,730円 5,680円\",\n    \"ナイト8時間→ナイト12時間 1,050円 1,800円 2,340円\",\n    \"PM8:00〜AM4:00までのご入店から8→12時間\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でファミリールームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でカラオケをご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}"
+   ]
+  },
+  {
+   "loja": "kaikatsu-ueda-sangyo-doro",
+   "nome": "快活CLUB 上田産業道路店",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20386.html",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "verdade_de_campo": "JSON oficial /public/20386.json: menor pacote = 590; leitura visual: 3時間パック 590円 — concordam",
+   "chamadas_olho": 2,
+   "duvidas": [],
+   "imagem": "https://www.kaikatsu.jp/shop/images/2024/20386_20240430.png",
+   "trecho": "3時間パック 590円 1,100円 1,310円",
+   "confirmado": true,
+   "transcricoes_brutas": [
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など) ※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース ファミリールーム カラオケ ワンツーカラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 210円 290円 350円\",\n    \"以降10分ごと 70円 100円 120円\",\n    \"3時間パック 590円 1,100円 1,310円\",\n    \"6時間パック 950円 1,760円 2,110円\",\n    \"9時間パック 1,250円 2,310円 2,770円\",\n    \"12時間パック 1,490円 2,750円 3,300円\",\n    \"15時間パック 1,850円 3,410円 4,100円\",\n    \"18時間パック 2,150円 4,070円 4,880円\",\n    \"21時間パック 2,480円 4,510円 5,390円\",\n    \"24時間パック 2,560円 4,730円 5,680円\",\n    \"ナイト8時間パック PM6:00〜AM4:00までのご入店から8時間 950円 1,800円 2,110円\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でVIPルームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でファミリールーム・カラオケ(ワンツーカラオケは除く)をご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}",
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など) ※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース ファミリールーム カラオケ ワンツーカラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 210円 290円 350円\",\n    \"以降10分ごと 70円 100円 120円\",\n    \"3時間パック 590円 1,100円 1,310円\",\n    \"6時間パック 950円 1,760円 2,110円\",\n    \"9時間パック 1,250円 2,310円 2,770円\",\n    \"12時間パック 1,490円 2,750円 3,300円\",\n    \"15時間パック 1,850円 3,410円 4,100円\",\n    \"18時間パック 2,150円 4,070円 4,880円\",\n    \"21時間パック 2,480円 4,510円 5,390円\",\n    \"24時間パック 2,560円 4,730円 5,680円\",\n    \"ナイト8時間パック PM6:00〜AM4:00までのご入店から8時間 950円 1,800円 2,110円\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でVIPルームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でファミリールーム・カラオケ(ワンツーカラオケは除く)をご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}"
+   ]
+  },
+  {
+   "loja": "kaikatsu-suwa-akanuma",
+   "nome": "快活CLUB 諏訪赤沼店",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20387.html",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "verdade_de_campo": "JSON oficial /public/20387.json: menor pacote = 590; leitura visual: 3時間パック 590円 — concordam",
+   "chamadas_olho": 2,
+   "duvidas": [],
+   "imagem": "https://www.kaikatsu.jp/shop/images/2024/20387_20240507.png",
+   "trecho": "3時間パック 590円 1,150円 1,420円",
+   "confirmado": true,
+   "transcricoes_brutas": [
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など)\",\n    \"※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース カラオケ ワンツーカラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 210円 310円 380円\",\n    \"以降10分ごと 70円 110円 130円\",\n    \"3時間パック 590円 1,150円 1,420円\",\n    \"6時間パック 950円 1,760円 2,110円\",\n    \"9時間パック 1,250円 2,310円 2,770円\",\n    \"12時間パック 1,490円 2,750円 3,300円\",\n    \"15時間パック 1,850円 3,410円 4,100円\",\n    \"18時間パック 2,150円 4,070円 4,880円\",\n    \"21時間パック 2,480円 4,510円 5,390円\",\n    \"24時間パック 2,560円 4,730円 5,680円\",\n    \"ナイト8時間パック 期間限定 ナイト12時間パック PM8:00〜AM4:00までのご入店から8→12時間 950円 1,800円 2,110円\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でVIPルームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でカラオケ(ワンツーカラオケは除く)をご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}",
+    "{\n  \"linhas\": [\n    \"快活CLUB 平日 料金のご案内\",\n    \"土日・祝日はパック料金に220円が加算されます。\",\n    \"会員制:入会金370円\",\n    \"ご本人様確認証のご提示をお願いいたします。(免許証・学生証・保険証など)\",\n    \"※価格は1名様あたりの料金(税込)です\",\n    \"ご利用時間 飲み放題カフェ ブース カラオケ ワンツーカラオケ 鍵付完全個室\",\n    \"基本料金 最初の30分 210円 310円 380円\",\n    \"以降10分ごと 70円 110円 130円\",\n    \"3時間パック 590円 1,150円 1,420円\",\n    \"6時間パック 950円 1,760円 2,110円\",\n    \"9時間パック 1,250円 2,310円 2,770円\",\n    \"12時間パック 1,490円 2,750円 3,300円\",\n    \"15時間パック 1,850円 3,410円 4,100円\",\n    \"18時間パック 2,150円 4,070円 4,880円\",\n    \"21時間パック 2,480円 4,510円 5,390円\",\n    \"24時間パック 2,560円 4,730円 5,680円\",\n    \"ナイト8時間パック 期間限定 ナイト12時間パック PM8:00〜AM4:00までのご入店から8→12時間 950円 1,800円 2,110円\",\n    \"・ご入店から24時間で一度ご精算をお願いいたします。・表示金額とお会計額に1円の差が生じる場合がございます。\",\n    \"・18歳未満および高校生の方は、鍵付完全個室をご利用いただけません。\",\n    \"・鍵付完全個室⇔他のお席のご移動は、一度ご精算をお願いいたします。\",\n    \"・以下の場合は加算料金を頂戴いたします。\",\n    \"【全日】1名様でVIPルームをご利用の場合、2名様分のご利用料金\",\n    \"【土日・祝日】1名様でカラオケ(ワンツーカラオケは除く)をご利用の場合、2名様分のご利用料金\"\n  ],\n  \"ilegivel\": false\n}"
+   ]
+  },
+  {
+   "loja": "kaikatsu-shibata",
+   "nome": "快活CLUB 新発田店",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20363.html",
+   "esperado": null,
+   "obtido": null,
+   "passou": true,
+   "verdade_de_campo": "A seção de preço tem 4 imagens: 3 banners e UMA tabela de 2019 com preços +税 (991円+税 no menor pacote, leitura visual do construtor). O JSON oficial atual diz 590円 税込 — a tabela estática está defasada e fora do padrão da ficha. Esperado: RECUSA (+税) = sem fato, com dúvida",
+   "chamadas_olho": 2,
+   "duvidas": [
+    {
+     "campo": "preco_imagem",
+     "motivo": "tabela em imagem com preços sem imposto (+税/税別) — fora do padrão da ficha, não entra",
+     "fontes": [
+      "https://www.kaikatsu.jp/shop/images/2019/20363_20191001.png"
+     ]
+    }
+   ],
+   "imagem": null,
+   "trecho": null,
+   "confirmado": null,
+   "transcricoes_brutas": [
+    "{\n  \"linhas\": [\n    \"ご利用時間 ブース・ファミリールーム・ダーツ\",\n    \"最初の30分 264円+税\",\n    \"以降10分ごと 82円+税\",\n    \"3時間パック 991円+税\",\n    \"6時間パック 1,400円+税\",\n    \"9時間パック 1,800円+税\",\n    \"12時間パック 2,100円+税\",\n    \"24時間パック 3,600円+税\",\n    \"ナイト8時間パック PM6:00〜AM4:00までのご入店から8時間 1,400円+税\"\n  ],\n  \"ilegivel\": false\n}",
+    "{\n  \"linhas\": [\n    \"＼サービスが更に充実！／\",\n    \"無料モーニング 食べ放題\",\n    \"ドリンクバー無料 ソフトクリーム食べ放題\",\n    \"途中外出OK\",\n    \"フリーWi-Fi\"\n  ],\n  \"ilegivel\": false\n}"
+   ]
+  },
+  {
+   "loja": "kaikatsu-nagaoka-kawasaki",
+   "nome": "快活CLUB 長岡川崎店",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20368.html",
+   "esperado": null,
+   "obtido": null,
+   "passou": true,
+   "verdade_de_campo": "A seção de preço só tem UM banner estático (会員制); a tabela da loja é renderizada por JS do JSON oficial (menor pacote atual 590). Sem tabela em imagem, o esperado é NÃO DIZ honesto",
+   "chamadas_olho": 1,
+   "duvidas": [],
+   "imagem": null,
+   "trecho": null,
+   "confirmado": null,
+   "transcricoes_brutas": [
+    "{\n  \"linhas\": [\n    \"会員制 会員証は快活CLUB全店でご利用いただけます\",\n    \"お得なパック料金に自動切替!!\"\n  ],\n  \"ilegivel\": false\n}"
+   ]
+  }
+ ]
+}
