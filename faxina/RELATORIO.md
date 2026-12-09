@@ -1,10 +1,10 @@
 # FAXINA — relatório da ronda
 
-_Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
+_Rodada de 2026-12-09 10:11 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
 
 ## 1 · Texto quebrado (mojibake)
 
-- Citações varridas: **5962** em 31 arquivo(s).
+- Citações varridas: **6206** em 32 arquivo(s).
 - Citações quebradas achadas nesta ronda: **8** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
   - `dados/dataset-v1.jsonl` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
   - `dados/dataset-v1.jsonl` · 道の駅そべつ · caractere_de_substituicao · “9:00�`17�F30�@”
@@ -19,26 +19,26 @@ _Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineir
 ## 2 · Órfãos (torre de controle)
 
 - Órfãos atuais: **1** (idade medida pelo histórico do faxineiro):
-  - `dados/relatorio-impacto.json` (produtor: impacto) — 4 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
+  - `dados/relatorio-impacto.json` (produtor: impacto) — 6 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
 
 ## 3 · Impacto com leitor
 
-- O relatório de impacto foi consumido: **59** pedido(s) de releitura gerados a partir dos sinais de mudança (fila, origem "impacto"). O relatório deixa de ser órfão na prática: tem um consumidor com trabalho. (A torre pode continuar listando-o até o mapa de fluxo dela ser atualizado — decisão do Jarbas.)
+- O relatório de impacto foi consumido: **60** pedido(s) de releitura gerados a partir dos sinais de mudança (fila, origem "impacto"). O relatório deixa de ser órfão na prática: tem um consumidor com trabalho. (A torre pode continuar listando-o até o mapa de fluxo dela ser atualizado — decisão do Jarbas.)
 
 ## 4 · Conferência de contas (diretório)
 
-- Montadas recalculadas das fichas: **758**.
+- Montadas recalculadas das fichas: **771**.
 - O resumo do montador confere com a recalculagem independente, campo a campo.
 
 ## 5 · Pilha velha e duplicatas
 
-- Estacionados das estações: 13; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
+- Estacionados das estações: 17; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
 - Nenhum estacionado acima de 7 dias.
-- Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 6374 linha(s).
+- Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 6438 linha(s).
 
 ## Fila de releitura
 
-- Pendentes: **66** · resolvidos acumulados: 30 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
+- Pendentes: **66** · resolvidos acumulados: 33 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] 道の駅そべつ · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
@@ -57,7 +57,6 @@ _Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineir
   - [impacto] 道の駅　『横綱の里ふくしま』 · flip de veredito gravado pelo vigia (道の駅　『横綱の里ふくしま』): onsen: nao → sim · desde 2026-12-07
   - [impacto] https://goldsky.biz/romainkaidoushosanbetsu/ · flip de veredito gravado pelo vigia (☆ロマン街道しょさんべつ): onsen: sim → nao_diz; shachuhaku: sim → nao_diz · desde 2026-12-07
   - [impacto] 虹の湖 · flip de veredito gravado pelo vigia (虹の湖): closed: nao → sim · desde 2026-12-07
-  - [impacto] 虹の湖 · flip de veredito gravado pelo vigia (虹の湖): closed: nao → sim · desde 2026-12-07
   - [impacto] 上野 · flip de veredito gravado pelo vigia (上野): closed: nao → nao_diz · desde 2026-12-07
   - [impacto] 釈迦の霊泉（奈女沢温泉） · flip de veredito gravado pelo vigia (釈迦の霊泉（奈女沢温泉）): onsen: sim → nao_diz · desde 2026-12-07
   - [impacto] 道の駅自然体感しむかっぷ · flip de veredito gravado pelo vigia (道の駅自然体感しむかっぷ): status: nao_diz → nao · desde 2026-12-07
@@ -66,10 +65,8 @@ _Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineir
   - [impacto] 知床羅臼町観光協会 · flip de veredito gravado pelo vigia (今日の相泊温泉): status: nao → nao_diz · desde 2026-12-07
   - [impacto] 道の駅 甘楽 · flip de veredito gravado pelo vigia (道の駅 甘楽): status: nao → nao_diz · desde 2026-12-07
   - [impacto] 新郷グリーンパーク · flip de veredito gravado pelo vigia (新郷グリーンパーク): onsen: nao_diz → sim · desde 2026-12-07
-  - [impacto] https://tabelog.com/gunma/A1005/A100501/10015978/ · flip de veredito gravado pelo vigia (nao_diz): status: nao_diz → nao · desde 2026-12-07
   - [impacto] https://takikawa.mypl.net/shop/00000358063/ · flip de veredito gravado pelo vigia (道の駅 田園の里うりゅう): onsen: nao → nao_diz; shachuhaku: nao → nao_diz; dog: nao → nao_diz; status: nao → nao_diz · desde 2026-12-07
   - [impacto] たくみの里 · flip de veredito gravado pelo vigia (たくみの里): dog: nao_diz → sim; closed: nao → nao_diz · desde 2026-12-07
-  - [impacto] https://tokubai.co.jp/%E9%81%93%E3%81%AE%E9%A7%85/126239 · flip de veredito gravado pelo vigia (道の駅 横綱の里ふくしま): status: nao → nao_diz · desde 2026-12-07
   - [impacto] むつ市役所 · flip de veredito gravado pelo vigia (むつ市役所): closed: nao → nao_diz · desde 2026-12-07
   - [impacto] 倉渕 · flip de veredito gravado pelo vigia (倉渕): onsen: nao_diz → sim; closed: nao → nao_diz · desde 2026-12-07
   - [impacto] 米山 · flip de veredito gravado pelo vigia (道の駅米山　ふる里センターY・Y): closed: nao → nao_diz · desde 2026-12-07
@@ -105,6 +102,9 @@ _Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineir
   - [impacto] 道の駅さかい · flip de veredito gravado pelo vigia (道の駅さかい): closed: nao → nao_diz · desde 2026-12-07
   - [impacto] 道の駅 甘楽 · flip de veredito gravado pelo vigia (道の駅 甘楽): status: nao → nao_diz · desde 2026-12-07
   - [impacto] Joubon no sato · flip de veredito gravado pelo vigia (Joubon no sato): closed: nao → nao_diz · desde 2026-12-07
+  - [impacto] 星野リゾート 奥入瀬渓流ホテル · flip de veredito gravado pelo vigia (星野リゾート 奥入瀬渓流ホテル): onsen: sim → nao_diz; dog: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-09
+  - [impacto] しもにた · flip de veredito gravado pelo vigia (nao_diz): status: nao_diz → nao · desde 2026-12-09
+  - [impacto] 道の駅 しもにた · flip de veredito gravado pelo vigia (nao_diz): status: nao_diz → nao · desde 2026-12-09
 
 ## 6 · Lugares mantidos por decisão
 
@@ -124,3 +124,4 @@ _Rodada de 2026-12-07 09:59 JST — robô determinístico, zero olho. O faxineir
 | 2026-12-03T22:31 | 0 | 21 | 21 | 1 | 0 |
 | 2026-12-05T10:10 | 5 | 21 | 26 | 1 | 0 |
 | 2026-12-07T09:59 | 8 | 59 | 66 | 1 | 0 |
+| 2026-12-09T10:11 | 8 | 60 | 66 | 1 | 0 |
