@@ -63,6 +63,14 @@ não entrou no banho, e a ficha diz só o que a fonte diz.
   estreito do preço que não está em texto. Suíte:
   `teste_preco_imagem.py`; gabarito ao vivo:
   `gabarito_preco_imagem.json`.
+- `preco_json.py` — a rota DETERMINÍSTICA de preços pelo
+  JSON oficial da rede (2026-12-09): o degrau do meio da
+  escada do `preco_pacote` dos cafés (texto → JSON →
+  imagem), só 快活CLUB — a rede publica um JSON de preços
+  por loja, e a tabela vigente é escolhida pela regra do
+  próprio JS oficial. Suíte: `teste_preco_json.py`;
+  gabarito ao vivo: `gabarito_preco_json.json` (14 lojas,
+  14/14).
 - `repescagem.py` — a segunda passada das ESTACIONADAS
   (2026-12-09): domingo 20:00 JST, orçamento de 24 chamadas
   e teto de 2 tentativas por casa (depois, só na mão com
@@ -268,7 +276,9 @@ NÃO DIZ):
 - `chuveiro` — PODE / NAO_PODE / NAO_DIZ;
 - `preco_chuveiro` — preço avulso do chuveiro publicado EM
   TEXTO na página oficial da loja (0 = gratuito);
-- `preco_pacote` — menor pacote (pack) com preço em texto;
+- `preco_pacote` — menor pacote (pack), pela escada de
+  fontes oficiais: texto da página → JSON oficial da rede
+  → tabela em imagem;
 - `funcionamento_24h` — PODE / NAO_PODE / NAO_DIZ (só vale
   declaração da PRÓPRIA loja; cabeçalho genérico de "lojas
   vizinhas" não é evidência);
@@ -276,10 +286,21 @@ NÃO DIZ):
 
 **Tabela de preços em imagem não é texto**: rede cuja página
 da loja publica a 料金表 como imagem (caso da 快活CLUB) tinha
-`preco_pacote` = NÃO DIZ honesto. Desde 2026-12-09 (decisão
-do Fabricio), o gatilho estreito de `preco_imagem.py` tenta a
-imagem: o olho da frota TRANSCREVE a tabela e o extrator
-determinístico lê a transcrição — fato só entra com citação
+`preco_pacote` = NÃO DIZ honesto. A escada desde 2026-12-09
+(decisão do Fabricio): antes da imagem, o degrau
+determinístico de `preco_json.py` — a rede publica o JSON
+que alimenta a tabela renderizada por JS
+(`kaikatsu.jp/public/<loja>.json`), e o MESMO extrator lê
+as linhas da tabela vigente (a escolha da tabela replica a
+regra do JS oficial da loja: janela datada contendo agora
+vence, a sem data é a reserva — a reserva pode ser a tabela
+antiga). JSON e página em texto divergindo = NÃO DIZ +
+dúvida, sem cair pro olho. Gabarito ao vivo:
+`gabarito_preco_json.json` (14 lojas da frota, 14/14).
+Só então, se o JSON não resolver, o gatilho estreito de
+`preco_imagem.py` tenta a imagem: o olho da frota
+TRANSCREVE a tabela e o extrator determinístico lê a
+transcrição — fato só entra com citação
 (URL da imagem + trecho transcrito) e CONFIRMADO por duas
 transcrições com o mesmo valor; tabela +税/税別 (defasada)
 não entra. Gabarito ao vivo: `gabarito_preco_imagem.json`
