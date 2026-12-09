@@ -159,10 +159,57 @@ def teste_camada_rotulada():
            "Trecho:" not in pagina2)
 
 
+FICHA_YAMAGATA = dict(FICHA)
+FICHA_YAMAGATA["id"] = "casa-yamagata"
+FICHA_YAMAGATA["nome"] = "山形の湯"
+FICHA_YAMAGATA["prefeitura"] = "山形県"
+FICHA_YAMAGATA["municipio"] = "山形市"
+
+FILA2 = [
+    {"id": "casa-yamagata", "nome": "山形の湯", "prefeitura": "山形県",
+     "municipio": "山形市", "url_oficial": "https://yamagata.jp/",
+     "fonte_lista": {"nome": "lista", "url": "https://lista.jp/"}},
+    {"id": "casa-fukushima", "nome": "福島の湯", "prefeitura": "福島県",
+     "municipio": "福島市", "url_oficial": "https://fukushima.jp/",
+     "fonte_lista": {"nome": "lista", "url": "https://lista.jp/"}},
+    {"id": "casa-parada", "nome": "ねぶた温泉", "prefeitura": "石川県",
+     "municipio": "能登町", "url_oficial": "https://noto.jp/",
+     "fonte_lista": {"nome": "lista", "url": "https://lista.jp/"}},
+]
+
+
+def teste_prefeituras_novas_e_estacionadas():
+    pagina = montagem.montar(
+        FILA2, {"casa-yamagata": FICHA_YAMAGATA},
+        estacionados={"casa-parada"})
+    _check("prefeitura nova (Yamagata) ganha seção e ficha",
+           "<h2>山形県 Yamagata</h2>" in pagina and "山形の湯" in pagina)
+    _check("casa de Fukushima aparece na fila de leitura",
+           "<h2>福島県 Fukushima</h2>" in pagina
+           and "福島の湯" in pagina and "Na fila de leitura" in pagina)
+    _check("pulse nomeia as prefeituras presentes nos dados",
+           "Yamagata" in pagina and "Ishikawa" in pagina)
+    i_aviso = pagina.find("O robô não conseguiu ler o site")
+    i_parada = pagina.find("ねぶた温泉")
+    _check("estacionada aparece com o aviso próprio e o link",
+           i_aviso != -1 and i_parada > i_aviso
+           and "https://noto.jp/" in pagina)
+    _check("estacionada NÃO está no bloco da fila comum",
+           pagina.find("ねぶた温泉") > pagina.find(
+               "O robô não conseguiu ler o site"))
+    _check("montar com estacionados é puro",
+           montagem.montar(FILA2, {"casa-yamagata": FICHA_YAMAGATA},
+                           estacionados={"casa-parada"}) == pagina)
+    sem_aviso = montagem.montar(FILA2, {"casa-yamagata": FICHA_YAMAGATA})
+    _check("sem o estado, a parada volta ao bloco da fila comum",
+           "O robô não conseguiu ler o site" not in sem_aviso)
+
+
 def main():
     teste_pagina()
     teste_nao_diz()
     teste_camada_rotulada()
+    teste_prefeituras_novas_e_estacionadas()
     if _FALHAS:
         print(f"\n{len(_FALHAS)} FALHA(S): {_FALHAS}")
         return 1
