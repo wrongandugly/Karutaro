@@ -81,6 +81,15 @@ def teste_preco_pacote():
     f, d = cafes._extrai_preco_pacote(_pag(["料金表は画像です"]))
     _check("preço pacote: sem texto = NÃO DIZ",
            f["veredito"] == "NAO_DIZ")
+    f, d = cafes._extrai_preco_pacote(
+        _pag(["土日・祝日はパック料金に220円が加算されます",
+              "3時間パック 650円"]))
+    _check("preço pacote: acréscimo de fim de semana não é pacote",
+           f["veredito"] == "PODE" and f["valor"] == 650)
+    f, d = cafes._extrai_preco_pacote(
+        _pag(["土日・祝日はパック料金に220円が加算されます"]))
+    _check("preço pacote: só o acréscimo = NÃO DIZ",
+           f["veredito"] == "NAO_DIZ")
 
 
 def teste_24h():
