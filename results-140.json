@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 140,
  "want_what": "道の駅 赤城の恵 (群馬県前橋市)",
- "swept_at": "2026-12-08T20:17:17+09:00",
+ "swept_at": "2026-12-10T03:22:19+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 2,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 10/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -47,27 +47,67 @@
  ],
  "armadilha": [
   {
-   "lugar": "道の駅 赤城の恵",
+   "lugar": "道の駅まえばし赤城",
    "criterio": "onsen",
    "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "道の駅内の日帰り温泉「あいのやまの湯」",
+   "citacao": "お風呂 （まえばし赤城の湯）",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   },
   {
-   "lugar": "道の駅　赤城の恵",
-   "criterio": "onsen",
-   "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
+   "lugar": "道の駅まえばし赤城",
+   "criterio": "dog",
+   "pergunta": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
    "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉・レストラン「あいのやまの湯」",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
+   "veredito_novo": "sim",
+   "citacao": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ",
+   "tipo": "fragmento",
+   "acao": "confirmado"
   }
  ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅まえばし赤城",
+   "url": "https://maebashi-akagi.jp/",
+   "domain": "maebashi-akagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "sim",
+     "quote": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "【重要】年末年始営業時間のお知らせ【2026/12/30~2027/1/2】"
+    }
+   ],
+   "read_at": "2026-12-10T03:22:19+09:00",
+   "read_pages": [
+    "https://maebashi-akagi.jp/",
+    "https://maebashi-akagi.jp/faq/",
+    "https://maebashi-akagi.jp/facilities/",
+    "https://maebashi-akagi.jp/access/"
+   ]
+  },
   {
    "layer": "fora_do_assunto",
    "name": "道の駅よしおか温泉",
@@ -99,7 +139,7 @@
      "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
     }
    ],
-   "read_at": "2026-12-08T20:17:17+09:00",
+   "read_at": "2026-12-10T03:22:19+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
     "http://www.yoshioka-onsen.jp/",
@@ -108,213 +148,17 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒371-0001　群馬県前橋市荻窪町437-11"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 赤城の恵",
-   "url": "https://www.dan-b.com/sh_ajisai/",
-   "domain": "www.dan-b.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "【味菜】9:30～18:00　【あいのやまの湯】11:00～20:00"
-    }
-   ],
-   "read_at": "2026-12-08T20:17:17+09:00",
-   "read_pages": [
-    "https://www.dan-b.com/sh_ajisai/",
-    "https://www.dan-b.com/sh_ajisai/page1_1.html"
-   ],
-   "endereco": "〒371-0001       群馬県前橋市荻窪町437-11"
-  },
-  {
-   "layer": "oficial",
-   "name": "赤城の恵",
-   "url": "https://www.michi-no-eki.jp/stations/views/19096",
-   "domain": "www.michi-no-eki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "温泉施設11:00~20:00"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "温泉施設11:00~20:00　農産物直売所9:30~18:00　情報提供コーナー10:00~17:00"
-    }
-   ],
-   "read_at": "2026-12-08T20:17:17+09:00",
-   "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/19096"
-   ],
-   "endereco": "371-0001 群馬県前橋市荻窪町437-11"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅　赤城の恵",
-   "url": "https://www.maebashi-cvb.com/spot/3003",
-   "domain": "www.maebashi-cvb.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間  【あいのやまの湯】11:00-20:00 　 【農産物直売所・味菜】9:30-18:00（12月～1月は17:00まで） 【情報提供コーナー】10:00-17:00"
-    }
-   ],
-   "read_at": "2026-12-08T20:17:17+09:00",
-   "read_pages": [
-    "https://www.maebashi-cvb.com/spot/3003",
-    "https://www.maebashi-cvb.com/access"
-   ],
-   "endereco": "〒371-0001　群馬県前橋市荻窪町437-11    電話番号   027-288-0378 （"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://maebashi-akagi.jp/facilities",
-   "domain": "maebashi-akagi.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "17 まえばし赤城の湯 昭和レトロな温浴施設でリラックス 営業時間 9:00〜22:00 （最終入館 21:30）"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00〜22:00 （最終入館 21:30）"
-    }
-   ],
-   "read_at": "2026-12-08T20:17:17+09:00",
-   "read_pages": [
-    "https://maebashi-akagi.jp/facilities",
-    "https://maebashi-akagi.jp/faq",
-    "https://maebashi-akagi.jp/access",
-    "https://maebashi-akagi.jp/enjoy/eat/king-god"
-   ],
-   "endereco": "〒371-0048 群馬県前橋市田口町36番地"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 赤城の恵",
-   "url": "https://www.nap-camp.com/mag/spot/100110",
-   "domain": "www.nap-camp.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 ／ あいのやまの湯（温泉）11:00〜20:00（最終入館19:30）／農産物直売所「味菜」9:30〜18:00"
-    }
-   ],
-   "read_at": "2026-12-08T20:17:17+09:00",
-   "read_pages": [
-    "https://www.nap-camp.com/mag/spot/100110",
-    "https://www.nap-camp.com/faq",
-    "https://www.nap-camp.com/mag/122439"
-   ],
-   "endereco": "〒371-0001 群馬県前橋市荻窪町437-11"
   }
  ],
- "answered": 5,
+ "answered": 1,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
-  "【道の駅 赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【赤城の恵】 Tem banho ou onsen e quanto custa: PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅　赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅まえばし赤城】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: PODE · Está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {
   "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
  },
- "eye_calls": 6,
+ "eye_calls": 3,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
