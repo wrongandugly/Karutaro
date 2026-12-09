@@ -32,10 +32,15 @@ e a doutrina do colhedor multifontes (colhedor.py):
   as duas concordando = fica a oficial; as duas DISCORDANDO
   = NÃO DIZ + dúvida gravada (a doutrina do colhedor aplicada
   entre camadas). O teto de 12 chamadas soma as duas camadas;
-- ZERO olho (LLM): extração determinística por padrão de texto,
-  como o colhedor. A fatia não consome a cota de olho das
-  estações — a repartição de capacidade é por CADÊNCIA (ver
-  README.md e a função fase()).
+- Extração de TEXTO zero olho (LLM): determinística por
+  padrão de texto, como o colhedor. A fatia não consome a
+  cota de olho das estações — a repartição de capacidade é
+  por CADÊNCIA (ver README.md e a função fase()). ÚNICA
+  exceção, estreita e com gabarito (decisão do Fabricio,
+  2026-12-09): o preço que só existe como IMAGEM de tabela
+  na página oficial — o olho da frota transcreve a tabela e
+  o extrator determinístico lê a transcrição
+  (banhos/preco_imagem.py).
 
 Orçamento por ficha: no máximo MAX_CHAMADAS (12) buscas de
 página por casa e por corrida — teto da casa. Estouro de
@@ -68,6 +73,7 @@ sys.path.insert(0, str(RAIZ))
 from analise.motor import busca                 # noqa: E402
 from analise.motor.processa import HOJE         # noqa: E402
 from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
+from banhos import preco_imagem                 # noqa: E402
 
 FILA = BASE / "fila.json"
 ESTADO = BASE / "estado.json"
@@ -591,6 +597,7 @@ def ler_casa(casa, orc=None):
     _nota_arquivo(res, casa["url_oficial"])
     paginas = [(casa["url_oficial"],
                 _fragmentos(_texto_de_html(res["texto"])))]
+    paginas_html = [(casa["url_oficial"], res["texto"])]
     for url in _links_internos(res["texto"], casa["url_oficial"]):
         if orc.usadas >= orc.teto:
             break
@@ -604,6 +611,7 @@ def ler_casa(casa, orc=None):
             continue
         _nota_arquivo(r2, url)
         paginas.append((url, _fragmentos(_texto_de_html(r2["texto"]))))
+        paginas_html.append((url, r2["texto"]))
 
     ficha = {
         "id": casa["id"],
@@ -626,6 +634,24 @@ def ler_casa(casa, orc=None):
         fato, duv = extrator(paginas)
         oficiais[nome] = fato
         duvidas += duv
+
+    # Gatilho do leitor de tabela em imagem: o preço não está
+    # em texto em nenhuma página oficial, mas pode estar como
+    # IMAGEM de tabela — o olho transcreve e o MESMO extrator
+    # determinístico lê a transcrição (banhos/preco_imagem.py).
+    # O fato é da camada OFICIAL (é a tabela da própria casa);
+    # fora deste gatilho, a leitura segue zero olho.
+    ficha["chamadas_olho"] = 0
+    if oficiais["preco_adulto"]["veredito"] == "NAO_DIZ":
+        fato_img, duv_img, chamadas_olho = \
+            preco_imagem.ler_preco_imagem(
+                paginas_html, _extrai_preco)
+        ficha["chamadas_olho"] = chamadas_olho
+        duvidas += duv_img
+        if fato_img is not None:
+            oficiais["preco_adulto"] = fato_img
+            if fato_img["imagem"] not in ficha["fontes"]:
+                ficha["fontes"].append(fato_img["imagem"])
 
     # --- camada SEGUNDO A FONTE: só se sobrou lacuna e a fonte
     # da casa passou no portão de termos ---
