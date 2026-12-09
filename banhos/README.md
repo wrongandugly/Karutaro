@@ -18,9 +18,12 @@ não entrou no banho, e a ficha diz só o que a fonte diz.
   colhedor multifontes (`colhedor.py`) — escada de fontes
   (oficial primeiro), divergência = NÃO DIZ + dúvida,
   validador de procedência (número sem trecho que o sustente
-  não entra). **Zero olho (LLM)**: extração determinística,
-  como o colhedor — a fatia NÃO consome a cota de olho das
-  estações.
+  não entra). **Extração de texto zero olho (LLM)**:
+  determinística, como o colhedor — com UMA exceção estreita
+  e com gabarito (2026-12-09): o preço que só existe como
+  IMAGEM de tabela, lido por `preco_imagem.py` (o olho
+  transcreve, o extrator determinístico decide, e o fato só
+  entra confirmado por 2 transcrições).
 - `fila.json` — a fila: onsen de uso diurno de **Nagano +
   Niigata**. Sem registro oficial único de onsen, cada
   candidato entra com **procedência nomeável** (a lista
@@ -261,9 +264,15 @@ NÃO DIZ):
 - `sala_privativa` — TEM / NAO_TEM / NAO_DIZ （鍵付完全個室).
 
 **Tabela de preços em imagem não é texto**: rede cuja página
-da loja publica a 料金表 como imagem (caso da 快活CLUB) tem
-`preco_pacote` = NÃO DIZ honesto — o leitor é zero olho e
-não chuta número que não leu.
+da loja publica a 料金表 como imagem (caso da 快活CLUB) tinha
+`preco_pacote` = NÃO DIZ honesto. Desde 2026-12-09 (decisão
+do Fabricio), o gatilho estreito de `preco_imagem.py` tenta a
+imagem: o olho da frota TRANSCREVE a tabela e o extrator
+determinístico lê a transcrição — fato só entra com citação
+(URL da imagem + trecho transcrito) e CONFIRMADO por duas
+transcrições com o mesmo valor; tabela +税/税別 (defasada)
+não entra. Gabarito ao vivo: `gabarito_preco_imagem.json`
+(5 lojas reais, 5/5 — 3 extrações e 2 recusas corretas).
 
 Arquivos da categoria: `fila-cafes.json` (fila),
 `cafes.py` (leitor — reusa o motor e as peças do leitor de
