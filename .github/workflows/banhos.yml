@@ -14,8 +14,14 @@ name: Banhos — leitor de onsen de uso diurno
 #
 # Agenda: minutos 07/37 — desencontrados dos ciclos das
 # estações (caça :15/:45, montagem :05/:20/:35/:50) e do
-# vigia (05:00 JST). A leitura é zero-olho (determinística):
-# não consome a cota de olho das estações.
+# vigia (05:00 JST). A leitura de TEXTO é zero-olho
+# (determinística). A ÚNICA chamada de olho da fatia é o
+# gatilho estreito do preço em imagem (banhos/preco_imagem.py,
+# decisão do Fabricio de 2026-12-09, com gabarito): no máximo
+# 2 transcrições por ficha, só quando o preço não está em
+# texto — por isso os passos dos leitores recebem os segredos
+# de visão da frota (os mesmos da visao.yml, nenhuma chave
+# nova).
 
 on:
   push:
@@ -29,6 +35,9 @@ on:
       - 'banhos/cafes.py'
       - 'banhos/secao_cafes.py'
       - 'banhos/teste_cafes.py'
+      - 'banhos/preco_imagem.py'
+      - 'banhos/teste_preco_imagem.py'
+      - 'visao/olho.py'
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
@@ -53,9 +62,18 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.teste_banhos
+      - name: Suíte do preço em imagem (portão — vermelho trava a leitura)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_preco_imagem
       - name: Leitor roda a fatia de banhos
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 -m banhos.leitor
       - name: Suíte dos cafés com chuveiro (portão — vermelho trava a leitura da categoria)
         env:
@@ -64,6 +82,11 @@ jobs:
       - name: Leitor roda a categoria cafés com chuveiro
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 -m banhos.cafes
       - name: Suíte da montagem dos banhos (portão da página)
         env:
