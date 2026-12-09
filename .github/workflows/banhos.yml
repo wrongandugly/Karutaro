@@ -37,6 +37,8 @@ on:
       - 'banhos/teste_cafes.py'
       - 'banhos/preco_imagem.py'
       - 'banhos/teste_preco_imagem.py'
+      - 'banhos/preco_json.py'
+      - 'banhos/teste_preco_json.py'
       - 'visao/olho.py'
   schedule:
     - cron: '7,37 * * * *'
@@ -79,6 +81,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.teste_cafes
+      - name: Suíte do preço-JSON dos cafés (portão — vermelho trava a leitura da categoria)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_preco_json
       - name: Leitor roda a categoria cafés com chuveiro
         env:
           PYTHONDONTWRITEBYTECODE: '1'
