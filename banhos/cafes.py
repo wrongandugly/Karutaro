@@ -10,8 +10,11 @@ lojas). Ficha adaptada, no mesmo modelo da casa:
 - `preco_chuveiro` — o preço avulso do chuveiro publicado em
   texto na página oficial da loja (0 = gratuito); tabela em
   imagem não é texto: NÃO DIZ honesto, nunca chute;
-- `preco_pacote` — o menor pacote (pack) com preço em texto,
-  quando a página o declara;
+- `preco_pacote` — o menor pacote (pack) com preço, pela
+  ESCADA de fontes oficiais: (1) o texto da página; (2) o
+  JSON oficial de preços da rede (só 快活CLUB —
+  banhos/preco_json.py); (3) a tabela em imagem, pelo olho
+  (banhos/preco_imagem.py);
 - `funcionamento_24h` — PODE / NAO_PODE / NAO_DIZ;
 - `sala_privativa` — TEM / NAO_TEM / NAO_DIZ （鍵付完全個室).
 
@@ -29,12 +32,15 @@ não conhece outra fila.
 Motor: o mesmo da fatia (analise/motor/busca.py — busca
 educada ≥4s/host, cache por corrida) e as peças do leitor de
 onsen (banhos/leitor.py: Orcamento, fragmentos, validador de
-procedência por casamento). Extração de TEXTO zero olho,
-como o resto da fatia — a ÚNICA exceção, estreita e com
-gabarito, é o preço do pacote quando ele só existe como
-IMAGEM de tabela: aí o olho da frota transcreve a tabela e o
-extrator determinístico lê a transcrição (banhos/
-preco_imagem.py; decisão do Fabricio, 2026-12-09).
+procedência por casamento). Extração determinística, zero
+olho — com DUAS exceções estreitas e com gabarito, ambas no
+preço do pacote quando o texto da página não o declara:
+(1) o JSON oficial de preços da rede (快活CLUB publica um
+por loja, em texto estruturado — banhos/preco_json.py;
+determinístico, entra ANTES do olho); (2) a tabela em
+IMAGEM: aí o olho da frota transcreve a tabela e o extrator
+determinístico lê a transcrição (banhos/preco_imagem.py;
+decisão do Fabricio, 2026-12-09).
 Arquivos próprios (estado-cafes.json, duvidas-cafes.json)
 pra não disputar escrita com o leitor de onsen; as fichas
 moram na mesma pasta, com "tipo": "cafe_chuveiro".
@@ -56,7 +62,7 @@ sys.path.insert(0, str(RAIZ))
 from analise.motor import busca                 # noqa: E402
 from analise.motor.processa import HOJE         # noqa: E402
 from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
-from banhos import preco_imagem                 # noqa: E402
+from banhos import preco_imagem, preco_json     # noqa: E402
 from banhos.leitor import (MAX_CHAMADAS, Orcamento,  # noqa: E402
                            OrcamentoEstourado, _eh_pergunta,
                            _fato, _fragmentos, _links_internos,
@@ -171,9 +177,10 @@ def _extrai_preco_chuveiro(paginas):
 
 def _extrai_preco_pacote(paginas):
     """Menor pacote (pack) com preço EM TEXTO na página oficial.
-    Tabela em imagem não entra: NÃO DIZ honesto (o caminho da
-    imagem é banhos/preco_imagem.py, que lê a TRANSCRIÇÃO com
-    este mesmo extrator). Linha de ACRÉSCIMO não é preço de
+    Tabela em imagem não entra: NÃO DIZ honesto (os degraus
+    seguintes da escada — o JSON oficial da rede, em
+    banhos/preco_json.py, e a imagem, em banhos/preco_imagem.py
+    — leem as linhas da tabela com este MESMO extrator). Linha de ACRÉSCIMO não é preço de
     pacote: '土日・祝日はパック料金に220円が加算されます' diz
     que 220円 se SOMAM ao pacote — sem a guarda, os 220円
     venciam como 'menor pacote' (provado no gabarito do leitor
@@ -342,23 +349,38 @@ def ler_loja(loja, orc=None):
         fato, duv = extrator(paginas)
         ficha["ficha"][nome] = fato
         duvidas += duv
-    # Gatilho do leitor de tabela em imagem: o pacote só existe
-    # como IMAGEM na página (a 料金表 da rede) — o olho
-    # transcreve e o MESMO extrator determinístico lê a
-    # transcrição (banhos/preco_imagem.py). Fora deste gatilho,
-    # a categoria segue zero olho.
+    # A escada do preço do pacote quando o TEXTO da página não
+    # o declara — degrau 2: o JSON oficial de preços da rede
+    # (só 快活CLUB; banhos/preco_json.py), determinístico e
+    # sem cota de visão. Divergência JSON × página é terminal:
+    # NÃO DIZ + dúvida, sem cair pro olho.
     ficha["chamadas_olho"] = 0
     if ficha["ficha"]["preco_pacote"]["veredito"] == "NAO_DIZ":
-        fato_img, duv_img, chamadas_olho = \
-            preco_imagem.ler_preco_imagem(
-                paginas_html, _extrai_preco_pacote,
-                bloqueados=_BLOQUEADOS)
-        ficha["chamadas_olho"] = chamadas_olho
-        duvidas += duv_img
-        if fato_img is not None:
-            ficha["ficha"]["preco_pacote"] = fato_img
-            if fato_img["imagem"] not in ficha["fontes"]:
-                ficha["fontes"].append(fato_img["imagem"])
+        fato_json, duv_json, divergiu = \
+            preco_json.ler_preco_json(
+                loja, paginas, _extrai_preco_pacote,
+                buscar_fn=orc.buscar)
+        duvidas += duv_json
+        if fato_json is not None:
+            ficha["ficha"]["preco_pacote"] = fato_json
+            if fato_json["url"] not in ficha["fontes"]:
+                ficha["fontes"].append(fato_json["url"])
+            ficha["chamadas"] = orc.usadas
+        if fato_json is None and not divergiu:
+            # Degrau 3: a tabela em IMAGEM (a 料金表 da rede) —
+            # o olho transcreve e o MESMO extrator determinístico
+            # lê a transcrição (banhos/preco_imagem.py). Fora
+            # deste gatilho, a categoria segue zero olho.
+            fato_img, duv_img, chamadas_olho = \
+                preco_imagem.ler_preco_imagem(
+                    paginas_html, _extrai_preco_pacote,
+                    bloqueados=_BLOQUEADOS)
+            ficha["chamadas_olho"] = chamadas_olho
+            duvidas += duv_img
+            if fato_img is not None:
+                ficha["ficha"]["preco_pacote"] = fato_img
+                if fato_img["imagem"] not in ficha["fontes"]:
+                    ficha["fontes"].append(fato_img["imagem"])
     duvidas += validar(ficha)
     for d in duvidas:
         d["casa"] = loja["id"]
