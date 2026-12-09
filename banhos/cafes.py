@@ -29,7 +29,12 @@ não conhece outra fila.
 Motor: o mesmo da fatia (analise/motor/busca.py — busca
 educada ≥4s/host, cache por corrida) e as peças do leitor de
 onsen (banhos/leitor.py: Orcamento, fragmentos, validador de
-procedência por casamento). ZERO olho, como o resto da fatia.
+procedência por casamento). Extração de TEXTO zero olho,
+como o resto da fatia — a ÚNICA exceção, estreita e com
+gabarito, é o preço do pacote quando ele só existe como
+IMAGEM de tabela: aí o olho da frota transcreve a tabela e o
+extrator determinístico lê a transcrição (banhos/
+preco_imagem.py; decisão do Fabricio, 2026-12-09).
 Arquivos próprios (estado-cafes.json, duvidas-cafes.json)
 pra não disputar escrita com o leitor de onsen; as fichas
 moram na mesma pasta, com "tipo": "cafe_chuveiro".
@@ -51,6 +56,7 @@ sys.path.insert(0, str(RAIZ))
 from analise.motor import busca                 # noqa: E402
 from analise.motor.processa import HOJE         # noqa: E402
 from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
+from banhos import preco_imagem                 # noqa: E402
 from banhos.leitor import (MAX_CHAMADAS, Orcamento,  # noqa: E402
                            OrcamentoEstourado, _eh_pergunta,
                            _fato, _fragmentos, _links_internos,
@@ -165,13 +171,21 @@ def _extrai_preco_chuveiro(paginas):
 
 def _extrai_preco_pacote(paginas):
     """Menor pacote (pack) com preço EM TEXTO na página oficial.
-    Tabela em imagem não entra: NÃO DIZ honesto."""
+    Tabela em imagem não entra: NÃO DIZ honesto (o caminho da
+    imagem é banhos/preco_imagem.py, que lê a TRANSCRIÇÃO com
+    este mesmo extrator). Linha de ACRÉSCIMO não é preço de
+    pacote: '土日・祝日はパック料金に220円が加算されます' diz
+    que 220円 se SOMAM ao pacote — sem a guarda, os 220円
+    venciam como 'menor pacote' (provado no gabarito do leitor
+    de imagem, 2026-12-09, loja 長野昭和通り)."""
     valores = {}
     for url, frags in paginas:
         for fr in frags:
             if "パック" not in fr or "円" not in fr:
                 continue
             if _eh_pergunta(fr):
+                continue
+            if "加算" in fr:
                 continue
             for m in re.finditer(
                     r"[^。]{0,28}?パック[^。]{0,24}?"
@@ -294,6 +308,7 @@ def ler_loja(loja, orc=None):
     res = orc.buscar(loja["url_oficial"])
     paginas = [(loja["url_oficial"],
                 _fragmentos(_texto_de_html(res["texto"])))]
+    paginas_html = [(loja["url_oficial"], res["texto"])]
     for url in _links_cafe(res["texto"], loja["url_oficial"]):
         if orc.usadas >= orc.teto:
             break
@@ -302,6 +317,7 @@ def ler_loja(loja, orc=None):
         except Exception:
             continue  # interno morto não estaciona a loja
         paginas.append((url, _fragmentos(_texto_de_html(r2["texto"]))))
+        paginas_html.append((url, r2["texto"]))
 
     ficha = {
         "id": loja["id"],
@@ -326,6 +342,23 @@ def ler_loja(loja, orc=None):
         fato, duv = extrator(paginas)
         ficha["ficha"][nome] = fato
         duvidas += duv
+    # Gatilho do leitor de tabela em imagem: o pacote só existe
+    # como IMAGEM na página (a 料金表 da rede) — o olho
+    # transcreve e o MESMO extrator determinístico lê a
+    # transcrição (banhos/preco_imagem.py). Fora deste gatilho,
+    # a categoria segue zero olho.
+    ficha["chamadas_olho"] = 0
+    if ficha["ficha"]["preco_pacote"]["veredito"] == "NAO_DIZ":
+        fato_img, duv_img, chamadas_olho = \
+            preco_imagem.ler_preco_imagem(
+                paginas_html, _extrai_preco_pacote,
+                bloqueados=_BLOQUEADOS)
+        ficha["chamadas_olho"] = chamadas_olho
+        duvidas += duv_img
+        if fato_img is not None:
+            ficha["ficha"]["preco_pacote"] = fato_img
+            if fato_img["imagem"] not in ficha["fontes"]:
+                ficha["fontes"].append(fato_img["imagem"])
     duvidas += validar(ficha)
     for d in duvidas:
         d["casa"] = loja["id"]
