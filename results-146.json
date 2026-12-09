@@ -2,27 +2,26 @@
  "kind": "fato",
  "want_number": 146,
  "want_what": "道の駅 八ッ場ふるさと館 (群馬県吾妻郡長野原町)",
- "swept_at": "2026-12-08T21:12:22+09:00",
+ "swept_at": "2026-12-10T06:00:17+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 0,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 2,
  "rejected": 0,
  "notes": [
-  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 08/12/2026."
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 10/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -45,18 +44,8 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
- "armadilha": [
-  {
-   "lugar": "道の駅 八ッ場ふるさと館",
-   "criterio": "onsen",
-   "pergunta": "道の駅八ッ場ふるさと館に温泉施設はありますか？また、入浴料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "nao_diz",
-   "citacao": "",
-   "tipo": "fragmento",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198846, Requested 3375. Please",
+ "quota_abort": true,
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -67,14 +56,14 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "また温泉地ならではの足湯で、のんびりと旅情気分も楽しめます。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "shachuhaku",
      "label": "Pode pernoitar no carro?",
      "verdict": "sim",
-     "quote": "地元の特産品や新鮮な野菜を揃えた農産物市場やグルメをご用意しており、 車中での休憩・宿泊にもご利用いただけます。"
+     "quote": "車中での休憩・宿泊にもご利用いただけます。"
     },
     {
      "criterion": "dog",
@@ -85,11 +74,11 @@
     {
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "営業時間"
     }
    ],
-   "read_at": "2026-12-08T21:12:22+09:00",
+   "read_at": "2026-12-10T06:00:17+09:00",
    "read_pages": [
     "https://yambamichinoeki.com/",
     "https://yambamichinoeki.com/guidetour.html",
@@ -99,15 +88,15 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 八ッ場ふるさと館",
+   "name": "道の駅八ッ場ふるさと館",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "足湯\n天然温泉の足湯に浸かりながら、雄大な景色が楽しめます。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "shachuhaku",
@@ -128,7 +117,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-08T21:12:22+09:00",
+   "read_at": "2026-12-10T06:00:17+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26",
     "http://www.yoshioka-onsen.jp/",
@@ -137,170 +126,16 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒377-1309　群馬県吾妻郡長野原町大字林1567-4"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅八ッ場ふるさと館",
-   "url": "https://naganohara.com/tourist/tourist-472/",
-   "domain": "naganohara.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "道の駅の裏側には、天然温泉を利用した無料の足湯があり"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 8：30～18：00（季節により変動あり）"
-    }
-   ],
-   "read_at": "2026-12-08T21:12:22+09:00",
-   "read_pages": [
-    "https://naganohara.com/tourist/tourist-472/",
-    "https://naganohara.com/access/"
-   ],
-   "endereco": "〒377-1309"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅　八ッ場ふるさと館",
-   "url": "https://gunma-kanko.jp/events/274",
-   "domain": "gunma-kanko.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "各施設の営業時間及び催し内容についてはこちらをご覧ください。"
-    }
-   ],
-   "read_at": "2026-12-08T21:12:22+09:00",
-   "read_pages": [
-    "https://gunma-kanko.jp/events/274",
-    "https://gunma-kanko.jp/access"
-   ],
-   "endereco": "〒377-1309 群馬県吾妻郡長野原町林１５６７−４"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 八ッ場ふるさと館",
-   "url": "https://tabelog.com/gunma/A1004/A100402/10013284/",
-   "domain": "tabelog.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "rebaixado"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-08T21:12:22+09:00",
-   "read_pages": [
-    "https://tabelog.com/gunma/A1004/A100402/10013284/"
-   ],
-   "endereco": "群馬県  吾妻郡長野原町大字林1567-4"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅八ッ場ふるさと館",
-   "url": "https://www.pref.gunma.jp/site/yamba/500102.html",
-   "domain": "www.pref.gunma.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao",
-     "quote": "温泉地ならではの足湯でのんびり旅情気分を満喫できる。"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "地元の特産品や新鮮な野菜を揃えた「八ッ場市場」、名物八ッ場ダムカレーを食べられる「八ッ場食堂」、焼きたてパンを目玉とした「Ｙショップ（コンビニ）」がある。"
-    }
-   ],
-   "read_at": "2026-12-08T21:12:22+09:00",
-   "read_pages": [
-    "https://www.pref.gunma.jp/site/yamba/500102.html",
-    "https://www.pref.gunma.jp/site/yamba/list516.html"
-   ]
   }
  ],
- "answered": 3,
+ "answered": 0,
  "verdict": [
-  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
-  "【道の駅 八ッ場ふるさと館】 Tem banho ou onsen e quanto custa: NÃO PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO DIZ",
-  "【道の駅　八ッ場ふるさと館】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-  "【道の駅八ッ場ふるさと館】 Tem banho ou onsen e quanto custa: NÃO PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "Li 1 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
  "eye_errors": {},
- "eye_calls": 7,
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
