@@ -1,0 +1,300 @@
+{
+ "algoritmo": "banhos/preco_json.py — rota determinística de preços pelo JSON oficial da rede (快活CLUB)",
+ "provado_em": "2026-12-09",
+ "metodo": "O degrau de produção (mapeamento pela URL oficial, busca do JSON pela escada da casa via Orcamento, seleção da tabela vigente, linhas + o MESMO extrator determinístico dos cafés, checagem de divergência contra as páginas reais) rodou sobre as 14 lojas da fila de cafés. Verdade de campo INDEPENDENTE do módulo: o JSON cru de cada loja buscado por urllib direto, com a tabela vigente escolhida por reimplementação local da regra do JS oficial e o menor pacote calculado sobre os campos crus *_taxfee.",
+ "regra_de_selecao": "A 快活CLUB publica uma LISTA de tabelas por loja (revisões de preço). O JS oficial da loja (common/js/shop_detail.js, lido em 2026-12-09) escolhe: a PRIMEIRA tabela com janela [start_date+start_time, end_date+end_time] contendo agora vence; a tabela SEM data é a reserva; sem nenhuma, o site esconde a área de preços. A reserva pode ser a tabela ANTIGA — tomar o menor entre as tabelas fabricaria preço que a loja não pratica mais.",
+ "resultado": "14/14 casos",
+ "casos": [
+  {
+   "loja": "kaikatsu-ueda-sangyo-doro",
+   "nome": "快活CLUB 上田産業道路店",
+   "codigo": "20386",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20386.html",
+   "json": "https://www.kaikatsu.jp/public/20386.json",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 60 preços de pacote",
+   "trecho": "3時間パック 590円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   },
+   "gabarito_imagem_2026_12_09": {
+    "esperado": 590,
+    "obtido": 590
+   }
+  },
+  {
+   "loja": "kaikatsu-ueda-bypass",
+   "nome": "快活CLUB 上田バイパス店",
+   "codigo": "20382",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20382.html",
+   "json": "https://www.kaikatsu.jp/public/20382.json",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 54 preços de pacote",
+   "trecho": "3時間パック 590円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-suwa-akanuma",
+   "nome": "快活CLUB 諏訪赤沼店",
+   "codigo": "20387",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20387.html",
+   "json": "https://www.kaikatsu.jp/public/20387.json",
+   "esperado": 600,
+   "obtido": 600,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20261115; 54 preços de pacote",
+   "trecho": "3時間パック 600円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   },
+   "gabarito_imagem_2026_12_09": {
+    "esperado": 590,
+    "obtido": 590
+   }
+  },
+  {
+   "loja": "kaikatsu-nagano-showa-dori",
+   "nome": "快活CLUB 長野昭和通り店",
+   "codigo": "20389",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20389.html",
+   "json": "https://www.kaikatsu.jp/public/20389.json",
+   "esperado": 650,
+   "obtido": 650,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 54 preços de pacote",
+   "trecho": "3時間パック 650円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   },
+   "gabarito_imagem_2026_12_09": {
+    "esperado": 650,
+    "obtido": 650
+   }
+  },
+  {
+   "loja": "kaikatsu-nagano-takada",
+   "nome": "快活CLUB 長野高田店",
+   "codigo": "20383",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20383.html",
+   "json": "https://www.kaikatsu.jp/public/20383.json",
+   "esperado": 600,
+   "obtido": 600,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20260802; 54 preços de pacote",
+   "trecho": "3時間パック 600円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "PODE",
+    "valor": 200
+   }
+  },
+  {
+   "loja": "kaikatsu-nagano-minami-bypass",
+   "nome": "快活CLUB 長野南バイパス店",
+   "codigo": "20390",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20390.html",
+   "json": "https://www.kaikatsu.jp/public/20390.json",
+   "esperado": 600,
+   "obtido": 600,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20260802; 54 preços de pacote",
+   "trecho": "3時間パック 600円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-matsumoto-minami",
+   "nome": "快活CLUB 松本南店",
+   "codigo": "20384",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20384.html",
+   "json": "https://www.kaikatsu.jp/public/20384.json",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = janela 20260223; 54 preços de pacote",
+   "trecho": "3時間パック 590円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-shibata",
+   "nome": "快活CLUB 新発田店",
+   "codigo": "20363",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20363.html",
+   "json": "https://www.kaikatsu.jp/public/20363.json",
+   "esperado": 600,
+   "obtido": 600,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20260720; 54 preços de pacote",
+   "trecho": "3時間パック 600円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "PODE",
+    "valor": 200
+   },
+   "gabarito_imagem_2026_12_09": {
+    "esperado": null,
+    "obtido": null
+   }
+  },
+  {
+   "loja": "kaikatsu-joetsu-shiyakusho-mae",
+   "nome": "快活CLUB 上越市役所前店",
+   "codigo": "20362",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20362.html",
+   "json": "https://www.kaikatsu.jp/public/20362.json",
+   "esperado": 660,
+   "obtido": 660,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20260720; 54 preços de pacote",
+   "trecho": "3時間パック 660円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-nagaoka-kawasaki",
+   "nome": "快活CLUB 長岡川崎店",
+   "codigo": "20368",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20368.html",
+   "json": "https://www.kaikatsu.jp/public/20368.json",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 54 preços de pacote",
+   "trecho": "3時間パック 590円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   },
+   "gabarito_imagem_2026_12_09": {
+    "esperado": null,
+    "obtido": null
+   }
+  },
+  {
+   "loja": "kaikatsu-nagaoka-hasugata",
+   "nome": "快活CLUB 長岡蓮潟店",
+   "codigo": "20361",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20361.html",
+   "json": "https://www.kaikatsu.jp/public/20361.json",
+   "esperado": 600,
+   "obtido": 600,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "2 registro(s); vigente = janela 20260720; 54 preços de pacote",
+   "trecho": "3時間パック 600円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "PODE",
+    "valor": 200
+   }
+  },
+  {
+   "loja": "kaikatsu-niigata-sekido",
+   "nome": "快活CLUB 新潟赤道店",
+   "codigo": "20366",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20366.html",
+   "json": "https://www.kaikatsu.jp/public/20366.json",
+   "esperado": 590,
+   "obtido": 590,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 54 preços de pacote",
+   "trecho": "3時間パック 590円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-niigata-sakuragi-inter",
+   "nome": "快活CLUB 新潟桜木インター店",
+   "codigo": "20365",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20365.html",
+   "json": "https://www.kaikatsu.jp/public/20365.json",
+   "esperado": null,
+   "obtido": null,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "lista vazia/sem lista (0)",
+   "trecho": null,
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  },
+  {
+   "loja": "kaikatsu-niitsu-hodojima",
+   "nome": "快活CLUB 新津程島店",
+   "codigo": "20370",
+   "pagina": "https://www.kaikatsu.jp/shop/detail/20370.html",
+   "json": "https://www.kaikatsu.jp/public/20370.json",
+   "esperado": 650,
+   "obtido": 650,
+   "passou": true,
+   "divergiu": false,
+   "duvidas": [],
+   "verdade_de_campo": "1 registro(s); vigente = reserva (sem data); 54 preços de pacote",
+   "trecho": "3時間パック 650円",
+   "ficha_publicada_hoje": {
+    "gerado_em": "2026-12-07",
+    "veredito": "NAO_DIZ",
+    "valor": null
+   }
+  }
+ ],
+ "notas": [
+  "kaikatsu-niigata-sakuragi-inter (20365): o JSON oficial é uma LISTA VAZIA — o site não mostra tabela pra esta loja; a rota se abstém (sem fato) e a escada cai pro degrau da imagem, como desenhado.",
+  "DIVERGÊNCIA com o gabarito de imagem (gabarito_preco_imagem.json): a verdade de campo declarada lá pra 諏訪赤沼 (20387) diz \"JSON oficial: menor pacote = 590\" — 590 é a tabela RESERVA (sem data) e também o valor da imagem estática de 2024. Pela regra do próprio JS da rede, a tabela vigente desde 2026-11-15 tem menor pacote 600: o fato que a rota de imagem publicaria pra esta loja é o preço ANTIGO. O mesmo vale pra 新発田 (20363): o texto do gabarito de imagem diz \"JSON oficial atual diz 590\", mas a tabela vigente (janela 20260720) tem menor pacote 600.",
+  "As fichas publicadas hoje (lidas em 2026-12-07, antes dos dois algoritmos novos) trazem preco_pacote=200 em 3 lojas (nagano-takada, nagaoka-hasugata, shibata) — valor que não aparece em nenhuma tabela oficial (JSON vigente: 600 nas três); leitura anterior à guarda do acréscimo, registrada aqui como observação pro Jarbas."
+ ]
+}
