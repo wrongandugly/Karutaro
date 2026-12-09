@@ -48,10 +48,18 @@ BASE = Path(__file__).resolve().parent          # banhos/
 RAIZ = BASE.parent
 FICHAS_DIR = BASE / "fichas"
 FILA = BASE / "fila.json"
+ESTADO = BASE / "estado.json"
 SAIDA = RAIZ / "diretorio" / "banhos.html"
 
-# ordem JIS (norte → sul), igual à página das estações
-PREFS = [("新潟県", "Niigata"), ("長野県", "Nagano")]
+# ordem JIS (norte → sul), igual à página das estações.
+# A página cobre as prefeituras PRESENTES nos dados (fila e
+# fichas) — prefeitura nova entra sozinha quando a primeira
+# casa dela é descoberta/lida, sem cirurgia neste arquivo
+# (expansão de 2026-12-09: Yamagata, Fukushima, Toyama e
+# Ishikawa somaram-se a Niigata e Nagano).
+PREFS = [("山形県", "Yamagata"), ("福島県", "Fukushima"),
+         ("新潟県", "Niigata"), ("富山県", "Toyama"),
+         ("石川県", "Ishikawa"), ("長野県", "Nagano")]
 PT_OF = dict(PREFS)
 
 CAMPOS = ("day_use", "horario_day_use", "preco_adulto",
@@ -330,10 +338,15 @@ def _bloco_casa(ficha, lugar):
     return "\n".join(h)
 
 
-def montar(lugares, fichas, cafes=None):
+def montar(lugares, fichas, cafes=None, estacionados=None):
     """Função pura: (fila, fichas) → HTML da página.
     cafes=(lugares, fichas) da categoria café com chuveiro
-    anexa a seção própria ao fim dos blocos de onsen."""
+    anexa a seção própria ao fim dos blocos de onsen.
+    estacionados = conjunto de ids que o leitor tentou e não
+    conseguiu ler (banhos/estado.json) — essas casas aparecem
+    com o aviso próprio ("o robô não conseguiu ler este
+    site"), separadas das que só aguardam na fila."""
+    estacionados = set(estacionados or ())
     por_id = {c.get("id"): c for c in lugares}
     lidas = [fichas[i] for i in sorted(fichas) if i in por_id]
     orfas = [fichas[i] for i in sorted(fichas) if i not in por_id]
@@ -342,16 +355,32 @@ def montar(lugares, fichas, cafes=None):
     datas = [f.get("gerado_em") or "" for f in fichas.values()]
     montado_em = _fmt_data(max(datas)) if datas else ""
 
+    # prefeituras presentes nos dados, na ordem JIS de PREFS;
+    # prefeitura fora do mapa entra no fim, por nome
+    presentes = {c.get("prefeitura") for c in lugares}
+    presentes |= {f.get("prefeitura") for f in fichas.values()}
+    prefs = [(p, pt) for p, pt in PREFS if p in presentes]
+    prefs += [(p, "") for p in sorted(presentes - set(PT_OF))
+              if p]
+    nomes_prefs = " · ".join(pt or p for p, pt in prefs)
+
     corpo = []
-    for pref, pt in PREFS:
+    for pref, pt in prefs:
         do_pref = [f for f in lidas if f.get("prefeitura") == pref]
-        fila_pref = [c for c in na_fila if c.get("prefeitura") == pref]
-        if not do_pref and not fila_pref:
+        fila_pref = [c for c in na_fila
+                     if c.get("prefeitura") == pref
+                     and c.get("id") not in estacionados]
+        paradas_pref = [c for c in na_fila
+                        if c.get("prefeitura") == pref
+                        and c.get("id") in estacionados]
+        if not do_pref and not fila_pref and not paradas_pref:
             continue
         corpo.append(f"<h2>{_esc(pref)} {pt}</h2>")
-        corpo.append(
-            f'<div class="meta">{len(do_pref)} lida(s) · '
-            f'{len(fila_pref)} na fila de leitura</div>')
+        meta_pref = (f'{len(do_pref)} lida(s) · '
+                     f'{len(fila_pref)} na fila de leitura')
+        if paradas_pref:
+            meta_pref += f' · {len(paradas_pref)} sem leitura'
+        corpo.append(f'<div class="meta">{meta_pref}</div>')
         for f in do_pref:
             corpo.append(_bloco_casa(f, por_id.get(f["id"])))
         if fila_pref:
@@ -360,6 +389,23 @@ def montar(lugares, fichas, cafes=None):
                          'oficial da lista pública; nenhum veredito '
                          'ainda:</div>')
             for c in fila_pref:
+                link = ""
+                if c.get("url_oficial"):
+                    link = (f' · <a href="{_esc(c["url_oficial"])}" '
+                            f'target="_blank" rel="noopener">site '
+                            f'oficial</a>')
+                corpo.append(
+                    f'<div class="line">{_esc(c.get("nome"))} '
+                    f'<span class="meta">{_esc(c.get("municipio"))}'
+                    f'{link}</span></div>')
+        if paradas_pref:
+            corpo.append('<div class="meta" style="margin-top:10px">'
+                         '<b>O robô não conseguiu ler o site</b> '
+                         '— nosso robô tentou e o site não deixou '
+                         '(ou não respondeu); nenhum veredito — '
+                         'para maiores informações, acesse o site '
+                         'oficial:</div>')
+            for c in paradas_pref:
                 link = ""
                 if c.get("url_oficial"):
                     link = (f' · <a href="{_esc(c["url_oficial"])}" '
@@ -383,7 +429,7 @@ def montar(lugares, fichas, cafes=None):
 
     pulse = (f"hoje · <b>{n_lidas} ficha(s) lida(s)</b> · "
              f"<b>de {len(lugares)} casas na fila</b> · "
-             "Nagano + Niigata · camada verificada crescendo "
+             f"{_esc(nomes_prefs)} · camada verificada crescendo "
              "casa a casa" + cafes_pulse)
     seal = (
         "Fonte de cada ficha: a página oficial da própria casa, "
@@ -408,12 +454,12 @@ def montar(lugares, fichas, cafes=None):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGAINDEX — Banhos: onsen de uso diurno de Nagano e Niigata</title>
+<title>AGAINDEX — Banhos: onsen de uso diurno ({nomes_prefs})</title>
 <style>{CSS}</style></head><body><div class="wrap">
 <div class="mast">AGAINDEX</div>
 
 <h1>Banhos — onsen de uso diurno</h1>
-<div class="meta">O painel dos onsen de excursão （日帰り温泉） de Nagano e Niigata: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
+<div class="meta">O painel dos onsen de excursão （日帰り温泉） de {nomes_prefs}: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
 <div class="pulse">{pulse}</div>
 <div class="meta" style="margin:10px 0">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
 
@@ -429,7 +475,9 @@ def main():
     dry = "--dry-run" in sys.argv
     lugares, fichas = carregar()
     cafes = carregar_cafes()
-    pagina = montar(lugares, fichas, cafes)
+    estado = _load(ESTADO, {}) or {}
+    estacionados = set((estado.get("estacionados") or {}).keys())
+    pagina = montar(lugares, fichas, cafes, estacionados)
     print(f"montagem banhos: {len(fichas)} ficha(s) lida(s), "
           f"{len(lugares)} casa(s) na fila; cafés com chuveiro: "
           f"{len(cafes[1])} lida(s) de {len(cafes[0])} loja(s)")
