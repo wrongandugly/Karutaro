@@ -2,17 +2,20 @@
  "kind": "fato",
  "want_number": 155,
  "want_what": "道の駅 三本木 (宮城県大崎市)",
- "swept_at": "2026-12-09T13:09:48+09:00",
+ "swept_at": "2026-12-09T17:23:11+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 5,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 09/12/2026."
  ],
@@ -20,7 +23,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -43,14 +46,25 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198480, Requested 3140. Please",
- "quota_abort": true,
+ "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "armadilha": [
+  {
+   "lugar": "三本木",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
-   "layer": "oficial",
-   "name": "三本木",
-   "url": "https://www.michi-no-eki.jp/stations/views/18959",
-   "domain": "www.michi-no-eki.jp",
+   "layer": "fora_do_assunto",
+   "name": "道の駅三本木やまなみ",
+   "url": "http://www.sanbongi.jp/",
+   "domain": "www.sanbongi.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -74,23 +88,181 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 \n                 9:00～18:00"
+     "quote": "[年中無休]"
     }
    ],
-   "read_at": "2026-12-09T13:09:48+09:00",
+   "read_at": "2026-12-09T17:23:11+09:00",
+   "read_pages": [
+    "http://www.sanbongi.jp/",
+    "http://www.sanbongi.jp/publics/index/2/"
+   ],
+   "endereco": "〒989-6321"
+  },
+  {
+   "layer": "oficial",
+   "name": "三本木",
+   "url": "https://www.michi-no-eki.jp/stations/views/18959",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～18:00"
+    }
+   ],
+   "read_at": "2026-12-09T17:23:11+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18959"
    ],
    "endereco": "989-6321 宮城県大崎市三本木字大豆坂63-13"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "一般社団法人 みやぎ大崎観光公社",
+   "url": "https://www.miyagi-osaki.com/food/sanbongi-yamanami.html",
+   "domain": "www.miyagi-osaki.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "定休日：年中無休"
+    }
+   ],
+   "read_at": "2026-12-09T17:23:11+09:00",
+   "read_pages": [
+    "https://www.miyagi-osaki.com/food/sanbongi-yamanami.html",
+    "https://www.miyagi-osaki.com/access/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅三本木「やまなみ」",
+   "url": "https://www.pref.miyagi.jp/soshiki/nh-sgsin-n/cyokubaijyo-os-sanbongiyamanami.html",
+   "domain": "www.pref.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "通年営業、午前9時～午後6時"
+    }
+   ],
+   "read_at": "2026-12-09T17:23:11+09:00",
+   "read_pages": [
+    "https://www.pref.miyagi.jp/soshiki/nh-sgsin-n/cyokubaijyo-os-sanbongiyamanami.html",
+    "https://www.pref.miyagi.jp/soshiki/nh-dbk/jimusyoannai.html",
+    "https://www.pref.miyagi.jp/soshiki/nh-sgsin-e/kannaigaiyou.html",
+    "https://www.pref.miyagi.jp/soshiki/nh-sgsin-s/koutuujikosoudan.html"
+   ],
+   "endereco": "大崎市三本木字大豆坂63-13"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅三本木「やまなみ」",
+   "url": "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/sangyokeizaibu/kankokoryuuka/13/3/3439.html",
+   "domain": "www.city.osaki.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao",
+     "quote": "地場産品の直売所や食堂、無料休憩室、トイレを完備した物産館です。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "定休日 なし（通年営業）"
+    }
+   ],
+   "read_at": "2026-12-09T17:23:11+09:00",
+   "read_pages": [
+    "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/sangyokeizaibu/kankokoryuuka/13/3/3439.html",
+    "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/sangyokeizaibu/kankokoryuuka/3836.html"
+   ],
+   "endereco": "宮城県大崎市三本木字大豆坂63-13"
   }
  ],
- "answered": 1,
+ "answered": 3,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【三本木】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【三本木】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅三本木「やまなみ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅三本木「やまなみ」】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 5,
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

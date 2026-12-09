@@ -2,28 +2,35 @@
  "kind": "fato",
  "want_number": 125,
  "want_what": "道の駅 そうべつ情報館ｉ（アイ） (北海道有珠郡壮瞥町)",
- "swept_at": "2026-12-09T11:53:07+09:00",
+ "swept_at": "2026-12-09T17:15:54+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 8,
  "rejected": 0,
  "notes": [
   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilha da contradição: 1 veredito(s) não combinavam com a própria citação e foram corrigidos/rebaixados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "2 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 09/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 4
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
+   "status": "ok",
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -46,19 +53,26 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 293s",
- "quota_abort": true,
  "armadilha": [
   {
    "lugar": "道の駅そうべつ情報館i（アイ）",
    "criterio": "shachuhaku",
    "pergunta": "道の駅での車中泊に関するルールや禁止事項はありますか？",
    "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
+   "veredito_novo": "nao",
    "citacao": "当道の駅は休憩施設である為、駐車場など公共空間で宿泊目的のご利用はご遠慮いただいております。",
    "tipo": "negacao",
-   "acao": "rebaixado_sem_olho",
-   "motivo": "olho indisponivel"
+   "acao": "corrigido"
+  },
+  {
+   "lugar": "そうべつ情報館 i （アイ）",
+   "criterio": "onsen",
+   "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "また、隣接する「ゆーあいの家」では温泉に入ることができます。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places_quarentena": [
@@ -66,6 +80,11 @@
    "name": "nao_diz",
    "motivo": "token_interno",
    "url": "https://www.michi-no-eki.jp/"
+  },
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.instagram.com/p/CRdIDIyllS7/"
   }
  ],
  "places": [
@@ -96,11 +115,11 @@
     {
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "（平日 08:45～17:30）"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-09T11:53:07+09:00",
+   "read_at": "2026-12-09T17:15:54+09:00",
    "read_pages": [
     "https://www.town.sobetsu.lg.jp/",
     "https://www.town.sobetsu.lg.jp/access.html"
@@ -108,22 +127,22 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅そうべつ情報館i（アイ）",
-   "url": "https://sobetsu-kanko.com/spot/michinoeki",
-   "domain": "sobetsu-kanko.com",
+   "name": "そうべつ情報館 i （アイ）",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/937/",
+   "domain": "hokkaido-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "shachuhaku",
      "label": "Pode pernoitar no carro?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "rebaixado_sem_olho"
+     "quote": ""
     },
     {
      "criterion": "dog",
@@ -135,19 +154,19 @@
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間 4月1日から11月15日まで9:00-17:30 / 11月16日から3月31日まで9:00-17:00 定休日 夏季無休 / 冬季（11月16日から3月31日祝日以外の毎週火曜日・年末年始（12月31日から1月5日まで)"
+     "quote": "定休日なし（4月1日～11月15日） 毎週火曜日（11月16日～3月31日）"
     }
    ],
-   "read_at": "2026-12-09T11:53:07+09:00",
+   "read_at": "2026-12-09T17:15:54+09:00",
    "read_pages": [
-    "https://sobetsu-kanko.com/spot/michinoeki",
-    "https://sobetsu-kanko.com/access"
+    "https://hokkaido-michinoeki.jp/michinoeki/937/",
+    "https://hokkaido-michinoeki.jp/stamprally2026"
    ],
-   "endereco": "〒052-0101 北海道有珠郡壮瞥町字滝之町384-1"
+   "endereco": "等一覧"
   },
   {
    "layer": "fora_do_assunto",
-   "name": "Sobetsu Fresh Plaza",
+   "name": "道の駅 そうべつ情報館i",
    "url": "http://sobetsu-fp.co.jp/shisetu01.html",
    "domain": "sobetsu-fp.co.jp",
    "answers": [
@@ -172,26 +191,220 @@
     {
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "�g�C���i24���Ԏg�p�j"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-09T11:53:07+09:00",
+   "read_at": "2026-12-09T17:15:54+09:00",
    "read_pages": [
     "http://sobetsu-fp.co.jp/shisetu01.html",
     "http://sobetsu-fp.co.jp/access.html"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅そうべつ情報館i（アイ）",
+   "url": "https://sobetsu-kanko.com/spot/michinoeki",
+   "domain": "sobetsu-kanko.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao",
+     "quote": "当道の駅は休憩施設である為、駐車場など公共空間で宿泊目的のご利用はご遠慮いただいております。",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 4月1日から11月15日まで9:00-17:30 / 11月16日から3月31日まで9:00-17:00"
+    }
+   ],
+   "read_at": "2026-12-09T17:15:54+09:00",
+   "read_pages": [
+    "https://sobetsu-kanko.com/spot/michinoeki",
+    "https://sobetsu-kanko.com/access"
+   ],
+   "endereco": "〒052-0101 北海道有珠郡壮瞥町字滝之町384-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅　そうべつ情報館 i",
+   "url": "https://www.gutabi.jp/spot/detail/340",
+   "domain": "www.gutabi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "4／1～11／15は9：00～17：30（無休） 11／16～3／31は9：00～17：00（祝日以外の毎週火曜休）"
+    }
+   ],
+   "read_at": "2026-12-09T17:15:54+09:00",
+   "read_pages": [
+    "https://www.gutabi.jp/spot/detail/340"
+   ],
+   "endereco": "有珠郡壮瞥町滝之町384-1"
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 そうべつ情報館 i （アイ）",
+   "url": "https://campcar.kitat.net/2019/07/27/soubetu/",
+   "domain": "campcar.kitat.net",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao",
+     "quote": "【道の駅 そうべつ情報館 i （アイ）】から一番近い日帰り入浴施設は、「壮瞥町公共ひ日帰り温泉 ゆーあいの家 」です。"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "sim",
+     "quote": "2019年6月に利用した方によると、「宿泊目的の利用はご遠慮ください」との張り紙が出ていたようです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "施設自体は、2017年の内装リニューアル後ということもあり、非常に快適に利用できました。"
+    }
+   ],
+   "read_at": "2026-12-09T17:15:54+09:00",
+   "read_pages": [
+    "https://campcar.kitat.net/2019/07/27/soubetu/",
+    "http://www.sobetsu-onsen.net/onsen/yu-ai.html",
+    "https://campcar.kitat.net/2022/08/01/suite-room/",
+    "https://campcar.kitat.net/2026/10/15/n-van-day15/",
+    "https://campcar.kitat.net/tag/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9%e6%9c%ad%e5%b9%8c/"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 そうべつ情報館ｉ🍅（アイ）",
+   "url": "https://syachuhaku-blog.fxtec.info/post-37961/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao",
+     "quote": "入浴施設：無し 0点"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "sim",
+     "quote": "車中泊やめろ的な掲示無し"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "駐車場：無料、夜間閉鎖無し。"
+    }
+   ],
+   "read_at": "2026-12-09T17:15:54+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-37961/",
+    "https://yuru-to.net/?lat=42.559100944402914&lon=140.8986410&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-1017/",
+    "https://syachuhaku-blog.fxtec.info/post-7261/",
+    "https://syachuhaku-blog.fxtec.info/post-25592/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅そうべつ情報館アイ",
+   "url": "https://iburi-godaiisan.jp/sightseeing/spot/rest-stop-sobetsu-ai/",
+   "domain": "iburi-godaiisan.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間  11月16～3月31日火曜休 12月31～1月5日休"
+    }
+   ],
+   "read_at": "2026-12-09T17:15:54+09:00",
+   "read_pages": [
+    "https://iburi-godaiisan.jp/sightseeing/spot/rest-stop-sobetsu-ai/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 4,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅そうべつ情報館i（アイ）】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【そうべつ情報館 i （アイ）】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【道の駅そうべつ情報館i（アイ）】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【道の駅　そうべつ情報館 i】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 そうべつ情報館 i （アイ）】 Tem banho ou onsen e quanto custa: NÃO PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
+  "Contexto (sem selo): 【道の駅 そうべつ情報館ｉ🍅（アイ）】 Tem banho ou onsen e quanto custa: NÃO PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
- "eye_errors": {
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
- },
- "eye_calls": 7,
+ "eye_errors": {},
+ "eye_calls": 13,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
