@@ -58,6 +58,17 @@ não entrou no banho, e a ficha diz só o que a fonte diz.
   dele (portão da página no workflow).
 - `duvidas.json` — divergências e números sem procedência,
   gravados com a evidência, pra decisão do Jarbas.
+- `preco_imagem.py` — o leitor de tabela de preços em
+  IMAGEM (2026-12-09): o único olho da fatia, no gatilho
+  estreito do preço que não está em texto. Suíte:
+  `teste_preco_imagem.py`; gabarito ao vivo:
+  `gabarito_preco_imagem.json`.
+- `repescagem.py` — a segunda passada das ESTACIONADAS
+  (2026-12-09): domingo 20:00 JST, orçamento de 24 chamadas
+  e teto de 2 tentativas por casa (depois, só na mão com
+  --id). Suíte: `teste_repescagem.py`; workflow:
+  `.github/workflows/banhos-repescagem.yml`, no mesmo grupo
+  de concorrência (`banhos`).
 - `teste_banhos.py` — suíte offline da fatia (portão do
   workflow: vermelho trava a leitura).
 - Workflow: `.github/workflows/banhos.yml` — grupo de
