@@ -18291,5 +18291,189 @@
    "criterio": "car_sleep",
    "url": "https://www.michi-no-eki.jp/stations/views/19081"
   }
+ },
+ {
+  "id": "L-922949",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A citação contém apenas a palavra \"ドッグラン\" sem afirmar se há espaço ou permissão para cães",
+  "did": "A leitura interpretou a menção como confirmação de que o local aceita cães e possui dog‑run",
+  "result": "A resposta pode estar incorreta porque a presença da palavra não garante disponibilidade",
+  "lesson": "exija declaração explícita de disponibilidade ou permissão no texto",
+  "evidence": {
+   "quote": "ドッグラン",
+   "url": "https://www.michi-no-eki.jp/stations/views/18801"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "922949f9d6c3",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 122",
+   "criterio": "dog",
+   "url": "https://www.michi-no-eki.jp/stations/views/18801"
+  }
+ },
+ {
+  "id": "L-0d21ae",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A citação indica \"シャワー、温泉 　 なし\"",
+  "did": "A leitura reconheceu a negação e respondeu \"não\"",
+  "result": "Resposta correta, mas depende da detecção de termos de negação",
+  "lesson": "verifique palavras de negação como なし ou なしです antes de concluir",
+  "evidence": {
+   "quote": "シャワー、温泉 　 なし",
+   "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0d21ae503126",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 127",
+   "criterio": "onsen",
+   "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html"
+  }
+ },
+ {
+  "id": "L-6b9908",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A fonte cita \"無料でご利用いただける足湯\" como evidência para onsen",
+  "did": "A leitura considerou o foot‑bath como prova de existência de onsen",
+  "result": "Classificação errada, pois foot‑bath não é onsen",
+  "lesson": "distinga entre 足湯 (banho de pés) e onsen; aceite apenas fontes que usem onsen ou banho quente tradicional",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://www.kusatsu-onsen.ne.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6b99083a8565",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://www.kusatsu-onsen.ne.jp/"
+  }
+ },
+ {
+  "id": "L-e1e781",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A fonte descreve um \"RVパークsmart\" com reserva online e check‑in por código de barras",
+  "did": "A leitura inferiu que isso confirma espaço para pernoite de carro",
+  "result": "Pode ser impreciso, pois descreve estacionamento de RV, não área de car‑sleep genérica",
+  "lesson": "confirme que a fonte mencione explicitamente espaço para pernoite de carro ou veículo, não apenas estacionamento de RV",
+  "evidence": {
+   "quote": "RVパークsmart ... インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://www.kusatsu-onsen.ne.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e1e7817e7153",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://www.kusatsu-onsen.ne.jp/"
+  }
+ },
+ {
+  "id": "L-923456",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A fonte cita novamente \"無料でご利用いただける足湯\" como evidência para onsen",
+  "did": "A leitura tratou o foot‑bath como prova de onsen",
+  "result": "Classificação errada pelo mesmo motivo da divergência 3",
+  "lesson": "distinga entre 足湯 e onsen; só aceite fontes que usem onsen ou banho quente tradicional",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://bricebarnes.com/gourmet/michinoekikusatsuundouchayakouen-42095/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "92345696e964",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://bricebarnes.com/gourmet/michinoekikusatsuundouchayakouen-42095/"
+  }
+ },
+ {
+  "id": "L-022e37",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A fonte descreve \"RVパークsmart\" como espaço de estacionamento e reserva, mas a pergunta era sobre shachuhaku (área de descanso)",
+  "did": "A leitura assumiu que o RV‑park equivale a shachuhaku",
+  "result": "Resposta possivelmente incorreta, pois não há menção de área de descanso pública",
+  "lesson": "garanta que a fonte mencione explicitamente shachuhaku ou instalações de descanso, não apenas estacionamento de RV",
+  "evidence": {
+   "quote": "RVパークsmart ... 無人管理の車中泊用スペースです。",
+   "url": "https://www.kusatsu-onsen.ne.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "022e3790d18f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 110",
+   "criterio": "shachuhaku",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%8F%E3%82%8D%E3%81%BB%E3%81%AD%E3%83%BB%E3%82%84%E3%81%BE%E3%81%B3%E3%81%93"
+  }
+ },
+ {
+  "id": "L-d6345d",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "Novamente, a fonte do RVパークsmart foi usada para responder shachuhaku",
+  "did": "A leitura tratou o estacionamento de RV como área de descanso",
+  "result": "Possível erro pelo mesmo motivo da divergência 6",
+  "lesson": "exija menção explícita de área de descanso ou instalações equivalentes na fonte",
+  "evidence": {
+   "quote": "RVパークsmart ... 無人管理の車中泊用スペースです。",
+   "url": "https://www.dan-b.com/michi_kurohone/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d6345dde3811",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 110",
+   "criterio": "shachuhaku",
+   "url": "https://www.dan-b.com/michi_kurohone/"
+  }
+ },
+ {
+  "id": "L-abe700",
+  "created_run": "48318602739",
+  "created_at": "2026-12-09T23:37:29+09:00",
+  "situation": "A fonte apresenta apenas os horários de funcionamento (午前９時開店～午後６時閉店) para responder ao status do local",
+  "did": "A leitura inferiu que o local está aberto com base nos horários",
+  "result": "Conclusão incerta, pois horário não equivale a declaração explícita de status aberto/fechado",
+  "lesson": "não conclua status apenas por horário; procure declaração explícita de aberto ou fechado",
+  "evidence": {
+   "quote": "営業時間のごあんない 【ふるさと物産館】午前９時開店～午後６時閉店",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=11"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "abe700e6e491",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 112",
+   "criterio": "status",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=11"
+  }
  }
 ]

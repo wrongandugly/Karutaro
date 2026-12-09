@@ -2,23 +2,32 @@
  "kind": "fato",
  "want_number": 122,
  "want_what": "道の駅 厚岸グルメパーク (北海道厚岸郡厚岸町)",
- "swept_at": "2026-12-09T21:22:59+09:00",
+ "swept_at": "2026-12-09T23:12:26+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 7,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
   "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 09/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 5
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
    "found": 1
   }
@@ -43,8 +52,227 @@
    "label": "Está fechado ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=503: HTTP Error 503: Service Unavailable",
+ "armadilha": [
+  {
+   "lugar": "厚岸グルメパーク",
+   "criterio": "dog",
+   "pergunta": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "ドッグラン",
+   "tipo": "fragmento",
+   "acao": "confirmado"
+  },
+  {
+   "lugar": "厚岸グルメパーク",
+   "criterio": "onsen",
+   "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.instagram.com/akkeshi.conchiglie/"
+  }
+ ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "厚岸町",
+   "url": "https://www.akkeshi-town.jp/",
+   "domain": "www.akkeshi-town.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://www.akkeshi-town.jp/",
+    "https://www.akkeshi-town.jp/akkeshi_lifeguidebook/",
+    "https://www.akkeshi-town.jp/syoukai/access/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 厚岸グルメパーク 厚岸味覚ターミナル コンキリエ",
+   "url": "https://conchiglie.net/",
+   "domain": "conchiglie.net",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "屋外トイレ修繕工事実施のお知らせ"
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://conchiglie.net/",
+    "https://conchiglie.net/information",
+    "https://conchiglie.net/access"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "厚岸グルメパーク",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/531/",
+   "domain": "hokkaido-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "sim",
+     "quote": "ドッグラン"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "9：00～18：00（4月）\n9：00～19：00（5月～9月）\n10：00～18：00（10月～3月）"
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://hokkaido-michinoeki.jp/michinoeki/531/",
+    "https://hokkaido-michinoeki.jp/stamprally2026",
+    "https://hokkaido-michinoeki.jp/rinjiinfo/70930/"
+   ],
+   "endereco": "等一覧"
+  },
+  {
+   "layer": "oficial",
+   "name": "厚岸グルメパーク",
+   "url": "https://www.michi-no-eki.jp/stations/views/18801",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00（4～10月）　 10:00～18:00（11～3月）"
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18801"
+   ],
+   "endereco": "088-1119 北海道厚岸郡厚岸町住の江町2-2"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "コンキリエ",
+   "url": "https://area.jaf.or.jp/special/2026/hokkaido/kushiro/conchiglie",
+   "domain": "area.jaf.or.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "休館日： 毎週月曜日（祝祭日の場合は火曜日）・年末年始"
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://area.jaf.or.jp/special/2026/hokkaido/kushiro/conchiglie",
+    "https://yutai.jafnavi.jp/facility-detail/501101X00339?_ga=2.125449354.1893773912.1775698826-484935724.1737015765&_gl=1%2a16ukfki%2a_ga%2aNDg0OTM1NzI0LjE3MzcwMTU3NjU.%2a_ga_7L9642ERG7%2aczE3NzU2OTg4MjUkbzEyOSRnMSR0MTc3NTY5OTczOCRqNDgkbDAkaDA.%2a_ga_PRL6T8CGHP%2aczE3NzU2OTg4MjUkbzc4JGcxJHQxNzc1Njk5NzM4JGo0OCRsMCRoMA.."
+   ],
+   "endereco": "北海道厚岸郡厚岸町住の江2丁目2番地（ Googlemap ）"
+  },
   {
    "layer": "oficial",
    "name": "道の駅厚岸グルメパーク（厚岸味覚ターミナル・コンキリエ）",
@@ -76,22 +304,65 @@
      "quote": "道の駅厚岸グルメパーク（厚岸味覚ターミナル・コンキリエ）"
     }
    ],
-   "read_at": "2026-12-09T21:22:59+09:00",
+   "read_at": "2026-12-09T23:12:26+09:00",
    "read_pages": [
     "https://www.akkeshi-town.jp/kanko/kanko10/michinoeki/",
     "https://www.akkeshi-town.jp/syoukai/access/"
    ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 厚岸（あっけし）グルメパーク🦪（厚岸味覚ターミナル・コンキリエ）",
+   "url": "https://syachuhaku-blog.fxtec.info/post-4990/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao",
+     "quote": "入浴施設：無し 0点"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "sim",
+     "quote": "普通に車中泊可能。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar ou tem área para cães?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "駐車場：無料、夜間閉鎖無し。"
+    }
+   ],
+   "read_at": "2026-12-09T23:12:26+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-4990/",
+    "https://yuru-to.net/?lat=43.05784043571879&lon=144.84342003&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-4998/",
+    "https://syachuhaku-blog.fxtec.info/post-34600/",
+    "https://syachuhaku-blog.fxtec.info/post-25592/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 4,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅厚岸グルメパーク（厚岸味覚ターミナル・コンキリエ）】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · Está fechado ou em reforma: NÃO PODE"
+  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅 厚岸グルメパーク 厚岸味覚ターミナル コンキリエ】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+  "【厚岸グルメパーク】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: PODE · Está fechado ou em reforma: NÃO PODE",
+  "【厚岸グルメパーク】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar ou tem área para cães: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 厚岸（あっけし）グルメパーク🦪（厚岸味覚ターミナル・コンキリエ）】 Tem banho ou onsen: NÃO PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar ou tem área para cães: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
  "eye_errors": {
   "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
  },
- "eye_calls": 6,
+ "eye_calls": 10,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
