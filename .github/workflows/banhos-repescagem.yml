@@ -1,0 +1,78 @@
+name: Banhos — repescagem das estacionadas
+
+# Segunda passada da fatia de banhos (decisão do Fabricio,
+# 2026-12-09): revisita SÓ as casas estacionadas (as que
+# estouraram o orçamento de 12 chamadas ou bateram numa
+# falha de busca), com orçamento de 24 e teto de 2 tentativas
+# por casa — ver banhos/repescagem.py.
+#
+# Agenda: domingo 20:00 JST (a mesma hora calma da
+# repescagem das estações, refaz-dificeis.yml). Grupo de
+# concorrência 'banhos', o MESMO do workflow principal: os
+# dois escrevem nos mesmos arquivos (estado/fichas/dúvidas)
+# e nunca podem rodar ao mesmo tempo.
+#
+# Os segredos de visão entram porque a leitura resgatada usa
+# os leitores inteiros — inclusive o gatilho do preço em
+# imagem (banhos/preco_imagem.py).
+
+on:
+  push:
+    paths:
+      - 'banhos/repescagem.py'
+      - 'banhos/teste_repescagem.py'
+      - 'banhos/leitor.py'
+      - 'banhos/cafes.py'
+      - 'banhos/preco_imagem.py'
+      - '.github/workflows/banhos-repescagem.yml'
+  schedule:
+    - cron: '0 11 * * 0'  # domingo 20:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos
+  cancel-in-progress: false
+
+jobs:
+  repescar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suítes da fatia de banhos (portão — vermelho trava a repescagem)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m banhos.teste_banhos
+          python3 -m banhos.teste_cafes
+          python3 -m banhos.teste_preco_imagem
+          python3 -m banhos.teste_repescagem
+      - name: Repescagem roda (onsen e cafés estacionados)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 -m banhos.repescagem
+      - name: Suíte da montagem dos banhos (portão da página)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_montagem
+      - name: Monta a página pública dos banhos (das fichas)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.montagem
+      - name: Grava fichas, estado, dúvidas e a página dos banhos
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html
