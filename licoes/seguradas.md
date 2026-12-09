@@ -38,3 +38,7 @@
 - **L-27ae91** (2026-12-09T04:57:42+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Verifique sempre se o texto afirma explicitamente a permissão para dormir no carro, não apenas a existência de instalações para camping‑car
   - Prova: キャンピングカーサイト（有料）4区画 <https://iwatetabi.jp/spots/5934/>
+
+- **L-36b8ae** (2026-12-10T01:37:15+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
+  - Lição: Priorize a resposta oficial e exija citação explícita; ignore camadas irmãs que não apresentam prova direta
+  - Prova: 温泉施設 <http://www.town.kaminokuni.lg.jp/>
