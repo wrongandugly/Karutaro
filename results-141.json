@@ -2,17 +2,18 @@
  "kind": "fato",
  "want_number": 141,
  "want_what": "道の駅 甘楽 (群馬県甘楽郡甘楽町)",
- "swept_at": "2026-12-10T03:22:57+09:00",
+ "swept_at": "2026-12-10T04:28:31+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 6,
  "rejected": 0,
  "notes": [
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 10/12/2026."
  ],
@@ -20,7 +21,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -43,8 +44,18 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 301s",
- "quota_abort": true,
+ "armadilha": [
+  {
+   "lugar": "甘楽",
+   "criterio": "onsen",
+   "pergunta": "道の駅甘楽に温泉や入浴施設はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -73,11 +84,11 @@
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "道の駅甘楽　定休日と営業時間のお知らせ"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-10T03:22:57+09:00",
+   "read_at": "2026-12-10T04:28:31+09:00",
    "read_pages": [
     "http://www.town.kanra.gunma.jp/s-busan/busan/news/01.html"
    ],
@@ -114,23 +125,180 @@
      "quote": "道の駅甘楽　定休日と営業時間のお知らせ"
     }
    ],
-   "read_at": "2026-12-10T03:22:57+09:00",
+   "read_at": "2026-12-10T04:28:31+09:00",
    "read_pages": [
     "https://www.town.kanra.lg.jp/s-busan/busan/news/01.html"
    ],
    "endereco": "〒370-2202 群馬県甘楽郡甘楽町大字小幡444-1 電話：0274-74-5445 ファクス："
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅甘楽",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-10T04:28:31+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒370-2202　群馬県甘楽郡甘楽町大字小幡444-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "甘楽",
+   "url": "https://www.michi-no-eki.jp/stations/views/19097",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～18:00（施設により異なる）＜休　1/1＞"
+    }
+   ],
+   "read_at": "2026-12-10T04:28:31+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19097"
+   ],
+   "endereco": "370-2202 群馬県甘楽郡甘楽町大字小幡444-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 甘楽",
+   "url": "https://safari.co.jp/spot/michinoeki-kanra/",
+   "domain": "safari.co.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "売店 | 9：00～18：00\nフードコート | 10：30～16：30\n食堂 | 11：30～16：00"
+    }
+   ],
+   "read_at": "2026-12-10T04:28:31+09:00",
+   "read_pages": [
+    "https://safari.co.jp/spot/michinoeki-kanra/",
+    "https://safari.co.jp/faq/",
+    "https://safari.co.jp/access/",
+    "https://safari.co.jp/admission/"
+   ],
+   "endereco": "群馬県甘楽郡甘楽町大字小幡444-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 甘楽",
+   "url": "https://satomono.jp/market/10384/17629/",
+   "domain": "satomono.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間\n売店：9:00～18:00 \nお食事処：11:30～16:00"
+    }
+   ],
+   "read_at": "2026-12-10T04:28:31+09:00",
+   "read_pages": [
+    "https://satomono.jp/market/10384/17629/"
+   ],
+   "endereco": "〒370-2202　群馬県甘楽郡甘楽町小幡444-1"
   }
  ],
- "answered": 2,
+ "answered": 4,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "Li 6 páginas oficiais — 4 responderam às suas perguntas.",
   "【道の駅甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "【甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅 甘楽】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
- "eye_calls": 3,
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
