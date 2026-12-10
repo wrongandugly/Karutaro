@@ -133,7 +133,9 @@ function desenhar() {
     const div = document.createElement("div");
     div.className = "foto";
     const selo = { pendente: "sem gabarito", pronta: "pronta ✓", enviando: "enviando…", erro: "erro — tocar p/ tentar" }[it.status] || it.status;
-    div.innerHTML = `<img src="${it.thumb}" alt=""><div class="selo ${it.status}">${selo}</div>`;
+    const detalhe = it.status === "erro" && it.erroDetalhe
+      ? `<div style="font-size:10px;color:var(--mut);text-align:center;padding:0 6px 6px;word-break:break-word;">${it.erroDetalhe}</div>` : "";
+    div.innerHTML = `<img src="${it.thumb}" alt=""><div class="selo ${it.status}">${selo}</div>${detalhe}`;
     div.onclick = () => tocar(it);
     grade.appendChild(div);
   }
@@ -215,10 +217,10 @@ function carregarDetector() {
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
       return vision.FaceDetector.createFromOptions(fileset, {
         baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite"
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite"
         },
         runningMode: "IMAGE",
-        minDetectionConfidence: 0.5
+        minDetectionConfidence: 0.4
       });
     })();
   }
@@ -323,17 +325,20 @@ async function enviarFoto(it) {
       headers: { ...HEADERS, "Content-Type": "image/jpeg", "x-upsert": "true" },
       body: blob
     });
-    if (!r.ok) throw new Error("upload " + r.status);
+    if (!r.ok) throw new Error("upload HTTP " + r.status + " " + (await r.text()).slice(0, 120));
     r = await fetch(`${SB_URL}/rest/v1/jvgt_envios`, {
       method: "POST",
       headers: { ...HEADERS, "Content-Type": "application/json" },
       body: JSON.stringify({ envio_id: it.envio_id, tipo: "foto", foto_path: caminho })
     });
-    if (!r.ok) throw new Error("registro " + r.status);
+    if (!r.ok) throw new Error("registro HTTP " + r.status + " " + (await r.text()).slice(0, 120));
     it.status = "pendente";
+    it.erroDetalhe = null;
     delete blobsPendentes[it.envio_id];
   } catch (e) {
     it.status = "erro";
+    it.erroDetalhe = String(e && e.message || e).slice(0, 140);
+    console.error("enviarFoto", e);
   }
   salvarLocal(); desenhar();
 }
