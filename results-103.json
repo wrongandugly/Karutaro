@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 103,
  "want_what": "道の駅 六合 (群馬県吾妻郡中之条町)",
- "swept_at": "2026-12-09T17:42:52+09:00",
+ "swept_at": "2026-12-11T05:50:55+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,18 +10,18 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 09/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 11/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -44,38 +44,8 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
- "armadilha": [
-  {
-   "lugar": "道の駅 六合",
-   "criterio": "onsen",
-   "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅 六合",
-   "criterio": "onsen",
-   "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "日帰り入浴できる美肌の湯",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "六合",
-   "criterio": "onsen",
-   "pergunta": "入浴または温泉はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: sem fim — todas fora do turno",
+ "quota_abort": true,
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -86,14 +56,14 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen? Quanto custa?",
-     "verdict": "sim",
-     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
      "label": "É permitido dormir no carro?",
      "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
@@ -105,10 +75,10 @@
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-09T17:42:52+09:00",
+   "read_at": "2026-12-11T05:50:55+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
     "http://www.yoshioka-onsen.jp/",
@@ -120,44 +90,6 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 六合",
-   "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
-   "domain": "nakanojo-kanko.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen? Quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "É permitido dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。"
-    }
-   ],
-   "read_at": "2026-12-09T17:42:52+09:00",
-   "read_pages": [
-    "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
-    "https://nakanojo-kanko.jp/kuni/access"
-   ]
-  },
-  {
-   "layer": "oficial",
    "name": "道の駅六合（くに）",
    "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
    "domain": "www.town.nakanojo.gunma.jp",
@@ -166,7 +98,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen? Quanto custa?",
      "verdict": "sim",
-     "quote": "料金表（町内者） \n \n \n 対象\n料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、65歳以上\n200円 \n \n \n 一般町内者\n300円 \n \n \n \n \n 料金表（町外者）\n対象 \n 料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、障害者\n300円 \n \n \n 一般町外者\n500円"
+     "quote": "応徳温泉　くつろぎの湯\n\n高齢者センター内にあり、どなたでもご利用いただける日帰り温泉施設です。\n営業時間12時～20時（最終入館19時30分）\n電話 0279-95-3122\n料金表（町内者）\n\n対象\n料金\n\n\n3歳未満の者\n無料\n\n\n小学生以下、65歳以上\n200円\n\n\n一般町内者\n300円\n\n\n\n\n料金表（町外者）\n対象 \n料金 \n\n\n3歳未満の者\n無料\n\n\n小学生以下、障害者\n300円\n\n\n一般町外者\n500円"
     },
     {
      "criterion": "car_sleep",
@@ -187,7 +119,7 @@
      "quote": "営業時間 9時～17時 \n 定休日 水曜日（年始は休館）"
     }
    ],
-   "read_at": "2026-12-09T17:42:52+09:00",
+   "read_at": "2026-12-11T05:50:55+09:00",
    "read_pages": [
     "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
     "https://www.town.nakanojo.gunma.jp/site/userguide/",
@@ -195,43 +127,6 @@
     "https://www.town.nakanojo.gunma.jp/life/sub/10"
    ],
    "endereco": "群馬県吾妻郡中之条町大字小雨29"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 六合",
-   "url": "https://www.dan-b.com/michi_kuni/page1_1.html",
-   "domain": "www.dan-b.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen? Quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "É permitido dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-09T17:42:52+09:00",
-   "read_pages": [
-    "https://www.dan-b.com/michi_kuni/page1_1.html"
-   ]
   },
   {
    "layer": "oficial",
@@ -243,8 +138,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen? Quanto custa?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -265,17 +159,17 @@
      "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2026-12-09T17:42:52+09:00",
+   "read_at": "2026-12-11T05:50:55+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19078"
    ],
    "endereco": "377-1704 群馬県吾妻郡中之条町大字小雨22"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅マップ",
-   "url": "https://michinoeki-map.com/gunma/kuni/",
-   "domain": "michinoeki-map.com",
+   "layer": "oficial",
+   "name": "道の駅 六合",
+   "url": "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
+   "domain": "nakanojo-kanko.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -286,8 +180,8 @@
     {
      "criterion": "car_sleep",
      "label": "É permitido dormir no carro?",
-     "verdict": "nao",
-     "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "dog",
@@ -298,30 +192,26 @@
     {
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "駐車場（60台）・トイレ（身障者用あり）は24時間利用できます。"
     }
    ],
-   "read_at": "2026-12-09T17:42:52+09:00",
+   "read_at": "2026-12-11T05:50:55+09:00",
    "read_pages": [
-    "https://michinoeki-map.com/gunma/kuni/",
-    "https://michinoeki-map.com/guides/shachuhaku-rule/",
-    "https://michinoeki-map.com/guides/",
-    "https://michinoeki-map.com/gunma/onsen/",
-    "https://www.kurumatabi.com/park/rvpark/686.html"
-   ],
-   "endereco": "群馬県吾妻郡中之条町大字小雨22    種類  道の駅    営業時間    六合観光物産センター"
+    "https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/",
+    "https://nakanojo-kanko.jp/kuni/access"
+   ]
   }
  ],
  "answered": 3,
  "verdict": [
-  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
-  "【道の駅 六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
   "【道の駅六合（くに）】 Tem banho ou onsen Quanto custa: PODE · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
-  "【六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "【六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【道の駅 六合】 Tem banho ou onsen Quanto custa: NÃO DIZ · É permitido dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
  "eye_calls": 6,
  "sinais_dificeis": {
