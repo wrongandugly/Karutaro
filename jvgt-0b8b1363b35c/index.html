@@ -106,7 +106,7 @@
 <footer>Link privado — guarde só pra você.<br>Foto e gabarito caem na caixa de entrada do banco; nada aqui é público.<br><span id="versao"></span></footer>
 
 <script>
-const VERSAO = "2026-12-11b";
+const VERSAO = "2026-12-11c";
 // Auto-atualizacao: se o navegador serviu uma copia velha da pagina, busca a
 // versao atual e recarrega uma vez. Silencioso se falhar (sem sinal etc.).
 (async () => {
@@ -242,7 +242,7 @@ function carregarDetector() {
           delegate: "CPU"
         },
         runningMode: "IMAGE",
-        minDetectionConfidence: 0.4
+        minDetectionConfidence: 0.35
       });
     })();
   }
@@ -254,11 +254,7 @@ async function detectarRostos(canvas) {
   for (let tentativa = 0; tentativa < 2; tentativa++) {
     try {
       const detector = await carregarDetector();
-      const resultado = detector.detect(canvas);
-      return (resultado.detections || []).map(d => ({
-        x: d.boundingBox.originX, y: d.boundingBox.originY,
-        w: d.boundingBox.width, h: d.boundingBox.height
-      }));
+      return detectarEmPedacos(detector, canvas);
     } catch (e) {
       ultimoErro = e;
       detectorPromise = null; // tenta carregar de novo uma vez
@@ -267,6 +263,43 @@ async function detectarRostos(canvas) {
   window.__erroDetector = String(ultimoErro && ultimoErro.message || ultimoErro).slice(0, 160);
   console.error("detectarRostos", ultimoErro);
   return null;
+}
+
+// O modelo enxerga rosto de perto; rosto pequeno/longe some quando a foto
+// inteira encolhe pra caber nele. Entao olha a foto inteira E em 4 quadrantes
+// com sobreposicao (cada pedaco ampliado), junta as caixas e tira duplicadas.
+function detectarEmPedacos(detector, canvas) {
+  const W = canvas.width, H = canvas.height;
+  const pedacos = [{ x: 0, y: 0, w: W, h: H }];
+  const pw = Math.round(W * 0.62), ph = Math.round(H * 0.62);
+  for (const px of [0, W - pw]) for (const py of [0, H - ph])
+    pedacos.push({ x: px, y: py, w: pw, h: ph });
+  const caixas = [];
+  for (const p of pedacos) {
+    const tmp = document.createElement("canvas");
+    tmp.width = p.w; tmp.height = p.h;
+    tmp.getContext("2d").drawImage(canvas, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h);
+    const resultado = detector.detect(tmp);
+    for (const d of resultado.detections || []) {
+      caixas.push({
+        x: d.boundingBox.originX + p.x, y: d.boundingBox.originY + p.y,
+        w: d.boundingBox.width, h: d.boundingBox.height
+      });
+    }
+  }
+  // dedupe: caixas que se sobrepoem muito sao o mesmo rosto
+  const finais = [];
+  for (const c of caixas.sort((a, b) => b.w * b.h - a.w * a.h)) {
+    const duplicada = finais.some(f => {
+      const ix = Math.max(0, Math.min(c.x + c.w, f.x + f.w) - Math.max(c.x, f.x));
+      const iy = Math.max(0, Math.min(c.y + c.h, f.y + f.h) - Math.max(c.y, f.y));
+      const inter = ix * iy;
+      const uniao = c.w * c.h + f.w * f.h - inter;
+      return uniao > 0 && inter / uniao > 0.35;
+    });
+    if (!duplicada) finais.push(c);
+  }
+  return finais;
 }
 
 function confirmarRosto(canvas, caixas) {
