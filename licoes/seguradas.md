@@ -42,3 +42,7 @@
 - **L-36b8ae** (2026-12-10T01:37:15+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
   - Lição: Priorize a resposta oficial e exija citação explícita; ignore camadas irmãs que não apresentam prova direta
   - Prova: 温泉施設 <http://www.town.kaminokuni.lg.jp/>
+
+- **L-3d1b37** (2026-12-06T21:03:47+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
+  - Lição: Exija que a fonte forneça a informação exata solicitada; caso contrário, registre "nao_diz".
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18919>
