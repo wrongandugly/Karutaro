@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>JVGT — Caixa de fotos</title>
+<title>Againdex Test — Caixa de fotos</title>
 <style>
   :root { --bg:#111; --card:#1c1c1e; --line:#333; --txt:#f2f2f2; --mut:#9a9aa0; --acc:#ffd60a; --ok:#2e9e5b; --warn:#d9a13b; --err:#d64545; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -48,7 +48,7 @@
 <body>
 
 <div id="telaLista">
-  <h1><span class="tag">JVGT</span> — Caixa de fotos</h1>
+  <h1><span class="tag">Againdex Test</span> — Caixa de fotos</h1>
   <div class="sub">Sua caixa de correio privada. Fotografe na rua, suba aqui, gabarito depois com calma.</div>
   <div class="contador">
     <div><b id="nTotal">0</b><span>fotos</span></div>
@@ -174,15 +174,15 @@ $("arquivos").onchange = async ev => {
   }
 };
 
-// Reduz só se for gigante (>2560px); miniatura separada pra lista.
+// Reduz só se for gigante (>2048px); miniatura separada pra lista.
 async function preparar(arquivo) {
   const bmp = await createImageBitmap(arquivo);
-  const escala = Math.min(1, 2560 / Math.max(bmp.width, bmp.height));
+  const escala = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
   const cv = document.createElement("canvas");
   cv.width = Math.round(bmp.width * escala);
   cv.height = Math.round(bmp.height * escala);
   cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
-  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.88));
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.82));
   const tEscala = Math.min(1, 360 / Math.max(bmp.width, bmp.height));
   const tc = document.createElement("canvas");
   tc.width = Math.round(bmp.width * tEscala);
