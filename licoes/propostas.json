@@ -20442,17 +20442,17 @@
  },
  {
   "id": "L-a04e85",
-  "created_run": "48514616951",
-  "created_at": "2026-12-10T19:06:01+09:00",
-  "situation": "O robô assumiu que havia onsen baseado em memória, mas a fonte não menciona o termo.",
-  "did": "Interpretou a página como confirmando onsen sem evidência textual explícita.",
-  "result": "Veredito mudou de \"sim\" para \"não diz\".",
-  "lesson": "Procure sempre por menção explícita de \"温泉\" ou \"浴場\" no texto; se não houver, responda NÃO DIZ.",
+  "created_run": "48534324276",
+  "created_at": "2026-12-10T20:57:16+09:00",
+  "situation": "A leitura marcou como onsen sem encontrar menção no texto",
+  "did": "Baseou‑se em memória ou suposição ao invés de buscar termos específicos",
+  "result": "Veredito alterado para nao_diz por falta de evidência",
+  "lesson": "Busque termos claros como 温泉, 湯, 浴場 no conteúdo; se não houver, registre como nao_diz",
   "evidence": {
    "quote": "veredito mudou sim -> nao_diz citando: ",
    "url": "https://www.michi-no-eki.jp/stations/views/18933"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "a04e856ba524",
@@ -20463,5 +20463,28 @@
    "url": "https://www.michi-no-eki.jp/stations/views/18933"
   },
   "motivo": "lesson afirma veredito/conclusao (padrao: responda\\s+(sempre\\s+)?(sim|nao|não)\\b) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-da2a13",
+  "created_run": "48534324276",
+  "created_at": "2026-12-10T20:57:16+09:00",
+  "situation": "Camada adicional respondeu citando horários de funcionamento ao tentar determinar se o local está fechado",
+  "did": "Interpretou os horários como indicação de fechamento",
+  "result": "Conclusão incerta (nao_diz) sobre o critério closed",
+  "lesson": "Procure declaração explícita de fechamento ou dias de descanso; não infera a partir de horários de funcionamento",
+  "evidence": {
+   "quote": "営業時間 \n物販・産直　 ： 09:00〜18:00\nフードコート ： 11:00〜16:00\n＆GELATO：10:00〜17:00\n休館日 \n年末年始",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1001611.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "da2a130b1bae",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 158",
+   "criterio": "closed",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1001611.html"
+  }
  }
 ]
