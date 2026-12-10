@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 154,
  "want_what": "道の駅 津山 (宮城県登米市)",
- "swept_at": "2026-12-10T12:25:29+09:00",
+ "swept_at": "2026-12-10T16:09:29+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,9 +13,7 @@
  "swept": 5,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 10/12/2026."
  ],
@@ -23,12 +21,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -51,19 +44,8 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
- "armadilha": [
-  {
-   "lugar": "津山",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 157s",
+ "quota_abort": true,
  "places": [
   {
    "layer": "oficial",
@@ -75,8 +57,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -94,18 +75,18 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "9:00～17:00　＜休　12/30～1/1＞"
+     "quote": "営業時間 \n                 9:00～17:00　＜休　12/30～1/1＞"
     }
    ],
-   "read_at": "2026-12-10T12:25:29+09:00",
+   "read_at": "2026-12-10T16:09:29+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18958"
    ],
    "endereco": "986-0402 宮城県登米市津山町横山字細谷26-1"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "もくもくランド",
+   "layer": "oficial",
+   "name": "道の駅津山 もくもくランド",
    "url": "https://mokumokuland.com/",
    "domain": "mokumokuland.com",
    "answers": [
@@ -134,7 +115,7 @@
      "quote": "本日の営業時間：09:00～17:00"
     }
    ],
-   "read_at": "2026-12-10T12:25:29+09:00",
+   "read_at": "2026-12-10T16:09:29+09:00",
    "read_pages": [
     "https://mokumokuland.com/",
     "https://mokumokuland.com/facility/",
@@ -143,7 +124,7 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅津山　もくもくランド",
+   "name": "道の駅津山 もくもくランド",
    "url": "https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/shop_032.html",
    "domain": "www.city.tome.miyagi.jp",
    "answers": [
@@ -169,10 +150,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9時00分～17時00分, 休業日 年末年始12月30日～1月1日"
+     "quote": "営業時間 9時00分～17時00分"
     }
    ],
-   "read_at": "2026-12-10T12:25:29+09:00",
+   "read_at": "2026-12-10T16:09:29+09:00",
    "read_pages": [
     "https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/shop_032.html",
     "https://www.city.tome.miyagi.jp/shisetsuannai/index.html",
@@ -180,6 +161,42 @@
     "https://www.city.tome.miyagi.jp/riyoguide.html"
    ],
    "endereco": "を入力して検索ボタンをクリックしてください。目的地は登米市役所の住所になっています。"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "津山市公式サイト",
+   "url": "https://www.city.tsuyama.lg.jp/article?articleId=66fdc2ce1247c41ffd881923",
+   "domain": "www.city.tsuyama.lg.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-10T16:09:29+09:00",
+   "read_pages": [
+    "https://www.city.tsuyama.lg.jp/article?articleId=66fdc2ce1247c41ffd881923"
+   ]
   },
   {
    "layer": "oficial",
@@ -212,63 +229,24 @@
      "quote": "営業時間    9：00～17：00      定休日    12月30日～1月1日"
     }
    ],
-   "read_at": "2026-12-10T12:25:29+09:00",
+   "read_at": "2026-12-10T16:09:29+09:00",
    "read_pages": [
     "https://www.tome-city.com/pages/163/"
    ],
    "endereco": "宮城県登米市津山町横山字細屋26-1      営業時間    9：00～17：00      定休"
-  },
-  {
-   "layer": "artigo",
-   "name": "道の駅 津山 もくもくランド",
-   "url": "https://tabelog.com/miyagi/A0403/A040303/4017074/dtlrvwlst/?type=0",
-   "domain": "tabelog.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "■ 定休日 無休(年末年始のみ休み)"
-    }
-   ],
-   "read_at": "2026-12-10T12:25:29+09:00",
-   "read_pages": [
-    "https://tabelog.com/miyagi/A0403/A040303/4017074/dtlrvwlst/?type=0"
-   ]
   }
  ],
- "answered": 3,
+ "answered": 4,
  "verdict": [
-  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【津山】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅津山　もくもくランド】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅津山「もくもくランド」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "Contexto (sem selo): 【道の駅 津山 もくもくランド】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "【道の駅津山 もくもくランド】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅津山 もくもくランド】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
- },
- "eye_calls": 9,
+ "eye_errors": {},
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 2,
+  "fetch_falhas": 3,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
