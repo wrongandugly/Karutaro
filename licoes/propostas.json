@@ -20532,5 +20532,51 @@
    "criterio": "closed",
    "url": "https://oasis385.jp/"
   }
+ },
+ {
+  "id": "L-eb7e9f",
+  "created_run": "48601635150",
+  "created_at": "2026-12-11T02:50:51+09:00",
+  "situation": "A pergunta pedia existência e preço de onsen, a leitura encontrou a frase \"温泉施設\" e concluiu \"sim\".",
+  "did": "Interpretou uma menção genérica de onsen como confirmação de disponibilidade e preço.",
+  "result": "Veredito incorreto (sim) ao invés de nao_diz.",
+  "lesson": "Confirme que a citação responde exatamente à pergunta, incluindo detalhes como preço ou disponibilidade, antes de concluir \"sim\".",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "eb7e9f10c867",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 102",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  }
+ },
+ {
+  "id": "L-486d99",
+  "created_run": "48601635150",
+  "created_at": "2026-12-11T02:50:51+09:00",
+  "situation": "A pergunta era sobre a permissão de cães, a leitura usou a frase \"ペットの同伴は可能ですが、下記のルールを守り、飼い主が責任をお持ちください。\" e respondeu \"sim\".",
+  "did": "Inferiu que a permissão genérica de pets inclui cães sem evidência explícita.",
+  "result": "Veredito incorreto (sim) ao invés de nao_diz.",
+  "lesson": "Exija menção explícita da espécie solicitada; não inferir que \"animais\" inclui cães sem confirmação.",
+  "evidence": {
+   "quote": "ペットの同伴は可能ですが、下記のルールを守り、飼い主が責任をお持ちください。",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "486d99a1402a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 102",
+   "criterio": "dog",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  }
  }
 ]
