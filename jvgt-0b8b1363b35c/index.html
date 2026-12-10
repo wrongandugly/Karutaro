@@ -217,7 +217,8 @@ function carregarDetector() {
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
       return vision.FaceDetector.createFromOptions(fileset, {
         baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite"
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite",
+          delegate: "CPU"
         },
         runningMode: "IMAGE",
         minDetectionConfidence: 0.4
@@ -228,17 +229,19 @@ function carregarDetector() {
 }
 
 async function detectarRostos(canvas) {
-  try {
-    const detector = await carregarDetector();
-    const resultado = detector.detect(canvas);
-    return (resultado.detections || []).map(d => ({
-      x: d.boundingBox.originX, y: d.boundingBox.originY,
-      w: d.boundingBox.width, h: d.boundingBox.height
-    }));
-  } catch (e) {
-    detectorPromise = null; // permite tentar de novo na proxima foto
-    return null;
+  for (let tentativa = 0; tentativa < 2; tentativa++) {
+    try {
+      const detector = await carregarDetector();
+      const resultado = detector.detect(canvas);
+      return (resultado.detections || []).map(d => ({
+        x: d.boundingBox.originX, y: d.boundingBox.originY,
+        w: d.boundingBox.width, h: d.boundingBox.height
+      }));
+    } catch (e) {
+      detectorPromise = null; // tenta carregar de novo uma vez
+    }
   }
+  return null;
 }
 
 function confirmarRosto(canvas, caixas) {
@@ -322,16 +325,19 @@ async function enviarFoto(it) {
     const caminho = it.envio_id + ".jpg";
     let r = await fetch(`${SB_URL}/storage/v1/object/jvgt-fotos/${caminho}`, {
       method: "POST",
-      headers: { ...HEADERS, "Content-Type": "image/jpeg", "x-upsert": "true" },
+      headers: { ...HEADERS, "Content-Type": "image/jpeg" },
       body: blob
     });
-    if (!r.ok) throw new Error("upload HTTP " + r.status + " " + (await r.text()).slice(0, 120));
+    // 409 = foto ja esta la (tentativa anterior que caiu no meio): segue o jogo.
+    // Sem x-upsert de proposito: upsert exige permissao de leitura/alteracao,
+    // e a caixa e so-entrada — ninguem de fora le nem altera foto.
+    if (!r.ok && r.status !== 409) throw new Error("upload HTTP " + r.status + " " + (await r.text()).slice(0, 120));
     r = await fetch(`${SB_URL}/rest/v1/jvgt_envios`, {
       method: "POST",
       headers: { ...HEADERS, "Content-Type": "application/json" },
       body: JSON.stringify({ envio_id: it.envio_id, tipo: "foto", foto_path: caminho })
     });
-    if (!r.ok) throw new Error("registro HTTP " + r.status + " " + (await r.text()).slice(0, 120));
+    if (!r.ok && r.status !== 409) throw new Error("registro HTTP " + r.status + " " + (await r.text()).slice(0, 120));
     it.status = "pendente";
     it.erroDetalhe = null;
     delete blobsPendentes[it.envio_id];
@@ -359,7 +365,7 @@ $("btnSalvar").onclick = async () => {
         categoria: categoriaSel, verdade, nao_da: $("naoDa").value.trim() || null
       })
     });
-    if (!r.ok) throw new Error("salvar " + r.status);
+    if (!r.ok && r.status !== 409) throw new Error("salvar " + r.status);
     atual.status = "pronta";
     atual.categoria = categoriaSel;
     atual.verdade = verdade;
