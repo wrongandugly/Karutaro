@@ -147,7 +147,15 @@ function desenhar() {
 }
 
 async function tocar(it) {
-  if (it.status === "erro") { await enviarFoto(it); return; }
+  if (it.status === "erro") {
+    if (blobsPendentes[it.envio_id]) { await enviarFoto(it); return; }
+    // Sem a foto em memoria (pagina recarregou): nao da pra reenviar daqui.
+    if (confirm("Esta foto não subiu e a página recarregou — ela continua na sua galeria. Tirar da lista e subir de novo pelo botão amarelo?")) {
+      itens = itens.filter(x => x.envio_id !== it.envio_id);
+      salvarLocal(); desenhar();
+    }
+    return;
+  }
   if (it.status === "pendente") abrirGabarito(it);
 }
 
@@ -217,7 +225,7 @@ function carregarDetector() {
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
       return vision.FaceDetector.createFromOptions(fileset, {
         baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite",
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
           delegate: "CPU"
         },
         runningMode: "IMAGE",
@@ -229,6 +237,7 @@ function carregarDetector() {
 }
 
 async function detectarRostos(canvas) {
+  let ultimoErro = null;
   for (let tentativa = 0; tentativa < 2; tentativa++) {
     try {
       const detector = await carregarDetector();
@@ -238,9 +247,12 @@ async function detectarRostos(canvas) {
         w: d.boundingBox.width, h: d.boundingBox.height
       }));
     } catch (e) {
+      ultimoErro = e;
       detectorPromise = null; // tenta carregar de novo uma vez
     }
   }
+  window.__erroDetector = String(ultimoErro && ultimoErro.message || ultimoErro).slice(0, 160);
+  console.error("detectarRostos", ultimoErro);
   return null;
 }
 
@@ -252,7 +264,8 @@ function confirmarRosto(canvas, caixas) {
     ctx.drawImage(canvas, 0, 0);
     if (caixas === null) {
       $("rostoMsg").textContent = "Detector de rosto indisponível agora.";
-      $("rostoSub").textContent = "Não consegui carregar o detector (sinal fraco?). Confira com o olho se tem rosto ou placa de carro antes de subir.";
+      $("rostoSub").textContent = "Não consegui carregar o detector (sinal fraco?). Confira com o olho se tem rosto ou placa de carro antes de subir."
+        + (window.__erroDetector ? " [detalhe: " + window.__erroDetector + "]" : "");
       $("btnBorrar").style.display = "none";
       $("btnSemBorrar").textContent = "Conferi — subir assim mesmo";
     } else {
