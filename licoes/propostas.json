@@ -19971,5 +19971,120 @@
    "criterio": "car_sleep",
    "url": "https://gunma-kanko.jp/spots/1258"
   }
+ },
+ {
+  "id": "L-a7c79d",
+  "created_run": "48461643896",
+  "created_at": "2026-12-10T12:46:10+09:00",
+  "situation": "A citação menciona apenas \"お風呂 （まえばし赤城の湯）\" ao responder à pergunta sobre onsen.",
+  "did": "Interpretou o termo genérico \"お風呂\" como prova de existência de onsen.",
+  "result": "O veredito foi alterado para \"nao_diz\" por falta de evidência específica.",
+  "lesson": "Confirme que a fonte menciona explicitamente a palavra \"温泉\" ao avaliar o critério onsen; termos genéricos como \"お風呂\" não são suficientes.",
+  "evidence": {
+   "quote": "お風呂 （まえばし赤城の湯）",
+   "url": "https://www.maebashi-cvb.com/feature/tourist-information"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a7c79d4d3bd1",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 152",
+   "criterio": "onsen",
+   "url": "https://www.maebashi-cvb.com/feature/tourist-information"
+  }
+ },
+ {
+  "id": "L-0f2da5",
+  "created_run": "48461643896",
+  "created_at": "2026-12-10T12:46:10+09:00",
+  "situation": "A citação contém apenas \"温泉施設\" sem o número ou preço associado à pergunta sobre onsen.",
+  "did": "Considerou a menção ao tipo de instalação suficiente para afirmar a existência de onsen com preço.",
+  "result": "O veredito foi rebaixado para \"nao_diz\" por ausência de detalhe numérico dentro da mesma citação.",
+  "lesson": "Exija que a citação contenha tanto a palavra‑chave do critério quanto a informação numérica relevante no mesmo fragmento; caso contrário, registre como não‑diz.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18958"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0f2da5934900",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 154",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18958"
+  }
+ },
+ {
+  "id": "L-5ecc8d",
+  "created_run": "48461643896",
+  "created_at": "2026-12-10T12:46:10+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\" sobre o status de fechamento, mas outra camada citou horários de funcionamento detalhados.",
+  "did": "Inferiu que o local está aberto ou fechado a partir dos horários apresentados.",
+  "result": "Mantém‑se a incerteza (nao_diz) porque não há declaração explícita de fechamento.",
+  "lesson": "Só aceite que o local está fechado se houver declaração explícita de fechamento; horários de funcionamento não comprovam abertura ou fechamento.",
+  "evidence": {
+   "quote": "営業時間 10:00～21:00 ＜レストラン「和」＞ 11:00～20:00",
+   "url": "https://gunma-kanko.jp/spots/1258"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "5ecc8d797236",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 147",
+   "criterio": "closed",
+   "url": "https://gunma-kanko.jp/spots/1258"
+  }
+ },
+ {
+  "id": "L-0e4019",
+  "created_run": "48461643896",
+  "created_at": "2026-12-10T12:46:10+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\" sobre a existência de onsen, enquanto uma camada irmã citou \"吾妻峡温泉「天狗の湯」がオープン\".",
+  "did": "Considerou a informação da camada irmã para mudar o veredito.",
+  "result": "O veredito permanece \"nao_diz\" por respeito à hierarquia de fontes.",
+  "lesson": "Priorize a fonte oficial; mantenha \"não‑diz\" até que a fonte oficial forneça informação explícita, mesmo que fontes auxiliares indiquem o contrário.",
+  "evidence": {
+   "quote": "吾妻峡温泉「天狗の湯」がオープン",
+   "url": "http://agatsumakyo.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0e4019e560e1",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 149",
+   "criterio": "onsen",
+   "url": "http://agatsumakyo.jp/"
+  }
+ },
+ {
+  "id": "L-eed8cf",
+  "created_run": "48461643896",
+  "created_at": "2026-12-10T12:46:10+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\" ao critério \"car_sleep\", mas uma camada irmã citou detalhes de um parque de RV recém‑aberto.",
+  "did": "Usou a citação da camada irmã para concluir que o serviço está disponível.",
+  "result": "O veredito permanece \"nao_diz\" por falta de confirmação oficial.",
+  "lesson": "Ao lidar com critérios específicos como \"car_sleep\", verifique se a fonte oficial confirma a existência do serviço; informações de terceiros não substituem a confirmação oficial.",
+  "evidence": {
+   "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。",
+   "url": "https://www.michi-no-eki.jp/stations/views/19105"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "eed8cf0344ad",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 149",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/19105"
+  }
  }
 ]
