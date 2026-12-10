@@ -103,9 +103,22 @@
   </div>
 </div>
 
-<footer>Link privado — guarde só pra você.<br>Foto e gabarito caem na caixa de entrada do banco; nada aqui é público.</footer>
+<footer>Link privado — guarde só pra você.<br>Foto e gabarito caem na caixa de entrada do banco; nada aqui é público.<br><span id="versao"></span></footer>
 
 <script>
+const VERSAO = "2026-12-11a";
+// Auto-atualizacao: se o navegador serviu uma copia velha da pagina, busca a
+// versao atual e recarrega uma vez. Silencioso se falhar (sem sinal etc.).
+(async () => {
+  try {
+    const r = await fetch(location.pathname + "?checa=" + Date.now(), { cache: "no-store" });
+    const texto = await r.text();
+    const m = texto.match(/const VERSAO = "([^"]+)"/);
+    if (m && m[1] !== VERSAO && !location.search.includes("v=" + m[1])) {
+      location.replace(location.pathname + "?v=" + m[1]);
+    }
+  } catch (e) { /* sem sinal: segue com a copia que tem */ }
+})();
 const SB_URL = "https://epfntdlcewejocymrmxh.supabase.co";
 const SB_KEY = "sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI";
 const HEADERS = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY };
@@ -393,6 +406,7 @@ $("btnSalvar").onclick = async () => {
 };
 
 desenhar();
+document.getElementById("versao").textContent = "versão " + VERSAO;
 </script>
 </body>
 </html>
