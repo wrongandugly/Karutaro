@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import corretor
+import corretor_doc as corretor
 import gerador
 
 falhas = []
