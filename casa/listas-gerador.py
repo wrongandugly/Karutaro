@@ -345,6 +345,42 @@ h2{{font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.2}}
   .lista .item{{padding:18px 22px}}
 }}
 </style>
+<style id="agx-premium">/* polimento premium (frente C) */
+html{{-webkit-text-size-adjust:100%}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}}
+::selection{{background:#8a6d1d;color:#fff}}
+a:focus-visible,button:focus-visible{{outline:2px solid #8a6d1d;outline-offset:3px;border-radius:4px}}
+.agxnav{{background:#f4f4f2;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dededa;padding:13px 2px;gap:18px}}
+.agxnav .agxlogo{{font-size:13px;letter-spacing:.18em;font-weight:800}}
+.agxnav .agxlinks{{gap:18px;font-weight:600}}
+.agxnav a{{color:#6a6a66;transition:color .18s ease}}
+.agxnav a:hover{{color:#111}}
+.agxnav a[aria-current="page"]{{border-bottom:2px solid #bb141d}}
+.agxfoot{{border-top:1px solid #dededa;font-size:12.5px}}
+.agxfoot a{{color:#6a6a66;font-weight:600}}
+@media (max-width:560px){{.agxnav{{gap:12px}}.agxnav .agxlinks{{gap:14px;font-size:12.5px}}}}
+.hero{{padding-top:40px}}
+.hero img{{border-radius:18px;box-shadow:0 12px 32px rgba(17,17,17,.10)}}
+.kicker{{letter-spacing:.24em;font-size:10.5px}}
+h1{{letter-spacing:-.025em;line-height:1.08}}
+.lede{{line-height:1.65;color:#4a4a46}}
+.estado{{border-radius:16px;padding:16px 18px;line-height:1.65}}
+.indice a{{border:1px solid #d9d9d3;font-weight:700;padding:8px 14px;transition:background .18s ease,color .18s ease,border-color .18s ease}}
+.indice a:hover{{border-color:#111}}
+.lista{{margin-top:52px}}
+.lista-head{{border-top:1px solid #111}}
+.lista-num{{border-width:1px;font-variant-numeric:tabular-nums}}
+h2{{letter-spacing:-.02em}}
+.criterio{{line-height:1.65;color:#4a4a46}}
+.item{{border-color:#e4e4dc;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(17,17,17,.04)}}
+.item h3{{letter-spacing:-.01em}}
+.fato{{line-height:1.6}}
+.trecho{{border-left-width:2px;border-radius:0 10px 10px 0;line-height:1.65}}
+.chip{{font-weight:700}}
+.links a{{transition:color .18s ease}}
+.regra{{border-top:1px solid #111}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}html{{scroll-behavior:auto}}}}
+</style>
 </head>
 <body>
 <div class="wrap">
