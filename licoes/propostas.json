@@ -21462,5 +21462,97 @@
    "criterio": "car_sleep",
    "url": "https://www.michinoeki-tohoku.com/michinoeki/fukushima/719"
   }
+ },
+ {
+  "id": "L-dbf9ea",
+  "created_run": "48803595779",
+  "created_at": "2026-12-12T00:17:18+09:00",
+  "situation": "A página indica \"車中泊\\n不可\" como proibição de pernoite no carro.",
+  "did": "A leitura interpretou o texto como prova de que o local permite pernoite no carro e alterou o veredito para \"sim\".",
+  "result": "Veredito incorreto (deveria ser \"não\").",
+  "lesson": "Verifique a presença de negações explícitas antes de concluir que a prática é permitida.",
+  "evidence": {
+   "quote": "車中泊\n不可",
+   "url": "https://enmusubis.jp/mitinoeki-shimukappu/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "dbf9ea0dca3b",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 131",
+   "criterio": "shachuhaku",
+   "url": "https://enmusubis.jp/mitinoeki-shimukappu/"
+  }
+ },
+ {
+  "id": "L-f17509",
+  "created_run": "48803595779",
+  "created_at": "2026-12-12T00:17:18+09:00",
+  "situation": "A página menciona \"温泉施設\" sem detalhar se há banho disponível ao público.",
+  "did": "A leitura assumiu que o local possui onsen e mudou o veredito para \"sim\".",
+  "result": "Veredito incorreto (não há confirmação de onsen utilizável).",
+  "lesson": "Confirme a disponibilidade real da amenidade antes de afirmar sua existência.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/view/304"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f17509faa8ba",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 133",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/view/304"
+  }
+ },
+ {
+  "id": "L-7f05d2",
+  "created_run": "48803595779",
+  "created_at": "2026-12-12T00:17:18+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\" ao critério onsen, mas camada irmã citou \"温泉施設\".",
+  "did": "A leitura considerou a citação da camada irmã e mudou o veredito para \"sim\".",
+  "result": "Violação da doutrina \"NÃO DIZ\"; o veredito deveria permanecer \"nao_diz\".",
+  "lesson": "Respeite o veredito \"nao_diz\" da fonte oficial, independentemente de informações de camadas irmãs.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/870/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7f05d2ed4c8a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 124",
+   "criterio": "onsen",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/870/"
+  }
+ },
+ {
+  "id": "L-8c582b",
+  "created_run": "48803595779",
+  "created_at": "2026-12-12T00:17:18+09:00",
+  "situation": "A fonte oficial respondeu \"nao_diz\" ao critério car_sleep; a camada irmã citou regras de uso de fogo no local.",
+  "did": "A leitura usou a citação sobre proibição de fogo para concluir sobre pernoite no carro.",
+  "result": "Conclusão fora do contexto; o critério não foi respondido corretamente.",
+  "lesson": "Use somente evidências que tratem diretamente do critério consultado, evitando extrapolações.",
+  "evidence": {
+   "quote": "当道の駅敷地内は  バーベキューなどによる火気の使用は厳禁  です。今後、敷地内での火気利用等を発見した場合、駐車場利用を禁止させていただく場合もございます。",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/870/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8c582b656ca7",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 124",
+   "criterio": "car_sleep",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/870/"
+  }
  }
 ]
