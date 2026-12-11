@@ -12,11 +12,12 @@ cada fato, no modelo PODE / NÃO PODE / NÃO DIZ da casa. Casa
 da fila ainda não lida entra SÓ como nome na fila de leitura
 — sem veredito nenhum (o que não foi lido não vira veredito).
 
-Visual: o mesmo da página das estações (montagem.py da raiz)
-— masthead AGAINDEX, .wrap de 680px, .pulse com o contador
-honesto (lidas de quantas na fila), .qa com perguntas em
-negrito, caixa .comment "KARUTARO, O CAÇADOR" e .seal de
-fonte no fim de cada ficha.
+Visual premium da casa: índice de províncias com contagem
+e âncora no topo (província com mais fichas primeiro),
+busca + filtros leves (day-use/tatuagem/privativo/preço),
+cartão escaneável por casa (selos dos cinco campos,
+romaji do município e do nome quando o id é a leitura)
+e evidências completas recolhidas em <details>.
 
 IDEMPOTENTE: a saída é função pura das entradas (as datas vêm
 das fichas, nunca do relógio) — se nada mudou, nada é gravado.
@@ -279,9 +280,119 @@ def _resp_privativo(fato, consultou=False):
             "resolve o banho privativo.")
 
 
+
+# Romaji do município (leitura padrão do nome do lugar) e do
+# nome da casa quando o identificador da ficha já é a leitura
+# (ex.: kaede-no-yu). Leitura automática de kanji erra nome
+# próprio (湯涌 = Yuwaku, não "yu yuu") — o que não tem
+# leitura sustentada fica sem romaji, nunca inventado.
+ROMAJI_MUNI = {
+    "下新川郡朝日町": "Asahi", "富山市": "Toyama", "高岡市": "Takaoka",
+    "黒部市": "Kurobe", "天童市": "Tendo", "尾花沢市": "Obanazawa",
+    "山形市": "Yamagata", "新庄市": "Shinjo", "東村山郡中山町": "Nakayama",
+    "東田川郡庄内町": "Shonai", "米沢市": "Yonezawa",
+    "飽海郡遊佐町": "Yuza", "鶴岡市": "Tsuruoka", "三条市": "Sanjo",
+    "上越市": "Joetsu", "佐渡市": "Sado", "十日町市": "Tokamachi",
+    "南魚沼市": "Minamiuonuma", "南魚沼郡湯沢町": "Yuzawa",
+    "妙高市": "Myoko", "岩船郡関川村": "Sekikawa", "弥彦村": "Yahiko",
+    "新潟市": "Niigata", "新潟市秋葉区": "Niigata (Akiha)",
+    "新潟市西蒲区": "Niigata (Nishikan)", "新発田市": "Shibata",
+    "村上市": "Murakami", "柏崎市": "Kashiwazaki", "湯沢町": "Yuzawa",
+    "糸魚川市": "Itoigawa", "胎内市": "Tainai", "長岡市": "Nagaoka",
+    "阿賀野市": "Agano", "魚沼市": "Uonuma", "七尾市": "Nanao",
+    "小松市": "Komatsu", "珠洲市": "Suzu",
+    "羽咋郡宝達志水町": "Hodatsushimizu", "能美市": "Nomi",
+    "金沢市": "Kanazawa", "いわき市": "Iwaki", "二本松市": "Nihonmatsu",
+    "大沼郡会津美里町": "Aizumisato", "安達郡大玉村": "Otama",
+    "福島市": "Fukushima", "耶麻郡北塩原村": "Kitashiobara",
+    "西白河郡矢吹町": "Yabuki", "郡山市": "Koriyama", "上田市": "Ueda",
+    "上高井郡高山村": "Takayama", "伊那市": "Ina",
+    "北安曇郡": "Kitaazumi", "北安曇郡小谷村": "Otari",
+    "千曲市": "Chikuma", "大町市": "Omachi", "安曇野市": "Azumino",
+    "小布施町": "Obuse", "小諸市": "Komoro", "山ノ内町": "Yamanouchi",
+    "東御市": "Tomi", "東筑摩郡筑北村": "Chikuhoku",
+    "松本市": "Matsumoto", "白馬村": "Hakuba", "茅野市": "Chino",
+    "諏訪市": "Suwa", "諏訪郡下諏訪町": "Shimosuwa",
+    "軽井沢町": "Karuizawa", "長野市": "Nagano", "阿智村": "Achi",
+    "須坂市": "Suzaka", "飯山市": "Iiyama", "駒ヶ根市": "Komagane",
+}
+
+
+def _romaji_nome(ficha_id):
+    """Romaji do nome só quando o id da ficha é a leitura
+    (slug sem dígitos nem prefixo de província/places)."""
+    if not ficha_id or any(c.isdigit() for c in ficha_id):
+        return ""
+    return " ".join(p.capitalize() for p in ficha_id.split("-"))
+
+
+def _slug(pt, pref):
+    base = (pt or pref or "provincia").lower()
+    base = "".join(c if c.isalnum() else "-" for c in base)
+    return base.strip("-") or "provincia"
+
+
+def _estado(fato):
+    v = (fato or {}).get("veredito")
+    if v == "PODE":
+        return "pode"
+    if v == "PODE_COM_CONDICAO":
+        return "cond"
+    if v == "NAO_PODE":
+        return "nao"
+    return "naodiz"
+
+
+def _selo(rotulo, texto, estado):
+    return (f'<span class="selo selo-{estado}">'
+            f'<span class="selo-rot">{rotulo}</span>'
+            f'<span class="selo-val">{texto}</span></span>')
+
+
+def _selos_casa(f):
+    """Fileira escaneável da ficha: os cinco campos em selos
+    curtos (o detalhe com fonte/citação fica nas evidências)."""
+    du = f.get("day_use") or {}
+    ho = f.get("horario_day_use") or {}
+    pr = f.get("preco_adulto") or {}
+    ta = f.get("tatuagem") or {}
+    pv = f.get("banho_privativo") or {}
+    selos = []
+    v = du.get("veredito")
+    selos.append(_selo("Day-use",
+                       "PODE" if v == "PODE" else
+                       "NÃO PODE" if v == "NAO_PODE" else "NÃO DIZ",
+                       _estado(du)))
+    selos.append(_selo("Horário",
+                       _esc(ho["valor"]) if ho.get("veredito") == "PODE"
+                       and ho.get("valor") else "NÃO DIZ",
+                       _estado(ho)))
+    selos.append(_selo("Adulto",
+                       f"¥{int(pr['valor']):,}"
+                       if pr.get("veredito") == "PODE"
+                       and pr.get("valor") is not None else "NÃO DIZ",
+                       _estado(pr)))
+    tv = ta.get("veredito")
+    selos.append(_selo("Tatuagem",
+                       "PODE" if tv == "PODE" else
+                       "COM CONDIÇÃO" if tv == "PODE_COM_CONDICAO" else
+                       "NÃO PODE" if tv == "NAO_PODE" else "NÃO DIZ",
+                       _estado(ta)))
+    selos.append(_selo("Privativo",
+                       "TEM" if pv.get("valor") == "TEM" else
+                       "NÃO TEM" if pv.get("valor") == "NAO_TEM"
+                       else "NÃO DIZ",
+                       "pode" if pv.get("valor") == "TEM" else
+                       "nao" if pv.get("valor") == "NAO_TEM"
+                       else "naodiz"))
+    return "".join(selos)
+
+
 def _bloco_casa(ficha, lugar):
-    """O bloco completo de uma casa LIDA: título, .qa com os
-    cinco campos e a caixa do Karutaro."""
+    """Cartão de uma casa LIDA: nome, município, selos dos
+    cinco campos de relance e, recolhidas, as evidências
+    completas (pergunta/resposta + fonte, data e citação de
+    cada fato) e a caixa do Karutaro."""
     f = ficha["ficha"]
     nome = ficha.get("nome") or (lugar or {}).get("nome") or ficha["id"]
     pref = ficha.get("prefeitura") or (lugar or {}).get("prefeitura") or ""
@@ -290,9 +401,37 @@ def _bloco_casa(ficha, lugar):
         (ficha.get("fontes") or [None])[0])
     maps = ("https://www.google.com/maps/search/?api=1&query="
             + _quote(f"{nome} {pref}{muni}"))
-    h = [f'<h2 id="{_esc(ficha["id"])}">{_esc(nome)}</h2>']
-    h.append(f'<div class="meta">日帰り温泉 · {_esc(pref)} '
-             f'{_esc(PT_OF.get(pref, ""))} · {_esc(muni)}</div>')
+    du = (f.get("day_use") or {}).get("veredito")
+    ta = (f.get("tatuagem") or {}).get("veredito")
+    pv = (f.get("banho_privativo") or {}).get("valor")
+    pr = f.get("preco_adulto") or {}
+    romaji = _romaji_nome(ficha["id"])
+    muni_romaji = ROMAJI_MUNI.get(muni, "")
+    busca = _esc(f"{nome} {muni} {pref} {PT_OF.get(pref, '')} "
+                 f"{romaji} {muni_romaji}".lower())
+    h = [f'<article class="ficha" id="{_esc(ficha["id"])}" '
+         f'data-busca="{busca}" '
+         f'data-dayuse="{"pode" if du == "PODE" else "nao" if du == "NAO_PODE" else "naodiz"}" '
+         f'data-tatuagem="{"pode" if ta in ("PODE", "PODE_COM_CONDICAO") else "nao" if ta == "NAO_PODE" else "naodiz"}" '
+         f'data-privativo="{"tem" if pv == "TEM" else "nao" if pv == "NAO_TEM" else "naodiz"}" '
+         f'data-preco="{"sim" if pr.get("veredito") == "PODE" and pr.get("valor") is not None else "nao"}">']
+    h.append(f'<h3 class="ficha-nome">{_esc(nome)}</h3>')
+    if romaji:
+        h.append(f'<div class="ficha-romaji">{_esc(romaji)}</div>')
+    lugar_romaji = (f"{muni_romaji} · " if muni_romaji else "")
+    h.append(f'<div class="ficha-lugar">{lugar_romaji}{_esc(muni)} '
+             f'· {_esc(pref)} {_esc(PT_OF.get(pref, ""))} · '
+             f'<a href="{_esc(maps)}" target="_blank" '
+             f'rel="noopener">mapa →</a></div>')
+    h.append(f'<div class="selos">{_selos_casa(f)}</div>')
+    lido = _fmt_data(ficha.get("gerado_em"))
+    campos_sec = [c for c in CAMPOS if _secundaria(f.get(c))]
+    camada = ('<span class="camada camada-sec">SEGUNDO A FONTE</span>'
+              if campos_sec else
+              '<span class="camada">OFICIAL</span>')
+    h.append(f'<div class="ficha-fonte">{camada} lido em {lido}</div>')
+    h.append('<details class="evid"><summary>Evidências — fonte, '
+             'data e citação de cada campo</summary>')
     h.append('<div class="qa">')
     h.append(_qa("Onde fica?",
                  f'{_esc(muni)} ({_esc(pref)}) — '
@@ -324,15 +463,12 @@ def _bloco_casa(ficha, lugar):
                  _resp_privativo(f.get("banho_privativo"), consultou),
                  f.get("banho_privativo")))
     h.append("</div>")
-    lido = _fmt_data(ficha.get("gerado_em"))
     txt = (f"Ficha lida na página oficial em {lido}: day-use, "
            "horário, preço, tatuagem e banho privativo conferidos "
            "na fonte, com as citações guardadas. O que a página "
            "não diz, continua NÃO DIZ.")
     secs = [f_.get("nome") for f_ in ficha.get("fontes_secundarias")
             or []]
-    campos_sec = [c for c in CAMPOS
-                  if _secundaria(f.get(c))]
     if campos_sec:
         txt += (" <b>Camada rotulada:</b> os campos marcados "
                 "[SEGUNDO A FONTE] vieram da fonte pública "
@@ -346,11 +482,22 @@ def _bloco_casa(ficha, lugar):
                 "do Jarbas.")
     h.append(f'<div class="comment"><div class="who">KARUTARO, '
              f'O CAÇADOR</div>{txt}</div>')
+    h.append("</details></article>")
     return "\n".join(h)
+
+
+
+def _rank_day_use(ficha):
+    v = ((ficha.get("ficha") or {}).get("day_use") or {}).get("veredito")
+    return {"PODE": 0, "NAO_PODE": 2}.get(v, 1)
 
 
 def montar(lugares, fichas, cafes=None, estacionados=None):
     """Função pura: (fila, fichas) → HTML da página.
+    Organização por província: índice no topo com contagem
+    por província e âncora suave pra cada seção; busca e
+    filtros leves (JS puro) sobre os cartões; dentro da
+    província, day-use PODE primeiro.
     cafes=(lugares, fichas) da categoria café com chuveiro
     anexa a seção própria ao fim dos blocos de onsen.
     estacionados = conjunto de ids que o leitor tentou e não
@@ -377,27 +524,80 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
               if p]
     nomes_prefs = " · ".join(pt or p for p, pt in prefs)
 
-    corpo = []
+    secoes = []          # (pref, pt, lidas, fila, paradas)
     for pref, pt in prefs:
-        do_pref = [f for f in lidas if f.get("prefeitura") == pref]
+        do_pref = sorted(
+            (f for f in lidas if f.get("prefeitura") == pref),
+            key=lambda f: (_rank_day_use(f), f.get("nome") or ""))
         fila_pref = [c for c in na_fila
                      if c.get("prefeitura") == pref
                      and c.get("id") not in estacionados]
         paradas_pref = [c for c in na_fila
                         if c.get("prefeitura") == pref
                         and c.get("id") in estacionados]
-        if not do_pref and not fila_pref and not paradas_pref:
-            continue
-        corpo.append(f"<h2>{_esc(pref)} {pt}</h2>")
-        meta_pref = (f'{len(do_pref)} lida(s) · '
-                     f'{len(fila_pref)} na fila de leitura')
+        if do_pref or fila_pref or paradas_pref:
+            secoes.append((pref, pt, do_pref, fila_pref,
+                           paradas_pref))
+
+    secoes.sort(key=lambda s: -len(s[2]))
+    nomes_prefs = " · ".join(pt or p for p, pt, *_ in secoes)
+
+    cafes_html, cafes_pulse = "", ""
+    if cafes is not None:
+        cafes_html, cafes_pulse = _render_cafes(cafes[0], cafes[1])
+
+    # ---- índice de províncias (contagem + âncora) ----
+    indice = ['<nav class="indice" id="indice" '
+              'aria-label="Províncias">']
+    for pref, pt, do_pref, fila_pref, paradas_pref in secoes:
+        n_pode = sum(1 for f in do_pref if _rank_day_use(f) == 0)
+        extra = f"{len(fila_pref)} na fila" if fila_pref else ""
+        if paradas_pref:
+            extra = (extra + " · " if extra else "") + \
+                f"{len(paradas_pref)} sem leitura"
+        indice.append(
+            f'<a class="indice-card" href="#prov-{_slug(pt, pref)}">'
+            f'<span class="indice-jp">{_esc(pref)}</span>'
+            f'<span class="indice-pt">{_esc(pt or pref)}</span>'
+            f'<span class="indice-n"><b>{len(do_pref)}</b> '
+            f'ficha(s) lida(s)</span>'
+            f'<span class="indice-meta">{n_pode} com day-use PODE'
+            + (f" · {extra}" if extra else "") + "</span></a>")
+    if cafes_html:
+        indice.append(
+            '<a class="indice-card indice-cafes" href="#cafes">'
+            '<span class="indice-jp">ネットカフェ</span>'
+            '<span class="indice-pt">Cafés com chuveiro</span>'
+            f'<span class="indice-n"><b>{len(cafes[1])}</b> '
+            'loja(s) lida(s)</span>'
+            '<span class="indice-meta">categoria própria, por '
+            'província</span></a>')
+    indice.append("</nav>")
+    indice_html = "\n".join(indice) if secoes else ""
+
+    corpo = []
+    for pref, pt, do_pref, fila_pref, paradas_pref in secoes:
+        n_pode = sum(1 for f in do_pref if _rank_day_use(f) == 0)
+        meta_pref = (f'{len(do_pref)} lida(s) · {n_pode} com '
+                     f'day-use PODE · {len(fila_pref)} na fila '
+                     'de leitura')
         if paradas_pref:
             meta_pref += f' · {len(paradas_pref)} sem leitura'
-        corpo.append(f'<div class="meta">{meta_pref}</div>')
-        for f in do_pref:
-            corpo.append(_bloco_casa(f, por_id.get(f["id"])))
+        corpo.append(
+            f'<section class="prov" id="prov-{_slug(pt, pref)}">')
+        corpo.append(
+            '<div class="prov-head">'
+            f'<h2>{_esc(pref)} {pt}</h2>'
+            f'<div class="prov-meta">{meta_pref}</div>'
+            '<a class="voltar" href="#indice">↑ províncias</a>'
+            '</div>')
+        if do_pref:
+            corpo.append('<div class="grade">')
+            for f in do_pref:
+                corpo.append(_bloco_casa(f, por_id.get(f["id"])))
+            corpo.append("</div>")
         if fila_pref:
-            corpo.append('<div class="meta" style="margin-top:10px">'
+            corpo.append('<div class="fila-bloco"><div class="meta">'
                          '<b>Na fila de leitura</b> — nome e site '
                          'oficial da lista pública; nenhum veredito '
                          'ainda:</div>')
@@ -411,8 +611,9 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
                     f'<div class="line">{_esc(c.get("nome"))} '
                     f'<span class="meta">{_esc(c.get("municipio"))}'
                     f'{link}</span></div>')
+            corpo.append("</div>")
         if paradas_pref:
-            corpo.append('<div class="meta" style="margin-top:10px">'
+            corpo.append('<div class="fila-bloco"><div class="meta">'
                          '<b>O robô não conseguiu ler o site</b> '
                          '— nosso robô tentou e o site não deixou '
                          '(ou não respondeu); nenhum veredito — '
@@ -428,14 +629,16 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
                     f'<div class="line">{_esc(c.get("nome"))} '
                     f'<span class="meta">{_esc(c.get("municipio"))}'
                     f'{link}</span></div>')
-    cafes_html, cafes_pulse = "", ""
-    if cafes is not None:
-        cafes_html, cafes_pulse = _render_cafes(cafes[0], cafes[1])
+            corpo.append("</div>")
+        corpo.append("</section>")
 
     if orfas:
-        corpo.append("<h2>Outras leituras</h2>")
+        corpo.append('<section class="prov" id="prov-outras">'
+                     '<div class="prov-head"><h2>Outras leituras'
+                     '</h2></div><div class="grade">')
         for f in orfas:
             corpo.append(_bloco_casa(f, None))
+        corpo.append("</div></section>")
 
     if cafes_html:
         corpo.append(cafes_html)
@@ -450,18 +653,15 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
         "data e citação. NÃO existe registro oficial único de "
         "onsen: a fila desta página nasce de listas públicas "
         "nomeáveis (turismo oficial das províncias e municípios, "
-        "associações de onsen), registradas casa a casa em "
-        "banhos/fila.json. Onde a página oficial não diz, a "
+        "associações de onsen). Onde a página oficial não diz, a "
         "ficha diz NÃO DIZ — a gente não inventa. "
         "<b>Camadas:</b> fato [OFICIAL] veio da página oficial "
         "da casa; fato [SEGUNDO A FONTE] veio da fonte pública "
         "nomeada na evidência (a oficial não declara aquele "
         "campo) — a leitura oficial, quando chega, confirma ou "
         "corrige a camada secundária. Fonte que proíbe coleta "
-        "automatizada nos termos fica fora da leitura (registro "
-        "em banhos/fontes_secundarias.json)."
-        + (f" Página montada automaticamente pelo Karutaro a "
-           f"partir do próprio banco de leituras, em {montado_em}."
+        "automatizada nos termos fica fora da leitura."
+        + (f" Página atualizada em {montado_em}."
            if montado_em else ""))
 
     return f"""<!DOCTYPE html>
@@ -472,18 +672,86 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
 <div class="mast">AGAINDEX</div>
 <nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html" aria-current="page">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/">Para empresas →</a></span></nav>
 
+<header class="hero">
 <h1>Banhos — onsen de uso diurno</h1>
-<div class="meta">O painel dos onsen de excursão （日帰り温泉） de {nomes_prefs}: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
+<p class="lede">O painel dos onsen de excursão （日帰り温泉） de {nomes_prefs}: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</p>
 <div class="pulse">{pulse}</div>
-<div class="meta" style="margin:10px 0">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
+<div class="meta">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
+</header>
+
+{indice_html}
+
+<div class="ferramentas">
+<input id="busca" type="search" placeholder="Buscar por nome, cidade ou província… (ex.: Nagano, Ueda, kaede, 別所）" aria-label="Buscar casa ou município">
+<div class="filtros" role="group" aria-label="Filtros">
+<button type="button" class="filtro on" data-filtro="todos">Todas</button>
+<button type="button" class="filtro" data-filtro="dayuse">Day-use PODE</button>
+<button type="button" class="filtro" data-filtro="tatuagem">Tatuagem pode</button>
+<button type="button" class="filtro" data-filtro="privativo">Tem privativo</button>
+<button type="button" class="filtro" data-filtro="preco">Preço conhecido</button>
+</div>
+<div class="meta" id="conta-resultados" aria-live="polite"></div>
+</div>
 
 {chr(10).join(corpo)}
 
 <div class="seal">{seal}</div>
 <div class="agxfoot"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a href="../dados/amostra-50.jsonl">Amostra grátis</a><a href="../empresa/">Para empresas</a><a href="../empresa/terms.html">Termos</a><a href="../empresa/privacy.html">Privacidade</a><a href="../empresa/legal.html">Legal</a></div>
 </div>
+<script>{JS}</script>
 </body></html>
 """
+
+
+JS = """
+(function(){
+  var busca=document.getElementById('busca');
+  var conta=document.getElementById('conta-resultados');
+  var botoes=[].slice.call(document.querySelectorAll('.filtro'));
+  var fichas=[].slice.call(document.querySelectorAll('.ficha'));
+  var secoes=[].slice.call(document.querySelectorAll('.prov'));
+  var filtro='todos';
+  function casa(f){
+    if(filtro==='dayuse'&&f.dataset.dayuse!=='pode')return false;
+    if(filtro==='tatuagem'&&f.dataset.tatuagem!=='pode')return false;
+    if(filtro==='privativo'&&f.dataset.privativo!=='tem')return false;
+    if(filtro==='preco'&&f.dataset.preco!=='sim')return false;
+    var q=(busca.value||'').trim().toLowerCase();
+    if(q&&(f.dataset.busca||'').indexOf(q)===-1)return false;
+    return true;
+  }
+  function aplicar(){
+    var ativo=filtro!=='todos'||(busca.value||'').trim()!=='';
+    var visiveis=0;
+    fichas.forEach(function(f){
+      var ok=casa(f);
+      f.style.display=ok?'':'none';
+      if(ok)visiveis++;
+    });
+    secoes.forEach(function(s){
+      var alguma=[].some.call(s.querySelectorAll('.ficha'),
+        function(f){return f.style.display!=='none';});
+      s.style.display=(!ativo||alguma)?'':'none';
+      [].forEach.call(s.querySelectorAll('.fila-bloco'),
+        function(b){b.style.display=ativo?'none':'';});
+    });
+    conta.textContent=ativo
+      ? visiveis+' ficha(s) no filtro — limpe a busca ou volte '
+        +'a "Todas" pra ver o diretório inteiro.'
+      : '';
+  }
+  busca.addEventListener('input',aplicar);
+  botoes.forEach(function(b){
+    b.addEventListener('click',function(){
+      botoes.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      filtro=b.dataset.filtro;
+      aplicar();
+    });
+  });
+})();
+"""
+
 
 
 def main():
@@ -510,44 +778,100 @@ def main():
 
 
 CSS = """
- body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#000;background:#fff;font-size:15px;line-height:1.45}
- .wrap{max-width:680px;margin:0 auto;padding:14px 16px 40px}
- .mast{font-weight:bold;letter-spacing:2px;font-size:13px;border-bottom:3px solid #000;padding-bottom:6px}
- h1{font-size:22px;margin:12px 0 2px} h2{font-size:16px;margin:18px 0 4px}
- .pulse{color:#333;font-size:13px;border:1px dashed #999;padding:6px 8px;margin:10px 0}
- a{color:#00e;text-decoration:underline;cursor:pointer}
- .cols{columns:2;column-gap:28px}.cols div{break-inside:avoid;padding:2px 0}
- .line{padding:7px 0;border-bottom:1px solid #ddd}
- .meta{font-size:13px;color:#333}
- .tag{display:inline-block;background:#000;color:#fff;font-size:11px;padding:1px 6px;margin-right:4px}
- .qa{margin:10px 0}.qa div{padding:6px 0;border-bottom:1px solid #eee}
- .q{font-weight:bold}
- .comment{border:2px solid #000;padding:10px 12px;margin:16px 0}
- .comment .who{font-weight:bold;font-size:12px;letter-spacing:1px}
- .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}
- .back{font-size:13px}.note{font-size:12.5px;color:#555}
- .big{font-size:17px;font-weight:bold}
+ :root{--tinta:#111;--papel:#fff;--cinza:#5a5a5a;--linha:#e3e3e0;--acento:#bb141d;--pode:#0a6b2d;--nao:#b3261e;--cond:#8a5a00}
+ *{box-sizing:border-box}
+ body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;margin:0;color:var(--tinta);background:var(--papel);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+ .wrap{max-width:760px;margin:0 auto;padding:18px 18px 48px}
+ .mast{font-weight:900;letter-spacing:3px;font-size:13px}
+ h1{font-size:30px;line-height:1.15;margin:18px 0 8px;letter-spacing:-.5px}
+ h2{font-size:24px;margin:0;letter-spacing:-.3px}
+ .lede{font-size:16.5px;color:#333;margin:0 0 14px;max-width:62ch}
+ .pulse{font-size:13.5px;color:#333;border-top:2px solid var(--tinta);border-bottom:1px solid var(--linha);padding:9px 0;margin:14px 0 10px}
+ a{color:var(--acento);text-decoration:none}
+ a:hover{text-decoration:underline}
+ .meta{font-size:13px;color:var(--cinza)}
+ .note{font-size:12.5px;color:var(--cinza)}
+ /* índice de províncias */
+ .indice{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 8px}
+ .indice-card{display:flex;flex-direction:column;gap:1px;border:1.5px solid var(--tinta);padding:14px 16px;color:var(--tinta);background:#fff}
+ .indice-card:hover{text-decoration:none;background:#111;color:#fff}
+ .indice-card:hover .indice-meta{color:#ccc}
+ .indice-jp{font-size:13px;color:var(--cinza)}
+ .indice-card:hover .indice-jp{color:#ccc}
+ .indice-pt{font-size:21px;font-weight:800;letter-spacing:-.3px}
+ .indice-n{font-size:14px;margin-top:4px}
+ .indice-n b{font-size:20px}
+ .indice-meta{font-size:12.5px;color:var(--cinza)}
+ /* busca e filtros */
+ .ferramentas{position:sticky;top:45px;z-index:40;background:#fff;padding:12px 0 10px;border-bottom:1px solid var(--linha);margin-bottom:6px}
+ #busca{width:100%;padding:12px 14px;font-size:16px;border:1.5px solid var(--tinta);border-radius:0;background:#fff;color:var(--tinta)}
+ .filtros{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+ .filtro{line-height:1.3;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:999px;font-family:inherit}
+ .filtro.on{background:var(--tinta);color:#fff}
+ #conta-resultados{margin-top:8px;min-height:1em}
+ /* seções por província */
+ .prov{margin-top:40px;scroll-margin-top:130px}
+ .prov-head h2{white-space:nowrap}
+ .prov-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;border-bottom:3px solid var(--tinta);padding-bottom:8px;margin-bottom:16px}
+ .prov-meta{font-size:13.5px;color:var(--cinza)}
+ .voltar{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+ .grade{display:grid;grid-template-columns:1fr;gap:14px}
+ /* cartão da ficha */
+ .ficha{border:1px solid var(--linha);border-top:3px solid var(--tinta);padding:16px 18px 14px;background:#fff}
+ .ficha-nome{font-size:19px;margin:0;line-height:1.3}
+ .ficha-romaji{font-size:14px;font-weight:700;color:#333;margin-top:2px}
+ .ficha-lugar{font-size:13.5px;color:var(--cinza);margin:3px 0 12px}
+ .selos{display:flex;flex-wrap:wrap;gap:7px}
+ .selo{display:inline-flex;flex-direction:column;border:1.5px solid var(--tinta);padding:5px 10px 6px;min-width:76px}
+ .selo-rot{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--cinza)}
+ .selo-val{font-size:14.5px;font-weight:800;line-height:1.25}
+ .selo-pode{border-color:var(--pode);background:#eef7f0}
+ .selo-pode .selo-val{color:var(--pode)}
+ .selo-nao{border-color:var(--nao);background:#fdf0ef}
+ .selo-nao .selo-val{color:var(--nao)}
+ .selo-cond{border-color:var(--cond);background:#fdf6e3}
+ .selo-cond .selo-val{color:var(--cond)}
+ .selo-naodiz{border-color:#c9c9c4;background:#fafafa}
+ .selo-naodiz .selo-val{color:#8a8a85}
+ .ficha-fonte{font-size:12.5px;color:var(--cinza);margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .camada{font-size:10.5px;font-weight:800;letter-spacing:.8px;border:1.5px solid var(--tinta);padding:2px 7px;color:var(--tinta)}
+ .camada-sec{border-color:var(--cond);color:var(--cond)}
+ .evid{margin-top:10px;border-top:1px solid var(--linha);padding-top:10px}
+ .evid summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--acento)}
+ .qa{margin:8px 0}
+ .qa>div{padding:8px 0;border-bottom:1px solid #f0f0ec}
+ .q{font-weight:700}
+ .comment{border:2px solid var(--tinta);padding:12px 14px;margin:14px 0 4px;font-size:14px}
+ .comment .who{font-weight:800;font-size:11.5px;letter-spacing:1.2px;margin-bottom:4px}
+ .fila-bloco{margin-top:18px}
+ .prov-sub{font-size:19px;margin:26px 0 4px;scroll-margin-top:130px}
+ .line{padding:8px 0;border-bottom:1px solid var(--linha)}
+ .seal{border:1px solid #c9c9c4;padding:14px 16px;font-size:13px;color:#444;margin-top:44px;line-height:1.6}
  @media (min-width:900px){
-  .wrap{max-width:1080px;padding:22px 28px 56px}
-  h1{font-size:28px} h2{font-size:19px;margin-top:26px}
-  .cols{columns:3}
-  body{font-size:15.5px}
+  .wrap{max-width:1120px;padding:26px 32px 64px}
+  h1{font-size:40px}
+  .indice{grid-template-columns:repeat(3,1fr)}
+  .grade{grid-template-columns:1fr 1fr}
  }
-
-/* navegacao unificada Againdex */
-.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:9px 2px;margin:0 0 6px;background:rgba(244,244,242,.92);backdrop-filter:blur(6px);border-bottom:2px solid #111;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:#111;text-decoration:none;white-space:nowrap}
-.agxnav .agxlinks{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700;white-space:nowrap;padding:2px 0}
-.agxnav .agxlinks::-webkit-scrollbar{display:none}
-.agxnav a{color:#333;text-decoration:none}
-.agxnav a:hover{color:#bb141d}
-.agxnav a[aria-current="page"]{color:#111;border-bottom:3px solid #bb141d;padding-bottom:1px}
-.agxnav a.agxemp{color:#bb141d}
-.agxfoot{margin-top:26px;padding-top:14px;border-top:2px solid #111;font-size:13px;line-height:2;text-align:center;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.agxfoot a{color:#333;font-weight:700;text-decoration:none;margin:0 7px;white-space:nowrap}
-.agxfoot a:hover{color:#bb141d}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+ @media (max-width:520px){
+  .indice{grid-template-columns:1fr 1fr}
+  .indice-pt{font-size:18px}
+  .selo{min-width:calc(33.3% - 7px);flex:1}
+ }
+ html{scroll-behavior:smooth}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+ /* navegação unificada Againdex (sólida, sem blur) */
+ .agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:10px 0;margin:6px 0 4px;background:#fff;border-bottom:2px solid var(--tinta)}
+ .agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:var(--tinta);white-space:nowrap}
+ .agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13.5px;font-weight:700;white-space:nowrap;padding:2px 0}
+ .agxnav .agxlinks::-webkit-scrollbar{display:none}
+ .agxnav a{color:#444}
+ .agxnav a:hover{color:var(--acento);text-decoration:none}
+ .agxnav a[aria-current="page"]{color:var(--tinta);border-bottom:3px solid var(--acento);padding-bottom:1px}
+ .agxnav a.agxemp{color:var(--acento)}
+ .agxfoot{margin-top:34px;padding-top:16px;border-top:2px solid var(--tinta);font-size:13px;line-height:2.1;text-align:center}
+ .agxfoot a{color:#444;font-weight:700;margin:0 8px;white-space:nowrap}
+ .agxfoot a:hover{color:var(--acento)}
 """
 
 
