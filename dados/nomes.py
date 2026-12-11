@@ -62,6 +62,18 @@ _TOKENS = {"nao_diz", "não_diz", "naodiz", "sim", "nao", "não",
            "null", "none", "undefined", "unknown", "n/a", "na",
            "-", "—", "–", "?", "…"}
 
+# título de página/portal gravado como nome (julgamento
+# 2026-12-11): nenhum lugar se chama "...検索サイト",
+# "...公式サイト" ou "...ホームページ" — é o título da página
+# que o leitor copiou. Idem lista de resultados e revista oficial.
+_TITULO_PAGINA = ("検索サイト", "ポータルサイト", "公式サイト",
+                  "ホームページ", "検索結果", "サイト一覧",
+                  "公式マガジン")
+
+# nome genérico da categoria, sem lugar nenhum dentro:
+# "道の駅" sozinho é a classe, não uma estação.
+_GENERICOS = {"道の駅"}
+
 
 def nome_lixo(nome):
     """Devolve o motivo se o nome é lixo (erro/domínio/token/
@@ -87,6 +99,11 @@ def nome_lixo(nome):
         return "dominio_no_nome"
     if _RE_DOMINIO_NO_MEIO.search(n):
         return "dominio_no_nome"
+    if n in _GENERICOS:
+        return "nome_generico"
+    for frase in _TITULO_PAGINA:
+        if frase in n:
+            return "titulo_de_pagina"
     return None
 
 
