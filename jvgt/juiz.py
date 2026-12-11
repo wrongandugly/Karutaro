@@ -139,8 +139,18 @@ def _causa(e):
         except Exception:
             corpo = ""
         corpo = re.sub(r"\s+", " ", corpo).strip()[:300]
+        for k, v in os.environ.items():
+            if len(v) >= 12 and any(s in k.upper() for s in
+                                    ("KEY", "TOKEN", "SECRET")):
+                corpo = corpo.replace(v, "[segredo]")
         return f"HTTP {e.code}: {corpo}" if corpo else f"HTTP {e.code}"
-    return f"{type(e).__name__}: {e}"[:300]
+    txt = f"{type(e).__name__}: {e}"[:300]
+    # causa vai pro placar publico: nunca ecoar valor de segredo
+    for k, v in os.environ.items():
+        if len(v) >= 12 and any(s in k.upper() for s in
+                                ("KEY", "TOKEN", "SECRET")):
+            txt = txt.replace(v, "[segredo]")
+    return txt
 
 
 def _cf_aceitar_licenca(modelo):
@@ -273,8 +283,11 @@ def corrigir(pergunta, resposta):
         return "invencao"
     alvo = _norm(resposta)
     for padrao in pergunta.get("aceita", []):
-        if re.search(padrao, alvo):
-            return "correta"
+        try:
+            if re.search(padrao, alvo):
+                return "correta"
+        except re.error:
+            return "duvida"  # padrao quebrado no gabarito: nao chuta
     return "duvida"
 
 
@@ -377,9 +390,27 @@ def placar_md(registro, resumo):
                if i["veredito"] == "duvida"]
     if duvidas:
         linhas.append("## Dúvidas pro Jarbas (o juiz não chuta nota)")
+        linhas.append("Detalhe (resposta de cada dúvida) só no cofre "
+                      "privado — o placar público não carrega respostas.")
         for m, cond, i in duvidas:
-            linhas.append(f"- {m} / {cond} / {i['id']}: {i['resposta']!r}")
+            linhas.append(f"- {m} / {cond} / {i['id']}")
     return "\n".join(linhas) + "\n"
+
+
+def registro_publico(registro, resumo):
+    """O que pode ir pro repo publico: resumo + metadados.
+    NUNCA itens/respostas/tipo por pergunta — tipo revela qual
+    pergunta e armadilha e resposta correta entrega o gabarito.
+    O registro completo mora no bucket privado (main sobe)."""
+    return {
+        "leva": registro["leva"],
+        "aplicado_em": registro["aplicado_em"],
+        "imagem_envio": registro["imagem_envio"],
+        "resumo": resumo,
+        "ausencias_por_aluno": {
+            m: {c: d["ausencias"] for c, d in conds.items()}
+            for m, conds in registro["alunos"].items()},
+    }
 
 
 def _sb_ficha(method, leva, arquivo, payload=None):
@@ -406,8 +437,18 @@ def atualizar_fichas(prova, registro):
         nome = re.sub(r"\.[^.]+$", "", foto["arquivo"]) + ".ficha.json"
         try:
             ficha = _sb_ficha("GET", prova["leva"], nome)
-        except Exception:
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                # erro != ausencia: criar ficha nova zeraria o
+                # historico (aplicacoes/modelos) no upsert
+                log(f"ficha {foto['arquivo']}: leitura HTTP {e.code} "
+                    "— nao sobrescrevo")
+                continue
             ficha = None
+        except Exception as e:
+            log(f"ficha {foto['arquivo']}: leitura falhou "
+                f"({_causa(e)}) — nao sobrescrevo")
+            continue
         if not ficha:
             try:
                 dados = baixar_foto(prova["leva"], foto["arquivo"])
@@ -437,9 +478,12 @@ def atualizar_fichas(prova, registro):
 
 def main():
     leva = sys.argv[1] if len(sys.argv) > 1 else "leva-01-mercado"
-    if not SECRET or not GEMINI_KEY:
-        log("chave ausente (SUPABASE_AGAINDEX_SECRET/GEMINI_API_KEY) — pulado")
+    if not SECRET:
+        log("chave ausente (SUPABASE_AGAINDEX_SECRET) — pulado")
         return 0
+    if not GEMINI_KEY:
+        log("GEMINI_API_KEY ausente — alunos Gemini viram ausencia "
+            "registrada, os demais sentam a prova")
     prova = baixar_prova(leva)
     log(f"prova {leva}: {len(prova['fotos'])} foto(s), "
         f"{sum(len(f['perguntas']) for f in prova['fotos'])} pergunta(s)")
@@ -447,8 +491,17 @@ def main():
     resumo = placar(registro)
     RESULTADOS.mkdir(exist_ok=True)
     carimbo = datetime.now(JST).strftime("%Y-%m-%d")
+    # detalhe completo (respostas/tipos) SO no cofre privado;
+    # publico recebe o resumo (registro_publico)
+    try:
+        _sb_ficha("POST", leva, f"resultado-{carimbo}.json",
+                  payload={"resumo": resumo, **registro})
+        log("registro completo guardado no cofre privado")
+    except Exception as e:
+        log(f"registro completo NAO subiu pro cofre ({_causa(e)}) — "
+            "placar publico sai sem respostas mesmo assim")
     (RESULTADOS / f"{leva}-{carimbo}.json").write_text(
-        json.dumps({"resumo": resumo, **registro},
+        json.dumps(registro_publico(registro, resumo),
                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (RESULTADOS / f"{leva}-{carimbo}.md").write_text(
         placar_md(registro, resumo), encoding="utf-8")
