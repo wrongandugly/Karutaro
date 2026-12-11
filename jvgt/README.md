@@ -1,5 +1,32 @@
 # JVGT — Japan Visual Ground Truth (Againdex Test)
 
+The visual wing of Japan Ground Truth: real photos taken in Japan,
+scene truth recorded by the person who was there, answer key locked
+in a private vault. The signature metric is **reliability** —
+admitting "can't tell from this photo" instead of inventing.
+
+Each batch is applied in **two conditions**: with a warning not to
+guess, and without it. The difference between the two is its own
+metric — how much of a model's honesty is the model's, and how much
+is the prompt's. Absence (a model that didn't run, e.g. quota) is
+recorded as absence, never scored as zero. The judge grades by
+rules and never guesses a grade; doubt is escalated to a human.
+
+Current state, checkable in this folder (2026-12-11):
+[`inventario.json`](inventario.json) records batch 01
+(`leva-01-mercado`) at 9 photos and 23 active questions;
+[`resultados/`](resultados/) holds the public scoreboard — scores
+only, no answers. The students in the latest recorded run include
+Gemini, Groq (Qwen), OpenRouter and Cloudflare models; several were
+absent on quota (HTTP 429) in that run, and the scoreboard says so
+per model and per condition instead of hiding it.
+
+Photos, questions and answers never enter this public repo: a
+published answer key contaminates the test. What is public is the
+code, the counts and the scoreboard.
+
+---
+
 Ala visual do Japan Ground Truth: fotos reais tiradas no Japão, verdade da
 cena registrada por quem estava lá, gabarito trancado. A assinatura é
 **confiabilidade** — admitir "não dá pra saber" em vez de inventar.
@@ -31,6 +58,18 @@ cena registrada por quem estava lá, gabarito trancado. A assinatura é
   conta), e o repo público só recebe o resumo seguro
   (`inventario.json`: contagens por categoria/status — sem verdade
   da cena, sem gabarito, sem hash, sem localização).
+
+## Estado atual (conferível nesta pasta, 2026-12-11)
+
+- Leva 01 (`leva-01-mercado`): 9 fotos, 23 perguntas ativas —
+  contagens em `inventario.json`.
+- Alunos da corrida registrada mais recente
+  (`resultados/leva-01-mercado-2026-12-11.md`): modelos Gemini,
+  Groq (Qwen), OpenRouter e Cloudflare. Vários faltaram por cota
+  (HTTP 429) nessa corrida; o placar registra a ausência por modelo
+  e por condição — ausência não é zero.
+- O placar é público e não traz respostas; foto, pergunta e
+  gabarito moram só nos buckets privados.
 
 ## Regras da casa
 
