@@ -1,0 +1,52 @@
+name: JVGT — juiz (aplica a prova visual)
+
+# O juiz aplica a prova (bucket privado jvgt-provas) nos alunos em duas
+# condições — com aviso e sem aviso — e corrige por regras; dúvida sobe
+# pro Jarbas, ausência não é zero. Placar público sem respostas em
+# jvgt/resultados/. Ver jvgt/juiz.py.
+# Agenda: domingo 21:00 JST. Pra rodar fora da agenda, mexer em
+# jvgt/rodar-juiz.json (push) ou disparar manualmente.
+
+on:
+  push:
+    paths:
+      - 'jvgt/juiz.py'
+      - 'jvgt/teste_juiz.py'
+      - 'jvgt/rodar-juiz.json'
+      - '.github/workflows/jvgt-juiz.yml'
+  schedule:
+    - cron: '0 12 * * 0'  # domingo 21:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jvgt
+  cancel-in-progress: false
+
+jobs:
+  juiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suíte do juiz (portão)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 jvgt/teste_juiz.py
+      - name: Juiz aplica a prova
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 jvgt/juiz.py
+      - name: Grava o placar
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "jvgt: placar do juiz" jvgt/resultados
