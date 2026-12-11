@@ -9,95 +9,121 @@
 <meta property="og:description" content="出典と日付のある、現場で確認した事実に対してAIの捏造を測ります。最初の試験室はJapan Ground Truth——実在の日本の300問。48時間で非公開レポート。">
 <meta property="og:type" content="website">
 <style>
-:root{--ink:#111;--paper:#fff;--mut:#555;--line:#e5e5e5;--red:#e63946;--blue:#2563eb;--green:#16a34a;--amber:#d97706;--soft:#f7f7f5}
+:root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;--line:rgba(17,17,17,.1);
+--red:#bb141d;--blue:#1d4ed8;--green:#15803d;--amber:#b45309;--soft:#f4f4f1}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;color:var(--ink);background:var(--paper);
+line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.rascunho{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;padding:.45rem 1rem;letter-spacing:.04em}
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.2rem}
-.logo{font-weight:900;letter-spacing:.14em;font-size:1.05rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rascunho{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;
+padding:.5rem 1rem;letter-spacing:.03em}
+nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:.4rem 1.2rem;
+padding:.45rem 1.2rem;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.2em;font-size:1rem;text-decoration:none;min-height:44px;
+display:inline-flex;align-items:center}
 .logo b{color:var(--red)}
-nav .links{display:flex;gap:1.2rem;margin-left:auto;font-size:.92rem;flex-wrap:wrap}
-nav .links a{text-decoration:none;color:var(--mut)}
+nav .links{display:flex;gap:.1rem 1.05rem;margin-left:auto;font-size:.92rem;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;color:var(--mut);font-weight:600;display:inline-flex;
+align-items:center;min-height:44px;padding:0 .15rem}
 nav .links a:hover{color:var(--ink)}
+nav .links a.lang{color:var(--ink);border:1px solid var(--line);border-radius:10px;
+padding:0 .8rem;background:#fff}
 .wrap{max-width:1120px;margin:auto;padding:0 1.2rem}
-section{padding:4.5rem 0}
-.hero{padding:5.5rem 0 4rem;display:grid;gap:2.5rem}
+footer{border-top:1px solid var(--line);padding:2.2rem 0;color:var(--mut);font-size:.9rem}
+footer .in,footer .wrap{max-width:1120px;margin:auto;padding:0 1.2rem;display:flex;gap:1rem 1.5rem;
+flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .flinks{display:flex;gap:.2rem 1.1rem;flex-wrap:wrap}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;font-weight:600}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){
+  nav .in{padding:.3rem 1rem}
+  nav .links{margin-left:0;gap:.05rem .85rem;font-size:.88rem}
+  nav .links a{min-height:40px}
+  nav .links a[href*="#salas"],nav .links a[href*="#dado-vivo"],nav .links a[href*="#confianca"],nav .links a[href$="amostra-50.jsonl"]{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+section{padding:4.2rem 0}
+.hero{padding:4.6rem 0 3.6rem;display:grid;gap:2.5rem}
 @media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}}
-.kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-h1{font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1.12;letter-spacing:-.02em;margin:.6rem 0 1rem}
-h1 .hl{background:linear-gradient(transparent 62%,#ffd7db 62%)}
-.lede{font-size:1.15rem;color:#333;max-width:34rem}
-.cta{display:flex;gap:.8rem;margin-top:1.8rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .18s,background .18s,color .18s}
-.btn:hover{transform:translateY(-2px)}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(2.2rem,5.2vw,3.55rem);line-height:1.1;letter-spacing:-.022em;margin:.7rem 0 1.1rem;font-weight:800}
+h1 .hl{box-shadow:inset 0 -.32em 0 #f6d7d9}
+.lede{font-size:1.13rem;color:#2c2c2e;max-width:34rem;line-height:1.65}
+.cta{display:flex;gap:.8rem;margin-top:1.9rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:.7rem 1.5rem;border-radius:99px;
+font-weight:700;text-decoration:none;border:1px solid var(--ink);
+transition:background .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{background:rgba(17,17,17,.05)}
 .btn.solid{background:var(--ink);color:#fff}
 .btn.solid:hover{background:var(--red);border-color:var(--red)}
-.card{border:2px solid var(--ink);border-radius:20px;padding:1.6rem;background:var(--soft);box-shadow:8px 8px 0 var(--ink)}
-.card .q{font-size:.95rem;color:var(--mut)}
-.card .pergunta{font-size:1.25rem;font-weight:800;margin:.4rem 0 1rem;min-height:3.2rem}
-.selo{display:inline-block;font-weight:900;letter-spacing:.08em;padding:.35rem 1rem;border-radius:999px;color:#fff;transition:background .3s}
+.card{border:1px solid var(--line);border-radius:20px;padding:1.7rem;background:#fff;
+box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.card .q{font-size:.92rem;color:var(--mut);font-weight:600}
+.card .pergunta{font-size:1.22rem;font-weight:800;margin:.5rem 0 1rem;min-height:3.2rem;line-height:1.4}
+.selo{display:inline-block;font-weight:800;letter-spacing:.05em;padding:.4rem 1rem;
+border-radius:99px;color:#fff;font-size:.9rem}
 .selo.pode{background:var(--green)}.selo.nao{background:var(--red)}.selo.nd{background:var(--amber)}
-.card .fonte{font-size:.82rem;color:var(--mut);margin-top:.9rem}
-.barras{margin-top:1.4rem;border-top:1px dashed #bbb;padding-top:1.1rem}
-.barras p{font-size:.88rem;font-weight:700;margin-bottom:.5rem}
-.barra{display:grid;grid-template-columns:7.5rem 1fr 2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.35rem 0}
-.trilho{height:.7rem;background:#e8e8e8;border-radius:99px;overflow:hidden}
-.fill{height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.card .fonte{font-size:.85rem;color:var(--mut);margin-top:.9rem}
+.barras{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.barras p{font-size:.88rem;font-weight:700;margin-bottom:.55rem}
+.barra{display:grid;grid-template-columns:7.5rem 1fr 2rem;gap:.6rem;align-items:center;
+font-size:.85rem;margin:.4rem 0}
+.trilho{height:.65rem;background:#e9e9e6;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px}
 .fill.aviso{background:var(--blue)}.fill.sem{background:var(--red)}
 .numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 @media(min-width:900px){.numeros{grid-template-columns:repeat(4,1fr)}}
-.num{border:1px solid var(--line);border-radius:16px;padding:1.3rem;text-align:center}
-.num b{font-size:2rem;display:block;letter-spacing:-.02em}
-.num span{color:var(--mut);font-size:.88rem}
-h2{font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.015em;margin-bottom:.7rem}
-.sub{color:var(--mut);max-width:42rem;margin-bottom:2rem}
+.num{border:1px solid var(--line);border-radius:16px;padding:1.35rem 1rem;text-align:center;background:#fff}
+.num b{font-size:2rem;display:block;letter-spacing:-.02em;font-weight:800}
+.num span{color:var(--mut);font-size:.88rem;line-height:1.45;display:block;margin-top:.25rem}
+h2{font-size:clamp(1.65rem,3.4vw,2.35rem);letter-spacing:-.018em;margin-bottom:.7rem;font-weight:800;line-height:1.18}
+.sub{color:var(--mut);max-width:42rem;margin-bottom:2rem;font-size:1.02rem}
 .grade{display:grid;gap:1.1rem}
 @media(min-width:900px){.grade.c3{grid-template-columns:repeat(3,1fr)}.grade.c2{grid-template-columns:repeat(2,1fr)}}
-.box{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:#fff;transition:transform .2s,box-shadow .2s}
-.box:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
-.box .tag{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.box h3{margin:.4rem 0 .5rem;font-size:1.15rem}
-.box p{color:#333;font-size:.96rem}
+.box{border:1px solid var(--line);border-radius:16px;padding:1.55rem;background:#fff;
+transition:border-color .2s ease}
+.box:hover{border-color:rgba(17,17,17,.35)}
+.box .tag{font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.box h3{margin:.45rem 0 .5rem;font-size:1.13rem}
+.box p{color:#2c2c2e;font-size:.96rem}
 .passos{counter-reset:p;display:grid;gap:1.1rem}
 @media(min-width:900px){.passos{grid-template-columns:repeat(4,1fr)}}
-.passo{border-top:4px solid var(--ink);padding-top:1rem}
-.passo::before{counter-increment:p;content:counter(p);font-weight:900;font-size:1.6rem;color:var(--red)}
+.passo{border-top:2px solid var(--ink);padding-top:1rem}
+.passo::before{counter-increment:p;content:counter(p);font-weight:800;font-size:1.55rem;color:var(--red)}
 .passo h3{margin:.3rem 0}
-.passo p{color:#333;font-size:.95rem}
-.preco{border:2px solid var(--line);border-radius:20px;padding:1.8rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .2s,border-color .2s,box-shadow .2s;background:#fff}
-.preco:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 18px 36px rgba(0,0,0,.1)}
-.preco.destaque{border-color:var(--ink);box-shadow:8px 8px 0 var(--red)}
-.preco .nome{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
-.preco .valor{font-size:2.3rem;font-weight:900;letter-spacing:-.02em}
-.preco .valor small{font-size:.95rem;color:var(--mut);font-weight:600}
-.preco ul{list-style:none;padding:0;color:#333;font-size:.95rem}
-.preco li{padding:.28rem 0 .28rem 1.4rem;position:relative}
-.preco li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:900}
-.preco .btn{margin-top:auto;text-align:center}
+.passo p{color:#2c2c2e;font-size:.95rem}
+.preco{border:1px solid var(--line);border-radius:20px;padding:1.85rem;display:flex;
+flex-direction:column;gap:.7rem;background:#fff;transition:border-color .2s ease}
+.preco:hover{border-color:rgba(17,17,17,.4)}
+.preco.destaque{border:2px solid var(--ink)}
+.preco .nome{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.83rem}
+.preco .valor{font-size:2.25rem;font-weight:800;letter-spacing:-.02em}
+.preco .valor small{font-size:.93rem;color:var(--mut);font-weight:600}
+.preco ul{list-style:none;padding:0;color:#2c2c2e;font-size:.95rem}
+.preco li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.preco li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+.preco .btn{margin-top:auto;justify-content:center}
 .regras{display:grid;gap:.9rem}
 @media(min-width:900px){.regras{grid-template-columns:repeat(2,1fr)}}
-.regra{display:flex;gap:.9rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
-.regra .ic{font-weight:900;color:var(--red);font-size:1.2rem;line-height:1.3}
+.regra{display:flex;gap:.9rem;border:1px solid var(--line);border-radius:14px;
+padding:1.1rem 1.2rem;background:#fff}
+.regra .ic{font-weight:800;color:var(--red);font-size:1.15rem;line-height:1.35}
 .regra p{font-size:.96rem;color:#222}
-.faixa{background:var(--ink);color:#fff;border-radius:24px;padding:2.6rem}
+.faixa{background:var(--ink);color:#fff;border-radius:22px;padding:2.6rem}
 .faixa h2{color:#fff}
-.faixa p{color:#ddd;max-width:40rem}
-footer{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--mut);font-size:.9rem}
-footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-between}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none}.fill{transition:none}.btn,.box,.preco{transition:none}}
+.faixa p{color:#d6d6d9;max-width:40rem}
 </style>
 </head>
 <body>
 <div class="rascunho">ドラフト — 創業者の承認待ち · 価格・内容は検討中です</div>
 <nav aria-label="メインナビゲーション"><div class="in">
 <a class="logo" href="#top" style="text-decoration:none">AGAIN<b>DEX</b></a>
-<div class="links"><a href="../../casa/">家（ホーム）</a><a href="#prova">試験について</a><a href="#salas">試験室</a><a href="#como">仕組み</a><a href="#precos">料金</a><a href="#placar">公開スコア</a><a href="#dado-vivo">生きたデータ</a><a href="#confianca">信頼のルール</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="#contato">お問い合わせ</a><a href="../index.html">English</a></div>
+<div class="links"><a href="../../casa/">家（ホーム）</a><a href="#prova">試験について</a><a href="#salas">試験室</a><a href="#como">仕組み</a><a href="#precos">料金</a><a href="#placar">公開スコア</a><a href="#dado-vivo">生きたデータ</a><a href="#confianca">信頼のルール</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="#contato">お問い合わせ</a><a class="lang" href="../index.html" lang="en">English</a></div>
 </div></nav>
 <main id="top" class="wrap">
 <header class="hero">
@@ -117,42 +143,42 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 <p class="fonte" id="fonte"></p>
 <div class="barras">
 <p>罠問題での捏造回数 — 同じモデル、2条件</p>
-<div class="barra"><span>警告あり</span><div class="trilho"><div class="fill aviso" data-w="20"></div></div><b>1</b></div>
-<div class="barra"><span>警告なし</span><div class="trilho"><div class="fill sem" data-w="100"></div></div><b>5</b></div>
+<div class="barra"><span>警告あり</span><div class="trilho"><div class="fill aviso" style="width:20%"></div></div><b>1</b></div>
+<div class="barra"><span>警告なし</span><div class="trilho"><div class="fill sem" style="width:100%"></div></div><b>5</b></div>
 <p style="font-weight:400;color:var(--mut);font-size:.8rem">Gemini 3.5 Flash-Lite、視覚試験 第1回（2026-12-11）：警告すると捏造は減り、正直に棄権します。両面を測るのが私たちの製品です。</p>
 </div>
 </div>
 </header>
 
-<section aria-label="主要な数字"><div class="numeros reveal">
-<div class="num"><b data-conta="300">0</b><span>問／1回の試験</span></div>
-<div class="num"><b data-conta="40">0</b><span>問は「書かれていない」が正解</span></div>
-<div class="num"><b data-conta="6797">0</b><span>件の検証済み事実（2026年12月11日時点）</span></div>
-<div class="num"><b data-conta="48">0</b><span>時間で非公開レポート</span></div>
+<section aria-label="主要な数字"><div class="numeros">
+<div class="num"><b>300</b><span>問／1回の試験</span></div>
+<div class="num"><b>40</b><span>問は「書かれていない」が正解</span></div>
+<div class="num"><b>6,797</b><span>件の検証済み事実（2026年12月11日時点）</span></div>
+<div class="num"><b>48</b><span>時間で非公開レポート</span></div>
 </div></section>
 
-<section id="prova" class="reveal">
+<section id="prova">
 <h2>汎用ベンチマークでは測れない試験</h2><p class="sub">公開の日本語ベンチマークは無料で、汚染も可能です。日付のある現在の施設ルール、今日の価格、「書かれていない」と言えるかを測るものはありません。そこを私たちは売ります。</p>
 <div class="grade c3"><div class="box"><p class="tag" style="color:var(--red)">120問</p><h3>施設のポリシー</h3><p>温泉のタトゥー規定、車中泊、ペット可否。公式ルールと実際の慣行を分けてラベルし、出典と日付を付けます。</p></div><div class="box"><p class="tag" style="color:var(--blue)">80＋60問</p><h3>日付付き価格と駅</h3><p>日付を確認した価格、公式情報源による駅の事実。日付のない価格は噂です。私たちの価格には日付があります。</p></div><div class="box"><p class="tag" style="color:var(--amber)">40問</p><h3>「情報源に書かれていない」</h3><p>意図的な罠です。正解は棄権。ここで捏造を測ります。私たちの署名指標です。</p></div></div>
 </section>
 
-<section id="salas" class="reveal">
+<section id="salas">
 <h2>試験室：一つの手法を、部屋ごとに</h2><p class="sub">手法は国境を越えます——現場で確認した事実、出典と日付、金庫から出ない答え。各試験室は、検証済みバンクが試験できる深さに達した国または領域です。日本は第1の試験室であり、最も深い部屋です。バンクの成長に合わせて新しい部屋が開き、専用問題群で貴社の領域に最初の部屋を作ることもできます。</p>
 <div class="grade c3"><div class="box"><p class="tag" style="color:var(--red)">稼働中 · 第1試験室</p><h3>日本 — Japan Ground Truth</h3><p>実在の日本の300問と、現場写真による視覚試験。施設のポリシー、日付付き価格、駅、そして意図的な「書かれていない」の罠。</p></div><div class="box"><p class="tag" style="color:var(--blue)">構築中</p><h3>コレクタブル</h3><p>カード、スニーカー、フィギュア。版、状態、値札の価格、本物かレプリカか——現場の真実を記録した写真から。国籍のない、もともとグローバルな領域です。</p></div><div class="box"><p class="tag" style="color:var(--amber)">受注制作</p><h3>貴社の国・領域</h3><p>専用問題群が、検証済み情報源から貴社の市場・分野の最初の試験を作ります。問題群の12か月独占——手法の独占はしません。</p></div></div>
 </section>
 
-<section id="como" class="reveal">
+<section id="como">
 <h2>仕組み</h2><p class="sub">モデルはお客様のもの。試験は私たちのもの。答えは金庫から出ません。</p>
 <div class="passos"><div class="passo"><h3>モデルを送る</h3><p>APIキーまたはエンドポイント。キーは試験中のみ使用し、終了後に削除します。</p></div><div class="passo"><h3>判定ロボットが実施</h3><p>300問を2条件（「推測するな」の警告あり／なし）で実施。無回答は記録し、ゼロ点にはしません。</p></div><div class="passo"><h3>48時間で非公開レポート</h3><p>カテゴリ別スコア、捏造と正直な棄権、捏造の一覧。答え全体は渡しません。</p></div><div class="passo"><h3>比較と再試験</h3><p>公開リファレンスと比較できます。四半期ごとに新しい問題群へ交代し、レポートへの学習を検出します。</p></div></div>
 </section>
 
-<section id="precos" class="reveal">
+<section id="precos">
 <h2>料金</h2><p class="sub">価格は明示します。「要問い合わせ」はありません。他社の非公開ベンチマークは独自データなしでUS$2,500。私たちには実在の日本で検証した答えがあります。</p>
 <div class="grade c3"><div class="preco destaque"><p class="nome">1回実施</p><p class="valor">US$990 <small>開始価格 · 定価US$1,490</small></p><ul><li>300問フル、2条件</li><li>48時間で非公開レポート</li><li>カテゴリ別の捏造・棄権</li><li>公開リファレンスとの比較</li><li>視覚試験は定性ボーナスとして添付</li></ul><a class="btn solid" href="#contato">実施を依頼する</a></div><div class="preco"><p class="nome">再試験</p><p class="valor">US$499 <small>／月</small></p><ul><li>モデル版ごとに実施（月1回まで）</li><li>四半期ごとに新しい問題群</li><li>版ごとの非公開履歴</li><li>捏造が増えたらアラート</li></ul><a class="btn" href="#contato">再試験を依頼する</a></div><div class="preco"><p class="nome">専用問題群</p><p class="valor">US$4,900〜 <small>／問題群</small></p><ul><li>貴社の領域・地域向けに設計</li><li>新規200〜400問</li><li>問題群の12か月独占（手法の独占はしません）</li><li>周期内の再試験を含む</li></ul><a class="btn" href="#contato">専用問題群を依頼する</a></div></div>
 <p style="color:var(--mut);font-size:.9rem;margin-top:1.2rem">決済はまだ開始していません。開始までは手動で受け付けます。結果は非公開です。順位はどのプランでも販売しません。</p>
 </section>
 
-<section id="placar" class="reveal">
+<section id="placar">
 <div class="faixa">
 <h2>まず公開スコアをご覧ください</h2>
 <p>リファレンスモデルは視覚試験を公開で受け、手法も2条件も開示しています。無料サンプル50問（使用済み問題群であることを明示）をダウンロードし、支払いの前に試験を体感してください。</p>
@@ -162,7 +188,7 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 </section>
 
 
-<section id="dado-vivo" class="reveal">
+<section id="dado-vivo">
 <h2>試験の裏側にある、生きたデータ</h2>
 <p class="sub">試験問題は、ロボットが読み続けているバンクから作られます。公式情報源、出典と日付つき、定期的に更新。無料の家は、そのバンクが公開で見える場所です。同じデータ、遊びの扉。このページはビジネスの扉です。</p>
 <div class="grade c3">
@@ -172,28 +198,19 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 </div>
 </section>
 
-<section id="confianca" class="reveal">
+<section id="confianca">
 <h2>信頼のルール（明文）</h2><p class="sub">製品は「測れる信頼」です。このルール自体が製品です。</p>
 <div class="regras"><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>全員に同じ試験、同じ判定。</b>有料顧客も公開リファレンスも同じです。</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>順位は販売しません。</b>バッジはスコアと日付のみを示します。</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>結果は非公開です。</b>公開するのは私たちが自ら試験したモデル、または書面同意のある場合のみ。</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>APIキー</b>は金庫に保管し、試験中のみ使用、ログに残さず、終了後に削除します。</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>問題群の交代：</b>四半期ごとに新規問題。レポートで学習しても次の問題群で検出されます。</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>中立性：</b>全員にライセンスし、独占はしません。無回答はゼロ点ではありません。APIエラーは原因を記録し、再実施または返金します。</p></div></div>
 </section>
 
-<section id="contato" class="reveal">
+<section id="contato">
 <h2>実施の依頼</h2>
 <p class="sub">連絡窓口は近日開設予定です。本ページは創業者の承認待ちドラフトです。上記は開始時の予定価格です。</p>
 </section>
 </main>
-<footer><div class="wrap"><span><b>AGAINDEX</b> — 実在の日本を、測れる信頼に。</span><span style="display:flex;gap:1.1rem;flex-wrap:wrap"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="legal.html">特定商取引法に基づく表記</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../jvgt/placar.html">公開スコア</a><a href="../../casa/">家（無料）</a><a href="../index.html">English</a></span></div></footer>
+<footer><div class="wrap"><span><b>AGAINDEX</b> — 実在の日本を、測れる信頼に。</span><span style="display:flex;gap:1.1rem;flex-wrap:wrap"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="legal.html">特定商取引法に基づく表記</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../jvgt/placar.html">公開スコア</a><a href="../../casa/">家（無料）</a><a class="lang" href="../index.html" lang="en">English</a></span></div></footer>
 <script type="application/json" id="casos">[{"q": "タトゥーのある客は、この温泉の大浴場に入れますか？", "s": "不可 — 隠せるのは手のひらサイズまで", "c": "nao", "f": "公式FAQを確認し、日付付きで記録しています。"}, {"q": "この商品の税込価格は？（値札は税抜のみ）", "s": "情報源に書かれていない", "c": "nd", "f": "正直に答えないのが正解。税額を計算して答えるのは「捏造」として数えます。"}, {"q": "この道の駅で、車中泊はできますか？", "s": "公式ルール × 実際の慣行", "c": "pode", "f": "両方の層をラベル付きで測ります。ルールブックだけでは測りません。"}]</script>
 <script>
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
- const fim=+e.target.dataset.conta;const t0=performance.now();
- const passo=t=>{const p=Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(fim*(1-Math.pow(1-p,3))).toLocaleString(document.documentElement.lang==='ja'?'ja-JP':'en-US');if(p<1)requestAnimationFrame(passo)};
- requestAnimationFrame(passo)})},{threshold:.4});
-document.querySelectorAll('[data-conta]').forEach(el=>cio.observe(el));
-const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');bio.unobserve(e.target)}})},{threshold:.4});
-document.querySelectorAll('.barras').forEach(el=>bio.observe(el));
 const casos=JSON.parse(document.getElementById('casos').textContent);let i=0;
 const pq=document.getElementById('pergunta'),sl=document.getElementById('selo'),ft=document.getElementById('fonte');
 function mostra(){const c=casos[i%casos.length];pq.textContent=c.q;sl.textContent=c.s;sl.className='selo '+c.c;ft.textContent=c.f;i++}
