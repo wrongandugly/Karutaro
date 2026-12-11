@@ -53,8 +53,8 @@ it on schedules; file names are mostly Portuguese. The map:
 Note (2026-12-11): the JVGT judge is **paused** — batch 01 was burned after its answers leaked into the public scoreboard; it resumes when batch 02 is in the vault (`jvgt/PAUSA-LEVA-01.md`).
 
 Numbers you can check in this repo today (2026-12-11):
-[`dados/metricas.json`](dados/metricas.json) records 6,250 dataset
-facts, of which 3,492 are deliberate "the source doesn't say" records;
+[`dados/metricas.json`](dados/metricas.json) records 6,261 dataset
+facts, of which 3,502 are deliberate "the source doesn't say" records;
 [`jvgt/inventario.json`](jvgt/inventario.json) records the visual set's
 first batch at 9 photos and 23 questions. These files are regenerated
 by the fleet, so treat the files — not this paragraph — as current.
