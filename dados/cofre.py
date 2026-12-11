@@ -15,6 +15,13 @@ Uso:
   python3 -m dados.cofre --baixar <path>  # baixa um (ex.: benchmark
                                           # pra corrida de avaliação)
 
+Organização do cofre (2026-12-11, ordem do Fabricio): dentro do
+bucket os arquivos moram por categoria — provas-texto/, banco/,
+retratos-banco/, treino/, documentos/, gabaritos/ — com índice em
+INDICE.md na raiz do bucket. O caminho LOCAL no repo não muda:
+MAPA_COFRE traduz local -> cofre na subida e na descida, então
+workflow nenhum precisou mudar.
+
 A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa. Sem ela,
 --subir FALHA (exit 1): melhor a corrida quebrar do que o gabarito
 voltar pro público em silêncio.
@@ -46,6 +53,32 @@ SENSIVEIS = [
     "treino/genealogia-treino.json",
     "gabarito.json",
 ]
+
+# Caminho local (repo) -> caminho no cofre (bucket), por categoria.
+# Retrato é glob: só a pasta muda, o nome datado fica.
+MAPA_COFRE = {
+    "dados/benchmark-v1.jsonl": "provas-texto/benchmark-v1-queimada.jsonl",
+    "dados/benchmark-v2.jsonl": "provas-texto/benchmark-v2.jsonl",
+    "dados/dataset-v1.jsonl": "banco/dataset-v1.jsonl",
+    "dados/genealogia.json": "banco/genealogia.json",
+    "dados/grafo.json": "banco/grafo.json",
+    "treino/pares-v1.jsonl": "treino/pares-v1.jsonl",
+    "treino/contraste-temporal-v1.jsonl":
+        "treino/contraste-temporal-v1.jsonl",
+    "treino/genealogia-treino.json": "treino/genealogia-treino.json",
+    "gabarito.json": "gabaritos/gabarito-estacoes-selftest.json",
+}
+PREFIXO_RETRATOS_LOCAL = "dados/memoria/retratos/"
+PREFIXO_RETRATOS_COFRE = "retratos-banco/"
+
+
+def caminho_cofre(rel):
+    """Traduz caminho local sensível pro caminho organizado no cofre."""
+    if rel in MAPA_COFRE:
+        return MAPA_COFRE[rel]
+    if rel.startswith(PREFIXO_RETRATOS_LOCAL):
+        return PREFIXO_RETRATOS_COFRE + rel[len(PREFIXO_RETRATOS_LOCAL):]
+    return rel
 
 
 def log(msg):
@@ -84,12 +117,15 @@ def subir(raiz=RAIZ):
     for rel in arquivos:
         dados = (raiz / rel).read_bytes()
         try:
-            status, _ = _req("POST", f"/storage/v1/object/{BUCKET}/{rel}",
-                             data=dados)
+            status, _ = _req(
+                "POST",
+                f"/storage/v1/object/{BUCKET}/{caminho_cofre(rel)}",
+                data=dados)
         except urllib.error.HTTPError as e:
             log(f"FALHOU {rel}: HTTP {e.code}")
             return 1
-        log(f"subiu {rel} ({len(dados)} bytes, HTTP {status})")
+        log(f"subiu {rel} -> {caminho_cofre(rel)} "
+            f"({len(dados)} bytes, HTTP {status})")
     log(f"{len(arquivos)} arquivos no cofre privado {BUCKET}")
     return 0
 
@@ -111,7 +147,8 @@ def baixar(rel, raiz=RAIZ):
         log("SUPABASE_AGAINDEX_SECRET ausente — não baixo")
         return 1
     try:
-        status, dados = _req("GET", f"/storage/v1/object/{BUCKET}/{rel}")
+        status, dados = _req(
+            "GET", f"/storage/v1/object/{BUCKET}/{caminho_cofre(rel)}")
     except urllib.error.HTTPError as e:
         log(f"FALHOU baixar {rel}: HTTP {e.code}")
         return 1
