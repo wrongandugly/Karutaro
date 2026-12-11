@@ -46,3 +46,11 @@
 - **L-3d1b37** (2026-12-06T21:03:47+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
   - Lição: Exija que a fonte forneça a informação exata solicitada; caso contrário, registre "nao_diz".
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18919>
+
+- **L-096ae1** (2026-12-01T23:07:03+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
+  - Lição: Mecanismo de erro: Confusão entre 'aviso de indisponibilidade' e 'prova de existência'. Se o texto descreve um fechamento ou manutenção de uma instalação, ele serve como prova de que a instalação existe no local. Use o contexto de manutenção para confirmar a existência, mesmo que o serviço esteja temporariamente suspenso.
+  - Prova: 11/9～20足湯しじみ～湯 臨時休業のお知らせ <https://ogawarako.co.jp/>
+
+- **L-1c3baa** (2026-12-11T15:02:48+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Para critérios de serviços como 'onsen', a menção a uma 'facilidade' ou 'instalação' ('施設') não é prova suficiente de disponibilidade. Exija confirmação de operação, horários ou explicitação de que o serviço está ativo. Se a página apenas lista a existência física da estrutura sem confirmar o serviço, mantenha 'não diz'.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19822>

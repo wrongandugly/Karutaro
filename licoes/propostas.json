@@ -390,7 +390,7 @@
    "quote": "11/9～20足湯しじみ～湯 臨時休業のお知らせ",
    "url": "https://ogawarako.co.jp/"
   },
-  "status": "provisoria",
+  "status": "segurada",
   "passes": 0,
   "historico": [
    {
@@ -408,6 +408,14 @@
     "base": 4,
     "alvo_ok": null,
     "passe": false
+   },
+   {
+    "at": "2026-12-11T15:02:48+09:00",
+    "passed": 5,
+    "total": 5,
+    "base": 5,
+    "alvo_ok": null,
+    "passe": false
    }
   ],
   "dedo": "096ae134835c",
@@ -416,7 +424,8 @@
    "caso": "QUERO 196",
    "criterio": "onsen",
    "url": "https://ogawarako.co.jp/"
-  }
+  },
+  "motivo": "nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)"
  },
  {
   "id": "L-24bd1f",
@@ -21084,5 +21093,52 @@
    "criterio": "dog",
    "url": "https://agakanren.com/tourism/2214/"
   }
+ },
+ {
+  "id": "L-464b2d",
+  "created_run": "48725202238",
+  "created_at": "2026-12-11T15:02:48+09:00",
+  "situation": "Leitura de página oficial de onsen onde o critério é 'dog' (cães permitidos).",
+  "did": "Confundiu a menção genérica de uma área para cães ('ドッグエリア') com a permissão explícita de entrada de cães no estabelecimento principal ou no onsen, ignorando o contexto específico da atividade perguntada.",
+  "result": "Respondeu 'sim' quando a resposta correta era 'não diz' (ou 'não'), pois a existência de uma área para cães não prova automaticamente a permissão de uso do onsen com o animal.",
+  "lesson": "Ao verificar critérios de permissão de animais, exija menção explícita de 'permissão' ou 'aceite' no contexto específico do serviço (ex.: 'cães permitidos no onsen'). Menções a áreas de espera, piquetes ou 'dog areas' fora do contexto do uso do serviço não constituem prova de permissão de entrada.",
+  "evidence": {
+   "quote": "ドッグエリア",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "464b2d12761b",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 109",
+   "criterio": "dog",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php"
+  }
+ },
+ {
+  "id": "L-1c3baa",
+  "created_run": "48725202238",
+  "created_at": "2026-12-11T15:02:48+09:00",
+  "situation": "Leitura de página de estação de estrada (Michi-no-Eki) onde o critério é 'onsen' (banho quente).",
+  "did": "Interpretou a presença de uma 'facilidade de onsen' ('温泉施設') como prova suficiente de que o onsen está operacional e disponível para o público, sem verificar se é apenas uma estrutura física, uma referência histórica ou se há restrição de acesso.",
+  "result": "Mudou o veredito de 'não diz' para 'sim' baseando-se apenas no nome da instalação, o que pode ser enganoso se a instalação estiver fechada, for apenas uma fonte natural sem estrutura de banho, ou se a página não confirmar a operação atual.",
+  "lesson": "Para critérios de serviços como 'onsen', a menção a uma 'facilidade' ou 'instalação' ('施設') não é prova suficiente de disponibilidade. Exija confirmação de operação, horários ou explicitação de que o serviço está ativo. Se a página apenas lista a existência física da estrutura sem confirmar o serviço, mantenha 'não diz'.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/19822"
+  },
+  "status": "segurada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1c3baa0e6d49",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "釜石仙人峠",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/19822"
+  },
+  "motivo": "possivel negacao de licao/regra ativa — Jarbas decide"
  }
 ]
