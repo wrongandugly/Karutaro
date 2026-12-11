@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-11T10:28:40+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-11T10:30:24+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -47,15 +47,9 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Genealogia dos dados
 
-- **Fatos com cadeia de procedência completa (%):** 95.4 _(fonte: dados/genealogia.json, data: 2026-12-07)_
-  - conta: fatos_com_cadeia = 6144; total_fatos = 6438; fatos_sem_ligacao = 294
-  - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
-- **URLs-fonte indexadas na genealogia:** 1487 _(fonte: dados/genealogia.json, data: 2026-12-07)_
-  - conta: fichas_indexadas = 1583; fichas_lidas_sem_fato_no_dataset = 20; perguntas_benchmark_ligadas = 300; perguntas_amostra_ligadas = 50
-  - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
-- **Fatos sem ligação na genealogia:** 294 _(fonte: dados/genealogia.json, data: 2026-12-07)_
-  - conta: por_motivo = url_sem_ficha: 294
-  - nota: Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute.
+- **Fatos com cadeia de procedência completa (%):** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
+- **URLs-fonte indexadas na genealogia:** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
+- **Fatos sem ligação na genealogia:** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
 
 ## Memória histórica
 
@@ -70,15 +64,9 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Knowledge Graph
 
-- **Nós no AGAINDEX Knowledge Graph:** 11454 _(fonte: dados/grafo.json, data: 2026-12-07)_
-  - conta: por_tipo = dataset: 3; evento: 61; fato: 6438; ficha: 1583; fonte: 1487; lugar: 1583; pergunta: 299
-  - nota: Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.
-- **Arestas no AGAINDEX Knowledge Graph:** 26047 _(fonte: dados/grafo.json, data: 2026-12-07)_
-  - conta: por_tipo = avaliado_por: 300; extraido_de: 6017; incluido_em: 6788; mudou_em: 244; sobre: 6349; usado_em: 6349
-  - nota: Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.
-- **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-07)_
-  - conta: fatos_no_grafo = 6438; fatos_dataset_linhas = 6438; nao_resolvidos = 547
-  - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
+- **Nós no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
+- **Arestas no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
+- **Fatos do dataset presentes no grafo (%):** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
 
 ## AGAINDEX Control Tower
 
