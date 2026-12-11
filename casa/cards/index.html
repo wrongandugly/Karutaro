@@ -141,6 +141,18 @@ dialog#editor{max-width:980px}
 .edbtns button{border:1px solid #48484a;background:#1c1c1e;color:#fff;border-radius:999px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
 .detectmsg{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#1c1c1e;color:#e5e5ea}
 .detectmsg.ok{border:1px solid #30d158}.detectmsg.warn{border:1px solid #ffd60a}
+.ident{border:1.5px solid #111;border-radius:14px;padding:13px;margin-bottom:15px;background:#fff}
+.ident b.tit{font-size:14.5px}
+.ident p{font-size:12.5px;color:#6e6e73;line-height:1.5;margin:5px 0 10px}
+.ident .btn{width:auto;padding:11px 16px;font-size:14px}
+.ident .st{font-size:13px;margin-top:9px;line-height:1.5}
+.ident ul{list-style:none;margin:10px 0 4px}
+.ident li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #f0f0f2;font-size:14px;flex-wrap:wrap}
+.ident li small{color:#6e6e73;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;min-width:74px}
+.conf{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px}
+.conf.certa{background:#e6f7ec;color:#067647}.conf.prov{background:#fff4e5;color:#b45309}.conf.nao{background:#f5f5f7;color:#6e6e73}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
 .edright{padding:24px}
 .edright h3{font-size:20px;margin-bottom:4px}
 .edright .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:16px}
@@ -207,10 +219,21 @@ dialog#editor{max-width:980px}
 <div class="edright">
 <h3>2 · Dados da carta</h3>
 <div class="sub">Preço pago e estimado são seus números — a página soma, não inventa mercado.</div>
+<div class="ident" id="identBox">
+<b class="tit">Identificar a carta</b>
+<p>Leitura automática no aparelho: nome, HP, número e raridade da carta cortada. Na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache) — <b>a foto não sai do aparelho</b>. O resultado é sugestão com confiança por campo; você confere e corrige antes de salvar. Carta holográfica com brilho pode ler só parte — aí o campo diz NÃO DIZ em vez de chutar.</p>
+<button class="btn sell" id="btnIdent" type="button" style="margin:0">🔎 Identificar no aparelho</button>
+<div class="st" id="identSt" hidden></div>
+<div id="identRes" hidden></div>
+</div>
 <div class="fld"><label for="fNome">Nome da carta *</label><input id="fNome" placeholder="Ex.: Charizard ex SAR" autocomplete="off"></div>
 <div class="frow">
 <div class="fld"><label for="fJogo">Jogo</label><select id="fJogo"><option>Pokémon</option><option>One Piece</option><option>Yu-Gi-Oh!</option><option>Magic</option><option>Esportes</option><option>Outro</option></select></div>
 <div class="fld"><label for="fRar">Raridade</label><input id="fRar" placeholder="Ex.: SAR, SEC-P, PSA 10" autocomplete="off"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fCod">Número / código</label><input id="fCod" placeholder="Ex.: 081/078, OP01-120" autocomplete="off"></div>
+<div class="fld"><label for="fHp">HP (se tiver)</label><input id="fHp" placeholder="Ex.: 170" inputmode="numeric" autocomplete="off"></div>
 </div>
 <div class="frow">
 <div class="fld"><label for="fCond">Condição</label><select id="fCond"><option>A (美品)</option><option>B (dano leve)</option><option>C (dano visível)</option><option>D (dano pesado)</option><option>PSA 10</option><option>PSA 9</option><option>Graduada (outra)</option><option>Não sei</option></select></div>
@@ -347,13 +370,13 @@ function renderMinhas(){
   <div class="stat"><small>Total pago</small><b>${yen(pago)}</b><span>pelos seus números</span></div>
   <div class="stat"><small>Estimado − pago</small><b class="${dif>0?"down":dif<0?"up":""}">${dif>0?"+":""}${yen(dif)}</b><span>estimativa sua, não mercado</span></div>`;
  const q=$("myq").value.toLowerCase(),ord=$("mysort").value;
- let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+c.cond).toLowerCase().includes(q));
+ let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+(c.cod||"")+" "+c.cond).toLowerCase().includes(q));
  const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
  L.sort(s[ord]);
  $("mygrid").innerHTML=L.length?L.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
   <article class="mycard"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
-  <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}</div>
+  <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
   <div class="preco">${yen(valorCarta(c))} <small>estimado</small></div>
   <div class="fonte">${c.pago?`pago ${yen(c.pago*(c.qtd||1))} · `:""}foto sua, cortada no aparelho</div>
   <div class="acts"><button onclick="editarMinha('${c.id}')">Editar</button>
@@ -527,7 +550,8 @@ async function carregarFoto(file){
 }
 function limparEditor(){
  ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
- ["fNome","fRar","fPago","fEst"].forEach(i=>$(i).value="");
+ ["fNome","fRar","fCod","fHp","fPago","fEst"].forEach(i=>$(i).value="");
+ $("identSt").hidden=true;$("identRes").hidden=true;$("identRes").innerHTML="";sugestaoIdent=null;
  $("fJogo").value="Pokémon";$("fCond").value="A (美品)";$("fQtd").value=1;$("fFundo").value="claro";
  $("edErr").textContent="";$("drop").hidden=false;$("stage").hidden=true;$("edBtns").hidden=true;
  $("detectMsg").hidden=true;$("prevImg").removeAttribute("src");$("file").value="";
@@ -535,7 +559,7 @@ function limparEditor(){
 window.abrirEditor=()=>{limparEditor();$("editor").showModal()};
 window.editarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
  limparEditor();ed.id=id;ed.editandoSemFotoNova=true;ed.blobAtual=c.img;
- $("fNome").value=c.nome;$("fJogo").value=c.jogo;$("fRar").value=c.rar||"";
+ $("fNome").value=c.nome;$("fJogo").value=c.jogo;$("fRar").value=c.rar||"";$("fCod").value=c.cod||"";$("fHp").value=c.hp||"";
  $("fCond").value=c.cond;$("fQtd").value=c.qtd||1;$("fPago").value=c.pago||"";$("fEst").value=c.estimado||"";
  const url=URL.createObjectURL(c.img);
  const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");
@@ -572,7 +596,7 @@ $("btnSalvar").onclick=async()=>{
  if(!ed.blobAtual){$("edErr").textContent="Suba a foto da carta primeiro — o corte é a alma da coleção.";return}
  const antiga=ed.id?minhas.find(c=>c.id===ed.id):null;
  const rec={id:ed.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
-  nome,jogo:$("fJogo").value,rar:$("fRar").value.trim(),cond:$("fCond").value,
+  nome,jogo:$("fJogo").value,rar:$("fRar").value.trim(),cod:$("fCod").value.trim(),hp:$("fHp").value.trim(),cond:$("fCond").value,
   qtd:Math.max(1,Math.min(999,+$("fQtd").value||1)),
   pago:Math.max(0,+$("fPago").value||0),estimado:Math.max(0,+$("fEst").value||0),
   img:ed.blobAtual,criado:antiga?antiga.criado:Date.now(),atualizado:Date.now()};
@@ -580,6 +604,151 @@ $("btnSalvar").onclick=async()=>{
  $("editor").close();await carregarMinhas();
  document.getElementById("minha").scrollIntoView({behavior:"smooth"})};
 ["myq","mysort"].forEach(i=>$(i).addEventListener("input",renderMinhas));
+
+/* ----- identificação da carta: OCR no aparelho (Tesseract.js, jpn+eng) -----
+   O motor baixa uma vez do CDN e fica em cache; a foto nunca sai do aparelho.
+   Resultado é sugestão com confiança por campo — nada salva sem ele conferir. */
+let sugestaoIdent=null,ocrWorkerCache={};
+const OCR_CDN={script:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+ worker:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
+ core:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5",
+ jpnLang:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0_best_int",
+ engLang:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int"};
+function ocrCfg(){return Object.assign({},OCR_CDN,window.__OCR_TEST||{})}
+function carregarScript(src){return new Promise((res,rej)=>{const t=document.createElement("script");
+ t.src=src;t.onload=res;t.onerror=()=>rej(new Error("sem rede pro motor de leitura"));document.head.appendChild(t)})}
+async function ocrWorker(lang){
+ if(ocrWorkerCache[lang])return ocrWorkerCache[lang];
+ const cfg=ocrCfg();
+ if(!window.Tesseract)await carregarScript(cfg.script);
+ const w=await Tesseract.createWorker([lang],1,{workerPath:cfg.worker,corePath:cfg.core,
+  langPath:lang==="jpn"?cfg.jpnLang:cfg.engLang,gzip:true});
+ ocrWorkerCache[lang]=w;return w}
+function recorteOCR(card,reg,inv){
+ const [x0,y0,x1,y1]=reg,W=card.width,H=card.height;
+ const sw=Math.max(8,Math.round(W*(x1-x0))),sh=Math.max(8,Math.round(H*(y1-y0)));
+ const esc=3,pad=14,cv=document.createElement("canvas");
+ cv.width=sw*esc;cv.height=sh*esc;
+ const x=cv.getContext("2d",{willReadFrequently:true});
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+ x.drawImage(card,Math.round(W*x0),Math.round(H*y0),sw,sh,0,0,sw*esc,sh*esc);
+ const img=x.getImageData(0,0,cv.width,cv.height),d=img.data;
+ let mn=255,mx=0;const cinza=new Float32Array(cv.width*cv.height);
+ for(let i=0,j=0;i<d.length;i+=4,j++){const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];cinza[j]=g;if(g<mn)mn=g;if(g>mx)mx=g}
+ const amp=Math.max(1,mx-mn);
+ for(let i=0,j=0;i<d.length;i+=4,j++){let g=(cinza[j]-mn)*255/amp;if(inv)g=255-g;
+  d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}
+ x.putImageData(img,0,0);
+ const out=document.createElement("canvas");out.width=cv.width+pad*2;out.height=cv.height+pad*2;
+ const ox=out.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,out.width,out.height);
+ ox.drawImage(cv,pad,pad);return out}
+async function ocrPass(lang,card,reg,inv,psm,whitelist){
+ const w=await ocrWorker(lang);
+ await w.setParameters({tessedit_pageseg_mode:String(psm||7),tessedit_char_whitelist:whitelist||""});
+ const {data}=await w.recognize(recorteOCR(card,reg,inv));
+ return {texto:(data.text||"").replace(/\s+/g," ").trim(),conf:data.confidence||0,
+  palavras:(data.words||[]).map(p=>({t:p.text,c:p.confidence}))}}
+function confLabel(c){return c>=75?["lido com certeza","certa"]:c>=40?["provável","prov"]:["não lido","nao"]}
+function campoIdent(rotulo,valor,conf,extra){
+ const [txt,cls]=valor?confLabel(Math.max(conf,extra?45:0)):["não lido","nao"];
+ return `<li><small>${rotulo}</small><b>${valor?esc(valor):"NÃO DIZ"}</b><span class="conf ${cls}">${txt}</span>${extra?`<span style="color:#6e6e73;font-size:12.5px">${esc(extra)}</span>`:""}</li>`}
+$("btnIdent").onclick=async()=>{
+ const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
+ if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>Suba a foto primeiro</b> — a leitura roda sobre a carta cortada, com os cantos conferidos.";return}
+ btn.disabled=true;res.hidden=true;st.hidden=false;
+ const passo=t=>{st.innerHTML=t};
+ try{
+  passo("Preparando a carta cortada…");
+  const card=planificar(ed.src,ed.pontos,ed.paisagem);
+  const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
+  passo("Baixando o motor de leitura (só na primeira vez, uns 9 MB) e lendo o nome… a foto fica no aparelho.");
+  const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
+  passo("Lendo o nome de outro jeito (contraste invertido)…");
+  const nomeB=await ocrPass("jpn",card,REG.nome,true,7);
+  passo("Lendo número e raridade no rodapé…");
+  const numJ=await ocrPass("jpn",card,REG.numero,false,7);
+  const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
+  passo("Lendo HP e conferindo o número em inglês…");
+  const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
+  const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
+  const numEI=await ocrPass("eng",card,REG.numero,true,7,"0123456789/ARSHPEX");
+  const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
+  const nomeC=await ocrPass("jpn",card,[.05,0,.78,.125],true,6);
+  const rodE=await ocrPass("eng",card,REG.rodape,false,6,"0123456789/ARSHPEXIllus.");
+  window.__identDebug={nomeA,nomeB,nomeC,numJ,rodJ,rodE,hpE,numE,numEI,hpJ};
+
+  /* nome: sequência katakana/kanji/latina mais longa das duas leituras */
+  let nome="",nomeConf=0;
+  for(const r of [nomeA,nomeB,nomeC]){
+   const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]);
+   const junto=kata.join("");
+   if(junto.length>=2&&junto.length>=nome.length){
+    nome=junto.replace(/^ー+/,"").replace(/[ーッ]+$/,"");nomeConf=Math.max(...r.palavras.map(p=>p.c),r.conf)}
+   const outros=(r.texto.match(/[一-龯]{2,}|[A-Za-z][A-Za-z'’.-]{2,}/g)||[]);
+   for(const t of outros)if(t.length>nome.length){nome=t;nomeConf=r.conf}}
+  /* HP: número de 2–3 dígitos na região do topo direito */
+  let hp="",hpConf=0;
+  for(const r of [hpE,hpJ]){const ms=r.texto.match(/\d{2,3}/g)||[];
+   for(const m of ms){const v=+m;if(v>=30&&v<=400&&v%10===0&&r.conf>=hpConf){hp=m;hpConf=Math.max(r.conf,45)}}}
+  /* número da carta e raridade */
+  const textosNum=[numJ,rodJ,rodE,numE,numEI];
+  let numero="",numConf=0,parcial="";
+  const votosNum={};
+  for(const r of textosNum){
+   const m=r.texto.replace(/[Oo]/g,"0").match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+   if(m){const cand=m[1].padStart(3,"0")+"/"+m[2].padStart(3,"0");
+    votosNum[cand]=(votosNum[cand]||{n:0,conf:0});votosNum[cand].n++;
+    votosNum[cand].conf=Math.max(votosNum[cand].conf,r.conf)}
+   const p=r.texto.match(/\/\s*(\d{2,3})\b/);if(p&&!parcial)parcial="/"+p[1].padStart(3,"0")}
+  for(const cand in votosNum){const v=votosNum[cand],score=v.conf+(v.n-1)*25;
+   if(score>numConf){numero=cand;numConf=Math.min(90,score)}}
+  const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","EX","GX","R","C","U"];
+  let rar="",rarConf=0;
+  for(const r of textosNum)for(const t of RARS){
+   const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
+   if(w&&w.c>rarConf){rar=t;rarConf=w.c}
+   else if(!rar&&new RegExp("(?:^|[^A-Za-z])"+t+"(?:[^A-Za-z]|$)").test(r.texto.toUpperCase())){rar=t;rarConf=45}}
+  if(rar&&rarConf<40)rarConf=45;
+  /* jogo: pelo formato do código/HP */
+  let jogo="",jogoConf=0;
+  const tudo=[nomeA,nomeB,nomeC,numJ,rodJ,hpE,numE].map(r=>r.texto).join(" ");
+  const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
+  if(mOP){jogo="One Piece";jogoConf=80;if(!numero)numero=mOP[0].toUpperCase().replace(/\s/g,"")}
+  else if(numero||parcial||hp){jogo="Pokémon";jogoConf=55}
+  /* casamento com o catálogo local: código exato ou nome japonês contido */
+  let cat=null;
+  if(numero)cat=DADOS.find(c=>(c.cod||"").includes(numero))||null;
+  if(!cat&&nome.length>=3)cat=DADOS.find(c=>(c.jp||"").includes(nome))||null;
+  if(numConf<40)numero="";
+  const nomeSug=cat?cat.nome:[nome,numero,rar].filter(Boolean).join(" ");
+  sugestaoIdent={nome:nomeSug,jogo:cat?cat.jogo:jogo,rar:cat?cat.rar:rar,
+   cod:numero,hp};
+  const temAlgo=!!(nome||numero||parcial||rar||hp||cat);
+  res.innerHTML=`<ul>
+   ${campoIdent("Nome",cat?cat.nome:nome,cat?85:nomeConf,nome&&!cat?"leitura parcial é comum em carta holográfica — confira":"")}
+   ${campoIdent("Jogo",sugestaoIdent.jogo,cat?85:jogoConf,"")}
+   ${campoIdent("Número",numero||parcial,numConf,parcial&&!numero?"só o fim do número leu — complete":"")}
+   ${campoIdent("Raridade",sugestaoIdent.rar,cat?85:rarConf,"")}
+   ${campoIdent("HP",hp,hpConf,"")}
+   </ul>
+   ${cat?`<p style="font-size:13px;margin:6px 0">Casou com o catálogo da casa: <b>${esc(cat.nome)}</b> (${esc(cat.cod)}). Confira se é a mesma carta.</p>`:""}
+   ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>
+   <span style="font-size:12.5px;color:#6e6e73"> preenche os campos — você confere e corrige antes de salvar. Nada é salvo sozinho.</span>`
+   :`<p style="font-size:13px;margin:6px 0"><b>Não li nada com segurança nesta foto.</b> Brilho holográfico, sleeve e letra pequena são os vilões. Tente foto mais reta, sem reflexo, carta maior no quadro — ou preencha na mão. Identificação assistida por servidor não está ligada nesta página: nenhum envio acontece aqui, a promessa de privacidade fica intacta.</p>`}`;
+  res.hidden=false;st.hidden=true;
+  const bu=$("btnUsarIdent");
+  if(bu)bu.onclick=()=>{const s=sugestaoIdent;if(!s)return;
+   if(s.nome)$("fNome").value=s.nome;
+   if(s.jogo)$("fJogo").value=s.jogo;
+   if(s.rar)$("fRar").value=s.rar;
+   if(s.cod)$("fCod").value=s.cod;
+   if(s.hp)$("fHp").value=s.hp;
+   st.hidden=false;st.innerHTML="<b>Sugestão aplicada.</b> Confira nome, número e raridade contra a carta na mão antes de salvar — leitura automática erra, principalmente em holográfica."};
+ }catch(e){
+  st.innerHTML="<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher na mão — a foto continua só no aparelho.";
+ }finally{btn.disabled=false}
+};
+
 /* carta de exemplo: arte própria gerada no aparelho, pra testar o corte */
 window.cartaExemplo=()=>{
  limparEditor();$("editor").showModal();
