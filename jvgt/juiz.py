@@ -29,6 +29,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+import ficha as ficha_mod
 RESULTADOS = BASE / "resultados"
 SB_URL = "https://epfntdlcewejocymrmxh.supabase.co"
 SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
@@ -380,6 +382,59 @@ def placar_md(registro, resumo):
     return "\n".join(linhas) + "\n"
 
 
+def _sb_ficha(method, leva, arquivo, payload=None):
+    req = urllib.request.Request(
+        f"{SB_URL}/storage/v1/object/jvgt-provas/{leva}/{arquivo}",
+        method=method,
+        data=json.dumps(payload).encode("utf-8") if payload else None)
+    req.add_header("apikey", SECRET)
+    req.add_header("Authorization", "Bearer " + SECRET)
+    if payload:
+        req.add_header("Content-Type", "application/json")
+        req.add_header("x-upsert", "true")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        corpo = r.read()
+        return json.loads(corpo) if corpo.strip() else None
+
+
+def atualizar_fichas(prova, registro):
+    """Atualiza a ficha de cada foto no cofre (aplicações/modelos que
+    viram) e devolve o resumo público seguro. Falha aqui NÃO derruba
+    o placar: registra e segue. Ausência não conta como aplicação."""
+    fichas = []
+    for foto in prova["fotos"]:
+        nome = re.sub(r"\.[^.]+$", "", foto["arquivo"]) + ".ficha.json"
+        try:
+            ficha = _sb_ficha("GET", prova["leva"], nome)
+        except Exception:
+            ficha = None
+        if not ficha:
+            try:
+                dados = baixar_foto(prova["leva"], foto["arquivo"])
+            except Exception as e:
+                log(f"ficha {foto['arquivo']}: sem foto ({_causa(e)})")
+                continue
+            ficha = ficha_mod.criar_ficha(
+                dados, arquivo=foto["arquivo"], leva=prova["leva"],
+                perguntas=foto["perguntas"])
+        for modelo, condicoes in registro["alunos"].items():
+            for condicao, dados in condicoes.items():
+                viu = any(i["foto"] == foto["arquivo"]
+                          and i["veredito"] != "ausencia"
+                          for i in dados["itens"])
+                if viu:
+                    ficha_mod.registrar_aplicacao(
+                        ficha, modelo, condicao,
+                        data=registro["aplicado_em"])
+        try:
+            _sb_ficha("POST", prova["leva"], nome, payload=ficha)
+        except Exception as e:
+            log(f"ficha {foto['arquivo']}: upload falhou ({_causa(e)})")
+        fichas.append(ficha)
+    return ficha_mod.resumo_publico(fichas, leva_atual=prova["leva"])
+
+
+
 def main():
     leva = sys.argv[1] if len(sys.argv) > 1 else "leva-01-mercado"
     if not SECRET or not GEMINI_KEY:
@@ -397,6 +452,16 @@ def main():
                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (RESULTADOS / f"{leva}-{carimbo}.md").write_text(
         placar_md(registro, resumo), encoding="utf-8")
+    try:
+        resumo_inv = atualizar_fichas(prova, registro)
+        (BASE / "inventario.json").write_text(
+            json.dumps(resumo_inv, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
+        log(f"fichas atualizadas; inventário público: "
+            f"{resumo_inv['fotos']} foto(s), "
+            f"{resumo_inv['perguntas']} pergunta(s)")
+    except Exception as e:
+        log(f"fichas/inventário falharam ({_causa(e)}) — placar vale")
     log(f"placar gravado em resultados/{leva}-{carimbo}.md")
     return 0
 
