@@ -39,6 +39,12 @@ jobs:
           fi
           echo "decisao: evento=${{ github.event_name }} sha=${{ github.sha }} roda=$roda"
           echo "roda=$roda" >> "$GITHUB_OUTPUT"
+      - name: Baixa o benchmark do cofre privado
+        if: steps.decide.outputs.roda == '1'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 -m dados.cofre --baixar dados/benchmark-v1.jsonl
       - name: A prova (smoke + corrida)
         if: steps.decide.outputs.roda == '1'
         env:
