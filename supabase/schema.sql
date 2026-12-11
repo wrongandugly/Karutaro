@@ -118,3 +118,20 @@ insert into storage.buckets (id,name,public) values ('jvgt-arquivo','jvgt-arquiv
 insert into storage.buckets (id,name,public) values ('jvgt-fotos','jvgt-fotos',false) on conflict (id) do nothing;
 -- bucket jvgt-provas: public=False limite=None mime=None
 insert into storage.buckets (id,name,public) values ('jvgt-provas','jvgt-provas',false) on conflict (id) do nothing;
+
+-- Canal seguro da chave do cliente (corrida paga, 2026-12-11):
+-- anon so INSERE; juiz le via service_role e apaga ao fim.
+create table if not exists public.corrida_chaves (
+  id uuid primary key default gen_random_uuid(),
+  corrida_token_hash text not null check (corrida_token_hash ~ '^[0-9a-f]{64}$'),
+  provedor text not null check (provedor in ('gemini','groq','openrouter','cloudflare','openai','anthropic','outro')),
+  modelo text not null check (char_length(modelo) between 1 and 120),
+  chave text not null check (char_length(chave) between 10 and 500),
+  criado_em timestamptz not null default now()
+);
+alter table public.corrida_chaves enable row level security;
+create policy "corrida_chaves_insert_anon" on public.corrida_chaves
+  for insert to anon with check (true);
+revoke all on public.corrida_chaves from anon, authenticated;
+grant insert on public.corrida_chaves to anon;
+grant select, delete on public.corrida_chaves to service_role;
