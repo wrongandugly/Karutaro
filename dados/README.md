@@ -397,3 +397,16 @@ python3 -m dados.teste_qualidade && python3 -m dados.teste_validade
 Peças seguintes (ainda NÃO aprovadas/construídas): leaderboard
 público (a vitrine de avaliação, equivalente ao SEAL da Scale) e a
 página de licenciamento.
+
+## Cofre (auditoria 2026-12-11)
+
+Benchmark com respostas, dataset, genealogia, grafo, retratos e
+pares de treino **não moram mais no repo público**: vivem no
+bucket privado `dados-cofre` do Supabase Againdex. O pipeline
+gera no runner, `dados/cofre.py --subir` cofrea, e o workflow
+apaga as cópias locais antes do commit. Público: métricas,
+resumos, painel, validade e a `amostra-50.jsonl` (queimada,
+declarada em `AMOSTRA.md`). A corrida de avaliação baixa o
+benchmark do cofre (`--baixar`). As 300 perguntas atuais foram
+expostas no histórico público até 2026-12-11: tratadas como
+queimadas para venda; a leva nova nasce no cofre.
