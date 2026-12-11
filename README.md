@@ -45,11 +45,16 @@ it on schedules; file names are mostly Portuguese. The map:
 | [`biblioteca/`](biblioteca/) | The research library: every study done for the project, filed as verdict + verbatim quote + source + date. |
 | Root `*.py` / `*.json` | Karutaro, the original hunting robot (marketplaces, fact hunts) and its notebooks. Owner's operating manual: [`MANUAL.md`](MANUAL.md). |
 | [`PECAS-E-LICENCAS.md`](PECAS-E-LICENCAS.md) | Inventory of third-party components and their licenses (due-diligence map; not legal advice). |
-| [`empresa/`](empresa/) | The company-facing pages. |
+| [`empresa/`](empresa/) | The company-facing pages (EN/JP, terms, privacy, legal, key deposit). |
+| [`bem-vindo/`](bem-vindo/) | Welcome pre-page: boot, Hello in the house languages, language choice. |
+| `sonda-fachada/`, `guardiao/`, `releitor/`, `sentinela/` | Structure robots: facade/number probe, key-expiry guardian, freshness re-reader, daily sentinel. |
+| [`casa/cards/`](casa/cards/), [`casa/contador/`](casa/contador/), [`casa/timer/`](casa/timer/), [`casa/instalar/`](casa/instalar/) | New rooms: collectible-card market, character counter, timer/Pomodoro, install tutorial (PWA). |
+
+Note (2026-12-11): the JVGT judge is **paused** — batch 01 was burned after its answers leaked into the public scoreboard; it resumes when batch 02 is in the vault (`jvgt/PAUSA-LEVA-01.md`).
 
 Numbers you can check in this repo today (2026-12-11):
-[`dados/metricas.json`](dados/metricas.json) records 6,797 dataset
-facts, of which 3,835 are deliberate "the source doesn't say" records;
+[`dados/metricas.json`](dados/metricas.json) records 6,250 dataset
+facts, of which 3,492 are deliberate "the source doesn't say" records;
 [`jvgt/inventario.json`](jvgt/inventario.json) records the visual set's
 first batch at 9 photos and 23 questions. These files are regenerated
 by the fleet, so treat the files — not this paragraph — as current.
