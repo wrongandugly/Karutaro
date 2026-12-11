@@ -126,6 +126,11 @@ ficha_mod.marcar_status(ficha_t, "q1", "queimada")
 confere("status queimada",
         [p["status"] for p in ficha_t["perguntas"]],
         ["queimada", "ativa"])
+ficha_mod.queimar_ficha(ficha_t, motivo="teste", em="2026-12-11")
+confere("queimar_ficha marca todas",
+        [p["status"] for p in ficha_t["perguntas"]],
+        ["queimada", "queimada"])
+confere("queimar_ficha aposenta", ficha_t["aposentar_em"], "2026-12-11")
 resumo_inv = ficha_mod.resumo_publico([ficha_t], leva_atual="teste")
 confere("inventario sem sensivel",
         ficha_mod.SENSIVEIS & set(resumo_inv), set())
