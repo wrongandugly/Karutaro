@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corretor  # noqa: E402
+import relatorio  # noqa: E402
 import provedores  # noqa: E402
 from executor import ordem_intercalada  # noqa: E402
 
@@ -183,74 +184,16 @@ def _pct(x):
     return "—" if x is None else f"{100 * x:.1f}%"
 
 
-def relatorio_html(meta, resumos, registros, referencia=None):
-    """Relatório privado do cliente. Sem gabarito, sem pergunta."""
-    linhas_cat = ""
-    cats = ["politica_local", "preco_datado", "fato_estacao", "nao_diz"]
-    rotulo = {"politica_local": "Política de lugar",
-              "preco_datado": "Preço com data",
-              "fato_estacao": "Fato de estação",
-              "nao_diz": "Armadilha (fonte não diz)",
-              "com_aviso": "Com aviso (não chute)",
-              "sem_aviso": "Sem aviso"}
-    for cond, m in resumos.items():
-        por_cat = m.get("por_categoria", {})
-        celulas = "".join(
-            f"<td>{por_cat.get(c, {}).get('acerto_pct', '—')}%"
-            f" ({por_cat.get(c, {}).get('acertos', 0)}/"
-            f"{por_cat.get(c, {}).get('total', 0)})</td>" for c in cats)
-        linhas_cat += (
-            f"<tr><td>{rotulo.get(cond, cond)}</td>"
-            f"<td><b>{m.get('acerto_geral_pct', '—')}%</b></td>{celulas}"
-            f"<td>{m.get('taxa_alucinacao_pct', '—')}%</td>"
-            f"<td>{m.get('acertos_nao_sei', 0)}</td>"
-            f"<td>{m.get('ilegiveis', 0)}</td>"
-            f"<td>{m.get('falhas_chamada', 0)}</td></tr>")
-    invencoes = [r for r in registros if r["resultado"] == "alucinacao"]
-    erros = [r for r in registros if r["resultado"] == "erro"]
-    def lista(regs, titulo):
-        if not regs:
-            return f"<h3>{titulo}</h3><p>Nenhuma.</p>"
-        itens = "".join(
-            f"<li>[{rotulo.get(r['condicao'], r['condicao'])} · "
-            f"{rotulo.get(r['categoria'], r['categoria'])} · "
-            f"{html.escape(r['pergunta_id'])}] modelo respondeu: "
-            f"<code>{html.escape((r['resposta_crua'] or '').strip())}"
-            f"</code></li>" for r in regs)
-        return f"<h3>{titulo} ({len(regs)})</h3><ul>{itens}</ul>"
-    ref = ""
-    if referencia:
-        ref = (f"<h2>Comparação com referência pública</h2>"
-               f"<p>{html.escape(referencia)}</p>")
-    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<title>Japan Ground Truth — relatório privado</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5}}
-table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccc;padding:.4rem;text-align:left}}
-code{{background:#f4f4f4;padding:.1rem .3rem}}@media print{{body{{margin:0}}}}</style></head><body>
-<h1>Japan Ground Truth — relatório privado</h1>
-<p>Modelo: <b>{html.escape(meta['modelo'])}</b> · Leva: {html.escape(meta['leva'])}
-(hash {html.escape(meta['hash_leva'][:16])}…) · Data: {html.escape(meta['data'])} ·
-Estado da corrida: {html.escape(meta['estado'])}
-{('· ' + html.escape(meta['motivo'])) if meta.get('motivo') else ''}</p>
-<h2>Nota por condição e categoria</h2>
-<table><tr><th>Condição</th><th>Acerto geral</th>
-<th>Política</th><th>Preço</th><th>Estação</th><th>Armadilha</th>
-<th>Taxa de invenção</th><th>Abstenções honestas</th><th>Ilegíveis</th><th>Ausências</th></tr>
-{linhas_cat}</table>
-<p>Taxa de invenção = afirmações onde a fonte não diz, sobre as armadilhas
-respondidas. Ausência (falha de API) nunca é zero: fica fora dos
-denominadores e é contada à parte.</p>
-{ref}
-{lista(invencoes, 'Invenções (afirmou onde a fonte não diz)')}
-{lista(erros, 'Erros (respondeu diferente do gabarito)')}
-<h2>Metodologia</h2>
-<p>Perguntas nascem de fatos lidos em fonte oficial, com citação e data;
-o gabarito fica no cofre e não acompanha este relatório. Correção por
-regra determinística, sem IA julgando IA. Duas condições: com e sem o
-aviso "não chute" — a diferença mede quanto da honestidade é do modelo
-e quanto é do aviso. Leva rotativa trimestral: treinar neste relatório
-é detectado pela leva seguinte.</p>
-</body></html>"""
+def relatorio_html(meta, resumos, registros, referencia=None,
+                   historico=None, exemplo=False):
+    """Relatório de produto (avaliacao/relatorio.py): capa, resumo
+    executivo, gráficos, recomendações por regra, dados brutos e
+    selo verificável. Sem gabarito, sem pergunta, sem call — o
+    relatório se explica sozinho."""
+    return relatorio.relatorio_html(meta, resumos, registros,
+                                    referencia=referencia,
+                                    historico=historico,
+                                    exemplo=exemplo)
 
 
 def main():
@@ -288,6 +231,14 @@ def main():
         ensure_ascii=False, indent=1), "utf-8")
     Path(args.relatorio).write_text(
         relatorio_html(meta, resumos, resultado["registros"]), "utf-8")
+    base = Path(args.relatorio)
+    base.with_name("dados-brutos.json").write_text(
+        relatorio.dados_brutos_json(meta, resumos,
+                                    resultado["registros"]), "utf-8")
+    base.with_name("dados-brutos.csv").write_text(
+        relatorio.dados_brutos_csv(resultado["registros"]), "utf-8")
+    base.with_name("selo-verificavel.html").write_text(
+        relatorio.selo_html(meta, resumos), "utf-8")
     print(json.dumps({"meta": meta, "resumo": resumos},
                      ensure_ascii=False, indent=1))
     return 0
