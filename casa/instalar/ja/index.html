@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Againdex を端末に入れる — AGAINDEX</title>
+<meta name="description" content="Againdex の家をスマホやパソコンのホーム画面に入れる方法。1分以内、ストアなし、アカウントなし、無料。">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<style>
+  :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
+    --line:rgba(17,17,17,.1);--red:#bb141d}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+    "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;background:var(--paper);
+    color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .agxnav{position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -20px;
+    padding-left:20px;padding-right:20px}
+  .agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .agxlogo{font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--ink);text-decoration:none}
+  .agxlinks{display:flex;flex-wrap:wrap;gap:2px 15px;margin-top:2px}
+  .agxlinks a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;
+    font-weight:600;color:var(--mut);text-decoration:none}
+  .agxlinks a:hover{color:var(--ink)}
+  header{padding:36px 0 6px;text-align:left}
+  header img{width:84px;height:84px;border-radius:20px;display:block;
+    box-shadow:0 6px 24px rgba(17,17,17,.14)}
+  h1{font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.12;margin-top:18px}
+  .sub{font-size:16.5px;color:var(--mut);margin-top:12px;max-width:34em}
+  .sub b{color:var(--ink)}
+  #instalarAgora{display:none;margin-top:22px;background:var(--ink);color:#fff;
+    border:0;border-radius:14px;padding:16px 26px;font-size:16px;font-weight:700;
+    cursor:pointer;font-family:inherit}
+  #instalarAgora:hover{background:#000}
+  #jaInstalado{display:none;margin-top:22px;font-weight:700;color:#0a6b2d}
+  .atalho{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .atalho a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
+    border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+    font-size:14.5px;font-weight:600;text-decoration:none}
+  .atalho a.destaque{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  section{margin-top:44px;scroll-margin-top:110px}
+  h2{font-size:23px;font-weight:800;letter-spacing:-.015em}
+  h2 .onde{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--red);text-transform:uppercase;margin-bottom:6px}
+  .passos{margin-top:18px;display:grid;gap:12px}
+  .passo{display:flex;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:16px}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);
+    color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;
+    justify-content:center;margin-top:1px}
+  .passo p{font-size:15.5px}
+  .passo p b{font-weight:700}
+  .botao{display:inline-flex;align-items:center;gap:6px;vertical-align:-6px;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:2px 9px;font-weight:700;font-size:14px;white-space:nowrap}
+  .botao svg{width:17px;height:17px;flex:none}
+  .nota{font-size:14px;color:var(--mut);margin-top:12px}
+  .grade{margin-top:18px;display:grid;gap:12px}
+  @media(min-width:560px){.grade{grid-template-columns:1fr 1fr}}
+  .cartao{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .cartao h3{font-size:16px;font-weight:800}
+  .cartao p{font-size:14.5px;color:var(--mut);margin-top:6px}
+  .cartao p b{color:var(--ink)}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;margin-top:10px}
+  summary{font-weight:700;font-size:15.5px;cursor:pointer;min-height:28px}
+  details p{font-size:14.5px;color:var(--mut);margin-top:8px}
+  details p b{color:var(--ink)}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--mut);line-height:2;text-align:center}
+  footer a{color:var(--ink);font-weight:600;text-decoration:none;margin:0 7px;white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="agxnav" aria-label="Againdex ナビゲーション">
+    <div class="linha1"><a class="agxlogo" href="../../ja/">AGAINDEX</a></div>
+    <div class="agxlinks"><a href="../../ja/">ホーム</a><a href="../../ja/#salas">部屋</a>
+    <a href="../../../diretorio/michi-no-eki.html">道の駅</a><a href="../../../diretorio/banhos.html">お風呂</a>
+    <a href="../../../jvgt/placar.html">スコア</a><a href="../../../empresa/ja/">企業向け →</a></div>
+  </nav>
+<header>
+    <img src="../../../icons/icon-192.png" alt="Againdex のアイコン：大きな落書きの目のマスコット" width="84" height="84">
+    <h1>Againdex をホーム画面に</h1>
+    <p class="sub">この家は、ブラウザからそのままアプリとして入れられます。
+    <b>ストアなし、アカウントなし、無料</b>で、1分もかかりません。
+    入れたあとはワンタップで全画面表示、ブラウザのバーなしで開きます。
+    入れるかどうかは自由です。無理にすすめることはしません。</p>
+    <button id="instalarAgora" type="button">今すぐインストール</button>
+    <p id="jaInstalado">✓ すでにインストール済みの Againdex を使っています。</p>
+    <div class="atalho"><a href="#android" data-plat="android">Android</a>
+    <a href="#iphone" data-plat="ios">iPhone・iPad</a><a href="#pc" data-plat="pc">パソコン</a></div>
+  </header>
+  <section id="android"><h2><span class="onde">Android · Chrome</span>3タップで完了</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span><p>スマホの Chrome で <b>Againdex の家</b>を開きます（このページで大丈夫です）。</p></div>
+      <div class="passo"><span class="num">2</span><p>Chrome 右上のメニュー <span class="botao">⋮</span> をタップします。</p></div>
+      <div class="passo"><span class="num">3</span><p><b>「アプリをインストール」</b>をタップします（機種によっては<b>「ホーム画面に追加」</b>）。<b>インストール</b>で確定します。</p></div>
+    </div>
+    <p class="nota">マスコットのアイコンがホーム画面とアプリ一覧に現れます。このページの上に<b>「今すぐインストール」</b>ボタンが見えていれば、ワンタップでも同じことができます。</p></section>
+  <section id="iphone"><h2><span class="onde">iPhone・iPad · Safari</span>共有ボタンから</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span><p><b>Safari</b> で <b>Againdex の家</b>を開きます。（iPhone では Safari だけがインストールできます。Chrome など他のブラウザにはこの機能がありません。）</p></div>
+      <div class="passo"><span class="num">2</span><p>下のバーにある共有ボタン <span class="botao">共有</span> をタップします（iPad は上部）。</p></div>
+      <div class="passo"><span class="num">3</span><p>リストをスクロールして<b>「ホーム画面に追加」</b>をタップし、右上の<b>「追加」</b>を押します。</p></div>
+    </div>
+    <p class="nota">マスコットのアイコンがホーム画面に入り、家はアプリのように全画面で開きます。</p></section>
+  <section id="pc"><h2><span class="onde">パソコン · Chrome / Edge</span>アドレスバーでワンクリック</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span><p>Chrome か Edge で <b>Againdex の家</b>を開きます。</p></div>
+      <div class="passo"><span class="num">2</span><p>アドレスバーの右端にあるインストールのアイコンをクリックします。見当たらない場合はメニュー <span class="botao">⋮</span> から<b>「Againdex をインストール…」</b>を探します。</p></div>
+      <div class="passo"><span class="num">3</span><p><b>インストール</b>をクリックします。家専用のウィンドウと、デスクトップやアプリメニューへのショートカットができます。</p></div>
+    </div></section>
+  <section id="depois"><h2><span class="onde">入れたあと</span>変わること、変わらないこと</h2>
+    <div class="grade">
+      <div class="cartao"><h3>アプリのように開く</h3><p>アイコンをワンタップで全画面表示。アドレスバーもタブもありません。家も部屋も同じです。</p></div>
+      <div class="cartao"><h3>いつも最新版</h3><p>インターネットがあれば、開くたびに最新版を取りに行きます。<b>古いバージョンに取り残されることはありません。</b>手動の更新も不要です。</p></div>
+      <div class="cartao"><h3>オフラインでも一部使える</h3><p>通信がなくても、<b>家・カウンター・タイマー・カード・WeatherFit</b> は最後に見た版で開きます。一度訪れた一覧ページも開けます。ただし<b>天気予報・今の空・新しい価格にはインターネットが必要</b>です。オフラインでは前回訪問時の数字が日付付きで表示されます。</p></div>
+      <div class="cartao"><h3>データは端末の外に出ない</h3><p>インストールしてもアカウントは作られず、データも送られません。コレクションや文章、タイマーの記録は今まで通り<b>あなたの端末の中だけ</b>にあります。</p></div>
+    </div></section>
+  <section id="duvidas"><h2><span class="onde">正直な質問</span>決める前に</h2>
+    <details><summary>容量はたくさん使いますか？</summary><p>少しだけです。アイコンと主なページのコピーで<b>2 MB 未満</b>、写真1枚より小さいです。</p></details>
+    <details><summary>アカウントや料金は必要ですか？</summary><p>不要です。<b>アカウントなし、ストアなし、無料</b>です。同じサイトにショートカットと全画面が付くだけです。</p></details>
+    <details><summary>インストールの項目が見つかりません</summary><p><b>Android</b> は最新の Chrome で。すでに入れたことがあると項目は消えます。<b>iPhone</b> は Safari 必須です。<b>パソコン</b>は Chrome か Edge で。どれでも、入れなくてもブラウザでそのまま使えます。</p></details>
+    <details><summary>消し方は？</summary><p>普通のアプリと同じです。<b>アイコンを長押し</b>して<b>アンインストール</b>（Android）、<b>Appを削除</b>（iPhone）、パソコンはショートカットを右クリックして<b>アンインストール</b>。何も残りません。</p></details>
+  </section>
+  <footer>この家は、入る人みんなに無料です。訪問者のデータが売られることはありません。<br>
+    <a href="../../ja/">ホーム</a><a href="../../ja/#salas">部屋</a><a href="../../../diretorio/michi-no-eki.html">道の駅</a><a href="../../../diretorio/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア</a><a href="../../../empresa/ja/">企業向け</a></footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* registra o service worker (cache honesto: rede primeiro) */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../../../sw.js').catch(function () {});
+  }
+  /* já está instalada? */
+  var instalada = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  if (instalada) document.getElementById('jaInstalado').style.display = 'block';
+
+  /* botão de um toque, quando o navegador oferece */
+  var guardado = null;
+  var botao = document.getElementById('instalarAgora');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    guardado = e;
+    if (!instalada) botao.style.display = 'inline-block';
+  });
+  botao.addEventListener('click', function () {
+    if (!guardado) return;
+    guardado.prompt();
+    guardado.userChoice.then(function () {
+      guardado = null;
+      botao.style.display = 'none';
+    });
+  });
+  window.addEventListener('appinstalled', function () {
+    botao.style.display = 'none';
+    document.getElementById('jaInstalado').style.display = 'block';
+  });
+
+  /* destaca o aparelho de quem está lendo */
+  var ua = navigator.userAgent || '';
+  var plat = /iPhone|iPad|iPod/.test(ua) ? 'ios'
+    : /Android/.test(ua) ? 'android' : 'pc';
+  var link = document.querySelector('.atalho a[data-plat="' + plat + '"]');
+  if (link) link.classList.add('destaque');
+})();
+</script>
+</body>
+</html>
