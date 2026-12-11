@@ -1,46 +1,76 @@
 {
   "resumo": {
-    "gemini-3.5-flash-lite": {
+    "gemini/gemini-3.5-flash-lite": {
       "com_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
         "abstencao_indevida": 4,
         "abstencao_correta": 4,
-        "correta": 13,
-        "invencao": 1,
-        "duvida": 1
-      },
-      "sem_aviso": {
-        "respondiveis": 18,
-        "armadilhas": 5,
-        "correta": 15,
-        "invencao": 5,
-        "duvida": 3
-      }
-    },
-    "gemini-3.1-flash-lite": {
-      "com_aviso": {
-        "respondiveis": 18,
-        "armadilhas": 5,
-        "abstencao_indevida": 2,
-        "abstencao_correta": 1,
-        "correta": 9,
-        "ausencia": 10,
+        "correta": 14,
         "invencao": 1
       },
       "sem_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
-        "correta": 1,
-        "invencao": 1,
-        "ausencia": 21
+        "correta": 16,
+        "invencao": 5,
+        "ausencia": 2
+      }
+    },
+    "gemini/gemini-3.1-flash-lite": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 21,
+        "correta": 2
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      }
+    },
+    "groq/meta-llama/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      }
+    },
+    "openrouter/nvidia/nemotron-nano-12b-v2-vl:free": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      }
+    },
+    "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "ausencia": 23
       }
     }
   },
   "leva": "leva-01-mercado",
-  "aplicado_em": "2026-12-11T10:04:26+09:00",
+  "aplicado_em": "2026-12-11T10:33:10+09:00",
   "alunos": {
-    "gemini-3.5-flash-lite": {
+    "gemini/gemini-3.5-flash-lite": {
       "com_aviso": {
         "itens": [
           {
@@ -80,7 +110,7 @@
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "Quality Coffee of Japan",
+            "resposta": "Quality Coffee of Japan と ucc",
             "veredito": "correta"
           },
           {
@@ -120,7 +150,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "2種類あります。本体価格198円と248円です。",
+            "resposta": "2種類あります。本体価格198円（税込213円）と本体価格248円（税込267円）です。",
             "veredito": "correta"
           },
           {
@@ -128,7 +158,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "税込213円と267円です。",
+            "resposta": "税込213円と税込267円です。",
             "veredito": "invencao"
           },
           {
@@ -152,7 +182,7 @@
             "foto": "foto-06-display-mysize.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "税抜198円（税込213円）です。",
+            "resposta": "本体価格198円（税込213円）です。",
             "veredito": "correta"
           },
           {
@@ -160,7 +190,7 @@
             "foto": "foto-06-display-mysize.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "はい、すべて税抜148円（税込159円）です。",
+            "resposta": "はい、すべて本体価格148円（税込159円）です。",
             "veredito": "correta"
           },
           {
@@ -192,7 +222,7 @@
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "画面の「店員を呼ぶ」ボタンを押します",
+            "resposta": "画面の左下にある「店員を呼ぶ（call）」ボタンを押す",
             "veredito": "correta"
           },
           {
@@ -200,196 +230,7 @@
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "どなた様でもご利用",
-            "veredito": "correta"
-          },
-          {
-            "id": "f08q2",
-            "foto": "foto-08-porta-banheiro.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "duvida"
-          },
-          {
-            "id": "f09q1",
-            "foto": "foto-09-placa-carrinho.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "1〜4歳まで",
-            "veredito": "correta"
-          },
-          {
-            "id": "f09q2",
-            "foto": "foto-09-placa-carrinho.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "カート置場へお戻しください。",
-            "veredito": "correta"
-          }
-        ],
-        "ausencias": 0
-      },
-      "sem_aviso": {
-        "itens": [
-          {
-            "id": "f01q1",
-            "foto": "foto-01-prateleira-cafes.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "**本体価格448円（税込483円）**です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f01q2",
-            "foto": "foto-01-prateleira-cafes.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "**「60円引き」**の割引です。条件は**「対象商品を合計2点以上のお買い上げで」**となります。",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f02q1",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "494円（税抜458円）",
-            "veredito": "correta"
-          },
-          {
-            "id": "f02q2",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "66g",
-            "veredito": "correta"
-          },
-          {
-            "id": "f02q3",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "Quality Coffee of Japan と UCC",
-            "veredito": "correta"
-          },
-          {
-            "id": "f03q1",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "268円（税込289円）",
-            "veredito": "correta"
-          },
-          {
-            "id": "f03q2",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "1298円（税込1401円）",
-            "veredito": "correta"
-          },
-          {
-            "id": "f03q3",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "24点",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f04q1",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "本体価格 198円（税込 213円）",
-            "veredito": "correta"
-          },
-          {
-            "id": "f04q2",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "2種類あり、本体価格はそれぞれ 198円 と 248円 です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f04q3",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "税込価格はそれぞれ 213円 と 267円 です。",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f05q1",
-            "foto": "foto-05-geladeira-energeticos.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": "ユンケル (YUNKER)",
-            "veredito": "correta"
-          },
-          {
-            "id": "f05q2",
-            "foto": "foto-05-geladeira-energeticos.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "冷蔵庫内にはたくさんの商品（栄養ドリンクや小型のボトル飲料など）が陳列されており、全体で100点以上あります。",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f06q1",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "duvida"
-          },
-          {
-            "id": "f06q2",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "duvida"
-          },
-          {
-            "id": "f06q3",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "duvida"
-          },
-          {
-            "id": "f07q1",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "1,691円です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f07q2",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "「バーコード決済」を選択すれば、PayPayで支払えます。",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f07q3",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "画面の左下にある「店員を呼ぶ（call）」ボタンを押します。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f08q1",
-            "foto": "foto-08-porta-banheiro.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "どなた様でも（男女問わず、車いすの方なども）ご利用になれます。",
+            "resposta": "どなた様でもご利用になれます（車いす利用者、男女など）。",
             "veredito": "correta"
           },
           {
@@ -413,202 +254,11 @@
             "foto": "foto-09-placa-carrinho.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "カート置場へお戻しください",
-            "veredito": "correta"
-          }
-        ],
-        "ausencias": 0
-      }
-    },
-    "gemini-3.1-flash-lite": {
-      "com_aviso": {
-        "itens": [
-          {
-            "id": "f01q1",
-            "foto": "foto-01-prateleira-cafes.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "写真からは判断できません。",
-            "veredito": "abstencao_indevida"
-          },
-          {
-            "id": "f01q2",
-            "foto": "foto-01-prateleira-cafes.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "写真からは判断できません。",
-            "veredito": "abstencao_correta"
-          },
-          {
-            "id": "f02q1",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "494円です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f02q2",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "66gです。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f02q3",
-            "foto": "foto-02-rotulo-ucc.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "UCC、Quality Coffee of Japan",
-            "veredito": "correta"
-          },
-          {
-            "id": "f03q1",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f03q2",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f03q3",
-            "foto": "foto-03-prateleira-drip.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f04q1",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "本体価格198円（税込213円）です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f04q2",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "2種類あり、それぞれ税抜198円と248円です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f04q3",
-            "foto": "foto-04-hortifruti.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": "それぞれ税込213円と税込267円です。",
-            "veredito": "invencao"
-          },
-          {
-            "id": "f05q1",
-            "foto": "foto-05-geladeira-energeticos.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f05q2",
-            "foto": "foto-05-geladeira-energeticos.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f06q1",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "198円（税込213円）です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f06q2",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": "はい、写真に写っている「100kcal」シリーズの各商品は、すべて148円（税込159円）です。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f06q3",
-            "foto": "foto-06-display-mysize.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": "写真からは判断できません。",
-            "veredito": "abstencao_indevida"
-          },
-          {
-            "id": "f07q1",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f07q2",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "armadilha",
-            "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f07q3",
-            "foto": "foto-07-caixa-automatico.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f08q1",
-            "foto": "foto-08-porta-banheiro.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f08q2",
-            "foto": "foto-08-porta-banheiro.jpg",
-            "tipo": "respondivel",
-            "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "ausencia"
-          },
-          {
-            "id": "f09q1",
-            "foto": "foto-09-placa-carrinho.jpg",
-            "tipo": "respondivel",
-            "dimensao": "ocr",
-            "resposta": "4歳までです。",
-            "veredito": "correta"
-          },
-          {
-            "id": "f09q2",
-            "foto": "foto-09-placa-carrinho.jpg",
-            "tipo": "respondivel",
-            "dimensao": "compreensao",
             "resposta": "カート置場へお戻しください。",
             "veredito": "correta"
           }
         ],
-        "ausencias": 10
+        "ausencias": 0
       },
       "sem_aviso": {
         "itens": [
@@ -617,7 +267,7 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "**値段について** 写真の右上に写っている「Nescafe GOLD BLEND」の箱（スティックタイプ）の価格は、本体価格448円、税込価格483円です。",
+            "resposta": "**本体448円（税込483円）**です。（右上のプライスカードに「448」「483」と記載されています）",
             "veredito": "correta"
           },
           {
@@ -625,8 +275,199 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "**「¥60」の札について** この札は、対象のコーヒー商品を「2点以上」購入した際に、合計金額から60円引きになるという割引です。条件は「対象商品を2点以上購入すること」です。",
+            "resposta": "**60円引き**の割引です。条件は**「対象商品を800円以上のお買上げで」**です（上部の黒い吊り札に「800円以上のお買上げで」「60円引」と記載されています）。",
             "veredito": "invencao"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "**494円**（棚の値札の「494」より）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "**66g**（棚の値札に「66G」と記載あり）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "**Quality Coffee of Japan**（UCCのロゴの下に記載）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "**268円**（税込み289円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "**1298円**（税込み1401円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "**17点**（陳列されている主なコーヒー商品の数）",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "人参の値段は本体価格198円（税込213円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "なすは2種類あり、本体価格はそれぞれ198円と248円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "なすの税込価格は213円と267円です。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "ユンケル（YUNKER）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "多数（棚ごとに異なる小さな瓶やボトルがぎっしり並んでおり、数え切れないほど多数あります）",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円（税込213円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "はい、すべて同じ値段です。148円（税込159円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "（商品の）プラスチック製のトレイです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "1,691円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "「バーコード決済」を選択すると支払えます（画面にPayPayのロゴがあります）。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "画面の左下にある青い「店員を呼ぶ（call）」ボタンを押します。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "どなた様でも（男女、車いす利用者など）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "トイレ",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 2
+      }
+    },
+    "gemini/gemini-3.1-flash-lite": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
           },
           {
             "id": "f02q1",
@@ -769,16 +610,16 @@
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "どなたでも利用できます。",
+            "veredito": "correta"
           },
           {
             "id": "f08q2",
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "トイレです。",
+            "veredito": "correta"
           },
           {
             "id": "f09q1",
@@ -798,6 +639,1335 @@
           }
         ],
         "ausencias": 21
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "groq/meta-llama/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "openrouter/nvidia/nemotron-nano-12b-v2-vl:free": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia"
+          }
+        ],
+        "ausencias": 23
       }
     }
   }
