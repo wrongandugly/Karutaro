@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobreviva a Tóquio — SURVIVE TOKYO · AGAINDEX</title>
+<meta name="description" content="Uma semana em Tóquio com o bolso apertado: dormir, comer, andar, tomar banho. Preços reais do banco da casa com fonte e data; o resto, estimativa declarada.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0e1a;--surface:#151a2e;--surface2:#1c2340;--text:#f2f3fa;--muted:#9aa3c7;--line:rgba(154,163,199,.22);--neon:#ff4d6d;--neon2:#ffd34d;--neon3:#4dd8ff;--ok:#3ddc84;--bad:#ff5a4d}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 56px;position:relative;z-index:2}
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:rgba(11,14,26,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:var(--text)}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px 2px 8px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.agxfoot a{color:#8a8a84;text-decoration:none}.agxfoot a:hover{color:var(--text)}
+/* céu da cidade */
+.ceu{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background 1.2s ease}
+.ceu .predios{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;min-height:190px}
+.ceu .lua{position:absolute;top:9vh;right:12vw;width:44px;height:44px;border-radius:50%;background:#f7ead0;box-shadow:0 0 42px 10px rgba(247,234,208,.35);transition:opacity 1.2s ease,transform 1.2s ease}
+.ceu .sol{position:absolute;top:8vh;left:10vw;width:52px;height:52px;border-radius:50%;background:#ffd34d;box-shadow:0 0 52px 16px rgba(255,211,77,.4);transition:opacity 1.2s ease,transform 1.2s ease}
+header{padding:34px 2px 6px;text-align:center}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+h1{font-size:clamp(40px,9vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1.0;margin-top:8px}
+h1 .cor{background:linear-gradient(100deg,var(--neon2),var(--neon),var(--neon3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:15px;color:var(--muted);margin:12px auto 0;max-width:56ch;line-height:1.65}
+.sub b{color:var(--text)}
+.legenda{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:12px;font-weight:700}
+.legenda span{border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:rgba(21,26,46,.75)}
+.ponto-fonte{color:var(--ok)}.ponto-est{color:var(--neon2)}
+/* modos */
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:26px auto 0}
+@media(max-width:560px){.modos{grid-template-columns:1fr}}
+.modo{background:rgba(21,26,46,.85);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;text-align:left;color:var(--text);font:inherit;cursor:pointer;transition:transform .15s cubic-bezier(.32,.72,0,1),border-color .15s ease}
+.modo:hover{transform:translateY(-2px);border-color:var(--neon3)}
+.modo:active{transform:scale(.97)}
+.modo .m-nome{font-weight:900;font-size:16px}
+.modo .m-grana{font-size:24px;font-weight:900;color:var(--neon2);margin:4px 0}
+.modo .m-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.melhor{text-align:center;font-size:13px;color:var(--muted);margin-top:14px;min-height:20px}
+.melhor b{color:var(--neon2)}
+/* HUD */
+.hud{position:sticky;top:49px;z-index:40;background:rgba(11,14,26,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:22px;display:none}
+.hud.on{display:block}
+.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hud-dia{font-weight:900;font-size:15px;letter-spacing:.04em}
+.hud-dia .fase{color:var(--neon3);font-weight:800}
+.hud-grana{font-size:26px;font-weight:900;color:var(--neon2);font-variant-numeric:tabular-nums;transition:color .3s ease}
+.hud-grana.apertado{color:var(--bad)}
+.medidores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.med .rot{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.med .rot b{color:var(--text)}
+.trilho{height:10px;background:#232a4a;border-radius:6px;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:6px;transition:width .7s cubic-bezier(.32,.72,0,1)}
+#barraGrana{background:linear-gradient(90deg,var(--neon2),#ffb03a)}
+#barraEnergia{background:linear-gradient(90deg,var(--neon3),var(--ok))}
+.despensa{font-size:12px;color:var(--muted);margin-top:9px;min-height:16px}
+.despensa b{color:var(--text)}
+/* cena */
+.cena{margin-top:18px;display:none}
+.cena.on{display:block}
+.cena-card{background:rgba(21,26,46,.88);border:1px solid var(--line);border-radius:20px;padding:24px 22px;animation:entra .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cena-hora{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--neon)}
+.cena-titulo{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.15}
+.cena-texto{font-size:15px;color:var(--muted);line-height:1.65;max-width:60ch}
+.opcoes{display:grid;gap:10px;margin-top:18px}
+.opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;color:var(--text);font:inherit;cursor:pointer;transition:transform .14s cubic-bezier(.32,.72,0,1),border-color .14s ease,background .14s ease}
+.opcao:hover{border-color:var(--neon3);transform:translateY(-1px)}
+.opcao:active{transform:scale(.98)}
+.opcao:disabled{opacity:.38;cursor:default;transform:none}
+.opcao .tecla{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--muted)}
+.opcao .meio{flex:1;min-width:0}
+.opcao .o-nome{font-weight:800;font-size:15.5px;line-height:1.3}
+.opcao .o-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+.opcao .o-fonte{font-size:11.5px;margin-top:5px;font-weight:700}
+.opcao .o-preco{flex:0 0 auto;text-align:right}
+.opcao .o-valor{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.opcao .o-valor.ganha{color:var(--ok)}
+.opcao .o-efeito{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.evento{margin-top:14px;border:1.5px dashed var(--neon2);background:rgba(255,211,77,.07);border-radius:16px;padding:16px 18px;animation:entra .45s cubic-bezier(.2,.9,.3,1)}
+.evento .e-rot{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--neon2)}
+.evento .e-texto{font-size:15px;line-height:1.6;margin-top:5px}
+.btn{border:none;border-radius:30px;padding:15px 30px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:transform .12s ease,opacity .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.principal{background:linear-gradient(100deg,var(--neon2),#ffb03a);color:#141414}
+.btn.fantasma{background:var(--surface2);color:var(--text);border:1px solid var(--line);padding:15px 22px}
+.diario{margin-top:20px;display:none}
+.diario.on{display:block}
+.diario h2{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-bottom:10px}
+.diario ul{list-style:none;display:grid;gap:6px}
+.diario li{font-size:13.5px;color:var(--muted);background:rgba(21,26,46,.7);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.5;animation:entra .4s ease}
+.diario li b{color:var(--text)}
+.diario li .delta{float:right;font-weight:900;font-variant-numeric:tabular-nums}
+.delta.menos{color:var(--bad)}.delta.mais{color:var(--ok)}
+/* veredito */
+.veredito{display:none;margin-top:22px}
+.veredito.on{display:block}
+.cartao{background:linear-gradient(160deg,#1c2340,#12172c 60%);border:1.5px solid var(--neon);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 0 44px rgba(255,77,109,.22);animation:entra .5s cubic-bezier(.2,.9,.3,1)}
+.cartao .v-rot{font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--neon3)}
+.cartao .v-titulo{font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:8px 0 4px}
+.cartao .v-estilo{font-size:16px;color:var(--neon2);font-weight:800}
+.cartao .v-numeros{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:20px 0 6px}
+.cartao .v-num .n{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.cartao .v-num .r{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.cartao .v-texto{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:52ch;margin:12px auto 0}
+.v-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#recado{text-align:center;font-size:13.5px;color:var(--muted);min-height:22px;margin-top:12px}
+.fontes{margin-top:34px;background:rgba(21,26,46,.8);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.fontes h2{font-size:13px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.fontes li{font-size:13.5px;color:var(--muted);line-height:1.65;margin-left:18px;margin-bottom:7px}
+.fontes b{color:var(--text)}
+.fontes a{color:var(--neon3)}
+.nota{font-size:13px;color:var(--muted);line-height:1.65;margin-top:18px;text-align:center;max-width:58ch;margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.15s !important}
+  .ceu,.ceu .lua,.ceu .sol{transition:opacity .3s ease}
+}
+</style>
+</head>
+<body>
+<div class="ceu" id="ceu" aria-hidden="true">
+  <div class="sol" id="sol"></div><div class="lua" id="lua"></div>
+  <svg class="predios" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 V190 h60 v-50 h50 v60 h40 V120 h70 v80 h45 v-110 h55 v110 h60 V150 h50 v-40 h60 v90 h45 V100 h65 v100 h50 v-60 h55 v60 h60 V130 h70 v70 h45 v-90 h55 v90 h60 V160 h50 v-50 h60 v90 h45 V115 h65 v85 h50 v-55 h55 v55 h65 V300 Z" fill="#0a0d1c"/>
+    <g fill="#ffd34d" opacity=".85">
+      <rect x="85" y="155" width="7" height="9"/><rect x="100" y="175" width="7" height="9"/><rect x="200" y="140" width="7" height="9"/><rect x="290" y="115" width="7" height="9"/><rect x="305" y="145" width="7" height="9"/><rect x="420" y="125" width="7" height="9"/><rect x="520" y="150" width="7" height="9"/><rect x="640" y="120" width="7" height="9"/><rect x="760" y="145" width="7" height="9"/><rect x="880" y="130" width="7" height="9"/><rect x="1000" y="155" width="7" height="9"/><rect x="1100" y="140" width="7" height="9"/>
+    </g>
+    <g fill="#4dd8ff" opacity=".8">
+      <rect x="150" y="210" width="7" height="9"/><rect x="350" y="190" width="7" height="9"/><rect x="580" y="205" width="7" height="9"/><rect x="820" y="195" width="7" height="9"/><rect x="1050" y="200" width="7" height="9"/>
+    </g>
+    <g fill="#ff4d6d" opacity=".9">
+      <rect x="245" y="105" width="9" height="5"/><rect x="705" y="90" width="9" height="5"/><rect x="955" y="100" width="9" height="5"/>
+    </g>
+  </svg>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:0 14px;position:relative;z-index:2"><nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../survive-tokyo/" aria-current="page">Survive Tokyo</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/">Para empresas →</a></span></nav></div>
+
+<div class="wrap">
+<header>
+  <div class="brand">AGAINDEX · SALA DE SOBREVIVÊNCIA</div>
+  <h1>SURVIVE<br><span class="cor">TOKYO</span></h1>
+  <p class="sub">Você desembarca em Tóquio com o bolso apertado e precisa atravessar os dias: <b>dormir, comer, andar, tomar banho</b> — cada escolha cobra em iene ou em energia. Sem login, tudo neste aparelho.</p>
+  <div class="legenda">
+    <span><span class="ponto-fonte">●</span> preço real do banco da casa, com fonte e data</span>
+    <span><span class="ponto-est">○</span> estimativa declarada do jogo</span>
+  </div>
+</header>
+
+<section id="inicio">
+  <div class="modos" role="group" aria-label="Escolha o desafio">
+    <button class="modo" type="button" data-modo="dia">
+      <div class="m-nome">Um dia só</div><div class="m-grana">¥2.000</div>
+      <div class="m-desc">24 horas em Tóquio. Dormir bem ou comer bem: os dois, não dá.</div>
+    </button>
+    <button class="modo" type="button" data-modo="semana">
+      <div class="m-nome">A semana apertada</div><div class="m-grana">¥10.000</div>
+      <div class="m-desc">7 dias. Hotel toda noite estoura o bolso — vai ter que inventar.</div>
+    </button>
+    <button class="modo" type="button" data-modo="folga">
+      <div class="m-nome">Semana com folga</div><div class="m-grana">¥20.000</div>
+      <div class="m-desc">7 dias respirando. O desafio é terminar com estilo, não só vivo.</div>
+    </button>
+  </div>
+  <p class="melhor" id="melhor"></p>
+</section>
+
+<div class="hud" id="hud" aria-live="polite">
+  <div class="hud-top">
+    <div class="hud-dia" id="hudDia">Dia 1 <span class="fase" id="hudFase"></span></div>
+    <div class="hud-grana" id="hudGrana">¥10.000</div>
+  </div>
+  <div class="medidores">
+    <div class="med"><div class="rot"><span>DINHEIRO</span><b id="rotGrana"></b></div><div class="trilho"><i id="barraGrana"></i></div></div>
+    <div class="med"><div class="rot"><span>ENERGIA</span><b id="rotEnergia"></b></div><div class="trilho"><i id="barraEnergia"></i></div></div>
+  </div>
+  <div class="despensa" id="despensa"></div>
+</div>
+
+<section class="cena" id="cena"></section>
+
+<section class="veredito" id="veredito"></section>
+<p id="recado" role="status"></p>
+
+<section class="diario" id="diario"><h2>DIÁRIO DE BORDO</h2><ul id="diarioLista"></ul></section>
+
+<section class="fontes">
+  <h2>DE ONDE VÊM OS PREÇOS ●</h2>
+  <ul>
+    <li><b>Ovos ¥314 · Leite ¥248</b> — varejo oficial do governo (総務省統計局, via e-Stat), cidade de Saitama, outubro/2026; coletado pela casa em 30/11/2026. É a cidade vizinha, não Tóquio — por isso o selo diz a cidade.</li>
+    <li><b>Arroz 5 kg ¥2.740</b> — Ministério da Agricultura (農林水産省 KSP-POS, nacional, semanal), semana de 23–29/11/2026; coletado em 07/12/2026. Mora na <a href="../../cesta/">cesta da casa</a>.</li>
+    <li><b>Sentō ¥550</b> — tarifa oficial com teto por lei provincial (統制額） de Saitama, valendo desde 01/04/2026, lida no <a href="../../casa/banho.html">diretório de banhos</a>. Tóquio tem tarifa própria; o jogo usa a lida e diz isso.</li>
+    <li><b>Café com chuveiro: pacote ¥590, chuveiro grátis, sala privativa</b> — lojas 快活CLUB lidas na página oficial em 09/12/2026 (Nagano/Niigata) no <a href="../../diretorio/banhos.html">diretório de banhos e cafés</a>. A noite inteira no café é estimativa ○; o chuveiro grátis é fato ●.</li>
+    <li>Todo o resto — trem, onigiri, cápsula, hostel, bico — é <b>estimativa declarada ○</b>: número redondo do jogo, nunca apresentado como preço conferido.</li>
+  </ul>
+</section>
+<p class="nota">A cidade sorteia imprevistos honestos: chuva, desconto, moeda no chão. Energia zerada cobra pedágio no dia seguinte. Termine no vermelho e a semana acaba mais cedo.</p>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px;position:relative;z-index:2"><div class="agxfoot"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../survive-tokyo/">Survive Tokyo</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../empresa/">Para empresas</a><a href="../../empresa/terms.html">Termos</a><a href="../../empresa/privacy.html">Privacidade</a><a href="../../empresa/legal.html">Legal</a></div></div>
+
+<script>
+/*__CORE_INICIO__*/
+"use strict";
+var MODOS = {
+  dia:    { nome: "Um dia só",          dias: 1, grana: 2000 },
+  semana: { nome: "A semana apertada",  dias: 7, grana: 10000 },
+  folga:  { nome: "Semana com folga",   dias: 7, grana: 20000 }
+};
+/* fonte: "real" = preço do banco da casa (fonte+data na tela) · "est" = estimativa declarada */
+var FASES = [
+  { id:"manha", hora:"07:00", rotulo:"manhã", titulo:"Acordou. E o café da manhã?",
+    texto:"A cidade já está de pé. O estômago também. Comer bem agora segura a energia até a noite — pular cobra depois.",
+    opcoes:[
+      { nome:"Mercado: ovos + leite", desc:"Pacote de ovos e caixa de leite. Rende 3 manhãs na despensa.", preco:562, energia:14, tag:"mercado", fonte:"real", fonteTxt:"● ovos ¥314 + leite ¥248 — varejo oficial e-Stat, Saitama, out/2026", despensa:3 },
+      { nome:"Onigiri da loja de conveniência", desc:"Um triângulo de arroz, comido andando.", preco:160, energia:8, tag:"konbini", fonte:"est", fonteTxt:"○ estimativa declarada" },
+      { nome:"Pular o café", desc:"Água da torneira e coragem. A energia sente.", preco:0, energia:-10, tag:"jejum", fonte:"est", fonteTxt:"○ grátis, e o corpo sabe" }
+    ]},
+  { id:"andar", hora:"10:00", rotulo:"deslocamento", titulo:"Atravessar a cidade",
+    texto:"O compromisso é do outro lado de Tóquio. Trem é rápido e cobra; a pé é grátis e cobra de outro jeito.",
+    opcoes:[
+      { nome:"Trem, um trecho", desc:"Senta, olha a cidade passar, chega inteiro.", preco:180, energia:-2, tag:"trem", fonte:"est", fonteTxt:"○ estimativa declarada" },
+      { nome:"A pé, vendo a cidade", desc:"Uma hora de rua, vitrine e desvio bonito. As pernas pagam.", preco:0, energia:-16, tag:"andarilho", fonte:"est", fonteTxt:"○ grátis" },
+      { nome:"Passe do dia", desc:"Trem o dia todo sem pensar. Sobra fôlego pra noite.", preco:600, energia:4, tag:"passe", fonte:"est", fonteTxt:"○ estimativa declarada" }
+    ]},
+  { id:"tarde", hora:"15:00", rotulo:"tarde", titulo:"A tarde é sua. E agora?",
+    texto:"Diversão, descanso ou um bico pra reforçar o bolso. A semana inteira é feita dessas tardes.",
+    opcoes:[
+      { nome:"Bico: entregar panfletos", desc:"Três horas na esquina movimentada. O bolso agradece, o corpo nem tanto.", preco:-1500, energia:-18, tag:"bico", fonte:"est", fonteTxt:"○ ganho estimado" },
+      { nome:"Parque e banco na sombra", desc:"Deita, olha o céu entre os prédios, recarrega de graça.", preco:0, energia:16, tag:"parque", fonte:"est", fonteTxt:"○ grátis" },
+      { nome:"Museu pequeno", desc:"Uma exposição, ar-condicionado e cabeça cheia de ideia boa.", preco:500, energia:6, tag:"cultura", fonte:"est", fonteTxt:"○ estimativa declarada" },
+      { nome:"Fliperama", desc:"Fichas, luz neon e a ilusão de que a próxima é a boa.", preco:500, energia:2, tag:"fliperama", fonte:"est", fonteTxt:"○ estimativa declarada" }
+    ]},
+  { id:"noite", hora:"21:00", rotulo:"noite", titulo:"Banho e cama: onde a noite acontece?",
+    texto:"A decisão que manda no orçamento. Banho de verdade e cama de verdade custam; improviso cobra em energia.",
+    opcoes:[
+      { nome:"Hostel, cama em dormitório", desc:"Banho, cama e gente do mundo inteiro roncando junto.", preco:2800, energia:70, tag:"hostel", fonte:"est", fonteTxt:"○ estimativa declarada" },
+      { nome:"Hotel cápsula", desc:"Uma gaveta com luz, TV e silêncio. Dorme como astronauta pobre.", preco:3200, energia:80, tag:"capsula", fonte:"est", fonteTxt:"○ estimativa declarada" },
+      { nome:"Noite no café com chuveiro", desc:"Sala privativa, chuveiro grátis, poltrona que reclina. O clássico de quem mora na cidade sem morar.", preco:1480, energia:45, tag:"cafe", fonte:"est", fonteTxt:"○ noite estimada · ● chuveiro grátis e privativa lidos em 09/12/2026" },
+      { nome:"Sentō + banco do parque", desc:"Banho de verdade na casa de banho pública, depois o banco mais honesto do bairro.", preco:550, energia:22, tag:"sento", fonte:"real", fonteTxt:"● sentō ¥550 — tarifa oficial de Saitama desde 01/04/2026 (diretório da casa)" },
+      { nome:"Só o banco do parque", desc:"Sem banho, sem cama. A cidade empresta o banco e cobra o resto.", preco:0, energia:8, tag:"banco", fonte:"est", fonteTxt:"○ grátis, e amanhã você sente" }
+    ]}
+];
+var EVENTOS = [
+  { nome:"Chuva de repente", texto:"O céu fecha sem avisar. Quem andou a pé chega molhado; quem tinha passe, só olha.", aplica:function(s){ if(s.ultimaTag==="andarilho"){ s.energia-=10; return "Energia −10: roupa molhada, humor idem."; } return "Você estava coberto. A chuva virou paisagem."; } },
+  { nome:"Moeda no chão", texto:"Brilho no asfalto perto da estação: uma moeda de ¥100 esperando dono.", aplica:function(s){ s.grana+=100; return "+¥100 no bolso."; } },
+  { nome:"Bentō com desconto", texto:"A loja marca o bentō da noite com etiqueta de desconto. Jantar resolvido por metade do caminho.", aplica:function(s){ if(s.grana>=200){ s.grana-=200; s.energia+=10; return "−¥200, energia +10. Etiqueta salvadora."; } return "Sem nem ¥200 pra etiqueta. A vitrine fica pra outro dia."; } },
+  { nome:"Trem atrasado", texto:"Anúncio na plataforma, todo mundo suspira junto. Vinte minutos parados.", aplica:function(s){ s.energia-=6; return "Energia −6 de espera em pé."; } },
+  { nome:"Arroz em oferta no mercado", texto:"Saco de 5 kg na prateleira da entrada, preço da cesta da casa. Pra quem tem onde cozinhar, é ouro; pra você, é peso.", aplica:function(s){ return "Você olha, faz a conta e segue. Sem cozinha, o saco é só bonito."; } },
+  { nome:"Convite inesperado", texto:"Um conhecido de conhecido chama pra um chá no parque. Conversa boa não custa nada.", aplica:function(s){ s.energia+=8; return "Energia +8. Gente também alimenta."; } },
+  { nome:"Dor nas costas", texto:"A noite mal dormida cobra no meio da tarde, sem desconto.", aplica:function(s){ if(s.energia<35){ s.energia-=8; return "Energia −8. O banco de ontem mandou lembranças."; } return "Você alonga, respira e segue. Dessa vez passou."; } }
+];
+function novoJogo(modoId, rng){
+  var m = MODOS[modoId];
+  return { modo:modoId, diasTotal:m.dias, granaInicial:m.grana, grana:m.grana,
+    energia:70, dia:1, fase:0, despensa:0, tags:{}, diario:[], ultimaTag:null,
+    eventoHoje:false, fim:false, motivoFim:null, rng:rng||Math.random };
+}
+function opcoesDaFase(s){
+  var f = FASES[s.fase], ops = f.opcoes.slice();
+  if(f.id==="tarde" && s.dia%2===0){
+    ops = ops.map(function(op){ return op.tag==="bico"
+      ? { nome:"Procurar bico e não achar", desc:"Hoje a esquina já tem gente demais. Volta de mão vazia.", preco:0, energia:-6, tag:"sem-bico", fonte:"est", fonteTxt:"○ bico não é todo dia" }
+      : op; });
+  }
+  if(f.id==="manha" && s.despensa>0){
+    ops.unshift({ nome:"Ovos e leite da despensa", desc:"Já está pago. Cozinha, come sentado, sai gente.", preco:0, energia:16, tag:"despensa", fonte:"real", fonteTxt:"● já pago: ovos ¥314 + leite ¥248 (e-Stat, Saitama, out/2026)", usaDespensa:true });
+  }
+  return ops;
+}
+function aplicarEscolha(s, op){
+  s.grana -= op.preco;
+  s.energia = Math.max(0, Math.min(100, s.energia + op.energia));
+  s.ultimaTag = op.tag;
+  s.tags[op.tag] = (s.tags[op.tag]||0)+1;
+  if(op.despensa) s.despensa += op.despensa;
+  if(op.usaDespensa) s.despensa -= 1;
+  s.diario.push({ dia:s.dia, fase:FASES[s.fase].rotulo, nome:op.nome, delta:-op.preco });
+  if(s.grana < 0){ s.fim = true; s.motivoFim = "vermelho"; return { fim:true }; }
+  /* evento honesto: 40% ao fim da tarde, uma vez por dia */
+  var evento = null;
+  if(FASES[s.fase].id==="tarde" && !s.eventoHoje && s.rng() < 0.4){
+    s.eventoHoje = true;
+    var ev = EVENTOS[Math.floor(s.rng()*EVENTOS.length)];
+    var efeito = ev.aplica(s);
+    s.energia = Math.max(0, Math.min(100, s.energia));
+    evento = { nome:ev.nome, texto:ev.texto, efeito:efeito };
+    s.diario.push({ dia:s.dia, fase:"imprevisto", nome:ev.nome, delta:0 });
+    if(s.grana < 0){ s.fim = true; s.motivoFim = "vermelho"; return { fim:true, evento:evento }; }
+  }
+  s.fase += 1;
+  if(s.fase >= FASES.length){
+    s.fase = 0; s.eventoHoje = false;
+    if(s.dia >= s.diasTotal){ s.fim = true; s.motivoFim = "completou"; }
+    else {
+      s.dia += 1;
+      if(s.energia <= 5){ s.energia = 25; s.diario.push({ dia:s.dia, fase:"manhã", nome:"Corpo cobrou: acordou quebrado e perdeu a manhã", delta:0 }); }
+    }
+  }
+  return { fim:s.fim, evento:evento };
+}
+function estiloDe(s){
+  var t = s.tags, pares = Object.keys(t).map(function(k){return [k,t[k]];}).sort(function(a,b){return b[1]-a[1];});
+  var topo = pares.length ? pares[0][0] : "";
+  var mapa = { cafe:"Morador de café com chuveiro", banco:"Filósofo do banco de parque", sento:"Devoto do sentō", hostel:"Cidadão do dormitório", capsula:"Astronauta de gaveta", bico:"Panfleteiro profissional", andarilho:"Andarilho de Tóquio", mercado:"Economista da despensa", despensa:"Economista da despensa", cultura:"Turista de museu pequeno", fliperama:"Caçador de ficha", parque:"Sócio do banco na sombra", passe:"Dono do passe do dia", trem:"Passageiro exemplar", konbini:"Cliente fiel da conveniência", jejum:"Monge do jejum urbano" };
+  return mapa[topo] || "Sobrevivente discreto";
+}
+function veredito(s){
+  var sobrou = s.grana, estilo = estiloDe(s);
+  if(s.motivoFim==="vermelho") return { titulo:"A cidade venceu no dia "+s.dia, estilo:estilo, texto:"O bolso zerou e passou do zero. Tóquio não perdoa quem dorme em cama cara com orçamento de banco de parque. Tenta de novo: café com chuveiro e sentō são seus amigos." };
+  var nota = sobrou >= s.granaInicial*0.35 ? "e ainda sobrou pra comemorar" : sobrou >= 500 ? "com o bolso respirando" : "no fio da navalha, mas de pé";
+  return { titulo:"Sobreviveu "+(s.diasTotal===1?"ao dia":"à semana")+" "+nota, estilo:estilo,
+    texto:"Terminou com ¥"+sobrou.toLocaleString("ja-JP")+" de ¥"+s.granaInicial.toLocaleString("ja-JP")+" e energia "+s.energia+"/100. Estilo de sobrevivência: "+estilo.toLowerCase()+"." };
+}
+/*__CORE_FIM__*/
+
+/* ===== tela ===== */
+var $ = function(id){ return document.getElementById(id); };
+var jogo = null, granaMostrada = 0, animId = null;
+var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function yen(n){ return (n<0?"−¥":"¥") + Math.abs(n).toLocaleString("ja-JP"); }
+function ceuDaFase(){
+  var f = jogo ? FASES[jogo.fase].id : "noite";
+  var ceus = { manha:["linear-gradient(180deg,#2b3a6b 0%,#7a5a7e 55%,#0b0e1a 100%)",1,.15],
+               andar:["linear-gradient(180deg,#1d3a6e 0%,#3a5a8e 55%,#0b0e1a 100%)",1,0],
+               tarde:["linear-gradient(180deg,#3a2b5e 0%,#8e4a5e 55%,#0b0e1a 100%)",.55,.35],
+               noite:["linear-gradient(180deg,#070a18 0%,#141a36 60%,#0b0e1a 100%)",0,1] };
+  var c = ceus[f] || ceus.noite;
+  $("ceu").style.background = c[0];
+  $("sol").style.opacity = c[1]; $("lua").style.opacity = c[2];
+}
+function animaGrana(){
+  cancelAnimationFrame(animId);
+  var alvo = jogo.grana, de = granaMostrada, t0 = performance.now(), dur = reduzido ? 1 : 550;
+  function passo(t){
+    var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    granaMostrada = Math.round(de + (alvo-de)*e);
+    $("hudGrana").textContent = yen(granaMostrada);
+    if(p<1) animId = requestAnimationFrame(passo);
+  }
+  animId = requestAnimationFrame(passo);
+}
+function pintaHud(){
+  $("hudDia").innerHTML = "Dia " + jogo.dia + " de " + jogo.diasTotal + ' <span class="fase">· ' + FASES[jogo.fase].rotulo + " " + FASES[jogo.fase].hora + "</span>";
+  $("hudGrana").classList.toggle("apertado", jogo.grana < jogo.granaInicial*0.15);
+  $("barraGrana").style.width = Math.max(0, Math.min(100, jogo.grana/jogo.granaInicial*100)) + "%";
+  $("rotGrana").textContent = yen(jogo.grana) + " de " + yen(jogo.granaInicial);
+  $("barraEnergia").style.width = jogo.energia + "%";
+  $("rotEnergia").textContent = jogo.energia + "/100";
+  $("despensa").innerHTML = jogo.despensa>0 ? "Despensa: <b>" + jogo.despensa + " manhã(s)</b> de ovos e leite já pagas." : "";
+  animaGrana(); ceuDaFase();
+}
+function pintaDiario(){
+  $("diario").classList.add("on");
+  $("diarioLista").innerHTML = jogo.diario.slice().reverse().map(function(d){
+    var delta = d.delta===0 ? "" : '<span class="delta '+(d.delta>0?"mais":"menos")+'">'+(d.delta>0?"+":"−")+"¥"+Math.abs(d.delta).toLocaleString("ja-JP")+"</span>";
+    return "<li><b>Dia "+d.dia+" · "+d.fase+"</b> — "+d.nome+delta+"</li>";
+  }).join("");
+}
+function pintaCena(evento){
+  var f = FASES[jogo.fase], ops = opcoesDaFase(jogo);
+  var html = '<div class="cena-card"><div class="cena-hora">DIA '+jogo.dia+" · "+f.hora+" · "+f.rotulo.toUpperCase()+'</div>'
+    + '<div class="cena-titulo">'+f.titulo+'</div><p class="cena-texto">'+f.texto+'</p><div class="opcoes">';
+  ops.forEach(function(op,i){
+    var semGrana = op.preco > 0 && op.preco > jogo.grana && jogo.diasTotal>1 && f.id!=="noite";
+    var valor = op.preco<0 ? "+"+yen(-op.preco) : op.preco===0 ? "¥0" : yen(op.preco);
+    var efeito = (op.energia>0?"energia +"+op.energia:op.energia<0?"energia "+op.energia:"energia ±0") + (semGrana?" · não cabe no bolso":"");
+    html += '<button class="opcao" type="button" data-i="'+i+'"'+(semGrana?" disabled":"")+'>'
+      + '<span class="tecla">'+(i+1)+'</span><span class="meio"><span class="o-nome">'+op.nome+'</span>'
+      + '<span class="o-desc" style="display:block">'+op.desc+'</span>'
+      + '<span class="o-fonte '+(op.fonte==="real"?"ponto-fonte":"ponto-est")+'" style="display:block">'+op.fonteTxt+'</span></span>'
+      + '<span class="o-preco"><span class="o-valor'+(op.preco<0?" ganha":"")+'">'+valor+'</span>'
+      + '<span class="o-efeito" style="display:block">'+efeito+'</span></span></button>';
+  });
+  html += "</div>";
+  if(evento) html += '<div class="evento"><div class="e-rot">IMPREVISTO · '+evento.nome.toUpperCase()+'</div><p class="e-texto">'+evento.texto+' <b>'+evento.efeito+'</b></p></div>';
+  html += "</div>";
+  $("cena").innerHTML = html;
+  $("cena").classList.add("on");
+  Array.prototype.forEach.call($("cena").querySelectorAll(".opcao"), function(btn){
+    btn.addEventListener("click", function(){ escolhe(ops[+btn.dataset.i]); });
+  });
+  pintaHud();
+}
+function escolhe(op){
+  var r = aplicarEscolha(jogo, op);
+  pintaDiario();
+  if(r.fim){ pintaHud(); mostraVeredito(); }
+  else pintaCena(r.evento);
+  window.scrollTo({ top: $("hud").offsetTop - 60, behavior: reduzido ? "auto" : "smooth" });
+}
+function mostraVeredito(){
+  $("cena").classList.remove("on"); $("cena").innerHTML = "";
+  var v = veredito(jogo);
+  var textoPost = "SURVIVE TOKYO · AGAINDEX\n" + v.titulo + "\nSobrou " + yen(jogo.grana) + " de " + yen(jogo.granaInicial) + " · energia " + jogo.energia + "/100\nEstilo: " + v.estilo;
+  var melhor = null;
+  try {
+    melhor = JSON.parse(localStorage.getItem("survive-tokyo-melhor") || "null");
+    if(jogo.motivoFim==="completou" && (!melhor || jogo.grana > melhor.grana)){
+      melhor = { grana:jogo.grana, modo:MODOS[jogo.modo].nome, estilo:v.estilo };
+      localStorage.setItem("survive-tokyo-melhor", JSON.stringify(melhor));
+    }
+  } catch(e){}
+  $("veredito").innerHTML = '<div class="cartao"><div class="v-rot">VEREDITO · '+MODOS[jogo.modo].nome.toUpperCase()+'</div>'
+    + '<div class="v-titulo">'+v.titulo+'</div><div class="v-estilo">'+v.estilo+'</div>'
+    + '<div class="v-numeros"><div class="v-num"><div class="n">'+yen(jogo.grana)+'</div><div class="r">SOBROU</div></div>'
+    + '<div class="v-num"><div class="n">'+jogo.energia+'/100</div><div class="r">ENERGIA</div></div>'
+    + '<div class="v-num"><div class="n">'+jogo.dia+'/'+jogo.diasTotal+'</div><div class="r">DIAS</div></div></div>'
+    + '<p class="v-texto">'+v.texto+'</p>'
+    + '<div class="v-acoes"><button class="btn principal" type="button" id="btnDeNovo">Jogar de novo</button>'
+    + '<button class="btn fantasma" type="button" id="btnCopiar">Copiar veredito</button>'
+    + '<button class="btn fantasma" type="button" id="btnCompartilhar">Compartilhar</button></div></div>';
+  $("veredito").classList.add("on");
+  $("btnDeNovo").addEventListener("click", voltaInicio);
+  $("btnCopiar").addEventListener("click", function(){
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(textoPost).then(function(){ recado("Veredito copiado. Cola onde quiser."); }, function(){ recado(textoPost); });
+    else recado(textoPost);
+  });
+  $("btnCompartilhar").addEventListener("click", function(){
+    if(navigator.share) navigator.share({ title:"SURVIVE TOKYO · AGAINDEX", text:textoPost }).catch(function(){});
+    else if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(textoPost).then(function(){ recado("Sem compartilhamento neste aparelho — veredito copiado."); });
+    else recado(textoPost);
+  });
+  pintaMelhor();
+}
+function recado(t){ $("recado").textContent = t; }
+function pintaMelhor(){
+  var m = null;
+  try { m = JSON.parse(localStorage.getItem("survive-tokyo-melhor") || "null"); } catch(e){}
+  $("melhor").innerHTML = m ? "Seu melhor até agora: sobrou <b>"+yen(m.grana)+"</b> em “"+m.modo+"” — "+m.estilo+"." : "";
+}
+function comeca(modo){
+  jogo = novoJogo(modo);
+  granaMostrada = jogo.grana;
+  $("inicio").style.display = "none";
+  $("veredito").classList.remove("on"); $("veredito").innerHTML = "";
+  $("diario").classList.remove("on"); $("diarioLista").innerHTML = "";
+  $("hud").classList.add("on");
+  recado("");
+  pintaCena(null);
+}
+function voltaInicio(){
+  jogo = null;
+  $("hud").classList.remove("on");
+  $("cena").classList.remove("on"); $("cena").innerHTML = "";
+  $("veredito").classList.remove("on"); $("veredito").innerHTML = "";
+  $("diario").classList.remove("on");
+  $("inicio").style.display = "";
+  recado("");
+  ceuDaFase(); pintaMelhor();
+  window.scrollTo({ top:0, behavior: reduzido ? "auto" : "smooth" });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".modo"), function(b){
+  b.addEventListener("click", function(){ comeca(b.dataset.modo); });
+});
+document.addEventListener("keydown", function(e){
+  if(!jogo || jogo.fim) return;
+  var n = parseInt(e.key, 10);
+  if(n>=1 && n<=5){
+    var btns = $("cena").querySelectorAll(".opcao:not(:disabled)");
+    var ops = opcoesDaFase(jogo).filter(function(op){ return !(op.preco>0 && op.preco>jogo.grana && jogo.diasTotal>1 && FASES[jogo.fase].id!=="noite"); });
+    if(ops[n-1]) escolhe(ops[n-1]);
+  }
+});
+ceuDaFase(); pintaMelhor();
+</script>
+</body>
+</html>
