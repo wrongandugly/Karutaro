@@ -10,6 +10,13 @@ name: JVGT — juiz (aplica a prova visual)
 # jvgt/rodar-juiz.json (push) ou disparar manualmente.
 
 on:
+  push:
+    paths:
+      - 'jvgt/juiz.py'
+      - 'jvgt/sonda.py'
+      - 'jvgt/teste_juiz.py'
+      - 'jvgt/rodar-juiz.json'
+      - '.github/workflows/jvgt-juiz.yml'
   schedule:
     - cron: '0 12 * * 0'  # domingo 21:00 JST
   workflow_dispatch:
