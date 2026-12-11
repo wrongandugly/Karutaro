@@ -15,7 +15,7 @@ A caixa (tabela jvgt_envios + bucket jvgt-fotos) é correio, não arquivo:
 Sem a chave secreta no ambiente, imprime e sai com 0 (nunca derruba nada).
 A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa (intake_sb.py).
 """
-import json, os, sys, urllib.request, urllib.error
+import json, os, re, sys, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,14 +49,34 @@ def sb(method, path, payload=None, raw=False, content_type="application/json"):
         return r.status, (json.loads(corpo) if corpo.strip() else None)
 
 
+def _id_seguro(envio_id):
+    """envio_id vem da caixa (anon insere): so slug simples pode
+    virar caminho de bucket / filtro REST com a chave secreta."""
+    return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*",
+                             str(envio_id or ""))) \
+        and ".." not in str(envio_id)
+
+
+def _caminho_seguro(caminho):
+    """foto_path idem: sem .., sem absoluto; devolve quoted."""
+    partes = str(caminho or "").split("/")
+    if not caminho or any(p in ("", ".", "..") for p in partes):
+        return None
+    return "/".join(urllib.parse.quote(p, safe="") for p in partes)
+
+
 def parear(linhas):
     """Agrupa linhas por envio_id; devolve (completos, pendentes)."""
     por_envio = {}
     for l in linhas:
-        por_envio.setdefault(l["envio_id"], {})[l["tipo"]] = l
+        partes = por_envio.setdefault(l["envio_id"], {})
+        if l["tipo"] in partes:
+            partes["_duplicado"] = True  # nao arquiva nem apaga
+        partes[l["tipo"]] = l
     completos, pendentes = [], []
     for envio_id, partes in sorted(por_envio.items()):
-        if "foto" in partes and "gabarito" in partes:
+        if "foto" in partes and "gabarito" in partes \
+                and "_duplicado" not in partes:
             completos.append((envio_id, partes["foto"], partes["gabarito"]))
         else:
             pendentes.append((envio_id, partes))
@@ -65,9 +85,12 @@ def parear(linhas):
 
 def arquivar(envio_id, foto, gabarito):
     """Copia foto+gabarito pro bucket privado; True só se os dois subiram."""
-    caminho = foto.get("foto_path")
+    if not _id_seguro(envio_id):
+        log("envio_id fora do formato seguro — não arquiva, não apaga")
+        return False
+    caminho = _caminho_seguro(foto.get("foto_path"))
     if not caminho:
-        log(f"{envio_id}: linha foto sem foto_path — não arquiva, não apaga")
+        log(f"{envio_id}: foto_path ausente/inseguro — não arquiva, não apaga")
         return False
     status, dados = sb("GET", f"/storage/v1/object/jvgt-fotos/{caminho}", raw=True)
     if status != 200 or not dados:
@@ -114,10 +137,11 @@ def arquivar(envio_id, foto, gabarito):
 
 
 def apagar_da_caixa(envio_id, foto):
-    caminho = foto.get("foto_path")
+    caminho = _caminho_seguro(foto.get("foto_path"))
     if caminho:
         sb("DELETE", f"/storage/v1/object/jvgt-fotos/{caminho}")
-    sb("DELETE", f"/rest/v1/jvgt_envios?envio_id=eq.{envio_id}")
+    sb("DELETE", "/rest/v1/jvgt_envios?envio_id=eq."
+       + urllib.parse.quote(str(envio_id), safe=""))
 
 
 def tamanho_caixa():
@@ -150,7 +174,10 @@ def main():
         try:
             indice = json.loads(INDICE.read_text(encoding="utf-8"))
         except Exception:
-            pass
+            # indice corrompido != indice vazio: nao zera o historico
+            log("indice-caixa.json ilegivel — rodada abortada, "
+                "nada arquivado nem apagado")
+            return 1
     ja = {a["envio_id"] for a in indice.get("arquivados", [])}
 
     arquivados_agora = 0
