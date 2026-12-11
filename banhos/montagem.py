@@ -139,7 +139,10 @@ def _render_cafes(lugares_c, fichas_c):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         return mod.render(lugares_c, fichas_c)
-    except Exception:
+    except Exception as e:
+        print(f"montagem banhos: secao de cafes falhou "
+              f"({type(e).__name__}: {e}) — pagina sai sem ela",
+              file=sys.stderr)
         return "", ""
 
 
@@ -156,6 +159,10 @@ def _quem(fato):
     return "a página oficial"
 
 
+def _url_ok(url):
+    return str(url or "").startswith(("https://", "http://"))
+
+
 def _evidencia(fato):
     """Linha de fonte de um fato, COM O RÓTULO DA CAMADA:
     [OFICIAL] ou [SEGUNDO A FONTE] + nome da fonte + link +
@@ -168,7 +175,7 @@ def _evidencia(fato):
     partes = [f"[{rotulo}]"]
     if fato.get("fonte"):
         partes.append(_esc(fato["fonte"]))
-    if fato.get("url"):
+    if _url_ok(fato.get("url")):
         link_txt = "página da fonte" if sec else "página oficial"
         partes.append(
             f'<a href="{_esc(fato["url"])}" target="_blank" '
@@ -216,13 +223,17 @@ def _resp_horario(fato, consultou=False):
 
 def _resp_preco(fato, consultou=False):
     fato = fato or {}
-    if fato.get("veredito") == "PODE" and fato.get("valor") is not None:
-        r = f"<b>¥{int(fato['valor']):,}</b> (adulto)"
-        alt = fato.get("preco_alternativo") or []
+    valor = fato.get("valor")
+    if fato.get("veredito") == "PODE" \
+            and isinstance(valor, int) and not isinstance(valor, bool) \
+            and valor > 0:
+        r = f"<b>¥{valor:,}</b> (adulto)"
+        alt = [x for x in (fato.get("preco_alternativo") or [])
+               if isinstance(x, int) and not isinstance(x, bool) and x > 0]
         if alt:
             r += (f" — {_quem(fato)} publica também preço "
                   "noturno/de desconto: "
-                  + ", ".join(f"¥{int(x):,}" for x in alt) + ".")
+                  + ", ".join(f"¥{x:,}" for x in alt) + ".")
         return r
     if consultou:
         return ("<b>NÃO DIZ</b> — o preço do adulto não ficou "
@@ -287,7 +298,7 @@ def _bloco_casa(ficha, lugar):
                  f'{_esc(muni)} ({_esc(pref)}) — '
                  f'<a href="{_esc(maps)}" target="_blank" '
                  f'rel="noopener">Abrir no Google Maps →</a>'))
-    if url_of:
+    if _url_ok(url_of):
         curto = url_of.replace("https://", "").replace("http://", "")
         h.append(_qa("Site oficial",
                      f'<a href="{_esc(url_of)}" target="_blank" '
@@ -348,8 +359,10 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
     site"), separadas das que só aguardam na fila."""
     estacionados = set(estacionados or ())
     por_id = {c.get("id"): c for c in lugares}
-    lidas = [fichas[i] for i in sorted(fichas) if i in por_id]
-    orfas = [fichas[i] for i in sorted(fichas) if i not in por_id]
+    lidas = [fichas[i] for i in sorted(fichas)
+             if i in por_id and fichas[i].get("prefeitura")]
+    orfas = [fichas[i] for i in sorted(fichas)
+             if i not in por_id or not fichas[i].get("prefeitura")]
     na_fila = [c for c in lugares if c.get("id") not in fichas]
     n_lidas = len(lidas) + len(orfas)
     datas = [f.get("gerado_em") or "" for f in fichas.values()]
@@ -390,7 +403,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
                          'ainda:</div>')
             for c in fila_pref:
                 link = ""
-                if c.get("url_oficial"):
+                if _url_ok(c.get("url_oficial")):
                     link = (f' · <a href="{_esc(c["url_oficial"])}" '
                             f'target="_blank" rel="noopener">site '
                             f'oficial</a>')
@@ -407,7 +420,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
                          'oficial:</div>')
             for c in paradas_pref:
                 link = ""
-                if c.get("url_oficial"):
+                if _url_ok(c.get("url_oficial")):
                     link = (f' · <a href="{_esc(c["url_oficial"])}" '
                             f'target="_blank" rel="noopener">site '
                             f'oficial</a>')
