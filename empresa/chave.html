@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deposit your API key — Japan Ground Truth run</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:3rem auto;padding:0 1rem;line-height:1.55;color:#111}
+label{display:block;margin:1rem 0 .3rem;font-weight:600}
+input,select{width:100%;padding:.6rem;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+button{margin-top:1.4rem;padding:.8rem 1.6rem;border:0;border-radius:8px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}.ok{color:#0a6b2d}.erro{color:#b00020}
+small{color:#555}
+</style></head><body>
+<h1>Deposit your API key</h1>
+<p>Your key goes straight into our vault over HTTPS. It is used only
+during your run, never logged, and deleted when the run ends.
+Never send a key by email or chat.</p>
+<p id="semtoken" class="erro" hidden>This page needs your private run
+link (with its token). Ask us for a fresh link.</p>
+<form id="f">
+<label for="provedor">Provider</label>
+<select id="provedor">
+<option value="gemini">Google Gemini</option>
+<option value="openai">OpenAI</option>
+<option value="anthropic">Anthropic</option>
+<option value="groq">Groq</option>
+<option value="openrouter">OpenRouter</option>
+<option value="cloudflare">Cloudflare</option>
+<option value="outro">Other</option>
+</select>
+<label for="modelo">Model name</label>
+<input id="modelo" required maxlength="120" autocomplete="off"
+ placeholder="e.g. gemini-3.5-flash-lite">
+<label for="chave">API key</label>
+<input id="chave" type="password" required minlength="10" maxlength="500"
+ autocomplete="off">
+<button id="btn" type="submit">Deposit key in the vault</button>
+<p id="msg" role="status"></p>
+<small>The run token in your link is never stored — only its SHA-256
+fingerprint, so the judge can find your key and nobody else can read
+it back. This page cannot display deposited keys.</small>
+</form>
+<script>
+const SB="https://epfntdlcewejocymrmxh.supabase.co";
+const PUB="sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI";
+const token=new URLSearchParams(location.search).get("t")||"";
+if(token.length<16){document.getElementById("semtoken").hidden=false;
+ document.getElementById("btn").disabled=true;}
+async function sha256(txt){
+ const buf=await crypto.subtle.digest("SHA-256",
+  new TextEncoder().encode(txt));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+document.getElementById("f").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=document.getElementById("btn"),msg=document.getElementById("msg");
+ btn.disabled=true;msg.textContent="Depositing…";msg.className="";
+ try{
+  const hash=await sha256(token);
+  const r=await fetch(SB+"/rest/v1/corrida_chaves",{method:"POST",
+   headers:{apikey:PUB,Authorization:"Bearer "+PUB,
+    "Content-Type":"application/json",Prefer:"return=minimal"},
+   body:JSON.stringify({corrida_token_hash:hash,
+    provedor:document.getElementById("provedor").value,
+    modelo:document.getElementById("modelo").value.trim(),
+    chave:document.getElementById("chave").value.trim()})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  document.getElementById("chave").value="";
+  msg.textContent="Key deposited. You can close this page — we will run the exam and delete the key when it ends.";
+  msg.className="ok";
+ }catch(err){
+  msg.textContent="Deposit failed ("+err.message+"). Nothing was stored; try again or ask for a fresh link.";
+  msg.className="erro";btn.disabled=false;
+ }
+});
+</script></body></html>
