@@ -27,6 +27,7 @@
   .selo.pronta { color:var(--ok); }
   .selo.enviando { color:var(--mut); }
   .selo.erro { color:var(--err); }
+  .apagar { width:100%; background:none; border:0; border-top:1px solid var(--line); color:var(--err); font-size:12px; font-weight:700; padding:9px 6px; cursor:pointer; }
   .vazio { color:var(--mut); text-align:center; padding:28px 10px; font-size:14px; }
   #limpar { display:none; margin:18px auto 0; background:none; border:1px solid var(--line); color:var(--mut); border-radius:10px; padding:10px 16px; font-size:13px; cursor:pointer; }
   /* tela do gabarito */
@@ -103,10 +104,10 @@
   </div>
 </div>
 
-<footer>Link privado — guarde só pra você.<br>Foto e gabarito caem na caixa de entrada do banco; nada aqui é público.<br><span id="versao"></span></footer>
+<footer>Link privado — guarde só pra você.<br>Foto e gabarito caem na caixa de entrada privada; o robô-carteiro arquiva no cofre privado. Nada aqui é público.<br>Errou a foto? Botão 🗑 em cada uma: o pedido é registrado e o carteiro apaga.<br><span id="versao"></span></footer>
 
 <script>
-const VERSAO = "2026-12-11c";
+const VERSAO = "2026-12-11d";
 // Auto-atualizacao: se o navegador serviu uma copia velha da pagina, busca a
 // versao atual e recarrega uma vez. Silencioso se falhar (sem sinal etc.).
 (async () => {
@@ -148,8 +149,9 @@ function desenhar() {
     const selo = { pendente: "sem gabarito", pronta: "pronta ✓", enviando: "enviando…", erro: "erro — tocar p/ tentar" }[it.status] || it.status;
     const detalhe = it.status === "erro" && it.erroDetalhe
       ? `<div style="font-size:10px;color:var(--mut);text-align:center;padding:0 6px 6px;word-break:break-word;">${it.erroDetalhe}</div>` : "";
-    div.innerHTML = `<img src="${it.thumb}" alt=""><div class="selo ${it.status}">${selo}</div>${detalhe}`;
-    div.onclick = () => tocar(it);
+    div.innerHTML = `<img src="${it.thumb}" alt=""><div class="selo ${it.status}">${selo}</div>${detalhe}<button class="apagar">🗑 Apagar foto</button>`;
+    div.querySelector("img").onclick = () => tocar(it);
+    div.querySelector(".apagar").onclick = ev => { ev.stopPropagation(); pedirApagar(it); };
     grade.appendChild(div);
   }
   $("nTotal").textContent = itens.length;
@@ -157,6 +159,28 @@ function desenhar() {
   $("nPendentes").textContent = pendentes;
   $("vazio").style.display = itens.length ? "none" : "block";
   $("limpar").style.display = prontas ? "block" : "none";
+}
+
+// Apagar: a pagina so REGISTRA o pedido (anon nunca apaga direto).
+// O robo-carteiro executa na proxima rodada (de hora em hora): foto e
+// gabarito saem da caixa. Se ja tiver sido arquivada, o pedido fica
+// registrado pra decisao — nada some em silencio.
+async function pedirApagar(it) {
+  if (!confirm("Apagar esta foto? O pedido é registrado agora e o robô-carteiro apaga da caixa na próxima rodada (até 1 hora). Ela sai da sua lista já.")) return;
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/jvgt_envios`, {
+      method: "POST",
+      headers: { ...HEADERS, "Content-Type": "application/json" },
+      body: JSON.stringify({ envio_id: it.envio_id, tipo: "apagar" })
+    });
+    if (!r.ok) throw new Error("apagar " + r.status);
+  } catch (e) {
+    alert("Não consegui registrar o pedido de apagar (sem sinal?). A foto continua na lista — tente de novo.");
+    return;
+  }
+  itens = itens.filter(x => x.envio_id !== it.envio_id);
+  delete blobsPendentes[it.envio_id];
+  salvarLocal(); desenhar();
 }
 
 async function tocar(it) {
