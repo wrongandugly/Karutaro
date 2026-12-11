@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timer — TIME IT · AGAINDEX</title>
-<meta name="description" content="Temporizador com anel cinematográfico: ovo, chá, foco, cochilo. Alarme gerado no aparelho, tela acordada enquanto conta.">
+<meta name="description" content="Temporizador e método Pomodoro completo: foco, pausas, tomates do dia, tarefa atual e interrupções anotadas. Tudo guardado só no seu aparelho.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#0e0e10;color:#f5f5f2;-webkit-font-smoothing:antialiased;transition:background 1.2s ease}
@@ -41,6 +41,48 @@ h1 .cor{color:#ffd34d}
 .btn.principal.pausar{background:#f5f5f2}
 .btn.secundario{background:#26262b;color:#f5f5f2;padding:16px 24px}
 .btn:disabled{opacity:.35;cursor:default}
+
+/* --- Pomodoro --- */
+.modos{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.modo{border:1.5px solid #3a3a40;background:transparent;color:#8a8a84;border-radius:24px;padding:10px 22px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .12s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.modo:active{transform:scale(.96)}
+.modo.ativo{background:#f5f5f2;border-color:#f5f5f2;color:#111}
+.anel.fase-foco{stroke:#ff6b57}
+.anel.fase-curta{stroke:#3ddc84}
+.anel.fase-longa{stroke:#4da3ff}
+.anel.urgente{stroke:#ff5a4d}
+#tomates{font-size:17px;letter-spacing:3px;min-height:22px}
+#painelPom{display:none;text-align:center}
+body.pomodoro #painelPom{display:block}
+body.pomodoro #painelTimer{display:none}
+.tarefa{margin-top:20px}
+.tarefa label{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase;margin-bottom:8px}
+.tarefa input{width:min(92vw,440px);padding:13px 16px;border:1.5px solid #3a3a40;border-radius:16px;background:#17171b;color:#f5f5f2;font:inherit;font-size:16px;font-weight:600;text-align:center}
+.tarefa input::placeholder{color:#5c5c58}
+.tarefa input:focus{border-color:#ff6b57}
+.placar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.placar .caixa{background:#17171b;border:1px solid #26262b;border-radius:16px;padding:12px 18px;min-width:104px}
+.placar .num{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.placar .leg{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a8a84;text-transform:uppercase;margin-top:2px}
+.pomacoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn.interrupcao{background:#26262b;color:#f5f5f2;padding:13px 22px;font-size:14px}
+.btn.pular{background:transparent;border:1.5px solid #3a3a40;color:#b9b9b2;padding:13px 22px;font-size:14px}
+.config{margin-top:26px;background:#141417;border:1px solid #26262b;border-radius:20px;padding:18px 16px 14px;text-align:center}
+.config h2{font-size:12px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase}
+.config .presets{margin-top:14px}
+.config .campos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.config .campo{display:flex;flex-direction:column;gap:6px;align-items:center}
+.config .campo label{font-size:11px;font-weight:700;color:#8a8a84}
+.config .campo input{width:68px;padding:10px;border:1.5px solid #3a3a40;border-radius:12px;background:#17171b;color:#f5f5f2;font:inherit;font-size:16px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.historico{margin-top:22px;text-align:left;max-width:440px;margin-left:auto;margin-right:auto}
+.historico h2{font-size:12px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase;text-align:center}
+.historico ul{list-style:none;margin-top:10px}
+.historico li{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid #222227;font-size:14px;color:#b9b9b2}
+.historico li b{color:#f5f5f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metodo{margin-top:34px;text-align:left;max-width:56ch;margin-left:auto;margin-right:auto;color:#b9b9b2;font-size:15px;line-height:1.75}
+.metodo h2{color:#f5f5f2;font-size:20px;font-weight:900;letter-spacing:-.01em;text-align:center;margin-bottom:12px}
+.metodo p{margin-bottom:12px}
+.metodo b{color:#f5f5f2}
 .nota{margin-top:26px;font-size:12.5px;color:#8a8a84;line-height:1.65;max-width:46ch;margin-left:auto;margin-right:auto}
 #flash{position:fixed;inset:0;background:#ffd34d;opacity:0;pointer-events:none;z-index:60}
 #flash.on{animation:pisca 1.1s ease 3}
@@ -73,6 +115,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <h1>TIME <span class="cor">IT</span></h1>
 </header>
 
+<div class="modos" role="tablist" aria-label="Modo">
+<button class="modo ativo" id="modoTimer" type="button" role="tab" aria-selected="true">Temporizador</button>
+<button class="modo" id="modoPom" type="button" role="tab" aria-selected="false">🍅 Pomodoro</button>
+</div>
+
 <div class="palco" role="timer" aria-label="Tempo restante">
 <svg viewBox="0 0 300 300" aria-hidden="true">
 <circle class="trilha" cx="150" cy="150" r="138"></circle>
@@ -83,15 +130,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="rotulo">escolha um tempo</div>
 <div id="relogio">00:00</div>
 <div id="estado"></div>
+<div id="tomates" aria-label="Pomodoros do ciclo"></div>
 </div>
 </div>
 
+<div id="painelTimer">
 <div class="presets" id="presets"></div>
 
 <div class="personalizado">
 <input id="min" type="number" min="0" max="999" value="10" aria-label="Minutos"><span>min</span>
 <input id="seg" type="number" min="0" max="59" value="0" aria-label="Segundos"><span>seg</span>
 <button class="chip" id="usarPersonalizado" type="button">Usar esse tempo</button>
+</div>
+</div>
+
+<div id="painelPom">
+<div class="tarefa">
+<label for="tarefaAtual">Em que você está focando?</label>
+<input id="tarefaAtual" type="text" maxlength="80" placeholder="ex.: estudar japonês, escrever o relatório…" autocomplete="off">
+</div>
+<div class="placar">
+<div class="caixa"><div class="num" id="pomHoje">0</div><div class="leg">🍅 hoje</div></div>
+<div class="caixa"><div class="num" id="pomSessao">0</div><div class="leg">🍅 nesta sessão</div></div>
+<div class="caixa"><div class="num" id="pomInterrupcoes">0</div><div class="leg">interrupções hoje</div></div>
+</div>
+<div class="pomacoes">
+<button class="btn interrupcao" id="btnInterrupcao" type="button">✋ Registrar interrupção</button>
+<button class="btn pular" id="btnPular" type="button">Pular fase →</button>
+</div>
+<div class="config">
+<h2>Ritmo do ciclo</h2>
+<div class="presets" id="pomPresets"></div>
+<div class="campos">
+<div class="campo"><label for="cfgFoco">Foco (min)</label><input id="cfgFoco" type="number" min="1" max="180"></div>
+<div class="campo"><label for="cfgCurta">Pausa curta</label><input id="cfgCurta" type="number" min="1" max="60"></div>
+<div class="campo"><label for="cfgLonga">Pausa longa</label><input id="cfgLonga" type="number" min="1" max="90"></div>
+<div class="campo"><label for="cfgAte">🍅 até a longa</label><input id="cfgAte" type="number" min="2" max="12"></div>
+</div>
+</div>
+<div class="historico" id="historico"></div>
+<div class="metodo">
+<h2>O método Pomodoro</h2>
+<p>Criado por <b>Francesco Cirillo</b> no fim dos anos 1980 — o nome vem do timer de cozinha em formato de tomate que ele usava na universidade. A ideia é simples: em vez de brigar com uma tarefa enorme por horas, você trabalha em <b>blocos curtos de foco total</b>, separados por pausas de verdade.</p>
+<p>O ciclo clássico: <b>25 minutos de foco</b> numa única tarefa, <b>5 de pausa curta</b>, e depois de <b>4 pomodoros</b>, uma <b>pausa longa de 15 a 30 minutos</b>. Durante o foco, só a tarefa existe. Se algo interromper — uma mensagem, uma ideia, alguém chamando — você <b>anota a interrupção e volta</b>, sem matar o pomodoro. É pra isso que serve o botão ✋ aqui em cima.</p>
+<p>Por que funciona: o bloco curto torna começar fácil (“é só 25 minutos”), a pausa marcada protege o descanso sem culpa, e contar tomates transforma um dia difuso em progresso visível. Se um pomodoro é interrompido de verdade e abandonado, ele não conta — recomeça do zero, sem drama.</p>
+</div>
 </div>
 
 <div class="controles">
@@ -128,14 +211,14 @@ function desenhar(){
  relogio.textContent=fmt(restante);
  var frac=total>0?restante/total:0;
  anel.style.strokeDashoffset=CIRC*(1-frac);
- anel.className="anel"+(rodando&&restante<=10&&restante>0?" urgente":"");
+ anel.className="anel"+(modo==="pom"?" fase-"+pom.fase:"")+(rodando&&restante<=10&&restante>0?" urgente":"");
  if(total>0&&restante>0){
   var ang=(1-frac)*2*Math.PI;
   ponto.setAttribute("cx",150+138*Math.cos(ang));
   ponto.setAttribute("cy",150+138*Math.sin(ang));
   ponto.setAttribute("opacity",rodando?"1":"0.35");
  }else ponto.setAttribute("opacity","0");
- document.title=(rodando||restante>0?fmt(restante)+" · ":"")+"Timer — TIME IT · AGAINDEX";
+ document.title=(rodando||restante>0?fmt(restante)+(modo==="pom"?" "+NOME_FASE[pom.fase].toLowerCase():"")+" · ":"")+"Timer — TIME IT · AGAINDEX";
 }
 function escolher(segundos,nome,chip){
  parar(false);total=segundos;restante=segundos;rotuloAtual=nome;
@@ -163,11 +246,14 @@ async function acordada(ligar){
  }catch(e){}
 }
 document.addEventListener("visibilitychange",function(){if(rodando&&document.visibilityState==="visible")acordada(true)});
-function som(){
+function som(tipo){
  try{
   audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   if(audio.state==="suspended")audio.resume();
   var notas=[880,880,1174.66,880,1174.66,1567.98];
+  if(tipo==="foco")notas=[1318.5,1046.5,783.99];            /* foco acabou: desce, hora de pausar */
+  if(tipo==="pausa")notas=[659.25,880,1318.5,1318.5];       /* pausa acabou: sobe, volta pro foco */
+  if(tipo==="ciclo")notas=[783.99,1046.5,1318.5,1567.98,2093]; /* ciclo fechado: arpejo de celebração */
   notas.forEach(function(f,i){
    var o=audio.createOscillator(),g=audio.createGain();
    o.type="sine";o.frequency.value=f;
@@ -195,6 +281,7 @@ function confetes(){
  }
 }
 function terminou(){
+ if(modo==="pom"){pomTerminouFase();return}
  rodando=false;restante=0;desenhar();
  rotulo.textContent=rotuloAtual||"tempo";
  estado.textContent="acabou. "+(rotuloAtual?"("+rotuloAtual+")":"");
@@ -231,7 +318,7 @@ btnPrincipal.addEventListener("click",function(){
  fimEm=Date.now()+restante*1000;rodando=true;
  btnPrincipal.textContent="Pausar";btnPrincipal.className="btn principal pausar";
  btnMais.disabled=false;btnZerar.disabled=false;
- estado.textContent="contando…";
+ estado.textContent=modo==="pom"?(pom.fase==="foco"?"foco total — só a tarefa 🍅":"pausa de verdade — levanta, água, janela"):"contando…";
  document.body.classList.add("respirando");
  acordada(true);
  if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(function(){});
@@ -243,6 +330,7 @@ btnMais.addEventListener("click",function(){
  desenhar();
 });
 btnZerar.addEventListener("click",function(){
+ if(modo==="pom"){parar(false);pomCarregarFase(pom.fase);estado.textContent="fase reiniciada — os tomates ficam";return}
  parar(false);total=0;restante=0;rotuloAtual="";
  rotulo.textContent="escolha um tempo";estado.textContent="";
  btnPrincipal.disabled=true;btnPrincipal.textContent="Começar";btnPrincipal.className="btn principal";
@@ -255,6 +343,192 @@ document.addEventListener("keydown",function(e){
   e.preventDefault();if(!btnPrincipal.disabled)btnPrincipal.click();
  }
 });
+
+/* ================= Pomodoro =================
+   Método completo: foco → pausa curta → … → pausa longa a cada N
+   pomodoros. Contadores, tarefa e configuração só no aparelho. */
+var modo="timer";
+var NOME_FASE={foco:"FOCO",curta:"PAUSA CURTA",longa:"PAUSA LONGA"};
+var pom={fase:"foco",noCiclo:0,sessao:0};
+var POM_PADRAO={foco:25,curta:5,longa:15,ate:4};
+var pomDados={config:Object.assign({},POM_PADRAO),tarefa:"",dias:{}};
+try{
+ var salvo=JSON.parse(localStorage.getItem("agx-pomodoro")||"null");
+ if(salvo&&salvo.config){pomDados=salvo;pomDados.config=Object.assign({},POM_PADRAO,salvo.config);pomDados.dias=salvo.dias||{}}
+}catch(e){}
+function pomSalvar(){try{localStorage.setItem("agx-pomodoro",JSON.stringify(pomDados))}catch(e){}}
+function pomHoje(){
+ var d=new Date(),chave=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ if(!pomDados.dias[chave])pomDados.dias[chave]={pomodoros:0,interrupcoes:0,tarefas:{}};
+ return pomDados.dias[chave];
+}
+function duracaoFase(fase,cfg){return (fase==="foco"?cfg.foco:fase==="curta"?cfg.curta:cfg.longa)*60}
+/* próxima fase do ciclo: função pura, testável */
+function proximaFase(fase,noCiclo,ate){
+ if(fase==="curta")return{fase:"foco",noCiclo:noCiclo,fechouCiclo:false};
+ if(fase==="longa")return{fase:"foco",noCiclo:0,fechouCiclo:false};
+ var n=noCiclo+1;
+ if(n>=ate)return{fase:"longa",noCiclo:n,fechouCiclo:true};
+ return{fase:"curta",noCiclo:n,fechouCiclo:false};
+}
+function pomTomates(){
+ var ate=pomDados.config.ate,txt="";
+ for(var i=0;i<ate;i++)txt+=i<pom.noCiclo?"🍅":"○";
+ document.getElementById("tomates").textContent=modo==="pom"?txt:"";
+}
+function pomPlacar(){
+ var hoje=pomHoje();
+ document.getElementById("pomHoje").textContent=hoje.pomodoros;
+ document.getElementById("pomSessao").textContent=pom.sessao;
+ document.getElementById("pomInterrupcoes").textContent=hoje.interrupcoes;
+ pomTomates();pomHistorico();
+}
+function pomHistorico(){
+ var caixa=document.getElementById("historico");
+ var chaves=Object.keys(pomDados.dias).sort().reverse().slice(0,7);
+ if(!chaves.length){caixa.innerHTML="";return}
+ var diasSemana=["dom","seg","ter","qua","qui","sex","sáb"];
+ var html="<h2>Últimos dias</h2><ul>";
+ chaves.forEach(function(chave){
+  var dia=pomDados.dias[chave],partes=chave.split("-");
+  var data=new Date(+partes[0],+partes[1]-1,+partes[2]);
+  var rotuloDia=diasSemana[data.getDay()]+" "+partes[2]+"/"+partes[1];
+  var tarefas=Object.keys(dia.tarefas||{}).sort(function(a,b){return dia.tarefas[b]-dia.tarefas[a]});
+  var detalhe=tarefas.length?" · "+tarefas.slice(0,2).map(function(t){return t+" ×"+dia.tarefas[t]}).join(", "):"";
+  html+="<li><span>"+rotuloDia+detalhe.replace(/</g,"&lt;")+"</span><b>🍅 "+dia.pomodoros+(dia.interrupcoes?" · ✋ "+dia.interrupcoes:"")+"</b></li>";
+ });
+ caixa.innerHTML=html+"</ul>";
+}
+function pomProximoPasso(){
+ var cfg=pomDados.config;
+ if(pom.fase==="foco"){
+  var n=pom.noCiclo+1;
+  return n>=cfg.ate?"depois: pausa longa de "+cfg.longa+" min 🎉":"depois: pausa curta de "+cfg.curta+" min";
+ }
+ return "depois: foco de "+cfg.foco+" min 🍅";
+}
+function pomCarregarFase(fase){
+ pom.fase=fase;
+ total=duracaoFase(fase,pomDados.config);restante=total;rotuloAtual=NOME_FASE[fase].toLowerCase();
+ rotulo.textContent=NOME_FASE[fase];
+ estado.textContent=pomProximoPasso();
+ btnPrincipal.disabled=false;
+ btnPrincipal.textContent=fase==="foco"?"Começar o foco":"Começar a pausa";
+ btnPrincipal.className="btn principal";
+ btnMais.disabled=true;btnZerar.disabled=false;
+ desenhar();pomPlacar();
+}
+function pomIniciarAutomatico(){
+ fimEm=Date.now()+restante*1000;rodando=true;
+ btnPrincipal.textContent="Pausar";btnPrincipal.className="btn principal pausar";
+ btnMais.disabled=false;btnZerar.disabled=false;
+ estado.textContent=pom.fase==="foco"?"foco total — só a tarefa 🍅":"pausa de verdade — levanta, água, janela";
+ document.body.classList.add("respirando");acordada(true);tick();
+}
+function pomAvisar(titulo,corpo){
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{new Notification(titulo,{body:corpo})}catch(e){}
+ }
+}
+function pomTerminouFase(){
+ rodando=false;restante=0;
+ var cfg=pomDados.config,eraFoco=pom.fase==="foco";
+ var prox=proximaFase(pom.fase,pom.noCiclo,cfg.ate);
+ if(eraFoco){
+  var hoje=pomHoje();hoje.pomodoros++;pom.sessao++;
+  var tarefa=(pomDados.tarefa||"").trim()||"sem tarefa nomeada";
+  hoje.tarefas[tarefa]=(hoje.tarefas[tarefa]||0)+1;
+  pomSalvar();
+ }
+ pom.noCiclo=prox.noCiclo;
+ if(prox.fechouCiclo){
+  som("ciclo");confetes();
+  var f=document.getElementById("flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");
+  pomAvisar("🍅 Ciclo fechado!","Pausa longa de "+cfg.longa+" min. Você merece.");
+ }else if(eraFoco){
+  som("foco");pomAvisar("Foco completo 🍅","Pausa curta de "+cfg.curta+" min.");
+ }else{
+  som("pausa");pomAvisar("Pausa acabou","De volta ao foco: "+cfg.foco+" min.");
+ }
+ pomCarregarFase(prox.fase);
+ estado.textContent=(prox.fechouCiclo?"ciclo fechado 🎉 ":"")+(eraFoco?"pomodoro contado 🍅 · ":"")+pomProximoPasso();
+ pomIniciarAutomatico(); /* avanço automático entre fases */
+}
+document.getElementById("btnInterrupcao").addEventListener("click",function(){
+ var hoje=pomHoje();hoje.interrupcoes++;pomSalvar();pomPlacar();
+ estado.textContent="✋ interrupção anotada ("+hoje.interrupcoes+" hoje) — volta pro foco, o pomodoro continua";
+ if(navigator.vibrate)navigator.vibrate(60);
+});
+document.getElementById("btnPular").addEventListener("click",function(){
+ var estavaRodando=rodando;parar(false);
+ var destino;
+ if(pom.fase==="foco")destino="curta";              /* pular foco não conta tomate */
+ else{if(pom.fase==="longa")pom.noCiclo=0;destino="foco"}
+ pomCarregarFase(destino);
+ estado.textContent="fase pulada · "+pomProximoPasso();
+ if(estavaRodando)pomIniciarAutomatico();
+});
+/* tarefa atual */
+var campoTarefa=document.getElementById("tarefaAtual");
+campoTarefa.value=pomDados.tarefa||"";
+campoTarefa.addEventListener("input",function(){pomDados.tarefa=campoTarefa.value;pomSalvar()});
+/* configuração */
+var POM_PRESETS=[
+ {nome:"Clássico",detalhe:"25 · 5 · 15",cfg:{foco:25,curta:5,longa:15,ate:4}},
+ {nome:"Curto",detalhe:"15 · 3 · 10",cfg:{foco:15,curta:3,longa:10,ate:4}},
+ {nome:"Longo",detalhe:"50 · 10 · 30",cfg:{foco:50,curta:10,longa:30,ate:4}},
+ {nome:"Sprint",detalhe:"10 · 2 · 10",cfg:{foco:10,curta:2,longa:10,ate:4}}
+];
+var camposCfg={foco:"cfgFoco",curta:"cfgCurta",longa:"cfgLonga",ate:"cfgAte"};
+function pomRefletirConfig(){
+ Object.keys(camposCfg).forEach(function(k){document.getElementById(camposCfg[k]).value=pomDados.config[k]});
+ [...document.querySelectorAll("#pomPresets .chip")].forEach(function(chip,i){
+  var c=POM_PRESETS[i].cfg,g=pomDados.config;
+  chip.classList.toggle("ativo",c.foco===g.foco&&c.curta===g.curta&&c.longa===g.longa&&c.ate===g.ate);
+ });
+}
+var caixaPomPresets=document.getElementById("pomPresets");
+POM_PRESETS.forEach(function(p){
+ var b=document.createElement("button");b.type="button";b.className="chip";
+ b.innerHTML=p.nome+"<small>"+p.detalhe+"</small>";
+ b.addEventListener("click",function(){
+  pomDados.config=Object.assign({},p.cfg);pomSalvar();pomRefletirConfig();
+  if(!rodando)pomCarregarFase(pom.fase);
+ });
+ caixaPomPresets.appendChild(b);
+});
+Object.keys(camposCfg).forEach(function(k){
+ document.getElementById(camposCfg[k]).addEventListener("change",function(e){
+  var limites={foco:[1,180],curta:[1,60],longa:[1,90],ate:[2,12]};
+  var v=parseInt(e.target.value,10);
+  if(isNaN(v))v=POM_PADRAO[k];
+  pomDados.config[k]=Math.min(limites[k][1],Math.max(limites[k][0],v));
+  pomSalvar();pomRefletirConfig();
+  if(!rodando)pomCarregarFase(pom.fase);
+ });
+});
+/* troca de modo */
+function trocarModo(novo){
+ if(modo===novo)return;
+ modo=novo;parar(false);
+ document.body.classList.toggle("pomodoro",modo==="pom");
+ var bT=document.getElementById("modoTimer"),bP=document.getElementById("modoPom");
+ bT.classList.toggle("ativo",modo==="timer");bP.classList.toggle("ativo",modo==="pom");
+ bT.setAttribute("aria-selected",modo==="timer");bP.setAttribute("aria-selected",modo==="pom");
+ if(modo==="pom"){pomRefletirConfig();pomCarregarFase(pom.fase)}
+ else{
+  total=0;restante=0;rotuloAtual="";
+  rotulo.textContent="escolha um tempo";estado.textContent="";
+  btnPrincipal.disabled=true;btnPrincipal.textContent="Começar";btnPrincipal.className="btn principal";
+  btnMais.disabled=true;btnZerar.disabled=true;
+  document.getElementById("tomates").textContent="";
+  desenhar();
+ }
+}
+document.getElementById("modoTimer").addEventListener("click",function(){trocarModo("timer")});
+document.getElementById("modoPom").addEventListener("click",function(){trocarModo("pom")});
+pomRefletirConfig();pomPlacar();
 desenhar();
 </script>
 </body>
