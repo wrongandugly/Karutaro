@@ -18,7 +18,7 @@ def main():
     assert len(p) == 2 and "VENCEU" in p[0], p
 
     # páginas: 200+marcador verde; 404 e marcador ausente = problema
-    ok = lambda url: (200, "AGAINDEX 772 ficha Againdex Karutaro")
+    ok = lambda url: (200, "AGAINDEX Michi-no-eki ficha Againdex Karutaro")
     p, _ = s.checar_paginas(ok)
     assert p == [], p
     p, _ = s.checar_paginas(lambda url: (404, "nada"))
