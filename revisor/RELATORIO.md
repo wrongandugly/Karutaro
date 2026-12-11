@@ -1,42 +1,42 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-09** (corte de produção: 2026-12-09). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-11** (corte de produção: 2026-12-09). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **236**
-- Amostra revisada: **24** (alto risco: 1 · teto da rodada: 24)
-- Leituras de fonte: 19 · chamadas de olho: 0 (teto 0)
-- **Concordância: 100.0%** (4 concordam · 0 viraram dúvida · 20 sem conferência)
+- Candidatos na produção desde o corte: **993**
+- Amostra revisada: **24** (alto risco: 3 · teto da rodada: 24)
+- Leituras de fonte: 21 · chamadas de olho: 0 (teto 0)
+- **Concordância: 72.7%** (8 concordam · 3 viraram dúvida · 13 sem conferência)
 
 ## A amostra, item a item
 
 - · sem conferência — correção impacto — 知床羅臼町観光協会 (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — Moku2 Land (Pode dormir no carro?) (fonte_nao_respondeu: <urlopen error [Errno -3] Temporary failure in name resolution>)
-- · sem conferência — ficha — 道の駅まえばし赤城 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道後温泉 (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 津山 もくもくランド (Tem banho ou onsen?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- · sem conferência — ficha — 複合商業施設（道の駅を核としたまちの賑わい拠点施設） (Tem banho/onsen e quanto custa?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道後温泉 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 津山 もくもくランド (Cachorro pode entrar?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- · sem conferência — ficha — Karutaro (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 南信州 昼神温泉 (Pode crianças?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 南信州 昼神温泉 (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — Karutaro (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 道の駅 南ふらの (Tem banho/onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 森町 道の駅YOU・遊・もり (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅「たのはた」思惟の風 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅・大谷海岸 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅くらぶち小栗の里 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 別所温泉観光協会 (Pode tatuagem?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅・大谷海岸 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅いわいずみ (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — nao_diz (Estação está fechada?) (fonte_nao_respondeu: HTTP Error 404: Not Found)
-- · sem conferência — ficha — Sobetsu Fresh Plaza (Tem banho ou onsen e quanto custa?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅そうべつ情報館i（アイ） (Cachorro pode entrar e tem área própria?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — nao_diz (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ⚠ DÚVIDA — correção mojibake — 道の駅そべつ (a correção não aparece aplicada no facts.json)
+- · sem conferência — correção impacto — 知床羅臼町観光協会 (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅 上州おにし (Tem banho ou onsen? Quanto custa?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
+- · sem conferência — ficha — 道の駅東松島 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 【公式】川場田園プラザ (@denenplaza_kawaba_official)Instagramhttps://www.instagram.com>denenplaza_kawaba_official (A estação está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅 クロステン十日町 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Pode levar cachorro? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅「おりつめ」　オドデ館レストラン (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅紫波 紫波町物産館 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 恐竜王国はこだたみキャンプ場 (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 紫波 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — miyakojima-yukishio.com (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 紫波 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — クロスウェイなかまち (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅くりはら花の山 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Pode dormir no carro?) (citação não confere verbatim na fonte relida)
+- ✓ concorda — ficha — Minami Furano (Tem banho/onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅霊山たけやま (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Está fechado ou em reforma?) (citação não confere verbatim na fonte relida)
+- ✓ concorda — ficha — ぐりーんふらわー牧場・大胡 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — Minami Furano (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 野沢温泉村 (Pode tatuagem?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 
-## Dúvidas abertas (10)
+## Dúvidas abertas (13)
 
 ### 1. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
 
@@ -104,6 +104,26 @@ Rodada de **2026-12-09** (corte de produção: 2026-12-09). O revisor é o segun
  1月の休館日  １３日（水）１４日（木）
 - **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
 
+### 11. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
+
+- Aberta em 2026-12-11 · campo: closed · fonte: http://sobetsu-fp.co.jp/shisetu01.html
+- **No banco:** veredito `nao` · citação: 9:00～17：30
+- **Na releitura:** evidência `None` · citação: — · nota: o facts.json não mostra a correção como o registro do arrumador declara
+
+### 12. [citacao_nao_confere] ficha — 道の駅よしおか温泉 (Pode dormir no carro?)
+
+- Aberta em 2026-12-11 · campo: car_sleep · fonte: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8
+- **No banco:** veredito `sim` · citação: RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン
+インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
+### 13. [citacao_nao_confere] ficha — 道の駅よしおか温泉 (Está fechado ou em reforma?)
+
+- Aberta em 2026-12-11 · campo: closed · fonte: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=1
+- **No banco:** veredito `nao` · citação: 12月の休館日  9日（水） 
+ 1月の休館日  １３日（水）１４日（木）
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
 ## Histórico de rodadas
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
@@ -119,6 +139,7 @@ Rodada de **2026-12-09** (corte de produção: 2026-12-09). O revisor é o segun
 | 2026-12-09 | 24 | 9 | 3 | 12 | 75.0% |
 | 2026-12-09 | 24 | 11 | 1 | 12 | 91.7% |
 | 2026-12-09 | 24 | 4 | 0 | 20 | 100.0% |
+| 2026-12-11 | 24 | 8 | 3 | 13 | 72.7% |
 
 ## Limites declarados
 
