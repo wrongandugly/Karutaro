@@ -88,7 +88,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from dados.empacotador import _carrega_exclusoes
+from dados.empacotador import _carrega_exclusoes, segundo_a_fonte
 from dados.gerador import _RE_PRECO, _partes
 from dados.validade import classificar, janela_de
 
@@ -302,12 +302,31 @@ def gerar_pares_comportamento(linhas, lugares_bench, referencia):
     ordenados pelo texto; ids sequenciais por tipo."""
     pares, excl = [], {"holdout_lugar": 0, "sem_formato": 0,
                        "portao_citacao": 0, "portao_data": 0,
-                       "portao_validacao": 0}
+                       "portao_validacao": 0,
+                       "segundo_a_fonte": 0,
+                       "nao_diz_com_veredito": 0}
+    # (lugar, tópico) com veredito afirmado: o par B de
+    # abstenção do NÃO DIZ de outra fonte ensinaria a calar
+    # onde a resposta existe (julgamento 2026-12-11)
+    afirmados = set()
+    for l in linhas:
+        if l.get("categoria") != "nao_diz":
+            p = _partes(l.get("fato", ""))
+            if p:
+                afirmados.add((p[0], p[1]))
     ordenadas = sorted(linhas, key=lambda x: x["fato"])
     for indice, linha in enumerate(ordenadas):
         partes = _partes(linha.get("fato", ""))
         if not partes:
             excl["sem_formato"] += 1
+            continue
+        # camada SEGUNDO A FONTE não ensina "fonte oficial"
+        if segundo_a_fonte(linha):
+            excl["segundo_a_fonte"] += 1
+            continue
+        if (linha.get("categoria") == "nao_diz"
+                and (partes[0], partes[1]) in afirmados):
+            excl["nao_diz_com_veredito"] += 1
             continue
         lugar = partes[0]
         if lugar in lugares_bench:
