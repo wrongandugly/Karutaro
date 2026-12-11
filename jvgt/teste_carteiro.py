@@ -56,6 +56,15 @@ _dup = [{"envio_id": "d", "tipo": "foto", "foto_path": "1.jpg"},
         {"envio_id": "d", "tipo": "gabarito"}]
 confere("duplicado nao completa", carteiro.parear(_dup)[0], [])
 
+_ap = [{"envio_id": "e", "tipo": "foto", "foto_path": "e.jpg"},
+       {"envio_id": "e", "tipo": "apagar"},
+       {"envio_id": "f", "tipo": "foto", "foto_path": "f.jpg"}]
+confere("pedidos apagar", carteiro.pedidos_apagar(_ap), ["e"])
+confere("apagar fora do pareamento",
+        [c[0] for c in carteiro.parear(_ap)[0]], [])
+confere("apagar nao vira pendente duplicado",
+        sorted(p[0] for p in carteiro.parear(_ap)[1]), ["e", "f"])
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO CARTEIRO PASSARAM")
