@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from dados.cofre import SENSIVEIS, arquivos_sensiveis
+from dados.cofre import SENSIVEIS, arquivos_sensiveis, baixar
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -31,6 +31,11 @@ def main():
     # amostra pública NÃO é sensível (é a vitrine queimada declarada)
     assert "dados/amostra-50.jsonl" not in SENSIVEIS
     assert all("amostra-50" not in a for a in arquivos_sensiveis(RAIZ))
+
+    # baixar: travessia / fora da lista recusado sem rede
+    assert baixar("../fora.json") == 1
+    assert baixar("/etc/passwd") == 1
+    assert baixar("dados/amostra-50.jsonl") == 1
 
     print("TODOS OS TESTES DO COFRE PASSARAM")
     return 0
