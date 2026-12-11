@@ -70,6 +70,49 @@ a1 = resumo[juiz.ALUNOS[1]]
 confere("ausencia nao e zero", a1["com_aviso"].get("ausencia"), 2)
 confere("ausente sem corretas", a1["com_aviso"].get("correta", 0), 0)
 
+# roster vivo (varredura 2026-12-11): nada de modelo desligado,
+# OpenRouter só :free
+confere("roster sem scout groq",
+        any("llama-4-scout" in a and a.startswith("groq")
+            for a in juiz.ALUNOS), False)
+confere("roster groq qwen",
+        "groq/qwen/qwen3.8-27b" in juiz.ALUNOS, True)
+confere("roster openrouter so free",
+        all(a.endswith(":free") for a in juiz.ALUNOS
+            if a.startswith("openrouter/")), True)
+
+# causa da ausência registrada + denominador só de respondidas
+item_ausente = [i for i in registro["alunos"][juiz.ALUNOS[1]]["com_aviso"]["itens"]]
+confere("causa registrada", all(i.get("causa") for i in item_ausente), True)
+confere("denominador respondidas",
+        a1["com_aviso"]["respondiveis_respondidas"], 0)
+confere("causas no resumo",
+        sum(a1["com_aviso"]["causas_ausencia"].values()), 2)
+confere("envio registrado", "1024" in registro["imagem_envio"], True)
+
+# redução de foto no envio (com Pillow; sem Pillow, original)
+try:
+    import io as _io
+    from PIL import Image as _Image
+    _buf = _io.BytesIO()
+    _Image.new("RGB", (2048, 1024), "white").save(_buf, "JPEG")
+    _reduzida = juiz.reduzir_foto(_buf.getvalue())
+    confere("foto reduzida a 1024",
+            max(_Image.open(_io.BytesIO(_reduzida)).size), 1024)
+    confere("foto pequena intacta",
+            juiz.reduzir_foto(_reduzida), _reduzida)
+except ImportError:
+    pass
+
+# causa HTTP legível, sem segredo
+import urllib.error as _ue
+class _Resp:
+    def read(self): return b'{"error":"model not found"}'
+    def close(self): pass
+_e = _ue.HTTPError("https://x", 404, "nf", {}, _Resp())
+confere("causa http", juiz._causa(_e).startswith("HTTP 404"), True)
+
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO JUIZ PASSARAM")
