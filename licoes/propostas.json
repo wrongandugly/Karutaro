@@ -22175,5 +22175,235 @@
    "criterio": "shachuhaku",
    "url": "https://www.maebashi-cvb.com/spot/3003"
   }
+ },
+ {
+  "id": "L-87a228",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "A citação menciona um serviço de estacionamento sem motorista, mas a pergunta era se é possível dormir no carro",
+  "did": "A leitura usou o trecho como prova de que a resposta é sim",
+  "result": "Resposta aceita sem confirmar que o texto responde à pergunta específica",
+  "lesson": "Verifique se o trecho citado responde diretamente à pergunta feita",
+  "evidence": {
+   "quote": "道の駅よしおか温泉無人車中泊サービスRVパークsmart",
+   "url": "https://rvparksmart.jp/rv-smart/yoshioka-onsen.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "87a228a42288",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 139",
+   "criterio": "shachuhaku",
+   "url": "https://rvparksmart.jp/rv-smart/yoshioka-onsen.html"
+  }
+ },
+ {
+  "id": "L-ab91ae",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "A citação contém apenas o nome de um complexo de onsen, mas a resposta exigia preço específico",
+  "did": "A leitura inferiu que o onsen existe e deu veredito \"sim\" antes de mudar para \"nao_diz\"",
+  "result": "Incerteza sobre a existência do onsen devido a falta de número na citação",
+  "lesson": "Cheque se o número citado está realmente presente no trecho",
+  "evidence": {
+   "quote": "富士見温泉ふれあい館",
+   "url": "https://kazelinefujimi.jp/contact.php"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ab91ae7cab11",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 144",
+   "criterio": "onsen",
+   "url": "https://kazelinefujimi.jp/contact.php"
+  }
+ },
+ {
+  "id": "L-9958aa",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "A fonte oficial não menciona onsen, porém outra camada indica explicitamente \"なし\"",
+  "did": "A leitura marcou \"nao_diz\" por falta de menção na fonte oficial",
+  "result": "Resposta incerta apesar de evidência clara de ausência",
+  "lesson": "Só conclua \"não\" quando a fonte indicar claramente a ausência",
+  "evidence": {
+   "quote": "シャワー、温泉 　 なし",
+   "url": "https://www.michi-no-eki.jp/stations/views/18830"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9958aa7cc77c",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 127",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18830"
+  }
+ },
+ {
+  "id": "L-ad9963",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Mesmo caso de ausência de onsen, fonte oficial omite e outra camada indica \"なし\"",
+  "did": "A leitura manteve \"nao_diz\" por falta de menção oficial",
+  "result": "Resposta incerta apesar de evidência clara de ausência",
+  "lesson": "Só conclua \"não\" quando a fonte indicar claramente a ausência",
+  "evidence": {
+   "quote": "シャワー、温泉 　 なし",
+   "url": "https://takinoue.com/universal/universal-516/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ad9963c1becd",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 127",
+   "criterio": "onsen",
+   "url": "https://takinoue.com/universal/universal-516/"
+  }
+ },
+ {
+  "id": "L-43413a",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "A fonte oficial não menciona onsen, mas outra camada cita \"温泉施設\"",
+  "did": "A leitura aceitou o veredito \"sim\" baseado na menção genérica",
+  "result": "Possível confusão entre existência de instalações e disponibilidade para o critério",
+  "lesson": "Confirme que a menção genérica se refere ao critério específico solicitado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "http://www.dan-b.com/sh_mitishimonita/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "43413ab8307e",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "onsen",
+   "url": "http://www.dan-b.com/sh_mitishimonita/"
+  }
+ },
+ {
+  "id": "L-21ad23",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Fonte oficial omite onsen; outra camada cita \"温泉施設\"",
+  "did": "A leitura concluiu \"sim\" por causa da menção genérica",
+  "result": "Risco de inferir disponibilidade sem comprovação direta",
+  "lesson": "Confirme que a menção genérica se refere ao critério específico solicitado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://michinoeki-shimonita.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "21ad23f669bf",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "onsen",
+   "url": "https://michinoeki-shimonita.com/"
+  }
+ },
+ {
+  "id": "L-1950e3",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Fonte oficial omite onsen; outra camada cita \"温泉施設\"",
+  "did": "A leitura aceitou a existência do onsen com base na frase genérica",
+  "result": "Possível erro de interpretação do contexto",
+  "lesson": "Confirme que a menção genérica se refere ao critério específico solicitado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "1950e32332e2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "onsen",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15"
+  }
+ },
+ {
+  "id": "L-ffc1a1",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Fonte oficial não menciona onsen; outra camada cita \"温泉施設\"",
+  "did": "A leitura deu veredito positivo usando a menção genérica",
+  "result": "Incerteza sobre a real disponibilidade do onsen",
+  "lesson": "Confirme que a menção genérica se refere ao critério específico solicitado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.town.shimonita.lg.jp/kanko/m03/m04/04.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "ffc1a1edc4f7",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "onsen",
+   "url": "https://www.town.shimonita.lg.jp/kanko/m03/m04/04.html"
+  }
+ },
+ {
+  "id": "L-4cea3a",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Fonte oficial omite onsen; outra camada cita \"温泉施設\"",
+  "did": "A leitura respondeu \"sim\" por causa da referência genérica",
+  "result": "Risco de afirmar existência sem prova direta",
+  "lesson": "Confirme que a menção genérica se refere ao critério específico solicitado",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://tabelog.com/gunma/A1005/A100501/10015978/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4cea3a7d8c6a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "onsen",
+   "url": "https://tabelog.com/gunma/A1005/A100501/10015978/"
+  }
+ },
+ {
+  "id": "L-8e7881",
+  "created_run": "48888570392",
+  "created_at": "2026-12-12T08:00:22+09:00",
+  "situation": "Pergunta sobre status; fonte oficial não diz, outra camada fornece horário de funcionamento",
+  "did": "A leitura inferiu status a partir do horário",
+  "result": "Conclusão incerta porque horário não indica se está aberto ou fechado atualmente",
+  "lesson": "Exija declaração explícita de funcionamento ao responder sobre status",
+  "evidence": {
+   "quote": "営業時間 8:30～18:00 定休日 毎月第２火曜日（祝日の場合は翌日）",
+   "url": "https://tabelog.com/gunma/A1005/A100501/10015978/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "8e78810c4218",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 136",
+   "criterio": "status",
+   "url": "https://tabelog.com/gunma/A1005/A100501/10015978/"
+  }
  }
 ]
