@@ -104,6 +104,18 @@ ok("VISTO EM FOTO — NÃO É VEREDITO" in _pagina
    "pictogramas: a página traz a fileira rotulada (visto em "
    "foto, não é veredito)")
 
+# ---------- indice de provincias com contagens ----------
+_pagina_idx = M._pagina([_entry_pg], {0: _rec_pg},
+                        {0: {"lido_em": "2026-12-02"}}, {})
+ok('"lidas": 1' in _pagina_idx and '"banho": 0' in _pagina_idx,
+   "indice: DATA traz lidas/banho por provincia (contagem do montador)")
+ok("indice-card" in _pagina_idx and "lidas a fundo" in _pagina_idx,
+   "indice: cartao de provincia mostra total e lidas")
+ok("backdrop-filter" not in _pagina_idx,
+   "visual: sem blur decorativo na barra")
+ok("banco de leituras" not in _pagina_idx,
+   "publico: sem jargao interno na pagina")
+
 print()
 if FALHAS:
     print(f"FALHOU: {len(FALHAS)} teste(s): {FALHAS}")
