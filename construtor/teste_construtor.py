@@ -644,6 +644,22 @@ with tempfile.TemporaryDirectory() as td:
           and "começo da resposta" in rel_txt
           and "Desculpe" in rel_txt)
 
+# --- auditoria 2026-12-11: env limpo + varredura de segredo
+import os as _os
+_os.environ["CHAVE_TESTE_SECRETA"] = "valor-secreto-de-teste-123"
+_env = ex.env_limpo()
+check("env limpo: segredo fora do subprocesso",
+      "CHAVE_TESTE_SECRETA" not in _env
+      and _env.get("PYTHONDONTWRITEBYTECODE") == "1")
+check("varredura: padrao de chave aborta",
+      bool(ex.varrer_segredos({"x.json": b"sb_secret_" + b"a"*20})))
+check("varredura: valor exato do ambiente aborta",
+      bool(ex.varrer_segredos(
+          {"x.json": b"valor-secreto-de-teste-123"})))
+check("varredura: saida limpa passa",
+      ex.varrer_segredos({"x.json": b'{"fato": "PODE"}'}) == [])
+del _os.environ["CHAVE_TESTE_SECRETA"]
+
 print()
 if FALHAS:
     print(f"SUITE DO CONSTRUTOR: {len(FALHAS)} FALHA(S): {FALHAS}")
