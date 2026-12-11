@@ -494,6 +494,20 @@ def _aposentado_de(linha, excl):
     return None
 
 
+# Fontes barradas no portão de termos (auditoria 2026-12-11):
+# fato cuja URL é dessas fontes NÃO entra no dataset — nem no
+# benchmark, amostra ou treino, que derivam dele. Registro com
+# motivo+data em dados/exclusoes.json ("fontes_barradas").
+HOSTS_BARRADOS = ("nifty.com", "tif.ne.jp")
+
+
+def _fonte_barrada(linha):
+    url = (linha.get("url") or "").lower()
+    host = url.split("://", 1)[-1].split("/", 1)[0].split(":")[0]
+    return any(host == h or host.endswith("." + h)
+               for h in HOSTS_BARRADOS)
+
+
 def montar(raiz):
     """Devolve (linhas do dataset, stats de exclusão, quarentena
     de nomes-lixo: lista de {nome, motivo, fonte_arquivo})."""
@@ -518,6 +532,15 @@ def montar(raiz):
     # linhas são contadas por lugar e listadas em metricas.json;
     # benchmark, amostra e treino derivam do dataset e nascem
     # limpos na mesma regeneração
+    # fontes barradas: expurgo na montagem (o estoque antigo
+    # também sai — a regeneração não traz de volta)
+    mantidas = []
+    for l in unicas:
+        if _fonte_barrada(l):
+            stats["fontes_barradas"] += 1
+        else:
+            mantidas.append(l)
+    unicas = mantidas
     excl = _carrega_exclusoes(raiz)
     if excl:
         mantidas = []
@@ -566,6 +589,7 @@ def metricas_de(linhas, stats, quar=()):
         },
         "por_fonte": dict(Counter(l["fonte"] for l in linhas).most_common()),
         "excluidos_sem_citacao": stats.get("excluidos_sem_citacao", 0),
+        "fontes_barradas_linhas_excluidas": stats.get("fontes_barradas", 0),
         "duplicadas_removidas": stats.get("duplicadas", 0),
         "quarentena_nomes_lixo": {
             "linhas_excluidas": stats.get(
