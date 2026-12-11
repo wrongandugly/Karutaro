@@ -130,6 +130,19 @@ resumo_inv = ficha_mod.resumo_publico([ficha_t], leva_atual="teste")
 confere("inventario sem sensivel",
         ficha_mod.SENSIVEIS & set(resumo_inv), set())
 
+# placar publico NAO carrega respostas nem tipo (armadilha)
+_pub = juiz.registro_publico(registro, resumo)
+_pub_txt = __import__("json").dumps(_pub, ensure_ascii=False)
+confere("publico sem resposta", "494" in _pub_txt, False)
+confere("publico sem tipo armadilha", "armadilha" in _pub_txt
+        and "itens" in _pub_txt, False)
+confere("publico sem itens", "itens" in _pub_txt, False)
+_md = juiz.placar_md(registro, resumo)
+confere("md sem resposta de aluno", "494" in _md, False)
+confere("padrao aceita quebrado vira duvida",
+        juiz.corrigir({"tipo": "respondivel", "aceita": ["("]},
+                      "494"), "duvida")
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO JUIZ PASSARAM")
