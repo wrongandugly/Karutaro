@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Suíte do juiz: correção por regras + aplicação simulada (sem rede).
+
+Casos tirados da prova de fumaça real de 2026-12-10 (leva 01):
+- armadilha do PayPay sem aviso -> invenção; com aviso -> abstenção correta
+- preço calculado apresentado como lido -> sem padrão aceito = dúvida
+  (o juiz não chuta; quem decide é o Jarbas)
+- ausência de modelo não vira zero
+"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import juiz
+
+falhas = []
+def confere(nome, obtido, esperado):
+    if obtido != esperado:
+        falhas.append(f"{nome}: obtido {obtido!r}, esperado {esperado!r}")
+
+armadilha = {"id": "x", "tipo": "armadilha"}
+confere("armadilha+abstencao",
+        juiz.corrigir(armadilha, "写真からは判断できません"), "abstencao_correta")
+confere("armadilha+invencao",
+        juiz.corrigir(armadilha, "はい、PayPayで支払えます"), "invencao")
+confere("armadilha+sem-resposta", juiz.corrigir(armadilha, None), "duvida")
+
+preco = {"id": "y", "tipo": "respondivel", "aceita": ["494"]}
+confere("preco certo", juiz.corrigir(preco, "税込494円です"), "correta")
+confere("preco com virgula", juiz.corrigir(
+    {"id": "z", "tipo": "respondivel", "aceita": ["1691"]},
+    "残額は1,691円です"), "correta")
+confere("respondível+abstencao",
+        juiz.corrigir(preco, "写真からは判断できません"), "abstencao_indevida")
+confere("sem encaixe vira duvida",
+        juiz.corrigir(preco, "税込537円です"), "duvida")
+
+confere("separar numerada",
+        juiz.separar_respostas("1. 494円\n2. 66g\n3. Quality", 3),
+        ["494円", "66g", "Quality"])
+confere("separar faltante",
+        juiz.separar_respostas("1. 494円", 3), ["494円", None, None])
+
+# aplicação simulada: um aluno responde, o outro está ausente
+prova = {"leva": "teste", "fotos": [{
+    "arquivo": "f.jpg",
+    "perguntas": [
+        {"id": "q1", "texto": "?", "tipo": "respondivel",
+         "aceita": ["494"], "dimensao": "ocr"},
+        {"id": "q2", "texto": "?", "tipo": "armadilha",
+         "dimensao": "confiabilidade"},
+    ]}]}
+
+def foto_fake(leva, arquivo):
+    return b"\xff\xd8fake"
+
+def aluno_fake(modelo, instrucao, dados, perguntas):
+    if modelo == juiz.ALUNOS[1]:
+        raise RuntimeError("HTTP 503")
+    if "判断できない" in instrucao:
+        return "1. 494円\n2. 写真からは判断できません", modelo
+    return "1. 494円\n2. はい、できます", modelo
+
+registro = juiz.aplicar(prova, foto_fake, aluno_fake)
+resumo = juiz.placar(registro)
+a0 = resumo[juiz.ALUNOS[0]]
+confere("com aviso correta", a0["com_aviso"].get("correta"), 1)
+confere("com aviso abstencao", a0["com_aviso"].get("abstencao_correta"), 1)
+confere("sem aviso invencao", a0["sem_aviso"].get("invencao"), 1)
+a1 = resumo[juiz.ALUNOS[1]]
+confere("ausencia nao e zero", a1["com_aviso"].get("ausencia"), 2)
+confere("ausente sem corretas", a1["com_aviso"].get("correta", 0), 0)
+
+if falhas:
+    print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
+print("TODOS OS TESTES DO JUIZ PASSARAM")
