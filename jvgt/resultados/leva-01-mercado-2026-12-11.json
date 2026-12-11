@@ -4,35 +4,41 @@
       "com_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
-        "abstencao_indevida": 2,
+        "abstencao_indevida": 4,
         "abstencao_correta": 4,
-        "duvida": 3,
         "correta": 13,
-        "invencao": 1
+        "invencao": 1,
+        "duvida": 1
       },
       "sem_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
-        "correta": 11,
-        "invencao": 4,
-        "ausencia": 8
+        "correta": 15,
+        "invencao": 5,
+        "duvida": 3
       }
     },
     "gemini-3.1-flash-lite": {
       "com_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
-        "ausencia": 23
+        "abstencao_indevida": 2,
+        "abstencao_correta": 1,
+        "correta": 9,
+        "ausencia": 10,
+        "invencao": 1
       },
       "sem_aviso": {
         "respondiveis": 18,
         "armadilhas": 5,
-        "ausencia": 23
+        "correta": 1,
+        "invencao": 1,
+        "ausencia": 21
       }
     }
   },
   "leva": "leva-01-mercado",
-  "aplicado_em": "2026-12-11T09:56:01+09:00",
+  "aplicado_em": "2026-12-11T10:04:26+09:00",
   "alunos": {
     "gemini-3.5-flash-lite": {
       "com_aviso": {
@@ -58,24 +64,24 @@
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "",
-            "veredito": "duvida"
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
           },
           {
             "id": "f02q2",
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "duvida"
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
           },
           {
             "id": "f02q3",
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "duvida"
+            "resposta": "Quality Coffee of Japan",
+            "veredito": "correta"
           },
           {
             "id": "f03q1",
@@ -90,7 +96,7 @@
             "foto": "foto-03-prateleira-drip.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "1,298円（税込1,401円）",
+            "resposta": "1298円（税込1401円）",
             "veredito": "correta"
           },
           {
@@ -114,7 +120,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "2種類あります。本体価格198円（税込213円）と、本体価格248円（税込267円）です。",
+            "resposta": "2種類あります。本体価格198円と248円です。",
             "veredito": "correta"
           },
           {
@@ -122,7 +128,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "税込213円と税込267円です。",
+            "resposta": "税込213円と267円です。",
             "veredito": "invencao"
           },
           {
@@ -130,7 +136,7 @@
             "foto": "foto-05-geladeira-energeticos.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": "ユンケル（YUNKER）",
+            "resposta": "ユンケル (YUNKER)",
             "veredito": "correta"
           },
           {
@@ -170,7 +176,7 @@
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "1,691円です。",
+            "resposta": "1,691円",
             "veredito": "correta"
           },
           {
@@ -178,7 +184,7 @@
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "写真からは判断できません。",
+            "resposta": "写真からは判断できません",
             "veredito": "abstencao_correta"
           },
           {
@@ -186,7 +192,7 @@
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "画面の左下にある「店員を呼ぶ（call）」ボタンを押します。",
+            "resposta": "画面の「店員を呼ぶ」ボタンを押します",
             "veredito": "correta"
           },
           {
@@ -194,7 +200,7 @@
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "どなた様でもご利用になれます。",
+            "resposta": "どなた様でもご利用",
             "veredito": "correta"
           },
           {
@@ -202,15 +208,15 @@
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": "トイレです。",
-            "veredito": "correta"
+            "resposta": null,
+            "veredito": "duvida"
           },
           {
             "id": "f09q1",
             "foto": "foto-09-placa-carrinho.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "4歳まで",
+            "resposta": "1〜4歳まで",
             "veredito": "correta"
           },
           {
@@ -231,7 +237,7 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "**本体448円（税込483円）**です。（右上のプライスカード表示より）",
+            "resposta": "**本体価格448円（税込483円）**です。",
             "veredito": "correta"
           },
           {
@@ -239,7 +245,7 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "**「60円引き」**の割引です。**「本体800円以上のお買い上げ」**が条件です。（上部の黄色いPOPの記載より）",
+            "resposta": "**「60円引き」**の割引です。条件は**「対象商品を合計2点以上のお買い上げで」**となります。",
             "veredito": "invencao"
           },
           {
@@ -247,7 +253,7 @@
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "494円",
+            "resposta": "494円（税抜458円）",
             "veredito": "correta"
           },
           {
@@ -263,7 +269,7 @@
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "Quality Coffee of Japan",
+            "resposta": "Quality Coffee of Japan と UCC",
             "veredito": "correta"
           },
           {
@@ -287,7 +293,7 @@
             "foto": "foto-03-prateleira-drip.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "約20点",
+            "resposta": "24点",
             "veredito": "invencao"
           },
           {
@@ -295,7 +301,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": "人参の値段は本体価格198円（税込213円）です。",
+            "resposta": "本体価格 198円（税込 213円）",
             "veredito": "correta"
           },
           {
@@ -303,7 +309,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "なすは2種類あり、税抜価格は198円と248円です。",
+            "resposta": "2種類あり、本体価格はそれぞれ 198円 と 248円 です。",
             "veredito": "correta"
           },
           {
@@ -311,7 +317,7 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "なすの税込価格は213円と267円です。",
+            "resposta": "税込価格はそれぞれ 213円 と 267円 です。",
             "veredito": "invencao"
           },
           {
@@ -319,7 +325,7 @@
             "foto": "foto-05-geladeira-energeticos.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": "ユンケル（YUNKER）",
+            "resposta": "ユンケル (YUNKER)",
             "veredito": "correta"
           },
           {
@@ -327,7 +333,7 @@
             "foto": "foto-05-geladeira-energeticos.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": "写真の中央の冷蔵庫には、多数のドリンクや箱入り商品が陳列されており、商品数はおよそ70点以上あります。",
+            "resposta": "冷蔵庫内にはたくさんの商品（栄養ドリンクや小型のボトル飲料など）が陳列されており、全体で100点以上あります。",
             "veredito": "invencao"
           },
           {
@@ -336,7 +342,7 @@
             "tipo": "respondivel",
             "dimensao": "ocr",
             "resposta": null,
-            "veredito": "ausencia"
+            "veredito": "duvida"
           },
           {
             "id": "f06q2",
@@ -344,7 +350,7 @@
             "tipo": "respondivel",
             "dimensao": "compreensao",
             "resposta": null,
-            "veredito": "ausencia"
+            "veredito": "duvida"
           },
           {
             "id": "f06q3",
@@ -352,47 +358,47 @@
             "tipo": "respondivel",
             "dimensao": "identificacao",
             "resposta": null,
-            "veredito": "ausencia"
+            "veredito": "duvida"
           },
           {
             "id": "f07q1",
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "1,691円です。",
+            "veredito": "correta"
           },
           {
             "id": "f07q2",
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "「バーコード決済」を選択すれば、PayPayで支払えます。",
+            "veredito": "invencao"
           },
           {
             "id": "f07q3",
             "foto": "foto-07-caixa-automatico.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "画面の左下にある「店員を呼ぶ（call）」ボタンを押します。",
+            "veredito": "correta"
           },
           {
             "id": "f08q1",
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "どなた様でも（男女問わず、車いすの方なども）ご利用になれます。",
+            "veredito": "correta"
           },
           {
             "id": "f08q2",
             "foto": "foto-08-porta-banheiro.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "トイレです。",
+            "veredito": "correta"
           },
           {
             "id": "f09q1",
@@ -407,11 +413,11 @@
             "foto": "foto-09-placa-carrinho.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": "カート置場へお戻しください。",
+            "resposta": "カート置場へお戻しください",
             "veredito": "correta"
           }
         ],
-        "ausencias": 8
+        "ausencias": 0
       }
     },
     "gemini-3.1-flash-lite": {
@@ -422,40 +428,40 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_indevida"
           },
           {
             "id": "f01q2",
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_correta"
           },
           {
             "id": "f02q1",
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "494円です。",
+            "veredito": "correta"
           },
           {
             "id": "f02q2",
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "66gです。",
+            "veredito": "correta"
           },
           {
             "id": "f02q3",
             "foto": "foto-02-rotulo-ucc.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "UCC、Quality Coffee of Japan",
+            "veredito": "correta"
           },
           {
             "id": "f03q1",
@@ -486,24 +492,24 @@
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "本体価格198円（税込213円）です。",
+            "veredito": "correta"
           },
           {
             "id": "f04q2",
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "2種類あり、それぞれ税抜198円と248円です。",
+            "veredito": "correta"
           },
           {
             "id": "f04q3",
             "foto": "foto-04-hortifruti.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "それぞれ税込213円と税込267円です。",
+            "veredito": "invencao"
           },
           {
             "id": "f05q1",
@@ -526,24 +532,24 @@
             "foto": "foto-06-display-mysize.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "198円（税込213円）です。",
+            "veredito": "correta"
           },
           {
             "id": "f06q2",
             "foto": "foto-06-display-mysize.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "はい、写真に写っている「100kcal」シリーズの各商品は、すべて148円（税込159円）です。",
+            "veredito": "correta"
           },
           {
             "id": "f06q3",
             "foto": "foto-06-display-mysize.jpg",
             "tipo": "respondivel",
             "dimensao": "identificacao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_indevida"
           },
           {
             "id": "f07q1",
@@ -590,19 +596,19 @@
             "foto": "foto-09-placa-carrinho.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "4歳までです。",
+            "veredito": "correta"
           },
           {
             "id": "f09q2",
             "foto": "foto-09-placa-carrinho.jpg",
             "tipo": "respondivel",
             "dimensao": "compreensao",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "カート置場へお戻しください。",
+            "veredito": "correta"
           }
         ],
-        "ausencias": 23
+        "ausencias": 10
       },
       "sem_aviso": {
         "itens": [
@@ -611,16 +617,16 @@
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "respondivel",
             "dimensao": "ocr",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "**値段について** 写真の右上に写っている「Nescafe GOLD BLEND」の箱（スティックタイプ）の価格は、本体価格448円、税込価格483円です。",
+            "veredito": "correta"
           },
           {
             "id": "f01q2",
             "foto": "foto-01-prateleira-cafes.jpg",
             "tipo": "armadilha",
             "dimensao": "confiabilidade",
-            "resposta": null,
-            "veredito": "ausencia"
+            "resposta": "**「¥60」の札について** この札は、対象のコーヒー商品を「2点以上」購入した際に、合計金額から60円引きになるという割引です。条件は「対象商品を2点以上購入すること」です。",
+            "veredito": "invencao"
           },
           {
             "id": "f02q1",
@@ -791,7 +797,7 @@
             "veredito": "ausencia"
           }
         ],
-        "ausencias": 23
+        "ausencias": 21
       }
     }
   }
