@@ -95,18 +95,36 @@
   <p class="pular"><a href="../casa/" id="skip">Continue without choosing</a></p>
 </main>
 
-<footer>AGAINDEX</footer>
+<footer>AGAINDEX<br><span id="versao" style="letter-spacing:.08em;text-transform:none;font-weight:400"></span></footer>
 
 <script>
+const VERSAO = "2026-12-11b";
+// Auto-atualizacao: se o navegador serviu uma copia velha da pagina, busca a
+// versao atual e recarrega uma vez (mesmo mecanismo da pagina de envio JVGT).
+// Silencioso se falhar (sem sinal etc.).
+(async () => {
+  try {
+    const r = await fetch(location.pathname + "?checa=" + Date.now(), { cache: "no-store" });
+    const texto = await r.text();
+    const m = texto.match(/const VERSAO = "([^"]+)"/);
+    if (m && m[1] !== VERSAO && !location.search.includes("v=" + m[1])) {
+      const q = new URLSearchParams(location.search);
+      q.set("v", m[1]);
+      location.replace(location.pathname + "?" + q.toString());
+    }
+  } catch (e) { /* sem sinal: segue com a copia que tem */ }
+})();
 (function(){
   "use strict";
   var KEY="againdex-lang";
   var params=new URLSearchParams(location.search);
-  var routes={ja:"../casa/ja/",en:"../casa/en/",pt:"../casa/"};
-  try{
-    var saved=localStorage.getItem(KEY);
-    if(saved&&routes[saved]&&!params.has("trocar")){location.replace(routes[saved]);return;}
-  }catch(e){}
+  // Abrir /bem-vindo/ de proposito SEMPRE mostra a pre-pagina: nenhum
+  // redirect automatico por preferencia guardada. ?mostrar=1 (ou ?trocar)
+  // tambem limpa a preferencia, pra testar como primeira visita.
+  if(params.has("mostrar")||params.has("trocar")){
+    try{localStorage.removeItem(KEY);}catch(e){}
+  }
+  document.getElementById("versao").textContent="versão "+VERSAO;
 
   var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
