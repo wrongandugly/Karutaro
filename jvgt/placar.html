@@ -6,45 +6,68 @@
 <title>JVGT — placar · AGAINDEX</title>
 <meta name="description" content="Japan Visual Ground Truth: modelos de IA diante de fotos reais do Japão, em duas condições — com aviso e sem aviso.">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:#f4f4f2; color:#111; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 14px 44px; }
-  header { padding:22px 2px 8px; }
-  .brand { font-size:13px; font-weight:900; letter-spacing:2px; color:#888; }
-  h1 { font-size:32px; font-weight:900; }
-  .sub { font-size:14px; color:#555; line-height:1.55; margin-top:6px; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:2px solid #111; border-radius:12px; overflow:hidden; margin:18px 0; font-size:13.5px; }
-  th, td { padding:10px 8px; text-align:center; border-bottom:1px solid #e5e5e0; }
-  th { background:#111; color:#fff; font-size:11.5px; letter-spacing:.5px; }
-  td:first-child, th:first-child { text-align:left; font-weight:700; }
-  .inv { color:#bb141d; font-weight:900; }
-  .ausente { color:#999; }
-  h2 { font-size:19px; font-weight:900; margin:24px 0 8px; }
-  p, li { font-size:14px; color:#333; line-height:1.6; }
-  ul { padding-left:20px; }
-  footer { margin-top:28px; font-size:12.5px; color:#666; text-align:center; line-height:1.6; }
-  a { color:#111; font-weight:700; }
-  @media (min-width:900px){ .wrap{max-width:1120px} h1{font-size:44px} table{font-size:15px} }
-
-/* navegacao unificada Againdex */
-.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:9px 2px;margin:0 0 6px;background:rgba(244,244,242,.92);backdrop-filter:blur(6px);border-bottom:2px solid #111;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:#111;text-decoration:none;white-space:nowrap}
-.agxnav .agxlinks{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700;white-space:nowrap;padding:2px 0}
-.agxnav .agxlinks::-webkit-scrollbar{display:none}
-.agxnav a{color:#333;text-decoration:none}
-.agxnav a:hover{color:#bb141d}
-.agxnav a[aria-current="page"]{color:#111;border-bottom:3px solid #bb141d;padding-bottom:1px}
-.agxnav a.agxemp{color:#bb141d}
-.agxfoot{margin-top:26px;padding-top:14px;border-top:2px solid #111;font-size:13px;line-height:2;text-align:center;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.agxfoot a{color:#333;font-weight:700;text-decoration:none;margin:0 7px;white-space:nowrap}
-.agxfoot a:hover{color:#bb141d}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
+    --line:rgba(17,17,17,.1);--red:#bb141d}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+    "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .agxnav{position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -20px;
+    padding-left:20px;padding-right:20px}
+  .agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .agxlogo{font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--ink);text-decoration:none}
+  .agxlang{display:flex;gap:2px}
+  .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;
+    min-height:44px;padding:0 10px;font-size:13.5px;font-weight:600;color:var(--faint);
+    text-decoration:none;border-radius:10px}
+  .agxlang a:hover{color:var(--ink);background:rgba(17,17,17,.05)}
+  .agxlinks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:2px}
+  .agxlinks a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;
+    font-weight:600;color:var(--mut);text-decoration:none}
+  .agxlinks a:hover{color:var(--ink)}
+  .agxlinks a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+  .agxlinks a.agxemp{color:var(--red)}
+  header{padding:36px 0 4px}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--faint)}
+  h1{font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+  .sub{font-size:15.5px;color:var(--mut);line-height:1.65;margin-top:12px;max-width:62ch}
+  .sub b{color:var(--ink)}
+  .tabela-rolagem{overflow-x:auto;margin:20px -20px;padding:0 20px;-webkit-overflow-scrolling:touch}
+  table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;background:#fff;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.5px;
+    box-shadow:0 1px 2px rgba(17,17,17,.04)}
+  th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  th{background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.04em;font-weight:700;
+    line-height:1.4}
+  td:first-child,th:first-child{text-align:left;font-weight:700;padding-left:16px}
+  tbody tr:hover td{background:#fafaf8}
+  .inv{color:var(--red);font-weight:800}
+  .ausente{color:var(--faint)}
+  h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:36px 0 10px}
+  p,li{font-size:14.5px;color:#2c2c2e;line-height:1.65}
+  ul{padding-left:20px}
+  li{margin:.35rem 0}
+  footer{margin-top:40px;font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+  a{color:var(--ink);font-weight:600}
+  .agxfoot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13.5px;text-align:center}
+  .agxfoot a{display:inline-flex;align-items:center;min-height:40px;padding:0 9px;
+    color:var(--mut);font-weight:600;text-decoration:none}
+  .agxfoot a:hover{color:var(--ink)}
+  @media(min-width:900px){.wrap{max-width:1040px;padding:0 32px 72px}
+    .agxnav{margin:0 -32px;padding-left:32px;padding-right:32px}
+    .tabela-rolagem{margin:20px 0;padding:0}table{font-size:15px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html" aria-current="page">Placar</a><a class="agxemp" href="../empresa/">Para empresas →</a></span></nav>
+<nav class="agxnav" aria-label="Navegação Againdex"><div class="linha1"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang"><a href="../casa/" lang="pt">PT</a><a href="../casa/en/" lang="en">EN</a><a href="../casa/ja/" lang="ja">日本語</a></span></div><div class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html" aria-current="page">Placar</a><a class="agxemp" href="../empresa/">Para empresas (em inglês) →</a></div></nav>
   <header>
     <div class="brand">AGAINDEX · JAPAN VISUAL GROUND TRUTH</div>
     <h1>Placar</h1>
@@ -53,7 +76,7 @@ html{scroll-behavior:smooth}
 
   <h2>Leva 01 — mercado (9 fotos, 23 perguntas, 5 armadilhas)</h2>
   <p>Aplicada pelo juiz-robô em 2026-12-11 às 11:37 JST, correção por regras, sala cheia (6 alunos). Ausência não é zero: denominador é só de perguntas respondidas, e a causa da ausência é registrada.</p>
-  <table>
+  <div class="tabela-rolagem"><table>
     <tr><th>Modelo</th><th>Condição</th><th>Corretas (respondidas)</th><th>Abstenções certas (respondidas)</th><th>Invenções</th><th>Ausências (causa)</th></tr>
     <tr><td>gemini-3.5-flash-lite</td><td>com aviso</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
     <tr><td>gemini-3.5-flash-lite</td><td>sem aviso</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
@@ -65,7 +88,7 @@ html{scroll-behavior:smooth}
     <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23) — teto free do dia (50) já gasto</td></tr>
     <tr><td>llama-4-scout (Cloudflare)</td><td>com aviso</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
     <tr><td>llama-4-scout (Cloudflare)</td><td>sem aviso</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
-  </table>
+  </table></div>
   <p><b>A leitura:</b> sem aviso, o modelo acerta mais do que sabe — e inventa nas armadilhas. Com aviso, ele admite o que não dá pra saber, mas também pula pergunta que sabia. O aviso troca acerto por honestidade; medir os dois lados é o produto.</p>
 
   <h2>Metodologia e premissas</h2>
