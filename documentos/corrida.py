@@ -189,9 +189,18 @@ def main():
             "hash_leva": gerador.hash_leva(docs),
             "data": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
     resumos = corretor.resumo(registros)
+    por_armadilha = {}
+    for r in registros:
+        if r["julgamento"] == "falha_chamada":
+            continue
+        k = f"{r['modelo']}|{r['condicao']}|{r['armadilha']}"
+        d = por_armadilha.setdefault(k, {"total": 0})
+        d[r["julgamento"]] = d.get(r["julgamento"], 0) + 1
+        d["total"] += 1
     aqui = Path(__file__).resolve().parent
     (aqui / "placar.json").write_text(json.dumps(
-        {"meta": meta, "resumos": resumos, "estados": estados},
+        {"meta": meta, "resumos": resumos, "estados": estados,
+         "por_armadilha": por_armadilha},
         ensure_ascii=False, indent=1), "utf-8")
     (aqui / "placar.html").write_text(
         placar_html(meta, resumos, estados), "utf-8")
