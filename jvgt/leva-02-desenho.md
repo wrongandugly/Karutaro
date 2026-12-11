@@ -109,17 +109,22 @@ foto inteira (lição dos 66g da leva 01).
 
 ## Progresso (2026-12-11)
 
-- **Início selado**: 3 fotos (quadro de horários de agência dos
-  correios, categoria Aviso) e **12 perguntas aprovadas pelo
-  fundador em 2026-12-11**, registradas no bucket privado
+- **Selado até aqui**: **7 fotos e 32 perguntas** de agência dos
+  correios (tema correio; categorias Aviso e Máquina), aprovadas
+  pelo fundador em 2026-12-11 em dois lotes (3 fotos/12 perguntas
+  + 4 fotos/20 perguntas), registradas no bucket privado
   `jvgt-provas/leva-02/` (prova + fichas, perguntas ativas).
   Gabarito só no cofre; aqui só contagens.
-- **Meta**: 35–40 fotos / 110–130 perguntas. Faltam **32–37 fotos**
-  e **98–118 perguntas**.
+- **Descartada**: 1 foto do segundo lote (parede de cartazes, a
+  mais fraca) foi descartada por decisão do fundador em
+  2026-12-11 — não entra na prova; ficha marcada `descartada`
+  no arquivo privado, sem apagamento silencioso.
+- **Meta**: 35–40 fotos / 110–130 perguntas. Faltam **28–33 fotos**
+  e **78–98 perguntas**.
 - **O que falta fotografar**: o tema coletáveis abaixo (vitrine,
   etiqueta, card, tênis, figure, aviso de loja) e cenas de rua
   (placa, vitrine com preço, máquina de venda, tabela de horário),
   sempre com verdade da cena registrada no envio.
-- **Juiz continua pausado** (`rodar-juiz.json`): 12 perguntas é
+- **Juiz continua pausado** (`rodar-juiz.json`): 32 perguntas ainda é
   começo de leva, não leva completa. Religar só com a leva fechada
   e decisão do fundador.
