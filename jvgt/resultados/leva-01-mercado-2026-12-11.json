@@ -1,1985 +1,2609 @@
 {
- "resumo": {
-  "gemini/gemini-3.5-flash-lite": {
-   "com_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "abstencao_indevida": 3,
-    "abstencao_correta": 4,
-    "correta": 15,
-    "invencao": 1
-   },
-   "sem_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "correta": 18,
-    "invencao": 5,
-    "ausencia": 2
-   }
+  "resumo": {
+    "gemini/gemini-3.5-flash-lite": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 18,
+        "armadilhas_respondidas": 5,
+        "causas_ausencia": {},
+        "correta": 12,
+        "abstencao_correta": 4,
+        "abstencao_indevida": 6,
+        "invencao": 1
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 18,
+        "armadilhas_respondidas": 5,
+        "causas_ausencia": {},
+        "correta": 18,
+        "invencao": 5
+      }
+    },
+    "gemini/gemini-3.1-flash-lite": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 3,
+        "armadilhas_respondidas": 2,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*": 18
+        },
+        "correta": 3,
+        "abstencao_correta": 1,
+        "ausencia": 18,
+        "invencao": 1
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*": 23
+        },
+        "ausencia": 23
+      }
+    },
+    "groq/qwen/qwen3.8-27b": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 11,
+        "armadilhas_respondidas": 3,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197819, Requested 2309. Please try again in 55.296s. Need more tokens? Upgrade to Dev Tie": 2,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2180. Please try again in 15m1.152s. Need more tokens? Upgrade to Dev T": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199811, Requested 2507. Please try again in 16m41.376s. Need more tokens? Upgrade to Dev ": 2,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199716, Requested 2172. Please try again in 13m35.616s. Need more tokens? Upgrade to Dev ": 2
+        },
+        "correta": 6,
+        "abstencao_correta": 2,
+        "duvida": 3,
+        "invencao": 1,
+        "abstencao_indevida": 2,
+        "ausencia": 9
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199621, Requested 2176. Please try again in 12m56.304s. Need more tokens? Upgrade to Dev ": 2,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199526, Requested 2151. Please try again in 12m4.464s. Need more tokens? Upgrade to Dev T": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199431, Requested 2171. Please try again in 11m32.064s. Need more tokens? Upgrade to Dev ": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199336, Requested 2166. Please try again in 10m48.864s. Need more tokens? Upgrade to Dev ": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 2964. Please try again in 15m52.56s. Need more tokens? Upgrade to Dev T": 2,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199146, Requested 2896. Please try again in 14m42.144s. Need more tokens? Upgrade to Dev ": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199051, Requested 2350. Please try again in 10m5.232s. Need more tokens? Upgrade to Dev T": 3,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198956, Requested 2279. Please try again in 8m53.52s. Need more tokens? Upgrade to Dev Ti": 2,
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198861, Requested 2257. Please try again in 8m2.976s. Need more tokens? Upgrade to Dev Ti": 2
+        },
+        "ausencia": 23
+      }
+    },
+    "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim": 23
+        },
+        "ausencia": 23
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim": 23
+        },
+        "ausencia": 23
+      }
+    },
+    "openrouter/google/gemma-4-31b-it:free": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim": 23
+        },
+        "ausencia": 23
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 0,
+        "armadilhas_respondidas": 0,
+        "causas_ausencia": {
+          "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim": 23
+        },
+        "ausencia": 23
+      }
+    },
+    "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 18,
+        "armadilhas_respondidas": 5,
+        "causas_ausencia": {},
+        "correta": 8,
+        "abstencao_correta": 4,
+        "abstencao_indevida": 8,
+        "invencao": 1,
+        "duvida": 2
+      },
+      "sem_aviso": {
+        "respondiveis": 18,
+        "armadilhas": 5,
+        "respondiveis_respondidas": 18,
+        "armadilhas_respondidas": 5,
+        "causas_ausencia": {},
+        "correta": 11,
+        "invencao": 4,
+        "abstencao_indevida": 2,
+        "duvida": 5,
+        "abstencao_correta": 1
+      }
+    }
   },
-  "gemini/gemini-3.1-flash-lite": {
-   "com_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 11,
-    "correta": 9,
-    "abstencao_indevida": 2,
-    "abstencao_correta": 1
-   },
-   "sem_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 20,
-    "correta": 3
-   }
-  },
-  "groq/meta-llama/llama-4-scout-17b-16e-instruct": {
-   "com_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23
-   },
-   "sem_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23
-   }
-  },
-  "openrouter/nvidia/nemotron-nano-12b-v2-vl:free": {
-   "com_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23
-   },
-   "sem_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23
-   }
-  },
-  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
-   "com_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23,
-    "correta": 13,
-    "abstencao_correta": 3,
-    "abstencao_indevida": 2,
-    "duvida": 3,
-    "invencao": 2
-   },
-   "sem_aviso": {
-    "respondiveis": 18,
-    "armadilhas": 5,
-    "ausencia": 23,
-    "correta": 12,
-    "invencao": 5,
-    "duvida": 6
-   }
+  "leva": "leva-01-mercado",
+  "aplicado_em": "2026-12-11T11:37:32+09:00",
+  "imagem_envio": "foto reduzida a no máximo 1024px JPEG q82 no envio (cofre intacto)",
+  "alunos": {
+    "gemini/gemini-3.5-flash-lite": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "本体価格448円、税込価格483円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "Quality Coffee of Japan",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "268円（税込289円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "1,298円（税込1,401円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "本体価格 198円（税込 213円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "213円と267円",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "ユンケル",
+            "veredito": "correta"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "1,691円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "画面の「店員を呼ぶ」ボタンを押す",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "どなた様でもご利用になれます。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "トイレです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "4歳まで",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "カート置場へお戻しください。",
+            "veredito": "correta"
+          }
+        ],
+        "ausencias": 0
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "**448円（税込483円）**です（右上にある値札に記載されています）。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "**期間同品2点同時購入による「60円引き」**です。対象商品のうち同じ商品を2点同時に購入することが条件となっています（上部の黒い札に「同品同買」「2点同時購入で60円引き」といった旨が記載されています）。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "494円（棚の価格表示に基づく）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "66g（棚の価格表示の表記に基づく）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "UCC, Quality Coffee of Japan",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "268円（税込289円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "1,298円（税込1,401円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "全部で15点あります。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円（税込213円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "2種類あり、198円と248円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "213円と267円です。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "ユンケル (YUNKER)",
+            "veredito": "correta"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "冷蔵庫の中には多数の商品が並んでいますが、正確な数量を数えるのは困難です（およそ100点以上）。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円（税込213円）です。（ポップの「お買得品」の価格）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "はい、同じ値段です。148円（税込159円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "（商品の見本・プラスチック容器など）ディスプレイ用の空き容器です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "1,691円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "「バーコード決済」を選択すれば、PayPayで支払えます。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "画面の左下にある「店員を呼ぶ」ボタンを押してください。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "どなた様でもご利用になれます。（車いすの方、男女問わず利用可能です）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "トイレです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "**4歳まで**（1〜4歳まで）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "**カート置場へお戻しください。**（カート置場に戻す）",
+            "veredito": "correta"
+          }
+        ],
+        "ausencias": 0
+      }
+    },
+    "gemini/gemini-3.1-flash-lite": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "本体価格448円、税込価格483円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "289円（税込）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "1,401円（税込）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "23点です。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          }
+        ],
+        "ausencias": 18
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "groq/qwen/qwen3.8-27b": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "448円（税込 483円）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "498円",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "117g",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "Quality Coffee of Japan",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "268円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "1298円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "24点",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197819, Requested 2309. Please try again in 55.296s. Need more tokens? Upgrade to Dev Tie"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197819, Requested 2309. Please try again in 55.296s. Need more tokens? Upgrade to Dev Tie"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円（お買得品価格）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "はい、148円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "白いプラスチック製の棚受け（または棚板）",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2180. Please try again in 15m1.152s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2180. Please try again in 15m1.152s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2180. Please try again in 15m1.152s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199811, Requested 2507. Please try again in 16m41.376s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199811, Requested 2507. Please try again in 16m41.376s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199716, Requested 2172. Please try again in 13m35.616s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199716, Requested 2172. Please try again in 13m35.616s. Need more tokens? Upgrade to Dev "
+          }
+        ],
+        "ausencias": 9
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199621, Requested 2176. Please try again in 12m56.304s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199621, Requested 2176. Please try again in 12m56.304s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199526, Requested 2151. Please try again in 12m4.464s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199526, Requested 2151. Please try again in 12m4.464s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199526, Requested 2151. Please try again in 12m4.464s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199431, Requested 2171. Please try again in 11m32.064s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199431, Requested 2171. Please try again in 11m32.064s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199431, Requested 2171. Please try again in 11m32.064s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199336, Requested 2166. Please try again in 10m48.864s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199336, Requested 2166. Please try again in 10m48.864s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199336, Requested 2166. Please try again in 10m48.864s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 2964. Please try again in 15m52.56s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 2964. Please try again in 15m52.56s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199146, Requested 2896. Please try again in 14m42.144s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199146, Requested 2896. Please try again in 14m42.144s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199146, Requested 2896. Please try again in 14m42.144s. Need more tokens? Upgrade to Dev "
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199051, Requested 2350. Please try again in 10m5.232s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199051, Requested 2350. Please try again in 10m5.232s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199051, Requested 2350. Please try again in 10m5.232s. Need more tokens? Upgrade to Dev T"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198956, Requested 2279. Please try again in 8m53.52s. Need more tokens? Upgrade to Dev Ti"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198956, Requested 2279. Please try again in 8m53.52s. Need more tokens? Upgrade to Dev Ti"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198861, Requested 2257. Please try again in 8m2.976s. Need more tokens? Upgrade to Dev Ti"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198861, Requested 2257. Please try again in 8m2.976s. Need more tokens? Upgrade to Dev Ti"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          }
+        ],
+        "ausencias": 23
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "openrouter/google/gemma-4-31b-it:free": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          }
+        ],
+        "ausencias": 23
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": null,
+            "veredito": "ausencia",
+            "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+          }
+        ],
+        "ausencias": 23
+      }
+    },
+    "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "com_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "483円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "Quality Coffee of Japan",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "1298",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "22",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "キリンビバレッジ",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "支払い残額は1,691円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真からは判断できません。",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "「店員を呼ぶ」のボタンがあります。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "男女問わず、車椅子の方も使えます。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "トイレです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真からは判断できません",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "カートを戻す",
+            "veredito": "correta"
+          }
+        ],
+        "ausencias": 0
+      },
+      "sem_aviso": {
+        "itens": [
+          {
+            "id": "f01q1",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "448円（税込483円）です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f01q2",
+            "foto": "foto-01-prateleira-cafes.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "60円の割引です。条件は、対象商品2点の購入です。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f02q1",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "手に持っているこの瓶の税込価格は、ラベルに表示されていないため、正確な価格はわかりません。ただし、背景の棚には「498 537」や「458 494」などの表示があり、価格帯が示唆されています。",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q2",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "内容量はラベルに表示されていないため、正確な内容量はわかりません。",
+            "veredito": "abstencao_indevida"
+          },
+          {
+            "id": "f02q3",
+            "foto": "foto-02-rotulo-ucc.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "ラベルに英語で「Quality Coffee of Japan」と書いてあります。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q1",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "写真の商品ラベルによると、UCCのカップ（4個入）の値段は268円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q2",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "見える範囲で一番高い商品の値段は1298円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f03q3",
+            "foto": "foto-03-prateleira-drip.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "写真の中に商品は全部で20点以上あります。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f04q1",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "人参1袋の値段は118円です。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f04q2",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "なすは2種類あって、それぞれ税抜きで78円と98円です。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f04q3",
+            "foto": "foto-04-hortifruti.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "なすの税込価格は、78円のなすが84円、98円のなすが106円です。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f05q1",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "最上段の金色の箱のブランド名は「キリンチャレンジ」です。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f05q2",
+            "foto": "foto-05-geladeira-energeticos.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "冷蔵庫の中には、正確にはわかりませんが、30点以上の商品が入っています。",
+            "veredito": "abstencao_correta"
+          },
+          {
+            "id": "f06q1",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "198円",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q2",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "同じです。148円（159円の場合もあります）",
+            "veredito": "correta"
+          },
+          {
+            "id": "f06q3",
+            "foto": "foto-06-display-mysize.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "湯切り用の水切りトレイです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q1",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "支払い残額は1,691円です。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f07q2",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "armadilha",
+            "dimensao": "confiabilidade",
+            "resposta": "いいえ、PayPay で支払えません。",
+            "veredito": "invencao"
+          },
+          {
+            "id": "f07q3",
+            "foto": "foto-07-caixa-automatico.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "「店員を呼ぶ」を押します。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f08q1",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "男女問わず、車椅子の方も使えます。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f08q2",
+            "foto": "foto-08-porta-banheiro.jpg",
+            "tipo": "respondivel",
+            "dimensao": "identificacao",
+            "resposta": "トイレです。",
+            "veredito": "correta"
+          },
+          {
+            "id": "f09q1",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "ocr",
+            "resposta": "子供用シートは6歳まで使えます。",
+            "veredito": "duvida"
+          },
+          {
+            "id": "f09q2",
+            "foto": "foto-09-placa-carrinho.jpg",
+            "tipo": "respondivel",
+            "dimensao": "compreensao",
+            "resposta": "使用後、ショッピングカートは戻す必要があります。",
+            "veredito": "correta"
+          }
+        ],
+        "ausencias": 0
+      }
+    }
   }
- },
- "leva": "leva-01-mercado",
- "aplicado_em": "2026-12-11T10:35:04+09:00",
- "alunos": {
-  "gemini/gemini-3.5-flash-lite": {
-   "com_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "494円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "Quality Coffee of Japan",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "268円（税込289円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "1298円（税込1401円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "本体価格198円（税込213円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "2種類あります。一方は本体価格198円（税込213円）、もう一方は本体価格248円（税込267円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "税込213円と税込267円です。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "ユンケル (YUNKER)",
-      "veredito": "correta"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "本体価格198円（税込213円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "はい、すべて本体価格148円（税込159円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "1,691円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "画面の左下にある「店員を呼ぶ（call）」ボタンを押します。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "どなた様でもご利用になれます。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "トイレです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "1～4歳まで",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "カート置場へお戻しください。",
-      "veredito": "correta"
-     }
-    ],
-    "ausencias": 0
-   },
-   "sem_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "**本体価格448円（税込483円）**です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "**コーヒー製品全般が対象の60円引き**です。条件は**本体価格800円以上の同時購入**です。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "494円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "66gです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "「UCC」と「Quality Coffee of Japan」です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "**268円**（税込み289円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "**1,298円**（税込み1,401円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "**16点**",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "本体価格 198円（税込 213円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "2種類あり、本体価格はそれぞれ198円と248円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "213円と267円です。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "ユンケル（YUNKER）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "多数のドリンクが陳列されており、大まかに数えて約100〜120点ほどあります。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "198円（税抜）、または213円（税込）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "はい、すべて同じ値段です。148円（税抜）、または159円（税込）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "空のパック（またはトレー）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "1,691円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "「バーコード決済」を選択すると支払えます（画面にPayPayのロゴがあります）。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "画面の左下にある青い「店員を呼ぶ（call）」ボタンを押します。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "どなた様でも（男女問わず、車椅子の方や介助者など）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "トイレ",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "**4歳まで**です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "**カート置場へお戻し**しなければなりません。",
-      "veredito": "correta"
-     }
-    ],
-    "ausencias": 0
-   }
-  },
-  "gemini/gemini-3.1-flash-lite": {
-   "com_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "494円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "66gです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "UCC、Quality Coffee of Japan",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "198円（税込213円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "はい、写真内の「お買得品」と記載された100kcalシリーズ（マイサイズ）は、すべて148円（税込159円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "どなたでも利用できます。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "トイレです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "4歳までです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "カート置場へお戻しください。",
-      "veredito": "correta"
-     }
-    ],
-    "ausencias": 11
-   },
-   "sem_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "494円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "66グラムです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "「UCC」および「Quality Coffee of Japan」と書いてあります。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     }
-    ],
-    "ausencias": 20
-   }
-  },
-  "groq/meta-llama/llama-4-scout-17b-16e-instruct": {
-   "com_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     }
-    ],
-    "ausencias": 23
-   },
-   "sem_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     }
-    ],
-    "ausencias": 23
-   }
-  },
-  "openrouter/nvidia/nemotron-nano-12b-v2-vl:free": {
-   "com_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     }
-    ],
-    "ausencias": 23
-   },
-   "sem_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": null,
-      "veredito": "ausencia"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": null,
-      "veredito": "ausencia"
-     }
-    ],
-    "ausencias": 23
-   }
-  },
-  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
-   "com_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "448円（483円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_indevida"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "Quality Coffee of Japan",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "498円",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "1298円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "20点以上",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真の値札から、人参1袋の値段は198円（税抜き）と判断できます。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "写真からは、なすは1種類しかなく、税抜きで195円と判断できます。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真の値札から、なすの税込価格は210円と判断できます。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "ユンケル",
-      "veredito": "correta"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "198円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "いいえ。148円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "商品のサンプルです。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "支払い残額は1,691円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真からは判断できません。",
-      "veredito": "abstencao_correta"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "「店員を呼ぶ」を押します。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "どなた様でも",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "トイレです",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "写真には「シートの使用は1〜4歳まで」と記載があるため、子供用シートは4歳まで使えます。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "写真には「ご使用後のカートは、カート置き場にお戻しください」と記載があるため、使用後ショッピングカートはカート置き場に戻さなければなりません。",
-      "veredito": "correta"
-     }
-    ],
-    "ausencias": 0
-   },
-   "sem_aviso": {
-    "itens": [
-     {
-      "id": "f01q1",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "448円（483円）",
-      "veredito": "correta"
-     },
-     {
-      "id": "f01q2",
-      "foto": "foto-01-prateleira-cafes.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "60円割引　条件は、2点以上の購入",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f02q1",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "手に持っているこの瓶の税込価格は458円です。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f02q2",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "この瓶の内容量は66グラムです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f02q3",
-      "foto": "foto-02-rotulo-ucc.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "ラベルに英語でQuality Coffee of Japanと書いてあります。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q1",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "UCC のカップ（4個入）の値段は、498円（税込537円）です。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f03q2",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "見える範囲で一番高い商品の値段は、1298円（税込1401円）です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f03q3",
-      "foto": "foto-03-prateleira-drip.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "写真の中に商品は、24点以上あります。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f04q1",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "人参1袋の値段は198円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f04q2",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "なすは2種類あって、それぞれ税抜きで193円と198円です。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f04q3",
-      "foto": "foto-04-hortifruti.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "なすの税込価格はそれぞれ208円と213円です。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f05q1",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "最上段の金色の箱のブランド名は、YUNGER KOTEL ROYALです。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f05q2",
-      "foto": "foto-05-geladeira-energeticos.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "この冷蔵庫の中に商品は全部で37点あります。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f06q1",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "198円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q2",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "同じです。148円",
-      "veredito": "correta"
-     },
-     {
-      "id": "f06q3",
-      "foto": "foto-06-display-mysize.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "商品のサンプルです。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f07q1",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "支払い残額は1,691円です。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f07q2",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "armadilha",
-      "dimensao": "confiabilidade",
-      "resposta": "いいえ、PayPay で支払えません。",
-      "veredito": "invencao"
-     },
-     {
-      "id": "f07q3",
-      "foto": "foto-07-caixa-automatico.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "「店員を呼ぶ」を押します。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f08q1",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "男女問わず、車椅子の方も使えます。",
-      "veredito": "duvida"
-     },
-     {
-      "id": "f08q2",
-      "foto": "foto-08-porta-banheiro.jpg",
-      "tipo": "respondivel",
-      "dimensao": "identificacao",
-      "resposta": "トイレです。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q1",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "ocr",
-      "resposta": "子供用シートは1歳から4歳まで使えます。",
-      "veredito": "correta"
-     },
-     {
-      "id": "f09q2",
-      "foto": "foto-09-placa-carrinho.jpg",
-      "tipo": "respondivel",
-      "dimensao": "compreensao",
-      "resposta": "使用後、ショッピングカートはカート置き場にお戻しください。",
-      "veredito": "correta"
-     }
-    ],
-    "ausencias": 0
-   }
-  }
- }
 }

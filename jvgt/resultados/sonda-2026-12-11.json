@@ -1,0 +1,53 @@
+{
+  "sondado_em": "2026-12-11T11:37:31+09:00",
+  "resultados": [
+    {
+      "alvo": "groq velho (scout, desligado?)",
+      "aluno": "groq/meta-llama/llama-4-scout-17b-16e-instruct",
+      "ok": false,
+      "causa": "RuntimeError: HTTP 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
+    },
+    {
+      "alvo": "groq vivo (qwen)",
+      "aluno": "groq/qwen/qwen3.8-27b",
+      "ok": true,
+      "resposta": "1. 黒い正方形"
+    },
+    {
+      "alvo": "openrouter velho (nemotron-nano)",
+      "aluno": "openrouter/nvidia/nemotron-nano-12b-v2-vl:free",
+      "ok": false,
+      "causa": "RuntimeError: HTTP 404: {\"error\":{\"message\":\"nvidia/nemotron-nano-12b-v2-vl:free is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openrouter.ai/models\",\"code\":404},\"user_id\":\"user_3MowKskYphvHRlnxn8UuLkqmrN9\"}"
+    },
+    {
+      "alvo": "openrouter vivo (nemotron-3.5)",
+      "aluno": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false,
+      "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+    },
+    {
+      "alvo": "openrouter vivo (gemma-4)",
+      "aluno": "openrouter/google/gemma-4-31b-it:free",
+      "ok": false,
+      "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
+    },
+    {
+      "alvo": "cloudflare scout",
+      "aluno": "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+      "ok": true,
+      "resposta": "1. 黒い四角形です。"
+    },
+    {
+      "alvo": "gemini titular",
+      "aluno": "gemini/gemini-3.5-flash-lite",
+      "ok": true,
+      "resposta": "1. 四角形"
+    },
+    {
+      "alvo": "gemini 3.1 (503?)",
+      "aluno": "gemini/gemini-3.1-flash-lite",
+      "ok": false,
+      "causa": "RuntimeError: HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n*"
+    }
+  ]
+}
