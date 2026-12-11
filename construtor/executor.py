@@ -66,6 +66,49 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "Chrome/126.0 Safari/537.36")
 INTERVALO = float(os.environ.get("CONSTRUTOR_INTERVALO_SEG", "4"))
 
+# --- Auditoria 2026-12-11: programa gerado por LLM NÃO herda segredos.
+# O subprocesso roda com env mínimo; e nenhuma saída (nem o programa)
+# é publicada se contiver padrão de chave ou o valor exato de um
+# segredo presente no ambiente do executor.
+_ENV_PERMITIDO = ("PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR",
+                  "SYSTEMROOT", "PYTHONPATH")
+
+
+def env_limpo():
+    env = {k: os.environ[k] for k in _ENV_PERMITIDO
+           if k in os.environ}
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return env
+
+
+_PADROES_SEGREDO = [
+    re.compile(rb"sb_secret_[A-Za-z0-9_\-]{10,}"),
+    re.compile(rb"gh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(rb"github_pat_[A-Za-z0-9_]{20,}"),
+    re.compile(rb"sk-[A-Za-z0-9_\-]{20,}"),
+    re.compile(rb"AIza[A-Za-z0-9_\-]{20,}"),
+    re.compile(rb"xox[baprs]-[A-Za-z0-9\-]{10,}"),
+    re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+]
+
+
+def varrer_segredos(mapa):
+    """mapa {caminho: bytes} -> lista de problemas (sem o valor)."""
+    problemas = []
+    valores = [v.encode() for k, v in os.environ.items()
+               if len(v) >= 12 and any(s in k.upper() for s in
+               ("KEY", "TOKEN", "SECRET", "PASSWORD", "AUTH"))]
+    for caminho, dados in sorted(mapa.items()):
+        if any(p.search(dados) for p in _PADROES_SEGREDO):
+            problemas.append(
+                f"segredo: padrão de chave em {caminho} — "
+                "publicação abortada")
+        elif any(v in dados for v in valores):
+            problemas.append(
+                f"segredo: valor de segredo do ambiente em "
+                f"{caminho} — publicação abortada")
+    return problemas
+
 # Espelho declarado de avaliacao/executor.py (CANDIDATOS/PAUSAS):
 # os mesmos modelos gratuitos, na mesma ordem da casa.
 CANDIDATOS = {
@@ -1028,7 +1071,7 @@ def _tentar_programa(spec, programa, raiz, snap_identicos,
             raiz, copia,
             ignore=shutil.ignore_patterns(".git", "__pycache__"))
         antes = _arvore(copia)
-        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        env = env_limpo()  # sem segredos (auditoria 2026-12-11)
         try:
             proc = subprocess.run(
                 [sys.executable, str(programa)], cwd=copia,
@@ -1078,6 +1121,10 @@ def _tentar_programa(spec, programa, raiz, snap_identicos,
             return probs, {}
         mudados = {r: (copia / r).read_bytes()
                    for r in mudados_rel}
+        vazamento = varrer_segredos(
+            {**mudados, "programa.py": programa.read_bytes()})
+        if vazamento:
+            return vazamento, {}
         return [], mudados
 
 
