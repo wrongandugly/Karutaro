@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-11T10:32:19+09:00",
+ "gerado_em": "2026-12-11T10:34:21+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,23 +13,23 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 6675,
+   "valor": 6797,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "linhas_no_arquivo_dataset": 6675,
+    "linhas_no_arquivo_dataset": 6797,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-11"
   },
   "citacao_cobertura": {
    "rotulo": "Fatos com citação verbatim (%)",
-   "valor": 42.0,
+   "valor": 43.0,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "com_citacao_verbatim": 2802,
-    "total_fatos": 6675
+    "com_citacao_verbatim": 2924,
+    "total_fatos": 6797
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-11"
@@ -47,8 +47,8 @@
    "data": "2026-12-11",
    "base": {
     "politica_local": {
-     "total": 221,
-     "com_citacao": 221
+     "total": 343,
+     "com_citacao": 343
     },
     "fato_estacao": {
      "total": 1903,
@@ -72,12 +72,12 @@
   },
   "nao_diz_participacao": {
    "rotulo": "Participação do NÃO DIZ (%)",
-   "valor": 57.5,
+   "valor": 56.4,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
     "fatos_nao_diz": 3835,
-    "total_fatos": 6675
+    "total_fatos": 6797
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-11"
@@ -309,11 +309,11 @@
    "fonte_arquivo": "dados/validade.json",
    "data": "2026-12-11",
    "base": {
-    "fresco": 6677,
+    "fresco": 6675,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 6677,
+    "total_fatos": 6675,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
@@ -392,12 +392,12 @@
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 19,
+   "valor": 20,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-11",
    "base": {
-    "corridas_sem_mudanca": 12,
-    "fatos_no_ultimo_retrato": 5985
+    "corridas_sem_mudanca": 13,
+    "fatos_no_ultimo_retrato": 5983
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -448,11 +448,11 @@
   },
   "torre_familias_ativas": {
    "rotulo": "Famílias com corrida recente (Control Tower)",
-   "valor": 10,
+   "valor": 7,
    "fonte_arquivo": "dados/torre.json",
    "data": "2026-12-11",
    "base": {
-    "observadas": 10,
+    "observadas": 7,
     "mudas": 0,
     "em_falha": 0,
     "limiar_silencio_horas": 168

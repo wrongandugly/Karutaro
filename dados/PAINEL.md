@@ -1,22 +1,22 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-11T10:32:19+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-11T10:34:21+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-- **Fatos verificados no dataset:** 6675 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: linhas_no_arquivo_dataset = 6675; confere_com_metricas = sim
-- **Fatos com citação verbatim (%):** 42.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: com_citacao_verbatim = 2802; total_fatos = 6675
+- **Fatos verificados no dataset:** 6797 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: linhas_no_arquivo_dataset = 6797; confere_com_metricas = sim
+- **Fatos com citação verbatim (%):** 43.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: com_citacao_verbatim = 2924; total_fatos = 6797
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 91.6; nao_diz: 0.0; procedimento: 100.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: politica_local = total: 221; com_citacao: 221; fato_estacao = total: 1903; com_citacao: 1903; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3835; com_citacao: 0; procedimento = total: 264; com_citacao: 264
+  - conta: politica_local = total: 343; com_citacao: 343; fato_estacao = total: 1903; com_citacao: 1903; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3835; com_citacao: 0; procedimento = total: 264; com_citacao: 264
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
-- **Participação do NÃO DIZ (%):** 57.5 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: fatos_nao_diz = 3835; total_fatos = 6675
+- **Participação do NÃO DIZ (%):** 56.4 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: fatos_nao_diz = 3835; total_fatos = 6797
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 116 _(fonte: dados/metricas.json, data: 2026-12-11)_
   - conta: nomes_distintos = 13; gerador_linhas_ignoradas = 0
@@ -34,7 +34,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Validade dos dados
 
 - **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-11)_
-  - conta: fresco = 6677; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 6677; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
+  - conta: fresco = 6675; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 6675; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
   - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
 - **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-11)_
   - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0; procedimento: 0
@@ -53,8 +53,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Memória histórica
 
-- **Retratos datados da memória:** 19 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
-  - conta: corridas_sem_mudanca = 12; fatos_no_ultimo_retrato = 5985
+- **Retratos datados da memória:** 20 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
+  - conta: corridas_sem_mudanca = 13; fatos_no_ultimo_retrato = 5983
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -70,8 +70,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Control Tower
 
-- **Famílias com corrida recente (Control Tower):** 10 _(fonte: dados/torre.json, data: 2026-12-11)_
-  - conta: observadas = 10; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
+- **Famílias com corrida recente (Control Tower):** 7 _(fonte: dados/torre.json, data: 2026-12-11)_
+  - conta: observadas = 7; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
   - nota: Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito.
 - **Saídas órfãs — produzido, nenhum robô consome (Control Tower):** 1 _(fonte: dados/torre.json, data: 2026-12-11)_
   - conta: arquivos = ['dados/relatorio-impacto.json']
@@ -122,10 +122,10 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 | categoria | fatos | com citação | % |
 |---|---|---|---|
-| politica_local | 221 | 221 | 100.0 |
+| politica_local | 343 | 343 | 100.0 |
 | fato_estacao | 1903 | 1903 | 100.0 |
 | preco_datado | 452 | 414 | 91.6 |
 | nao_diz | 3835 | 0 | 0.0 |
 | procedimento | 264 | 264 | 100.0 |
 
-Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (42.0%) pra baixo sem ser defeito.
+Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (43.0%) pra baixo sem ser defeito.

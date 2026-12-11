@@ -2,9 +2,9 @@
 
 ## v1.0 — 2026-12-11
 
-- 6675 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
-- Com citação verbatim: 2802 (42.0%).
-- politica_local: 221 fatos.
+- 6797 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
+- Com citação verbatim: 2924 (43.0%).
+- politica_local: 343 fatos.
 - fato_estacao: 1903 fatos.
 - preco_datado: 452 fatos.
 - nao_diz: 3835 fatos.
