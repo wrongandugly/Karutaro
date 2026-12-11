@@ -2,34 +2,33 @@
  "kind": "fato",
  "want_number": 109,
  "want_what": "道の駅 草津運動茶屋公園 (群馬県吾妻郡草津町)",
- "swept_at": "2026-12-09T19:28:50+09:00",
+ "swept_at": "2026-12-11T12:09:45+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 9,
+ "swept": 7,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "3 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 09/12/2026."
+  "2 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 11/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 4
   },
   {
    "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
-   "found": 3
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -52,29 +51,73 @@
    "label": "Está fechado ou em reforma?"
   }
  ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
  "armadilha": [
   {
-   "lugar": "道の駅 草津運動茶屋公園",
-   "criterio": "onsen",
-   "pergunta": "駅内または隣接施設に温泉や入浴施設はありますか？料金はどのくらいですか？",
-   "veredito_antigo": "nao",
+   "lugar": "草津温泉スキー場",
+   "criterio": "dog",
+   "pergunta": "犬の同伴は可能ですか？ドッグランはありますか？",
+   "veredito_antigo": "sim",
    "veredito_novo": "sim",
-   "citacao": "無料でご利用いただける足湯",
+   "citacao": "ドッグエリア",
    "tipo": "fragmento",
-   "acao": "corrigido"
+   "acao": "confirmado"
   }
  ],
  "places_quarentena": [
   {
-   "name": "nao_diz",
+   "name": "não_diz",
    "motivo": "token_interno",
-   "url": "https://www.instagram.com/932michinoeki/"
+   "url": "https://everydayfes.com/kusatsu-undidyayakoen"
+  },
+  {
+   "name": "Vol.2 車中泊スポットの理想条件を衛星データで分析する - 宙畑宙畑https://sorabatake.jp>...",
+   "motivo": "url_no_nome",
+   "url": "https://sorabatake.jp/22965/"
   }
  ],
  "places": [
   {
    "layer": "oficial",
-   "name": "草津運動茶屋公園",
+   "name": "道の駅 草津運動茶屋公園",
+   "url": "https://michinoeki-932.jp/",
+   "domain": "michinoeki-932.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Pode levar cachorro? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechado ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～17:00  （駐車場・トイレ・公衆電話などは24時間ご利用いただけます） 定休日 無休 （臨時休館あり）"
+    }
+   ],
+   "read_at": "2026-12-11T12:09:45+09:00",
+   "read_pages": [
+    "https://michinoeki-932.jp/",
+    "https://michinoeki-932.jp/service/"
+   ],
+   "endereco": "〒377-1711　 群馬県吾妻郡草津町大字草津2-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "草津温泉スキー場",
    "url": "https://www.michi-no-eki.jp/stations/views/19084",
    "domain": "www.michi-no-eki.jp",
    "answers": [
@@ -93,8 +136,8 @@
     {
      "criterion": "dog",
      "label": "Pode levar cachorro? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "ドッグエリア"
     },
     {
      "criterion": "status",
@@ -103,93 +146,13 @@
      "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19084",
     "https://www.932-onsen.com",
     "http://www.kusatsu-onsen.ne.jp/"
    ],
    "endereco": "377-1711 群馬県吾妻郡草津町大字草津2-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 草津運動茶屋公園",
-   "url": "https://michinoeki-932.jp/",
-   "domain": "michinoeki-932.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "無料でご利用いただける足湯",
-     "armadilha": "corrigido"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Pode levar cachorro? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00～17:00 （駐車場・トイレ・公衆電話などは24時間ご利用いただけます）"
-    }
-   ],
-   "read_at": "2026-12-09T19:28:50+09:00",
-   "read_pages": [
-    "https://michinoeki-932.jp/",
-    "https://michinoeki-932.jp/service/"
-   ],
-   "endereco": "〒377-1711　 群馬県吾妻郡草津町大字草津2-1"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
-   "domain": "www.kanto-michinoeki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Pode levar cachorro? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
-    }
-   ],
-   "read_at": "2026-12-09T19:28:50+09:00",
-   "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
-   ],
-   "endereco": "〒377-1711　群馬県吾妻郡草津町大字草津2-1"
   },
   {
    "layer": "oficial",
@@ -222,7 +185,7 @@
      "quote": "営業時間  9:00～17:00    定休日  年中無休"
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
     "https://agakanren.com/tourism/2214/"
    ],
@@ -230,8 +193,8 @@
   },
   {
    "layer": "oficial",
-   "name": "草津温泉旅館協同組合",
-   "url": "https://www.kusatsu-onsen.ne.jp/",
+   "name": "草津三湯めぐり",
+   "url": "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
    "domain": "www.kusatsu-onsen.ne.jp",
    "answers": [
     {
@@ -256,23 +219,24 @@
      "criterion": "status",
      "label": "Está fechado ou em reforma?",
      "verdict": "nao",
-     "quote": "草津温泉は感染症対策に努めています"
+     "quote": "年中無休"
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
-    "https://www.kusatsu-onsen.ne.jp/",
+    "https://www.kusatsu-onsen.ne.jp/kankou/1680.php",
+    "http://onsen-kusatsu.com/",
     "https://www.kusatsu-onsen.ne.jp/access/car.php",
-    "https://www.kusatsu-onsen.ne.jp/access/koutuu.php",
-    "https://goo.gl/maps/HvV5nAnxf8z",
-    "http://www.yumomi.net/"
-   ]
+    "https://www.kusatsu-onsen.ne.jp/live/road.php",
+    "https://www.kusatsu-onsen.ne.jp/access/koutuu.php"
+   ],
+   "endereco": "群馬県吾妻郡草津町大字草津2-1"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅 草津運動茶屋公園",
-   "url": "https://bricebarnes.com/gourmet/michinoekikusatsuundouchayakouen-42095/",
-   "domain": "bricebarnes.com",
+   "layer": "fora_do_assunto",
+   "name": "道後温泉",
+   "url": "https://tsplus.asahi.co.jp/spot/12500279",
+   "domain": "tsplus.asahi.co.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -283,8 +247,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "道の駅での宿泊は「長距離ドライ ブに伴う仮眠・休憩 」の範囲内であることが基本ルールです。キャンプ場ではないため、車外にテーブルや椅子を出す行為、調理器具を使用した炊事は厳禁です。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "dog",
@@ -295,18 +259,21 @@
     {
      "criterion": "status",
      "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間は売店や軽食コーナーが概ね 午前9時から午後5時まで （季節や施設により変動あり）となっており"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
-    "https://bricebarnes.com/gourmet/michinoekikusatsuundouchayakouen-42095/"
+    "https://tsplus.asahi.co.jp/spot/12500279",
+    "https://tsplus.asahi.co.jp/articles/guide/",
+    "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
+    "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
    ]
   },
   {
    "layer": "artigo",
-   "name": "道の駅 草津運動茶屋公園",
+   "name": "車中泊まとめWiki",
    "url": "https://syachuhaku-blog.fxtec.info/post-12732/",
    "domain": "syachuhaku-blog.fxtec.info",
    "answers": [
@@ -331,11 +298,11 @@
     {
      "criterion": "status",
      "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "撮影、現地調査：2025年9月"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
     "https://syachuhaku-blog.fxtec.info/post-12732/",
     "https://syachuhaku-blog.fxtec.info/category/%e3%80%90%e9%99%a4%e5%a4%96%e3%83%a9%e3%83%b3%e3%82%af%e3%80%91/",
@@ -346,60 +313,21 @@
   },
   {
    "layer": "artigo",
-   "name": "道の駅草津運動茶屋公園",
-   "url": "https://everydayfes.com/kusatsu-undidyayakoen",
-   "domain": "everydayfes.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "実際に2019年10月に行ってチェックみましたが、車中泊できます。24時間使用可能なトイレ、駐車場があります。また「車中泊禁止」の看板もありませんでした。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Pode levar cachorro? Tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "夜間(17：00～8：30)は第2駐車場と第3駐車場は閉鎖されますので駐車する場合はご注意ください！"
-    }
-   ],
-   "read_at": "2026-12-09T19:28:50+09:00",
-   "read_pages": [
-    "https://everydayfes.com/kusatsu-undidyayakoen",
-    "https://everydayfes.com/hakone",
-    "https://everydayfes.com/raranhuzioka",
-    "https://everydayfes.com/oedo-onsen"
-   ]
-  },
-  {
-   "layer": "artigo",
-   "name": "道の駅草津運動茶屋公園",
+   "name": "道の駅 草津運動茶屋公園",
    "url": "https://vanlifer.jp/michinoeki_kusatsu_undou_chaya/",
    "domain": "vanlifer.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "近くの入浴施設   万代鉱源泉 躑躅乃湯 （車で1分・10:00～15:00・コロナ感染予防のため地元の人しか入れない可能性あり）       喜美乃湯（湯畑源泉） （車で2分・12:00～21:00・コロナ感染予防のため地元の人しか入れない可能性あり）"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "広くてフラットで車中泊に◎。"
+     "quote": "【車中泊おすすめ度Ａ休日前はほぼ満車】"
     },
     {
      "criterion": "dog",
@@ -411,10 +339,10 @@
      "criterion": "status",
      "label": "Está fechado ou em reforma?",
      "verdict": "nao",
-     "quote": "広くてフラットで車中泊に◎。"
+     "quote": "【車中泊おすすめ度Ａ休日前はほぼ満車】"
     }
    ],
-   "read_at": "2026-12-09T19:28:50+09:00",
+   "read_at": "2026-12-11T12:09:45+09:00",
    "read_pages": [
     "https://vanlifer.jp/michinoeki_kusatsu_undou_chaya/",
     "https://goo.gl/maps/nMVEGAQYCedVYqbUA",
@@ -424,20 +352,22 @@
    ]
   }
  ],
- "answered": 5,
+ "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
-  "【草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: PODE · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
+  "【草津温泉スキー場】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: PODE · Está fechado ou em reforma: NÃO PODE",
   "【道の駅　草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "Contexto (sem selo): 【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
-  "Contexto (sem selo): 【道の駅草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
-  "Contexto (sem selo): 【道の駅草津運動茶屋公園】 Tem onsen e quanto custa: PODE · Pode dormir no carro: PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "Contexto (sem selo): 【車中泊まとめWiki】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: NÃO PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou.",
+  "Contexto (sem selo): 【道の駅 草津運動茶屋公園】 Tem onsen e quanto custa: NÃO DIZ · Pode dormir no carro: PODE · Pode levar cachorro Tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
- "eye_errors": {},
- "eye_calls": 11,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+ },
+ "eye_calls": 13,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
