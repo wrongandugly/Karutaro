@@ -660,6 +660,16 @@ check("varredura: saida limpa passa",
       ex.varrer_segredos({"x.json": b'{"fato": "PODE"}'}) == [])
 del _os.environ["CHAVE_TESTE_SECRETA"]
 
+check("varredura: padrao groq aborta",
+      bool(ex.varrer_segredos({"x": b"gsk_" + b"a"*24})))
+with tempfile.TemporaryDirectory() as td:
+    _p = ex._verificar_gabarito(
+        {"identicos": ["nada/*.json"],
+         "contagens": [{"glob": "nada/*.json", "campo": "x",
+                        "com_campo": 0, "soma": 0}]},
+        Path(td), {}, Path(td))
+    check("gabarito glob vazio nao e verde", len(_p) == 2)
+
 print()
 if FALHAS:
     print(f"SUITE DO CONSTRUTOR: {len(FALHAS)} FALHA(S): {FALHAS}")
