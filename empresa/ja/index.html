@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGAINDEX — 日本の「本当」を測る</title>
+<meta name="description" content="Againdexは、日常の日本に関する検証済み・出典と日付つきのグラウンドトゥルースを構築します。AIモデルが本当に知っていることと、作り話を測るベンチマークとデータセット。">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:#f4f4f2; color:#111; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 16px 48px; }
+  .draft { background:#fff3cd; border-bottom:1px solid #e6cf7a; color:#6b5600; font-size:13px; text-align:center; padding:7px 12px; font-weight:600; }
+  header { padding:34px 2px 10px; }
+  .logo { font-size:30px; font-weight:900; letter-spacing:2px; }
+  h1 { font-size:34px; font-weight:900; line-height:1.3; margin-top:14px; }
+  .sub { font-size:15px; color:#444; line-height:1.8; margin-top:12px; }
+  .nums { display:flex; gap:10px; margin:22px 0; flex-wrap:wrap; }
+  .nums div { flex:1; min-width:140px; background:#111; color:#fff; border-radius:12px; padding:14px; text-align:center; }
+  .nums b { display:block; font-size:24px; }
+  .nums small { font-size:11.5px; color:#bbb; }
+  h2 { font-size:21px; font-weight:900; margin:30px 0 10px; }
+  h3 { font-size:16px; font-weight:900; margin:16px 0 5px; }
+  p, li { font-size:14.5px; color:#333; line-height:1.8; }
+  ul { padding-left:20px; }
+  footer { margin-top:36px; font-size:13px; color:#666; line-height:1.8; border-top:2px solid #111; padding-top:16px; }
+  a { color:#111; font-weight:700; }
+  @media (min-width:900px){ .wrap{max-width:1120px} h1{font-size:46px} }
+</style>
+</head>
+<body>
+<div class="draft">RASCUNHO para o Fabricio aprovar — 下書き（承認待ち）</div>
+<div class="wrap">
+  <header>
+    <div class="logo">AGAINDEX</div>
+    <h1>AIモデルは日本を作り話します。<br>私たちはそれを測り、真実を売ります。</h1>
+    <p class="sub">Againdexは、日常の日本に関する検証済み・出典と日付つきのグラウンドトゥルースを構築します。場所のルール、物の値段、そして公式情報が「言っていないこと」。モデルが本当に知っていることと、作り話を区別したいチームのためのベンチマークとデータセットです。</p>
+    <div class="nums">
+      <div><b>6,797</b><small>検証済みファクト</small></div>
+      <div><b>300</b><small>ベンチマーク問題（解答は非公開金庫）</small></div>
+      <div><b>772/1,234</b><small>道の駅を公式ページで確認</small></div>
+      <div><b>118</b><small>温泉・銭湯を確認</small></div>
+    </div>
+  </header>
+
+  <h2>プロダクト</h2>
+  <h3>Japan Ground Truth（ベンチマーク）</h3>
+  <p>実際の日本についてAIが間違える300問。場所のポリシー120・日付つき価格80・駅のファクト60・「公式情報は言っていない」40問。無料サンプル50問（公開済み・使用済み）は<a href="../../dados/amostra-50.jsonl">こちら</a>。データセットとAPIのライセンスも提供します。</p>
+  <h3>Againdex Test（ビジュアルベンチマーク）</h3>
+  <p>日本の実写写真に対するモデルの読解を測ります。「推測するな」と警告した場合と、しない場合の2条件で受験。警告は正確さと正直さを引き換えにします。<a href="../../jvgt/placar.html">スコアボード</a>をご覧ください。</p>
+  <h3>検証済みバンク</h3>
+  <p>公式出典・引用・確認日つきのファクト集。「言っていない」は推測ではなく、測定された答えです。</p>
+
+  <h2>方法</h2>
+  <ul>
+    <li><b>公式出典、またはラベルつき。</b>公式ページが強い判定。二次情報は出典名と日付を明記。</li>
+    <li><b>「言っていない」も答え。</b>作り話を測るカテゴリを意図的に含みます。</li>
+    <li><b>解答は金庫の中。</b>ベンチマーク全体・データセット・学習ペアは非公開。公開リポジトリには指標とスコアと使用済みサンプルだけ。</li>
+    <li><b>ロボットが読み、人間が判定する。</b>ルールベースのロボット群が公式ページを読み続け、何が証拠かは人間が決めます。</li>
+  </ul>
+
+  <h2>原則</h2>
+  <p><b>中立。</b>全員にライセンスし、独占は誰にも売りません。<b>測定された品質。</b>金庫の解答に対して、次元ごとに、サンプル数つきで採点します。</p>
+
+  <footer>
+    <span class="logo" style="font-size:18px">AGAINDEX</span> — 実際の日本に関する検証済みグラウンドトゥルース<br>
+    連絡先：<em>未定 / a definir</em> · 埼玉県、日本 · <a href="../">English</a>
+  </footer>
+</div>
+</body>
+</html>
