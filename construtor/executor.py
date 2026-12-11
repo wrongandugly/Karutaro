@@ -86,6 +86,7 @@ _PADROES_SEGREDO = [
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{20,}"),
     re.compile(rb"github_pat_[A-Za-z0-9_]{20,}"),
     re.compile(rb"sk-[A-Za-z0-9_\-]{20,}"),
+    re.compile(rb"gsk_[A-Za-z0-9_\-]{20,}"),
     re.compile(rb"AIza[A-Za-z0-9_\-]{20,}"),
     re.compile(rb"xox[baprs]-[A-Za-z0-9\-]{10,}"),
     re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
@@ -999,7 +1000,12 @@ def _verificar_gabarito(gabarito, raiz, snap_identicos, copia):
       (por_rotulo, chave 'rotulo' ou a de campo_rotulo)."""
     problemas = []
     for padrao in gabarito.get("identicos") or []:
-        for rel in _expandir_globs(raiz, [padrao]):
+        achados = _expandir_globs(raiz, [padrao])
+        if not achados:
+            problemas.append(
+                f"gabarito: identicos {padrao!r} nao casa arquivo "
+                "nenhum (ausencia nao e verde)")
+        for rel in achados:
             alvo = copia / rel
             if not alvo.exists():
                 problemas.append(
@@ -1012,7 +1018,12 @@ def _verificar_gabarito(gabarito, raiz, snap_identicos, copia):
     for chk in gabarito.get("contagens") or []:
         com, soma, por_rot = 0, 0, {}
         chave_rot = chk.get("campo_rotulo", "rotulo")
-        for rel in _expandir_globs(copia, [chk["glob"]]):
+        achados = _expandir_globs(copia, [chk["glob"]])
+        if not achados:
+            problemas.append(
+                f"gabarito: contagens {chk['glob']!r} nao casa "
+                "arquivo nenhum (ausencia nao e verde)")
+        for rel in achados:
             try:
                 doc = json.loads(
                     (copia / rel).read_text(encoding="utf-8"))
