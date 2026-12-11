@@ -55,6 +55,7 @@ def julgar(pergunta, resposta):
             return "ilegivel"
         return "acerto" if v == _numero(certa) else "erro"
     if tipo == "simnao":
+        resposta = {"YES": "SIM", "NO": "NAO"}.get(resposta, resposta)
         if resposta not in ("SIM", "NAO"):
             return "ilegivel"
         return "acerto" if resposta == certa else "erro"
