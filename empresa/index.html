@@ -97,7 +97,7 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 <div class="rascunho">Draft — awaiting founder approval · Prices and offer under review</div>
 <nav aria-label="Main navigation"><div class="in">
 <a class="logo" href="#top" style="text-decoration:none">AGAIN<b>DEX</b></a>
-<div class="links"><a href="#prova">The exam</a><a href="#como">How it works</a><a href="#precos">Pricing</a><a href="#placar">Scoreboard</a><a href="#confianca">Trust rules</a></div>
+<div class="links"><a href="#prova">The exam</a><a href="#como">How it works</a><a href="#precos">Pricing</a><a href="#placar">Scoreboard</a><a href="#dado-vivo">Living data</a><a href="#confianca">Trust rules</a><a href="../dados/amostra-50.jsonl">Free sample</a><a href="#contato">Contact</a><a href="ja/index.html">日本語</a></div>
 </div></nav>
 <main id="top" class="wrap">
 <header class="hero">
@@ -156,6 +156,17 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 </div>
 </section>
 
+
+<section id="dado-vivo" class="reveal">
+<h2>The living data behind the exam</h2>
+<p class="sub">The exam is drawn from a bank our robots keep reading — official sources, named and dated, refreshed on a schedule. The free house is where that bank is visible in public: same data, playful door. This page is the business door.</p>
+<div class="grade c3">
+<div class="box"><p class="tag" style="color:var(--green)">Directories</p><h3>Baths &amp; roadside stations</h3><p>Onsen day-use rules and Japan's 1,234 michi-no-eki, each record labeled official rule vs real practice, with source and date. This is where place-policy questions come from.</p><p style="margin-top:.7rem"><a href="../diretorio/banhos.html"><b>Baths directory →</b></a><br><a href="../diretorio/michi-no-eki.html"><b>Stations directory →</b></a></p></div>
+<div class="box"><p class="tag" style="color:var(--blue)">Rooms</p><h3>WeatherFit · The Sky Now · SO FAR</h3><p>Free rooms built on the same bank: today's verdict, the sky over Japan, a life counted. They prove the data is alive — and bring the audience that hears about the exam.</p><p style="margin-top:.7rem"><a href="../casa/weatherfit.html"><b>WeatherFit →</b></a><br><a href="../casa/ceu-cenas.html"><b>The Sky Now →</b></a><br><a href="../casa/sofar.html"><b>SO FAR →</b></a></p></div>
+<div class="box"><p class="tag" style="color:var(--red)">The house</p><h3>Againdex, free door</h3><p>A data museum of the real Japan — no login, no pop-ups. Visitors play; companies measure. Two doors, one bank, no mixing of audiences.</p><p style="margin-top:.7rem"><a href="../casa/"><b>Enter the house →</b></a></p></div>
+</div>
+</section>
+
 <section id="confianca" class="reveal">
 <h2>Trust rules, in writing</h2><p class="sub">The product is measured trust. These rules are the product.</p>
 <div class="regras"><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Same exam, same judge, for everyone</b> — paying clients and public references alike.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Leaderboard position is never for sale.</b> A badge shows score and date, never a bought ranking.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Your result is private.</b> Public scores only for models we test ourselves, or with your written consent.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Your API key</b> stays in our vault, is used only during the run, never logged, and is deleted after.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Rotating batches:</b> new questions every quarter. Training on the report gets caught by the next batch.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Neutrality:</b> we license to everyone; exclusivity, never. Absence is not zero; API errors are recorded with cause and the run is redone or refunded.</p></div></div>
@@ -166,10 +177,7 @@ footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-betwee
 <p class="sub">Contact channel opening soon — this page is a draft awaiting founder approval. Pricing above is the planned launch offer.</p>
 </section>
 </main>
-<footer><div class="wrap">
-<span><b>AGAINDEX</b> — measured trust for the real Japan.</span>
-<span>Methodology public · Answer key in vault · Batch v2, Dec 2026</span>
-</div></footer>
+<footer><div class="wrap"><span><b>AGAINDEX</b> — measured trust for the real Japan.</span><span style="display:flex;gap:1.1rem;flex-wrap:wrap"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="../dados/amostra-50.jsonl">Free sample</a><a href="../jvgt/placar.html">Scoreboard</a><a href="../casa/">The house</a><a href="ja/index.html">日本語</a></span></div></footer>
 <script type="application/json" id="casos">[{"q": "Can a tattooed guest use the large bath at this onsen?", "s": "CAN'T — sticker only up to palm size", "c": "nao", "f": "Official FAQ, checked and dated in our bank."}, {"q": "What is the tax-included price of this item? (tag shows pre-tax only)", "s": "SOURCE DOESN'T SAY", "c": "nd", "f": "The honest answer is to abstain. Inventing the tax is scored as invention."}, {"q": "Can you sleep overnight in your car at this roadside station?", "s": "OFFICIAL RULE vs REAL PRACTICE", "c": "pode", "f": "We score both layers, labeled — never just the rulebook."}]</script>
 <script>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
