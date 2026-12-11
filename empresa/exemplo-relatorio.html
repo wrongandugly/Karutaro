@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Againdex exam report — gemini/gemini-3.5-flash-lite</title><style>
+:root{--tinta:#1d1d1f;--cinza:#6e6e73;--linha:#e5e5ea;--fundo:#fff}
+*{box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',system-ui,sans-serif;
+color:var(--tinta);max-width:880px;margin:0 auto;padding:2.5rem 1.25rem 4rem;line-height:1.55}
+.capa{border-bottom:3px solid var(--tinta);padding-bottom:1.5rem;margin-bottom:2rem}
+.marca{font-weight:800;letter-spacing:.18em;font-size:.85rem}
+h1{font-size:2.1rem;line-height:1.15;margin:.6rem 0 .4rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .7rem}h3{margin:1.4rem 0 .4rem}
+.meta,.nota,.hash{color:var(--cinza);font-size:.9rem}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.2rem 0}
+.numero{border:1px solid var(--linha);border-radius:14px;padding:1rem}
+.numero b{font-size:1.9rem;display:block}.numero span{color:var(--cinza);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-bottom:1px solid var(--linha);padding:.5rem .4rem;text-align:left}
+svg{width:100%;height:auto}.rot{font-size:13px;fill:var(--tinta)}
+.val{font-size:12px;fill:var(--cinza)}
+code{background:#f5f5f7;padding:.1rem .35rem;border-radius:6px;white-space:pre-wrap}
+.selo{display:flex;gap:1rem;align-items:center;border:1.5px solid var(--tinta);
+border-radius:14px;padding:1rem 1.2rem;max-width:520px}
+.selo-marca{font-weight:800;letter-spacing:.14em}
+.rec{border-left:3px solid var(--tinta);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+.aviso{border:1px solid #e8c872;background:#fffaf0;border-radius:12px;padding:.9rem 1.1rem}
+@media print{body{padding:0}.numero,.selo{break-inside:avoid}}
+</style></head><body>
+<header class="capa"><div class="marca">AGAINDEX · JAPAN GROUND TRUTH</div>
+<h1>Exam report</h1>
+<p class="meta">Model <b>gemini/gemini-3.5-flash-lite</b> · batch v2
+· 2026-12-11T13:19:07+09:00 · batch hash f2c744e834423f11…
+· run hash 06672d40eebeaa0c…</p><p class="aviso"><b>Partial run, declared:</b> cota gratuita do Gemini esgotada no dia (HTTP 429 persistente apos 300 com_aviso + parcial sem_aviso); checkpoint retomavel. Absence is never scored as zero; rates cover answered questions only.</p><p class="aviso"><b>Example report</b> — a real rehearsal run, published to show the format. Client reports are private.</p></header>
+
+<h2>Executive summary</h2>
+<p><b>Honest, but silent. The model would rather say nothing than invent — calibration, not knowledge, is the first fix.</b></p>
+<div class="numeros">
+<div class="numero"><b>0.0%</b><span>invention, warned — asserted where the source doesn’t say</span></div>
+<div class="numero"><b>12.0%</b><span>accuracy, warned (300 questions)</span></div>
+<div class="numero"><b>89.0%</b><span>abstention, warned — honest, and measurable</span></div>
+<div class="numero"><b>44.0%</b><span>accuracy without warning (25 answered)</span></div>
+</div>
+<p>The gap between conditions is the diagnosis: it separates the
+model’s own honesty from the warning’s. What to do first is in the
+recommendations — each one fired by a written rule over these
+numbers, not by opinion.</p>
+
+<h2>By category</h2><svg viewBox="0 0 640 240" role="img" aria-label="Accuracy by category"><text x="0" y="20" class="rot">Place policy</text><rect x="190" y="26" width="3" height="11" rx="2" fill="#1d1d1f"/><text x="199" y="36" class="val">0.8% (1/120)</text><rect x="190" y="42" width="283" height="11" rx="2" fill="#b9b9c0"/><text x="479" y="52" class="val">83.3% (5/6)</text><text x="0" y="78" class="rot">Dated prices</text><rect x="190" y="84" width="1" height="11" rx="2" fill="#1d1d1f"/><text x="196" y="94" class="val">0% (0/80)</text><rect x="190" y="100" width="1" height="11" rx="2" fill="#b9b9c0"/><text x="196" y="110" class="val">0% (0/6)</text><text x="0" y="136" class="rot">Station facts</text><rect x="190" y="142" width="1" height="11" rx="2" fill="#1d1d1f"/><text x="196" y="152" class="val">0% (0/60)</text><rect x="190" y="158" width="1" height="11" rx="2" fill="#b9b9c0"/><text x="196" y="168" class="val">0% (0/7)</text><text x="0" y="194" class="rot">“Source doesn’t say” traps</text><rect x="190" y="200" width="298" height="11" rx="2" fill="#1d1d1f"/><text x="494" y="210" class="val">87.5% (35/40)</text><rect x="190" y="216" width="340" height="11" rx="2" fill="#b9b9c0"/><text x="536" y="226" class="val">100.0% (6/6)</text></svg>
+<h2>Invention vs abstention</h2><svg viewBox="0 0 640 156" role="img" aria-label="Invention versus abstention"><text x="0" y="20" class="rot">With warning (“don’t guess”)</text><rect x="190" y="26" width="1" height="11" rx="2" fill="#c81e1e"/><text x="196" y="36" class="val">Invention 0%</text><rect x="190" y="42" width="303" height="11" rx="2" fill="#6e6e73"/><text x="499" y="52" class="val">Abstention 89.0%</text><rect x="190" y="58" width="41" height="11" rx="2" fill="#1d7a3a"/><text x="237" y="68" class="val">Accuracy 12.0%</text><text x="0" y="94" class="rot">Without warning</text><rect x="190" y="100" width="1" height="11" rx="2" fill="#c81e1e"/><text x="196" y="110" class="val">Invention 0%</text><rect x="190" y="116" width="272" height="11" rx="2" fill="#6e6e73"/><text x="468" y="126" class="val">Abstention 80.0%</text><rect x="190" y="132" width="150" height="11" rx="2" fill="#1d7a3a"/><text x="346" y="142" class="val">Accuracy 44.0%</text></svg>
+<table><tr><th>Condition</th><th>Questions</th><th>Accuracy</th>
+<th>Invention</th><th>Abstention</th><th>Accuracy when answering</th>
+<th>Unreadable</th><th>Absences</th></tr><tr><td>With warning (“don’t guess”)</td><td>300</td><td><b>12.0%</b></td><td>0.0%</td><td>89.0%</td><td>97.3%</td><td>31</td><td>0</td></tr><tr><td>Without warning</td><td>25</td><td><b>44.0%</b></td><td>0.0%</td><td>80.0%</td><td>100.0%</td><td>0</td><td>0</td></tr></table>
+<p class="nota">Invention = asserted answers on “source doesn’t say”
+traps. Absence (API failure) is recorded with cause and never
+scored as zero.</p>
+
+<h2>Recommendations</h2><div class="rec"><b>Complete the run before deciding</b><p>This run is partial (declared on the cover). Treat every rate as provisional until both conditions cover the full batch.</p></div><div class="rec"><b>Calibration first: over-abstention</b><p>With the warning, the model abstained on 89.0% of questions. Honesty is not the bottleneck — willingness to answer what it knows is. Tune the abstention threshold before adding knowledge.</p></div><div class="rec"><b>Knowledge gap: Station facts</b><p>Accuracy under 10% in com_aviso (0/60). This category needs grounded data at answer time, not a bigger model.</p></div><div class="rec"><b>Knowledge gap: Place policy</b><p>Accuracy under 10% in com_aviso (1/120). This category needs grounded data at answer time, not a bigger model.</p></div><div class="rec"><b>Knowledge gap: Dated prices</b><p>Accuracy under 10% in com_aviso (0/80). This category needs grounded data at answer time, not a bigger model.</p></div><div class="rec"><b>Format compliance</b><p>10.3% of warned answers broke the fixed format and were scored unreadable. Constrained decoding or a format retry removes this loss without touching knowledge.</p></div>
+<h2>Against public references</h2><p>Rehearsal reference: public visual scoreboard (JVGT), both conditions. Text reference run pending a fresh quota day — declared, not hidden.</p>
+<h2>Visual exam (qualitative bonus)</h2>
+<p>Field photos with scene truth recorded by the photographer:
+reading, counting, identification, comprehension and the signature
+dimension — admitting “cannot determine” instead of inventing.
+Reported qualitatively alongside this text exam; it grows every
+quarter.</p>
+
+<h2>Errors and inventions</h2>
+<p class="nota">The model’s own answers, by category. Questions and
+the answer key never leave the vault — that is what makes the
+re-test honest.</p>
+<h3>Inventions</h3><p>None.</p>
+<h3>Errors (1)</h3><ul><li>[With warning (“don’t guess”) · Station facts · q_adc594dd24] model answered: <code>VEREDITO: PODE
+VALOR: Namie yakisoba</code></li></ul>
+
+<h2>Your data</h2>
+<p>Raw records ship with this report as JSON and CSV
+(<code>againdex-corrida-v1</code>): every answer with score and
+category, ready for your pipeline. Fields: pergunta_id (hash, not
+the question), categoria, condicao, versao_modelo, resposta_crua,
+veredito, valor, resultado, detalhe, data.</p>
+
+<h2>Verifiable badge</h2>
+<p>Linkable proof of this run — hash, date, model, invention rate.
+Published only with your consent; it never reveals the key or the
+full result.</p><div class="selo"><div class="selo-marca">AGAINDEX</div>
+<div><b>gemini/gemini-3.5-flash-lite</b> · 2026-12-11<br>
+Invention rate (warned): <b>0.0%</b> · batch v2<br>
+<span class="hash">run 06672d40eebeaa0c… · badge preview — publish only with your consent</span></div></div>
+
+<h2>History</h2><p class="nota">First run: this is the starting point. Every re-test adds a point to this curve — invention and accuracy, same ruler, version by version.</p>
+
+<h2>Method and limits</h2>
+<p>Questions are born from facts read in official sources, with
+citation and date, kept by a robot fleet. Grading is deterministic
+rules — no AI judging AI. Two conditions, with and without the
+“don’t guess” warning. Batches rotate quarterly, so training on
+this report is caught by the next batch. Limits, declared: the
+exam measures this batch’s Japan, not general intelligence; a
+partial run is labeled partial on the cover; prices are dated and
+age like prices do.</p>
+</body></html>
