@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeatherFit — today's verdict · AGAINDEX</title>
+<meta name="description" content="The house's good morning: weather, sky, calendar, season, pocket and street — the real carries a seal, fiction carries a label.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:#f4f4f2; color:#111; }
+  .wrap { max-width:560px; margin:0 auto; padding:0 14px 44px; }
+  header { padding:20px 2px 6px; }
+  .brand { font-size:13px; font-weight:900; letter-spacing:2px; color:#888; }
+  h1 { font-size:34px; font-weight:900; letter-spacing:.5px; }
+  .sub { font-size:13.5px; color:#555; margin-top:4px; line-height:1.5; }
+  .veredito { background:#111; color:#fff; border-radius:16px; padding:18px; margin:16px 0; }
+  .veredito .rot { font-size:11px; font-weight:800; letter-spacing:2px; color:#ffd34d; }
+  .veredito .grande { font-size:26px; font-weight:900; line-height:1.25; margin-top:6px; }
+  .veredito .linha { font-size:13.5px; color:#ccc; margin-top:8px; line-height:1.55; }
+  .selo { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:20px; vertical-align:2px; margin-left:7px; }
+  .selo.real { background:#1d7a3a; color:#fff; }
+  .selo.ficcao { background:#eee; color:#666; border:1.5px dashed #999; }
+  .selo.naodiz { background:#fff; color:#111; border:1.5px solid #111; }
+  .abas { display:flex; gap:7px; flex-wrap:wrap; margin:18px 0 12px; }
+  .aba { border:2px solid #111; background:#fff; border-radius:22px; padding:8px 13px; font-size:13.5px; font-weight:800; cursor:pointer; }
+  .aba.on { background:#111; color:#fff; }
+  .grade { display:grid; grid-template-columns:1fr; gap:12px; }
+  .cartao { background:#fff; border:2px solid #111; border-radius:14px; padding:14px 16px; }
+  .cartao .nome { font-size:16px; font-weight:900; }
+  .cartao .linha { font-size:13.5px; color:#444; line-height:1.55; margin-top:5px; }
+  .cartao.tempo { border-color:#2f6fd0; } .cartao.tempo .nome { color:#2f6fd0; }
+  .cartao.ceu { border-color:#5b4bc4; } .cartao.ceu .nome { color:#5b4bc4; }
+  .cartao.cal { border-color:#d03a2f; } .cartao.cal .nome { color:#d03a2f; }
+  .cartao.temp { border-color:#e56aa0; } .cartao.temp .nome { color:#c2437e; }
+  .cartao.bolso { border-color:#c9a227; } .cartao.bolso .nome { color:#97760f; }
+  .cartao.rua { border-color:#2e8b57; } .cartao.rua .nome { color:#2e8b57; }
+  .ficcao-box { margin-top:16px; border:2px dashed #999; border-radius:14px; padding:14px 16px; background:#fff; }
+  footer { margin-top:26px; font-size:12.5px; color:#666; line-height:1.6; text-align:center; }
+  footer a { color:#111; font-weight:700; }
+  @media (min-width:900px) {
+    .wrap { max-width:1120px; padding:0 28px 56px; }
+    h1 { font-size:46px; }
+    .grade { grid-template-columns:1fr 1fr 1fr; gap:16px; }
+    .veredito .grande { font-size:34px; }
+  }
+
+/* navegacao unificada Againdex */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:9px 2px;margin:0 0 6px;background:rgba(244,244,242,.92);backdrop-filter:blur(6px);border-bottom:2px solid #111;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlinks{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#333;text-decoration:none}
+.agxnav a:hover{color:#bb141d}
+.agxnav a[aria-current="page"]{color:#111;border-bottom:3px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:26px;padding-top:14px;border-top:2px solid #111;font-size:13px;line-height:2;text-align:center;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{color:#333;font-weight:700;text-decoration:none;margin:0 7px;white-space:nowrap}
+.agxfoot a:hover{color:#bb141d}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<style id="agx-premium">/* polimento premium (frente C): contencao, sem blur, foco visivel */
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#111;color:#fff}
+a,button,input,summary{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}html{scroll-behavior:auto}}
+
+.agxnav{background:#f4f4f2;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dededa;padding:13px 2px;margin:0 0 4px;gap:18px}
+.agxnav .agxlogo{color:#111;font-size:13px;letter-spacing:.18em;font-weight:800}
+.agxnav .agxlinks{gap:18px;font-size:13px;font-weight:600;padding:2px 0}
+.agxnav a{color:#6a6a66;transition:color .18s ease}
+.agxnav a:hover{color:#111}
+.agxnav a[aria-current="page"]{color:#111;border-bottom:2px solid #bb141d}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{border-top:1px solid #dededa;font-size:12.5px}
+.agxfoot a{color:#6a6a66;font-weight:600;transition:color .18s ease}
+.agxfoot a:hover{color:#111}
+@media (max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:14px;font-size:12.5px}}
+
+header{padding:30px 2px 4px}
+.brand{font-size:11px;letter-spacing:.22em;color:#8a8a84;font-weight:700}
+h1{letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.sub{font-size:14px;color:#5c5c58;max-width:52ch}
+.veredito{border-radius:20px;padding:24px 22px;margin:22px 0 8px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.veredito .grande{letter-spacing:-.02em}
+.veredito .linha{color:#b9b9b4}
+.abas{gap:8px;margin:22px 0 14px}
+.aba{border:1px solid #d9d9d3;border-radius:999px;padding:9px 15px;font-weight:700;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.aba:hover{border-color:#111}
+.aba:active{transform:scale(.98)}
+.grade{gap:14px}
+.cartao{border:1px solid #e2e2dc !important;border-radius:18px;padding:19px 20px;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.cartao .nome{font-size:13px;letter-spacing:.14em}
+.cartao .linha{font-size:14px;color:#4a4a46;margin-top:8px}
+.ficcao-box{border:1px dashed #c6c6be;border-radius:18px;padding:19px 20px}
+footer{color:#8a8a84}
+@media (min-width:900px){.wrap{max-width:1080px}.grade{gap:18px}.veredito{padding:32px}}
+.sub{max-width:68ch}
+
+.agxlang{margin-left:auto;display:flex;gap:10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.agxlang a[aria-current="true"]{color:#111;border-bottom:2px solid #bb141d}
+</style>
+</head>
+<body>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="Againdex navigation"><a class="agxlogo" href="./">AGAINDEX</a><span class="agxlinks"><a href="./">House</a><a href="./#salas">Rooms</a><a href="../../diretorio/michi-no-eki.html">Stations</a><a href="../../diretorio/banhos.html">Baths</a><a href="../../jvgt/placar.html">Scoreboard</a><a class="agxemp" href="../../empresa/">For business →</a></span><span class="agxlang"><a href="../weatherfit.html" lang="pt">PT</a><a href="weatherfit.html" aria-current="true" lang="en">EN</a><a href="../ja/weatherfit.html" lang="ja">日本語</a></span></nav></div>
+<div class="wrap">
+  <header>
+    <div class="brand">AGAINDEX · EVERY DAY</div>
+    <h1>WeatherFit</h1>
+    <div class="sub">Today's verdict in one minute — and below, the tabs to decide your day. The real gets a seal; fiction gets a label.</div>
+  </header>
+
+  <section class="veredito" aria-live="polite">
+    <div class="rot">TODAY'S VERDICT <span class="selo real">REAL</span></div>
+    <div class="grande" id="v-grande">Reading the sky…</div>
+    <div class="linha" id="v-linha">Fetching your area's forecast (Open-Meteo). If it doesn't answer, the house says DOESN'T SAY — it doesn't invent.</div>
+  </section>
+
+  <nav class="abas" id="abas" aria-label="WeatherFit"></nav>
+  <div class="cartao" id="atividade" style="margin-bottom:16px"></div>
+
+  <div class="grade">
+    <div class="cartao tempo"><span class="nome">WEATHER</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-tempo">—</div></div>
+    <div class="cartao ceu"><span class="nome">SKY</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-ceu">—</div></div>
+    <div class="cartao cal"><span class="nome">CALENDAR</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-cal">—</div></div>
+    <div class="cartao temp"><span class="nome">SEASON</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-temp">—</div></div>
+    <div class="cartao bolso"><span class="nome">POCKET</span><span class="selo naodiz">DOESN'T SAY</span>
+      <div class="linha">The week's basket lives in the <a href="../../cesta/">HOW MUCH?</a> room — here the house doesn't repeat a number without its date beside it.</div></div>
+    <div class="cartao rua"><span class="nome">STREET</span><span class="selo naodiz">DOESN'T SAY</span>
+      <div class="linha">Live traffic and street data have no source wired into this room yet. When they do, they'll arrive with a seal and a timestamp.</div></div>
+  </div>
+
+  <div class="ficcao-box">
+    <span class="nome" style="font-weight:900">LUCK OF THE DAY</span><span class="selo ficcao">LABELED FICTION</span>
+    <div class="linha" id="c-sorte" style="font-size:13.5px;color:#444;line-height:1.55;margin-top:5px"></div>
+  </div>
+
+  <footer>
+    Weather and sky: Open-Meteo, fetched now on your device.<br>
+    <a href="./">← back to the house</a> · AGAINDEX
+  </footer>
+</div>
+<script>
+(function () {
+  var hoje = new Date();
+  var DIAS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MESES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  // feriados JP 2026/27 (Cabinet Office, extraído 2026-12-01)
+  var FERIADOS = {"2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日","2026-12-31":"大晦日","2027-01-01":"元日"};
+  var chave = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  document.getElementById("c-cal").textContent =
+    "Today is " + DIAS[hoje.getDay()] + ", " + MESES[hoje.getMonth()] + " " + hoje.getDate() + ", " + hoje.getFullYear() +
+    (FERIADOS[chave] ? " — a holiday in Japan (" + FERIADOS[chave] + ")." : ". An ordinary day on the Japanese calendar.");
+  var TEMPORADAS = ["deep winter: onsen and snow run the weekend","late winter: plum blossoms, the cold easing","early spring: sakura on the radar","sakura and the start of the fiscal year","fresh green, Golden Week at the month's start","tsuyu: an umbrella becomes equipment","summer: heat and humidity at full tilt","high summer: festivals and kakigori","late summer: typhoons on the radar","autumn: koyo descending from the north","koyo and the cold arriving","winter arriving: illuminations and onsen"];
+  document.getElementById("c-temp").textContent = MESES[hoje.getMonth()] + " in Japan — " + TEMPORADAS[hoje.getMonth()] + ".";
+  // sorte do dia: ficção rotulada, regra determinística publicada
+  var CORES = ["blue","red","green","yellow","purple","pink","white","black"];
+  var ITENS = ["a coin in your pocket","the small umbrella","a handkerchief","a full bottle","a notebook","earphones","a candy"];
+  var semente = hoje.getFullYear()*372 + (hoje.getMonth()+1)*31 + hoje.getDate();
+  document.getElementById("c-sorte").textContent =
+    "Today's talisman: the color " + CORES[semente % CORES.length] + " and " + ITENS[semente % ITENS.length] +
+    ". It's a game, not data — the rule is the date turned into a number, published right here.";
+
+  var ATIVIDADES = [
+    { id:"sair", nome:"🚶 Go out", regra:function(w){ return w.chuva >= 50 ? ["Take an umbrella", w.chuva + "% chance of rain today."] : ["Leave the umbrella","Only a " + w.chuva + "% chance of rain today."]; } },
+    { id:"correr", nome:"🏃 Run", regra:function(w){ return (w.tmax >= 30) ? ["Run early or at night","High of " + w.tmax + "°C — midday is punishment."] : ["Good to run","High of " + w.tmax + "°C, wind " + w.vento + " km/h."]; } },
+    { id:"roupa", nome:"👕 Laundry", regra:function(w){ return w.chuva >= 40 ? ["Dry indoors","Rain likely (" + w.chuva + "%)."] : ["Hang it outside","Rain unlikely (" + w.chuva + "%), " + w.vento + " km/h wind helps it dry."]; } },
+    { id:"dirigir", nome:"🚗 Drive", regra:function(w){ return w.vento >= 40 ? ["Strong wind on the road","Gusts of " + w.vento + " km/h — both hands on the wheel."] : ["Calm road, weather-wise","Wind " + w.vento + " km/h, rain " + w.chuva + "%. Traffic: DOESN'T SAY in this room."]; } },
+    { id:"banho", nome:"♨️ Bath", regra:function(w){ return w.tmin <= 5 ? ["Onsen day","A low of " + w.tmin + "°C calls for hot water. See the baths read in the house directory."] : ["A normal bath will do","Low of " + w.tmin + "°C — onsen is taste, not need."]; } },
+    { id:"dormir", nome:"🌙 Sleep", regra:function(w){ return w.tmin <= 3 ? ["Heavy blanket","Low of " + w.tmin + "°C tonight."] : ["Mild night","Low of " + w.tmin + "°C tonight."]; } }
+  ];
+  var tempo = null, abaAtual = "sair";
+  var nav = document.getElementById("abas");
+  ATIVIDADES.forEach(function(a){
+    var b = document.createElement("button");
+    b.className = "aba" + (a.id === abaAtual ? " on" : "");
+    b.textContent = a.nome;
+    b.onclick = function(){ abaAtual = a.id;
+      nav.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); mostraAtividade(); };
+    nav.appendChild(b);
+  });
+  function mostraAtividade(){
+    var a = ATIVIDADES.filter(function(x){ return x.id === abaAtual; })[0];
+    var caixa = document.getElementById("atividade");
+    if (!tempo) {
+      caixa.innerHTML = '<span class="nome">' + a.nome + '</span><span class="selo naodiz">DOESN\'T SAY</span>' +
+        '<div class="linha">No forecast read yet — the house doesn\'t guess a verdict.</div>';
+      return;
+    }
+    var r = a.regra(tempo);
+    caixa.innerHTML = '<span class="nome">' + a.nome + ": " + r[0] + '</span><span class="selo real">REAL</span>' +
+      '<div class="linha">' + r[1] + ' House rule applied to today\'s forecast.</div>';
+  }
+  mostraAtividade();
+
+  function falhou(){
+    document.getElementById("v-grande").textContent = "Today the house says: DOESN'T SAY.";
+    document.getElementById("v-linha").textContent = "The forecast didn't answer. No source, no verdict — try again in a bit.";
+    document.getElementById("c-tempo").textContent = "DOESN'T SAY — weather source is down right now.";
+    document.getElementById("c-ceu").textContent = "DOESN'T SAY — no sky reading right now.";
+  }
+  function busca(lat, lon, onde){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset" +
+      "&current=temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=1";
+    fetch(url).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      var dia = d.daily;
+      tempo = { tmax: Math.round(dia.temperature_2m_max[0]), tmin: Math.round(dia.temperature_2m_min[0]),
+                chuva: dia.precipitation_probability_max[0] || 0, vento: Math.round(dia.wind_speed_10m_max[0]) };
+      var agora = Math.round(d.current.temperature_2m);
+      document.getElementById("v-grande").textContent =
+        tempo.chuva >= 50 ? "Rain today. Umbrella in hand." :
+        tempo.tmax >= 30 ? "Hot today. Water and shade." :
+        tempo.tmin <= 3 ? "Freezing today. A real coat." : "Today is on your side.";
+      document.getElementById("v-linha").textContent =
+        onde + ": " + agora + "°C now, high " + tempo.tmax + "°C, low " + tempo.tmin +
+        "°C, " + tempo.chuva + "% chance of rain, wind up to " + tempo.vento + " km/h. Source: Open-Meteo, read just now.";
+      document.getElementById("c-tempo").textContent =
+        "Now " + agora + "°C · high " + tempo.tmax + "°C · low " + tempo.tmin + "°C · rain " + tempo.chuva + "% · wind " + tempo.vento + " km/h.";
+      document.getElementById("c-ceu").textContent =
+        "Sunrise " + dia.sunrise[0].slice(11,16) + ", sunset " + dia.sunset[0].slice(11,16) + " (Tokyo time).";
+      mostraAtividade();
+    }).catch(falhou);
+  }
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(p){ busca(p.coords.latitude.toFixed(3), p.coords.longitude.toFixed(3), "In your area"); },
+      function(){ busca(36.139, 139.455, "In Gyoda, Saitama (without your location)"); },
+      { timeout: 4000 });
+  } else {
+    busca(36.139, 139.455, "In Gyoda, Saitama (without your location)");
+  }
+})();
+</script>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="./">House</a><a href="./#salas">Rooms</a><a href="../../diretorio/michi-no-eki.html">Stations</a><a href="../../diretorio/banhos.html">Baths</a><a href="../../jvgt/placar.html">Scoreboard</a><a href="../../dados/amostra-50.jsonl">Free sample</a><a href="../../empresa/">For business</a><a href="../../empresa/terms.html">Terms</a><a href="../../empresa/privacy.html">Privacy</a><a href="../../empresa/legal.html">Legal</a><a href="../lista-mock.html">Lists</a><a href="https://wrongandugly.github.io/Karutaro/">Karutaro</a><a href="../../bem-vindo/?trocar=1">Language · 言語 · Língua</a></div></div>
+</body>
+</html>
