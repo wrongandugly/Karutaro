@@ -167,6 +167,71 @@ dialog#editor{max-width:980px}
 .drop{border:2px dashed #c7c7cc;border-radius:16px;padding:30px 20px;text-align:center;color:#424245;line-height:1.6;cursor:pointer;background:#fafafa}
 .drop b{color:#1d1d1f;font-size:17px}
 .drop.over{border-color:#e60012;background:#fff5f5}
+
+/* ===== Navegacao celular primeiro: grade compacta estilo marketplace ===== */
+html,body{overflow-x:hidden}
+.mycard{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.mycard:active{transform:scale(.975)}
+.mycard:focus-visible,.card:focus-visible{outline:3px solid #e60012;outline-offset:2px}
+.mycard .toque{display:flex;align-items:center;gap:4px;color:#e60012;font-weight:800;font-size:12.5px;margin-top:9px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;border:none;border-radius:999px;background:#e60012;color:#fff;font-weight:800;font-size:14.5px;padding:13px 18px;box-shadow:0 10px 28px rgba(230,0,18,.38);cursor:pointer;min-height:50px}
+.fab:active{transform:scale(.96)}
+body{padding-bottom:84px}
+#minhaDlg .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.mydet{padding:0;clear:both}
+.mydet .ph{background:#f4f4f6;display:flex;justify-content:center;padding:18px 18px 6px}
+.mydet .ph img{width:min(300px,78vw);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.20);display:block}
+.mydet .info{padding:16px 22px 26px}
+.mydet h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:9px;overflow-wrap:anywhere}
+.mydet .acts{display:grid;gap:9px;margin-top:18px}
+.mydet .acts button{border:1px solid #d2d2d7;background:#fff;border-radius:13px;padding:15px 16px;font-size:16px;font-weight:800;cursor:pointer;min-height:54px;width:100%}
+.mydet .acts button.editar{background:#000;color:#fff;border-color:#000}
+.mydet .acts button.del{color:#c81e1e}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 40px}
+ .heroin{padding:26px 16px 22px}
+ h1{font-size:32px}
+ .hero p{font-size:14.5px}
+ .badges{gap:7px}.badge{font-size:12px;padding:6px 10px}
+ .sec{margin:22px 0 10px}.sec h2{font-size:20px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:12px}.stat b{font-size:20px}
+ .toolbar{gap:8px}
+ .toolbar .abtn{flex:1 1 auto;padding:12px 10px;font-size:14px}
+ .toolbar input[type=search]{flex:1 1 58%;min-width:0}
+ .toolbar select{flex:1 1 34%;min-width:0}
+ .mygrid,.grid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .mycard,.card{border-radius:12px}
+ .mycard .bd,.card .body{padding:8px 8px 10px}
+ .mycard .nome,.card .nome{font-size:12.5px;line-height:1.25;margin:6px 0 1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+ .mycard .ed,.card .ed{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mycard .rar,.mycard .cond,.card .rar,.card .cond{font-size:9.5px;padding:2px 5px;margin-left:0}
+ .mycard .cond,.card .cond{display:none}
+ .mycard .preco,.card .preco{font-size:14.5px;margin-top:6px;white-space:nowrap}
+ .mycard .preco small,.card .preco small{display:none}
+ .mycard .fonte,.card .fonte{display:none}
+ .mycard .toque{font-size:11px;margin-top:6px}
+ .card .var{font-size:10.5px}
+ .card .naodiz{font-size:12.5px;margin-top:6px}
+ .art{padding:9px}
+ .art .cod{font-size:8.5px}
+ .art .big{font-size:15px}
+ .art .jp{font-size:10.5px}
+ .art .foto{display:none}
+ .fav{font-size:16px;padding:0}
+ .search{top:49px;padding:10px;gap:8px}
+ .search input[type=search]{flex:1 1 100%}
+ .search select{flex:1 1 44%;min-width:0}
+ .chip{padding:8px 12px;font-size:13px}
+ .how{grid-template-columns:1fr}
+ .rank div{padding:12px}
+ dialog{width:calc(100% - 16px);max-height:94vh;border-radius:18px}
+ .det .art{min-height:220px}
+ .det .info{padding:18px}
+ .bidask{grid-template-columns:1fr 1fr;gap:9px}
+ .bidask b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.mycard,.fab{transition:none}.mycard:active,.fab:active{transform:none}}
 </style></head><body>
 <header class="top"><div class="topin">
 <a class="logo" href="../">AGAINDEX<b>.</b></a>
@@ -280,6 +345,12 @@ dialog#editor{max-width:980px}
 
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Fechar">✕</button><div class="det" id="det"></div></dialog>
 
+
+<dialog id="minhaDlg" aria-label="Detalhe da minha carta">
+<button class="close" id="minhaClose" aria-label="Voltar">✕</button>
+<div class="mydet" id="minhaDet"></div>
+</dialog>
+<button class="fab" id="fabAdd" onclick="abrirEditor()" aria-label="Adicionar minha carta">＋ Minha carta</button>
 <footer><div class="footin">
 <b>COLLECT IT</b> · sala da casa AGAINDEX · Preços citados do SNKRDUNK (スニーカーダンク) com data de cada leitura; mercado muda todo dia — confira antes de decidir. Arte dos cards do catálogo é placeholder próprio, nunca arte oficial copiada. Na Minha coleção, a foto é sua: o corte roda no seu aparelho e a foto não sobe pra servidor. *Taxa de compra ¥0 é a prática citada nas listagens da fonte. Compra/venda aqui é simulação rotulada; nenhuma transação roda nesta página.<br>
 <a href="../">← Voltar pra casa</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
@@ -294,7 +365,7 @@ function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v
 function varHtml(c){if(c.var==null)return `<span class="var flat">variação: NÃO DIZ</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
 function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">Foto real entra via quem foi viu — placeholder da casa</div></div>`}
 function cardHtml(c){const fav=favs.has(c.id);
-return `<article class="card" onclick="abrir('${c.id}')" tabindex="0" role="button" aria-label="${c.nome}">${art(c)}<div class="body">
+return `<article class="card" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="Abrir ${c.nome}">${art(c)}<div class="body">
 <button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="Favoritar">${fav?"♥":"♡"}</button>
 <span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
 <div class="nome">${c.nome}</div><div class="ed">${c.ed}</div>
@@ -401,16 +472,14 @@ function renderMinhas(){
  const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
  L.sort(s[ord]);
  $("mygrid").innerHTML=L.length?L.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
-  <article class="mycard"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
+  <article class="mycard" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="Abrir ${esc(c.nome)}"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
   ${c.estimado>0?`<div class="preco">${yen(valorCarta(c))} <small>estimado${c.qtd>1?" total":""}</small></div>
   <div class="fonte">${c.refFonte?`referência: ${esc(c.refFonte)} · ${esc(c.refData||"")}`:"estimado seu, sem fonte de mercado"}${c.pago?` · pago ${yen(c.pago*(c.qtd||1))}`:""}</div>`
-  :`<div class="preco" style="color:#6e6e73;font-size:16px">Sem valor conferido</div>
-  <div class="fonte">fora da soma da coleção — edite e informe um estimado, ou identifique a carta pra puxar a referência do catálogo${c.pago?` · pago ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
-  <div class="acts"><button onclick="editarMinha('${c.id}')">Editar</button>
-  <button onclick="baixarMinha('${c.id}')">Baixar foto</button>
-  <button class="del" onclick="apagarMinha('${c.id}')">Apagar</button></div>
+  :`<div class="preco" style="color:#6e6e73">Sem valor conferido</div>
+  <div class="fonte">fora da soma da coleção — toque na carta e edite pra informar um estimado${c.pago?` · pago ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
+  <div class="toque">Toque pra abrir ›</div>
   </div></article>`}).join("")
  :`<div class="emptybox"><b>${minhas.length?"Nada com essa busca.":"Sua coleção começa com uma foto."}</b><br>
    Suba a foto de uma carta sua: a página acha os cantos, corta o fundo e deixa a carta limpa, estilo foto de produto — sem a foto sair do aparelho.<br>
@@ -428,7 +497,34 @@ async function carregarMinhas(){try{minhas=await idbAll();
   if(mudou)try{await idbPut(c)}catch(e){}}
  }catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>Este navegador não liberou o cofre local (IndexedDB).</b><br>Sem ele a coleção não guarda. Tente fora do modo privado.</div>`;return}renderMinhas()}
 window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-window.apagarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c||!confirm(`Apagar "${c.nome}" da sua coleção neste aparelho?`))return;await idbDel(id);await carregarMinhas()};
+/* detalhe da minha carta: toque no cartao abre; acoes moram aqui, nao no cartao */
+let minhaDetUrl=null;
+window.abrirMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
+ if(minhaDetUrl)URL.revokeObjectURL(minhaDetUrl);
+ minhaDetUrl=URL.createObjectURL(c.img);
+ $("minhaDet").innerHTML=`
+  <div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>
+  <div class="info">
+  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
+  <h3>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</h3>
+  <div class="sub" style="color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5">${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}<br>Condição: ${esc(c.cond)}${c.qtd>1?` · Quantidade: ${c.qtd}`:""}</div>
+  ${c.estimado>0?`<div class="bigpreco">${yen(valorCarta(c))}</div>
+  <div class="fonte" style="font-size:12.5px">${c.qtd>1?`estimado total (${yen(c.estimado)} cada) · `:"estimado · "}${c.refFonte?`referência: ${esc(c.refFonte)} · ${esc(c.refData||"")}`:"estimado seu, sem fonte de mercado"}</div>`
+  :`<div class="bigpreco" style="color:#6e6e73;font-size:24px">Sem valor conferido</div>
+  <div class="fonte" style="font-size:12.5px">Fora da soma da coleção. Edite e informe um estimado, ou identifique a carta pra puxar a referência do catálogo.</div>`}
+  <table><tr><th>Preço pago</th><td>${c.pago?yen(c.pago*(c.qtd||1)):"não informado"}</td></tr>
+  <tr><th>Foto</th><td>sua, cortada neste aparelho</td></tr></table>
+  <div class="acts">
+   <button class="editar" onclick="fecharMinha();editarMinha('${c.id}')">✎ Editar carta</button>
+   <button onclick="baixarMinha('${c.id}')">⬇ Baixar foto limpa</button>
+   <button class="del" onclick="apagarMinha('${c.id}')">Apagar da coleção</button>
+   <button onclick="fecharMinha()">‹ Voltar pra coleção</button>
+  </div></div>`;
+ const d=$("minhaDlg");if(!d.open)d.showModal();d.scrollTop=0};
+window.fecharMinha=()=>{const d=$("minhaDlg");if(d.open)d.close()};
+$("minhaClose").onclick=fecharMinha;
+$("minhaDlg").addEventListener("click",e=>{if(e.target===$("minhaDlg"))fecharMinha()});
+window.apagarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c||!confirm(`Apagar "${c.nome}" da sua coleção neste aparelho?`))return;await idbDel(id);fecharMinha();await carregarMinhas()};
 
 /* ----- detecção de cantos: bordas retas longas + proporção da carta ----- */
 function detectarCantos(srcCanvas){
