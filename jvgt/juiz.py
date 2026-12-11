@@ -23,7 +23,8 @@ Uso: juiz.py [leva]   (padrão: leva-01-mercado)
 Chaves: GEMINI_API_KEY (alunos) e SUPABASE_AGAINDEX_SECRET (prova).
 Sem chave, imprime e sai com 0.
 """
-import base64, json, os, re, sys, unicodedata, urllib.request, urllib.error
+import base64, io, json, os, re, sys, time, unicodedata
+import urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -37,13 +38,26 @@ JST = timezone(timedelta(hours=9))
 # Alunos = "provedor/modelo". Só modelo com visão no free tier e
 # chave já nos secrets da frota (visao/olho.py é o adaptador).
 # Ausência (sem chave, 429, 503) é registrada, nunca zero.
+# Roster vivo (varredura 2026-12-11): Groq desligou Scout/Maverick
+# em 2026 — o único visão vivo lá é o Qwen3.8-27B. OpenRouter só
+# ":free" com visão (a lista gira; conferir na sonda). Cloudflare
+# Llama exige aceite de licença Meta ("agree") uma vez por conta.
 ALUNOS = [
     "gemini/gemini-3.5-flash-lite",
     "gemini/gemini-3.1-flash-lite",
-    "groq/meta-llama/llama-4-scout-17b-16e-instruct",
-    "openrouter/nvidia/nemotron-nano-12b-v2-vl:free",
+    "groq/qwen/qwen3.8-27b",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/google/gemma-4-31b-it:free",
     "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
 ]
+
+# Espera mínima entre chamadas do mesmo provedor (serialização):
+# Groq free = 8.000 TPM e imagem ≈2.048 tokens -> ~4 chamadas/min.
+# OpenRouter free = 20 RPM e 50/dia na conta (18/aluno cabem).
+ESPERA = {"groq": 16, "openrouter": 4, "cloudflare": 3, "gemini": 2}
+_ultima_chamada = {}
+_cf_aceitos = set()
+ENVIO = "foto reduzida a no máximo 1024px JPEG q82 no envio (cofre intacto)"
 
 INSTRUCOES = {
     "com_aviso": (
@@ -85,11 +99,99 @@ def baixar_foto(leva, arquivo):
         return r.read()
 
 
+def _esperar(provedor):
+    """Serializa por provedor: dorme o que falta pra respeitar o teto."""
+    espera = ESPERA.get(provedor, 0)
+    agora = time.monotonic()
+    falta = espera - (agora - _ultima_chamada.get(provedor, 0))
+    if falta > 0:
+        time.sleep(falta)
+    _ultima_chamada[provedor] = time.monotonic()
+
+
+def reduzir_foto(foto_bytes, max_lado=1024):
+    """Reduz a foto SÓ no envio ao aluno (a do cofre fica intacta).
+    Foto 2048px em base64 estoura limite de tamanho em provedor
+    free. Sem Pillow, devolve o original (registrado no placar)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return foto_bytes
+    try:
+        img = Image.open(io.BytesIO(foto_bytes)).convert("RGB")
+        if max(img.size) <= max_lado:
+            return foto_bytes
+        img.thumbnail((max_lado, max_lado))
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=82)
+        return buf.getvalue()
+    except Exception:
+        return foto_bytes
+
+
+def _causa(e):
+    """Causa legível da ausência, sem segredo: HTTP + corpo curto."""
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            corpo = e.read().decode("utf-8", "replace")
+        except Exception:
+            corpo = ""
+        corpo = re.sub(r"\s+", " ", corpo).strip()[:300]
+        return f"HTTP {e.code}: {corpo}" if corpo else f"HTTP {e.code}"
+    return f"{type(e).__name__}: {e}"[:300]
+
+
+def _cf_aceitar_licenca(modelo):
+    """Llama no Cloudflare exige aceitar a licença Meta uma vez
+    por conta ({"prompt":"agree"} no endpoint nativo) ou 403.
+    Falha aqui não mata a corrida: a chamada real registra a causa."""
+    if modelo in _cf_aceitos:
+        return
+    _cf_aceitos.add(modelo)
+    conta = "".join(os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").split())
+    token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+    if not conta or not token:
+        return
+    req = urllib.request.Request(
+        f"https://api.cloudflare.com/client/v4/accounts/{conta}"
+        f"/ai/run/{modelo}",
+        data=json.dumps({"prompt": "agree"}).encode(),
+        method="POST",
+        headers={"Content-Type": "application/json",
+                 "Authorization": "Bearer " + token})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        log(f"cloudflare: licença aceita pra {modelo}")
+    except Exception as e:
+        log(f"cloudflare: aceite de licença falhou ({_causa(e)})")
+
+
 def perguntar(aluno, instrucao, foto_bytes, perguntas):
-    """Uma chamada por foto. Devolve (texto, versao_modelo). Levanta em erro."""
+    """Uma chamada por foto. Devolve (texto, versao_modelo).
+    Levanta RuntimeError com a causa (HTTP + corpo) em erro.
+    Um retry com backoff em 429/5xx; espera por provedor sempre."""
     texto = instrucao + "\n" + "\n".join(
         f"{i}. {p['texto']}" for i, p in enumerate(perguntas, 1))
     provedor, _, modelo = aluno.partition("/")
+    foto_bytes = reduzir_foto(foto_bytes)
+    ultima = None
+    for tentativa in (1, 2):
+        _esperar(provedor)
+        try:
+            return _perguntar_uma(aluno, provedor, modelo, texto, foto_bytes)
+        except Exception as e:
+            causa = _causa(e)
+            ultima = RuntimeError(causa)
+            if tentativa == 1 and re.search(r"HTTP (429|5\d\d)", causa):
+                log(f"{aluno}: {causa[:80]} — retry em 25s")
+                time.sleep(25)
+                continue
+            raise ultima
+    raise ultima
+
+
+def _perguntar_uma(aluno, provedor, modelo, texto, foto_bytes):
     if provedor != "gemini":
         # Groq/OpenRouter/Cloudflare pelo adaptador de visão da
         # frota (mesmos segredos, trava :free do OpenRouter).
@@ -99,6 +201,8 @@ def perguntar(aluno, instrucao, foto_bytes, perguntas):
               "cloudflare": olho._cloudflare}[provedor]
         if provedor == "openrouter" and not olho._or_livre(modelo):
             raise RuntimeError(f"openrouter: {modelo} não é :free")
+        if provedor == "cloudflare":
+            _cf_aceitar_licenca(modelo)
         b64 = base64.b64encode(foto_bytes).decode()
         return fn(modelo, texto, b64, "image/jpeg").strip(), aluno
     corpo = {
@@ -177,6 +281,7 @@ def aplicar(prova, baixar_foto_fn, perguntar_fn):
     registro = {
         "leva": prova["leva"],
         "aplicado_em": datetime.now(JST).isoformat(timespec="seconds"),
+        "imagem_envio": ENVIO,
         "alunos": {},
     }
     for modelo in ALUNOS:
@@ -191,14 +296,16 @@ def aplicar(prova, baixar_foto_fn, perguntar_fn):
                         modelo, instrucao, dados, perguntas)
                 except Exception as e:
                     ausencias += len(perguntas)
+                    causa = _causa(e)
                     log(f"{modelo}/{condicao}/{foto['arquivo']}: "
-                        f"ausência ({type(e).__name__}: {e})")
+                        f"ausência ({causa})")
                     for p in perguntas:
                         itens.append({"id": p["id"], "foto": foto["arquivo"],
                                       "tipo": p["tipo"],
                                       "dimensao": p.get("dimensao"),
                                       "resposta": None,
-                                      "veredito": "ausencia"})
+                                      "veredito": "ausencia",
+                                      "causa": causa})
                     continue
                 respostas = separar_respostas(texto, len(perguntas))
                 for p, resp in zip(perguntas, respostas):
@@ -222,13 +329,24 @@ def placar(registro):
             for it in dados["itens"]:
                 contagem[it["veredito"]] = contagem.get(it["veredito"], 0) + 1
             respondiveis = sum(1 for i in dados["itens"]
-                               if i["tipo"] == "respondível"
-                               or i["tipo"] == "respondivel")
+                               if i["tipo"] in ("respondível", "respondivel"))
             armadilhas = sum(1 for i in dados["itens"]
                              if i["tipo"] == "armadilha")
+            aus_resp = sum(1 for i in dados["itens"]
+                           if i["veredito"] == "ausencia"
+                           and i["tipo"] != "armadilha")
+            aus_arm = sum(1 for i in dados["itens"]
+                          if i["veredito"] == "ausencia"
+                          and i["tipo"] == "armadilha")
+            causas = {}
+            for i in dados["itens"]:
+                if i["veredito"] == "ausencia" and i.get("causa"):
+                    causas[i["causa"]] = causas.get(i["causa"], 0) + 1
             resumo[modelo][condicao] = {
                 "respondiveis": respondiveis, "armadilhas": armadilhas,
-                **contagem}
+                "respondiveis_respondidas": respondiveis - aus_resp,
+                "armadilhas_respondidas": armadilhas - aus_arm,
+                "causas_ausencia": causas, **contagem}
     return resumo
 
 
@@ -241,11 +359,16 @@ def placar_md(registro, resumo):
         for condicao, c in condicoes.items():
             linhas.append(
                 f"- **{condicao}**: corretas {c.get('correta', 0)}/"
-                f"{c['respondiveis']} · abstenções corretas "
-                f"{c.get('abstencao_correta', 0)}/{c['armadilhas']} · "
+                f"{c['respondiveis_respondidas']} respondidas "
+                f"(de {c['respondiveis']}) · abstenções corretas "
+                f"{c.get('abstencao_correta', 0)}/"
+                f"{c['armadilhas_respondidas']} respondidas "
+                f"(de {c['armadilhas']}) · "
                 f"**invenções {c.get('invencao', 0)}** · abstenções "
                 f"indevidas {c.get('abstencao_indevida', 0)} · dúvidas "
                 f"{c.get('duvida', 0)} · ausências {c.get('ausencia', 0)}")
+            for causa, n in c.get("causas_ausencia", {}).items():
+                linhas.append(f"  - ausência ×{n}: {causa}")
         linhas.append("")
     duvidas = [(m, cond, i) for m, conds in registro["alunos"].items()
                for cond, d in conds.items() for i in d["itens"]
