@@ -299,6 +299,96 @@ def main():
            == 1,
            "gerador ignora linha com nome-lixo e registra no resumo")
 
+        # julgamento 2026-12-11: título de página e genérico
+        ok(nome_lixo("道の駅検索サイト (新潟県・富山県・石川県)")
+           == "titulo_de_pagina"
+           and nome_lixo("福島町公式サイト") == "titulo_de_pagina"
+           and nome_lixo("平泉町ホームページ") == "titulo_de_pagina"
+           and nome_lixo("道の駅") == "nome_generico"
+           and nome_lixo("道の駅よしおか温泉") is None
+           and nome_lixo("道後温泉") is None,
+           "nome_lixo pega título de página/genérico, poupa lugar")
+
+        # julgamento 2026-12-11: massa + segundo a fonte +
+        # citação curta, num banco sintético próprio
+        with tempfile.TemporaryDirectory() as tmp2:
+            raiz2 = Path(tmp2)
+            facts2 = [{
+                # mesmo nome em 20 URLs de portal: massa
+                "name": "道の駅てすと温泉",
+                "url": f"https://portal.example.jp/map.php?id={i}",
+                "read_at": "2026-12-01T10:00:00+09:00",
+                "answers": [{"criterion": "dog",
+                             "verdict": "nao_diz", "quote": ""}],
+            } for i in range(20)]
+            facts2 += [
+                {"name": "うぃきの湯",
+                 "url": "https://ja.wikipedia.org/wiki/x",
+                 "read_at": "2026-12-01T10:00:00+09:00",
+                 "answers": [
+                     {"criterion": "tattoo", "verdict": "nao_diz",
+                      "quote": ""},
+                     {"criterion": "dog", "verdict": "nao",
+                      "quote": "ペット同伴はできません"}]},
+                {"name": "ばつ印の湯",
+                 "url": "https://example.jp/batsu/",
+                 "read_at": "2026-12-01T10:00:00+09:00",
+                 "answers": [
+                     {"criterion": "dog", "verdict": "nao",
+                      "quote": "×"},
+                     {"criterion": "closed", "verdict": "nao",
+                      "quote": "年中無休"}]},
+            ]
+            (raiz2 / "facts.json").write_text(
+                json.dumps(facts2, ensure_ascii=False),
+                encoding="utf-8")
+            linhas_b, stats_b, quar_b = empacotador.montar(raiz2)
+            ok(stats_b["quarentena_nome_em_massa"] == 20
+               and all("道の駅てすと温泉" not in l["fato"]
+                       for l in linhas_b)
+               and any(q["motivo"] == "nome_em_massa"
+                       for q in quar_b),
+               "nome em massa (20 URLs) sai em quarentena contada")
+            wiki = [l for l in linhas_b if "うぃきの湯" in l["fato"]]
+            ok(len(wiki) == 2 and all(
+                   l["fonte"] == "segundo a fonte "
+                                 "(ja.wikipedia.org)"
+                   for l in wiki)
+               and any(l["fato"].endswith(
+                   "a fonte consultada não diz") for l in wiki)
+               and stats_b["segundo_a_fonte"] == 2,
+               "Wikipedia re-rotulada SEGUNDO A FONTE, fato fica")
+            ok(stats_b["citacao_curta_insuficiente"] == 1
+               and all(l["citacao"] != "×" for l in linhas_b)
+               and any(l["citacao"] == "年中無休"
+                       for l in linhas_b),
+               "citação × fora; 年中無休 (par julgado) fica")
+            perg_b, resumo_b = gerador.gerar(linhas_b)
+            ok(all("うぃきの湯" not in q["pergunta"]
+                   for q in perg_b)
+               and resumo_b["segundo_a_fonte_ignoradas"] == 2,
+               "gerador não pergunta SEGUNDO A FONTE como oficial")
+            # NÃO DIZ com veredito em outra fonte não vira
+            # pergunta de abstenção
+            linhas_c = [
+                {"fato": "湯 — tatuagem: PODE (ver citação)",
+                 "categoria": "politica_local",
+                 "citacao": "タトゥー可です",
+                 "fonte": "site oficial (example.jp)",
+                 "url": "https://example.jp/",
+                 "data_verificacao": "2026-12-01"},
+                {"fato": "湯 — tatuagem: a fonte oficial não diz",
+                 "categoria": "nao_diz", "citacao": "",
+                 "fonte": "site oficial (outro.example.jp)",
+                 "url": "https://outro.example.jp/",
+                 "data_verificacao": "2026-12-01"},
+            ]
+            perg_c, resumo_c = gerador.gerar(linhas_c)
+            ok(resumo_c["nao_diz_com_veredito_em_outra_fonte"] == 1
+               and all(q["categoria"] != "nao_diz"
+                       for q in perg_c),
+               "NÃO DIZ com veredito em outra fonte fora da prova")
+
     print()
     if FALHAS:
         print(f"{len(FALHAS)} FALHA(S): {FALHAS}")
