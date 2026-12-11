@@ -26,8 +26,24 @@
   .cols{columns:3}
   body{font-size:15.5px}
  }
+
+/* navegacao unificada Againdex */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:9px 2px;margin:0 0 6px;background:rgba(244,244,242,.92);backdrop-filter:blur(6px);border-bottom:2px solid #111;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlinks{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#333;text-decoration:none}
+.agxnav a:hover{color:#bb141d}
+.agxnav a[aria-current="page"]{color:#111;border-bottom:3px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:26px;padding-top:14px;border-top:2px solid #111;font-size:13px;line-height:2;text-align:center;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{color:#333;font-weight:700;text-decoration:none;margin:0 7px;white-space:nowrap}
+.agxfoot a:hover{color:#bb141d}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
 <div class="mast">AGAINDEX</div>
+<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html" aria-current="page">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/">Para empresas →</a></span></nav>
 
 <h1>Banhos — onsen de uso diurno</h1>
 <div class="meta">O painel dos onsen de excursão （日帰り温泉） de Yamagata · Fukushima · Niigata · Toyama · Ishikawa · Nagano: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
@@ -1649,5 +1665,6 @@
 <div class="comment"><div class="who">KARUTARO, O CAÇADOR</div>Ficha lida na página oficial da loja em 09/12/2026: chuveiro, preço, 24h e sala privativa conferidos na fonte, com as citações guardadas. O que a página não diz, continua NÃO DIZ.</div>
 
 <div class="seal">Fonte de cada ficha: a página oficial da própria casa, lida e carimbada pelo Karutaro — cada fato traz fonte, data e citação. NÃO existe registro oficial único de onsen: a fila desta página nasce de listas públicas nomeáveis (turismo oficial das províncias e municípios, associações de onsen), registradas casa a casa em banhos/fila.json. Onde a página oficial não diz, a ficha diz NÃO DIZ — a gente não inventa. <b>Camadas:</b> fato [OFICIAL] veio da página oficial da casa; fato [SEGUNDO A FONTE] veio da fonte pública nomeada na evidência (a oficial não declara aquele campo) — a leitura oficial, quando chega, confirma ou corrige a camada secundária. Fonte que proíbe coleta automatizada nos termos fica fora da leitura (registro em banhos/fontes_secundarias.json). Página montada automaticamente pelo Karutaro a partir do próprio banco de leituras, em 10/12/2026.</div>
+<div class="agxfoot"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a href="../dados/amostra-50.jsonl">Amostra grátis</a><a href="../empresa/">Para empresas</a><a href="../empresa/terms.html">Termos</a><a href="../empresa/privacy.html">Privacidade</a><a href="../empresa/legal.html">Legal</a></div>
 </div>
 </body></html>
