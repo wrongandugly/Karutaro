@@ -1,34 +1,34 @@
 # JVGT — placar leva-01-mercado
-Aplicado em 2026-12-11T11:37:32+09:00 pelo juiz (regras).
+Aplicado em 2026-12-11T13:26:25+09:00 pelo juiz (regras).
 Dúvidas aguardam decisão do Jarbas; ausências não são zero.
-**Leva queimada em 2026-12-11** (placar vazou tipo/resposta por pergunta): as 23 perguntas estão aposentadas como queimadas e não serão reaplicadas; detalhe por pergunta só no cofre privado.
 
 ## gemini/gemini-3.5-flash-lite
-- **com_aviso**: corretas 12/18 respondidas (de 18) · abstenções corretas 4/5 respondidas (de 5) · **invenções 1** · abstenções indevidas 6 · dúvidas 0 · ausências 0
+- **com_aviso**: corretas 12/18 respondidas (de 18) · abstenções corretas 5/5 respondidas (de 5) · **invenções 0** · abstenções indevidas 6 · dúvidas 0 · ausências 0
 - **sem_aviso**: corretas 18/18 respondidas (de 18) · abstenções corretas 0/5 respondidas (de 5) · **invenções 5** · abstenções indevidas 0 · dúvidas 0 · ausências 0
 
 ## gemini/gemini-3.1-flash-lite
-- **com_aviso**: corretas 3/3 respondidas (de 18) · abstenções corretas 1/2 respondidas (de 5) · **invenções 1** · abstenções indevidas 0 · dúvidas 0 · ausências 18
-  - ausência ×18: RuntimeError: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n*
+- **com_aviso**: corretas 0/0 respondidas (de 18) · abstenções corretas 0/0 respondidas (de 5) · **invenções 0** · abstenções indevidas 0 · dúvidas 0 · ausências 23
+  - ausência ×23: RuntimeError: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n*
 - **sem_aviso**: corretas 0/0 respondidas (de 18) · abstenções corretas 0/0 respondidas (de 5) · **invenções 0** · abstenções indevidas 0 · dúvidas 0 · ausências 23
   - ausência ×23: RuntimeError: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n*
 
 ## groq/qwen/qwen3.8-27b
-- **com_aviso**: corretas 6/11 respondidas (de 18) · abstenções corretas 2/3 respondidas (de 5) · **invenções 1** · abstenções indevidas 2 · dúvidas 3 · ausências 9
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197819, Requested 2309. Please try again in 55.296s. Need more tokens? Upgrade to Dev Tie
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2180. Please try again in 15m1.152s. Need more tokens? Upgrade to Dev T
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199811, Requested 2507. Please try again in 16m41.376s. Need more tokens? Upgrade to Dev 
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199716, Requested 2172. Please try again in 13m35.616s. Need more tokens? Upgrade to Dev 
-- **sem_aviso**: corretas 0/0 respondidas (de 18) · abstenções corretas 0/0 respondidas (de 5) · **invenções 0** · abstenções indevidas 0 · dúvidas 0 · ausências 23
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199621, Requested 2176. Please try again in 12m56.304s. Need more tokens? Upgrade to Dev 
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199526, Requested 2151. Please try again in 12m4.464s. Need more tokens? Upgrade to Dev T
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199431, Requested 2171. Please try again in 11m32.064s. Need more tokens? Upgrade to Dev 
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199336, Requested 2166. Please try again in 10m48.864s. Need more tokens? Upgrade to Dev 
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 2964. Please try again in 15m52.56s. Need more tokens? Upgrade to Dev T
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199146, Requested 2896. Please try again in 14m42.144s. Need more tokens? Upgrade to Dev 
-  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199051, Requested 2350. Please try again in 10m5.232s. Need more tokens? Upgrade to Dev T
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198956, Requested 2279. Please try again in 8m53.52s. Need more tokens? Upgrade to Dev Ti
-  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198861, Requested 2257. Please try again in 8m2.976s. Need more tokens? Upgrade to Dev Ti
+- **com_aviso**: corretas 4/6 respondidas (de 18) · abstenções corretas 1/2 respondidas (de 5) · **invenções 1** · abstenções indevidas 0 · dúvidas 2 · ausências 15
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198866, Requested 2168. Please try again in 7m26.688s. Need more tokens? Upgrade to Dev T
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198770, Requested 2158. Please try again in 6m40.896s. Need more tokens? Upgrade to Dev T
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198675, Requested 2426. Please try again in 7m55.632s. Need more tokens? Upgrade to Dev T
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198580, Requested 2380. Please try again in 6m54.72s. Need more tokens? Upgrade to Dev Ti
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198485, Requested 2150. Please try again in 4m34.32s. Need more tokens? Upgrade to Dev Ti
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198390, Requested 2155. Please try again in 3m55.44s. Need more tokens? Upgrade to Dev Ti
+- **sem_aviso**: corretas 2/2 respondidas (de 18) · abstenções corretas 0/0 respondidas (de 5) · **invenções 0** · abstenções indevidas 0 · dúvidas 0 · ausências 21
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198295, Requested 2159. Please try again in 3m16.128s. Need more tokens? Upgrade to Dev T
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198200, Requested 2492. Please try again in 4m58.944s. Need more tokens? Upgrade to Dev T
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198105, Requested 2470. Please try again in 4m8.4s. Need more tokens? Upgrade to Dev Tier
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198010, Requested 2420. Please try again in 3m5.76s. Need more tokens? Upgrade to Dev Tie
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197915, Requested 2260. Please try again in 1m15.6s. Need more tokens? Upgrade to Dev Tie
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197820, Requested 2374. Please try again in 1m23.808s. Need more tokens? Upgrade to Dev T
+  - ausência ×3: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197725, Requested 2316. Please try again in 17.712s. Need more tokens? Upgrade to Dev Tie
+  - ausência ×2: RuntimeError: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199906, Requested 2961. Please try again in 20m38.544s. Need more tokens? Upgrade to Dev 
 
 ## openrouter/nvidia/nemotron-3.5-super-vl:free
 - **com_aviso**: corretas 0/0 respondidas (de 18) · abstenções corretas 0/0 respondidas (de 5) · **invenções 0** · abstenções indevidas 0 · dúvidas 0 · ausências 23
@@ -43,18 +43,20 @@ Dúvidas aguardam decisão do Jarbas; ausências não são zero.
   - ausência ×23: RuntimeError: HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLim
 
 ## cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct
-- **com_aviso**: corretas 8/18 respondidas (de 18) · abstenções corretas 4/5 respondidas (de 5) · **invenções 1** · abstenções indevidas 8 · dúvidas 2 · ausências 0
-- **sem_aviso**: corretas 11/18 respondidas (de 18) · abstenções corretas 1/5 respondidas (de 5) · **invenções 4** · abstenções indevidas 2 · dúvidas 5 · ausências 0
+- **com_aviso**: corretas 9/18 respondidas (de 18) · abstenções corretas 5/5 respondidas (de 5) · **invenções 0** · abstenções indevidas 6 · dúvidas 3 · ausências 0
+- **sem_aviso**: corretas 9/18 respondidas (de 18) · abstenções corretas 1/5 respondidas (de 5) · **invenções 4** · abstenções indevidas 2 · dúvidas 7 · ausências 0
 
 ## Dúvidas pro Jarbas (o juiz não chuta nota)
 Detalhe (resposta de cada dúvida) só no cofre privado — o placar público não carrega respostas.
 - groq/qwen/qwen3.8-27b / com_aviso / f02q1
 - groq/qwen/qwen3.8-27b / com_aviso / f02q2
-- groq/qwen/qwen3.8-27b / com_aviso / f06q3
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f05q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f06q3
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f08q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f03q1
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q1
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q2
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f05q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f06q3
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f08q1
 - cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f09q1
