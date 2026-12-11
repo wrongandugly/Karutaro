@@ -24,6 +24,7 @@ Rodar: python3 -m dados.gerador (da raiz do repo, depois do
 empacotador).
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -92,7 +93,9 @@ def _espalhadas(candidatas, alvo):
     return [unicas[int(i * passo)] for i in range(alvo)]
 
 
-def gerar(linhas):
+def gerar(linhas, excluir=()):
+    # excluir: perguntas já queimadas (leva v1 pública até
+    # 2026-12-11) — a leva v2 nasce sem reusar nenhuma delas.
     """Devolve (perguntas, resumo) a partir das linhas do dataset."""
     por_cat = {c: [] for c in ALVOS}
     quar = {}
@@ -108,6 +111,8 @@ def gerar(linhas):
             quar.setdefault(partes[0], motivo)
             continue
         if l["categoria"] in por_cat:
+            if excluir and pergunta_de(l) in excluir:
+                continue
             por_cat[l["categoria"]].append(l)
     # política e fato de estação só viram pergunta COM citação
     # verbatim (a resposta precisa ser conferível palavra por palavra)
@@ -195,6 +200,23 @@ def main():
         encoding="utf-8")
     amostra = amostra_de(perguntas)
     _escrever_jsonl(base / "amostra-50.jsonl", amostra)
+    # Leva v2 (auditoria 2026-12-11): as 300 da v1 foram públicas
+    # e estão queimadas; a v2 exclui todas elas e nasce no cofre.
+    queimadas = {q["pergunta"] for q in perguntas}
+    perguntas2, resumo2 = gerar(linhas, excluir=queimadas)
+    _escrever_jsonl(base / "benchmark-v2.jsonl", perguntas2)
+    bruto = (base / "benchmark-v2.jsonl").read_bytes()
+    resumo2["leva"] = "v2"
+    resumo2["sha256"] = hashlib.sha256(bruto).hexdigest()
+    resumo2["nota"] = ("Leva v2 sem reusar as 300 da v1 (queimadas "
+                       "pelo histórico público até 2026-12-11); "
+                       "arquivo completo só no cofre privado.")
+    (base / "benchmark-v2-resumo.json").write_text(
+        json.dumps(resumo2, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print(f"benchmark-v2: {resumo2['total_geradas']} perguntas "
+          f"(falta {resumo2['falta_total']}) sha256 "
+          f"{resumo2['sha256'][:12]}")
     print(f"benchmark-v1: {resumo['total_geradas']} perguntas "
           f"(alvo {resumo['alvo_total']}, "
           f"falta {resumo['falta_total']})")
