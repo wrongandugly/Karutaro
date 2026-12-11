@@ -59,6 +59,47 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style id="agx-premium">/* polimento premium (frente C): contencao, sem blur, foco visivel */
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#111;color:#fff}
+a,button,input,summary{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}html{scroll-behavior:auto}}
+
+.agxnav{background:#f4f4f2;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dededa;padding:13px 2px;margin:0 0 4px;gap:18px}
+.agxnav .agxlogo{color:#111;font-size:13px;letter-spacing:.18em;font-weight:800}
+.agxnav .agxlinks{gap:18px;font-size:13px;font-weight:600;padding:2px 0}
+.agxnav a{color:#6a6a66;transition:color .18s ease}
+.agxnav a:hover{color:#111}
+.agxnav a[aria-current="page"]{color:#111;border-bottom:2px solid #bb141d}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{border-top:1px solid #dededa;font-size:12.5px}
+.agxfoot a{color:#6a6a66;font-weight:600;transition:color .18s ease}
+.agxfoot a:hover{color:#111}
+@media (max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:14px;font-size:12.5px}}
+
+header{padding:30px 2px 4px}
+.brand{font-size:11px;letter-spacing:.22em;color:#8a8a84;font-weight:700}
+h1{letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.sub{font-size:14px;color:#5c5c58;max-width:52ch}
+.veredito{border-radius:20px;padding:24px 22px;margin:22px 0 8px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.veredito .grande{letter-spacing:-.02em}
+.veredito .linha{color:#b9b9b4}
+.abas{gap:8px;margin:22px 0 14px}
+.aba{border:1px solid #d9d9d3;border-radius:999px;padding:9px 15px;font-weight:700;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.aba:hover{border-color:#111}
+.aba:active{transform:scale(.98)}
+.grade{gap:14px}
+.cartao{border:1px solid #e2e2dc !important;border-radius:18px;padding:19px 20px;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.cartao .nome{font-size:13px;letter-spacing:.14em}
+.cartao .linha{font-size:14px;color:#4a4a46;margin-top:8px}
+.ficcao-box{border:1px dashed #c6c6be;border-radius:18px;padding:19px 20px}
+footer{color:#8a8a84}
+@media (min-width:900px){.wrap{max-width:1080px}.grade{gap:18px}.veredito{padding:32px}}
+.sub{max-width:68ch}
+</style>
 </head>
 <body>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/">Para empresas →</a></span></nav></div>
@@ -88,7 +129,7 @@ html{scroll-behavior:smooth}
     <div class="cartao temp"><span class="nome">TEMPORADA</span><span class="selo real">REAL</span>
       <div class="linha" id="c-temp">—</div></div>
     <div class="cartao bolso"><span class="nome">BOLSO</span><span class="selo naodiz">NÃO DIZ</span>
-      <div class="linha">A cesta da semana mora na sala <a href="vale-laudo2.html">QUANTO?</a> — aqui a casa não repete número sem a data do lado.</div></div>
+      <div class="linha">A cesta da semana mora no <a href="../cesta/">QUANTO TÁ?</a> — aqui a casa não repete número sem a data do lado. O valor de revenda do seu usado é outra sala: <a href="vale-laudo2.html">QUANTO VALE O SEU USADO?</a></div></div>
     <div class="cartao rua"><span class="nome">RUA</span><span class="selo naodiz">NÃO DIZ</span>
       <div class="linha">Trânsito e rua ao vivo ainda não têm fonte ligada nesta sala. Quando tiver, entra com selo e hora.</div></div>
   </div>
