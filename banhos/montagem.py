@@ -667,6 +667,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){{}});</script>
 <title>AGAINDEX — Banhos: onsen de uso diurno ({nomes_prefs})</title>
 <style>{CSS}</style></head><body><div class="wrap">
 <div class="mast">AGAINDEX</div>
