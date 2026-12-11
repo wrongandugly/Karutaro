@@ -39,7 +39,7 @@ PAGINAS = [
      "AGAINDEX"),
     ("diretório estações",
      "https://wrongandugly.github.io/Karutaro/diretorio/michi-no-eki.html",
-     "772"),
+     "Michi-no-eki"),
     ("diretório banhos",
      "https://wrongandugly.github.io/Karutaro/diretorio/banhos.html",
      "ficha"),
