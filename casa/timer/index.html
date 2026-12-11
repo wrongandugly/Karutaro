@@ -25,13 +25,14 @@ h1 .cor{color:#ffd34d}
 #rotulo{font-size:12px;font-weight:800;letter-spacing:.2em;color:#8a8a84;text-transform:uppercase;min-height:16px}
 #estado{font-size:13.5px;color:#b9b9b2;min-height:20px}
 .presets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.chip{border:1.5px solid #3a3a40;background:transparent;color:#f5f5f2;border-radius:22px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease}
+.chip{border:1.5px solid #3a3a40;background:transparent;color:#f5f5f2;border-radius:22px;padding:10px 16px;min-height:56px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease,color .15s ease}
 .chip small{display:block;font-size:11px;font-weight:600;color:#8a8a84;margin-top:1px}
 .chip:hover{border-color:#f5f5f2}
 .chip:active{transform:scale(.96)}
 .chip.ativo{background:#ffd34d;border-color:#ffd34d;color:#111}
 .chip.ativo small{color:#6b5a14}
 .personalizado{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.personalizado .ou{font-size:13px}
 .personalizado input{width:76px;padding:11px;border:1.5px solid #3a3a40;border-radius:14px;background:#17171b;color:#f5f5f2;font:inherit;font-size:17px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .personalizado span{color:#8a8a84;font-weight:700}
 .controles{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
@@ -91,14 +92,16 @@ body.pomodoro #painelTimer{display:none}
 
 .agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
 .agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
-.agxnav .agxlinks{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 26px 2px 0;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.agxnav .agxlinks a{padding:8px 2px}
+@media(max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:13px;font-size:12.5px}}
 .agxnav .agxlinks::-webkit-scrollbar{display:none}
 .agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
 .agxnav a:hover{color:inherit}
 .agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
 .agxnav a.agxemp{color:#bb141d}
-.agxfoot{margin-top:34px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:2;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
-.agxfoot a{color:#8a8a84;font-weight:600;text-decoration:none;margin:0 7px;white-space:nowrap}
+.agxfoot{margin-top:34px;padding:16px 4px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:1.5;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{display:inline-block;color:#8a8a84;font-weight:600;text-decoration:none;margin:2px 3px;padding:9px 8px;min-height:38px;white-space:nowrap;border-radius:8px}
 .agxfoot a:hover{color:inherit}
 a,button,input,textarea{outline:none}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
@@ -127,8 +130,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <circle class="ponto" id="ponto" r="7" cx="288" cy="150" opacity="0"></circle>
 </svg>
 <div class="centro">
-<div id="rotulo">escolha um tempo</div>
-<div id="relogio">00:00</div>
+<div id="rotulo">seu tempo</div>
+<div id="relogio">10:00</div>
 <div id="estado"></div>
 <div id="tomates" aria-label="Pomodoros do ciclo"></div>
 </div>
@@ -138,9 +141,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="presets" id="presets"></div>
 
 <div class="personalizado">
-<input id="min" type="number" min="0" max="999" value="10" aria-label="Minutos"><span>min</span>
-<input id="seg" type="number" min="0" max="59" value="0" aria-label="Segundos"><span>seg</span>
-<button class="chip" id="usarPersonalizado" type="button">Usar esse tempo</button>
+<span class="ou">ou seu tempo:</span>
+<input id="min" type="number" min="0" max="999" value="10" inputmode="numeric" aria-label="Minutos"><span>min</span>
+<input id="seg" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Segundos"><span>seg</span>
 </div>
 </div>
 
@@ -178,7 +181,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 
 <div class="controles">
-<button class="btn principal" id="principal" type="button" disabled>Começar</button>
+<button class="btn principal" id="principal" type="button">Começar · 10:00</button>
 <button class="btn secundario" id="maisUm" type="button" disabled>+1 min</button>
 <button class="btn secundario" id="zerar" type="button" disabled>Zerar</button>
 </div>
@@ -201,7 +204,7 @@ var PRESETS=[
 var CIRC=2*Math.PI*138;
 var anel=document.getElementById("anel"),ponto=document.getElementById("ponto");
 anel.style.strokeDasharray=CIRC;anel.style.strokeDashoffset=CIRC;
-var total=0,restante=0,fimEm=0,rodando=false,raf=null,wakeLock=null,audio=null,rotuloAtual="";
+var total=0,restante=0,fimEm=0,rodando=false,raf=null,wakeLock=null,audio=null,rotuloAtual="",fonte="personalizado";
 var relogio=document.getElementById("relogio"),rotulo=document.getElementById("rotulo"),estado=document.getElementById("estado");
 var btnPrincipal=document.getElementById("principal"),btnMais=document.getElementById("maisUm"),btnZerar=document.getElementById("zerar");
 function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
@@ -220,24 +223,46 @@ function desenhar(){
  }else ponto.setAttribute("opacity","0");
  document.title=(rodando||restante>0?fmt(restante)+(modo==="pom"?" "+NOME_FASE[pom.fase].toLowerCase():"")+" · ":"")+"Timer — TIME IT · AGAINDEX";
 }
+function sincronizarCampos(segundos){
+ document.getElementById("min").value=Math.floor(segundos/60);
+ document.getElementById("seg").value=segundos%60;
+}
+function tempoDosCampos(){
+ var m=parseInt(document.getElementById("min").value||"0",10),s=parseInt(document.getElementById("seg").value||"0",10);
+ if(isNaN(m))m=0;if(isNaN(s))s=0;
+ return Math.max(1,Math.min(999*60+59,m*60+s));
+}
 function escolher(segundos,nome,chip){
  parar(false);total=segundos;restante=segundos;rotuloAtual=nome;
+ fonte=chip?"preset":"personalizado";
+ sincronizarCampos(segundos);
  rotulo.textContent=nome;estado.textContent="pronto — toque em Começar";
- [...document.querySelectorAll(".chip[data-seg]")].forEach(function(c){c.classList.toggle("ativo",c===chip)});
- btnPrincipal.disabled=false;btnPrincipal.textContent="Começar";btnPrincipal.className="btn principal";
- btnMais.disabled=true;btnZerar.disabled=false;
+ [...document.querySelectorAll(".chip[data-seg]")].forEach(function(c){
+  c.classList.toggle("ativo",c===chip);
+  c.setAttribute("aria-pressed",c===chip?"true":"false");
+ });
+ btnPrincipal.disabled=false;btnPrincipal.textContent="Começar · "+fmt(segundos);btnPrincipal.className="btn principal";
+ btnMais.disabled=false;btnZerar.disabled=false;
  desenhar();
+}
+function previewPersonalizado(){
+ if(modo!=="timer"||rodando)return;
+ escolher(tempoDosCampos(),"seu tempo",null);
 }
 var caixaPresets=document.getElementById("presets");
 PRESETS.forEach(function(p){
  var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.seg=p.seg;
  b.innerHTML=p.nome+" · "+fmt(p.seg)+"<small>"+p.detalhe+"</small>";
- b.addEventListener("click",function(){escolher(p.seg,p.nome,b)});
+ b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){escolher(p.seg,p.nome,b);btnPrincipal.click()});
  caixaPresets.appendChild(b);
 });
-document.getElementById("usarPersonalizado").addEventListener("click",function(){
- var m=parseInt(document.getElementById("min").value||"0",10),s=parseInt(document.getElementById("seg").value||"0",10);
- var t=Math.max(1,m*60+s);escolher(t,"seu tempo",null);
+["min","seg"].forEach(function(id){
+ var campo=document.getElementById(id);
+ campo.addEventListener("input",previewPersonalizado);
+ campo.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();previewPersonalizado();btnPrincipal.click()}
+ });
 });
 async function acordada(ligar){
  try{
@@ -308,6 +333,9 @@ function parar(manter){
  if(!manter)desenhar();
 }
 btnPrincipal.addEventListener("click",function(){
+ if(modo==="timer"&&!rodando&&fonte==="personalizado"&&restante>=total){
+  total=tempoDosCampos();restante=total;rotuloAtual="seu tempo";rotulo.textContent="seu tempo";
+ }
  if(total===0)return;
  if(rodando){
   restante=(fimEm-Date.now())/1000;parar(true);
@@ -326,17 +354,16 @@ btnPrincipal.addEventListener("click",function(){
 });
 btnMais.addEventListener("click",function(){
  total+=60;
- if(rodando)fimEm+=60000;else restante+=60;
+ if(rodando)fimEm+=60000;
+ else{restante+=60;sincronizarCampos(total);
+  if(modo==="timer")btnPrincipal.textContent="Começar · "+fmt(restante)}
  desenhar();
 });
 btnZerar.addEventListener("click",function(){
  if(modo==="pom"){parar(false);pomCarregarFase(pom.fase);estado.textContent="fase reiniciada — os tomates ficam";return}
- parar(false);total=0;restante=0;rotuloAtual="";
- rotulo.textContent="escolha um tempo";estado.textContent="";
- btnPrincipal.disabled=true;btnPrincipal.textContent="Começar";btnPrincipal.className="btn principal";
- btnMais.disabled=true;btnZerar.disabled=true;
- [...document.querySelectorAll(".chip[data-seg]")].forEach(function(c){c.classList.remove("ativo")});
- desenhar();
+ parar(false);
+ previewPersonalizado();
+ estado.textContent="";
 });
 document.addEventListener("keydown",function(e){
  if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){
@@ -518,18 +545,16 @@ function trocarModo(novo){
  bT.setAttribute("aria-selected",modo==="timer");bP.setAttribute("aria-selected",modo==="pom");
  if(modo==="pom"){pomRefletirConfig();pomCarregarFase(pom.fase)}
  else{
-  total=0;restante=0;rotuloAtual="";
-  rotulo.textContent="escolha um tempo";estado.textContent="";
-  btnPrincipal.disabled=true;btnPrincipal.textContent="Começar";btnPrincipal.className="btn principal";
-  btnMais.disabled=true;btnZerar.disabled=true;
   document.getElementById("tomates").textContent="";
-  desenhar();
+  previewPersonalizado();
+  estado.textContent="";
  }
 }
 document.getElementById("modoTimer").addEventListener("click",function(){trocarModo("timer")});
 document.getElementById("modoPom").addEventListener("click",function(){trocarModo("pom")});
 pomRefletirConfig();pomPlacar();
-desenhar();
+previewPersonalizado();
+estado.textContent="";
 </script>
 </body>
 </html>
