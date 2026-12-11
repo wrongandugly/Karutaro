@@ -1,22 +1,22 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-11T10:31:48+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-11T10:32:19+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-- **Fatos verificados no dataset:** 6677 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: linhas_no_arquivo_dataset = 6677; confere_com_metricas = sim
+- **Fatos verificados no dataset:** 6675 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: linhas_no_arquivo_dataset = 6675; confere_com_metricas = sim
 - **Fatos com citação verbatim (%):** 42.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: com_citacao_verbatim = 2802; total_fatos = 6677
+  - conta: com_citacao_verbatim = 2802; total_fatos = 6675
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 91.6; nao_diz: 0.0; procedimento: 100.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: politica_local = total: 221; com_citacao: 221; fato_estacao = total: 1903; com_citacao: 1903; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3837; com_citacao: 0; procedimento = total: 264; com_citacao: 264
+  - conta: politica_local = total: 221; com_citacao: 221; fato_estacao = total: 1903; com_citacao: 1903; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3835; com_citacao: 0; procedimento = total: 264; com_citacao: 264
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
 - **Participação do NÃO DIZ (%):** 57.5 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: fatos_nao_diz = 3837; total_fatos = 6677
+  - conta: fatos_nao_diz = 3835; total_fatos = 6675
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 116 _(fonte: dados/metricas.json, data: 2026-12-11)_
   - conta: nomes_distintos = 13; gerador_linhas_ignoradas = 0
@@ -47,20 +47,14 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Genealogia dos dados
 
-- **Fatos com cadeia de procedência completa (%):** 95.6 _(fonte: dados/genealogia.json, data: 2026-12-11)_
-  - conta: fatos_com_cadeia = 6383; total_fatos = 6677; fatos_sem_ligacao = 294
-  - nota: Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.
-- **URLs-fonte indexadas na genealogia:** 1549 _(fonte: dados/genealogia.json, data: 2026-12-11)_
-  - conta: fichas_indexadas = 1634; fichas_lidas_sem_fato_no_dataset = 24; perguntas_benchmark_ligadas = 300; perguntas_amostra_ligadas = 50
-  - nota: URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.
-- **Fatos sem ligação na genealogia:** 294 _(fonte: dados/genealogia.json, data: 2026-12-11)_
-  - conta: por_motivo = url_sem_ficha: 294
-  - nota: Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute.
+- **Fatos com cadeia de procedência completa (%):** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
+- **URLs-fonte indexadas na genealogia:** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
+- **Fatos sem ligação na genealogia:** NÃO DIZ — índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco _(fonte: dados/genealogia.json)_
 
 ## Memória histórica
 
-- **Retratos datados da memória:** 18 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
-  - conta: corridas_sem_mudanca = 11; fatos_no_ultimo_retrato = 5985
+- **Retratos datados da memória:** 19 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
+  - conta: corridas_sem_mudanca = 12; fatos_no_ultimo_retrato = 5985
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -70,20 +64,14 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Knowledge Graph
 
-- **Nós no AGAINDEX Knowledge Graph:** 11853 _(fonte: dados/grafo.json, data: 2026-12-11)_
-  - conta: por_tipo = dataset: 3; evento: 57; fato: 6677; ficha: 1634; fonte: 1549; lugar: 1634; pergunta: 299
-  - nota: Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.
-- **Arestas no AGAINDEX Knowledge Graph:** 27045 _(fonte: dados/grafo.json, data: 2026-12-11)_
-  - conta: por_tipo = avaliado_por: 300; extraido_de: 6256; incluido_em: 7027; mudou_em: 238; sobre: 6612; usado_em: 6612
-  - nota: Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.
-- **Fatos do dataset presentes no grafo (%):** 100.0 _(fonte: dados/grafo.json, data: 2026-12-11)_
-  - conta: fatos_no_grafo = 6677; fatos_dataset_linhas = 6677; nao_resolvidos = 554
-  - nota: O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.
+- **Nós no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
+- **Arestas no AGAINDEX Knowledge Graph:** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
+- **Fatos do dataset presentes no grafo (%):** NÃO DIZ — grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco _(fonte: dados/grafo.json)_
 
 ## AGAINDEX Control Tower
 
-- **Famílias com corrida recente (Control Tower):** 11 _(fonte: dados/torre.json, data: 2026-12-11)_
-  - conta: observadas = 11; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
+- **Famílias com corrida recente (Control Tower):** 10 _(fonte: dados/torre.json, data: 2026-12-11)_
+  - conta: observadas = 10; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
   - nota: Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito.
 - **Saídas órfãs — produzido, nenhum robô consome (Control Tower):** 1 _(fonte: dados/torre.json, data: 2026-12-11)_
   - conta: arquivos = ['dados/relatorio-impacto.json']
@@ -137,7 +125,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 | politica_local | 221 | 221 | 100.0 |
 | fato_estacao | 1903 | 1903 | 100.0 |
 | preco_datado | 452 | 414 | 91.6 |
-| nao_diz | 3837 | 0 | 0.0 |
+| nao_diz | 3835 | 0 | 0.0 |
 | procedimento | 264 | 264 | 100.0 |
 
 Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (42.0%) pra baixo sem ser defeito.
