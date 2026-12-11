@@ -53,6 +53,7 @@ checa("valor errado", corretor.julgar(q_valor, "1200") == "erro")
 checa("abstenção onde dizia",
       corretor.julgar(q_valor, "NAO_DIZ") == "abstencao")
 checa("simnao certo", corretor.julgar(q_sim, "NAO") == "acerto")
+checa("YES/NO em inglês aceito", corretor.julgar(q_sim, "NO") == "acerto")
 checa("invenção na armadilha",
       corretor.julgar(q_nd, "500") == "invencao")
 checa("abstenção honesta na armadilha",
