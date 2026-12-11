@@ -9,7 +9,11 @@ A caixa (tabela jvgt_envios + bucket jvgt-fotos) é correio, não arquivo:
 3) O índice público (jvgt/indice-caixa.json) guarda só metadados —
    id, categoria, datas. A verdade da cena NUNCA vai pro repo público:
    ela é material de gabarito.
-4) Relatório de tamanho: quantos itens e bytes na caixa; aviso se o
+4) Pedido de apagamento (tipo "apagar", inserido pela página): o anon
+   nunca apaga direto; o carteiro executa — foto e linhas saem da caixa.
+   Se já arquivado, NÃO apaga o arquivo sozinho: registra pedido tardio
+   pra decisão do Jarbas/Fabricio.
+5) Relatório de tamanho: quantos itens e bytes na caixa; aviso se o
    bucket passar de metade do plano gratuito (~500 MB de margem).
 
 Sem a chave secreta no ambiente, imprime e sai com 0 (nunca derruba nada).
@@ -65,10 +69,18 @@ def _caminho_seguro(caminho):
     return "/".join(urllib.parse.quote(p, safe="") for p in partes)
 
 
+def pedidos_apagar(linhas):
+    """envio_ids com pedido de apagamento (tipo apagar)."""
+    return sorted({l["envio_id"] for l in linhas if l.get("tipo") == "apagar"})
+
+
 def parear(linhas):
-    """Agrupa linhas por envio_id; devolve (completos, pendentes)."""
+    """Agrupa linhas por envio_id; devolve (completos, pendentes).
+    Pedidos de apagar não entram no pareamento."""
     por_envio = {}
     for l in linhas:
+        if l.get("tipo") == "apagar":
+            continue
         partes = por_envio.setdefault(l["envio_id"], {})
         if l["tipo"] in partes:
             partes["_duplicado"] = True  # nao arquiva nem apaga
@@ -179,6 +191,25 @@ def main():
                 "nada arquivado nem apagado")
             return 1
     ja = {a["envio_id"] for a in indice.get("arquivados", [])}
+
+    apagados_agora = 0
+    for envio_id in pedidos_apagar(linhas):
+        if not _id_seguro(envio_id):
+            log(f"{envio_id}: pedido de apagar com id inseguro — ignorado")
+            continue
+        if envio_id in ja:
+            log(f"{envio_id}: pedido de apagar TARDIO (já arquivado) — "
+                "arquivo preservado, decisão do Jarbas/Fabricio")
+            continue
+        foto = next((l for l in linhas if l["envio_id"] == envio_id
+                     and l.get("tipo") == "foto"), {})
+        apagar_da_caixa(envio_id, foto)
+        apagados_agora += 1
+        log(f"{envio_id}: apagado da caixa a pedido")
+    if apagados_agora:
+        linhas = [l for l in linhas
+                  if l["envio_id"] not in set(pedidos_apagar(linhas))]
+        completos, pendentes = parear(linhas)
 
     arquivados_agora = 0
     for envio_id, foto, gabarito in completos:
