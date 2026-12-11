@@ -356,6 +356,13 @@ def main():
         _git("add", "-A")
     else:
         for padrao in padroes:
+            # arquivo ignorado pelo .gitignore (log, cofre) nunca
+            # entra — nem se um workflow antigo ainda o listar
+            if _git("check-ignore", "-q", "--", padrao,
+                    ok_rc=None).returncode == 0:
+                print(f"salva: padrao ignorado pelo gitignore, "
+                      f"pulando: {padrao}")
+                continue
             if any(c in padrao for c in "*?["):
                 for f in glob.glob(padrao):
                     _git("add", "--", f)
