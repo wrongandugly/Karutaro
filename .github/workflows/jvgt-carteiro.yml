@@ -1,0 +1,48 @@
+name: JVGT — carteiro (drena a caixa de fotos)
+
+# O carteiro arquiva pares completos (foto + gabarito) da caixa de
+# entrada no bucket privado jvgt-arquivo e só então apaga da caixa.
+# A caixa é correio, não arquivo — ver jvgt/carteiro.py.
+# Agenda de hora em hora; a chave é a mesma do intake do banco.
+
+on:
+  push:
+    paths:
+      - 'jvgt/carteiro.py'
+      - 'jvgt/teste_carteiro.py'
+      - '.github/workflows/jvgt-carteiro.yml'
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jvgt
+  cancel-in-progress: false
+
+jobs:
+  carteiro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suíte do carteiro (portão)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 jvgt/teste_carteiro.py
+      - name: Carteiro drena a caixa
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 jvgt/carteiro.py
+      - name: Grava o índice da caixa
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "jvgt: indice da caixa (carteiro)" jvgt/indice-caixa.json
