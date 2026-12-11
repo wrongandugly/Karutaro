@@ -1,6 +1,6 @@
 # JVGT — desenho da leva 02 (coletáveis)
 
-Status: **desenho, nada fotografado ainda** (2026-12-11). Nasce porque a
+Status: **em construção** (2026-12-11) — início selado no cofre, juiz pausado. Nasce porque a
 leva 01 (mercado, 9 fotos, 23 perguntas) foi **queimada**: o placar
 público vazou tipo/resposta por pergunta. As 23 estão aposentadas como
 `queimada` no `inventario.json`; detalhe só no cofre privado. Este
@@ -105,3 +105,21 @@ foto inteira (lição dos 66g da leva 01).
 - Confirmar tema coletáveis ou trocar (o desenho serve pra qualquer
   prateleira densa).
 - Quantas idas: 35–40 fotos cabem em 1–2 visitas bem feitas.
+
+
+## Progresso (2026-12-11)
+
+- **Início selado**: 3 fotos (quadro de horários de agência dos
+  correios, categoria Aviso) e **12 perguntas aprovadas pelo
+  fundador em 2026-12-11**, registradas no bucket privado
+  `jvgt-provas/leva-02/` (prova + fichas, perguntas ativas).
+  Gabarito só no cofre; aqui só contagens.
+- **Meta**: 35–40 fotos / 110–130 perguntas. Faltam **32–37 fotos**
+  e **98–118 perguntas**.
+- **O que falta fotografar**: o tema coletáveis abaixo (vitrine,
+  etiqueta, card, tênis, figure, aviso de loja) e cenas de rua
+  (placa, vitrine com preço, máquina de venda, tabela de horário),
+  sempre com verdade da cena registrada no envio.
+- **Juiz continua pausado** (`rodar-juiz.json`): 12 perguntas é
+  começo de leva, não leva completa. Religar só com a leva fechada
+  e decisão do fundador.
