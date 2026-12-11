@@ -512,6 +512,12 @@ CSS = """
  .seal{border:1px solid #999;padding:8px 10px;font-size:12.5px;color:#333;margin-top:14px}
  .back{font-size:13px}.note{font-size:12.5px;color:#555}
  .big{font-size:17px;font-weight:bold}
+ @media (min-width:900px){
+  .wrap{max-width:1080px;padding:22px 28px 56px}
+  h1{font-size:28px} h2{font-size:19px;margin-top:26px}
+  .cols{columns:3}
+  body{font-size:15.5px}
+ }
 """
 
 
