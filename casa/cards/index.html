@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards colecionáveis — COLLECT · AGAINDEX</title>
+<meta name="description" content="A coleção verificada da casa: cada card com fato, fonte e data no verso. Abra o pacote do dia e complete o álbum.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#101014;color:#f5f5f2;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px 48px}
+header{padding:30px 2px 4px;text-align:center}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:#8a8a84}
+h1{font-size:clamp(38px,8vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-top:6px}
+h1 .cor{background:linear-gradient(100deg,#ffd34d,#ff5a4d,#4da3ff,#3ddc84);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:14.5px;color:#b9b9b2;margin:10px auto 0;max-width:54ch;line-height:1.6}
+.progresso{max-width:520px;margin:24px auto 0;text-align:left}
+.progresso .linha{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8a8a84;margin-bottom:7px}
+.progresso .linha b{color:#f5f5f2}
+.barra{height:10px;background:#26262b;border-radius:6px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#ff5a4d);border-radius:6px;transition:width .8s cubic-bezier(.32,.72,0,1)}
+.acoes{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{border:none;border-radius:30px;padding:15px 30px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:transform .12s ease,opacity .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.pacote{background:linear-gradient(100deg,#ffd34d,#ffb03a);color:#111}
+.btn.fantasma{background:#26262b;color:#f5f5f2;padding:15px 22px}
+.btn:disabled{opacity:.4;cursor:default}
+#recado{text-align:center;font-size:13.5px;color:#b9b9b2;min-height:22px;margin-top:12px}
+.filtros{display:flex;gap:8px;justify-content:center;margin:26px 0 18px;flex-wrap:wrap}
+.chip{border:1.5px solid #3a3a40;background:transparent;color:#f5f5f2;border-radius:20px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s ease,background .15s ease,color .15s ease}
+.chip:active{transform:scale(.96)}
+.chip.ativo{background:#f5f5f2;color:#111;border-color:#f5f5f2}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px;perspective:1200px}
+@media(min-width:900px){.album{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:20px}}
+.carta{position:relative;aspect-ratio:5/7;cursor:pointer;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.32,.72,0,1)}
+.carta.virada{transform:rotateY(180deg)}
+.carta.nova{animation:chega .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes chega{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.frente{border:2px solid #3a3a40;background:#17171b}
+.verso{transform:rotateY(180deg);background:#f5f5f2;color:#111;border:2px solid #111;padding:16px}
+.arte{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.arte svg{width:72%;height:72%}
+.brilho{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none;mix-blend-mode:screen}
+.carta:hover .brilho,.carta:focus-visible .brilho{transform:translateX(70%);transition:transform .9s ease}
+.holo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(125deg,rgba(255,93,93,.28),rgba(255,211,77,.28),rgba(77,163,255,.28),rgba(61,220,132,.28));background-size:220% 220%;mix-blend-mode:screen}
+.rara .holo,.lendaria .holo{opacity:.85}
+.legenda{padding:11px 13px 13px;border-top:1px solid #26262b}
+.legenda .nome{font-size:14.5px;font-weight:900;line-height:1.25}
+.legenda .meta{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a8a84}
+.raridade{padding:2px 8px;border-radius:10px;color:#111}
+.r-comum{background:#b9b9b2}.r-incomum{background:#3ddc84}.r-rara{background:#4da3ff;color:#fff}.r-lendaria{background:linear-gradient(100deg,#ffd34d,#ff5a4d)}
+.lendaria .frente{border-color:#ffd34d;box-shadow:0 0 26px rgba(255,211,77,.28)}
+.rara .frente{border-color:#4da3ff}
+.dodia{position:absolute;top:9px;left:9px;z-index:3;background:#bb141d;color:#fff;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 9px;border-radius:11px}
+.trancada .arte svg{filter:grayscale(1) brightness(.32)}
+.trancada .legenda .nome{color:#55555c}
+.trancada .raridade{opacity:.35}
+.verso .vrot{font-size:10px;font-weight:900;letter-spacing:.18em;color:#8a8a84}
+.verso h3{font-size:17px;font-weight:900;letter-spacing:-.01em;margin:5px 0 9px;line-height:1.25}
+.verso p{font-size:13.5px;line-height:1.6;color:#333}
+.verso .fonte{margin-top:auto;padding-top:10px;border-top:1.5px solid #e2e2de;font-size:11.5px;line-height:1.55;color:#6a6a66}
+.verso .fonte b{color:#111}
+.selo{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;padding:3px 9px;border-radius:11px;margin-bottom:9px}
+.selo.verificado{background:#1d7a3a;color:#fff}
+.selo.conceito{background:#fff;color:#111;border:1.5px dashed #999}
+.nota{margin-top:32px;font-size:12.5px;color:#8a8a84;line-height:1.65;text-align:center;max-width:58ch;margin-left:auto;margin-right:auto}
+
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:inherit}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:34px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:2;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{color:#8a8a84;font-weight:600;text-decoration:none;margin:0 7px;white-space:nowrap}
+.agxfoot a:hover{color:inherit}
+a,button,input,textarea{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+.agxnav a{color:#8a8a84}.agxnav a:hover{color:#f5f5f2}
+</style>
+</head>
+<body>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/" aria-current="page">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/">Para empresas →</a></span></nav></div>
+<div class="wrap">
+<header>
+<div class="brand">AGAINDEX · COLEÇÃO VERIFICADA</div>
+<h1>COLLECT <span class="cor">IT</span></h1>
+<p class="sub">Cards do Japão real, do banco da casa. Na frente, a cena. No verso, o fato com fonte e data — ou o selo CONCEITO, quando ainda é só desenho. Toque num card pra virar; passe o dedo ou o mouse pra ver o brilho.</p>
+</header>
+
+<div class="progresso">
+<div class="linha"><span>SEU ÁLBUM</span><span><b id="tenho">0</b> de <b id="totalCards">0</b> cards</span></div>
+<div class="barra"><i id="barraProgresso"></i></div>
+</div>
+
+<div class="acoes">
+<button class="btn pacote" id="abrirPacote" type="button">Abrir o pacote do dia</button>
+<button class="btn fantasma" id="virarTodos" type="button">Virar todos</button>
+</div>
+<div id="recado" aria-live="polite"></div>
+
+<div class="filtros" id="filtros"></div>
+<div class="album" id="album"></div>
+
+<p class="nota">O pacote do dia traz 3 cards e renova à meia-noite do seu aparelho. A coleção mora só aqui, no seu navegador. Cards novos entram conforme o banco verificado cresce — foto real de quem foi e viu, nunca arte de personagem licenciado.</p>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../empresa/">Para empresas</a><a href="../../empresa/terms.html">Termos</a><a href="../../empresa/privacy.html">Privacidade</a><a href="../../empresa/legal.html">Legal</a></div></div>
+<script>
+var CARDS=[
+ {id:"estacoes",nome:"772 estações lidas",cat:"Estrada",rar:"lendaria",cor:["#123a6b","#4da3ff"],icone:"estrada",verificado:true,
+  fato:"A frota da casa já leu a página oficial de 772 das 1.234 michi-no-eki do Japão — cada uma com veredito de pernoite, fonte e data.",
+  fonte:"Banco Againdex · conferido em 11/12/2026"},
+ {id:"banhos",nome:"118 banhos no diretório",cat:"Banho",rar:"rara",cor:["#5b2a6b","#e56aa0"],icone:"onsen",verificado:true,
+  fato:"Onsen e cafés com chuveiro lidos um por um: day-use, preço, tatuagem e banho privativo — PODE, NÃO PODE ou NÃO DIZ.",
+  fonte:"Diretório de banhos Againdex · 11/12/2026"},
+ {id:"fatos",nome:"6.797 fatos, 873 fontes",cat:"Banco",rar:"lendaria",cor:["#111111","#ffd34d"],icone:"selo",verificado:true,
+  fato:"O banco verificado da casa guarda milhares de fatos com citação e data. Mais da metade das respostas honestas é NÃO DIZ — a fonte não diz, a ficha não inventa.",
+  fonte:"Auditoria do banco Againdex · 11/12/2026"},
+ {id:"kaede",nome:"Kaede no Yu, ¥500",cat:"Banho",rar:"incomum",cor:["#7a3a12","#ffb03a"],icone:"onsen",verificado:true,
+  fato:"Banho de dia liberado das 10h às 21h por ¥500. Tatuagem? A página oficial não diz — e a ficha registra exatamente isso.",
+  fonte:"Página oficial da casa · lido pela frota"},
+ {id:"echigoya",nome:"Privativo por ¥500",cat:"Banho",rar:"rara",cor:["#0f4d3a","#3ddc84"],icone:"chave",verificado:true,
+  fato:"No Echigoya, em Kakuma Onsen, o banho privativo de dia custa ¥500, das 10h às 15h, com reserva. Sem outros hóspedes, sem regra de tatuagem.",
+  fonte:"Página oficial da casa · lido pela frota"},
+ {id:"yorozuya",nome:"Tatuagem do tamanho da palma",cat:"Banho",rar:"rara",cor:["#6b1230","#ff5a7a"],icone:"adesivo",verificado:true,
+  fato:"No Yorozuya, em Yudanaka, tatuagem no banho grande só até o tamanho de uma palma da mão, coberta com adesivo. Maior que isso, o caminho é o SPA privativo.",
+  fonte:"FAQ oficial do Yorozuya · conferido em 02/12/2026"},
+ {id:"kaikatsu",nome:"Chuveiro grátis no café",cat:"Estrada",rar:"incomum",cor:["#123a6b","#7ac7ff"],icone:"chuveiro",verificado:true,
+  fato:"Os cafés de internet da rede Kaikatsu em Nagano têm chuveiro grátis e sala privativa — o banho de quem dorme no carro, a qualquer hora.",
+  fonte:"Tabela oficial da rede · lido pela frota"},
+ {id:"sakura",nome:"Aqui tatuagem não entra",cat:"Banho",rar:"comum",cor:["#3a3a40","#b9b9b2"],icone:"proibido",verificado:true,
+  fato:"O Sakura no Yu proíbe tatuagem, por escrito. Saber onde NÃO pode vale tanto quanto saber onde pode — é pra isso que a ficha existe.",
+  fonte:"Página oficial da casa · lido pela frota"},
+ {id:"pernoite",nome:"Dormir na estação: regra × prática",cat:"Estrada",rar:"incomum",cor:["#1b1b3a","#8a7aff"],icone:"lua",verificado:true,
+  fato:"A regra oficial diz que michi-no-eki não é hospedagem. A prática real: todo mundo dorme no carro, com discrição. A ficha mostra as duas camadas, rotuladas.",
+  fonte:"Modelo REGRA × PRÁTICA da casa · 2026"},
+ {id:"bueiro",nome:"Bueiro colorido da cidade",cat:"Cidade",rar:"rara",cor:["#0f4d5c","#37d0c4"],icone:"bueiro",verificado:false,
+  fato:"Card em desenho: tampas de bueiro ilustradas viraram coleção no Japão inteiro. Quando entrar foto real com fonte, o selo CONCEITO sai e o fato entra.",
+  fonte:"Conceito da coleção · aguardando foto verificada"},
+ {id:"represa",nome:"Represa gigante",cat:"Infraestrutura",rar:"incomum",cor:["#274156","#9ad1ff"],icone:"represa",verificado:false,
+  fato:"Card em desenho: represas japonesas têm até cartão oficial colecionável. A nossa versão só nasce com dado conferido na fonte.",
+  fonte:"Conceito da coleção · aguardando fonte"},
+ {id:"trem",nome:"Trem de linha local",cat:"Trem",rar:"comum",cor:["#5c1a1a","#ff8a5c"],icone:"trem",verificado:false,
+  fato:"Card em desenho: o trem local que para em toda estaçãozinha. Fato e foto reais entram na próxima leva da coleção.",
+  fonte:"Conceito da coleção · aguardando foto verificada"}
+];
+var ICONES={
+ estrada:'<path d="M20 92 L44 30 L56 30 L80 92 Z" fill="rgba(255,255,255,.9)"/><path d="M50 84 L50 74 M50 64 L50 54 M50 44 L50 36" stroke="#111" stroke-width="3.4" stroke-linecap="round"/><circle cx="78" cy="22" r="9" fill="#ffd34d"/>',
+ onsen:'<path d="M18 72 Q34 62 50 72 T82 72 L82 88 L18 88 Z" fill="rgba(255,255,255,.92)"/><path d="M36 52 q-6-9 0-16 M50 52 q-6-9 0-16 M64 52 q-6-9 0-16" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/>',
+ selo:'<circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="5"/><path d="M36 51 l10 10 l19-22" stroke="#ffd34d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ chave:'<circle cx="36" cy="58" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M48 46 L78 16 M66 28 l9 9 M56 38 l8 8" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ adesivo:'<rect x="24" y="34" width="52" height="32" rx="16" fill="rgba(255,255,255,.92)" transform="rotate(-18 50 50)"/><rect x="42" y="42" width="16" height="16" rx="4" fill="#bb141d" transform="rotate(-18 50 50)"/>',
+ chuveiro:'<path d="M50 12 v14 M30 44 a20 12 0 0 1 40 0 Z" fill="rgba(255,255,255,.92)"/><path d="M34 56 v7 M46 58 v7 M58 56 v7 M40 72 v7 M52 74 v7 M64 72 v7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ proibido:'<circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="7"/><path d="M28 72 L72 28" stroke="#ff5a4d" stroke-width="7" stroke-linecap="round"/>',
+ lua:'<path d="M66 18 a34 34 0 1 0 16 48 A27 27 0 0 1 66 18Z" fill="#ffd34d"/><circle cx="76" cy="24" r="3.4" fill="#fff"/><circle cx="86" cy="40" r="2.4" fill="#fff"/>',
+ bueiro:'<circle cx="50" cy="50" r="34" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M50 28 v44 M28 50 h44 M35 35 l30 30 M65 35 L35 65" stroke="#fff" stroke-width="3"/>',
+ represa:'<path d="M22 26 L78 26 L70 86 L30 86 Z" fill="rgba(255,255,255,.9)"/><path d="M38 26 v60 M50 26 v60 M62 26 v60" stroke="#274156" stroke-width="3.4"/><path d="M14 92 q12-8 24 0 t24 0 t24 0" stroke="#7ac7ff" stroke-width="4.4" fill="none" stroke-linecap="round"/>',
+ trem:'<rect x="26" y="18" width="48" height="52" rx="10" fill="rgba(255,255,255,.92)"/><rect x="33" y="27" width="34" height="18" rx="4" fill="#111"/><circle cx="38" cy="58" r="4.6" fill="#ffd34d"/><circle cx="62" cy="58" r="4.6" fill="#ffd34d"/><path d="M34 70 L22 90 M66 70 L78 90" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>'
+};
+var RAR={comum:"COMUM",incomum:"INCOMUM",rara:"RARA",lendaria:"LENDÁRIA"};
+var album=document.getElementById("album"),recado=document.getElementById("recado");
+var colecao={};
+try{colecao=JSON.parse(localStorage.getItem("agx-cards")||"{}")}catch(e){colecao={}}
+var hoje=new Date();var semente=hoje.getFullYear()*10000+(hoje.getMonth()+1)*100+hoje.getDate();
+var cardDoDia=CARDS[semente%CARDS.length].id;
+var filtro="Todos";
+function salvar(){try{localStorage.setItem("agx-cards",JSON.stringify(colecao))}catch(e){}}
+function progresso(){
+ var tenho=CARDS.filter(function(c){return colecao[c.id]}).length;
+ document.getElementById("tenho").textContent=tenho;
+ document.getElementById("totalCards").textContent=CARDS.length;
+ document.getElementById("barraProgresso").style.width=(tenho/CARDS.length*100)+"%";
+ var btn=document.getElementById("abrirPacote");
+ if(colecao["pacote-"+semente]){btn.disabled=true;btn.textContent="Pacote de hoje já aberto — volte amanhã"}
+ else if(tenho===CARDS.length){btn.disabled=true;btn.textContent="Álbum completo. Você pegou todos."}
+}
+function montar(novos){
+ album.innerHTML="";
+ CARDS.filter(function(c){return filtro==="Todos"||c.cat===filtro}).forEach(function(c){
+  var tenho=!!colecao[c.id];
+  var el=document.createElement("div");
+  el.className="carta "+c.rar+(tenho?"":" trancada")+((novos||[]).indexOf(c.id)>=0?" nova":"");
+  el.tabIndex=0;el.setAttribute("role","button");
+  el.setAttribute("aria-label",(tenho?c.nome:"Card ainda não coletado")+" — toque pra virar");
+  el.innerHTML=
+   (c.id===cardDoDia&&tenho?'<span class="dodia">CARD DO DIA</span>':"")+
+   '<div class="face frente"><div class="arte" style="background:linear-gradient(150deg,'+c.cor[0]+','+c.cor[1]+')">'+
+   '<svg viewBox="0 0 100 100" aria-hidden="true">'+ICONES[c.icone]+'</svg>'+
+   '<span class="holo"></span><span class="brilho"></span></div>'+
+   '<div class="legenda"><div class="nome">'+(tenho?c.nome:"? ? ?")+'</div>'+
+   '<div class="meta"><span>'+c.cat.toUpperCase()+'</span><span class="raridade r-'+c.rar+'">'+RAR[c.rar]+'</span></div></div></div>'+
+   '<div class="face verso"><span class="selo '+(c.verificado?"verificado":"conceito")+'">'+(c.verificado?"✓ VERIFICADO":"CONCEITO")+'</span>'+
+   '<div class="vrot">'+c.cat.toUpperCase()+' · '+RAR[c.rar]+'</div><h3>'+(tenho?c.nome:"Ainda não é seu")+'</h3>'+
+   '<p>'+(tenho?c.fato:"Abra o pacote do dia e torça. Card trancado não mostra o fato — coleção é coleção.")+'</p>'+
+   '<div class="fonte"><b>Fonte:</b> '+(tenho?c.fonte:"—")+'</div></div>';
+  function virar(){el.classList.toggle("virada")}
+  el.addEventListener("click",virar);
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();virar()}});
+  el.addEventListener("pointermove",function(e){
+   if(el.classList.contains("virada"))return;
+   var r=el.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+   el.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*14)+"deg) scale(1.03)";
+   var holo=el.querySelector(".holo");
+   if(holo)holo.style.backgroundPosition=(50+x*90)+"% "+(50+y*90)+"%";
+  });
+  el.addEventListener("pointerleave",function(){el.style.transform=""});
+  album.appendChild(el);
+ });
+ progresso();
+}
+var cats=["Todos"].concat([...new Set(CARDS.map(function(c){return c.cat}))]);
+var caixaFiltros=document.getElementById("filtros");
+cats.forEach(function(cat){
+ var b=document.createElement("button");b.type="button";b.className="chip"+(cat===filtro?" ativo":"");b.textContent=cat;
+ b.addEventListener("click",function(){filtro=cat;[...caixaFiltros.children].forEach(function(x){x.classList.toggle("ativo",x===b)});montar()});
+ caixaFiltros.appendChild(b);
+});
+document.getElementById("abrirPacote").addEventListener("click",function(){
+ if(colecao["pacote-"+semente])return;
+ colecao["pacote-"+semente]=true;
+ var faltam=CARDS.filter(function(c){return !colecao[c.id]});
+ var sorteio=faltam.slice();
+ for(var i=sorteio.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=sorteio[i];sorteio[i]=sorteio[j];sorteio[j]=tmp}
+ var ganhos=sorteio.slice(0,3);
+ ganhos.forEach(function(c){colecao[c.id]=true});
+ salvar();filtro="Todos";
+ [...caixaFiltros.children].forEach(function(x,i){x.classList.toggle("ativo",i===0)});
+ montar(ganhos.map(function(c){return c.id}));
+ recado.textContent=ganhos.length?("Pacote aberto: "+ganhos.map(function(c){return c.nome}).join(" · ")):"Nada novo — álbum completo!";
+ if(navigator.vibrate)navigator.vibrate([60,40,120]);
+});
+document.getElementById("virarTodos").addEventListener("click",function(){
+ var cartas=[...album.children];
+ var algumaDesvirada=cartas.some(function(c){return !c.classList.contains("virada")});
+ cartas.forEach(function(c,i){setTimeout(function(){c.classList.toggle("virada",algumaDesvirada)},i*55)});
+});
+montar();
+var dia=CARDS.filter(function(c){return c.id===cardDoDia})[0];
+recado.textContent=colecao[cardDoDia]?("Card do dia: "+dia.nome+" — já é seu. Vire ele pra reler o fato."):"O card do dia está escondido no álbum. Abra o pacote e torça.";
+</script>
+</body>
+</html>
