@@ -94,6 +94,67 @@ footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px
 .footin a{display:inline-block;padding:9px 6px;min-height:38px}
 .empty{grid-column:1/-1;text-align:center;color:#6e6e73;padding:44px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Minha coleção (cartas próprias, só no aparelho) ===== */
+.hero .cta{display:inline-block;margin-top:22px;background:#e60012;color:#fff;font-weight:800;border:none;border-radius:999px;padding:14px 24px;font-size:16px;cursor:pointer}
+.hero .cta2{display:inline-block;margin:22px 0 0 10px;background:transparent;color:#fff;font-weight:700;border:1px solid #48484a;border-radius:999px;padding:13px 20px;font-size:15px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:16px}
+.stat small{display:block;color:#6e6e73;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.stat b{display:block;font-size:25px;letter-spacing:-.02em;margin-top:5px}
+.stat span{color:#6e6e73;font-size:12.5px}
+.stat.dark{background:#000;color:#fff;border-color:#000}.stat.dark small,.stat.dark span{color:#aeaeb2}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.toolbar .sp{flex:1}
+.abtn{border:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:800;cursor:pointer;background:#e60012;color:#fff}
+.abtn.ghost{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+.toolbar input[type=search]{border:1px solid #d2d2d7;border-radius:10px;padding:11px 14px;font-size:16px;flex:1 1 180px;background:#fff}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:560px){.mygrid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.mycard{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden;text-align:left;font:inherit;padding:0;width:100%}
+.mycard .ph{background:#f4f4f6;aspect-ratio:72/101;display:flex;align-items:center;justify-content:center}
+.mycard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mycard .bd{padding:13px 14px 15px}
+.mycard .acts{display:flex;gap:8px;margin-top:12px}
+.mycard .acts button{flex:1;border:1px solid #d2d2d7;background:#fff;border-radius:10px;padding:9px 4px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
+.mycard .acts button.del{color:#c81e1e}
+.emptybox{grid-column:1/-1;background:#fff;border:1.5px dashed #c7c7cc;border-radius:18px;padding:38px 24px;text-align:center;color:#424245;line-height:1.6}
+.emptybox b{color:#1d1d1f;font-size:18px}
+.emptybox .abtn{margin-top:16px}
+.priv{color:#6e6e73;font-size:13px;line-height:1.6;margin-top:14px}
+.priv b{color:#1d1d1f}
+/* editor */
+dialog{margin:auto}
+dialog#editor{max-width:980px}
+#editor .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5}
+.edgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+@media(max-width:760px){.edgrid{grid-template-columns:1fr}}
+.edleft{background:#111;padding:20px}
+.edleft h3{color:#fff;font-size:19px;margin-bottom:4px}
+.edleft p{color:#aeaeb2;font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.handle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(230,0,18,.92);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab;touch-action:none;padding:0;z-index:3}
+.handle:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.edbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.edbtns button{border:1px solid #48484a;background:#1c1c1e;color:#fff;border-radius:999px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
+.detectmsg{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#1c1c1e;color:#e5e5ea}
+.detectmsg.ok{border:1px solid #30d158}.detectmsg.warn{border:1px solid #ffd60a}
+.edright{padding:24px}
+.edright h3{font-size:20px;margin-bottom:4px}
+.edright .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:16px}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#424245;margin-bottom:6px;text-transform:uppercase}
+.fld input,.fld select{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px 13px;font-size:16px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prevwrap{display:flex;gap:14px;align-items:center;background:#f5f5f7;border-radius:14px;padding:12px;margin:16px 0}
+.prevwrap img{width:86px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);display:block}
+.prevwrap p{font-size:13px;color:#424245;line-height:1.55}
+.err{color:#c81e1e;font-size:13.5px;font-weight:700;min-height:20px;margin:6px 0}
+.drop{border:2px dashed #c7c7cc;border-radius:16px;padding:30px 20px;text-align:center;color:#424245;line-height:1.6;cursor:pointer;background:#fafafa}
+.drop b{color:#1d1d1f;font-size:17px}
+.drop.over{border-color:#e60012;background:#fff5f5}
 </style></head><body>
 <header class="top"><div class="topin">
 <a class="logo" href="../">AGAINDEX<b>.</b></a>
@@ -104,10 +165,71 @@ footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px
 <div class="kicker">COLLECT IT · MERCADO DE CARDS</div>
 <h1>Card de verdade.<br>Preço de verdade.</h1>
 <p>Catálogo de cards colecionáveis reais — Pokémon, One Piece, Yu-Gi-Oh!, esportes — com preço de mercado, condição, histórico e verificação. Cada preço carrega <b style="color:#fff">fonte e data</b>. Onde a fonte não diz, a página diz <b style="color:#fff">NÃO DIZ</b> — nunca inventa mercado.</p>
+<div><button class="cta" onclick="abrirEditor()">＋ Adicionar minha carta</button><button class="cta2" onclick="document.getElementById('minha').scrollIntoView({behavior:'smooth'})">Ver minha coleção</button></div>
 <div class="badges"><span class="badge">✓ <b>Verificação</b> antes do envio</span><span class="badge">Condição <b>A–D · PSA</b></span><span class="badge">Histórico <b>com fonte</b></span><span class="badge"><b>¥0</b> taxa de compra*</span></div>
 </div></section>
 
 <main class="wrap">
+
+<div class="sec" id="minha"><h2>Minha coleção</h2><span>suas cartas, com sua foto — guardadas só neste aparelho</span></div>
+<div class="stats" id="mystats"></div>
+<div class="toolbar">
+<button class="abtn" id="btnAdd">＋ Adicionar minha carta</button>
+<button class="abtn ghost" id="btnExemplo">Testar com carta de exemplo</button>
+<span class="sp"></span>
+<input type="search" id="myq" placeholder="Buscar na minha coleção…" aria-label="Buscar na minha coleção">
+<select id="mysort" aria-label="Ordenar minha coleção"><option value="novo">Mais recentes</option><option value="valor">Maior valor</option><option value="nome">Nome</option><option value="jogo">Jogo</option></select>
+</div>
+<div class="mygrid" id="mygrid"></div>
+<p class="priv"><b>Privacidade, sem letra miúda:</b> a foto é cortada aqui no seu aparelho e guardada só nele (IndexedDB do navegador). Nada sobe pra servidor, não precisa de conta. Se limpar os dados do navegador, a coleção some junto — baixe a foto limpa de cada carta se quiser cópia fora daqui.</p>
+<p class="priv" id="favline"></p>
+
+<dialog id="editor" aria-label="Adicionar carta à minha coleção">
+<button class="close" id="edClose" aria-label="Fechar">✕</button>
+<div class="edgrid">
+<div class="edleft">
+<h3>1 · Foto e corte</h3>
+<p>Suba a foto da carta. A página tenta achar os 4 cantos e planificar a carta sobre fundo limpo, estilo foto de produto. Se errar, arraste os pontos vermelhos até os cantos de verdade.</p>
+<div class="drop" id="drop" role="button" tabindex="0"><b>Toque pra escolher a foto</b><br>ou arraste a imagem pra cá<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="stage" id="stage" hidden>
+<img id="stageImg" alt="Foto da sua carta">
+<svg id="stageSvg" preserveAspectRatio="none"><polygon id="stagePoly" fill="rgba(230,0,18,.14)" stroke="#e60012" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<div class="edbtns" id="edBtns" hidden>
+<button id="btnDetect" type="button">◎ Detectar cantos de novo</button>
+<button id="btnTrocar" type="button">Trocar foto</button>
+<button id="btnInteira" type="button">Usar foto inteira</button>
+<button id="btnGirar" type="button">⟳ Girar 90°</button>
+</div>
+<div class="detectmsg" id="detectMsg" hidden></div>
+</div>
+<div class="edright">
+<h3>2 · Dados da carta</h3>
+<div class="sub">Preço pago e estimado são seus números — a página soma, não inventa mercado.</div>
+<div class="fld"><label for="fNome">Nome da carta *</label><input id="fNome" placeholder="Ex.: Charizard ex SAR" autocomplete="off"></div>
+<div class="frow">
+<div class="fld"><label for="fJogo">Jogo</label><select id="fJogo"><option>Pokémon</option><option>One Piece</option><option>Yu-Gi-Oh!</option><option>Magic</option><option>Esportes</option><option>Outro</option></select></div>
+<div class="fld"><label for="fRar">Raridade</label><input id="fRar" placeholder="Ex.: SAR, SEC-P, PSA 10" autocomplete="off"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fCond">Condição</label><select id="fCond"><option>A (美品)</option><option>B (dano leve)</option><option>C (dano visível)</option><option>D (dano pesado)</option><option>PSA 10</option><option>PSA 9</option><option>Graduada (outra)</option><option>Não sei</option></select></div>
+<div class="fld"><label for="fQtd">Quantidade</label><input id="fQtd" type="number" min="1" max="999" value="1" inputmode="numeric"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fPago">Preço pago (¥)</label><input id="fPago" type="number" min="0" placeholder="0" inputmode="numeric"></div>
+<div class="fld"><label for="fEst">Valor estimado (¥)</label><input id="fEst" type="number" min="0" placeholder="0" inputmode="numeric"></div>
+</div>
+<div class="fld"><label for="fFundo">Fundo da foto limpa</label><select id="fFundo"><option value="claro">Cinza claro (estilo marketplace)</option><option value="branco">Branco</option><option value="escuro">Preto</option></select></div>
+<div class="prevwrap"><img id="prevImg" alt="Prévia da carta cortada"><p><b>Prévia do corte.</b><br>É assim que a carta entra na coleção: centrada, planificada, fundo limpo e sombra contida.</p></div>
+<div class="err" id="edErr"></div>
+<button class="btn buy" id="btnSalvar">Salvar na minha coleção</button>
+<button class="btn favb" id="btnBaixar" type="button">Baixar a foto limpa (JPG)</button>
+<p class="sim">Limite honesto do corte: ele procura um retângulo que se destaca do fundo. Funciona melhor com a carta inteira na foto, fundo de outra cor e luz sem reflexo forte. Sleeve brilhando, carta da mesma cor da mesa ou canto cortado na foto podem enganar a detecção — aí os pontos vermelhos são o ajuste fino, e o resultado é o que você aprovar na prévia.</p>
+</div>
+</div>
+</dialog>
+
 <div class="search">
 <input type="search" id="q" placeholder="Buscar card, edição, código… (ex.: Charizard, OP01-120)" aria-label="Buscar">
 <select id="ord" aria-label="Ordenar"><option value="vendas">Mais negociados</option><option value="maior">Maior preço</option><option value="menor">Menor preço</option><option value="var">Maior variação</option></select>
@@ -122,8 +244,6 @@ footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px
 <div class="sec"><h2>Ranking — mais negociados</h2><span>por vendas registradas na fonte</span></div>
 <div class="rank" id="rank"></div>
 
-<div class="sec"><h2>Minha coleção</h2><span>guardada só neste aparelho</span></div>
-<div class="mine"><h2 id="mineT">Nenhum card ainda</h2><p>Toque no coração de um card pra acompanhar. O valor estimado usa o último preço com fonte de cada card — estimativa rotulada, não promessa de venda.</p><div class="total" id="mineTotal"></div><p id="mineList"></p></div>
 
 <div class="sec"><h2>Como funciona a verificação</h2><span>o modelo que o Japão já provou</span></div>
 <div class="how">
@@ -137,7 +257,7 @@ footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Fechar">✕</button><div class="det" id="det"></div></dialog>
 
 <footer><div class="footin">
-<b>COLLECT IT</b> · sala da casa AGAINDEX · Preços citados do SNKRDUNK (スニーカーダンク) com data de cada leitura; mercado muda todo dia — confira antes de decidir. Arte dos cards é placeholder próprio: foto real do card entra via quem foi viu / parceria, nunca arte oficial copiada. *Taxa de compra ¥0 é a prática citada nas listagens da fonte. Compra/venda aqui é simulação rotulada; nenhuma transação roda nesta página.<br>
+<b>COLLECT IT</b> · sala da casa AGAINDEX · Preços citados do SNKRDUNK (スニーカーダンク) com data de cada leitura; mercado muda todo dia — confira antes de decidir. Arte dos cards do catálogo é placeholder próprio, nunca arte oficial copiada. Na Minha coleção, a foto é sua: o corte roda no seu aparelho e a foto não sobe pra servidor. *Taxa de compra ¥0 é a prática citada nas listagens da fonte. Compra/venda aqui é simulação rotulada; nenhuma transação roda nesta página.<br>
 <a href="../">← Voltar pra casa</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
 </div></footer>
 
@@ -170,10 +290,7 @@ function render(){
  document.getElementById("conta").textContent=`${L.length} de ${DADOS.length} cards · ${DADOS.filter(c=>c.preco!=null).length} com preço e fonte`;
  const R=[...DADOS].filter(c=>c.vendas).sort((a,b)=>b.vendas-a.vendas).slice(0,6);
  document.getElementById("rank").innerHTML=R.map((c,i)=>`<div onclick="abrir('${c.id}')"><span class="n">${i+1}</span><div class="t"><b>${c.nome}</b><span>${c.cod} · ${c.cond} · ${c.vendas} vendas na fonte</span></div><b>${yen(c.preco)}</b></div>`).join("");
- const mine=DADOS.filter(c=>favs.has(c.id)),tot=mine.reduce((t,c)=>t+(c.preco||0),0);
- document.getElementById("mineT").textContent=mine.length?`${mine.length} card(s) acompanhado(s)`:"Nenhum card ainda";
- document.getElementById("mineTotal").textContent=mine.length?yen(tot):"";
- document.getElementById("mineList").textContent=mine.length?("Estimativa pelos últimos preços com fonte: "+mine.map(c=>c.nome.split("(")[0].trim()).join(" · ")):"";
+ if(window.__colecaoPronta)renderMinhas();
 }
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("collect-favs",JSON.stringify([...favs]));render();}
 function chart(c){
@@ -207,4 +324,291 @@ function abrir(id){const c=DADOS.find(x=>x.id===id),fav=favs.has(id);
 ["q","ord","preco"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
+
+/* ===== Minha coleção: foto própria, corte no aparelho, IndexedDB ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let minhas=[],myUrls=[];
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("collect-it",1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore("cartas",{keyPath:"id"})};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbAll(){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("cartas").objectStore("cartas").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+async function idbPut(rec){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function idbDel(id){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+const valorCarta=c=>(c.estimado||c.pago||0)*(c.qtd||1);
+function renderMinhas(){
+ myUrls.forEach(u=>URL.revokeObjectURL(u));myUrls=[];
+ const tot=minhas.reduce((t,c)=>t+valorCarta(c),0),pago=minhas.reduce((t,c)=>t+(c.pago||0)*(c.qtd||1),0);
+ const n=minhas.reduce((t,c)=>t+(c.qtd||1),0),jogos=new Set(minhas.map(c=>c.jogo)).size;
+ const dif=tot-pago;
+ $("mystats").innerHTML=`
+  <div class="stat dark"><small>Valor da coleção</small><b>${yen(tot)}</b><span>soma dos seus estimados</span></div>
+  <div class="stat"><small>Cartas</small><b>${n}</b><span>${jogos} jogo(s) · ${minhas.length} registro(s)</span></div>
+  <div class="stat"><small>Total pago</small><b>${yen(pago)}</b><span>pelos seus números</span></div>
+  <div class="stat"><small>Estimado − pago</small><b class="${dif>0?"down":dif<0?"up":""}">${dif>0?"+":""}${yen(dif)}</b><span>estimativa sua, não mercado</span></div>`;
+ const q=$("myq").value.toLowerCase(),ord=$("mysort").value;
+ let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+c.cond).toLowerCase().includes(q));
+ const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
+ L.sort(s[ord]);
+ $("mygrid").innerHTML=L.length?L.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
+  <article class="mycard"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
+  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
+  <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}</div>
+  <div class="preco">${yen(valorCarta(c))} <small>estimado</small></div>
+  <div class="fonte">${c.pago?`pago ${yen(c.pago*(c.qtd||1))} · `:""}foto sua, cortada no aparelho</div>
+  <div class="acts"><button onclick="editarMinha('${c.id}')">Editar</button>
+  <button onclick="baixarMinha('${c.id}')">Baixar foto</button>
+  <button class="del" onclick="apagarMinha('${c.id}')">Apagar</button></div>
+  </div></article>`}).join("")
+ :`<div class="emptybox"><b>${minhas.length?"Nada com essa busca.":"Sua coleção começa com uma foto."}</b><br>
+   Suba a foto de uma carta sua: a página acha os cantos, corta o fundo e deixa a carta limpa, estilo foto de produto — sem a foto sair do aparelho.<br>
+   <button class="abtn" onclick="abrirEditor()">＋ Adicionar minha carta</button>
+   <button class="abtn ghost" onclick="cartaExemplo()">Testar com carta de exemplo</button></div>`;
+ const favsList=DADOS.filter(c=>favs.has(c.id));
+ $("favline").innerHTML=favsList.length?`<b>Acompanhando do catálogo:</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — estimativa pelos últimos preços com fonte: <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
+}
+async function carregarMinhas(){try{minhas=await idbAll()}catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>Este navegador não liberou o cofre local (IndexedDB).</b><br>Sem ele a coleção não guarda. Tente fora do modo privado.</div>`;return}renderMinhas()}
+window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+window.apagarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c||!confirm(`Apagar "${c.nome}" da sua coleção neste aparelho?`))return;await idbDel(id);await carregarMinhas()};
+
+/* ----- detecção de cantos: bordas retas longas + proporção da carta ----- */
+function detectarCantos(srcCanvas){
+ const W=360,H=Math.max(80,Math.round(srcCanvas.height*W/srcCanvas.width));
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(srcCanvas,0,0,W,H);
+ const d=ctx.getImageData(0,0,W,H).data;
+ const gx=new Float32Array(W*H),gy=new Float32Array(W*H);
+ const px=(x,y,c)=>d[(y*W+x)*4+c];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let mx=0,my=0;
+  for(let c=0;c<3;c++){mx=Math.max(mx,Math.abs(px(x+1,y,c)-px(x-1,y,c)));my=Math.max(my,Math.abs(px(x,y+1,c)-px(x,y-1,c)))}
+  gx[y*W+x]=mx;gy[y*W+x]=my}
+ const col=new Float32Array(W),row=new Float32Array(H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){col[x]+=gx[y*W+x];row[y]+=gy[y*W+x]}
+ function peaks(v,n,sep){const idx=[...v.keys()].sort((a,b)=>v[b]-v[a]),out=[];
+  for(const i of idx){if(out.every(j=>Math.abs(i-j)>sep))out.push(i);if(out.length>=n)break}
+  return out.sort((a,b)=>a-b)}
+ const xs=peaks(col,26,6),ys=peaks(row,26,6);
+ const colP=new Float32Array((H+1)*W),rowP=new Float32Array(H*(W+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)colP[(y+1)*W+x]=colP[y*W+x]+gx[y*W+x];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)rowP[y*(W+1)+x+1]=rowP[y*(W+1)+x]+gy[y*W+x];
+ const vline=(x,y1,y2)=>(colP[y2*W+x]-colP[y1*W+x])/Math.max(1,y2-y1);
+ const hline=(y,x1,x2)=>(rowP[y*(W+1)+x2]-rowP[y*(W+1)+x1])/Math.max(1,x2-x1);
+ const all=[...gx,...gy].sort((a,b)=>a-b),scale=all[Math.floor(all.length*.99)]||1;
+ let best=null;
+ for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){
+  const x1=xs[i],x2=xs[j],w=x2-x1;if(w<W*.16)continue;
+  for(let k=0;k<ys.length;k++)for(let l=k+1;l<ys.length;l++){
+   const y1=ys[k],y2=ys[l],h=y2-y1,asp=w/h,area=w*h/(W*H);
+   if(!((asp>.52&&asp<.95)||(asp>1.05&&asp<1.9)))continue;
+   if(area<.05||area>.88)continue;
+   const edge=(vline(x1,y1,y2)+vline(x2,y1,y2)+hline(y1,x1,x2)+hline(y2,x1,x2))/4/scale;
+   const target=asp<1?.716:1.397;
+   const aspScore=Math.exp(-(Math.log(asp/target)**2)/(2*.16*.16));
+   const score=edge*(.35+.65*aspScore)*(.42+.58*Math.pow(Math.min(1,area/.32),.7))*(asp>1?.8:1);
+   if(!best||score>best.score)best={score,edge,asp,area,x1,y1,x2,y2};
+  }}
+ if(!best||best.edge<.18)return null;
+ /* margem mínima pra não comer a borda da carta */
+ const mx=W*.003,my=H*.002;
+ const X1=Math.max(0,best.x1-mx)/W,X2=Math.min(W,best.x2+mx)/W;
+ const Y1=Math.max(0,best.y1-my)/H,Y2=Math.min(H,best.y2+my)/H;
+ return {pontos:[{x:X1,y:Y1},{x:X2,y:Y1},{x:X2,y:Y2},{x:X1,y:Y2}],
+   confianca:best.edge,area:best.area,paisagem:best.asp>1};
+}
+/* ----- planificação em perspectiva ----- */
+function homografia(dst,src){ /* dst rect -> src quad */
+ const A=[],b=[];
+ for(let i=0;i<4;i++){const{x,y}=dst[i],{x:u,y:v}=src[i];
+  A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+  A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;
+  [A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+  const div=A[i][i]||1e-9;for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/div;
+   for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ return b.map((v,i)=>v/(A[i][i]||1e-9));
+}
+function planificar(srcCanvas,pontos,paisagem){
+ const CW=paisagem?880:630,CH=paisagem?630:880;
+ const card=document.createElement("canvas");card.width=CW;card.height=CH;
+ const cctx=card.getContext("2d");
+ const sctx=srcCanvas.getContext("2d",{willReadFrequently:true});
+ const sd=sctx.getImageData(0,0,srcCanvas.width,srcCanvas.height);
+ const out=cctx.createImageData(CW,CH);
+ const src=pontos.map(p=>({x:p.x*srcCanvas.width,y:p.y*srcCanvas.height}));
+ const dst=[{x:0,y:0},{x:CW-1,y:0},{x:CW-1,y:CH-1},{x:0,y:CH-1}];
+ const h=homografia(dst,src),SW=srcCanvas.width,SH=srcCanvas.height;
+ for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){
+  const den=h[6]*x+h[7]*y+1,sx=(h[0]*x+h[1]*y+h[2])/den,sy=(h[3]*x+h[4]*y+h[5])/den;
+  const o=(y*CW+x)*4;
+  if(sx<0||sy<0||sx>=SW-1||sy>=SH-1){out.data[o+3]=0;continue}
+  const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;
+  for(let c=0;c<3;c++){
+   const p00=sd.data[(y0*SW+x0)*4+c],p10=sd.data[(y0*SW+x0+1)*4+c];
+   const p01=sd.data[((y0+1)*SW+x0)*4+c],p11=sd.data[((y0+1)*SW+x0+1)*4+c];
+   out.data[o+c]=(p00*(1-fx)+p10*fx)*(1-fy)+(p01*(1-fx)+p11*fx)*fy}
+  out.data[o+3]=255}
+ cctx.putImageData(out,0,0);
+ /* cantos arredondados */
+ const r=26,mask=document.createElement("canvas");mask.width=CW;mask.height=CH;
+ const m=mask.getContext("2d");m.beginPath();m.roundRect(0,0,CW,CH,r);m.clip();m.drawImage(card,0,0);
+ return mask;
+}
+function compor(cardCanvas,fundo){
+ const pad=46,W=cardCanvas.width+pad*2,H=cardCanvas.height+pad*2;
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d");
+ const cores={claro:["#f7f7f9","#e9e9ee"],branco:["#ffffff","#f2f2f4"],escuro:["#2a2a2e","#111113"]}[fundo]||["#f7f7f9","#e9e9ee"];
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,cores[0]);g.addColorStop(1,cores[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.shadowColor="rgba(0,0,0,.28)";ctx.shadowBlur=34;ctx.shadowOffsetY=16;
+ ctx.drawImage(cardCanvas,pad,pad);ctx.restore();
+ ctx.drawImage(cardCanvas,pad,pad);
+ return cv;
+}
+/* ----- editor ----- */
+let ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
+function msgDetect(txt,cls){const m=$("detectMsg");m.hidden=false;m.className="detectmsg "+(cls||"");m.innerHTML=txt}
+function desenharStage(){
+ const st=$("stage");st.querySelectorAll(".handle").forEach(e=>e.remove());
+ if(!ed.pontos)return;
+ const nomes=["canto superior esquerdo","canto superior direito","canto inferior direito","canto inferior esquerdo"];
+ ed.pontos.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="handle";
+  b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";b.setAttribute("aria-label","Arrastar "+nomes[i]);
+  b.addEventListener("pointerdown",ev=>{ev.preventDefault();b.setPointerCapture(ev.pointerId);
+   const move=e=>{const r=st.getBoundingClientRect();
+    p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()};
+   const up=()=>{b.removeEventListener("pointermove",move);b.removeEventListener("pointerup",up)};
+   b.addEventListener("pointermove",move);b.addEventListener("pointerup",up)});
+  b.addEventListener("keydown",ev=>{const s=ev.shiftKey?.01:.003;let usado=true;
+   if(ev.key==="ArrowLeft")p.x-=s;else if(ev.key==="ArrowRight")p.x+=s;
+   else if(ev.key==="ArrowUp")p.y-=s;else if(ev.key==="ArrowDown")p.y+=s;else usado=false;
+   if(usado){ev.preventDefault();p.x=Math.min(1,Math.max(0,p.x));p.y=Math.min(1,Math.max(0,p.y));
+    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()}});
+  st.appendChild(b)});
+ desenharPoly();
+}
+function desenharPoly(){const svg=$("stageSvg"),img=$("stageImg");
+ svg.setAttribute("viewBox",`0 0 ${img.naturalWidth||100} ${img.naturalHeight||100}`);
+ $("stagePoly").setAttribute("points",ed.pontos.map(p=>`${p.x*(img.naturalWidth||100)},${p.y*(img.naturalHeight||100)}`).join(" "))}
+let previaTimer=null;
+function atualizarPrevia(){clearTimeout(previaTimer);previaTimer=setTimeout(()=>{
+ if(!ed.src||!ed.pontos)return;
+ const w=Math.abs(ed.pontos[1].x-ed.pontos[0].x),h=Math.abs(ed.pontos[3].y-ed.pontos[0].y);
+ ed.paisagem=(w*ed.src.width)>(h*ed.src.height)*1.05;
+ const final=compor(planificar(ed.src,ed.pontos,ed.paisagem),$("fFundo").value);
+ $("prevImg").src=final.toDataURL("image/jpeg",.85);
+ final.toBlob(b=>{ed.blobAtual=b},"image/jpeg",.92);
+},60)}
+function rodarDeteccao(){
+ const r=detectarCantos(ed.src);
+ if(r){ed.pontos=r.pontos;ed.paisagem=r.paisagem;
+  msgDetect(`<b>Cantos encontrados automaticamente.</b> Confira os pontos vermelhos: se algum estiver fora do canto da carta, arraste. A prévia ao lado é o resultado.`,"ok")}
+ else{ed.pontos=[{x:.14,y:.08},{x:.86,y:.08},{x:.86,y:.92},{x:.14,y:.92}];
+  msgDetect(`<b>Não achei os cantos sozinho nesta foto.</b> Arraste os 4 pontos vermelhos até os cantos da carta — a prévia atualiza na hora. Fundo de cor bem diferente da carta ajuda a detecção.`,"warn")}
+ desenharStage();atualizarPrevia();
+}
+async function carregarFoto(file){
+ let bmp;
+ try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+ catch(e){bmp=await createImageBitmap(file)}
+ const max=1600,esc2=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ ed.src=cv;ed.editandoSemFotoNova=false;
+ $("stageImg").src=cv.toDataURL("image/jpeg",.88);
+ $("drop").hidden=true;$("stage").hidden=false;$("edBtns").hidden=false;
+ $("stageImg").onload=()=>rodarDeteccao();
+ if($("stageImg").complete&&$("stageImg").naturalWidth)rodarDeteccao();
+}
+function limparEditor(){
+ ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
+ ["fNome","fRar","fPago","fEst"].forEach(i=>$(i).value="");
+ $("fJogo").value="Pokémon";$("fCond").value="A (美品)";$("fQtd").value=1;$("fFundo").value="claro";
+ $("edErr").textContent="";$("drop").hidden=false;$("stage").hidden=true;$("edBtns").hidden=true;
+ $("detectMsg").hidden=true;$("prevImg").removeAttribute("src");$("file").value="";
+}
+window.abrirEditor=()=>{limparEditor();$("editor").showModal()};
+window.editarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
+ limparEditor();ed.id=id;ed.editandoSemFotoNova=true;ed.blobAtual=c.img;
+ $("fNome").value=c.nome;$("fJogo").value=c.jogo;$("fRar").value=c.rar||"";
+ $("fCond").value=c.cond;$("fQtd").value=c.qtd||1;$("fPago").value=c.pago||"";$("fEst").value=c.estimado||"";
+ const url=URL.createObjectURL(c.img);
+ const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");
+  cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext("2d").drawImage(img,0,0);
+  ed.src=cv;ed.pontos=[{x:.064,y:.047},{x:.936,y:.047},{x:.936,y:.953},{x:.064,y:.953}];
+  $("stageImg").src=url;$("drop").hidden=true;$("stage").hidden=false;$("edBtns").hidden=false;
+  msgDetect(`Editando a foto já cortada. Pra recortar da foto original de novo, use <b>Trocar foto</b> e suba a original.`,"");
+  desenharStage();atualizarPrevia()};
+ img.src=url;$("editor").showModal()};
+$("btnAdd").onclick=abrirEditor;
+$("edClose").onclick=()=>$("editor").close();
+$("editor").addEventListener("click",e=>{if(e.target===$("editor"))$("editor").close()});
+$("drop").onclick=()=>$("file").click();
+$("drop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
+$("btnTrocar").onclick=()=>$("file").click();
+$("file").onchange=()=>{if($("file").files[0])carregarFoto($("file").files[0])};
+["dragover","dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();
+ $("drop").classList.toggle("over",ev==="dragover");
+ if(ev==="drop"&&e.dataTransfer.files[0])carregarFoto(e.dataTransfer.files[0])}));
+$("btnDetect").onclick=()=>{if(ed.src)rodarDeteccao()};
+$("btnInteira").onclick=()=>{ed.pontos=[{x:.01,y:.01},{x:.99,y:.01},{x:.99,y:.99},{x:.01,y:.99}];desenharStage();atualizarPrevia()};
+$("btnGirar").onclick=()=>{if(!ed.src)return;const cv=document.createElement("canvas");
+ cv.width=ed.src.height;cv.height=ed.src.width;const x=cv.getContext("2d");
+ x.translate(cv.width/2,cv.height/2);x.rotate(Math.PI/2);x.drawImage(ed.src,-ed.src.width/2,-ed.src.height/2);
+ ed.src=cv;$("stageImg").src=cv.toDataURL("image/jpeg",.88);$("stageImg").onload=()=>rodarDeteccao()};
+$("fFundo").onchange=atualizarPrevia;
+$("btnBaixar").onclick=()=>{if(!ed.blobAtual){$("edErr").textContent="Suba uma foto primeiro — aí a foto limpa fica pronta pra baixar.";return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(ed.blobAtual);
+ a.download=($("fNome").value.trim()||"minha-carta").replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-")+".jpg";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$("btnSalvar").onclick=async()=>{
+ const nome=$("fNome").value.trim();
+ if(!nome){$("edErr").textContent="Dê um nome à carta pra salvar.";$("fNome").focus();return}
+ if(!ed.blobAtual){$("edErr").textContent="Suba a foto da carta primeiro — o corte é a alma da coleção.";return}
+ const antiga=ed.id?minhas.find(c=>c.id===ed.id):null;
+ const rec={id:ed.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+  nome,jogo:$("fJogo").value,rar:$("fRar").value.trim(),cond:$("fCond").value,
+  qtd:Math.max(1,Math.min(999,+$("fQtd").value||1)),
+  pago:Math.max(0,+$("fPago").value||0),estimado:Math.max(0,+$("fEst").value||0),
+  img:ed.blobAtual,criado:antiga?antiga.criado:Date.now(),atualizado:Date.now()};
+ try{await idbPut(rec)}catch(e){$("edErr").textContent="Não consegui guardar neste aparelho (cofre local indisponível ou cheio). Baixe a foto limpa pra não perder o corte.";return}
+ $("editor").close();await carregarMinhas();
+ document.getElementById("minha").scrollIntoView({behavior:"smooth"})};
+["myq","mysort"].forEach(i=>$(i).addEventListener("input",renderMinhas));
+/* carta de exemplo: arte própria gerada no aparelho, pra testar o corte */
+window.cartaExemplo=()=>{
+ limparEditor();$("editor").showModal();
+ const cv=document.createElement("canvas");cv.width=1000;cv.height=760;
+ const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,1000,760);g.addColorStop(0,"#8a6b4a");g.addColorStop(1,"#6e543a");
+ x.fillStyle=g;x.fillRect(0,0,1000,760);
+ x.strokeStyle="rgba(0,0,0,.18)";x.lineWidth=3;
+ for(let i=0;i<9;i++){x.beginPath();x.moveTo(0,90*i+30);x.lineTo(1000,90*i+10);x.stroke()}
+ x.save();x.translate(500,385);x.rotate(-.045);
+ x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=26;x.shadowOffsetY=14;
+ const cg=x.createLinearGradient(-190,-265,190,265);cg.addColorStop(0,"#1d4ed8");cg.addColorStop(.55,"#0ea5e9");cg.addColorStop(1,"#f59e0b");
+ x.fillStyle=cg;x.beginPath();x.roundRect(-190,-265,380,530,22);x.fill();
+ x.shadowColor="transparent";
+ x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=5;x.beginPath();x.roundRect(-172,-247,344,494,16);x.stroke();
+ x.fillStyle="#fff";x.font="800 34px sans-serif";x.fillText("CARTA EXEMPLO",-150,-195);
+ x.font="700 22px sans-serif";x.fillText("AGAINDEX · teste de corte",-150,-162);
+ x.beginPath();x.arc(0,-10,105,0,7);x.fillStyle="rgba(255,255,255,.92)";x.fill();
+ x.fillStyle="#111";x.beginPath();x.ellipse(-38,-35,17,42,-.15,0,7);x.fill();
+ x.beginPath();x.ellipse(42,-28,9,20,.1,0,7);x.fill();
+ x.strokeStyle="#111";x.lineWidth=6;x.beginPath();x.moveTo(-72,38);x.quadraticCurveTo(0,78,78,28);x.stroke();
+ x.fillStyle="#fff";x.beginPath();x.moveTo(38,52);x.lineTo(58,50);x.lineTo(48,76);x.closePath();x.fill();
+ x.font="700 24px sans-serif";x.fillText("HP 100 · EX 001/001",-150,205);
+ x.font="400 19px sans-serif";x.fillText("Arte da casa — nenhuma carta oficial.",-150,238);
+ x.restore();
+ cv.toBlob(b=>{carregarFoto(new File([b],"carta-exemplo.jpg",{type:"image/jpeg"}));
+  $("fNome").value="Carta exemplo AGAINDEX";$("fRar").value="EX";$("fEst").value=1000},"image/jpeg",.92)};
+$("btnExemplo").onclick=cartaExemplo;
+window.__colecaoPronta=true;
+carregarMinhas();
+
 </script></body></html>
