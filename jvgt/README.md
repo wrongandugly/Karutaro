@@ -14,7 +14,7 @@ rules and never guesses a grade; doubt is escalated to a human.
 
 Current state, checkable in this folder (2026-12-11):
 [`inventario.json`](inventario.json) records batch 01
-(`leva-01-mercado`) at 9 photos and 23 active questions;
+(`leva-01-mercado`) at 9 photos and 23 questions, **burned/retired on 2026-12-11** after the public scoreboard leaked per-question type/answers (cleaned; detail only in the private vault); batch 02 is in design ([`leva-02-desenho.md`](leva-02-desenho.md));
 [`resultados/`](resultados/) holds the public scoreboard — scores
 only, no answers. The students in the latest recorded run include
 Gemini, Groq (Qwen), OpenRouter and Cloudflare models; several were
@@ -61,8 +61,10 @@ cena registrada por quem estava lá, gabarito trancado. A assinatura é
 
 ## Estado atual (conferível nesta pasta, 2026-12-11)
 
-- Leva 01 (`leva-01-mercado`): 9 fotos, 23 perguntas ativas —
-  contagens em `inventario.json`.
+- Leva 01 (`leva-01-mercado`): 9 fotos, 23 perguntas **queimadas
+  em 2026-12-11** (placar público vazou tipo/resposta por pergunta;
+  limpo, detalhe só no cofre) — contagens em `inventario.json`.
+  Leva 02 em desenho: [`leva-02-desenho.md`](leva-02-desenho.md).
 - Alunos da corrida registrada mais recente
   (`resultados/leva-01-mercado-2026-12-11.md`): modelos Gemini,
   Groq (Qwen), OpenRouter e Cloudflare. Vários faltaram por cota
