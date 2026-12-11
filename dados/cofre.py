@@ -35,6 +35,7 @@ SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
 # Arquivos que NUNCA vão pro repo público (também no .gitignore).
 SENSIVEIS = [
     "dados/benchmark-v1.jsonl",
+    "dados/benchmark-v2.jsonl",
     "dados/dataset-v1.jsonl",
     "dados/genealogia.json",
     "dados/grafo.json",
