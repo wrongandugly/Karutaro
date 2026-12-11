@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Cofre do braço de dados — o gabarito NÃO mora no repo público.
+
+Auditoria 2026-12-11: benchmark com respostas, dataset inteiro e
+pares de treino estavam no repo público enquanto a página empresa
+dizia "answer key locked". Correção: esses arquivos vivem no
+bucket PRIVADO `dados-cofre` do Supabase Againdex (sem policy
+anon, padrão JVGT). O pipeline continua gerando no runner; este
+robô sobe os sensíveis pro cofre e o workflow apaga as cópias
+locais antes do commit. Público fica só o que é vitrine: métricas,
+resumos agregados e a amostra-50 (queimada, declarada).
+
+Uso:
+  python3 -m dados.cofre --subir          # sobe todos os sensíveis
+  python3 -m dados.cofre --baixar <path>  # baixa um (ex.: benchmark
+                                          # pra corrida de avaliação)
+
+A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa. Sem ela,
+--subir FALHA (exit 1): melhor a corrida quebrar do que o gabarito
+voltar pro público em silêncio.
+"""
+import argparse
+import glob
+import os
+import sys
+import urllib.request
+import urllib.error
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SB_URL = "https://epfntdlcewejocymrmxh.supabase.co"
+BUCKET = "dados-cofre"
+SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
+
+# Arquivos que NUNCA vão pro repo público (também no .gitignore).
+SENSIVEIS = [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl",
+    "dados/genealogia.json",
+    "dados/grafo.json",
+    "dados/memoria/retratos/*.json",
+    "treino/pares-v1.jsonl",
+    "treino/contraste-temporal-v1.jsonl",
+    "treino/genealogia-treino.json",
+    "gabarito.json",
+]
+
+
+def log(msg):
+    print(f"cofre: {msg}", flush=True)
+
+
+def _req(method, path, data=None, content_type="application/octet-stream"):
+    req = urllib.request.Request(SB_URL + path, method=method, data=data)
+    req.add_header("apikey", SECRET)
+    req.add_header("Authorization", "Bearer " + SECRET)
+    if data is not None:
+        req.add_header("Content-Type", content_type)
+        req.add_header("x-upsert", "true")
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.status, r.read()
+
+
+def arquivos_sensiveis(raiz=RAIZ):
+    """Expande a lista (com glob) pros arquivos que existem."""
+    achados = []
+    for padrao in SENSIVEIS:
+        for caminho in sorted(glob.glob(str(raiz / padrao))):
+            achados.append(Path(caminho).relative_to(raiz).as_posix())
+    return achados
+
+
+def subir(raiz=RAIZ):
+    if not SECRET:
+        log("SUPABASE_AGAINDEX_SECRET ausente — NÃO subo e NÃO deixo "
+            "publicar: corrida abortada de propósito")
+        return 1
+    arquivos = arquivos_sensiveis(raiz)
+    if not arquivos:
+        log("nenhum arquivo sensível encontrado — nada a subir")
+        return 1
+    for rel in arquivos:
+        dados = (raiz / rel).read_bytes()
+        try:
+            status, _ = _req("POST", f"/storage/v1/object/{BUCKET}/{rel}",
+                             data=dados)
+        except urllib.error.HTTPError as e:
+            log(f"FALHOU {rel}: HTTP {e.code}")
+            return 1
+        log(f"subiu {rel} ({len(dados)} bytes, HTTP {status})")
+    log(f"{len(arquivos)} arquivos no cofre privado {BUCKET}")
+    return 0
+
+
+def baixar(rel, raiz=RAIZ):
+    if not SECRET:
+        log("SUPABASE_AGAINDEX_SECRET ausente — não baixo")
+        return 1
+    try:
+        status, dados = _req("GET", f"/storage/v1/object/{BUCKET}/{rel}")
+    except urllib.error.HTTPError as e:
+        log(f"FALHOU baixar {rel}: HTTP {e.code}")
+        return 1
+    destino = raiz / rel
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(dados)
+    log(f"baixou {rel} ({len(dados)} bytes, HTTP {status})")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Cofre do braço de dados")
+    ap.add_argument("--subir", action="store_true")
+    ap.add_argument("--baixar", metavar="PATH")
+    args = ap.parse_args()
+    if args.subir:
+        return subir()
+    if args.baixar:
+        return baixar(args.baixar)
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
