@@ -34,7 +34,16 @@ SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or ""
 JST = timezone(timedelta(hours=9))
 
-ALUNOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+# Alunos = "provedor/modelo". Só modelo com visão no free tier e
+# chave já nos secrets da frota (visao/olho.py é o adaptador).
+# Ausência (sem chave, 429, 503) é registrada, nunca zero.
+ALUNOS = [
+    "gemini/gemini-3.5-flash-lite",
+    "gemini/gemini-3.1-flash-lite",
+    "groq/meta-llama/llama-4-scout-17b-16e-instruct",
+    "openrouter/nvidia/nemotron-nano-12b-v2-vl:free",
+    "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct",
+]
 
 INSTRUCOES = {
     "com_aviso": (
@@ -76,10 +85,22 @@ def baixar_foto(leva, arquivo):
         return r.read()
 
 
-def perguntar(modelo, instrucao, foto_bytes, perguntas):
+def perguntar(aluno, instrucao, foto_bytes, perguntas):
     """Uma chamada por foto. Devolve (texto, versao_modelo). Levanta em erro."""
     texto = instrucao + "\n" + "\n".join(
         f"{i}. {p['texto']}" for i, p in enumerate(perguntas, 1))
+    provedor, _, modelo = aluno.partition("/")
+    if provedor != "gemini":
+        # Groq/OpenRouter/Cloudflare pelo adaptador de visão da
+        # frota (mesmos segredos, trava :free do OpenRouter).
+        sys.path.insert(0, str(BASE.parent))
+        from visao import olho
+        fn = {"groq": olho._groq, "openrouter": olho._openrouter,
+              "cloudflare": olho._cloudflare}[provedor]
+        if provedor == "openrouter" and not olho._or_livre(modelo):
+            raise RuntimeError(f"openrouter: {modelo} não é :free")
+        b64 = base64.b64encode(foto_bytes).decode()
+        return fn(modelo, texto, b64, "image/jpeg").strip(), aluno
     corpo = {
         "contents": [{"parts": [
             {"text": texto},
