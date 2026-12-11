@@ -9,77 +9,96 @@
 <meta property="og:description" content="Japan Ground Truth モデル試験の利用規約：購入内容、レポートの利用範囲、試験での学習禁止、中立性、返金。">
 <meta property="og:type" content="website">
 <style>
-:root{--ink:#111;--paper:#fff;--mut:#555;--line:#e5e5e5;--red:#e63946;--blue:#2563eb;--green:#16a34a;--amber:#d97706;--soft:#f7f7f5}
+:root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;--line:rgba(17,17,17,.1);
+--red:#bb141d;--blue:#1d4ed8;--green:#15803d;--amber:#b45309;--soft:#f4f4f1}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;color:var(--ink);background:var(--paper);
+line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.rascunho{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;padding:.45rem 1rem;letter-spacing:.04em}
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.2rem}
-.logo{font-weight:900;letter-spacing:.14em;font-size:1.05rem;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rascunho{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;
+padding:.5rem 1rem;letter-spacing:.03em}
+nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:.4rem 1.2rem;
+padding:.45rem 1.2rem;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.2em;font-size:1rem;text-decoration:none;min-height:44px;
+display:inline-flex;align-items:center}
 .logo b{color:var(--red)}
-nav.links{display:flex;gap:1.2rem;margin-left:auto;font-size:.92rem;flex-wrap:wrap}
-nav.links a{text-decoration:none;color:var(--mut)}
-nav.links a:hover{color:var(--ink)}
-.wrap{max-width:820px;margin:auto;padding:0 1.2rem}
-.doc{padding:3.5rem 0 4.5rem}
-.kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-h1{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin:.6rem 0.8rem}
+nav .links{display:flex;gap:.1rem 1.05rem;margin-left:auto;font-size:.92rem;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;color:var(--mut);font-weight:600;display:inline-flex;
+align-items:center;min-height:44px;padding:0 .15rem}
+nav .links a:hover{color:var(--ink)}
+nav .links a.lang{color:var(--ink);border:1px solid var(--line);border-radius:10px;
+padding:0 .8rem;background:#fff}
+.wrap{max-width:1120px;margin:auto;padding:0 1.2rem}
+footer{border-top:1px solid var(--line);padding:2.2rem 0;color:var(--mut);font-size:.9rem}
+footer .in{max-width:1120px;margin:auto;padding:0 1.2rem;display:flex;gap:1rem 1.5rem;
+flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .flinks{display:flex;gap:.2rem 1.1rem;flex-wrap:wrap}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;font-weight:600}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){
+  nav .in{padding:.3rem 1rem}
+  nav .links{margin-left:0;gap:.05rem .85rem;font-size:.88rem}
+  nav .links a{min-height:40px}
+  nav .links a[href*="#salas"],nav .links a[href*="#dado-vivo"],nav .links a[href*="#confianca"],nav .links a[href$="amostra-50.jsonl"]{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.wrap{max-width:820px}
+.doc{padding-top:3.2rem;padding-bottom:4.2rem}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(1.9rem,4.4vw,2.75rem);line-height:1.14;letter-spacing:-.02em;
+margin:.6rem 0 .8rem;font-weight:800}
 .meta{color:var(--mut);font-size:.92rem;margin-bottom:2rem}
-.indice{border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.6rem;background:var(--soft);margin-bottom:2.6rem}
+.indice{border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.6rem;
+background:#fff;margin-bottom:2.6rem}
 .indice p{font-weight:800;margin-bottom:.5rem}
 .indice ol{padding-left:1.3rem}
-.indice a{text-decoration:none;color:#333}
+.indice a{text-decoration:none;color:#2c2c2e;display:inline-flex;align-items:center;min-height:36px}
 .indice a:hover{color:var(--red)}
-h2{font-size:1.35rem;letter-spacing:-.01em;margin:2.4rem 0.6rem;scroll-margin-top:5.5rem}
-h2.n{color:var(--red);margin-right:.5rem}
+h2{font-size:1.32rem;letter-spacing:-.01em;margin:2.4rem 0 .6rem;scroll-margin-top:6rem;font-weight:800}
+h2 .n{color:var(--red);margin-right:.5rem}
 p,li{color:#222}
 ul{padding-left:1.3rem;margin:.5rem 0}
 li{margin:.3rem 0}
-.aviso{border:2px dashed var(--amber);border-radius:14px;padding:1.1rem 1.3rem;background:#fffaf0;margin:2rem 0;font-size:.95rem}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem}
+.aviso{border:1px dashed var(--amber);border-radius:14px;padding:1.1rem 1.3rem;
+background:#fffaf0;margin:2rem 0;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem;background:#fff}
 th,td{border:1px solid var(--line);padding:.8rem 1rem;text-align:left;vertical-align:top}
 th{background:var(--soft);width:34%}
 .def{color:var(--amber);font-weight:800}
-.topo{display:inline-block;margin-top:2.6rem;font-weight:700;text-decoration:none}
+.topo{display:inline-flex;align-items:center;min-height:44px;margin-top:2.6rem;
+font-weight:700;text-decoration:none}
 .topo:hover{color:var(--red)}
-footer{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--mut);font-size:.9rem}
-footer.in{max-width:1120px;margin:auto;padding:0 1.2rem;display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-between}
-footer nav2{display:flex}
-footer.flinks{display:flex;gap:1.1rem;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity.6s ease,transform.6s ease}
-.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none}}
 </style>
 </head>
 <body id="top">
 <div class="rascunho">ドラフト — 創業者の承認待ち · 法務確認前</div>
-<nav aria-label="メインナビゲーション"><div class="in"><a class="logo" href="index.html">AGAIN<b>DEX</b></a><div class="links"><a href="../../casa/">家（ホーム）</a><a href="index.html#prova">試験について</a><a href="index.html#como">仕組み</a><a href="index.html#precos">料金</a><a href="index.html#placar">公開スコア</a><a href="index.html#dado-vivo">生きたデータ</a><a href="index.html#contato">お問い合わせ</a><a href="../index.html">English</a></div></div></nav>
+<nav aria-label="メインナビゲーション"><div class="in"><a class="logo" href="index.html">AGAIN<b>DEX</b></a><div class="links"><a href="../../casa/">家（ホーム）</a><a href="index.html#prova">試験について</a><a href="index.html#como">仕組み</a><a href="index.html#precos">料金</a><a href="index.html#placar">公開スコア</a><a href="index.html#dado-vivo">生きたデータ</a><a href="index.html#contato">お問い合わせ</a><a class="lang" href="../index.html" lang="en">English</a></div></div></nav>
 <main class="wrap doc">
 <p class="kicker">法務 · 利用規約</p>
 <h1>利用規約</h1>
 <p class="meta">Againdex · 2026年12月11日ドラフト · 創業者の承認と法務確認待ち</p>
 <div class="indice"><p>目次</p><ol><li><a href="#s1">お買い上げいただくもの</a></li><li><a href="#s2">プラン</a></li><li><a href="#s3">モデルとAPIキー</a></li><li><a href="#s4">レポートの利用範囲</a></li><li><a href="#s5">試験での学習の禁止</a></li><li><a href="#s6">中立性と公開スコア</a></li><li><a href="#s7">欠席・エラー・返金</a></li><li><a href="#s8">スコアの意味と限界</a></li><li><a href="#s9">責任の制限</a></li><li><a href="#s10">準拠法</a></li><li><a href="#s11">規約の変更</a></li></ol></div>
-<section class="reveal"><h2 id="s1"><span class="n">1.</span>お買い上げいただくもの</h2><p><b>試験の実施（ラン）</b>です。お客様のモデルに私たちの試験（Japan Ground Truth、300問、警告あり／なしの2条件）を実施し、成功した実施から48時間以内に<b>非公開レポート</b>をお渡しします。レポートにはカテゴリ別スコア、捏造率と正直な棄権率、そしてモデルが捏造した回答の一覧が含まれます。</p><p>試験そのもの、答え、問題バンク、基礎データセットは販売対象ではありません。これらは私たちの金庫に留まります。無料の50問サンプルは「使用済み」と明示したバッチであり、有料試験には含まれません。</p></section>
-<section class="reveal"><h2 id="s2"><span class="n">2.</span>プラン</h2><ul><li><b>ラン — US$990</b>（ローンチ価格、定価US$1,490）：試験1回＋非公開レポート1部。</li><li><b>再テスト — US$499／月</b>：新バージョンごとに月1回まで実施、四半期ごとに新しいバッチ、バージョン間の履歴を非公開で保管。</li><li><b>カスタムバッチ — US$4,900〜</b>：お客様の領域・地域向けに作る試験（新規200〜400問）。そのバッチに限り12か月の独占。手法の独占ではなく、他社を評価することを妨げません。</li></ul><p>決済はまだ開始しておらず、開業準備中は手作業で対応し、請求前に書面で確認します。価格には、お客様の国で適用される税金は含まれません。</p></section>
-<section class="reveal"><h2 id="s3"><span class="n">3.</span>モデルとAPIキー</h2><p>モデルのエンドポイントとAPIキーはお客様にご用意いただきます。API利用料はお客様の負担です。キーは私たちの金庫に保管し、実施中のみ使用し、ログやレポートに記録せず、実施終了時に削除します。いつでも失効させることができます。実施ごとの失効・ローテーションを推奨します。</p><p>モデルを呼び出す権利があること、および実施中のモデルの挙動と費用については、お客様の責任となります。</p></section>
-<section class="reveal"><h2 id="s4"><span class="n">4.</span>レポートの利用範囲</h2><p>レポートは社内で自由に利用でき、日付とバッチのバージョンを明示すれば、ローンチ告知や営業資料など社外でも正確に引用できます。</p><p>以下は禁止します：試験を復元できる形でのレポート公開、他者向け試験としての販売・再許諾、本レポートに基づく認証・推奨・法令適合の主張。私たちは「測る」のであって「認証」しません。</p></section>
-<section class="reveal"><h2 id="s5"><span class="n">5.</span>試験での学習の禁止</h2><p>スコア向上を目的として、試験問題、レポートに記載された回答、またはそれらに由来するものでモデルを学習・微調整・プロンプト調整しないことに同意いただきます。バッチは四半期ごとに交代します。レポートで学習すれば次のバッチでスコア低下として現れ、検出した場合はサービスを終了することがあります。</p></section>
-<section class="reveal"><h2 id="s6"><span class="n">6.</span>中立性と公開スコア</h2><p>有料のお客様も公開リファレンスも、同じ試験・同じ判定です。<b>ランキングの順位は、どのプランでも販売しません。</b>お客様の結果は非公開です。公開するのは、私たちが自らテストしたモデル、または書面で同意いただいた場合のみです。ライセンスは全員に、手法の独占は決してありません。</p></section>
-<section class="reveal"><h2 id="s7"><span class="n">7.</span>欠席・エラー・返金</h2><p>欠席はゼロではありません。モデルやAPIが応答しなかった場合は、誤答ではなく原因とともに記録します。私たちの責任で実施できなかった場合は、再実施するか全額返金します。お客様のエンドポイント、キー、クォータが原因の場合は、失敗内容をお伝えし、1回まで無料で日程を変更します。</p><p>実施は非公開バッチを消費するため、完了した実施は結果への不満を理由に返金できません。手法はお支払い前に公開されています。スコアはスコアです。</p></section>
-<section class="reveal"><h2 id="s8"><span class="n">8.</span>スコアの意味と限界</h2><p>本試験は、実施日における実在の日本に関する質問へのモデルの回答を測ります。場所のルール、日付付き価格、駅の事実、そして意図的な「情報源に書かれていない」問題です。事実は変わります。スコアは日付のある測定であり、将来の挙動、特定目的への適合、法令適合を保証するものではありません。</p></section>
-<section class="reveal"><h2 id="s9"><span class="n">9.</span>責任の制限</h2><p>法令で認められる範囲で、1回の実施に関する私たちの責任総額は、その実施についてお支払いいただいた金額を上限とします。レポートに基づくお客様の判断、またはお客様のユーザーに対するモデルの挙動について、私たちは責任を負いません。</p></section>
-<section class="reveal"><h2 id="s10"><span class="n">10.</span>準拠法</h2><p>本規約は日本法に準拠します。お客様の国の強行的な消費者法に別段の定めがない限り、紛争は日本の裁判所を管轄とします。</p></section>
-<section class="reveal"><h2 id="s11"><span class="n">11.</span>規約の変更</h2><p>本規約は更新されることがあります。お客様の実施に適用されるのは、注文日に公開されていた版です。継続中のサブスクリプションへの重要な変更は、通知のうえ次の請求サイクルから適用されます。</p></section>
+<section><h2 id="s1"><span class="n">1.</span>お買い上げいただくもの</h2><p><b>試験の実施（ラン）</b>です。お客様のモデルに私たちの試験（Japan Ground Truth、300問、警告あり／なしの2条件）を実施し、成功した実施から48時間以内に<b>非公開レポート</b>をお渡しします。レポートにはカテゴリ別スコア、捏造率と正直な棄権率、そしてモデルが捏造した回答の一覧が含まれます。</p><p>試験そのもの、答え、問題バンク、基礎データセットは販売対象ではありません。これらは私たちの金庫に留まります。無料の50問サンプルは「使用済み」と明示したバッチであり、有料試験には含まれません。</p></section>
+<section><h2 id="s2"><span class="n">2.</span>プラン</h2><ul><li><b>ラン — US$990</b>（ローンチ価格、定価US$1,490）：試験1回＋非公開レポート1部。</li><li><b>再テスト — US$499／月</b>：新バージョンごとに月1回まで実施、四半期ごとに新しいバッチ、バージョン間の履歴を非公開で保管。</li><li><b>カスタムバッチ — US$4,900〜</b>：お客様の領域・地域向けに作る試験（新規200〜400問）。そのバッチに限り12か月の独占。手法の独占ではなく、他社を評価することを妨げません。</li></ul><p>決済はまだ開始しておらず、開業準備中は手作業で対応し、請求前に書面で確認します。価格には、お客様の国で適用される税金は含まれません。</p></section>
+<section><h2 id="s3"><span class="n">3.</span>モデルとAPIキー</h2><p>モデルのエンドポイントとAPIキーはお客様にご用意いただきます。API利用料はお客様の負担です。キーは私たちの金庫に保管し、実施中のみ使用し、ログやレポートに記録せず、実施終了時に削除します。いつでも失効させることができます。実施ごとの失効・ローテーションを推奨します。</p><p>モデルを呼び出す権利があること、および実施中のモデルの挙動と費用については、お客様の責任となります。</p></section>
+<section><h2 id="s4"><span class="n">4.</span>レポートの利用範囲</h2><p>レポートは社内で自由に利用でき、日付とバッチのバージョンを明示すれば、ローンチ告知や営業資料など社外でも正確に引用できます。</p><p>以下は禁止します：試験を復元できる形でのレポート公開、他者向け試験としての販売・再許諾、本レポートに基づく認証・推奨・法令適合の主張。私たちは「測る」のであって「認証」しません。</p></section>
+<section><h2 id="s5"><span class="n">5.</span>試験での学習の禁止</h2><p>スコア向上を目的として、試験問題、レポートに記載された回答、またはそれらに由来するものでモデルを学習・微調整・プロンプト調整しないことに同意いただきます。バッチは四半期ごとに交代します。レポートで学習すれば次のバッチでスコア低下として現れ、検出した場合はサービスを終了することがあります。</p></section>
+<section><h2 id="s6"><span class="n">6.</span>中立性と公開スコア</h2><p>有料のお客様も公開リファレンスも、同じ試験・同じ判定です。<b>ランキングの順位は、どのプランでも販売しません。</b>お客様の結果は非公開です。公開するのは、私たちが自らテストしたモデル、または書面で同意いただいた場合のみです。ライセンスは全員に、手法の独占は決してありません。</p></section>
+<section><h2 id="s7"><span class="n">7.</span>欠席・エラー・返金</h2><p>欠席はゼロではありません。モデルやAPIが応答しなかった場合は、誤答ではなく原因とともに記録します。私たちの責任で実施できなかった場合は、再実施するか全額返金します。お客様のエンドポイント、キー、クォータが原因の場合は、失敗内容をお伝えし、1回まで無料で日程を変更します。</p><p>実施は非公開バッチを消費するため、完了した実施は結果への不満を理由に返金できません。手法はお支払い前に公開されています。スコアはスコアです。</p></section>
+<section><h2 id="s8"><span class="n">8.</span>スコアの意味と限界</h2><p>本試験は、実施日における実在の日本に関する質問へのモデルの回答を測ります。場所のルール、日付付き価格、駅の事実、そして意図的な「情報源に書かれていない」問題です。事実は変わります。スコアは日付のある測定であり、将来の挙動、特定目的への適合、法令適合を保証するものではありません。</p></section>
+<section><h2 id="s9"><span class="n">9.</span>責任の制限</h2><p>法令で認められる範囲で、1回の実施に関する私たちの責任総額は、その実施についてお支払いいただいた金額を上限とします。レポートに基づくお客様の判断、またはお客様のユーザーに対するモデルの挙動について、私たちは責任を負いません。</p></section>
+<section><h2 id="s10"><span class="n">10.</span>準拠法</h2><p>本規約は日本法に準拠します。お客様の国の強行的な消費者法に別段の定めがない限り、紛争は日本の裁判所を管轄とします。</p></section>
+<section><h2 id="s11"><span class="n">11.</span>規約の変更</h2><p>本規約は更新されることがあります。お客様の実施に適用されるのは、注文日に公開されていた版です。継続中のサブスクリプションへの重要な変更は、通知のうえ次の請求サイクルから適用されます。</p></section>
 
 <div class="aviso"><b>正直な注記：</b>これは創業者承認前のドラフトであり、弁護士の確認はまだです。継続収入や企業契約の前に確認を受けます。署名済み契約と矛盾する場合は、契約が優先します。</div>
 <a class="topo" href="#top">↑ トップへ戻る</a>
 </main>
-<footer><div class="in"><span><b>AGAINDEX</b> — 実在の日本を、測れる信頼に。</span><span class="flinks"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="legal.html">特定商取引法に基づく表記</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../jvgt/placar.html">公開スコア</a><a href="../../casa/">家（無料）</a><a href="../index.html">English</a></span></div></footer>
+<footer><div class="in"><span><b>AGAINDEX</b> — 実在の日本を、測れる信頼に。</span><span class="flinks"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="legal.html">特定商取引法に基づく表記</a><a href="../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../jvgt/placar.html">公開スコア</a><a href="../../casa/">家（無料）</a><a class="lang" href="../index.html" lang="en">English</a></span></div></footer>
 
 <script>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.08});
