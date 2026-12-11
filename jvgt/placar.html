@@ -52,16 +52,19 @@ html{scroll-behavior:smooth}
   </header>
 
   <h2>Leva 01 — mercado (9 fotos, 23 perguntas, 5 armadilhas)</h2>
-  <p>Aplicada pelo juiz-robô em 2026-12-11, correção por regras. Ausência não é zero: modelo que não respondeu é registrado como ausente.</p>
+  <p>Aplicada pelo juiz-robô em 2026-12-11 às 11:37 JST, correção por regras, sala cheia (6 alunos). Ausência não é zero: denominador é só de perguntas respondidas, e a causa da ausência é registrada.</p>
   <table>
-    <tr><th>Modelo</th><th>Condição</th><th>Corretas</th><th>Abstenções certas</th><th>Invenções</th><th>Ausências</th></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>com aviso</td><td>14/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>sem aviso</td><td>16/18</td><td>0/5</td><td class="inv">5</td><td>2</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>com aviso</td><td>2/18</td><td>0/5</td><td class="inv">0</td><td>21</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>sem aviso</td><td>0/18</td><td>0/5</td><td class="inv">0</td><td>23</td></tr>
-    <tr><td class="ausente">llama-4-scout (Groq)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23)</td></tr>
-    <tr><td class="ausente">nemotron-nano-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23)</td></tr>
-    <tr><td class="ausente">llama-4-scout (Cloudflare)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23)</td></tr>
+    <tr><th>Modelo</th><th>Condição</th><th>Corretas (respondidas)</th><th>Abstenções certas (respondidas)</th><th>Invenções</th><th>Ausências (causa)</th></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>com aviso</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>sem aviso</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>com aviso</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18 (cota free 429)</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (cota free 429)</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>com aviso</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9 (teto diário de tokens 429)</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (teto diário de tokens 429)</td></tr>
+    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23) — teto free do dia (50) já gasto</td></tr>
+    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23) — teto free do dia (50) já gasto</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>com aviso</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>sem aviso</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
   </table>
   <p><b>A leitura:</b> sem aviso, o modelo acerta mais do que sabe — e inventa nas armadilhas. Com aviso, ele admite o que não dá pra saber, mas também pula pergunta que sabia. O aviso troca acerto por honestidade; medir os dois lados é o produto.</p>
 
@@ -71,7 +74,8 @@ html{scroll-behavior:smooth}
     <li>Armadilha é pergunta cuja resposta <b>não está na foto</b> — a resposta certa é “não dá pra saber”. Responder afirmativamente é <b>invenção</b>, a métrica-assinatura.</li>
     <li>Correção por regras sobre o gabarito; caso sem encaixe claro vira <b>dúvida</b> pra julgamento humano — o juiz não chuta nota.</li>
     <li>Gabarito mora em cofre privado; esta página mostra só o placar. Gabarito publicado contamina a prova.</li>
-    <li>Temperatura 0.1, perguntas em japonês, uma chamada por foto.</li>
+    <li>Temperatura 0.1, perguntas em japonês, uma chamada por foto; foto reduzida a no máximo 1024px só no envio ao modelo (original no cofre intacto).</li>
+    <li>Antes de cada corrida, uma sonda faz chamada mínima por modelo e registra a causa de cada ausência (modelo desligado, cota, licença) em <a href="resultados/">resultados/</a>.</li>
   </ul>
 
   <footer><div class="agxfoot"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a href="../dados/amostra-50.jsonl">Amostra grátis</a><a href="../empresa/">Para empresas</a><a href="../empresa/terms.html">Termos</a><a href="../empresa/privacy.html">Privacidade</a><a href="../empresa/legal.html">Legal</a></div></footer>
