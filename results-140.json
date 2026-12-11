@@ -2,25 +2,32 @@
  "kind": "fato",
  "want_number": 140,
  "want_what": "道の駅 赤城の恵 (群馬県前橋市)",
- "swept_at": "2026-12-10T03:22:19+09:00",
+ "swept_at": "2026-12-12T03:28:48+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 2,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
   "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 10/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
    "status": "ok",
    "found": 1
   }
@@ -47,24 +54,26 @@
  ],
  "armadilha": [
   {
-   "lugar": "道の駅まえばし赤城",
+   "lugar": "道の駅　赤城の恵",
    "criterio": "onsen",
    "pergunta": "施設内に温泉や入浴施設はありますか？また、その利用料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "お風呂 （まえばし赤城の湯）",
+   "citacao": "温泉・レストラン「あいのやまの湯」",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.michi-no-eki.jp/"
   },
   {
-   "lugar": "道の駅まえばし赤城",
-   "criterio": "dog",
-   "pergunta": "ペットの同伴は可能ですか？また、ドッグランはありますか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "sim",
-   "citacao": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ",
-   "tipo": "fragmento",
-   "acao": "confirmado"
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.instagram.com/maebashi_akagi/?hl=ja"
   }
  ],
  "places": [
@@ -78,8 +87,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "shachuhaku",
@@ -90,17 +98,17 @@
     {
      "criterion": "dog",
      "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "sim",
-     "quote": "【重要】ふわふわドーム・ドッグラン 営業時間変更のお知らせ"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "【重要】年末年始営業時間のお知らせ【2026/12/30~2027/1/2】"
+     "quote": "年末年始営業時間のお知らせ【2026/12/30~2027/1/2】"
     }
    ],
-   "read_at": "2026-12-10T03:22:19+09:00",
+   "read_at": "2026-12-12T03:28:48+09:00",
    "read_pages": [
     "https://maebashi-akagi.jp/",
     "https://maebashi-akagi.jp/faq/",
@@ -139,7 +147,7 @@
      "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
     }
    ],
-   "read_at": "2026-12-10T03:22:19+09:00",
+   "read_at": "2026-12-12T03:28:48+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=20",
     "http://www.yoshioka-onsen.jp/",
@@ -148,19 +156,140 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒371-0001　群馬県前橋市荻窪町437-11"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅　赤城の恵",
+   "url": "https://www.maebashi-cvb.com/spot/3003",
+   "domain": "www.maebashi-cvb.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間  【あいのやまの湯】11:00-20:00 　 【農産物直売所・味菜】9:30-18:00（12月～1月は17:00まで） 【情報提供コーナー】10:00-17:00"
+    }
+   ],
+   "read_at": "2026-12-12T03:28:48+09:00",
+   "read_pages": [
+    "https://www.maebashi-cvb.com/spot/3003",
+    "https://www.maebashi-cvb.com/access"
+   ],
+   "endereco": "〒371-0001　群馬県前橋市荻窪町437-11    電話番号   027-288-0378 （"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "大胡温泉　旅館三山センター",
+   "url": "https://gunma-kanko.jp/spots/595",
+   "domain": "gunma-kanko.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間／あいのやまの湯　11：00～20：00　味菜　9：30～18：00　情報提供コーナー　10：00～17：00"
+    }
+   ],
+   "read_at": "2026-12-12T03:28:48+09:00",
+   "read_pages": [
+    "https://gunma-kanko.jp/spots/595",
+    "https://gunma-kanko.jp/spots/251",
+    "https://gunma-kanko.jp/spots/475",
+    "https://gunma-kanko.jp/spots/728"
+   ],
+   "endereco": "群馬県前橋市荻窪町437-11"
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 赤城の恵",
+   "url": "https://syachuhaku-blog.fxtec.info/post-7457/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "sim",
+     "quote": "入浴施設：《あいのやまの湯♨️》\n520円、詳細　5点"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "駐車場：無料、夜間閉鎖無し。"
+    }
+   ],
+   "read_at": "2026-12-12T03:28:48+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-7457/",
+    "https://www.gunma-resortglamping.com/",
+    "https://yuru-to.net/?lat=36.42364842965614&lon=139.129011135&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-3603/",
+    "https://syachuhaku-blog.fxtec.info/post-3602/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 2,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅まえばし赤城】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: PODE · Está fechada ou em reforma: NÃO PODE"
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅まえばし赤城】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅　赤城の恵】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 赤城の恵】 Tem banho ou onsen e quanto custa: PODE · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
  "eye_errors": {
   "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
  },
- "eye_calls": 3,
+ "eye_calls": 8,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
