@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-11T13:04:27+09:00",
+ "gerado_em": "2026-12-11T19:51:08+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -13,11 +13,11 @@
   },
   "dataset_total_fatos": {
    "rotulo": "Fatos verificados no dataset",
-   "valor": 6250,
+   "valor": 6261,
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "linhas_no_arquivo_dataset": 6250,
+    "linhas_no_arquivo_dataset": 6261,
     "confere_com_metricas": true
    },
    "gerado_em": "2026-12-11"
@@ -28,8 +28,8 @@
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "com_citacao_verbatim": 2720,
-    "total_fatos": 6250
+    "com_citacao_verbatim": 2721,
+    "total_fatos": 6261
    },
    "nota": "A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.",
    "gerado_em": "2026-12-11"
@@ -51,15 +51,15 @@
      "com_citacao": 267
     },
     "fato_estacao": {
-     "total": 1775,
-     "com_citacao": 1775
+     "total": 1776,
+     "com_citacao": 1776
     },
     "preco_datado": {
      "total": 452,
      "com_citacao": 414
     },
     "nao_diz": {
-     "total": 3492,
+     "total": 3502,
      "com_citacao": 0
     },
     "procedimento": {
@@ -76,8 +76,8 @@
    "fonte_arquivo": "dados/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "fatos_nao_diz": 3492,
-    "total_fatos": 6250
+    "fatos_nao_diz": 3502,
+    "total_fatos": 6261
    },
    "nota": "NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.",
    "gerado_em": "2026-12-11"
@@ -155,13 +155,13 @@
   },
   "estacoes_cobertura": {
    "rotulo": "Estações lidas a fundo (montadas)",
-   "valor": 771,
+   "valor": 772,
    "fonte_arquivo": "diretorio/resumo.json",
    "data": "2026-12-11",
    "base": {
     "registro_total": 1234,
-    "cobertura_pct": 62.5,
-    "pendentes": 16,
+    "cobertura_pct": 62.6,
+    "pendentes": 15,
     "mescladas": 15
    },
    "nota": "Data = leitura mais recente registrada nas ondas do diretório (lido_em)."
@@ -191,7 +191,7 @@
     "福井県": 16,
     "福島県": 37,
     "秋田県": 32,
-    "群馬県": 31,
+    "群馬県": 32,
     "茨城県": 16,
     "長野県": 54,
     "青森県": 28,
@@ -203,43 +203,43 @@
   "ultimo_turno_caca": {
    "rotulo": "Último turno de caça",
    "valor": {
-    "lidas_ok": 1,
+    "lidas_ok": 3,
     "nao_diz_concluidas": 1,
-    "estacionadas": 6
+    "estacionadas": 5
    },
    "fonte_arquivo": "dificeis-resumo.json",
    "data": "2026-12-11",
    "base": {
-    "em": "2026-12-11T12:37:55+09:00",
+    "em": "2026-12-11T18:49:03+09:00",
     "estacionadas_por_motivo": {
      "OUTRO": 2,
      "TEMPO": 1,
-     "ANEXO": 1,
-     "DIVERGENCIA": 2
+     "DIVERGENCIA": 1,
+     "ANEXO": 1
     },
     "refaz": false,
-    "turnos_registrados": 151
+    "turnos_registrados": 154
    }
   },
   "pilha_dificeis": {
    "rotulo": "Estações estacionadas na pilha (difíceis)",
-   "valor": 17,
+   "valor": 16,
    "fonte_arquivo": "dificeis-resumo.json",
    "data": "2026-12-11",
    "base": {
     "por_motivo": {
      "OUTRO": 9,
-     "DIVERGENCIA": 3,
+     "DIVERGENCIA": 2,
      "SITE_FORA": 3,
-     "ANEXO": 1,
-     "TEMPO": 1
+     "TEMPO": 1,
+     "ANEXO": 1
     }
    },
    "nota": "Estacionada não é perdida: entra na pilha com motivo e espera a passada de refazer (domingo)."
   },
   "laco_leituras": {
    "rotulo": "Leituras do laço de lições",
-   "valor": 478,
+   "valor": 479,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-11",
    "base": {
@@ -249,12 +249,12 @@
   },
   "duvidas_por_100_leituras": {
    "rotulo": "Dúvidas escaladas por 100 leituras",
-   "valor": 304.2,
+   "valor": 303.8,
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-11",
    "base": {
-    "doubts_escalated": 1454,
-    "reads_done": 478
+    "doubts_escalated": 1455,
+    "reads_done": 479
    },
    "nota": "Derivada dos TOTAIS do livro, que o laço recalcula dos arquivos-fonte: reads_done = entregas distintas desde `desde`; doubts_escalated = dedos distintos em propostas.json. A série por corrida não é a base: o primeiro ciclo teve corrida gêmea que recontou a mesma janela de leituras (ver 'correcoes' no arquivo-fonte)."
   },
@@ -267,10 +267,10 @@
   "licoes_estado": {
    "rotulo": "Estado das lições",
    "valor": {
-    "propostas": 910,
+    "propostas": 914,
     "promovidas": 1,
     "rejeitadas": 9,
-    "seguradas_para_jarbas": 9
+    "seguradas_para_jarbas": 11
    },
    "fonte_arquivo": "licoes/metricas.json",
    "data": "2026-12-11",
@@ -312,11 +312,11 @@
    "fonte_arquivo": "dados/validade.json",
    "data": "2026-12-11",
    "base": {
-    "fresco": 6798,
+    "fresco": 6250,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 6798,
+    "total_fatos": 6250,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
@@ -395,12 +395,12 @@
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 23,
+   "valor": 24,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
    "data": "2026-12-11",
    "base": {
     "corridas_sem_mudanca": 14,
-    "fatos_no_ultimo_retrato": 6103
+    "fatos_no_ultimo_retrato": 6018
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -451,13 +451,13 @@
   },
   "torre_familias_ativas": {
    "rotulo": "Famílias com corrida recente (Control Tower)",
-   "valor": 12,
+   "valor": 10,
    "fonte_arquivo": "dados/torre.json",
    "data": "2026-12-11",
    "base": {
-    "observadas": 12,
+    "observadas": 10,
     "mudas": 0,
-    "em_falha": 0,
+    "em_falha": 1,
     "limiar_silencio_horas": 168
    },
    "nota": "Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito."
