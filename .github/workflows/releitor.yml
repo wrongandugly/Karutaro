@@ -1,0 +1,58 @@
+name: releitor-frescor
+# Laco de releitura: rele a fonte oficial dos fatos vencidos
+# (preco velho primeiro) e propoe confirmar / revisar valor /
+# NAO DIZ. Modo seguro: nao reescreve o banco; proposta pendente
+# vira UMA issue viva.
+on:
+  schedule:
+    - cron: '10 21 * * *'  # diario 06:10 JST (21:10 UTC)
+  push:
+    paths:
+      - 'releitor/**'
+      - '.github/workflows/releitor.yml'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: releitor
+  cancel-in-progress: false
+jobs:
+  releitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite do releitor
+        run: python3 -m releitor.teste_releitor
+      - name: Ronda do releitor
+        env:
+          RELEITOR_CAP: '20'
+        run: python3 -m releitor.releitor
+      - name: Issue de propostas (uma viva so)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PEND=$(python3 -c "import json; print(json.load(open('releitor/estado.json'))['pendentes'])")
+          NUM=$(gh issue list --search '[releitor] in:title' --state open --json number --jq '.[0].number // empty')
+          if [ "$PEND" = "0" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body "Fila de releitura zerada. Fechando."
+              gh issue close "$NUM"
+            fi
+            echo "fila vazia, sem issue"
+          else
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file releitor/relatorio.md
+              echo "issue $NUM atualizada"
+            else
+              gh issue create --title '[releitor] propostas de frescor pendentes' --body-file releitor/relatorio.md
+            fi
+          fi
+      - name: Grava as propostas
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "releitor: propostas de frescor" releitor/relatorio.md releitor/estado.json releitor/propostas.json
