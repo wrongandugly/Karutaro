@@ -771,7 +771,7 @@ const COORDS = {"北海道|三笠市": [43.2457557, 141.8746092], "北海道|芦
 
 const $ = id => document.getElementById(id);
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);}
-function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 const MESES = ['','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 // índice
 $('prefcols').innerHTML = DATA.prefs.map((p,i)=>'<div><a onclick="showProv('+i+')">'+esc(p.jp)+' '+esc(p.pt)+'</a> <span class="meta">'+p.n+'</span></div>').join('');
