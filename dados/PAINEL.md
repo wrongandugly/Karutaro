@@ -1,6 +1,6 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-11T10:34:49+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-11T10:35:30+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
@@ -34,7 +34,7 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 ## Validade dos dados
 
 - **Fatos dentro da validade (%):** 100.0 _(fonte: dados/validade.json, data: 2026-12-11)_
-  - conta: fresco = 6675; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 6675; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
+  - conta: fresco = 6797; vencendo = 0; vencido = 0; sem_data_verificacao = 0; total_fatos = 6797; janelas_dias = preco_datado: 30; politica_local: 180; nao_diz: 180; fato_estacao: 365; procedimento: 365
   - nota: Frescor da evidência pela janela de cada categoria (preço 30d · política 180d · NÃO DIZ 180d · fato de estação 365d). O % sai dos fatos COM data de verificação; fato sem data é classe de problema própria, contada à parte — nunca tratado como fresco.
 - **Fatos vencidos — precisam revisitar:** 0 _(fonte: dados/validade.json, data: 2026-12-11)_
   - conta: vencidos_por_categoria = fato_estacao: 0; nao_diz: 0; politica_local: 0; preco_datado: 0; procedimento: 0
@@ -53,8 +53,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## Memória histórica
 
-- **Retratos datados da memória:** 20 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
-  - conta: corridas_sem_mudanca = 13; fatos_no_ultimo_retrato = 5983
+- **Retratos datados da memória:** 21 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
+  - conta: corridas_sem_mudanca = 13; fatos_no_ultimo_retrato = 6105
   - nota: Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py).
 - **Profundidade da memória (retrato mais antigo):** 2026-12-02 _(fonte: dados/memoria/indice-retratos.json, data: 2026-12-11)_
   - nota: Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)
@@ -70,8 +70,8 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 ## AGAINDEX Control Tower
 
-- **Famílias com corrida recente (Control Tower):** 7 _(fonte: dados/torre.json, data: 2026-12-11)_
-  - conta: observadas = 7; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
+- **Famílias com corrida recente (Control Tower):** 6 _(fonte: dados/torre.json, data: 2026-12-11)_
+  - conta: observadas = 6; mudas = 0; em_falha = 0; limiar_silencio_horas = 168
   - nota: Famílias (workflows) cuja última execução no histórico do GitHub Actions está dentro do limiar de silêncio declarado da torre. A torre OBSERVA a operação — nunca controla nem dispara; família sob demanda pode ficar muda legitimamente, 'muda' é sinal pra olhar, não veredito.
 - **Saídas órfãs — produzido, nenhum robô consome (Control Tower):** 1 _(fonte: dados/torre.json, data: 2026-12-11)_
   - conta: arquivos = ['dados/relatorio-impacto.json']

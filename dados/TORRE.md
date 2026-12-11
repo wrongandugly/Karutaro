@@ -1,18 +1,23 @@
 # AGAINDEX Control Tower — saúde da infraestrutura
 
-_Gerado em 2026-12-11T10:34:50+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
+_Gerado em 2026-12-11T10:35:31+09:00 — a torre observa: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada; o que não tem fonte está declarado em Degradações e cegueiras._
 
 ## Famílias (histórico do GitHub Actions)
 
 - **Vigia de código — portão central e ronda de saúde do código** (`.github/workflows/codigo.yml`): última execução 2026-12-11T01:34:21Z — estado **em_execucao** · 0.0h de silêncio · 1 falha(s) e 12 parcial(is) nas últimas 7 dias lidos
-- **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre** (`.github/workflows/dados.yml`): última execução 2026-12-11T01:34:24Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 18 parcial(is) nas últimas 7 dias lidos
-- **Diagnóstico — auto-diagnóstico dos vermelhos do vigia** (`.github/workflows/diagnostico.yml`): última execução 2026-12-11T01:34:24Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 3 parcial(is) nas últimas 7 dias lidos
+- **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre** (`.github/workflows/dados.yml`): última execução 2026-12-11T01:35:20Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 15 parcial(is) nas últimas 7 dias lidos
+- **Diagnóstico — auto-diagnóstico dos vermelhos do vigia** (`.github/workflows/diagnostico.yml`): última execução 2026-12-11T01:34:24Z — estado **completa** · 0.0h de silêncio · 0 falha(s) e 3 parcial(is) nas últimas 7 dias lidos
 - **JVGT — juiz (aplica a prova visual)** (`.github/workflows/jvgt-juiz.yml`): última execução 2026-12-11T01:33:09Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
 - **sentinela-diario** (`.github/workflows/sentinela.yml`): última execução 2026-12-11T01:32:40Z — estado **completa** · 0.0h de silêncio · 0 falha(s) e 0 parcial(is) nas últimas 7 dias lidos
-- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-11T01:34:39Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 42 parcial(is) nas últimas 7 dias lidos
+- **pages build and deployment** (`dynamic/pages/pages-build-deployment`): última execução 2026-12-11T01:35:19Z — estado **em_execucao** · 0.0h de silêncio · 0 falha(s) e 44 parcial(is) nas últimas 7 dias lidos
 
 ## Falhas e parciais recentes
 
+- 2026-12-11T01:35:11Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691344671)
+- 2026-12-11T01:35:04Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691327652)
+- 2026-12-11T01:34:59Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691317376)
+- 2026-12-11T01:34:56Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691309506)
+- 2026-12-11T01:34:39Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691271336)
 - 2026-12-11T01:34:23Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691236576)
 - 2026-12-11T01:34:21Z — **Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre**: parcial (conclusão do Actions: cancelled, run 48691233021)
 - 2026-12-11T01:34:21Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691231432)
@@ -28,15 +33,12 @@ _Gerado em 2026-12-11T10:34:50+09:00 — a torre observa: nunca controla, nunca 
 - 2026-12-11T01:34:11Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691209074)
 - 2026-12-11T01:33:08Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691068743)
 - 2026-12-11T01:33:04Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691057838)
-- 2026-12-11T01:33:03Z — **Vigia de código — portão central e ronda de saúde do código**: parcial (conclusão do Actions: cancelled, run 48691055539)
-- 2026-12-11T01:33:02Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691053783)
-- 2026-12-11T01:32:50Z — **pages build and deployment**: parcial (conclusão do Actions: cancelled, run 48691028405)
-- 2026-12-11T01:32:42Z — **Diagnóstico — auto-diagnóstico dos vermelhos do vigia**: parcial (conclusão do Actions: cancelled, run 48691008483)
-- 2026-12-11T01:32:40Z — **Vigia de código — portão central e ronda de saúde do código**: parcial (conclusão do Actions: cancelled, run 48691003955)
 
 ## Saídas órfãs (produzido, nenhum robô consome)
 
 - **dados/relatorio-impacto.json** (produtor: impacto) — produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
+
+Fora do repo nesta varredura (mapa sem o arquivo): dados/memoria/retratos/
 
 ## Pendências envelhecidas
 
@@ -44,12 +46,12 @@ _Gerado em 2026-12-11T10:34:50+09:00 — a torre observa: nunca controla, nunca 
 
 ## Rastreio de versão (exemplo)
 
-- `dados/dataset-v1.jsonl` ← run `48691238499` (braco-de-dados, registrada em 2026-12-11T10:34:50+09:00): hash da corrida `2f58bed28d0c…` · hash atual confere: **sim**
+- `dados/dataset-v1.jsonl` ← run `48691367643` (braco-de-dados, registrada em 2026-12-11T10:35:31+09:00): hash da corrida `2f58bed28d0c…` · hash atual confere: **sim**
 
 ## Registro de execuções (livro)
 
-- 20 linha(s) gravada(s); famílias que registram: braco-de-dados.
-- Última do braço de dados: run `48691238499` — completa, fim 2026-12-11T10:34:50+09:00, 0 pendência(s) gerada(s).
+- 21 linha(s) gravada(s); famílias que registram: braco-de-dados.
+- Última do braço de dados: run `48691367643` — completa, fim 2026-12-11T10:35:31+09:00, 0 pendência(s) gerada(s).
 
 ## Degradações e cegueiras
 
