@@ -1,0 +1,57 @@
+name: Cacador — links mortos e numeros velhos
+
+# Robo cacador-links/: varre as paginas publicas atras de link interno
+# morto, ancora quebrada, link externo morto e numero hardcoded velho
+# (comparado com dados/metricas.json e afins). Deterministico, zero
+# LLM. Nunca edita pagina: relatorio no repo + UMA issue atualizada.
+#
+# Agenda: segunda 09:00 JST = segunda 00:00 UTC (cron '0 0 * * 1').
+# Push so nos proprios paths prova a corrida no Actions; as saidas
+# (RELATORIO.md/achados.json) nao redisparam — sem laco.
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cacador-links/cacador.py'
+      - 'cacador-links/teste_cacador.py'
+      - '.github/workflows/cacador-links.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cacador-links
+  cancel-in-progress: false
+
+jobs:
+  cacada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes do cacador (fixtures locais, sem rede)
+        run: python3 cacador-links/teste_cacador.py
+      - name: A cacada
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 cacador-links/cacador.py --issue
+      - name: Artefato da corrida
+        uses: actions/upload-artifact@v4
+        with:
+          name: cacador-relatorio
+          path: |
+            cacador-links/RELATORIO.md
+            cacador-links/achados.json
+      - name: Grava o relatorio se mudou
+        run: |
+          git config user.name "cacador-bot"
+          git config user.email "cacador@againdex"
+          git add cacador-links/RELATORIO.md cacador-links/achados.json
+          git diff --cached --quiet || git commit -m "cacador: relatorio da varredura semanal"
+          git push
