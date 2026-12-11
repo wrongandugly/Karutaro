@@ -1,0 +1,55 @@
+name: karutaro-documentos
+# Ala documentos-armadilha: push comum roda so a suite; a
+# corrida de referencia dispara por push em documentos/rodar.json
+# ou dispatch manual. Gabarito nasce no runner e sobe pro cofre
+# privado; o repo publico recebe so agregados.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'documentos/**'
+      - '.github/workflows/documentos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: karutaro-documentos
+  cancel-in-progress: false
+jobs:
+  documentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite offline
+        run: python3 documentos/teste_documentos.py
+      - name: Decide se roda a corrida
+        id: decide
+        run: |
+          roda=0
+          if [ "${{ github.event_name }}" != "push" ]; then
+            roda=1
+          elif curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/${{ github.repository }}/commits/${{ github.sha }}" | grep -q '"documentos/rodar.json"'; then
+            roda=1
+          fi
+          echo "decisao: evento=${{ github.event_name }} roda=$roda"
+          echo "roda=$roda" >> "$GITHUB_OUTPUT"
+      - name: Corrida de referencia (leva selada no cofre)
+        if: steps.decide.outputs.roda == '1'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 documentos/corrida.py
+      - name: Grava placar agregado
+        if: always() && steps.decide.outputs.roda == '1'
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "documentos: placar da corrida de referencia" documentos/placar.json documentos/placar.html
