@@ -12,7 +12,7 @@ Sem alerta acionável: nada vencido, nada vencendo em 30 dias, nenhuma deriva de
 | ⚪ `EBAY_CLIENT_SECRET` | desconhecida | desconhecida | 3 |  |
 | ⚪ `ESTAT_APP_ID` | desconhecida | desconhecida | 2 |  |
 | ⚪ `GEMINI_API_KEY` | desconhecida | desconhecida | 15 |  |
-| ⚪ `GITHUB_TOKEN` | desconhecida | desconhecida | 10 | automático do Actions, nasce e morre na corrida |
+| ⚪ `GITHUB_TOKEN` | desconhecida | desconhecida | 11 | automático do Actions, nasce e morre na corrida |
 | ⚪ `GROQ_API_KEY` | desconhecida | desconhecida | 15 |  |
 | ⚪ `JINA_API_KEY` | desconhecida | desconhecida | 10 |  |
 | ⚪ `MLIT_API_KEY` | desconhecida | desconhecida | 1 |  |
