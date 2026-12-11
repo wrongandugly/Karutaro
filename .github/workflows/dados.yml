@@ -142,8 +142,19 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -m dados.torre
-      - name: Grava as saídas do braço de dados
+      - name: Cofre (gabarito/dataset/treino pro bucket privado)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: |
+          python3 -m dados.teste_cofre
+          python3 -m dados.cofre --subir
+          # Apaga as copias locais dos sensiveis ANTES do commit:
+          # o salva.py adiciona arquivo rastreado modificado, e
+          # gabarito nao volta pro repo publico (auditoria 2026-12-11).
+          rm -f dados/benchmark-v1.jsonl dados/dataset-v1.jsonl dados/genealogia.json dados/grafo.json dados/memoria/retratos/*.json treino/pares-v1.jsonl treino/contraste-temporal-v1.jsonl treino/genealogia-treino.json gabarito.json
+      - name: Grava as saídas públicas do braço de dados
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "dados: dataset v1, metricas, benchmark, amostra, painel de qualidade, validade, genealogia, memoria, grafo, torre e treino" dados/dataset-v1.jsonl dados/metricas.json dados/CHANGELOG.md dados/benchmark-v1.jsonl dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/genealogia.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/memoria/retratos/*.json dados/grafo.json dados/GRAFO.md dados/torre.json dados/TORRE.md dados/torre/registro-execucoes.jsonl treino/pares-v1.jsonl treino/contraste-temporal-v1.jsonl treino/amostra-treino.jsonl treino/resumo.json treino/genealogia-treino.json treino/README.md
+          python3 salva.py "dados: metricas, resumo do benchmark, amostra, painel, validade, memoria (indice), grafo (resumo), torre e treino (amostra)" dados/metricas.json dados/CHANGELOG.md dados/benchmark-resumo.json dados/amostra-50.jsonl dados/painel-qualidade.json dados/PAINEL.md dados/validade.json dados/relatorio-impacto.json dados/memoria/indice-retratos.json dados/memoria/eventos.json dados/GRAFO.md dados/torre.json dados/TORRE.md dados/torre/registro-execucoes.jsonl treino/amostra-treino.jsonl treino/resumo.json treino/README.md
