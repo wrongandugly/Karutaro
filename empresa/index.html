@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Againdex — Verified ground truth about real Japan, for AI</title>
+<meta name="description" content="Againdex builds verified, source-dated ground truth about everyday Japan — benchmarks and datasets that measure what AI models actually know, and what they invent.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; color:#111; background:#fff; line-height:1.55; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  .draft { background:#fff3cd; border-bottom:1px solid #e6cf7a; color:#6b5600; font-size:13px; text-align:center; padding:7px 12px; font-weight:600; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; border-bottom:2px solid #111; }
+  .logo { font-size:24px; font-weight:900; letter-spacing:3px; }
+  nav { display:flex; gap:26px; font-size:14px; font-weight:600; }
+  nav a { color:#111; text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  .hero { padding:72px 0 56px; max-width:820px; }
+  .hero .kicker { font-size:13px; font-weight:800; letter-spacing:2.5px; color:#bb141d; margin-bottom:16px; }
+  .hero h1 { font-size:52px; line-height:1.08; font-weight:900; letter-spacing:-.5px; }
+  .hero p { font-size:19px; color:#444; margin-top:20px; max-width:680px; }
+  .hero .cta { margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 24px; border:2px solid #111; border-radius:10px; font-weight:800; font-size:15px; text-decoration:none; color:#111; background:#fff; }
+  .btn.dark { background:#111; color:#fff; }
+  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:34px 0; border-top:1px solid #e3e3e0; border-bottom:1px solid #e3e3e0; }
+  .nums b { display:block; font-size:34px; font-weight:900; }
+  .nums small { color:#666; font-size:13px; }
+  section { padding:56px 0 8px; }
+  h2 { font-size:30px; font-weight:900; letter-spacing:-.3px; margin-bottom:10px; }
+  .sub { color:#555; font-size:16.5px; max-width:720px; margin-bottom:28px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { border:1.5px solid #111; border-radius:14px; padding:22px; }
+  .card .tag { font-size:11px; font-weight:800; letter-spacing:1.5px; color:#bb141d; }
+  .card h3 { font-size:20px; font-weight:900; margin:8px 0 8px; }
+  .card p { color:#444; font-size:14.5px; }
+  .card ul { margin:12px 0 0 18px; color:#444; font-size:14px; }
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .step { background:#f6f6f3; border-radius:14px; padding:22px; }
+  .step b.n { display:inline-block; background:#111; color:#fff; width:28px; height:28px; border-radius:50%; text-align:center; line-height:28px; font-size:14px; margin-bottom:10px; }
+  .step h3 { font-size:17px; font-weight:900; margin-bottom:6px; }
+  .step p { color:#444; font-size:14.5px; }
+  .proof { background:#111; color:#fff; border-radius:16px; padding:34px; margin-top:10px; }
+  .proof h3 { font-size:22px; font-weight:900; margin-bottom:12px; }
+  .proof p { color:#ddd; font-size:15.5px; max-width:760px; }
+  .proof .row { display:flex; gap:36px; margin-top:22px; flex-wrap:wrap; }
+  .proof .row b { display:block; font-size:30px; color:#ffd34d; }
+  .proof .row small { color:#aaa; font-size:12.5px; }
+  .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .principles div { border-top:3px solid #111; padding-top:14px; }
+  .principles h3 { font-size:16px; font-weight:900; margin-bottom:6px; }
+  .principles p { color:#444; font-size:14.5px; }
+  footer { margin-top:72px; border-top:2px solid #111; padding:26px 0 44px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#555; font-size:13.5px; }
+  footer .logo { font-size:18px; color:#111; }
+  @media (max-width:820px) {
+    .hero { padding:44px 0 36px; }
+    .hero h1 { font-size:36px; }
+    .nums { grid-template-columns:1fr 1fr; }
+    .cards, .how, .principles { grid-template-columns:1fr; }
+    nav { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="draft">RASCUNHO para o Fabricio aprovar — texto e números reais, contato a definir. / Draft for review.</div>
+<div class="wrap">
+  <header>
+    <div class="logo">AGAINDEX</div>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#method">Method</a>
+      <a href="#proof">Proof</a>
+      <a href="#principles">Principles</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">GROUND TRUTH · JAPAN · FOR AI</div>
+    <h1>AI models invent Japan.<br>We measure it — and sell the truth.</h1>
+    <p>Againdex builds verified, source-dated ground truth about everyday Japan: what places allow, what things cost, what the source does <em>not</em> say. Benchmarks and datasets for teams that need to know what their model actually knows.</p>
+    <div class="cta">
+      <a class="btn dark" href="#products">See the products</a>
+      <a class="btn" href="#method">How verification works</a>
+    </div>
+  </div>
+
+  <div class="nums">
+    <div><b>6,438</b><small>verified facts in the bank, each with source and date</small></div>
+    <div><b>300</b><small>benchmark questions, answer key locked</small></div>
+    <div><b>772 / 1,234</b><small>roadside stations read from official pages</small></div>
+    <div><b>40</b><small>questions whose correct answer is “the source doesn’t say”</small></div>
+  </div>
+
+  <section id="products">
+    <h2>Products</h2>
+    <p class="sub">One verified bank, three ways to use it. Licensed to everyone — exclusivity, never.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">BENCHMARK</span>
+        <h3>Japan Ground Truth</h3>
+        <p>300 questions AI models get wrong about real Japan, graded against a locked answer key.</p>
+        <ul>
+          <li>120 place-policy questions (tattoos, overnight parking, pets…)</li>
+          <li>80 dated-price questions</li>
+          <li>60 station-fact questions</li>
+          <li>40 deliberate “the source doesn’t say” — the hallucination meter</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">VISUAL BENCHMARK</span>
+        <h3>Againdex Test</h3>
+        <p>Real photos taken in Japan, verified on the scene, with planted traps. Five scored dimensions — including <strong>reliability</strong>: admitting “cannot be determined from the image” instead of inventing.</p>
+        <ul>
+          <li>OCR · counting · identification · comprehension · reliability</li>
+          <li>Every exam runs twice: with and without an honesty warning</li>
+          <li>The gap between the two is its own metric</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">DATA</span>
+        <h3>The verified bank</h3>
+        <p>Hyperlocal facts read from official pages by our robot fleet, judged by humans, refreshed on a schedule.</p>
+        <ul>
+          <li>Roadside stations, baths, ski areas, public procedures</li>
+          <li>Every fact: verdict + verbatim citation + source + date</li>
+          <li>Free 50-question sample; dataset and API licensing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <p class="sub">Quality is measured, not claimed. Three rules run the whole operation:</p>
+    <div class="how">
+      <div class="step"><b class="n">1</b>
+        <h3>Official source, or labeled</h3>
+        <p>Facts come from the official page of each place. When only a secondary source exists, it enters labeled with its name and date — never disguised as official.</p>
+      </div>
+      <div class="step"><b class="n">2</b>
+        <h3>“Doesn’t say” is an answer</h3>
+        <p>When the source is silent, the verdict is <strong>NÃO DIZ</strong> — it doesn’t say. Robots never guess; doubt rises to a human judge and the decision becomes a written rule.</p>
+      </div>
+      <div class="step"><b class="n">3</b>
+        <h3>Answer key stays locked</h3>
+        <p>Published answer keys contaminate exams. Scores are public; answers are not. Fresh batches keep the test honest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>Proof, not promises</h2>
+    <div class="proof">
+      <h3>First visual exam: the warning trades correctness for honesty</h3>
+      <p>Batch 01 — 9 real photos from a Japanese drugstore, 23 verified questions, 5 planted traps. The same model sat the exam twice. Told not to guess, it abstained honestly but skipped questions it could answer. With no warning, it answered everything — and invented 4 of the 5 trap answers, including a payment method the photo never showed.</p>
+      <div class="row">
+        <div><b>15/18 → 18/18</b><small>correct answers, with vs. without warning</small></div>
+        <div><b>4/5 → 1/5</b><small>honest abstentions on traps</small></div>
+        <div><b>1 → 4</b><small>invented answers</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2>Principles</h2>
+    <p class="sub">Bootstrapped, narrow and deep — the operating shape we chose on purpose.</p>
+    <div class="principles">
+      <div><h3>Neutral</h3><p>We license to everyone and sell exclusivity to no one. A benchmark owned by one lab measures nothing.</p></div>
+      <div><h3>Measured quality</h3><p>Acceptance is scored against locked answer keys, per dimension, with sample sizes visible. No volume games.</p></div>
+      <div><h3>Robots read, humans judge</h3><p>A fleet of rule-based robots reads official pages around the clock. Judgment — what counts as proof — stays human.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="logo">AGAINDEX</span><br>Verified ground truth about real Japan.</div>
+    <div>Contact: <em>a definir / to be defined</em><br>Saitama, Japan</div>
+  </footer>
+</div>
+</body>
+</html>
