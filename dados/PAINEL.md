@@ -1,25 +1,25 @@
 # Painel de qualidade — Againdex (braço de dados)
 
-Gerado em 2026-12-11T13:03:18+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
+Gerado em 2026-12-11T13:04:27+09:00 pelo robô do painel (dados/qualidade.py). Painel INTERNO — a publicação vem com a vitrine (leaderboard).
 
 Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedência (arquivo-fonte + data). Métrica cuja base não está nos arquivos entra como **NÃO DIZ** — nunca estimada.
 
 ## Dataset e benchmark
 
 - **Versão do dataset:** 1.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-- **Fatos verificados no dataset:** 6638 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: linhas_no_arquivo_dataset = 6638; confere_com_metricas = sim
-- **Fatos com citação verbatim (%):** 43.9 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: com_citacao_verbatim = 2913; total_fatos = 6638
+- **Fatos verificados no dataset:** 6250 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: linhas_no_arquivo_dataset = 6250; confere_com_metricas = sim
+- **Fatos com citação verbatim (%):** 43.5 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: com_citacao_verbatim = 2720; total_fatos = 6250
   - nota: A conta aberta está na métrica por categoria: fato NÃO DIZ não tem citação por definição (a procedência é a fonte oficial conferida + a data, gravadas em cada linha) e puxa o % geral pra baixo sem ser defeito.
 - **Citação verbatim por categoria (%):** politica_local: 100.0; fato_estacao: 100.0; preco_datado: 91.6; nao_diz: 0.0; procedimento: 100.0 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: politica_local = total: 343; com_citacao: 343; fato_estacao = total: 1892; com_citacao: 1892; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3687; com_citacao: 0; procedimento = total: 264; com_citacao: 264
+  - conta: politica_local = total: 267; com_citacao: 267; fato_estacao = total: 1775; com_citacao: 1775; preco_datado = total: 452; com_citacao: 414; nao_diz = total: 3492; com_citacao: 0; procedimento = total: 264; com_citacao: 264
   - nota: Preços de estatística oficial (e-Stat/MAFF/ANRE) trazem a linha de crédito oficial como citação quando o arquivo-fonte a registra; os demais trazem fonte nomeada + data como procedência, e isso aparece no % com citação por categoria.
-- **Participação do NÃO DIZ (%):** 55.5 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: fatos_nao_diz = 3687; total_fatos = 6638
+- **Participação do NÃO DIZ (%):** 55.9 _(fonte: dados/metricas.json, data: 2026-12-11)_
+  - conta: fatos_nao_diz = 3492; total_fatos = 6250
   - nota: NÃO DIZ não tem citação por definição: a procedência é a fonte oficial conferida + a data da conferência, gravadas em cada linha.
 - **Linhas em quarentena (nome-lixo):** 276 _(fonte: dados/metricas.json, data: 2026-12-11)_
-  - conta: nomes_distintos = 33; gerador_linhas_ignoradas = 0
+  - conta: nomes_distintos = 34; gerador_linhas_ignoradas = 0
   - nota: Nome de lugar que é erro de página/domínio/token não entra no dataset: fica em quarentena, contado e listado nas métricas (guarda nome_lixo, lição de 2026-12-02).
 - **Vereditos excluídos por falta de citação:** 0 _(fonte: dados/metricas.json, data: 2026-12-11)_
   - conta: duplicadas_removidas = 307
@@ -122,10 +122,10 @@ Sem nota única de vaidade: cada número abaixo traz a conta aberta e a procedê
 
 | categoria | fatos | com citação | % |
 |---|---|---|---|
-| politica_local | 343 | 343 | 100.0 |
-| fato_estacao | 1892 | 1892 | 100.0 |
+| politica_local | 267 | 267 | 100.0 |
+| fato_estacao | 1775 | 1775 | 100.0 |
 | preco_datado | 452 | 414 | 91.6 |
-| nao_diz | 3687 | 0 | 0.0 |
+| nao_diz | 3492 | 0 | 0.0 |
 | procedimento | 264 | 264 | 100.0 |
 
-Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (43.9%) pra baixo sem ser defeito.
+Leitura honesta da tabela: politica_local e fato_estacao estão em 100% porque o portão do empacotador exclui veredito sem citação; preco_datado fica abaixo de 100% onde a fonte oficial entra com fonte nomeada + data em vez da linha de crédito; nao_diz é 0% POR DEFINIÇÃO — a procedência do NÃO DIZ é a fonte conferida + a data, não uma frase. É essa categoria que puxa o % geral (43.5%) pra baixo sem ser defeito.
