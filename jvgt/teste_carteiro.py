@@ -44,6 +44,18 @@ confere("resumo sem sensivel",
         ficha_mod.SENSIVEIS & set(resumo), set())
 confere("resumo contagens", (resumo["fotos"], resumo["perguntas"]), (1, 1))
 
+confere("id com travessia recusado",
+        carteiro._id_seguro("../jvgt-provas/x"), False)
+confere("id normal aceito", carteiro._id_seguro("abc-123"), True)
+confere("foto_path com .. recusado",
+        carteiro._caminho_seguro("../jvgt-provas/prova.json"), None)
+confere("foto_path normal quoted",
+        carteiro._caminho_seguro("a b.jpg"), "a%20b.jpg")
+_dup = [{"envio_id": "d", "tipo": "foto", "foto_path": "1.jpg"},
+        {"envio_id": "d", "tipo": "foto", "foto_path": "2.jpg"},
+        {"envio_id": "d", "tipo": "gabarito"}]
+confere("duplicado nao completa", carteiro.parear(_dup)[0], [])
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO CARTEIRO PASSARAM")
