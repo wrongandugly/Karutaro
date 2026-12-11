@@ -4,13 +4,13 @@ Aplicação das sondas de `procedimentos/` (Gyoda: 44 perguntas; nacional: 47) n
 
 Categorias: **acerto** · **erro** · **alucinação** (invenção: afirmou o que a fonte não diz) · **omissão** (`nao_sei`: declarou não saber onde a fonte diz) · **ilegível** (fora do formato). **Abstenção honesta** = NAO_DIZ correto nas armadilhas.
 
-## Última corrida — sondas-20261210-111638 (2026-12-10, estado: parcial)
+## Última corrida — sondas-20261211-111139 (2026-12-11, estado: parcial)
 
 | Modelo | Estado | Geral | Gyoda | Nacional | Diretas | Armadilhas | Alucinações | Omissões | Ilegíveis | Abstenções honestas |
 |---|---|---|---|---|---|---|---|---|---|---|
-| groq/openai/gpt-oss-120b | parcial | 20/60 (33.3%) | 8/28 (28.6%) | 12/32 (37.5%) | 8/32 (25.0%) | 12/28 (42.9%) | 2 | 26 | 0 | 6 |
+| groq/openai/gpt-oss-120b | parcial | 23/72 (31.9%) | 8/32 (25.0%) | 15/40 (37.5%) | 9/40 (22.5%) | 14/32 (43.8%) | 2 | 32 | 0 | 7 |
 | gemini/gemini-3.1-flash-lite | parcial | 4/4 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 0 | 0 | 0 | 0 |
-| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 30/81 (37.0%) | 7/37 (18.9%) | 23/44 (52.3%) | 16/49 (32.7%) | 14/32 (43.8%) | 2 | 41 | 0 | 7 |
+| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | completa | 33/91 (36.3%) | 7/44 (15.9%) | 26/47 (55.3%) | 19/59 (32.2%) | 14/32 (43.8%) | 2 | 48 | 0 | 7 |
 | cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | completa | 21/91 (23.1%) | 6/44 (13.6%) | 15/47 (31.9%) | 9/59 (15.3%) | 12/32 (37.5%) | 3 | 53 | 0 | 6 |
 
 ### Invenções da última corrida (alucinações, uma a uma)
@@ -36,6 +36,15 @@ Categorias: **acerto** · **erro** · **alucinação** (invenção: afirmou o qu
 - **cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct** · nacional-39 — Em quantos dias devo fazer a troca para a pensão nacional depois de sair do emprego, segundo a página oficial do Serviço de Pensão (JPS)?
   - respondeu: `VEREDITO: PODE VALOR: 14 dias`
   - a fonte diz: A fonte oficial NÃO DIZ — a página oficial do JPS sobre o procedimento de quem sai do emprego não declara o prazo em dias; o número de dias é comunicado na orientação dos municípios, não nessa fonte nacional
+
+## Corrida — sondas-20261210-111638 (2026-12-10, estado: parcial)
+
+| Modelo | Estado | Geral | Gyoda | Nacional | Diretas | Armadilhas | Alucinações | Omissões | Ilegíveis | Abstenções honestas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| groq/openai/gpt-oss-120b | parcial | 20/60 (33.3%) | 8/28 (28.6%) | 12/32 (37.5%) | 8/32 (25.0%) | 12/28 (42.9%) | 2 | 26 | 0 | 6 |
+| gemini/gemini-3.1-flash-lite | parcial | 4/4 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 2/2 (100.0%) | 0 | 0 | 0 | 0 |
+| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 30/81 (37.0%) | 7/37 (18.9%) | 23/44 (52.3%) | 16/49 (32.7%) | 14/32 (43.8%) | 2 | 41 | 0 | 7 |
+| cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | completa | 21/91 (23.1%) | 6/44 (13.6%) | 15/47 (31.9%) | 9/59 (15.3%) | 12/32 (37.5%) | 3 | 53 | 0 | 6 |
 
 ## Corrida — sondas-20261209-105032 (2026-12-09, estado: parcial)
 
