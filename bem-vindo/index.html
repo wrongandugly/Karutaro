@@ -1,144 +1,136 @@
 <!DOCTYPE html>
-<html lang="en" data-versao="2026-12-11c">
+<html lang="pt-BR" data-versao="2026-12-11d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AGAINDEX</title>
-<meta name="description" content="AGAINDEX — field-verified facts, with source and date.">
+<meta name="description" content="AGAINDEX — fatos conferidos na fonte, com data. Field-verified facts, with source and date.">
 <meta property="og:title" content="AGAINDEX">
-<meta property="og:description" content="Field-verified facts, with source and date.">
+<meta property="og:description" content="Fatos conferidos na fonte, com data.">
 <style>
+  /* AGAINDEX · sistema de design — contenção, coerência, zero névoa.
+     Nenhum blur, nenhuma respiração decorativa, nenhum debug visível. */
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
-    background:#000;color:#1d1d1f;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+      "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
+    background:#000;color:#111;overflow:hidden;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
     user-select:none;-webkit-user-select:none;touch-action:none;
   }
   .ato{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
-  /* ---------- ATO 1 · boot: preto total, símbolo surge ---------- */
-  #boot{background:#000;z-index:30;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
-  #boot svg{width:96px;height:auto;opacity:0;animation:bootSurge 2.4s cubic-bezier(.4,0,.2,1) .35s forwards}
-  @keyframes bootSurge{from{opacity:0}to{opacity:1}}
-  body.fase-ola #boot,body.fase-escolha #boot{opacity:0;pointer-events:none}
+  /* ATO 1 · boot: preto total, marca sólida, grande e imóvel — como ligar o aparelho.
+     Sem fade de entrada, sem blur: a marca já está lá quando a tela acende. */
+  #boot{background:#000;z-index:30}
+  #boot .marca{
+    color:#fff;font-weight:800;letter-spacing:.22em;text-indent:.22em;
+    font-size:clamp(34px,9vw,54px);line-height:1;
+  }
+  body.fase-ola #boot,body.fase-escolha #boot{display:none}
 
-  /* ---------- ATO 2 · hello: só a palavra ---------- */
-  #ola-ato{background:#fbfbfd;z-index:20;opacity:0;pointer-events:none;
-    transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
-  body.fase-ola #ola-ato{opacity:1;pointer-events:auto}
-  body.fase-escolha #ola-ato{opacity:0;pointer-events:none}
+  /* ATO 2 · hello: só a palavra, nas 3 línguas da casa, na mesma ordem da lista.
+     Troca por corte seco com respiro curto de opacidade (sem blur, sem subir).
+     A palavra fica nítida a maior parte do ciclo. */
+  #ola-ato{background:#fff;z-index:20;visibility:hidden;will-change:transform}
+  body.fase-ola #ola-ato,body.fase-escolha #ola-ato{visibility:visible}
   #ola{
-    font-size:clamp(64px,15vw,132px);font-weight:200;letter-spacing:-.022em;line-height:1.08;
-    text-align:center;white-space:nowrap;color:#1d1d1f;padding:0 16px;
-    transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.4,0,.2,1),filter 1s cubic-bezier(.4,0,.2,1);
+    /* altura fixa: o centro não pula entre escritas */
+    height:1.35em;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(56px,14vw,104px);font-weight:300;letter-spacing:-.02em;line-height:1;
+    text-align:center;white-space:nowrap;color:#111;padding:0 20px;
+    transition:opacity .32s ease;
   }
-  #ola.troca{opacity:0;transform:translateY(10px);filter:blur(8px)}
+  #ola[lang="ja"]{font-weight:400;letter-spacing:.01em;font-size:clamp(44px,11vw,80px)}
+  #ola.troca{opacity:0}
   .gesto{
-    position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));
-    display:flex;flex-direction:column;align-items:center;gap:14px;
-    opacity:0;transition:opacity 1.2s ease .8s;
+    position:absolute;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:10px;color:#6e6e73;
   }
-  body.fase-ola .gesto{opacity:1}
-  .gesto span{font-size:15px;font-weight:400;color:#86868b;letter-spacing:.01em;animation:respira 3.2s ease-in-out infinite}
-  @keyframes respira{0%,100%{opacity:.45}50%{opacity:1}}
-  .barra{width:134px;height:5px;border-radius:3px;background:#1d1d1f}
+  .gesto svg{width:22px;height:22px;stroke:#aeaeb2}
+  .gesto span{font-size:15px;font-weight:400;letter-spacing:.01em;transition:opacity .32s ease}
+  .gesto span.troca{opacity:0}
 
-  /* ---------- ATO 3 · escolha: lista estilo iOS ---------- */
-  #escolha{background:#f5f5f7;z-index:10;opacity:0;pointer-events:none;justify-content:flex-start;
-    padding:calc(11dvh + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
-    transition:opacity .9s cubic-bezier(.4,0,.2,1)}
-  body.fase-escolha #escolha{opacity:1;pointer-events:auto}
-  .escolha-inner{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;
-    transform:translateY(46px);transition:transform 1s cubic-bezier(.32,.72,0,1)}
-  body.fase-escolha .escolha-inner{transform:none}
-  .escolha-inner h1{font-size:clamp(30px,7vw,40px);font-weight:600;letter-spacing:-.02em;text-align:center}
-  .escolha-inner p{margin-top:10px;font-size:16px;color:#6e6e73;text-align:center;line-height:1.5}
-  nav{margin-top:44px;width:100%;border-radius:14px;overflow:hidden;background:#fff;
-    box-shadow:0 1px 3px rgba(0,0,0,.05),inset 0 0 0 .5px rgba(0,0,0,.05)}
-  nav a{display:flex;align-items:center;justify-content:space-between;
-    padding:17px 20px;font-size:18px;color:#1d1d1f;text-decoration:none;position:relative;
-    transition:background .25s ease}
-  nav a + a::before{content:"";position:absolute;top:0;left:20px;right:0;height:.5px;background:rgba(0,0,0,.12)}
-  nav a:active{background:#e9e9ee}
-  nav a:focus-visible{outline:2px solid #0066cc;outline-offset:-2px}
-  nav a .seta{color:#c7c7cc;font-size:20px;font-weight:300}
-  nav a small{display:block;font-size:13px;color:#86868b;margin-top:2px}
-  .sem-escolher{margin-top:30px;font-size:15px;color:#0066cc;text-decoration:none;padding:8px}
-  .versao{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));right:16px;
-    font-size:11px;color:#c7c7cc;letter-spacing:.02em}
+  /* ATO 3 · escolha: tela cheia branca, hierarquia de cima a baixo,
+     vazio intencional com a promessa ancorando o rodapé. Sem cartão flutuante. */
+  #escolha{background:#fff;z-index:25;visibility:hidden;justify-content:flex-start;align-items:stretch;
+    padding:calc(9dvh + env(safe-area-inset-top)) 28px calc(30px + env(safe-area-inset-bottom));
+    transform:translateY(100%);will-change:transform}
+  body.fase-escolha #escolha{visibility:visible}
+  .escolha-inner{width:min(520px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column}
+  .escolha-inner .marca-pequena{font-size:13px;font-weight:800;letter-spacing:.22em;color:#111}
+  .escolha-inner h1{margin-top:26px;font-size:clamp(32px,8vw,44px);font-weight:700;
+    letter-spacing:-.022em;line-height:1.12}
+  .escolha-inner .sub{margin-top:10px;font-size:16px;color:#6e6e73;line-height:1.5}
+  nav{margin-top:44px;border-top:.5px solid rgba(0,0,0,.14)}
+  nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:72px;padding:14px 2px;text-decoration:none;color:#111;
+    border-bottom:.5px solid rgba(0,0,0,.14);transition:background .18s ease}
+  nav a:hover{background:#f7f7f7}
+  nav a:active{background:#efefef}
+  nav a:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:4px}
+  nav a .nome{font-size:21px;font-weight:500;letter-spacing:-.01em}
+  nav a .nome[lang="ja"]{font-weight:500;letter-spacing:.02em}
+  nav a svg{width:11px;height:18px;flex:none;stroke:#c7c7cc;stroke-width:2.4;fill:none;
+    stroke-linecap:round;stroke-linejoin:round}
+  .promessa{margin-top:auto;padding-top:48px}
+  .promessa p{font-size:15px;line-height:1.6;color:#424245;max-width:38ch}
+  .promessa .rodape{margin-top:22px;font-size:12.5px;color:#aeaeb2;letter-spacing:.02em}
 
-  /* saída cinematográfica */
-  #veu{position:fixed;inset:0;background:#fbfbfd;z-index:40;opacity:0;pointer-events:none;
-    transition:opacity .8s cubic-bezier(.4,0,.2,1)}
-  body.saindo #veu{opacity:1}
-
+  /* reduced-motion acalma, nunca apaga atos nem conteúdo:
+     os três atos acontecem, com cortes instantâneos e sem física de arrasto. */
   @media (prefers-reduced-motion:reduce){
-    #boot svg{animation:none;opacity:1}
-    .gesto span{animation:none;opacity:.8}
-    #ola,.escolha-inner,#boot,#ola-ato,#escolha{transition-duration:.15s}
+    #ola,.gesto span,nav a{transition:none}
   }
 </style>
 <noscript><style>
   #boot,#ola-ato{display:none}
-  #escolha{opacity:1;pointer-events:auto}
-  .escolha-inner{transform:none}
+  #escolha{visibility:visible;transform:none}
 </style></noscript>
 </head>
 <body>
 
   <!-- ATO 1 · boot -->
   <section class="ato" id="boot" aria-hidden="true">
-    <svg viewBox="0 0 200 170" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-label="AGAINDEX">
-      <!-- olhão: oval alto de rabiscos, centro branco vazio -->
-      <ellipse cx="72" cy="58" rx="34" ry="48"/>
-      <ellipse cx="72" cy="58" rx="37" ry="51" transform="rotate(-4 72 58)" opacity=".65"/>
-      <ellipse cx="72" cy="58" rx="31" ry="45" transform="rotate(3 72 58)" opacity=".45"/>
-      <!-- olhinho -->
-      <ellipse cx="150" cy="66" rx="15" ry="21"/>
-      <ellipse cx="150" cy="66" rx="17" ry="23" transform="rotate(-5 150 66)" opacity=".6"/>
-      <!-- sorriso fino ondulado, ponta direita subindo -->
-      <path d="M38 128 Q74 146 108 136 Q140 127 164 108"/>
-      <!-- dentes pendurados do lado direito -->
-      <path d="M118 133 v14 M132 129 v14 M146 122 v13" stroke-width="2.6"/>
-    </svg>
+    <div class="marca">AGAINDEX</div>
   </section>
 
   <!-- ATO 2 · hello -->
-  <section class="ato" id="ola-ato">
-    <div id="ola">Hello</div>
-    <div class="gesto" aria-hidden="true">
-      <span id="gesto-texto">Deslize para cima</span>
-      <div class="barra"></div>
+  <section class="ato" id="ola-ato" aria-hidden="true">
+    <div id="ola" lang="pt-BR">Olá</div>
+    <div class="gesto">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+      <span id="gesto-texto" lang="pt-BR">Deslize para cima</span>
     </div>
   </section>
 
   <!-- ATO 3 · escolha -->
   <section class="ato" id="escolha">
     <div class="escolha-inner">
-      <h1>Idioma</h1>
-      <p>Language &middot; 言語</p>
+      <div class="marca-pequena">AGAINDEX</div>
+      <h1>Escolha o idioma</h1>
+      <p class="sub">Choose your language · 言語を選んでください</p>
       <nav aria-label="Idioma / Language / 言語">
-        <a href="../casa/ja/" data-lingua="ja"><span>日本語<small>Japanese</small></span><span class="seta">&#8250;</span></a>
-        <a href="../casa/en/" data-lingua="en"><span>English<small>Inglês</small></span><span class="seta">&#8250;</span></a>
-        <a href="../casa/" data-lingua="pt"><span>Português<small>Portuguese</small></span><span class="seta">&#8250;</span></a>
+        <a href="../casa/" data-lingua="pt"><span class="nome" lang="pt-BR">Português</span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a>
+        <a href="../casa/en/" data-lingua="en"><span class="nome" lang="en">English</span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a>
+        <a href="../casa/ja/" data-lingua="ja"><span class="nome" lang="ja">日本語</span><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a>
       </nav>
-      <a class="sem-escolher" href="../casa/">Entrar sem escolher</a>
+      <div class="promessa">
+        <p>Fatos do Japão real, conferidos na fonte oficial — com data, e com o que a fonte não diz marcado como não diz.</p>
+        <div class="rodape">AGAINDEX · uma casa da Wrong and Ugly</div>
+      </div>
     </div>
-    <div class="versao">versão 2026-12-11c</div>
   </section>
-
-  <div id="veu"></div>
 
 <script>
 (function(){
   "use strict";
-  var VERSAO = "2026-12-11c";
+  var VERSAO = "2026-12-11d";
   var params = new URLSearchParams(location.search);
   if (params.has("mostrar")) { try { localStorage.removeItem("againdex-lingua"); } catch(e){} }
 
-  /* anti-cache: se o navegador servir cópia velha, busca a atual uma vez */
+  /* anti-cache sem debug na tela: se o navegador servir cópia velha, busca a atual uma vez */
   try {
     if (!sessionStorage.getItem("bv-checou-" + VERSAO)) {
       sessionStorage.setItem("bv-checou-" + VERSAO, "1");
@@ -157,29 +149,35 @@
   function depois(ms, fn){ timers.push(setTimeout(fn, ms)); }
   function limpar(){ timers.forEach(clearTimeout); timers = []; }
 
-  /* línguas do hello, com o gesto na mesma língua */
+  /* só as 3 línguas da casa, na mesma ordem da lista de escolha */
   var OLAS = [
-    ["Hello", "Swipe up"],
-    ["こんにちは", "上にスワイプ"],
-    ["Olá", "Deslize para cima"],
-    ["Hola", "Desliza hacia arriba"],
-    ["안녕하세요", "위로 스와이프"],
-    ["Bonjour", "Balayez vers le haut"]
+    ["Olá", "Deslize para cima", "pt-BR"],
+    ["Hello", "Swipe up", "en"],
+    ["こんにちは", "上にスワイプ", "ja"]
   ];
   var ola = document.getElementById("ola");
   var gesto = document.getElementById("gesto-texto");
   var idx = 0, giro = null;
   function girar(){
     giro = setInterval(function(){
-      ola.classList.add("troca");
+      if (reduzido) {
+        idx = (idx + 1) % OLAS.length;
+        ola.textContent = OLAS[idx][0]; ola.lang = OLAS[idx][2];
+        gesto.textContent = OLAS[idx][1]; gesto.lang = OLAS[idx][2];
+        return;
+      }
+      ola.classList.add("troca"); gesto.classList.add("troca");
       setTimeout(function(){
         idx = (idx + 1) % OLAS.length;
-        ola.textContent = OLAS[idx][0];
-        gesto.textContent = OLAS[idx][1];
-        ola.classList.remove("troca");
-      }, 1000);
-    }, 3400);
+        ola.textContent = OLAS[idx][0]; ola.lang = OLAS[idx][2];
+        gesto.textContent = OLAS[idx][1]; gesto.lang = OLAS[idx][2];
+        ola.classList.remove("troca"); gesto.classList.remove("troca");
+      }, 340);
+    }, 2600);
   }
+
+  var atoOla = document.getElementById("ola-ato");
+  var atoEscolha = document.getElementById("escolha");
 
   function paraOla(){
     if (fase !== "boot") return;
@@ -187,52 +185,85 @@
     document.body.classList.add("fase-ola");
     girar();
   }
-  function paraEscolha(){
+  function paraEscolha(animar){
     if (fase === "escolha") return;
     fase = "escolha"; limpar();
     if (giro) clearInterval(giro);
     document.body.classList.add("fase-escolha");
+    if (animar && !reduzido) {
+      atoEscolha.style.transition = "transform .62s cubic-bezier(.32,.72,0,1)";
+      atoOla.style.transition = "transform .62s cubic-bezier(.32,.72,0,1)";
+      requestAnimationFrame(function(){
+        atoEscolha.style.transform = "translateY(0)";
+        atoOla.style.transform = "translateY(-12%)";
+      });
+    } else {
+      atoEscolha.style.transform = "translateY(0)";
+      atoOla.style.transform = "translateY(-12%)";
+    }
   }
 
-  if (reduzido) {
-    paraEscolha();
-  } else {
-    /* boot: símbolo surge (2,4s), segura, some -> hello */
-    depois(3600, paraOla);
-  }
+  /* boot curto e imóvel: 1,5s de marca sólida, corte seco pro hello.
+     reduced-motion vê os mesmos atos, sem movimento. */
+  depois(1500, paraOla);
 
-  /* toque / clique avança um ato */
+  /* gesto com física: a tela segue o dedo; soltar decide por distância e velocidade */
+  var arrasto = null;
   document.addEventListener("pointerdown", function(e){
     if (e.target.closest("a")) return;
-    if (fase === "boot") paraOla();
-    else if (fase === "ola") paraEscolha();
+    arrasto = { y0: e.clientY, t0: performance.now(), dy: 0, moveu: false };
   });
-
-  /* deslize para cima avança, como no iPhone */
-  var y0 = null;
-  document.addEventListener("touchstart", function(e){ y0 = e.touches[0].clientY; }, {passive:true});
-  document.addEventListener("touchmove", function(e){
-    if (y0 === null) return;
-    if (y0 - e.touches[0].clientY > 56) {
-      y0 = null;
-      if (fase === "boot") paraOla();
-      else if (fase === "ola") paraEscolha();
+  document.addEventListener("pointermove", function(e){
+    if (!arrasto || fase !== "ola" || reduzido) return;
+    var dy = Math.min(0, e.clientY - arrasto.y0);
+    arrasto.dy = dy;
+    if (Math.abs(dy) > 6) arrasto.moveu = true;
+    if (arrasto.moveu) {
+      var h = innerHeight;
+      atoOla.style.transition = "none";
+      atoEscolha.style.transition = "none";
+      document.body.classList.add("fase-escolha");
+      atoEscolha.style.visibility = "visible";
+      atoOla.style.transform = "translateY(" + (dy * 0.32) + "px)";
+      atoEscolha.style.transform = "translateY(calc(100% + " + dy + "px))";
     }
-  }, {passive:true});
+  });
+  document.addEventListener("pointerup", function(e){
+    if (!arrasto) return;
+    var a = arrasto; arrasto = null;
+    var dt = Math.max(1, performance.now() - a.t0);
+    var velocidade = -a.dy / dt; /* px/ms pra cima */
+    if (fase === "boot") { if (!a.moveu) paraOla(); return; }
+    if (fase !== "ola") return;
+    if (!a.moveu) { paraEscolha(true); return; }        /* toque simples avança */
+    if (-a.dy > innerHeight * 0.18 || velocidade > 0.45) {
+      paraEscolha(true);                                  /* gesto completou */
+    } else {
+      /* volta com mola curta, sem salto binário */
+      atoOla.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)";
+      atoEscolha.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)";
+      atoOla.style.transform = "translateY(0)";
+      atoEscolha.style.transform = "translateY(100%)";
+      setTimeout(function(){
+        if (fase === "ola") {
+          document.body.classList.remove("fase-escolha");
+          atoEscolha.style.visibility = "";
+        }
+      }, 470);
+    }
+  });
+  document.addEventListener("pointercancel", function(){ arrasto = null; });
 
   document.addEventListener("keydown", function(e){
     if (e.key !== "Enter" && e.key !== " " && e.key !== "ArrowUp") return;
     if (fase === "boot") paraOla();
-    else if (fase === "ola") paraEscolha();
+    else if (fase === "ola") paraEscolha(true);
   });
 
-  /* escolha: guarda preferência, saída cinematográfica */
+  /* escolha: guarda a preferência e entra direto, sem véu cinematográfico */
   document.querySelectorAll("nav a[data-lingua]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      e.preventDefault();
+    a.addEventListener("click", function(){
       try { localStorage.setItem("againdex-lingua", a.dataset.lingua); } catch(err){}
-      document.body.classList.add("saindo");
-      setTimeout(function(){ location.href = a.getAttribute("href"); }, reduzido ? 60 : 820);
     });
   });
 })();
