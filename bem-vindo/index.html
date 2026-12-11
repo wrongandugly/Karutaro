@@ -1,181 +1,239 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-versao="2026-12-11c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AGAINDEX</title>
 <meta name="description" content="AGAINDEX — field-verified facts, with source and date.">
+<meta property="og:title" content="AGAINDEX">
+<meta property="og:description" content="Field-verified facts, with source and date.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif;
-    background:#fbfbfd;color:#1d1d1f;overflow:hidden;
-    -webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
+    background:#000;color:#1d1d1f;overflow:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    user-select:none;-webkit-user-select:none;touch-action:none;
   }
-  /* luz ambiente: profundidade, nao objeto */
-  .luz{position:fixed;inset:-20%;pointer-events:none;will-change:transform}
-  .luz i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
-  .luz i:nth-child(1){width:55vmax;height:55vmax;left:-12vmax;top:-22vmax;background:radial-gradient(circle,#dbe7ff,transparent 65%);animation:deriva 26s ease-in-out infinite alternate}
-  .luz i:nth-child(2){width:48vmax;height:48vmax;right:-16vmax;top:8vmax;background:radial-gradient(circle,#ffe9d6,transparent 65%);animation:deriva 32s ease-in-out infinite alternate-reverse}
-  .luz i:nth-child(3){width:42vmax;height:42vmax;left:22vmax;bottom:-26vmax;background:radial-gradient(circle,#e6f4ea,transparent 65%);animation:deriva 38s ease-in-out infinite alternate}
-  @keyframes deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vmax,2.5vmax,0) scale(1.08)}}
+  .ato{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
-  main{
-    position:relative;height:100dvh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:6dvh 24px calc(4dvh + env(safe-area-inset-bottom));
-    transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
-  }
-  body.saindo main{opacity:0;transform:scale(1.04)}
+  /* ---------- ATO 1 · boot: preto total, símbolo surge ---------- */
+  #boot{background:#000;z-index:30;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+  #boot svg{width:96px;height:auto;opacity:0;animation:bootSurge 2.4s cubic-bezier(.4,0,.2,1) .35s forwards}
+  @keyframes bootSurge{from{opacity:0}to{opacity:1}}
+  body.fase-ola #boot,body.fase-escolha #boot{opacity:0;pointer-events:none}
 
-  .ola-wrap{height:1.25em;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+  /* ---------- ATO 2 · hello: só a palavra ---------- */
+  #ola-ato{background:#fbfbfd;z-index:20;opacity:0;pointer-events:none;
+    transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
+  body.fase-ola #ola-ato{opacity:1;pointer-events:auto}
+  body.fase-escolha #ola-ato{opacity:0;pointer-events:none}
   #ola{
-    font-size:clamp(56px,13vw,120px);font-weight:200;letter-spacing:-.02em;line-height:1.1;
-    text-align:center;white-space:nowrap;
-    transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1),filter .9s;
+    font-size:clamp(64px,15vw,132px);font-weight:200;letter-spacing:-.022em;line-height:1.08;
+    text-align:center;white-space:nowrap;color:#1d1d1f;padding:0 16px;
+    transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.4,0,.2,1),filter 1s cubic-bezier(.4,0,.2,1);
   }
-  #ola.troca{opacity:0;transform:translateY(14px);filter:blur(6px)}
-  .sub{
-    font-size:clamp(15px,2.6vw,19px);font-weight:400;color:#6e6e73;text-align:center;
-    letter-spacing:.01em;margin-bottom:7dvh;max-width:34em;line-height:1.5;
-    animation:surge 1.2s .3s cubic-bezier(.4,0,.2,1) both;
+  #ola.troca{opacity:0;transform:translateY(10px);filter:blur(8px)}
+  .gesto{
+    position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    opacity:0;transition:opacity 1.2s ease .8s;
   }
-  @keyframes surge{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  body.fase-ola .gesto{opacity:1}
+  .gesto span{font-size:15px;font-weight:400;color:#86868b;letter-spacing:.01em;animation:respira 3.2s ease-in-out infinite}
+  @keyframes respira{0%,100%{opacity:.45}50%{opacity:1}}
+  .barra{width:134px;height:5px;border-radius:3px;background:#1d1d1f}
 
-  /* lista de linguas estilo iOS */
-  nav{
-    width:min(420px,100%);border-radius:18px;overflow:hidden;
-    background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
-    box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.07),inset 0 0 0 .5px rgba(0,0,0,.06);
-    animation:surge 1.2s .55s cubic-bezier(.4,0,.2,1) both;
-  }
-  nav a{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:17px 20px;text-decoration:none;color:#1d1d1f;
-    font-size:17px;font-weight:400;letter-spacing:.01em;
-    transition:background .35s;
-  }
-  nav a + a{box-shadow:inset 0 .5px 0 rgba(0,0,0,.09)}
-  nav a:hover{background:rgba(0,0,0,.03)}
-  nav a:active{background:rgba(0,0,0,.07)}
-  nav a .nome{font-weight:500}
-  nav a .trad{color:#86868b;font-size:14px;margin-left:10px}
-  nav a .seta{color:#c7c7cc;font-size:15px;font-weight:300;transition:transform .35s cubic-bezier(.4,0,.2,1),color .35s}
-  nav a:hover .seta{transform:translateX(3px);color:#86868b}
+  /* ---------- ATO 3 · escolha: lista estilo iOS ---------- */
+  #escolha{background:#f5f5f7;z-index:10;opacity:0;pointer-events:none;justify-content:flex-start;
+    padding:calc(11dvh + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+    transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+  body.fase-escolha #escolha{opacity:1;pointer-events:auto}
+  .escolha-inner{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;
+    transform:translateY(46px);transition:transform 1s cubic-bezier(.32,.72,0,1)}
+  body.fase-escolha .escolha-inner{transform:none}
+  .escolha-inner h1{font-size:clamp(30px,7vw,40px);font-weight:600;letter-spacing:-.02em;text-align:center}
+  .escolha-inner p{margin-top:10px;font-size:16px;color:#6e6e73;text-align:center;line-height:1.5}
+  nav{margin-top:44px;width:100%;border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.05),inset 0 0 0 .5px rgba(0,0,0,.05)}
+  nav a{display:flex;align-items:center;justify-content:space-between;
+    padding:17px 20px;font-size:18px;color:#1d1d1f;text-decoration:none;position:relative;
+    transition:background .25s ease}
+  nav a + a::before{content:"";position:absolute;top:0;left:20px;right:0;height:.5px;background:rgba(0,0,0,.12)}
+  nav a:active{background:#e9e9ee}
+  nav a:focus-visible{outline:2px solid #0066cc;outline-offset:-2px}
+  nav a .seta{color:#c7c7cc;font-size:20px;font-weight:300}
+  nav a small{display:block;font-size:13px;color:#86868b;margin-top:2px}
+  .sem-escolher{margin-top:30px;font-size:15px;color:#0066cc;text-decoration:none;padding:8px}
+  .versao{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));right:16px;
+    font-size:11px;color:#c7c7cc;letter-spacing:.02em}
 
-  .pular{margin-top:28px;animation:surge 1.2s .8s cubic-bezier(.4,0,.2,1) both}
-  .pular a{color:#0066cc;text-decoration:none;font-size:15px}
-  .pular a:hover{text-decoration:underline}
+  /* saída cinematográfica */
+  #veu{position:fixed;inset:0;background:#fbfbfd;z-index:40;opacity:0;pointer-events:none;
+    transition:opacity .8s cubic-bezier(.4,0,.2,1)}
+  body.saindo #veu{opacity:1}
 
-  footer{
-    position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));
-    text-align:center;font-size:11px;font-weight:600;letter-spacing:.42em;color:#aeaeb2;
-    text-indent:.42em;animation:surge 1.2s 1s cubic-bezier(.4,0,.2,1) both;
-  }
   @media (prefers-reduced-motion:reduce){
-    .luz i{animation:none}
-    #ola,.sub,nav,.pular,footer{animation:none;transition:none}
-    main{transition:none}
+    #boot svg{animation:none;opacity:1}
+    .gesto span{animation:none;opacity:.8}
+    #ola,.escolha-inner,#boot,#ola-ato,#escolha{transition-duration:.15s}
   }
 </style>
+<noscript><style>
+  #boot,#ola-ato{display:none}
+  #escolha{opacity:1;pointer-events:auto}
+  .escolha-inner{transform:none}
+</style></noscript>
 </head>
 <body>
-<div class="luz" id="luz" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<main>
-  <div class="ola-wrap"><div id="ola">Hello</div></div>
-  <p class="sub">Field-verified facts, with source and date.<br>Choose your language to begin.</p>
+  <!-- ATO 1 · boot -->
+  <section class="ato" id="boot" aria-hidden="true">
+    <svg viewBox="0 0 200 170" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-label="AGAINDEX">
+      <!-- olhão: oval alto de rabiscos, centro branco vazio -->
+      <ellipse cx="72" cy="58" rx="34" ry="48"/>
+      <ellipse cx="72" cy="58" rx="37" ry="51" transform="rotate(-4 72 58)" opacity=".65"/>
+      <ellipse cx="72" cy="58" rx="31" ry="45" transform="rotate(3 72 58)" opacity=".45"/>
+      <!-- olhinho -->
+      <ellipse cx="150" cy="66" rx="15" ry="21"/>
+      <ellipse cx="150" cy="66" rx="17" ry="23" transform="rotate(-5 150 66)" opacity=".6"/>
+      <!-- sorriso fino ondulado, ponta direita subindo -->
+      <path d="M38 128 Q74 146 108 136 Q140 127 164 108"/>
+      <!-- dentes pendurados do lado direito -->
+      <path d="M118 133 v14 M132 129 v14 M146 122 v13" stroke-width="2.6"/>
+    </svg>
+  </section>
 
-  <nav aria-label="Language">
-    <a href="../casa/ja/" data-lang="ja"><span><span class="nome">日本語</span><span class="trad">Japanese</span></span><span class="seta">›</span></a>
-    <a href="../casa/en/" data-lang="en"><span><span class="nome">English</span></span><span class="seta">›</span></a>
-    <a href="../casa/" data-lang="pt"><span><span class="nome">Português</span><span class="trad">Portuguese</span></span><span class="seta">›</span></a>
-  </nav>
+  <!-- ATO 2 · hello -->
+  <section class="ato" id="ola-ato">
+    <div id="ola">Hello</div>
+    <div class="gesto" aria-hidden="true">
+      <span id="gesto-texto">Deslize para cima</span>
+      <div class="barra"></div>
+    </div>
+  </section>
 
-  <p class="pular"><a href="../casa/" id="skip">Continue without choosing</a></p>
-</main>
+  <!-- ATO 3 · escolha -->
+  <section class="ato" id="escolha">
+    <div class="escolha-inner">
+      <h1>Idioma</h1>
+      <p>Language &middot; 言語</p>
+      <nav aria-label="Idioma / Language / 言語">
+        <a href="../casa/ja/" data-lingua="ja"><span>日本語<small>Japanese</small></span><span class="seta">&#8250;</span></a>
+        <a href="../casa/en/" data-lingua="en"><span>English<small>Inglês</small></span><span class="seta">&#8250;</span></a>
+        <a href="../casa/" data-lingua="pt"><span>Português<small>Portuguese</small></span><span class="seta">&#8250;</span></a>
+      </nav>
+      <a class="sem-escolher" href="../casa/">Entrar sem escolher</a>
+    </div>
+    <div class="versao">versão 2026-12-11c</div>
+  </section>
 
-<footer>AGAINDEX<br><span id="versao" style="letter-spacing:.08em;text-transform:none;font-weight:400"></span></footer>
+  <div id="veu"></div>
 
 <script>
-const VERSAO = "2026-12-11b";
-// Auto-atualizacao: se o navegador serviu uma copia velha da pagina, busca a
-// versao atual e recarrega uma vez (mesmo mecanismo da pagina de envio JVGT).
-// Silencioso se falhar (sem sinal etc.).
-(async () => {
-  try {
-    const r = await fetch(location.pathname + "?checa=" + Date.now(), { cache: "no-store" });
-    const texto = await r.text();
-    const m = texto.match(/const VERSAO = "([^"]+)"/);
-    if (m && m[1] !== VERSAO && !location.search.includes("v=" + m[1])) {
-      const q = new URLSearchParams(location.search);
-      q.set("v", m[1]);
-      location.replace(location.pathname + "?" + q.toString());
-    }
-  } catch (e) { /* sem sinal: segue com a copia que tem */ }
-})();
 (function(){
   "use strict";
-  var KEY="againdex-lang";
-  var params=new URLSearchParams(location.search);
-  // Abrir /bem-vindo/ de proposito SEMPRE mostra a pre-pagina: nenhum
-  // redirect automatico por preferencia guardada. ?mostrar=1 (ou ?trocar)
-  // tambem limpa a preferencia, pra testar como primeira visita.
-  if(params.has("mostrar")||params.has("trocar")){
-    try{localStorage.removeItem(KEY);}catch(e){}
-  }
-  document.getElementById("versao").textContent="versão "+VERSAO;
+  var VERSAO = "2026-12-11c";
+  var params = new URLSearchParams(location.search);
+  if (params.has("mostrar")) { try { localStorage.removeItem("againdex-lingua"); } catch(e){} }
 
-  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* anti-cache: se o navegador servir cópia velha, busca a atual uma vez */
+  try {
+    if (!sessionStorage.getItem("bv-checou-" + VERSAO)) {
+      sessionStorage.setItem("bv-checou-" + VERSAO, "1");
+      fetch("index.html?checa=" + Date.now(), {cache:"no-store"})
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+          var m = t.match(/data-versao="([^"]+)"/);
+          if (m && m[1] !== VERSAO) location.replace(location.pathname + "?v=" + m[1] + (params.has("mostrar") ? "&mostrar=1" : ""));
+        }).catch(function(){});
+    }
+  } catch(e){}
 
-  /* o "Hello" que respira: uma lingua de cada vez, devagar */
-  var olas=["Hello","こんにちは","Olá","Hola","안녕하세요","Bonjour"];
-  var i=0,ola=document.getElementById("ola");
-  if(!reduced){
-    setInterval(function(){
+  var reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fase = "boot";
+  var timers = [];
+  function depois(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function limpar(){ timers.forEach(clearTimeout); timers = []; }
+
+  /* línguas do hello, com o gesto na mesma língua */
+  var OLAS = [
+    ["Hello", "Swipe up"],
+    ["こんにちは", "上にスワイプ"],
+    ["Olá", "Deslize para cima"],
+    ["Hola", "Desliza hacia arriba"],
+    ["안녕하세요", "위로 스와이프"],
+    ["Bonjour", "Balayez vers le haut"]
+  ];
+  var ola = document.getElementById("ola");
+  var gesto = document.getElementById("gesto-texto");
+  var idx = 0, giro = null;
+  function girar(){
+    giro = setInterval(function(){
       ola.classList.add("troca");
       setTimeout(function(){
-        i=(i+1)%olas.length;
-        ola.textContent=olas[i];
+        idx = (idx + 1) % OLAS.length;
+        ola.textContent = OLAS[idx][0];
+        gesto.textContent = OLAS[idx][1];
         ola.classList.remove("troca");
-      },900);
-    },3400);
+      }, 1000);
+    }, 3400);
   }
 
-  /* profundidade: a luz segue, quase sem se notar */
-  var luz=document.getElementById("luz"),tx=0,ty=0,cx=0,cy=0;
-  if(!reduced){
-    addEventListener("pointermove",function(e){
-      tx=(e.clientX/innerWidth-.5)*-26;
-      ty=(e.clientY/innerHeight-.5)*-18;
-    },{passive:true});
-    addEventListener("deviceorientation",function(e){
-      if(e.gamma==null)return;
-      tx=Math.max(-26,Math.min(26,e.gamma*-.7));
-      ty=Math.max(-18,Math.min(18,(e.beta-45)*-.45));
-    },{passive:true});
-    (function anima(){
-      cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
-      luz.style.transform="translate3d("+cx+"px,"+cy+"px,0)";
-      requestAnimationFrame(anima);
-    })();
+  function paraOla(){
+    if (fase !== "boot") return;
+    fase = "ola"; limpar();
+    document.body.classList.add("fase-ola");
+    girar();
+  }
+  function paraEscolha(){
+    if (fase === "escolha") return;
+    fase = "escolha"; limpar();
+    if (giro) clearInterval(giro);
+    document.body.classList.add("fase-escolha");
   }
 
-  /* saida cinematografica ao escolher */
-  function ir(href){
-    if(reduced){location.href=href;return;}
-    document.body.classList.add("saindo");
-    setTimeout(function(){location.href=href;},680);
+  if (reduzido) {
+    paraEscolha();
+  } else {
+    /* boot: símbolo surge (2,4s), segura, some -> hello */
+    depois(3600, paraOla);
   }
-  document.querySelectorAll("nav a[data-lang]").forEach(function(a){
-    a.addEventListener("click",function(ev){
-      ev.preventDefault();
-      try{localStorage.setItem(KEY,a.dataset.lang);}catch(err){}
-      ir(a.getAttribute("href"));
-    });
+
+  /* toque / clique avança um ato */
+  document.addEventListener("pointerdown", function(e){
+    if (e.target.closest("a")) return;
+    if (fase === "boot") paraOla();
+    else if (fase === "ola") paraEscolha();
   });
-  document.getElementById("skip").addEventListener("click",function(ev){
-    ev.preventDefault(); ir("../casa/");
+
+  /* deslize para cima avança, como no iPhone */
+  var y0 = null;
+  document.addEventListener("touchstart", function(e){ y0 = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener("touchmove", function(e){
+    if (y0 === null) return;
+    if (y0 - e.touches[0].clientY > 56) {
+      y0 = null;
+      if (fase === "boot") paraOla();
+      else if (fase === "ola") paraEscolha();
+    }
+  }, {passive:true});
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "ArrowUp") return;
+    if (fase === "boot") paraOla();
+    else if (fase === "ola") paraEscolha();
+  });
+
+  /* escolha: guarda preferência, saída cinematográfica */
+  document.querySelectorAll("nav a[data-lingua]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      try { localStorage.setItem("againdex-lingua", a.dataset.lingua); } catch(err){}
+      document.body.classList.add("saindo");
+      setTimeout(function(){ location.href = a.getAttribute("href"); }, reduzido ? 60 : 820);
+    });
   });
 })();
 </script>
