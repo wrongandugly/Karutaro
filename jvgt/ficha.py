@@ -98,6 +98,18 @@ def marcar_status(ficha, pergunta_id, status):
     return ficha
 
 
+def queimar_ficha(ficha, motivo=None, em=None):
+    """Leva queimada (vazou/muito vista): toda pergunta vira
+    'queimada' e a foto ganha data de aposentadoria. Nao apaga
+    historico (aplicacoes/modelos ficam)."""
+    for p in ficha.get("perguntas", []):
+        p["status"] = "queimada"
+    ficha["aposentar_em"] = em or agora()
+    if motivo:
+        ficha["motivo_queima"] = motivo
+    return ficha
+
+
 def resumo_publico(fichas, leva_atual=None):
     """Índice público seguro: só contagens e metadado não sensível."""
     por_categoria, por_tema, por_status = {}, {}, {}
