@@ -113,6 +113,23 @@ _e = _ue.HTTPError("https://x", 404, "nf", {}, _Resp())
 confere("causa http", juiz._causa(_e).startswith("HTTP 404"), True)
 
 
+# --- ficha: juiz incrementa aplicação, ausência não conta ---
+import ficha as ficha_mod
+ficha_t = ficha_mod.criar_ficha(b"x", arquivo="f.jpg", leva="teste",
+                                perguntas=prova["fotos"][0]["perguntas"])
+ficha_mod.registrar_aplicacao(ficha_t, "modelo/a", "com_aviso",
+                              data="2026-12-11T00:00:00+09:00")
+confere("aplicacoes incrementa", ficha_t["aplicacoes"], 1)
+confere("modelo registrado",
+        ficha_t["modelos_que_viram"][0]["modelo"], "modelo/a")
+ficha_mod.marcar_status(ficha_t, "q1", "queimada")
+confere("status queimada",
+        [p["status"] for p in ficha_t["perguntas"]],
+        ["queimada", "ativa"])
+resumo_inv = ficha_mod.resumo_publico([ficha_t], leva_atual="teste")
+confere("inventario sem sensivel",
+        ficha_mod.SENSIVEIS & set(resumo_inv), set())
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO JUIZ PASSARAM")
