@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeatherFit — o veredito de hoje · AGAINDEX</title>
+<meta name="description" content="O bom-dia da casa: tempo, céu, calendário, temporada, bolso e rua — o real com selo, a ficção rotulada.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:#f4f4f2; color:#111; }
+  .wrap { max-width:560px; margin:0 auto; padding:0 14px 44px; }
+  header { padding:20px 2px 6px; }
+  .brand { font-size:13px; font-weight:900; letter-spacing:2px; color:#888; }
+  h1 { font-size:34px; font-weight:900; letter-spacing:.5px; }
+  .sub { font-size:13.5px; color:#555; margin-top:4px; line-height:1.5; }
+  .veredito { background:#111; color:#fff; border-radius:16px; padding:18px; margin:16px 0; }
+  .veredito .rot { font-size:11px; font-weight:800; letter-spacing:2px; color:#ffd34d; }
+  .veredito .grande { font-size:26px; font-weight:900; line-height:1.25; margin-top:6px; }
+  .veredito .linha { font-size:13.5px; color:#ccc; margin-top:8px; line-height:1.55; }
+  .selo { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:20px; vertical-align:2px; margin-left:7px; }
+  .selo.real { background:#1d7a3a; color:#fff; }
+  .selo.ficcao { background:#eee; color:#666; border:1.5px dashed #999; }
+  .selo.naodiz { background:#fff; color:#111; border:1.5px solid #111; }
+  .abas { display:flex; gap:7px; flex-wrap:wrap; margin:18px 0 12px; }
+  .aba { border:2px solid #111; background:#fff; border-radius:22px; padding:8px 13px; font-size:13.5px; font-weight:800; cursor:pointer; }
+  .aba.on { background:#111; color:#fff; }
+  .grade { display:grid; grid-template-columns:1fr; gap:12px; }
+  .cartao { background:#fff; border:2px solid #111; border-radius:14px; padding:14px 16px; }
+  .cartao .nome { font-size:16px; font-weight:900; }
+  .cartao .linha { font-size:13.5px; color:#444; line-height:1.55; margin-top:5px; }
+  .cartao.tempo { border-color:#2f6fd0; } .cartao.tempo .nome { color:#2f6fd0; }
+  .cartao.ceu { border-color:#5b4bc4; } .cartao.ceu .nome { color:#5b4bc4; }
+  .cartao.cal { border-color:#d03a2f; } .cartao.cal .nome { color:#d03a2f; }
+  .cartao.temp { border-color:#e56aa0; } .cartao.temp .nome { color:#c2437e; }
+  .cartao.bolso { border-color:#c9a227; } .cartao.bolso .nome { color:#97760f; }
+  .cartao.rua { border-color:#2e8b57; } .cartao.rua .nome { color:#2e8b57; }
+  .ficcao-box { margin-top:16px; border:2px dashed #999; border-radius:14px; padding:14px 16px; background:#fff; }
+  footer { margin-top:26px; font-size:12.5px; color:#666; line-height:1.6; text-align:center; }
+  footer a { color:#111; font-weight:700; }
+  @media (min-width:900px) {
+    .wrap { max-width:1120px; padding:0 28px 56px; }
+    h1 { font-size:46px; }
+    .grade { grid-template-columns:1fr 1fr 1fr; gap:16px; }
+    .veredito .grande { font-size:34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">AGAINDEX · TODO DIA</div>
+    <h1>WeatherFit</h1>
+    <div class="sub">O veredito de hoje em um minuto — e, embaixo, as abas pra decidir o dia. O real leva selo; a ficção, rótulo.</div>
+  </header>
+
+  <section class="veredito" aria-live="polite">
+    <div class="rot">VEREDITO DE HOJE <span class="selo real">REAL</span></div>
+    <div class="grande" id="v-grande">Lendo o céu…</div>
+    <div class="linha" id="v-linha">Buscando a previsão da sua região (Open-Meteo). Se não responder, a casa diz NÃO DIZ — não inventa.</div>
+  </section>
+
+  <nav class="abas" id="abas" aria-label="Atividades"></nav>
+  <div class="cartao" id="atividade" style="margin-bottom:16px"></div>
+
+  <div class="grade">
+    <div class="cartao tempo"><span class="nome">TEMPO</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-tempo">—</div></div>
+    <div class="cartao ceu"><span class="nome">CÉU</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-ceu">—</div></div>
+    <div class="cartao cal"><span class="nome">CALENDÁRIO</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-cal">—</div></div>
+    <div class="cartao temp"><span class="nome">TEMPORADA</span><span class="selo real">REAL</span>
+      <div class="linha" id="c-temp">—</div></div>
+    <div class="cartao bolso"><span class="nome">BOLSO</span><span class="selo naodiz">NÃO DIZ</span>
+      <div class="linha">A cesta da semana mora na sala <a href="vale-laudo2.html">QUANTO?</a> — aqui a casa não repete número sem a data do lado.</div></div>
+    <div class="cartao rua"><span class="nome">RUA</span><span class="selo naodiz">NÃO DIZ</span>
+      <div class="linha">Trânsito e rua ao vivo ainda não têm fonte ligada nesta sala. Quando tiver, entra com selo e hora.</div></div>
+  </div>
+
+  <div class="ficcao-box">
+    <span class="nome" style="font-weight:900">SORTE DO DIA</span><span class="selo ficcao">FICÇÃO ROTULADA</span>
+    <div class="linha" id="c-sorte" style="font-size:13.5px;color:#444;line-height:1.55;margin-top:5px"></div>
+  </div>
+
+  <footer>
+    Tempo e céu: Open-Meteo, buscados agora no seu aparelho.<br>
+    <a href="index.html">← voltar pra casa</a> · AGAINDEX
+  </footer>
+</div>
+<script>
+(function () {
+  var hoje = new Date();
+  var DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  // feriados JP 2026/27 (Cabinet Office, extraído 2026-12-01)
+  var FERIADOS = {"2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日","2026-12-31":"大晦日","2027-01-01":"元日"};
+  var chave = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  document.getElementById("c-cal").textContent =
+    "Hoje é " + DIAS[hoje.getDay()] + ", " + hoje.getDate() + " de " + MESES[hoje.getMonth()] + " de " + hoje.getFullYear() +
+    (FERIADOS[chave] ? " — feriado no Japão (" + FERIADOS[chave] + ")." : ". Dia comum no calendário japonês.");
+  var TEMPORADAS = ["inverno fundo: onsen e neve mandam no fim de semana","fim do inverno: ameixa florescendo, frio cedendo","começo da primavera: sakura no radar","sakura e começo do ano fiscal","verde novo, Golden Week no começo do mês","tsuyu: guarda-chuva vira equipamento","verão: calor e umidade no talo","verão no auge: festival e kakigori","fim do verão: tufões no radar","outono: koyo descendo do norte","koyo e frio chegando","inverno chegando: iluminação e onsen"];
+  document.getElementById("c-temp").textContent = MESES[hoje.getMonth()] + " no Japão — " + TEMPORADAS[hoje.getMonth()] + ".";
+  // sorte do dia: ficção rotulada, regra determinística publicada
+  var CORES = ["azul","vermelho","verde","amarelo","roxo","rosa","branco","preto"];
+  var ITENS = ["uma moeda no bolso","o guarda-chuva pequeno","um lenço","a garrafa cheia","um caderno","fones de ouvido","uma bala"];
+  var semente = hoje.getFullYear()*372 + (hoje.getMonth()+1)*31 + hoje.getDate();
+  document.getElementById("c-sorte").textContent =
+    "Talismã de hoje: cor " + CORES[semente % CORES.length] + " e " + ITENS[semente % ITENS.length] +
+    ". É jogo, não dado — a regra é a data virando número, publicada aqui mesmo.";
+
+  var ATIVIDADES = [
+    { id:"sair", nome:"🚶 Sair", regra:function(w){ return w.chuva >= 50 ? ["Leva guarda-chuva","Chance de chuva de " + w.chuva + "% hoje."] : ["Sai sem guarda-chuva","Chance de chuva de só " + w.chuva + "% hoje."]; } },
+    { id:"correr", nome:"🏃 Correr", regra:function(w){ return (w.tmax >= 30) ? ["Corre cedo ou à noite","Máxima de " + w.tmax + "°C — meio-dia é castigo."] : ["Dá pra correr","Máxima de " + w.tmax + "°C, vento de " + w.vento + " km/h."]; } },
+    { id:"roupa", nome:"👕 Lavar roupa", regra:function(w){ return w.chuva >= 40 ? ["Seca dentro de casa","Chuva provável (" + w.chuva + "%)."] : ["Estende fora","Chuva improvável (" + w.chuva + "%), vento de " + w.vento + " km/h ajuda a secar."]; } },
+    { id:"dirigir", nome:"🚗 Dirigir", regra:function(w){ return w.vento >= 40 ? ["Vento forte na estrada","Rajadas de " + w.vento + " km/h — duas mãos no volante."] : ["Estrada tranquila pelo tempo","Vento de " + w.vento + " km/h, chuva " + w.chuva + "%. Trânsito: NÃO DIZ nesta sala."]; } },
+    { id:"banho", nome:"♨️ Banho", regra:function(w){ return w.tmin <= 5 ? ["Dia de onsen","Mínima de " + w.tmin + "°C pede água quente. Veja os banhos lidos no diretório da casa."] : ["Banho normal resolve","Mínima de " + w.tmin + "°C — onsen é gosto, não necessidade."]; } },
+    { id:"dormir", nome:"🌙 Dormir", regra:function(w){ return w.tmin <= 3 ? ["Cobertor pesado","Mínima de " + w.tmin + "°C esta noite."] : ["Noite amena","Mínima de " + w.tmin + "°C esta noite."]; } }
+  ];
+  var tempo = null, abaAtual = "sair";
+  var nav = document.getElementById("abas");
+  ATIVIDADES.forEach(function(a){
+    var b = document.createElement("button");
+    b.className = "aba" + (a.id === abaAtual ? " on" : "");
+    b.textContent = a.nome;
+    b.onclick = function(){ abaAtual = a.id;
+      nav.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); mostraAtividade(); };
+    nav.appendChild(b);
+  });
+  function mostraAtividade(){
+    var a = ATIVIDADES.filter(function(x){ return x.id === abaAtual; })[0];
+    var caixa = document.getElementById("atividade");
+    if (!tempo) {
+      caixa.innerHTML = '<span class="nome">' + a.nome + '</span><span class="selo naodiz">NÃO DIZ</span>' +
+        '<div class="linha">Sem previsão lida ainda — a casa não chuta veredito.</div>';
+      return;
+    }
+    var r = a.regra(tempo);
+    caixa.innerHTML = '<span class="nome">' + a.nome + ": " + r[0] + '</span><span class="selo real">REAL</span>' +
+      '<div class="linha">' + r[1] + ' Regra da casa sobre a previsão de hoje.</div>';
+  }
+  mostraAtividade();
+
+  function falhou(){
+    document.getElementById("v-grande").textContent = "Hoje a casa diz: NÃO DIZ.";
+    document.getElementById("v-linha").textContent = "A previsão não respondeu. Sem fonte, sem veredito — tente de novo daqui a pouco.";
+    document.getElementById("c-tempo").textContent = "NÃO DIZ — fonte do tempo fora do ar agora.";
+    document.getElementById("c-ceu").textContent = "NÃO DIZ — sem leitura do céu agora.";
+  }
+  function busca(lat, lon, onde){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset" +
+      "&current=temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=1";
+    fetch(url).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      var dia = d.daily;
+      tempo = { tmax: Math.round(dia.temperature_2m_max[0]), tmin: Math.round(dia.temperature_2m_min[0]),
+                chuva: dia.precipitation_probability_max[0] || 0, vento: Math.round(dia.wind_speed_10m_max[0]) };
+      var agora = Math.round(d.current.temperature_2m);
+      document.getElementById("v-grande").textContent =
+        tempo.chuva >= 50 ? "Hoje chove. Guarda-chuva na mão." :
+        tempo.tmax >= 30 ? "Hoje esquenta. Água e sombra." :
+        tempo.tmin <= 3 ? "Hoje gela. Casaco de verdade." : "Hoje o dia está a seu favor.";
+      document.getElementById("v-linha").textContent =
+        onde + ": agora " + agora + "°C, máxima " + tempo.tmax + "°C, mínima " + tempo.tmin +
+        "°C, chance de chuva " + tempo.chuva + "%, vento até " + tempo.vento + " km/h. Fonte: Open-Meteo, lida agora.";
+      document.getElementById("c-tempo").textContent =
+        "Agora " + agora + "°C · máxima " + tempo.tmax + "°C · mínima " + tempo.tmin + "°C · chuva " + tempo.chuva + "% · vento " + tempo.vento + " km/h.";
+      document.getElementById("c-ceu").textContent =
+        "Sol nasce às " + dia.sunrise[0].slice(11,16) + " e se põe às " + dia.sunset[0].slice(11,16) + " (hora de Tóquio).";
+      mostraAtividade();
+    }).catch(falhou);
+  }
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(p){ busca(p.coords.latitude.toFixed(3), p.coords.longitude.toFixed(3), "Na sua região"); },
+      function(){ busca(36.139, 139.455, "Em Gyoda, Saitama (sem sua localização)"); },
+      { timeout: 4000 });
+  } else {
+    busca(36.139, 139.455, "Em Gyoda, Saitama");
+  }
+})();
+</script>
+</body>
+</html>
