@@ -201,6 +201,14 @@ def main():
         ok(nome_lixo("tabelog.com (página de verificação de "
                      "segurança)") is not None,
            "nome_lixo pega domínio com sufixo (página de bot-check)")
+        ok(empacotador._fonte_barrada(
+               {"url": "https://onsen.nifty.com/x/"})
+           and empacotador._fonte_barrada(
+               {"url": "http://www.tif.ne.jp/y"})
+           and not empacotador._fonte_barrada(
+               {"url": "https://exemplo.jp/nifty.com"})
+           and not empacotador._fonte_barrada({"url": ""}),
+           "fonte barrada: nifty/tif fora, menção em caminho não")
         mets = empacotador.metricas_de(linhas, stats, quar)
         ok(mets["quarentena_nomes_lixo"]["linhas_excluidas"] == 5
            and len(mets["quarentena_nomes_lixo"]["nomes"]) == 2,
