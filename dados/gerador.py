@@ -29,6 +29,7 @@ import json
 import re
 from pathlib import Path
 
+from dados.empacotador import segundo_a_fonte
 from dados.nomes import nome_lixo
 
 ALVOS = {"politica_local": 120, "preco_datado": 80,
@@ -100,7 +101,30 @@ def gerar(linhas, excluir=()):
     por_cat = {c: [] for c in ALVOS}
     quar = {}
     ignoradas = 0
+    segundo_ignoradas = 0
+    nao_diz_com_veredito = 0
+    # (lugar, tópico) com veredito afirmado em alguma fonte:
+    # o NÃO DIZ de outra fonte não vira pergunta — a pergunta
+    # é genérica ("segundo a fonte oficial...") e a resposta
+    # "não diz" brigaria com o veredito que existe
+    # (julgamento 2026-12-11)
+    afirmados = set()
     for l in linhas:
+        if l["categoria"] != "nao_diz":
+            p = _partes(l["fato"])
+            if p:
+                afirmados.add((p[0], p[1]))
+    for l in linhas:
+        # camada SEGUNDO A FONTE não entra nos gabaritos
+        # "segundo a fonte oficial" — ignorada e contada
+        if segundo_a_fonte(l):
+            segundo_ignoradas += 1
+            continue
+        if l["categoria"] == "nao_diz":
+            p = _partes(l["fato"])
+            if p and (p[0], p[1]) in afirmados:
+                nao_diz_com_veredito += 1
+                continue
         # defesa em profundidade: mesmo que um dataset antigo (ou
         # montado à mão) traga nome-lixo, ele não vira pergunta —
         # ignorado, contado e listado no resumo (nome_lixo)
@@ -152,6 +176,9 @@ def gerar(linhas, excluir=()):
         "nomes": [{"nome": n, "motivo": m}
                   for n, m in sorted(quar.items())],
     }
+    resumo["segundo_a_fonte_ignoradas"] = segundo_ignoradas
+    resumo["nao_diz_com_veredito_em_outra_fonte"] = (
+        nao_diz_com_veredito)
     return perguntas, resumo
 
 
