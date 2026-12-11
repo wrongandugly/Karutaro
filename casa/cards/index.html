@@ -232,6 +232,52 @@ body{padding-bottom:84px}
  .bidask b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.mycard,.fab{transition:none}.mycard:active,.fab:active{transform:none}}
+
+/* ===== Modo pack: foto com varias cartas, ranking por valor conferido ===== */
+dialog#packDlg{max-width:980px}
+#packDlg .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.packwrap{padding:22px}
+.packwrap h3{font-size:21px;letter-spacing:-.01em;margin-bottom:4px}
+.packwrap .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:14px;max-width:680px}
+.packstage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:12px}
+.packstage img{display:block;width:100%;height:auto;pointer-events:none}
+.packbox{position:absolute;border:2.5px solid #30d158;border-radius:8px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.packbox.sel{border-color:#e60012}
+.packbox b{position:absolute;top:-13px;left:-9px;background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.packbox.sel b{background:#e60012}
+.packstatus{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#f5f5f7;color:#1d1d1f}
+.packstatus.warn{border:1px solid #ffd60a;background:#fffbe6}
+.packstatus.ok{border:1px solid #30d158;background:#f2fbf5}
+.packrank{display:grid;gap:10px;margin-top:16px}
+.packitem{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:12px;align-items:start}
+.packitem.topo{border:2px solid #f5b301;background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 10px 26px rgba(245,179,1,.20)}
+.packitem .ph img{width:86px;border-radius:8px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.packitem .pos{font-size:12px;font-weight:800;letter-spacing:.06em;color:#6e6e73;text-transform:uppercase}
+.packitem.topo .pos{color:#b45309}
+.packitem .pnome{font-weight:800;font-size:16.5px;line-height:1.3;margin:2px 0;overflow-wrap:anywhere}
+.packitem .pvalor{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-top:5px}
+.packitem .pvalor small{font-size:11px;color:#6e6e73;font-weight:700}
+.packitem .semvalor{font-size:16px;font-weight:800;color:#6e6e73;margin-top:5px}
+.packitem .fonte{font-size:12px}
+.packitem .pflds{display:grid;grid-template-columns:1.4fr .8fr .7fr;gap:8px;margin-top:10px}
+.packitem .pflds label{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#6e6e73;text-transform:uppercase;display:block;margin-bottom:4px}
+.packitem .pflds input{width:100%;border:1px solid #d2d2d7;border-radius:9px;padding:9px 10px;font-size:14.5px;background:#fff}
+.packitem .pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.packitem .pacts button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.packitem .pacts button.del{color:#c81e1e}
+.packbtns{display:grid;gap:9px;margin-top:16px}
+#packDlg [hidden]{display:none!important}
+.packbtns .btn{min-height:52px}
+@media(max-width:640px){
+ .packwrap{padding:16px 14px 22px}
+ .packitem{grid-template-columns:64px 1fr;gap:10px;padding:10px}
+ .packitem .ph img{width:64px}
+ .packitem .pflds{grid-template-columns:1fr 1fr}
+ .packitem .pflds .wide{grid-column:1/-1}
+ .packitem .pnome{font-size:15px}
+ .packitem .pvalor{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.packitem{transition:none}}
 </style></head><body>
 <header class="top"><div class="topin">
 <a class="logo" href="../">AGAINDEX<b>.</b></a>
@@ -253,6 +299,7 @@ body{padding-bottom:84px}
 <div class="toolbar">
 <button class="abtn" id="btnAdd">＋ Adicionar minha carta</button>
 <button class="abtn ghost" id="btnExemplo">Testar com carta de exemplo</button>
+<button class="abtn ghost" id="btnPack">🎴 Abrir pack (5 cartas)</button>
 <span class="sp"></span>
 <input type="search" id="myq" placeholder="Buscar na minha coleção…" aria-label="Buscar na minha coleção">
 <select id="mysort" aria-label="Ordenar minha coleção"><option value="novo">Mais recentes</option><option value="valor">Maior valor</option><option value="nome">Nome</option><option value="jogo">Jogo</option></select>
@@ -316,6 +363,30 @@ body{padding-bottom:84px}
 <button class="btn favb" id="btnBaixar" type="button">Baixar a foto limpa (JPG)</button>
 <p class="sim">Limite honesto do corte: ele procura um retângulo que se destaca do fundo. Funciona melhor com a carta inteira na foto, fundo de outra cor e luz sem reflexo forte. Sleeve brilhando, carta da mesma cor da mesa ou canto cortado na foto podem enganar a detecção — aí os pontos vermelhos são o ajuste fino, e o resultado é o que você aprovar na prévia.</p>
 </div>
+</div>
+</dialog>
+
+
+<dialog id="packDlg" aria-label="Abrir pack: foto com várias cartas">
+<button class="close" id="packClose" aria-label="Fechar">✕</button>
+<div class="packwrap">
+<h3>🎴 Abrir pack — qual carta vale mais?</h3>
+<div class="sub">Tire uma foto das cartas do pack <b>lado a lado, sem sobrepor</b>, sobre uma mesa de cor diferente. A página acha cada carta, corta, identifica no aparelho e ordena pelo <b>valor de referência conferido</b> do catálogo da casa — com fonte e data. Carta sem valor conferido fica fora do ranking de preço: nunca ¥0, nunca chute. A foto não sai do aparelho.</div>
+<div class="drop" id="packDrop" role="button" tabindex="0"><b>Toque pra escolher a foto do pack</b><br>5 cartas lado a lado, inteiras no quadro<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
+<input type="file" id="packFile" accept="image/*" hidden>
+<div class="toolbar" style="margin-top:12px">
+<button class="abtn ghost" id="btnPackExemplo" type="button">Testar com pack de exemplo</button>
+<button class="abtn ghost" id="btnPackManual" type="button" hidden>＋ Carta que faltou</button>
+<button class="abtn ghost" id="btnPackTrocar" type="button" hidden>Trocar foto</button>
+</div>
+<div class="packstage" id="packStage" hidden><img id="packImg" alt="Foto do pack com várias cartas"></div>
+<div class="packstatus" id="packStatus" hidden></div>
+<div class="packrank" id="packRank"></div>
+<div class="packbtns" id="packBtns" hidden>
+<button class="btn buy" id="btnPackSalvarTodas" type="button">Salvar todas na coleção</button>
+<button class="btn sell" id="btnPackSalvarTopo" type="button">Salvar só a destacada</button>
+</div>
+<p class="sim">Limite honesto: cartas sobrepostas, sleeve brilhando, foto torta ou mesa da mesma cor da carta podem enganar a detecção e a leitura. Se um quadro verde errar, toque em <b>Ajustar cantos</b> na carta e arraste os pontos vermelhos. O valor é referência de mercado com fonte e data — não promessa de venda — e vale pra condição A (美品); carta danificada vale menos.</p>
 </div>
 </dialog>
 
@@ -484,7 +555,8 @@ function renderMinhas(){
  :`<div class="emptybox"><b>${minhas.length?"Nada com essa busca.":"Sua coleção começa com uma foto."}</b><br>
    Suba a foto de uma carta sua: a página acha os cantos, corta o fundo e deixa a carta limpa, estilo foto de produto — sem a foto sair do aparelho.<br>
    <button class="abtn" onclick="abrirEditor()">＋ Adicionar minha carta</button>
-   <button class="abtn ghost" onclick="cartaExemplo()">Testar com carta de exemplo</button></div>`;
+   <button class="abtn ghost" onclick="cartaExemplo()">Testar com carta de exemplo</button>
+   <button class="abtn ghost" onclick="abrirPack()">🎴 Abrir pack (5 cartas)</button></div>`;
  const favsList=DADOS.filter(c=>favs.has(c.id));
  $("favline").innerHTML=favsList.length?`<b>Acompanhando do catálogo:</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — estimativa pelos últimos preços com fonte: <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
 }
@@ -912,6 +984,362 @@ $("btnIdent").onclick=async()=>{
   st.innerHTML="<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher na mão — a foto continua só no aparelho.";
  }finally{btn.disabled=false}
 };
+
+
+/* ===== Modo pack: varias cartas numa foto, ranking por valor conferido =====
+   Deteccao multipla (retangulos em pe, sem sobreposicao), corte e OCR
+   reaproveitando planificar/ocrPass/buscarReferencia. Tudo no aparelho. */
+function detectarVarias(srcCanvas,maxN){
+ const W=560,H=Math.max(120,Math.round(srcCanvas.height*W/srcCanvas.width));
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(srcCanvas,0,0,W,H);
+ const d=ctx.getImageData(0,0,W,H).data;
+ const gx=new Float32Array(W*H),gy=new Float32Array(W*H);
+ const px=(x,y,c)=>d[(y*W+x)*4+c];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let mx=0,my=0;
+  for(let c=0;c<3;c++){mx=Math.max(mx,Math.abs(px(x+1,y,c)-px(x-1,y,c)));my=Math.max(my,Math.abs(px(x,y+1,c)-px(x,y-1,c)))}
+  gx[y*W+x]=mx;gy[y*W+x]=my}
+ const col=new Float32Array(W),row=new Float32Array(H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){col[x]+=gx[y*W+x];row[y]+=gy[y*W+x]}
+ function peaks(v,n,sep){const idx=[...v.keys()].sort((a,b)=>v[b]-v[a]),out=[];
+  for(const i of idx){if(out.every(j=>Math.abs(i-j)>sep))out.push(i);if(out.length>=n)break}
+  return out.sort((a,b)=>a-b)}
+ const xs=peaks(col,36,4),ys=peaks(row,36,4);
+ const colP=new Float32Array((H+1)*W),rowP=new Float32Array(H*(W+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)colP[(y+1)*W+x]=colP[y*W+x]+gx[y*W+x];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)rowP[y*(W+1)+x+1]=rowP[y*(W+1)+x]+gy[y*W+x];
+ const vline=(x,y1,y2)=>(colP[y2*W+x]-colP[y1*W+x])/Math.max(1,y2-y1);
+ const hline=(y,x1,x2)=>(rowP[y*(W+1)+x2]-rowP[y*(W+1)+x1])/Math.max(1,x2-x1);
+ const all=[...gx,...gy].sort((a,b)=>a-b),scale=all[Math.floor(all.length*.99)]||1;
+ const yPares=[];
+ for(let k=0;k<ys.length;k++)for(let l=k+1;l<ys.length;l++)
+  yPares.push([ys[k],ys[l],ys[l]-ys[k]]);
+ const cands=[];
+ for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){
+  const x1=xs[i],x2=xs[j],w=x2-x1;if(w<W*.07||w>W*.55)continue;
+  const hMin=w/.92,hMax=w/.55;
+  for(const [y1,y2,h] of yPares){
+   if(h<hMin||h>hMax)continue;
+   const asp=w/h,area=w*h/(W*H);
+   if(area<.015||area>.55)continue;
+   const edge=(vline(x1,y1,y2)+vline(x2,y1,y2)+hline(y1,x1,x2)+hline(y2,x1,x2))/4/scale;
+   if(edge<.16)continue;
+   const aspScore=Math.exp(-(Math.log(asp/.716)**2)/(2*.14*.14));
+   const score=edge*(.3+.7*aspScore)*(.68+.32*Math.min(1,area/.14));
+   cands.push({score,edge,area,x1,y1,x2,y2});
+  }}
+ cands.sort((a,b)=>b.score-a.score);
+ const escolhidas=[];
+ for(const c of cands){
+  if(escolhidas.length>=(maxN||8))break;
+  let conflito=false;
+  for(const e of escolhidas){
+   const ix=Math.max(0,Math.min(c.x2,e.x2)-Math.max(c.x1,e.x1));
+   const iy=Math.max(0,Math.min(c.y2,e.y2)-Math.max(c.y1,e.y1));
+   const inter=ix*iy,menor=Math.min((c.x2-c.x1)*(c.y2-c.y1),(e.x2-e.x1)*(e.y2-e.y1));
+   const uniao=(c.x2-c.x1)*(c.y2-c.y1)+(e.x2-e.x1)*(e.y2-e.y1)-inter;
+   if(inter/uniao>.16||inter/menor>.32){conflito=true;break}}
+  if(!conflito)escolhidas.push(c)}
+ /* cartas de um pack tem tamanho parecido: fora sub-retangulos internos */
+ if(escolhidas.length>2){
+  const larguras=escolhidas.map(c=>c.x2-c.x1).sort((a,b)=>a-b);
+  const mediana=larguras[Math.floor(larguras.length/2)];
+  for(let i=escolhidas.length-1;i>=0;i--){
+   const w=escolhidas[i].x2-escolhidas[i].x1;
+   if(w<mediana*.72||w>mediana*1.4)escolhidas.splice(i,1)}}
+ /* ordem de leitura: fileira de cima primeiro, esquerda pra direita */
+ escolhidas.sort((a,b)=>{
+  const ha=a.y2-a.y1,hb=b.y2-b.y1;
+  if(Math.abs((a.y1+a.y2)-(b.y1+b.y2))>Math.min(ha,hb)*.8)return a.y1-b.y1;
+  return a.x1-b.x1});
+ const mx=W*.002,my=H*.0015;
+ return escolhidas.map(c=>({pontos:[
+   {x:Math.max(0,c.x1-mx)/W,y:Math.max(0,c.y1-my)/H},
+   {x:Math.min(W,c.x2+mx)/W,y:Math.max(0,c.y1-my)/H},
+   {x:Math.min(W,c.x2+mx)/W,y:Math.min(H,c.y2+my)/H},
+   {x:Math.max(0,c.x1-mx)/W,y:Math.min(H,c.y2+my)/H}],
+  confianca:c.edge,area:c.area}));
+}
+/* identificacao leve de uma carta ja planificada (mesmas regioes do editor) */
+async function identificarCartaPack(card){
+ const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
+ const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
+ const nomeB=await ocrPass("jpn",card,REG.nome,true,7);
+ const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
+ const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
+ const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
+ const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
+ let nome="",nomeConf=0;
+ for(const r of [nomeA,nomeB]){
+  const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]).join("");
+  if(kata.length>=2&&kata.length>=nome.length){
+   nome=kata.replace(/^ー+/,"").replace(/[ーッ]+$/,"");
+   nomeConf=Math.max(...r.palavras.map(p=>p.c),r.conf)}
+  for(const t of (r.texto.match(/[一-龯]{2,}|[A-Za-z][A-Za-z'’.-]{2,}/g)||[]))
+   if(t.length>nome.length){nome=t;nomeConf=r.conf}}
+ let hp="";
+ for(const m of ((hpE.texto+" "+hpJ.texto).match(/\d{2,3}/g)||[])){const v=+m;
+  if(v>=30&&v<=400&&v%10===0)hp=m}
+ const textos=[numE,rodJ];
+ let numero="",numConf=0,parcial="";const votos={};
+ for(const r of textos){
+  const m=r.texto.replace(/[Oo]/g,"0").match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+  if(m){const cand=m[1].padStart(3,"0")+"/"+m[2].padStart(3,"0");
+   votos[cand]=(votos[cand]||{n:0,conf:0});votos[cand].n++;
+   votos[cand].conf=Math.max(votos[cand].conf,r.conf)}
+  const p=r.texto.match(/\/\s*(\d{2,3})\b/);if(p&&!parcial)parcial="/"+p[1].padStart(3,"0")}
+ for(const cand in votos){const v=votos[cand],s=v.conf+(v.n-1)*25;
+  if(s>numConf){numero=cand;numConf=Math.min(90,s)}}
+ if(numConf<40)numero="";
+ const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","R","C","U"];
+ let rar="",rarConf=0;
+ for(const r of textos)for(const t of RARS){
+  const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
+  if(w&&w.c>rarConf){rar=t;rarConf=w.c}}
+ const tudo=[nomeA,nomeB,numE,rodJ,hpE].map(r=>r.texto).join(" ");
+ const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
+ let jogo="";
+ if(mOP){jogo="One Piece";if(!numero)numero=mOP[0].toUpperCase().replace(/\s/g,"")}
+ else if(numero||parcial||hp)jogo="Pokémon";
+ const cat=buscarReferencia(nome,numero,rar);
+ return {nome:limparNome(cat?cat.nome:nome),nomeLido:nome,jogo:cat?cat.jogo:jogo,
+  rar:cat?cat.rar:rar,cod:numero,parcial,hp,cat,
+  conf:{nome:nomeConf,numero:numConf,rar:rarConf}};
+}
+const RAR_RANK={"SEC-P":100,"SR-SP":95,"SAR":90,"CSR":85,"CHR":82,"SSR":80,"QCSE":78,"SEC":75,"UR":72,"HR":70,"SR":65,"AR":60,"SA":58,"RR":55,"SP":50,"RC":45,"R":30,"U":20,"C":10};
+let pack={src:null,cartas:[],sel:-1,rodando:false};
+function packStatus(txt,cls){const s=$("packStatus");s.hidden=false;
+ s.className="packstatus "+(cls||"");s.innerHTML=txt}
+function packRefDe(c){
+ c.cat=buscarReferencia(c.nome,c.cod,c.rar);
+ c.ref=referenciaPara(c.cat,"A (美品)");
+ return c.ref}
+function packOrdenadas(){
+ const comValor=pack.cartas.filter(c=>c.ref&&c.ref.valor>0)
+  .sort((a,b)=>b.ref.valor-a.ref.valor);
+ const semValor=pack.cartas.filter(c=>!(c.ref&&c.ref.valor>0))
+  .sort((a,b)=>(RAR_RANK[String(b.rar||"").toUpperCase()]||0)-(RAR_RANK[String(a.rar||"").toUpperCase()]||0));
+ return {comValor,semValor,ordem:[...comValor,...semValor]}}
+function desenharPackStage(){
+ const st=$("packStage");
+ st.querySelectorAll(".packbox,.handle").forEach(e=>e.remove());
+ pack.cartas.forEach((c,i)=>{
+  const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
+  const b=document.createElement("div");b.className="packbox"+(i===pack.sel?" sel":"");
+  b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
+  b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
+  b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
+  b.innerHTML=`<b>${i+1}</b>`;st.appendChild(b)});
+ if(pack.sel>=0&&pack.cartas[pack.sel]){
+  const c=pack.cartas[pack.sel];
+  c.pontos.forEach((p,pi)=>{
+   const h=document.createElement("button");h.type="button";h.className="handle";
+   h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";
+   h.setAttribute("aria-label","Arrastar canto "+(pi+1)+" da carta "+(pack.sel+1));
+   h.addEventListener("pointerdown",ev=>{ev.preventDefault();h.setPointerCapture(ev.pointerId);
+    const move=e=>{const r=st.getBoundingClientRect();
+     p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+     p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+     h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";desenharPackStage()};
+    const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);
+     recortarCartaPack(pack.sel);c.identStale=true;renderPackRank()};
+    h.addEventListener("pointermove",move);h.addEventListener("pointerup",up)});
+   st.appendChild(h)})}
+}
+function recortarCartaPack(i){
+ const c=pack.cartas[i];if(!c||!pack.src)return;
+ const card=planificar(pack.src,c.pontos,false);
+ c.cardCanvas=card;
+ const final=compor(card,"claro");
+ if(c.url)URL.revokeObjectURL(c.url);
+ final.toBlob(b=>{c.blob=b;if(c.url)URL.revokeObjectURL(c.url);
+  c.url=URL.createObjectURL(b);renderPackRank()},"image/jpeg",.92);
+ c.thumb=final.toDataURL("image/jpeg",.82);
+}
+function renderPackRank(){
+ const {comValor,semValor,ordem}=packOrdenadas();
+ const topo=comValor[0]||null;
+ const btnTopo=$("btnPackSalvarTopo");
+ $("packBtns").hidden=!pack.cartas.length;
+ if(btnTopo)btnTopo.textContent=topo?"Salvar só a destacada 👑":"Salvar só a de raridade mais alta";
+ $("packRank").innerHTML=ordem.map(c=>{
+  const i=pack.cartas.indexOf(c);
+  const ehTopo=topo&&c===topo;
+  const pos=comValor.includes(c)?(comValor.indexOf(c)+1)+"º em valor"
+   :(comValor.length?"fora do ranking de preço":"raridade lida");
+  return `<article class="packitem${ehTopo?" topo":""}" data-pack="${i}">
+   <div class="ph">${c.thumb?`<img src="${c.thumb}" alt="Carta ${i+1} cortada">`:""}</div>
+   <div>
+    <div class="pos">${ehTopo?"👑 A mais valiosa do pack · ":""}Carta ${i+1} · ${pos}</div>
+    <div class="pnome">${esc(c.nome||"Não identificada ainda")}</div>
+    <div class="ed">${esc(c.jogo||"jogo NÃO DIZ")}${c.cod?" · "+esc(c.cod):c.parcial?" · número parcial "+esc(c.parcial):""}${c.hp?" · HP "+esc(c.hp):""}${c.rar?" · "+esc(c.rar):""}</div>
+    ${c.lendo?`<div class="semvalor">Lendo a carta no aparelho…</div>`
+     :c.ref?`<div class="pvalor">${yen(c.ref.valor)} <small>referência · condição A (美品)</small></div>
+       <div class="fonte">Fonte: ${esc(c.ref.fonte)} · lido em ${esc(c.ref.data)}</div>`
+     :c.cat&&c.cat.preco==null?`<div class="semvalor">Sem valor conferido</div>
+       <div class="fonte">Casou com o catálogo (${esc(limparNome(c.cat.nome))} · ${esc(c.cat.cod)}), mas o preço é NÃO DIZ — sem fonte conferida.</div>`
+     :c.cat?`<div class="semvalor">Sem valor conferido pra condição A</div>
+       <div class="fonte">O catálogo tem preço em outra condição (${esc(c.cat.cond)}: ${yen(c.cat.preco)} · ${esc(c.cat.fonte)} · ${esc(c.cat.data)}) — carta solta do pack não é graduada, então não entra no ranking.</div>`
+     :`<div class="semvalor">Sem valor conferido</div>
+       <div class="fonte">Não casou com o catálogo da casa — fora do ranking de preço, sem chute.</div>`}
+    ${c.identStale?`<div class="fonte"><b>Cantos ajustados.</b> Toque em Identificar de novo pra reler esta carta.</div>`:""}
+    <div class="pflds">
+     <div class="wide"><label>Nome</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="Confira / corrija"></div>
+     <div><label>Número</label><input data-pf="cod" value="${esc(c.cod||"")}" placeholder="081/078"></div>
+     <div><label>Raridade</label><input data-pf="rar" value="${esc(c.rar||"")}" placeholder="AR, SAR…"></div>
+    </div>
+    <div class="pacts">
+     <button type="button" data-pact="ajustar">◎ Ajustar cantos</button>
+     <button type="button" data-pact="ident">🔎 Identificar de novo</button>
+     <button type="button" class="del" data-pact="remover">Remover</button>
+    </div>
+   </div></article>`}).join("");
+ $("packRank").querySelectorAll(".packitem").forEach(el=>{
+  const i=+el.dataset.pack;
+  el.querySelectorAll("[data-pf]").forEach(inp=>{
+   inp.addEventListener("change",()=>{
+    pack.cartas[i][inp.dataset.pf]=inp.value.trim();
+    if(inp.dataset.pf==="nome")pack.cartas[i].nome=limparNome(inp.value);
+    packRefDe(pack.cartas[i]);renderPackRank()})});
+  el.querySelectorAll("[data-pact]").forEach(b=>{
+   b.onclick=async()=>{
+    if(b.dataset.pact==="ajustar"){pack.sel=pack.sel===i?-1:i;desenharPackStage();renderPackRank();
+     if(pack.sel===i)$("packStage").scrollIntoView({behavior:"smooth",block:"center"})}
+    else if(b.dataset.pact==="remover"){
+     pack.cartas.splice(i,1);pack.sel=-1;desenharPackStage();renderPackRank();packResumo()}
+    else if(b.dataset.pact==="ident"){await identificarUmaPack(i)}}})});
+}
+function packResumo(){
+ const {comValor,semValor}=packOrdenadas();
+ if(!pack.cartas.length){packStatus("<b>Nenhuma carta detectada.</b> Tente foto mais reta, cartas inteiras e separadas, mesa de cor bem diferente. Ou adicione a carta que faltou e ajuste os cantos na mão.","warn");return}
+ if(comValor.length){
+  const t=comValor[0];
+  packStatus(`<b>${pack.cartas.length} carta(s) no pack.</b> A mais valiosa pelos valores conferidos é <b>${esc(t.nome||"carta "+(pack.cartas.indexOf(t)+1))}</b> — <b>${yen(t.ref.valor)}</b> de referência (${esc(t.ref.fonte)} · ${esc(t.ref.data)}).${semValor.length?` ${semValor.length} carta(s) sem valor conferido ficaram fora do ranking de preço.`:""}`,"ok")}
+ else if(pack.cartas.every(c=>c.leituraFalhou))
+  packStatus(`<b>${pack.cartas.length} carta(s) detectada(s), mas a leitura não rodou</b> (motor de OCR não baixou — sem rede na primeira vez). Preencha nome e número na mão: o valor casa pelo catálogo com fonte e data.`,"warn");
+ else packStatus(`<b>${pack.cartas.length} carta(s) no pack, nenhuma com valor conferido.</b> Ordenei pela raridade lida — isso é raridade, não valor. Confira nome/número de cada uma: se casar com o catálogo, o valor entra com fonte e data.`,"warn");
+}
+async function identificarUmaPack(i){
+ const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
+ c.lendo=true;renderPackRank();
+ try{
+  const id=await identificarCartaPack(c.cardCanvas);
+  c.nome=id.nome||c.nome;c.jogo=id.jogo||c.jogo;c.rar=id.rar||c.rar;
+  c.cod=id.cod||c.cod;c.parcial=id.parcial;c.hp=id.hp||c.hp;c.cat=id.cat;
+  c.identStale=false;c.leituraFalhou=false;
+ }catch(e){c.leituraFalhou=true;packStatus("<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher nome e número na mão — o valor casa pelo catálogo.","warn")}
+ c.lendo=false;packRefDe(c);renderPackRank();
+}
+async function processarPack(){
+ desenharPackStage();
+ pack.cartas.forEach((c,i)=>recortarCartaPack(i));
+ renderPackRank();
+ if(!pack.cartas.length){packResumo();return}
+ packStatus(`<b>${pack.cartas.length} carta(s) detectada(s).</b> Identificando uma por uma no aparelho — na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache). A foto não sai daqui.`);
+ for(let i=0;i<pack.cartas.length;i++){
+  packStatus(`Identificando a carta ${i+1} de ${pack.cartas.length} no aparelho…`);
+  await identificarUmaPack(i)}
+ packResumo();renderPackRank();
+}
+async function carregarPack(file){
+ let bmp;
+ try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+ catch(e){try{bmp=await createImageBitmap(file)}
+  catch(e2){packStatus("<b>Não consegui abrir esta foto.</b> Tente outra imagem (JPG ou PNG) — a foto continua só no aparelho.","warn");return}}
+ const max=2200,esc2=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ pack={src:cv,cartas:[],sel:-1,rodando:false};
+ $("packImg").src=cv.toDataURL("image/jpeg",.88);
+ $("packDrop").hidden=true;$("packStage").hidden=false;
+ $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
+ const dets=detectarVarias(cv,8);
+ pack.cartas=dets.map(d=>({pontos:d.pontos,nome:"",jogo:"",rar:"",cod:"",hp:"",
+  parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null}));
+ await processarPack();
+}
+window.abrirPack=()=>{
+ pack={src:null,cartas:[],sel:-1,rodando:false};
+ $("packDrop").hidden=false;$("packStage").hidden=true;
+ $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
+ $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
+ const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
+$("packClose").onclick=()=>$("packDlg").close();
+$("packDlg").addEventListener("click",e=>{if(e.target===$("packDlg"))$("packDlg").close()});
+$("packDrop").onclick=()=>$("packFile").click();
+$("packDrop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("packFile").click()}};
+$("btnPackTrocar").onclick=()=>$("packFile").click();
+$("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile").files[0])};
+["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
+ $("packDrop").classList.toggle("over",ev==="dragover");
+ if(ev==="drop"&&e.dataTransfer.files[0])carregarPack(e.dataTransfer.files[0])}));
+$("btnPackManual").onclick=()=>{
+ if(!pack.src)return;
+ const n=pack.cartas.length,off=Math.min(.6,.08*n);
+ pack.cartas.push({pontos:[{x:off,y:.12},{x:off+.17,y:.12},{x:off+.17,y:.88},{x:off,y:.88}],
+  nome:"",jogo:"",rar:"",cod:"",hp:"",parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null});
+ pack.sel=pack.cartas.length-1;
+ recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();
+ packStatus("<b>Carta adicionada na mão.</b> Arraste os 4 pontos vermelhos até os cantos dela na foto, depois toque em Identificar de novo.","warn");
+ $("packStage").scrollIntoView({behavior:"smooth",block:"center"})};
+async function salvarCartasPack(lista){
+ if(!lista.length)return;
+ let salvas=0;
+ for(const c of lista){
+  if(!c.blob)continue;
+  const rec={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   nome:limparNome(c.nome)||"Carta do pack",jogo:c.jogo||"Pokémon",rar:c.rar||"",
+   cod:c.cod||"",hp:c.hp||"",cond:"A (美品)",qtd:1,pago:0,
+   estimado:c.ref?c.ref.valor:0,
+   refFonte:c.ref?c.ref.fonte:null,refData:c.ref?c.ref.data:null,
+   img:c.blob,criado:Date.now(),atualizado:Date.now()};
+  try{await idbPut(rec);salvas++}catch(e){}}
+ if(salvas){$("packDlg").close();await carregarMinhas();
+  document.getElementById("minha").scrollIntoView({behavior:"smooth"})}
+ else packStatus("<b>Não consegui guardar neste aparelho</b> (cofre local indisponível ou cheio).","warn");
+}
+$("btnPackSalvarTodas").onclick=()=>salvarCartasPack(pack.cartas);
+$("btnPackSalvarTopo").onclick=()=>{
+ const {comValor,ordem}=packOrdenadas();
+ salvarCartasPack(ordem.length?[ordem[0]]:[])};
+/* pack de exemplo: 5 cartas de arte propria da casa, pra testar deteccao */
+window.packExemplo=()=>{
+ const cv=document.createElement("canvas");cv.width=1900;cv.height=820;
+ const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,1900,820);g.addColorStop(0,"#8a6b4a");g.addColorStop(1,"#6e543a");
+ x.fillStyle=g;x.fillRect(0,0,1900,820);
+ x.strokeStyle="rgba(0,0,0,.18)";x.lineWidth=3;
+ for(let i=0;i<10;i++){x.beginPath();x.moveTo(0,90*i+30);x.lineTo(1900,90*i+8);x.stroke()}
+ const exemplos=[["EXEMPLO A","C","001/100","#64748b"],["EXEMPLO B","U","002/100","#0ea5e9"],
+  ["EXEMPLO C","R","003/100","#16a34a"],["EXEMPLO D","AR","004/100","#7c3aed"],
+  ["EXEMPLO E","SAR","005/100","#e60012"]];
+ exemplos.forEach((ex,i)=>{
+  const cx=205+i*375,cy=415;
+  x.save();x.translate(cx,cy);x.rotate((i-2)*.012);
+  x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=24;x.shadowOffsetY=13;
+  const cg=x.createLinearGradient(-150,-215,150,215);
+  cg.addColorStop(0,ex[3]);cg.addColorStop(1,"#111827");
+  x.fillStyle=cg;x.beginPath();x.roundRect(-150,-215,300,430,18);x.fill();
+  x.shadowColor="transparent";
+  x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=4;
+  x.beginPath();x.roundRect(-134,-199,268,398,13);x.stroke();
+  x.fillStyle="#fff";x.font="800 27px sans-serif";x.fillText(ex[0],-118,-150);
+  x.font="700 19px sans-serif";x.fillText("HP 100",62,-150);
+  x.beginPath();x.arc(0,-8,78,0,7);x.fillStyle="rgba(255,255,255,.92)";x.fill();
+  x.fillStyle="#111";x.beginPath();x.ellipse(-28,-28,13,32,-.15,0,7);x.fill();
+  x.beginPath();x.ellipse(32,-22,7,15,.1,0,7);x.fill();
+  x.strokeStyle="#111";x.lineWidth=5;x.beginPath();
+  x.moveTo(-54,30);x.quadraticCurveTo(0,60,58,22);x.stroke();
+  x.fillStyle="#fff";x.font="700 21px sans-serif";
+  x.fillText(ex[2]+"  "+ex[1],-118,178);
+  x.font="400 16px sans-serif";x.fillText("Arte da casa.",-118,202);
+  x.restore()});
+ cv.toBlob(b=>carregarPack(new File([b],"pack-exemplo.jpg",{type:"image/jpeg"})),"image/jpeg",.92)};
+$("btnPackExemplo").onclick=packExemplo;
+const _btnPack=$("btnPack");if(_btnPack)_btnPack.onclick=abrirPack;
 
 /* carta de exemplo: arte própria gerada no aparelho, pra testar o corte */
 window.cartaExemplo=()=>{
