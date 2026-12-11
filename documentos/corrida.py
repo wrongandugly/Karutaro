@@ -200,4 +200,24 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        for nome in ("SUPABASE_AGAINDEX_SECRET", "GEMINI_API_KEY",
+                     "GROQ_API_KEY", "OPENROUTER_API_KEY",
+                     "CLOUDFLARE_API_TOKEN"):
+            valor = os.environ.get(nome, "")
+            if valor:
+                tb = tb.replace(valor, "<segredo>")
+        print(tb, flush=True)
+        aqui = Path(__file__).resolve().parent
+        (aqui / "placar.json").write_text(json.dumps(
+            {"erro": tb[-2000:]}, ensure_ascii=False, indent=1),
+            "utf-8")
+        (aqui / "placar.html").write_text(
+            "<!DOCTYPE html><html lang=en><meta charset=utf-8>"
+            "<title>Document traps scoreboard</title>"
+            "<h1>Reference run failed — diagnostic</h1><pre>"
+            + html.escape(tb[-2000:]) + "</pre>", "utf-8")
