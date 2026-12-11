@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DUELO — protótipo peões no mapa de papel</title>
+<title>DUELO — BATTLE DRAW · AGAINDEX</title>
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body{ background:#f2f2f2; font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif; color:#000; }
@@ -40,10 +40,32 @@
   .bubble{ border:2px solid #000; border-radius:12px; padding:9px 12px; font-size:13px; line-height:1.55; }
   footer{ padding:16px 18px 0; font-size:11px; color:#6b6b6b; line-height:1.7; }
 </style>
+
+<style id="agx-premium">/* polimento premium (frente C): contencao, sem blur, foco visivel */
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#bb141d;color:#fff}
+a,button,input,summary{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #bb141d;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}html{scroll-behavior:auto}}
+
+@media (min-width:900px){.col{max-width:540px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 44px rgba(0,0,0,.06)}header{padding-top:24px}h1{font-size:27px}}
+.brand{border-bottom:1px solid #e4e4e0;padding:16px 18px 12px}
+.brand b{letter-spacing:.18em}
+h1{letter-spacing:-.02em}
+.lead{line-height:1.65;color:#2c2c2c}
+.pick,.chip{border-width:1.5px;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pick:hover,.chip:hover{border-color:#000}
+.pick:active,.chip:active{transform:scale(.98)}
+canvas{border-width:1.5px;border-radius:14px}
+.banner div{border-width:1.5px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.fight{transition:transform .12s ease,box-shadow .12s ease,background .18s ease}
+.fight:hover{background:#a01018}
+</style>
 </head>
 <body>
 <div class="col">
-  <div class="brand"><b>AGAINDEX</b><span>protótipo · peões no mapa</span></div>
+  <div class="brand"><b>AGAINDEX</b><span>sala · DUELO</span></div>
   <header>
     <h1>DUELO<span class="en">PAINT. FIGHT. WATCH.</span></h1>
     <p class="lead">Escolha o time e a tropa e <b>pinte o exército no mapa de papel</b> — eles <b>ficam onde você pintar</b>, em pé igual peão de tabuleiro: dá pra reconhecer cada um. A forma que você desenha é a formação que luta, e a física continua real: massa, empurrão, gente voando e girando pelo mapa.</p>
@@ -81,7 +103,7 @@
     <div class="bubble" id="hostLine">Sem ideia? Toca em <b>⚔️ Exemplo</b>: 1 gorila contra 14 soldados — e só assiste.</div>
   </div>
 
-  <footer>DUELO — protótipo v4, PEÕES NO MAPA DE PAPEL (motor de física Matter.js). Elenco: gorila, urso, elefante, soldado, arqueiro, cavaleiro, pistoleiro, espingardeiro, metralhadora, canhão, catapulta. A pedra da catapulta explode em área — inclusive nos seus, cuidado onde mira a formação. Números de dano/vida são de teste.</footer>
+  <footer>DUELO — peões no mapa de papel, com física de verdade. Elenco: gorila, urso, elefante, soldado, arqueiro, cavaleiro, pistoleiro, espingardeiro, metralhadora, canhão, catapulta. A pedra da catapulta explode em área — inclusive nos seus, cuidado onde mira a formação. Números de dano/vida são de teste.</footer>
 </div>
 
 <script>/*!
