@@ -16,7 +16,7 @@ button{font:inherit;cursor:pointer}
 .top nav a{padding:9px 2px;display:inline-block}
 @media(max-width:560px){.topin{gap:13px;padding:8px 14px;font-size:13px}.top nav{gap:13px}}
 .logo{font-weight:800;letter-spacing:.04em}.logo b{color:#e60012}
-.top nav{display:flex;gap:16px;color:#424245;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-right:26px;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}.top nav::-webkit-scrollbar{display:none}.top nav a:hover{color:#000}
+.top nav{display:flex;gap:16px;color:#424245}.top nav a:hover{color:#000}
 .top .on{color:#000;font-weight:700;border-bottom:2px solid #b8860b;padding-bottom:2px}
 .hero{background:radial-gradient(120% 160% at 80% -20%,#3a2c07 0%,#171204 46%,#0d0b07 100%);color:#fff;overflow:hidden;position:relative}
 .heroin{max-width:1180px;margin:auto;padding:46px 20px 36px;position:relative}
@@ -27,9 +27,18 @@ h1 .ouro{background:linear-gradient(100deg,#ffe9a3,#ffd34d 45%,#c9930a);-webkit-
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .badge{border:1px solid #57491f;border-radius:999px;padding:7px 13px;font-size:13px;color:#efe6cc}
 .badge b{color:#ffd34d}
-.wrap{max-width:1180px;margin:auto;padding:22px 20px 90px}
-/* régua do salário */
-.regua{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px;box-shadow:0 10px 34px rgba(60,44,0,.07);position:sticky;top:53px;z-index:40}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 150px}
+/* régua do salário — nunca fixa por cima: recolhe ao escolher */
+.regua{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px;box-shadow:0 10px 34px rgba(60,44,0,.07);position:relative}
+.regua-detalhe{overflow:hidden;max-height:640px;opacity:1;transition:max-height .45s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+.regua.recolhida .regua-detalhe{max-height:0;opacity:0;pointer-events:none}
+.regua.recolhida{padding:13px 18px}
+.regua-mini{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.regua.recolhida .regua-mini{display:flex}
+.regua.recolhida .linha1{display:none}
+.regua-mini b{font-size:15px}
+.regua-mini button{border:1.5px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.regua-fechar{border:none;background:#f0f0f2;width:34px;height:34px;border-radius:50%;font-size:16px;flex:none}
 .regua .linha1{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .regua h2{font-size:15px;letter-spacing:.02em}
 .regua .priv{font-size:12px;color:#6e6e73}
@@ -156,7 +165,7 @@ h1 .ouro{background:linear-gradient(100deg,#ffe9a3,#ffd34d 45%,#c9930a);-webkit-
 .aviso{margin-top:34px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:18px;font-size:13.5px;line-height:1.65;color:#424245}
 .aviso b{color:#1d1d1f}
 footer{border-top:1px solid #e5e5ea;background:#fff}
-.footin{max-width:1180px;margin:auto;padding:26px 20px 90px;font-size:13px;color:#6e6e73;line-height:1.7}
+.footin{max-width:1180px;margin:auto;padding:26px 20px 150px;font-size:13px;color:#6e6e73;line-height:1.7}
 .footin a{color:#0066cc}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -178,8 +187,10 @@ footer{border-top:1px solid #e5e5ea;background:#fff}
 </div></section>
 
 <main class="wrap">
-<section class="regua" aria-label="Seu salário">
-<div class="linha1"><h2>💴 Qual salário você vai gastar?</h2><span class="priv">🔒 fica só neste aparelho — nada é enviado</span></div>
+<section class="regua" id="regua" aria-label="Seu salário">
+<div class="regua-mini"><span>💴 Salário: <b id="salMini">¥296.600</b></span><button id="salTrocar" type="button">trocar</button><span class="priv">🔒 só neste aparelho</span></div>
+<div class="linha1"><h2>💴 Qual salário você vai gastar?</h2><span class="priv">🔒 fica só neste aparelho — nada é enviado</span><button class="regua-fechar" id="salFechar" type="button" aria-label="Fechar e usar o salário atual">✕</button></div>
+<div class="regua-detalhe" id="reguaDetalhe">
 <div class="presets" id="presets">
 <button class="preset" data-sal="296600">Mediano do Japão <small>¥296.600/mês</small></button>
 <button class="preset" data-sal="340600">Média do Japão <small>¥340.600/mês</small></button>
@@ -191,6 +202,7 @@ footer{border-top:1px solid #e5e5ea;background:#fff}
 <button id="salAplicar">Usar este</button>
 </div>
 <p class="premissa">Mediano e média: salário mensal contratual de trabalhadores em tempo integral, junho/2025 — Ministério do Trabalho do Japão (MHLW), <i>Basic Survey on Wage Structure 2025</i>, segundo a fonte consultada em 11/12/2026. Mínimo: ¥1.177/hora (média nacional, out/2026) × 160 h — conta nossa, rotulada. <b>Tempo de vida</b> usa a premissa declarada de <b>20 dias × 8 h por mês</b>; muda a premissa, muda a conta.</p>
+</div>
 <div class="medidor" id="medidor">
 <div class="nums"><span>No carrinho: <b id="mGasto">¥0</b> <span id="mPct">(0% do salário)</span></span><span class="falta">Sobra: <b id="mFalta">¥296.600</b></span></div>
 <div class="trilho"><i id="mBarra"></i></div>
@@ -285,12 +297,14 @@ const DIAS_MES=20, HORAS_DIA=8;
 const $=id=>document.getElementById(id);
 const yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
 const reduzido=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let salario=296600, carrinho={}, filtro="tudo", ordem="vitrine";
+let salario=296600, carrinho={}, filtro="tudo", ordem="vitrine", salarioSalvo=false;
 try{
   const s=JSON.parse(localStorage.getItem("agx-salario")||"null");
-  if(s&&s.salario>0)salario=s.salario;
+  if(s&&s.salario>0){salario=s.salario;salarioSalvo=true;}
   if(s&&s.carrinho)carrinho=s.carrinho;
 }catch(e){}
+function recolherRegua(){$("regua").classList.add("recolhida");}
+function abrirRegua(){$("regua").classList.remove("recolhida");}
 function salvar(){try{localStorage.setItem("agx-salario",JSON.stringify({salario: salario,carrinho:carrinho}));}catch(e){}}
 function horasDe(v){return v/(salario/(DIAS_MES*HORAS_DIA));}
 function tempoTxt(v){
@@ -345,6 +359,7 @@ function renderRegua(){
       :`Isso é <b>${tempoTxt(t)}</b> da sua vida. Sobram <b>${tempoTxt(falta)}</b> de salário pra viver o resto do mês.`;
   $("fabQtd").textContent=qtd;
   $("fabTotal").textContent=yen(t);
+  $("salMini").textContent=yen(salario);
   document.querySelectorAll(".preset").forEach(p=>p.classList.toggle("on",+p.dataset.sal===salario));
 }
 
@@ -402,14 +417,17 @@ function adicionar(id,el){
   atualizar();
 }
 
-/* salário */
-document.querySelectorAll(".preset").forEach(p=>p.addEventListener("click",()=>{salario=+p.dataset.sal;$("salExato").value="";atualizar();}));
+/* salário — escolher recolhe o bloco e libera a vitrine */
+document.querySelectorAll(".preset").forEach(p=>p.addEventListener("click",()=>{salario=+p.dataset.sal;$("salExato").value="";atualizar();recolherRegua();}));
 $("salAplicar").addEventListener("click",()=>{
   const v=Math.floor(+$("salExato").value);
-  if(v>0){salario=v;atualizar();}
+  if(v>0){salario=v;atualizar();recolherRegua();}
   else{$("salExato").focus();$("salExato").placeholder="Digite um valor em ¥";}
 });
 $("salExato").addEventListener("keydown",e=>{if(e.key==="Enter")$("salAplicar").click();});
+$("salFechar").addEventListener("click",()=>{atualizar();recolherRegua();});
+$("salTrocar").addEventListener("click",abrirRegua);
+if(salarioSalvo)recolherRegua();
 
 /* filtros */
 document.querySelectorAll("#filtros .chip").forEach(c=>c.addEventListener("click",()=>{
