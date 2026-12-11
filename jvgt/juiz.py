@@ -101,17 +101,33 @@ def perguntar(modelo, instrucao, foto_bytes, perguntas):
 
 
 def separar_respostas(texto, n):
-    """Separa a resposta numerada em n itens; faltante vira None."""
+    """Separa a resposta numerada em n itens; faltante vira None.
+
+    Aceita 1. / 1) / ① / Q1 e resposta na linha seguinte ao número.
+    Se nada numerado aparecer e houver exatamente n linhas com texto,
+    cada linha é uma resposta, na ordem.
+    """
     itens = {}
     atual = None
     for linha in texto.splitlines():
-        m = re.match(r"\s*(\d+)[\.\)\:\：]\s*(.*)", linha)
-        if m and 1 <= int(m.group(1)) <= n:
-            atual = int(m.group(1))
-            itens[atual] = m.group(2).strip()
+        m = re.match(r"\s*(?:Q|質問)?\s*(\d+)[\.\)\:\：]\s*(.*)", linha) \
+            or re.match(r"\s*([①-⑳])\s*(.*)", linha)
+        numero = None
+        resto = ""
+        if m:
+            bruto = m.group(1)
+            numero = int(bruto) if bruto.isdigit() else ord(bruto) - 0x2460 + 1
+            resto = m.group(2).strip()
+        if numero is not None and 1 <= numero <= n and numero not in itens:
+            atual = numero
+            itens[atual] = resto
         elif atual is not None and linha.strip():
             itens[atual] = (itens[atual] + " " + linha.strip()).strip()
-    return [itens.get(i) for i in range(1, n + 1)]
+    if not itens:
+        linhas = [l.strip() for l in texto.splitlines() if l.strip()]
+        if len(linhas) == n:
+            itens = {i + 1: l for i, l in enumerate(linhas)}
+    return [itens.get(i) or None for i in range(1, n + 1)]
 
 
 def _norm(s):
