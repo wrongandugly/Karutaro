@@ -131,6 +131,56 @@ def _resp_privativa(fato):
             "resolve a sala privativa.")
 
 
+def _selo(rotulo, texto, estado):
+    return (f'<span class="selo selo-{estado}">'
+            f'<span class="selo-rot">{rotulo}</span>'
+            f'<span class="selo-val">{texto}</span></span>')
+
+
+def _selos_loja(f):
+    ch = f.get("chuveiro") or {}
+    pc = f.get("preco_chuveiro") or {}
+    pp = f.get("preco_pacote") or {}
+    h24 = f.get("funcionamento_24h") or {}
+    pv = f.get("sala_privativa") or {}
+    def estado(fato):
+        v = fato.get("veredito")
+        return ("pode" if v == "PODE" else
+                "nao" if v == "NAO_PODE" else "naodiz")
+    selos = [_selo("Chuveiro",
+                   "PODE" if ch.get("veredito") == "PODE" else
+                   "NÃO PODE" if ch.get("veredito") == "NAO_PODE"
+                   else "NÃO DIZ", estado(ch))]
+    selos.append(_selo(
+        "Chuveiro ¥",
+        ("¥0 grátis" if pc.get("valor") == 0 else
+         f"¥{int(pc['valor']):,}") if pc.get("veredito") == "PODE"
+        and pc.get("valor") is not None else "NÃO DIZ", estado(pc)))
+    selos.append(_selo(
+        "Pacote",
+        f"¥{int(pp['valor']):,}" if pp.get("veredito") == "PODE"
+        and pp.get("valor") is not None else "NÃO DIZ", estado(pp)))
+    selos.append(_selo("24 horas",
+                       "PODE" if h24.get("veredito") == "PODE" else
+                       "NÃO PODE" if h24.get("veredito") == "NAO_PODE"
+                       else "NÃO DIZ", estado(h24)))
+    selos.append(_selo("Privativa",
+                       "TEM" if pv.get("valor") == "TEM" else
+                       "NÃO TEM" if pv.get("valor") == "NAO_TEM"
+                       else "NÃO DIZ",
+                       "pode" if pv.get("valor") == "TEM" else
+                       "nao" if pv.get("valor") == "NAO_TEM"
+                       else "naodiz"))
+    return "".join(selos)
+
+
+def _romaji_loja(ficha_id):
+    if not ficha_id or any(c.isdigit() for c in ficha_id):
+        return ""
+    partes = [p.capitalize() for p in ficha_id.split("-")]
+    return " ".join(partes)
+
+
 def _bloco_loja(ficha, lugar):
     f = ficha["ficha"]
     nome = ficha.get("nome") or (lugar or {}).get("nome") or ficha["id"]
@@ -140,10 +190,29 @@ def _bloco_loja(ficha, lugar):
         (ficha.get("fontes") or [None])[0])
     maps = ("https://www.google.com/maps/search/?api=1&query="
             + _quote(f"{nome} {pref}{muni}"))
-    h = [f'<h2 id="{_esc(ficha["id"])}">{_esc(nome)}</h2>']
-    h.append(f'<div class="meta">インターネットカフェ · '
-             f'{_esc(pref)} {_esc(PT_OF.get(pref, ""))} · '
-             f'{_esc(muni)}</div>')
+    romaji = _romaji_loja(ficha["id"])
+    pv = (f.get("sala_privativa") or {}).get("valor")
+    pc = f.get("preco_chuveiro") or {}
+    busca = _esc(f"{nome} {muni} {pref} {PT_OF.get(pref, '')} "
+                 f"{romaji} cafe chuveiro".lower())
+    h = [f'<article class="ficha" id="{_esc(ficha["id"])}" '
+         f'data-busca="{busca}" data-dayuse="naodiz" '
+         f'data-tatuagem="naodiz" '
+         f'data-privativo="{"tem" if pv == "TEM" else "nao" if pv == "NAO_TEM" else "naodiz"}" '
+         f'data-preco="{"sim" if pc.get("veredito") == "PODE" and pc.get("valor") is not None else "nao"}">']
+    h.append(f'<h3 class="ficha-nome">{_esc(nome)}</h3>')
+    if romaji:
+        h.append(f'<div class="ficha-romaji">{_esc(romaji)}</div>')
+    h.append(f'<div class="ficha-lugar">{_esc(muni)} · {_esc(pref)} '
+             f'{_esc(PT_OF.get(pref, ""))} · '
+             f'<a href="{_esc(maps)}" target="_blank" '
+             f'rel="noopener">mapa →</a></div>')
+    h.append(f'<div class="selos">{_selos_loja(f)}</div>')
+    h.append(f'<div class="ficha-fonte">'
+             f'<span class="camada">OFICIAL</span> lido em '
+             f'{_fmt_data(ficha.get("gerado_em"))}</div>')
+    h.append('<details class="evid"><summary>Evidências — fonte, '
+             'data e citação de cada campo</summary>')
     h.append('<div class="qa">')
     h.append(_qa("Onde fica?",
                  f'{_esc(muni)} ({_esc(pref)}) — '
@@ -184,6 +253,7 @@ def _bloco_loja(ficha, lugar):
                 "do Jarbas.")
     h.append(f'<div class="comment"><div class="who">KARUTARO, '
              f'O CAÇADOR</div>{txt}</div>')
+    h.append("</details></article>")
     return "\n".join(h)
 
 
@@ -198,8 +268,11 @@ def render(lugares, fichas):
     pulse = (f" · cafés com chuveiro: <b>{len(lidas)} lida(s)</b> "
              f"de <b>{len(lugares)} lojas</b> na fila")
 
-    corpo = ["<h2>Cafés com chuveiro — internet cafés "
-             "（ネットカフェ)</h2>"]
+    corpo = ['<section class="prov" id="cafes">',
+             '<div class="prov-head"><h2>Cafés com chuveiro — '
+             'internet cafés （ネットカフェ)</h2>'
+             '<a class="voltar" href="#indice">↑ províncias</a>'
+             '</div>']
     corpo.append(
         '<div class="meta">Categoria própria: café com chuveiro '
         "é banho no sentido prático — quem dorme no carro, a "
@@ -212,14 +285,19 @@ def render(lugares, fichas):
         fila_pref = [c for c in na_fila if c.get("prefeitura") == pref]
         if not do_pref and not fila_pref:
             continue
-        corpo.append(f"<h2>{_esc(pref)} {pt} — cafés</h2>")
+        corpo.append(
+            f'<h3 class="prov-sub" id="cafes-{pt.lower()}">'
+            f'{_esc(pref)} {pt} — cafés</h3>')
         corpo.append(
             f'<div class="meta">{len(do_pref)} lida(s) · '
             f'{len(fila_pref)} na fila de leitura</div>')
+        corpo.append('<div class="grade">')
         for f in do_pref:
             corpo.append(_bloco_loja(f, por_id.get(f["id"])))
+        corpo.append("</div>")
         if fila_pref:
-            corpo.append('<div class="meta" style="margin-top:10px">'
+            corpo.append('<div class="fila-bloco">'
+                         '<div class="meta">'
                          '<b>Na fila de leitura</b> — nome e site '
                          'oficial da lista pública; nenhum '
                          'veredito ainda:</div>')
@@ -233,4 +311,6 @@ def render(lugares, fichas):
                     f'<div class="line">{_esc(c.get("nome"))} '
                     f'<span class="meta">{_esc(c.get("municipio"))}'
                     f'{link}</span></div>')
+            corpo.append("</div>")
+    corpo.append("</section>")
     return "\n".join(corpo), pulse
