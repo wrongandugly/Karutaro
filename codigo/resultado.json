@@ -1,18 +1,18 @@
 {
-  "gerado_em": "2026-12-11 11:38 JST",
-  "commit": "9b0f450efb",
+  "gerado_em": "2026-12-12 05:58 JST",
+  "commit": "e4fbe8207a",
   "resumo": {
-    "familias": 19,
-    "verdes": 18,
-    "amarelas": 1,
-    "vermelhas": 0,
-    "yamls_ok": 53,
-    "yamls_total": 53,
-    "modulos_ok": 118,
-    "modulos_total": 118,
-    "suites_ok": 52,
-    "suites_total": 52,
-    "achados_codificacao": 6
+    "familias": 25,
+    "verdes": 19,
+    "amarelas": 4,
+    "vermelhas": 2,
+    "yamls_ok": 59,
+    "yamls_total": 59,
+    "modulos_ok": 130,
+    "modulos_total": 130,
+    "suites_ok": 57,
+    "suites_total": 59,
+    "achados_codificacao": 26
   },
   "yaml_falhas": [],
   "familias": {
@@ -30,7 +30,7 @@
         {
           "arquivo": "analise/teste_reparos.py",
           "ok": true,
-          "duracao_s": 0.12
+          "duracao_s": 0.13
         }
       ],
       "achados_codificacao": [],
@@ -46,7 +46,7 @@
         {
           "arquivo": "arrumador/teste_arrumador.py",
           "ok": true,
-          "duracao_s": 0.09
+          "duracao_s": 0.11
         }
       ],
       "achados_codificacao": [],
@@ -54,24 +54,78 @@
       "sem_suite": false
     },
     "avaliacao": {
-      "status": "verde",
-      "modulos_ok": 6,
-      "modulos_total": 6,
+      "status": "vermelho",
+      "modulos_ok": 8,
+      "modulos_total": 8,
       "falhas_import": [],
       "suites": [
         {
           "arquivo": "avaliacao/ab/teste_ab.py",
           "ok": true,
-          "duracao_s": 0.07
+          "duracao_s": 0.08
         },
         {
           "arquivo": "avaliacao/teste_avaliacao.py",
           "ok": true,
           "duracao_s": 0.08
+        },
+        {
+          "arquivo": "avaliacao/teste_corrida_cliente.py",
+          "ok": false,
+          "duracao_s": 0.08,
+          "prova": "FALHAS: ['relatório sem gabarito']"
+        },
+        {
+          "arquivo": "avaliacao/teste_relatorio.py",
+          "ok": true,
+          "duracao_s": 0.04
         }
       ],
-      "achados_codificacao": [],
-      "scripts_entrada": [],
+      "achados_codificacao": [
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 228,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 232,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 235,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 238,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 240,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 163,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 110,
+          "tipo": "read_text()"
+        },
+        {
+          "arquivo": "avaliacao/corrida_cliente.py",
+          "linha": 160,
+          "tipo": "write_text()"
+        }
+      ],
+      "scripts_entrada": [
+        "avaliacao/chave_cliente.py"
+      ],
       "sem_suite": false
     },
     "banhos": {
@@ -83,12 +137,12 @@
         {
           "arquivo": "banhos/teste_banhos.py",
           "ok": true,
-          "duracao_s": 0.11
+          "duracao_s": 0.13
         },
         {
           "arquivo": "banhos/teste_cafes.py",
           "ok": true,
-          "duracao_s": 0.13
+          "duracao_s": 0.14
         },
         {
           "arquivo": "banhos/teste_montagem.py",
@@ -98,22 +152,79 @@
         {
           "arquivo": "banhos/teste_preco_imagem.py",
           "ok": true,
-          "duracao_s": 0.12
+          "duracao_s": 0.13
         },
         {
           "arquivo": "banhos/teste_preco_json.py",
           "ok": true,
-          "duracao_s": 0.12
+          "duracao_s": 0.14
         },
         {
           "arquivo": "banhos/teste_repescagem.py",
           "ok": true,
-          "duracao_s": 0.11
+          "duracao_s": 0.13
         }
       ],
       "achados_codificacao": [],
       "scripts_entrada": [],
       "sem_suite": false
+    },
+    "cacador-links": {
+      "status": "amarelo",
+      "modulos_ok": 1,
+      "modulos_total": 1,
+      "falhas_import": [],
+      "suites": [
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "ok": true,
+          "duracao_s": 0.1
+        }
+      ],
+      "achados_codificacao": [
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 20,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 22,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 23,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 24,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 36,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "cacador-links/teste_cacador.py",
+          "linha": 19,
+          "tipo": "write_text()"
+        }
+      ],
+      "scripts_entrada": [],
+      "sem_suite": false
+    },
+    "casa": {
+      "status": "amarelo",
+      "modulos_ok": 1,
+      "modulos_total": 1,
+      "falhas_import": [],
+      "suites": [],
+      "achados_codificacao": [],
+      "scripts_entrada": [],
+      "sem_suite": true
     },
     "codigo": {
       "status": "verde",
@@ -124,7 +235,7 @@
         {
           "arquivo": "codigo/teste_vigia.py",
           "ok": true,
-          "duracao_s": 0.16
+          "duracao_s": 0.18
         }
       ],
       "achados_codificacao": [],
@@ -140,7 +251,7 @@
         {
           "arquivo": "construtor/teste_construtor.py",
           "ok": true,
-          "duracao_s": 0.31
+          "duracao_s": 0.35
         }
       ],
       "achados_codificacao": [],
@@ -156,12 +267,12 @@
         {
           "arquivo": "dados/teste_cofre.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         },
         {
           "arquivo": "dados/teste_dados.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         },
         {
           "arquivo": "dados/teste_genealogia.py",
@@ -171,17 +282,17 @@
         {
           "arquivo": "dados/teste_grafo.py",
           "ok": true,
-          "duracao_s": 0.08
+          "duracao_s": 0.09
         },
         {
           "arquivo": "dados/teste_guarda_mencao.py",
           "ok": true,
-          "duracao_s": 0.03
+          "duracao_s": 0.04
         },
         {
           "arquivo": "dados/teste_memoria.py",
           "ok": true,
-          "duracao_s": 0.07
+          "duracao_s": 0.08
         },
         {
           "arquivo": "dados/teste_qualidade.py",
@@ -196,12 +307,12 @@
         {
           "arquivo": "dados/teste_treino.py",
           "ok": true,
-          "duracao_s": 0.07
+          "duracao_s": 0.08
         },
         {
           "arquivo": "dados/teste_validade.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         }
       ],
       "achados_codificacao": [],
@@ -217,10 +328,47 @@
         {
           "arquivo": "diagnostico/teste_diagnostico.py",
           "ok": true,
-          "duracao_s": 0.09
+          "duracao_s": 0.1
         }
       ],
       "achados_codificacao": [],
+      "scripts_entrada": [],
+      "sem_suite": false
+    },
+    "documentos": {
+      "status": "amarelo",
+      "modulos_ok": 3,
+      "modulos_total": 3,
+      "falhas_import": [],
+      "suites": [
+        {
+          "arquivo": "documentos/teste_documentos.py",
+          "ok": true,
+          "duracao_s": 0.04
+        }
+      ],
+      "achados_codificacao": [
+        {
+          "arquivo": "documentos/corrida.py",
+          "linha": 201,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "documentos/corrida.py",
+          "linha": 205,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "documentos/corrida.py",
+          "linha": 225,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "documentos/corrida.py",
+          "linha": 228,
+          "tipo": "write_text()"
+        }
+      ],
       "scripts_entrada": [],
       "sem_suite": false
     },
@@ -240,6 +388,34 @@
       "scripts_entrada": [],
       "sem_suite": false
     },
+    "guardiao": {
+      "status": "vermelho",
+      "modulos_ok": 1,
+      "modulos_total": 1,
+      "falhas_import": [],
+      "suites": [
+        {
+          "arquivo": "guardiao/teste_guardiao.py",
+          "ok": false,
+          "duracao_s": 0.16,
+          "prova": "Traceback (most recent call last): | ModuleNotFoundError: No module named 'guardiao.guardiao'; 'guardiao' is not a package"
+        }
+      ],
+      "achados_codificacao": [
+        {
+          "arquivo": "guardiao/teste_guardiao.py",
+          "linha": 31,
+          "tipo": "write_text()"
+        },
+        {
+          "arquivo": "guardiao/teste_guardiao.py",
+          "linha": 81,
+          "tipo": "write_text()"
+        }
+      ],
+      "scripts_entrada": [],
+      "sem_suite": false
+    },
     "jornal": {
       "status": "amarelo",
       "modulos_ok": 2,
@@ -249,7 +425,7 @@
         {
           "arquivo": "jornal/teste_jornal.py",
           "ok": true,
-          "duracao_s": 0.27
+          "duracao_s": 0.28
         }
       ],
       "achados_codificacao": [
@@ -289,19 +465,19 @@
     },
     "jvgt": {
       "status": "verde",
-      "modulos_ok": 3,
-      "modulos_total": 3,
+      "modulos_ok": 4,
+      "modulos_total": 4,
       "falhas_import": [],
       "suites": [
         {
           "arquivo": "jvgt/teste_carteiro.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         },
         {
           "arquivo": "jvgt/teste_juiz.py",
           "ok": true,
-          "duracao_s": 0.14
+          "duracao_s": 0.16
         }
       ],
       "achados_codificacao": [],
@@ -322,7 +498,7 @@
         {
           "arquivo": "leitor/teste_piloto_marcadores.py",
           "ok": true,
-          "duracao_s": 0.07
+          "duracao_s": 0.08
         }
       ],
       "achados_codificacao": [],
@@ -359,7 +535,7 @@
         {
           "arquivo": "procedimentos/teste_procedimentos.py",
           "ok": true,
-          "duracao_s": 0.57
+          "duracao_s": 0.62
         },
         {
           "arquivo": "procedimentos/teste_sondas.py",
@@ -369,7 +545,7 @@
         {
           "arquivo": "procedimentos/teste_toquio.py",
           "ok": true,
-          "duracao_s": 0.09
+          "duracao_s": 0.1
         }
       ],
       "achados_codificacao": [],
@@ -385,42 +561,42 @@
         {
           "arquivo": "test_armadilhas.py",
           "ok": true,
-          "duracao_s": 3.93
+          "duracao_s": 3.96
         },
         {
           "arquivo": "test_dificeis.py",
           "ok": true,
-          "duracao_s": 0.16
+          "duracao_s": 0.18
         },
         {
           "arquivo": "test_licoes.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         },
         {
           "arquivo": "test_montagem.py",
           "ok": true,
-          "duracao_s": 0.05
+          "duracao_s": 0.06
         },
         {
           "arquivo": "test_pacote_b.py",
           "ok": true,
-          "duracao_s": 4.25
+          "duracao_s": 4.27
         },
         {
           "arquivo": "test_recaca_exclusao.py",
           "ok": true,
-          "duracao_s": 0.15
+          "duracao_s": 0.16
         },
         {
           "arquivo": "test_vigia_reparos.py",
           "ok": true,
-          "duracao_s": 2.65
+          "duracao_s": 2.67
         },
         {
           "arquivo": "teste_coletores.py",
           "ok": true,
-          "duracao_s": 0.16
+          "duracao_s": 0.17
         },
         {
           "arquivo": "teste_leitura_texto.py",
@@ -430,23 +606,39 @@
         {
           "arquivo": "teste_molde.py",
           "ok": true,
-          "duracao_s": 31.81
+          "duracao_s": 30.24
         },
         {
           "arquivo": "teste_parser.py",
           "ok": true,
-          "duracao_s": 31.73
+          "duracao_s": 30.46
         },
         {
           "arquivo": "teste_salva.py",
           "ok": true,
-          "duracao_s": 0.24
+          "duracao_s": 0.26
         }
       ],
       "achados_codificacao": [],
       "scripts_entrada": [
         "intake.py"
       ],
+      "sem_suite": false
+    },
+    "releitor": {
+      "status": "verde",
+      "modulos_ok": 2,
+      "modulos_total": 2,
+      "falhas_import": [],
+      "suites": [
+        {
+          "arquivo": "releitor/teste_releitor.py",
+          "ok": true,
+          "duracao_s": 0.05
+        }
+      ],
+      "achados_codificacao": [],
+      "scripts_entrada": [],
       "sem_suite": false
     },
     "revisor": {
@@ -458,7 +650,7 @@
         {
           "arquivo": "revisor/teste_revisor.py",
           "ok": true,
-          "duracao_s": 0.09
+          "duracao_s": 0.1
         }
       ],
       "achados_codificacao": [],
@@ -474,7 +666,7 @@
         {
           "arquivo": "seguranca/teste_zelador.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
         }
       ],
       "achados_codificacao": [],
@@ -490,7 +682,23 @@
         {
           "arquivo": "sentinela/teste_sentinela.py",
           "ok": true,
-          "duracao_s": 0.06
+          "duracao_s": 0.07
+        }
+      ],
+      "achados_codificacao": [],
+      "scripts_entrada": [],
+      "sem_suite": false
+    },
+    "sonda-fachada": {
+      "status": "verde",
+      "modulos_ok": 1,
+      "modulos_total": 1,
+      "falhas_import": [],
+      "suites": [
+        {
+          "arquivo": "sonda-fachada/teste_sonda.py",
+          "ok": true,
+          "duracao_s": 0.08
         }
       ],
       "achados_codificacao": [],
@@ -506,12 +714,12 @@
         {
           "arquivo": "visao/teste_ativacao_pictogramas.py",
           "ok": true,
-          "duracao_s": 0.04
+          "duracao_s": 0.05
         },
         {
           "arquivo": "visao/teste_visao.py",
           "ok": true,
-          "duracao_s": 0.16
+          "duracao_s": 0.17
         }
       ],
       "achados_codificacao": [],
