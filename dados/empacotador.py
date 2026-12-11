@@ -564,6 +564,86 @@ def _fonte_barrada(linha):
                for h in HOSTS_BARRADOS)
 
 
+# --- julgamento da auditoria 2026-12-11 (dados/JULGAMENTO-
+# AUDITORIA.md): três regras mecânicas novas na montagem. ---
+
+# 1) Host conhecido de plataforma/terceiro NUNCA é "site
+# oficial" da casa: enciclopédia, rede social, portal de
+# review/OTA, blog de plataforma, imprensa e portal
+# especializado são camada SEGUNDO A FONTE (regra da casa
+# 2026-12-07). O fato fica no dataset com o rótulo honesto;
+# benchmark e treino não o usam nos gabaritos "fonte
+# oficial" (portão em gerador.py/treino.py). Conta oficial
+# numa rede social também cai aqui: pode ser da casa, mas
+# "site oficial" continua falso e a oficialidade da conta
+# não foi verificada — rebaixar é o lado seguro.
+# Fora desta lista de propósito (decisão de produto, não
+# mecânica): portais de michi-no-eki/MLIT, associações de
+# turismo e prefeituras — ver JULGAMENTO-AUDITORIA.md.
+HOSTS_SEGUNDO_A_FONTE = (
+    "wikipedia.org", "x.com", "twitter.com", "tabelog.com",
+    "instagram.com", "facebook.com", "youtube.com", "note.com",
+    "ameblo.jp", "blogspot.com", "fc2.com", "blog.jp",
+    "hatenablog.com", "hatenablog.jp", "livedoor.blog",
+    "blog.livedoor.jp", "wixsite.com", "jimdofree.com",
+    "tiktok.com", "threads.net",
+    "jalan.net", "tsplus.asahi.co.jp", "kahoku.news",
+    "bus-trip.jp", "tabirai.net", "camp-go.com",
+    "michikeru.com", "shachuhaku-note.com", "fxtec.info",
+    "page.line.me",
+)
+
+
+def segundo_a_fonte(linha):
+    """True se a linha é camada SEGUNDO A FONTE: rótulo já
+    rebaixado ou host conhecido de plataforma/terceiro
+    (defesa em profundidade pra dataset antigo)."""
+    if (linha.get("fonte") or "").startswith("segundo a fonte"):
+        return True
+    host = _host(linha.get("url") or "").lower().split(":")[0]
+    if not host:
+        return False
+    if "blog" in host:
+        return True
+    return any(host == h or host.endswith("." + h)
+               for h in HOSTS_SEGUNDO_A_FONTE)
+
+
+# 2) Nome colado em massa: o mesmo "lugar" com dezenas de
+# URLs distintas é erro de atribuição do leitor (caso real:
+# um nome gravado em 94 páginas de portal, cada uma de uma
+# estação diferente via ?single_name=N). Lugar de verdade
+# repete em poucas URLs (máx. legítimo observado: 8);
+# procedimento/preço ficam fora da conta (órgão e cidade
+# repetem legitimamente). Acima do limiar, o lugar inteiro
+# sai em quarentena contada — o nome certo não se inventa,
+# a linha espera releitura.
+LIMIAR_URLS_NOME_EM_MASSA = 20
+
+# 3) Citação curtíssima (<5 caracteres): só sustenta o
+# veredito sozinha nos pares (citação, tópico) julgados
+# suficientes; o resto é prova insuficiente (símbolo sem
+# cabeçalho, título de seção, palavra vizinha) e sai
+# contado, esperando releitura com trecho maior — mesmo
+# destino do veredito sem citação. Token novo <5 cai fora
+# até ser julgado: dúvida não vira prova.
+CITACOES_CURTAS_SUFICIENTES = {
+    ("年中無休", "fechamento"),
+    ("年中無休", "fechamento definitivo"),
+    ("年中無休", "funcionamento"),
+    ("無休", "fechamento"),
+    ("無休", "fechamento definitivo"),
+    ("温泉施設", "onsen no local"),
+    ("ペット可", "cachorro (pet)"),
+    ("ペット可", "cachorro no local"),
+}
+
+
+def _topico_do_fato(fato):
+    m = re.match(r"^.*? — (.*?):", fato or "", re.S)
+    return m.group(1) if m else ""
+
+
 def montar(raiz):
     """Devolve (linhas do dataset, stats de exclusão, quarentena
     de nomes-lixo: lista de {nome, motivo, fonte_arquivo})."""
@@ -608,6 +688,53 @@ def montar(raiz):
                 stats["aposentados"] += 1
                 stats[f"aposentado::{dono['lugar']}"] += 1
         unicas = mantidas
+    # quarentena de nome colado em massa (julgamento
+    # 2026-12-11): lugar com >= limiar de URLs distintas
+    # nas categorias de lugar — atribuição errada em massa,
+    # fora inteiro e contado, nome listado na quarentena
+    urls_por_lugar = {}
+    for l in unicas:
+        if l["categoria"] in ("politica_local", "fato_estacao",
+                              "nao_diz") and l["url"]:
+            urls_por_lugar.setdefault(
+                lugar_do_fato(l["fato"]), set()).add(l["url"])
+    em_massa = {nome for nome, urls in urls_por_lugar.items()
+                if len(urls) >= LIMIAR_URLS_NOME_EM_MASSA}
+    if em_massa:
+        mantidas = []
+        for l in unicas:
+            if lugar_do_fato(l["fato"]) in em_massa:
+                stats["quarentena_nome_em_massa"] += 1
+            else:
+                mantidas.append(l)
+        unicas = mantidas
+        for nome in sorted(em_massa):
+            _registra_quarentena(quar, nome, "nome_em_massa",
+                                 "empacotador")
+    # citação curtíssima insuficiente: fora, contada
+    mantidas = []
+    for l in unicas:
+        cit = l["citacao"].strip()
+        if (0 < len(cit) < 5 and (cit, _topico_do_fato(l["fato"]))
+                not in CITACOES_CURTAS_SUFICIENTES):
+            stats["citacao_curta_insuficiente"] += 1
+        else:
+            mantidas.append(l)
+    unicas = mantidas
+    # re-rotulagem SEGUNDO A FONTE: host conhecido de
+    # plataforma/terceiro não é "site oficial"; o fato
+    # fica, o rótulo fica honesto (e o NÃO DIZ passa a
+    # dizer "a fonte consultada não diz")
+    for l in unicas:
+        if segundo_a_fonte(l) and l["fonte"].startswith(
+                "site oficial"):
+            host = _host(l["url"]).lower().split(":")[0]
+            l["fonte"] = f"segundo a fonte ({host})"
+            if l["fato"].endswith(": a fonte oficial não diz"):
+                l["fato"] = (l["fato"][:-len("a fonte oficial "
+                                              "não diz")]
+                             + "a fonte consultada não diz")
+            stats["segundo_a_fonte"] += 1
     return unicas, stats, quar
 
 
@@ -647,6 +774,37 @@ def metricas_de(linhas, stats, quar=()):
         "excluidos_sem_citacao": stats.get("excluidos_sem_citacao", 0),
         "fontes_barradas_linhas_excluidas": stats.get("fontes_barradas", 0),
         "duplicadas_removidas": stats.get("duplicadas", 0),
+        "quarentena_nome_em_massa": {
+            "linhas_excluidas": stats.get(
+                "quarentena_nome_em_massa", 0),
+            "limiar_urls_distintas": LIMIAR_URLS_NOME_EM_MASSA,
+            "nomes": [q["nome"] for q in quar
+                      if q["motivo"] == "nome_em_massa"],
+            "nota": ("Mesmo nome de lugar em dezenas de URLs "
+                     "distintas = atribuição errada em massa do "
+                     "leitor (julgamento 2026-12-11): o lugar "
+                     "sai inteiro, contado e listado, esperando "
+                     "releitura — o nome certo não se inventa."),
+        },
+        "citacao_curta_insuficiente": {
+            "linhas_excluidas": stats.get(
+                "citacao_curta_insuficiente", 0),
+            "nota": ("Citação com menos de 5 caracteres fora "
+                     "dos pares (citação, tópico) julgados "
+                     "suficientes não sustenta o veredito "
+                     "sozinha: linha fora, contada, esperando "
+                     "releitura com trecho maior."),
+        },
+        "segundo_a_fonte": {
+            "linhas": stats.get("segundo_a_fonte", 0),
+            "nota": ("Linhas de host conhecido de plataforma/"
+                     "terceiro (Wikipedia, X, Tabelog, blogs, "
+                     "imprensa, OTA...) re-rotuladas de 'site "
+                     "oficial' pra camada SEGUNDO A FONTE: o "
+                     "fato fica no dataset com rótulo honesto; "
+                     "benchmark e treino não o usam nos "
+                     "gabaritos de fonte oficial."),
+        },
         "quarentena_nomes_lixo": {
             "linhas_excluidas": stats.get(
                 "quarentenados_nome_lixo", 0),
