@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#f7f2e7"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
+<title>Carta de Domingo — SUNDAY LETTER · AGAINDEX</title>
+<meta name="description" content="O ritual de domingo da casa Againdex: uma carta calma com os números reais da semana — estações lidas, banhos, fatos verificados, placar e cesta — cada número com fonte e data.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#f7f2e7;--folha:#fffdf6;--ink:#1a1712;--mut:#6d6557;--faint:#9a917e;--line:rgba(26,23,18,.14);--red:#bb141d;--gold:#a87b1e;--serif:Georgia,"Times New Roman","Hiragino Mincho ProN",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);background-image:radial-gradient(rgba(168,123,30,.07) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);-webkit-font-smoothing:antialiased}
+#progresso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:80;transition:width .12s linear}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 2px 6px;text-align:center}
+.brand{font-size:11px;font-weight:800;letter-spacing:.26em;color:var(--faint)}
+h1{font-family:var(--serif);font-size:clamp(40px,9vw,64px);font-weight:700;letter-spacing:-.01em;line-height:1.04;margin-top:10px}
+h1 .cor{color:var(--red);font-style:italic}
+.regua{width:64px;height:2px;background:var(--ink);margin:18px auto 0;position:relative}
+.regua::after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:8px;background:var(--red);border-radius:50%;transform:translateX(-50%)}
+.sub{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--mut);margin:16px auto 0;max-width:52ch;line-height:1.6}
+.contagem{margin:26px auto 0;display:inline-flex;gap:10px;align-items:baseline;background:var(--folha);border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
+.contagem .rot{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--faint)}
+#relogio{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.contagem .quando{font-size:12.5px;font-weight:600;color:var(--mut)}
+/* ---------- envelope ---------- */
+.palco{margin:38px auto 8px;max-width:640px;perspective:1200px}
+.envelope{position:relative;background:linear-gradient(160deg,#fdf9ec,#f1e7cf);border:1.5px solid #d8c9a3;border-radius:14px;box-shadow:0 18px 44px rgba(90,70,20,.18),0 3px 10px rgba(90,70,20,.12);padding:44px 28px 34px;text-align:center;overflow:hidden}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0;pointer-events:none}
+.envelope::before{background:linear-gradient(to top right,transparent 49.6%,rgba(168,123,30,.22) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(168,123,30,.22) 50%,transparent 50.4%)}
+.aba{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,#f6ecd2,#eadfc0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0deg);transition:transform .9s cubic-bezier(.34,1.3,.4,1);z-index:3;border-bottom:1px solid rgba(168,123,30,.3)}
+.aberto .aba{transform:rotateX(178deg);z-index:1}
+.selo{position:relative;z-index:4;width:74px;height:74px;margin:26px auto 0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d42a33,#8f0f17 72%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(143,15,23,.4),inset 0 0 0 3px rgba(255,255,255,.22);transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease}
+.selo svg{width:46px;height:46px}
+.aberto .selo{transform:scale(.6) translateY(-14px);opacity:0}
+.env-rot{position:relative;z-index:2;font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--gold);margin-top:18px}
+.env-titulo{position:relative;z-index:2;font-family:var(--serif);font-size:clamp(24px,5.4vw,32px);font-weight:700;margin-top:8px;line-height:1.2}
+.env-data{position:relative;z-index:2;font-family:var(--serif);font-style:italic;color:var(--mut);margin-top:8px;font-size:15px}
+.btn{border:2px solid var(--ink);background:var(--folha);color:var(--ink);border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .14s ease,background .16s ease,color .16s ease,box-shadow .16s ease;min-height:46px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(26,23,18,.14)}
+.btn:active{transform:scale(.96)}
+.btn.preto{background:var(--ink);color:var(--folha)}
+.btn.vermelho{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ok{background:#1d7a3a;border-color:#1d7a3a;color:#fff}
+#abrirBtn{position:relative;z-index:5;margin-top:24px}
+/* ---------- carta ---------- */
+#carta{display:none;margin:30px auto 0;max-width:700px;background:var(--folha);border:1.5px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(26,23,18,.13),0 2px 8px rgba(26,23,18,.07);padding:clamp(28px,6vw,54px) clamp(22px,6vw,58px);opacity:0;transform:translateY(26px) scale(.985)}
+#carta.mostra{display:block}
+#carta.dentro{opacity:1;transform:none;transition:opacity .8s ease .15s,transform .9s cubic-bezier(.22,1,.36,1) .15s}
+.cab{text-align:center;border-bottom:1px solid var(--line);padding-bottom:20px}
+.cab .casa{font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--faint)}
+.cab h2{font-family:var(--serif);font-size:clamp(28px,6vw,38px);line-height:1.15;margin-top:10px}
+.cab .data{font-family:var(--serif);font-style:italic;color:var(--mut);margin-top:8px;font-size:15px}
+.corpo{font-family:var(--serif);font-size:17.5px;line-height:1.78;margin-top:24px}
+.corpo p{margin-bottom:18px}
+.corpo p:first-of-type::first-letter{font-size:52px;line-height:.85;float:left;padding:4px 10px 0 0;color:var(--red);font-weight:700}
+.corpo b{font-weight:700}
+.corpo .fonte{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.corpo h3{font-family:var(--sans);font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--gold);margin:34px 0 14px;text-transform:uppercase}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-family:var(--sans)}
+@media(min-width:640px){.numeros{grid-template-columns:repeat(3,1fr)}}
+.num{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;transition:transform .18s ease,border-color .18s ease}
+.num:hover{transform:translateY(-2px);border-color:var(--gold)}
+.num .v{font-size:29px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.num .v small{font-size:15px;color:var(--mut)}
+.num .r{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--mut);margin-top:5px;line-height:1.45;text-transform:uppercase}
+.num .f{font-size:11px;color:var(--faint);margin-top:6px;line-height:1.45}
+.placar{background:var(--ink);color:#f4efe2;border-radius:16px;padding:22px;font-family:var(--sans)}
+.placar .linha{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(244,239,226,.16);font-size:14.5px;flex-wrap:wrap}
+.placar .linha:last-child{border-bottom:none}
+.placar b{font-variant-numeric:tabular-nums}
+.placar .inv{color:#ff9d94;font-weight:800}
+.assinatura{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:center;gap:16px}
+.assinatura svg{width:64px;height:64px;flex:none}
+.assinatura .quem{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.55;color:var(--mut)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;font-family:var(--sans)}
+.vivo{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--mut);margin-top:16px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#c9a227;flex:none}
+.vivo.ligado i{background:#1d7a3a;box-shadow:0 0 0 4px rgba(29,122,58,.16)}
+/* ---------- arquivo + inscrição ---------- */
+section.bloco{margin-top:48px}
+section.bloco>h2{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--faint);margin-bottom:14px}
+.arq{display:grid;gap:10px}
+.arq a,.arq .prox{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--folha);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:border-color .16s ease,transform .16s ease}
+.arq a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.arq .t{font-family:var(--serif);font-size:18px;font-weight:700}
+.arq .d{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+.arq .n{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--red);white-space:nowrap}
+.arq .prox{border-style:dashed;color:var(--mut)}
+.insc{background:var(--folha);border:1.5px solid var(--line);border-radius:20px;padding:26px clamp(20px,5vw,34px);box-shadow:0 10px 30px rgba(26,23,18,.07)}
+.insc h3{font-family:var(--serif);font-size:24px;line-height:1.25}
+.insc .honesto{margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--mut)}
+.insc .honesto b{color:var(--ink)}
+.campos{display:grid;gap:10px;margin-top:20px}
+@media(min-width:640px){.campos{grid-template-columns:1fr 1.4fr}}
+.campos label{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--faint);display:block;margin-bottom:6px}
+.campos input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;background:var(--paper);font:inherit;font-size:15.5px;color:var(--ink);transition:border-color .16s ease,box-shadow .16s ease}
+.campos input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(187,20,29,.12)}
+#inscEstado{margin-top:16px;font-size:14px;line-height:1.6;color:var(--mut);display:none;background:var(--paper);border:1.5px dashed var(--gold);border-radius:13px;padding:14px 16px}
+#inscEstado.mostra{display:block}
+#inscEstado b{color:var(--ink)}
+footer.nota{margin-top:34px;font-size:12.5px;color:var(--faint);line-height:1.65;text-align:center}
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:var(--sans)}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 26px 2px 0;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.agxnav .agxlinks a{padding:8px 2px}
+@media(max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:13px;font-size:12.5px}}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:inherit}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:34px;padding:16px 4px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:1.5;text-align:center;font-family:var(--sans)}
+.agxfoot a{display:inline-block;color:#8a8a84;font-weight:600;text-decoration:none;margin:2px 3px;padding:9px 8px;min-height:38px;white-space:nowrap;border-radius:8px}
+.agxfoot a:hover{color:inherit}
+a,button,input{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media print{.agxnav,.agxfoot,.palco,section.bloco,#progresso,.acoes{display:none!important}#carta{display:block!important;opacity:1!important;transform:none!important;box-shadow:none;border:none}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progresso" aria-hidden="true"></div>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../carta/" aria-current="page">Carta</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/">Para empresas →</a></span></nav></div>
+<div class="wrap">
+<header>
+<div class="brand">AGAINDEX · RITUAL DE DOMINGO</div>
+<h1>SUNDAY <span class="cor">Letter</span></h1>
+<div class="regua" aria-hidden="true"></div>
+<p class="sub">Uma carta por semana, sem pressa: os números reais da casa, o que mudou e o que a fonte ainda não diz. Nada inventado — cada número carrega fonte e data.</p>
+<div class="contagem" aria-live="off"><span class="rot">PRÓXIMA CARTA</span><span id="relogio">—</span><span class="quando" id="quando"></span></div>
+</header>
+
+<div class="palco" id="palco">
+<div class="envelope" id="envelope">
+<div class="aba" aria-hidden="true"></div>
+<div class="selo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><ellipse cx="34" cy="38" rx="15" ry="21"/><ellipse cx="35" cy="39" rx="12" ry="18" opacity=".65"/><ellipse cx="68" cy="34" rx="7" ry="10"/><path d="M22 70 Q50 84 80 62"/><path d="M58 72 v9 M68 68 v9" stroke-width="3"/></svg></div>
+<div class="env-rot">CARTA Nº 1 · EDIÇÃO DE ABERTURA</div>
+<div class="env-titulo">A casa, em números,<br>na primeira semana da carta</div>
+<div class="env-data">sexta-feira, 11 de dezembro de 2026 — daí em diante, todo domingo</div>
+<button class="btn vermelho" id="abrirBtn" type="button" aria-expanded="false" aria-controls="carta">Abrir a carta</button>
+</div>
+</div>
+
+<article id="carta" aria-label="Carta de Domingo número 1">
+<div class="cab">
+<div class="casa">AGAINDEX · CARTA DE DOMINGO</div>
+<h2>Prezado leitor,<br>a casa cresceu esta semana</h2>
+<div class="data">Edição de abertura · 11 de dezembro de 2026 · números conferidos hoje nos arquivos da casa</div>
+</div>
+<div class="corpo">
+<p>Esta é a primeira carta. Ela nasce numa sexta porque a sala abriu hoje — mas o ritual é de domingo: uma vez por semana, a casa para, conta o que fez e escreve. Sem enfeite e sem número de memória: tudo abaixo foi lido hoje dos arquivos que os robôs da casa publicam, e cada número diz de onde veio.</p>
+<p>O banco de fatos verificados chegou a <b id="nFatosTxt">6.250 fatos</b> <span class="fonte">(dados/metricas.json · 11/12/2026)</span>, e <b>100% deles estão dentro da validade</b> <span class="fonte">(dados/validade.json · 11/12/2026)</span> — nenhum fato vencido esperando releitura. Desses, <b>3.492 são NÃO DIZ</b>: lugares onde a fonte oficial foi conferida e simplesmente não responde. É mais da metade do banco, e é de propósito — a casa prefere admitir o silêncio da fonte a inventar uma resposta bonita.</p>
+
+<h3>A semana em números</h3>
+<div class="numeros">
+<div class="num"><div class="v" id="nFatos">6.250</div><div class="r">fatos verificados no banco</div><div class="f">dados/metricas.json · 11/12/2026</div></div>
+<div class="num"><div class="v" id="nEstacoes">771<small> / 1.234</small></div><div class="r">estações de estrada montadas</div><div class="f">diretorio/resumo.json · registro nacional</div></div>
+<div class="num"><div class="v">118<small> / 125</small></div><div class="r">banhos com ficha lida</div><div class="f">diretorio/banhos.html · hoje</div></div>
+<div class="num"><div class="v">14<small> / 14</small></div><div class="r">cafés com chuveiro lidos</div><div class="f">diretorio/banhos.html · hoje</div></div>
+<div class="num"><div class="v" id="nNaoDiz">3.492</div><div class="r">fatos NÃO DIZ (55,9% do banco)</div><div class="f">dados/metricas.json · 11/12/2026</div></div>
+<div class="num"><div class="v">300</div><div class="r">perguntas da prova Japan Ground Truth (leva v2)</div><div class="f">dados/benchmark-v2-resumo.json · 11/12/2026</div></div>
+</div>
+<div class="vivo" id="vivo"><i></i><span id="vivoTxt">Números impressos na carta em 11/12/2026 — tentando conferir ao vivo nos arquivos da casa…</span></div>
+
+<h3>O que mudou</h3>
+<p>A prova que mede se as IAs inventam sobre o Japão ganhou uma <b>leva nova de 300 perguntas</b>, nascida direto no cofre privado — a leva anterior tinha sido publicada e, por isso, foi aposentada como queimada. O resumo público mostra só as contagens: 120 de política de lugares, 80 de preços com data, 60 de fatos de estações e 40 armadilhas deliberadas de “a fonte não diz” <span class="fonte">(dados/benchmark-v2-resumo.json)</span>.</p>
+<p>Também estreou o placar visual: modelos de IA diante de fotos reais de mercado, com gabarito confirmado por quem estava lá. O retrato de hoje, da corrida das 11h37: sem aviso, o melhor modelo acertou tudo o que respondeu — e inventou nas armadilhas. Com aviso para não chutar, inventou menos, mas pulou pergunta que sabia. <b>O aviso troca acerto por honestidade</b>, e medir os dois lados é o produto.</p>
+<div class="placar" aria-label="Destaque do placar visual">
+<div class="linha"><span>gemini-3.5-flash-lite · <b>sem aviso</b></span><span><b>18/18</b> certas · <span class="inv">5 invenções</span></span></div>
+<div class="linha"><span>gemini-3.5-flash-lite · <b>com aviso</b></span><span><b>12/18</b> certas · 4/5 abstenções certas · <span class="inv">1 invenção</span></span></div>
+<div class="linha"><span>Leva 01 — mercado · 9 fotos · 23 perguntas</span><span>corrida de 11/12/2026, 11h37 JST</span></div>
+</div>
+<p style="margin-top:14px"><span class="fonte">Fonte: jvgt/placar.html · <a href="../../jvgt/placar.html">ver o placar inteiro →</a></span></p>
+
+<h3>A cesta da semana</h3>
+<p>O arroz de 5&nbsp;kg fechou a semana de 23 a 29 de novembro a <b id="nArroz">¥2.740</b> na média nacional <span class="fonte">(MAFF KSP-POS, via indice-vida.json · coletado em 07/12/2026)</span>. A gasolina em Saitama marcou <b id="nGasolina">¥164,5/L</b> no levantamento de 30 de novembro <span class="fonte">(ANRE, via indice-vida.json)</span>. O índice da cesta da casa está em <b id="nCesta">99,8</b> — um fio abaixo dos 100 da primeira coleta <span class="fonte">(indice-vida.json · 07/12/2026)</span>. Preço velho não vira manchete: quando a coleta nova chegar, a carta seguinte conta.</p>
+
+<h3>Para a próxima carta</h3>
+<p>Domingo, 13 de dezembro, às 9h de Tóquio, sai a carta nº 2 — com o que os robôs tiverem lido até lá: estações, banhos, fatos novos e o que tiver mudado na cesta. Se um número não mudar, a carta diz que não mudou. É esse o combinado.</p>
+<p>Boa leitura, e bom domingo — mesmo que hoje ainda seja sexta.</p>
+</div>
+<div class="assinatura">
+<svg viewBox="0 0 100 100" fill="none" stroke="#1a1712" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="34" cy="38" rx="15" ry="21"/><ellipse cx="35" cy="39" rx="12" ry="18" opacity=".55"/><ellipse cx="68" cy="34" rx="7" ry="10"/><path d="M22 70 Q50 84 80 62"/><path d="M58 72 v9 M68 68 v9" stroke-width="3"/></svg>
+<div class="quem">— a casa Againdex,<br>escrita pelos números que os robôs publicaram, conferidos um a um.</div>
+</div>
+<div class="acoes">
+<button class="btn preto" id="copiarBtn" type="button">Copiar a carta</button>
+<button class="btn" id="imprimirBtn" type="button">Imprimir / salvar PDF</button>
+<button class="btn" id="fecharBtn" type="button">Fechar o envelope</button>
+</div>
+</article>
+
+<section class="bloco" aria-label="Arquivo de cartas">
+<h2>ARQUIVO DE CARTAS</h2>
+<div class="arq">
+<a href="#carta" id="arqAtual"><span><span class="t">Carta nº 1 — A casa, em números</span><span class="d" style="display:block">Edição de abertura · 11 de dezembro de 2026 · 6.250 fatos, 771 estações, placar novo</span></span><span class="n">Nº 1</span></a>
+<div class="prox"><span><span class="t">Carta nº 2</span><span class="d" style="display:block">Domingo, 13 de dezembro de 2026, às 9h (Tóquio) — escrita com os números daquele dia, nunca antes.</span></span><span class="n" id="proxContagem">EM BREVE</span></div>
+</div>
+</section>
+
+<section class="bloco" aria-label="Receber a carta">
+<h2>RECEBER TODA SEMANA</h2>
+<div class="insc">
+<h3>Um domingo, uma carta. Sem spam — e sem promessa falsa.</h3>
+<p class="honesto"><b>A verdade primeiro:</b> a casa ainda <b>não envia e-mail</b>. Não existe robô carteiro ligado, então esta página não finge que existe. O que dá para fazer hoje, de verdade: <b>guardar seu nome e e-mail só neste aparelho</b> (nada sai daqui) para quando o envio existir, e <b>baixar um lembrete de calendário</b> que toca todo domingo às 9h de Tóquio. Quando o envio real nascer, esta página muda e diz que mudou.</p>
+<div class="campos">
+<div><label for="nome">SEU NOME (OPCIONAL)</label><input id="nome" type="text" autocomplete="name" placeholder="Como a carta te chama"></div>
+<div><label for="email">SEU E-MAIL (FICA NESTE APARELHO)</label><input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
+</div>
+<div class="acoes">
+<button class="btn vermelho" id="guardarBtn" type="button">Guardar neste aparelho</button>
+<button class="btn" id="icsBtn" type="button">Baixar lembrete de domingo (.ics)</button>
+<button class="btn" id="apagarBtn" type="button" style="display:none">Apagar o que guardei</button>
+</div>
+<div id="inscEstado" role="status"></div>
+</div>
+</section>
+
+<footer class="nota">Carta de Domingo · Againdex — números lidos dos arquivos públicos da casa (dados/metricas.json, diretorio/resumo.json, diretorio/banhos.html, jvgt/placar.html, indice-vida.json), cada um com fonte e data na própria carta. O que a fonte não diz, a carta também não diz.</footer>
+<div class="agxfoot"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../carta/">Carta</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../empresa/">Para empresas</a></div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function fmt(n){return Number(n).toLocaleString("pt-BR")}
+/* ---- contagem até domingo 9h JST (UTC+9 fixo, sem horário de verão) ---- */
+function proximoDomingo(){
+  var agora=new Date(), jst=new Date(agora.getTime()+9*3600*1000);
+  var alvo=new Date(Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate(),9,0,0));
+  var delta=(7-jst.getUTCDay())%7;
+  alvo.setUTCDate(alvo.getUTCDate()+delta);
+  if(alvo.getTime()-9*3600*1000<=agora.getTime())alvo.setUTCDate(alvo.getUTCDate()+7);
+  return new Date(alvo.getTime()-9*3600*1000);
+}
+var alvo=proximoDomingo();
+var meses=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function tick(){
+  var ms=alvo-new Date();
+  if(ms<=0){alvo=proximoDomingo();ms=alvo-new Date()}
+  var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
+  $("relogio").textContent=(d>0?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+  var j=new Date(alvo.getTime()+9*3600*1000);
+  $("quando").textContent="domingo, "+j.getUTCDate()+" de "+meses[j.getUTCMonth()]+" · 9h Tóquio";
+  $("proxContagem").textContent="FALTAM "+(d>0?d+"D ":"")+h+"H";
+}
+tick();setInterval(tick,1000);
+/* ---- envelope ---- */
+var carta=$("carta"),btn=$("abrirBtn"),aberta=false;
+function abrir(rolar){
+  aberta=true;$("palco").classList.add("aberto");
+  carta.classList.add("mostra");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){carta.classList.add("dentro")})});
+  btn.textContent="Carta aberta — boa leitura";btn.setAttribute("aria-expanded","true");
+  try{localStorage.setItem("agx-carta-1-lida","1")}catch(e){}
+  if(rolar)setTimeout(function(){carta.scrollIntoView({behavior:"smooth",block:"start"})},650);
+}
+function fechar(){
+  aberta=false;$("palco").classList.remove("aberto");
+  carta.classList.remove("dentro","mostra");
+  btn.textContent="Abrir a carta";btn.setAttribute("aria-expanded","false");
+  $("palco").scrollIntoView({behavior:"smooth",block:"center"});
+}
+btn.addEventListener("click",function(){aberta?fechar():abrir(true)});
+$("fecharBtn").addEventListener("click",fechar);
+$("arqAtual").addEventListener("click",function(e){e.preventDefault();if(!aberta)abrir(true);else carta.scrollIntoView({behavior:"smooth"})});
+/* ---- progresso de leitura ---- */
+addEventListener("scroll",function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $("progresso").style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+"%";
+},{passive:true});
+/* ---- copiar / imprimir ---- */
+$("copiarBtn").addEventListener("click",function(){
+  var b=this,texto=carta.innerText.replace(/\n{3,}/g,"\n\n").trim()+"\n\n— Carta de Domingo · Againdex · "+location.href;
+  function feito(){b.textContent="Carta copiada ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar a carta";b.classList.remove("ok")},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito,function(){fallback()});
+  else fallback();
+  function fallback(){var t=document.createElement("textarea");t.value=texto;document.body.appendChild(t);t.select();try{document.execCommand("copy");feito()}catch(e){b.textContent="Não deu para copiar"}t.remove()}
+});
+$("imprimirBtn").addEventListener("click",function(){window.print()});
+/* ---- números ao vivo (fallback = impressos na carta) ---- */
+function pegar(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+var conferidos=0;
+function marca(){conferidos++;if(conferidos>=2){$("vivo").classList.add("ligado");$("vivoTxt").textContent="Conferido ao vivo agora nos arquivos da casa — se um número mudou desde a carta, o cartão mostra o de hoje."}}
+pegar("../../dados/metricas.json").then(function(m){
+  if(m&&m.total_fatos){$("nFatos").textContent=fmt(m.total_fatos);$("nFatosTxt").textContent=fmt(m.total_fatos)+" fatos"}
+  if(m&&m.nao_diz&&m.nao_diz.total)$("nNaoDiz").textContent=fmt(m.nao_diz.total);
+  marca();
+}).catch(function(){});
+pegar("../../diretorio/resumo.json").then(function(r){
+  if(r&&r.montadas&&r.registro)$("nEstacoes").innerHTML=fmt(r.montadas)+"<small> / "+fmt(r.registro)+"</small>";
+  marca();
+}).catch(function(){});
+pegar("../../indice-vida.json").then(function(v){
+  if(Array.isArray(v)&&v.length){var u=v[v.length-1];
+    if(u.arroz&&u.arroz.preco_5kg)$("nArroz").textContent="¥"+fmt(u.arroz.preco_5kg);
+    if(u.combustivel_saitama&&u.combustivel_saitama.gasolina_l)$("nGasolina").textContent="¥"+String(u.combustivel_saitama.gasolina_l).replace(".",",")+"/L";
+    if(u.indice&&u.indice.cesta)$("nCesta").textContent=String(u.indice.cesta).replace(".",",");
+  }
+  marca();
+}).catch(function(){});
+setTimeout(function(){if(conferidos<2)$("vivoTxt").textContent="Não deu para conferir ao vivo agora — valem os números impressos na carta, de 11/12/2026, com fonte em cada cartão."},6000);
+/* ---- inscrição honesta: só no aparelho + lembrete .ics ---- */
+var estado=$("inscEstado");
+function mostraEstado(){
+  var salvo=null;try{salvo=JSON.parse(localStorage.getItem("agx-carta-inscricao")||"null")}catch(e){}
+  if(salvo&&salvo.email){
+    $("nome").value=salvo.nome||"";$("email").value=salvo.email;
+    estado.innerHTML="<b>Guardado neste aparelho</b>"+(salvo.nome?", "+salvo.nome.replace(/[<>&]/g,""):"")+" — "+salvo.email.replace(/[<>&]/g,"")+" não saiu daqui e nenhum e-mail será enviado por enquanto. Quando o envio existir, esta página avisa antes de usar.";
+    estado.classList.add("mostra");$("apagarBtn").style.display="inline-block";
+    $("guardarBtn").textContent="Atualizar o que está guardado";
+  }else{
+    estado.classList.remove("mostra");$("apagarBtn").style.display="none";
+    $("guardarBtn").textContent="Guardar neste aparelho";
+  }
+}
+$("guardarBtn").addEventListener("click",function(){
+  var email=$("email").value.trim(),nome=$("nome").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    estado.innerHTML="<b>Esse e-mail não parece completo.</b> Confira o endereço — nada foi guardado.";
+    estado.classList.add("mostra");$("email").focus();return;
+  }
+  try{localStorage.setItem("agx-carta-inscricao",JSON.stringify({nome:nome,email:email,desde:new Date().toISOString()}))}catch(e){}
+  mostraEstado();
+});
+$("apagarBtn").addEventListener("click",function(){
+  try{localStorage.removeItem("agx-carta-inscricao")}catch(e){}
+  $("nome").value="";$("email").value="";mostraEstado();
+  estado.innerHTML="<b>Apagado.</b> Não ficou nada guardado neste aparelho.";
+  estado.classList.add("mostra");
+});
+$("icsBtn").addEventListener("click",function(){
+  function z(n){return String(n).padStart(2,"0")}
+  var j=new Date(alvo.getTime()+9*3600*1000);
+  var ini=j.getUTCFullYear()+z(j.getUTCMonth()+1)+z(j.getUTCDate())+"T090000";
+  var fim=j.getUTCFullYear()+z(j.getUTCMonth()+1)+z(j.getUTCDate())+"T091500";
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AGAINDEX//Carta de Domingo//PT","BEGIN:VTIMEZONE","TZID:Asia/Tokyo","BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:+0900","TZOFFSETTO:+0900","TZNAME:JST","END:STANDARD","END:VTIMEZONE","BEGIN:VEVENT","UID:carta-de-domingo@againdex","DTSTAMP:"+ini,"DTSTART;TZID=Asia/Tokyo:"+ini,"DTEND;TZID=Asia/Tokyo:"+fim,"RRULE:FREQ=WEEKLY;BYDAY=SU","SUMMARY:Carta de Domingo — Againdex","DESCRIPTION:A carta semanal da casa Againdex saiu: "+location.href,"URL:"+location.href,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="carta-de-domingo-againdex.ics";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  var b=this;b.textContent="Lembrete baixado ✓";b.classList.add("ok");
+  setTimeout(function(){b.textContent="Baixar lembrete de domingo (.ics)";b.classList.remove("ok")},2000);
+});
+mostraEstado();
+})();
+</script>
+</body>
+</html>
