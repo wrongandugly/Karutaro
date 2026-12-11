@@ -148,6 +148,22 @@ confere("padrao aceita quebrado vira duvida",
         juiz.corrigir({"tipo": "respondivel", "aceita": ["("]},
                       "494"), "duvida")
 
+# pausa/recusa: leva queimada nunca reaplica; ponteiro pausado sai limpo
+confere("queimada recusada explicita",
+        juiz.motivo_pausa("leva-01-mercado", {}, explicita=True) is not None, True)
+confere("queimada recusada ponteiro",
+        juiz.motivo_pausa("leva-01-mercado", {"leva": "leva-01-mercado"}) is not None, True)
+confere("pausado honrado",
+        juiz.motivo_pausa(None, {"pausado": True, "leva": None}) is not None, True)
+confere("sem leva pausa",
+        juiz.motivo_pausa(None, {}) is not None, True)
+confere("leva nova pode",
+        juiz.motivo_pausa("leva-02-coletaveis", {"pausado": False, "leva": "leva-02-coletaveis"}), None)
+confere("explicita nao queimada fura pausa",
+        juiz.motivo_pausa("leva-02-coletaveis", {"pausado": True, "leva": None}, explicita=True), None)
+confere("ponteiro ilegivel pausa",
+        juiz.ler_ponteiro(__import__("pathlib").Path("/nao-existe.json")), {})
+
 if falhas:
     print("FALHAS:"); [print(" -", f) for f in falhas]; sys.exit(1)
 print("TODOS OS TESTES DO JUIZ PASSARAM")
