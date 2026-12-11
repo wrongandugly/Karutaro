@@ -92,7 +92,8 @@ def teste_pagina():
            and "O CAÇADOR" in pagina)
     _check("selo final presente e honesto (sem registro único)",
            "NÃO existe registro oficial único" in pagina)
-    _check("nome com HTML é escapado", "<script>" not in pagina
+    _check("nome com HTML é escapado",
+           "湯の湯 <script>" not in pagina
            and "&lt;script&gt;" in pagina)
     linha_fila = next((l for l in pagina.splitlines()
                        if "未読の湯" in l), "")
@@ -205,8 +206,35 @@ def teste_prefeituras_novas_e_estacionadas():
            "O robô não conseguiu ler o site" not in sem_aviso)
 
 
+def teste_indice_e_filtros():
+    pagina = montagem.montar(FILA, {"casa-teste": FICHA})
+    _check("índice de províncias com contagem e âncora",
+           'href="#prov-nagano"' in pagina
+           and 'id="prov-nagano"' in pagina
+           and "<b>1</b> ficha(s) lida(s)" in pagina)
+    _check("busca e filtros leves presentes (tatuagem/privativo)",
+           'id="busca"' in pagina
+           and 'data-filtro="tatuagem"' in pagina
+           and 'data-filtro="privativo"' in pagina
+           and 'data-filtro="dayuse"' in pagina)
+    _check("cartão carrega os dados do filtro",
+           'data-dayuse="pode"' in pagina
+           and 'data-tatuagem="pode"' in pagina
+           and 'data-privativo="tem"' in pagina
+           and 'data-preco="sim"' in pagina)
+    _check("selos escaneáveis dos cinco campos",
+           pagina.count('class="selo selo-') >= 5)
+    _check("romaji do nome (id é a leitura) e da busca",
+           "Casa Teste" in pagina and "casa teste" in pagina)
+    _check("rodapé sem jargão interno (sem caminho de arquivo)",
+           "fila.json" not in pagina
+           and "fontes_secundarias" not in pagina
+           and ".py" not in pagina.split('class="seal"')[1])
+
+
 def main():
     teste_pagina()
+    teste_indice_e_filtros()
     teste_nao_diz()
     teste_camada_rotulada()
     teste_prefeituras_novas_e_estacionadas()
