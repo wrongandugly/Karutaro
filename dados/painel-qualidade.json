@@ -1,6 +1,6 @@
 {
  "painel": "qualidade",
- "gerado_em": "2026-12-11T10:30:24+09:00",
+ "gerado_em": "2026-12-11T10:31:15+09:00",
  "versao_dataset": "1.0",
  "nota": "Sem nota única de vaidade: conjunto de medidas rotuladas, cada uma com valor, fonte e data. Métrica sem base nos arquivos entra como NÃO DIZ da métrica. Painel interno — publicação aguarda a vitrine (leaderboard).",
  "metricas": {
@@ -307,13 +307,13 @@
    "rotulo": "Fatos dentro da validade (%)",
    "valor": 100.0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
-    "fresco": 6438,
+    "fresco": 6677,
     "vencendo": 0,
     "vencido": 0,
     "sem_data_verificacao": 0,
-    "total_fatos": 6438,
+    "total_fatos": 6677,
     "janelas_dias": {
      "preco_datado": 30,
      "politica_local": 180,
@@ -328,7 +328,7 @@
    "rotulo": "Fatos vencidos — precisam revisitar",
    "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "vencidos_por_categoria": {
      "fato_estacao": 0,
@@ -344,7 +344,7 @@
    "rotulo": "Fila de revisita",
    "valor": 0,
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "paginas_verificadas": 0,
     "paginas_alteradas": 0,
@@ -359,58 +359,58 @@
    "rotulo": "Verificação mais antiga do banco",
    "valor": "2026-11-27",
    "fonte_arquivo": "dados/validade.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "fato": "FARMUS 木島平 — especialidade: Arroz Kijimadaira (木島平米), marca premiada: a página oficial diz que é o イチ押し (recomendação nº 1) da loja, arroz de marca com ouro consecutivo em concurso internacional de sabor de arroz; também o 名水火口そば",
     "categoria": "fato_estacao",
-    "idade_dias": 10
+    "idade_dias": 14
    }
   },
   "genealogia_cobertura_cadeia": {
    "rotulo": "Fatos com cadeia de procedência completa (%)",
-   "valor": null,
+   "valor": 95.6,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": null,
+   "data": "2026-12-11",
    "base": {
-    "fatos_com_cadeia": 6144,
-    "total_fatos": 6438,
+    "fatos_com_cadeia": 6383,
+    "total_fatos": 6677,
     "fatos_sem_ligacao": 294
    },
-   "nota": "Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela.",
-   "nao_diz": true,
-   "motivo": "índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco"
+   "nota": "Cadeia completa = a origem do fato foi identificada por CAMPO GRAVADO (ficha de origem por url + nome, ou arquivo-fonte da estatística oficial pela linha reconstruída) — nunca por nome parecido. É o índice reverso do robô de genealogia (dados/genealogia.py): dada uma página-fonte, ele lista os fatos, as fichas e as avaliações que dependem dela."
   },
   "genealogia_urls_indexadas": {
    "rotulo": "URLs-fonte indexadas na genealogia",
-   "valor": null,
+   "valor": 1549,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": null,
+   "data": "2026-12-11",
    "base": {
-    "fichas_indexadas": 1583,
-    "fichas_lidas_sem_fato_no_dataset": 20,
+    "fichas_indexadas": 1634,
+    "fichas_lidas_sem_fato_no_dataset": 24,
     "perguntas_benchmark_ligadas": 300,
     "perguntas_amostra_ligadas": 50
    },
-   "nota": "URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança.",
-   "nao_diz": true,
-   "motivo": "índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco"
+   "nota": "URLs distintas que carregam pelo menos um fato do dataset. Pergunta liga no fato pelo par (resposta_referencia, url) que o gerador grava — igualdade de campo, não semelhança."
   },
   "genealogia_fatos_sem_ligacao": {
    "rotulo": "Fatos sem ligação na genealogia",
-   "valor": null,
-   "nao_diz": true,
-   "motivo": "índice do robô de genealogia não encontrado no repo — a genealogia ainda não rodou neste retrato do banco",
+   "valor": 294,
    "fonte_arquivo": "dados/genealogia.json",
-   "data": null
+   "data": "2026-12-11",
+   "base": {
+    "por_motivo": {
+     "url_sem_ficha": 294
+    }
+   },
+   "nota": "Sem ligação NÃO é erro escondido: é o fato cuja origem não se prova por campo gravado — contado e listado em genealogia.json com o motivo, nunca ligado por chute."
   },
   "memoria_retratos": {
    "rotulo": "Retratos datados da memória",
-   "valor": 16,
+   "valor": 18,
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "corridas_sem_mudanca": 11,
-    "fatos_no_ultimo_retrato": 5805
+    "fatos_no_ultimo_retrato": 5985
    },
    "nota": "Retrato = estado do dataset congelado com data; dedupe por hash — estado idêntico não gera cópia nova, a corrida fica em sem_mudanca. É a base da consulta temporal do robô de memória (dados/memoria.py)."
   },
@@ -418,14 +418,14 @@
    "rotulo": "Profundidade da memória (retrato mais antigo)",
    "valor": "2026-12-02",
    "fonte_arquivo": "dados/memoria/indice-retratos.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "nota": "Antes desta data, 'como era' é SEM REGISTRO — a memória nunca reconstrói passado por palpite. (As séries de preço têm profundidade própria, maior: a semanal começa com a coleta e o IPC mensal do e-Stat está gravado em indice-estat.json.)"
   },
   "memoria_eventos": {
    "rotulo": "Eventos de mudança registrados",
-   "valor": 71,
+   "valor": 60,
    "fonte_arquivo": "dados/memoria/eventos.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "fontes": {
      "changes.json": "lida",
@@ -437,64 +437,58 @@
   },
   "grafo_nos": {
    "rotulo": "Nós no AGAINDEX Knowledge Graph",
-   "valor": null,
+   "valor": 11853,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null,
+   "data": "2026-12-11",
    "base": {
     "por_tipo": {
      "dataset": 3,
-     "evento": 61,
-     "fato": 6438,
-     "ficha": 1583,
-     "fonte": 1487,
-     "lugar": 1583,
+     "evento": 57,
+     "fato": 6677,
+     "ficha": 1634,
+     "fonte": 1549,
+     "lugar": 1634,
      "pergunta": 299
     }
    },
-   "nota": "Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido.",
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco"
+   "nota": "Entidades do grafo de conhecimento (lugar, fonte, fato, ficha, dataset, pergunta, métrica, evento) — camada DERIVADA sobre genealogia + memória + dataset (dados/grafo.py): a verdade continua nas fichas e no dataset, o grafo é o mapa. Nó só entra com chave gravada; identidade não resolvida vira nó separado e conta, nunca se funde por nome parecido."
   },
   "grafo_arestas": {
    "rotulo": "Arestas no AGAINDEX Knowledge Graph",
-   "valor": null,
+   "valor": 27045,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null,
+   "data": "2026-12-11",
    "base": {
     "por_tipo": {
      "avaliado_por": 300,
-     "extraido_de": 6017,
-     "incluido_em": 6788,
-     "mudou_em": 244,
-     "sobre": 6349,
-     "usado_em": 6349
+     "extraido_de": 6256,
+     "incluido_em": 7027,
+     "mudou_em": 238,
+     "sobre": 6612,
+     "usado_em": 6612
     }
    },
-   "nota": "Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência.",
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco"
+   "nota": "Relações gravadas entre as entidades (extraído de, usado em, incluído em, avaliado por, medido por, mudou em, sobre). Aresta só com registro — a regra de ouro da genealogia, herdada sem afrouxar: nada de ligar por semelhança de nome, proximidade ou inferência."
   },
   "grafo_fatos_pct": {
    "rotulo": "Fatos do dataset presentes no grafo (%)",
-   "valor": null,
+   "valor": 100.0,
    "fonte_arquivo": "dados/grafo.json",
-   "data": null,
+   "data": "2026-12-11",
    "base": {
-    "fatos_no_grafo": 6438,
-    "fatos_dataset_linhas": 6438,
-    "nao_resolvidos": 547
+    "fatos_no_grafo": 6677,
+    "fatos_dataset_linhas": 6677,
+    "nao_resolvidos": 554
    },
-   "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos.",
-   "nao_diz": true,
-   "motivo": "grafo não encontrado no repo — o robô de grafo ainda não rodou neste retrato do banco"
+   "nota": "O % é sobre as LINHAS do dataset: linhas duplicadas da mesma identidade (fato, url) viram um nó só — a diferença é duplicata contada, não fato perdido. Fato presente no grafo não quer dizer ligado a tudo: fato sem origem por campo gravado entra só com a aresta do dataset e conta em não resolvidos."
   },
   "torre_familias_ativas": {
    "rotulo": "Famílias com corrida recente (Control Tower)",
-   "valor": 15,
+   "valor": 11,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
-    "observadas": 15,
+    "observadas": 11,
     "mudas": 0,
     "em_falha": 0,
     "limiar_silencio_horas": 168
@@ -505,7 +499,7 @@
    "rotulo": "Saídas órfãs — produzido, nenhum robô consome (Control Tower)",
    "valor": 1,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
     "arquivos": [
      "dados/relatorio-impacto.json"
@@ -515,13 +509,13 @@
   },
   "torre_pendencia_mais_velha": {
    "rotulo": "Pendência mais velha da pilha de difíceis (dias)",
-   "valor": 3.1,
+   "valor": 6.9,
    "fonte_arquivo": "dados/torre.json",
-   "data": "2026-12-07",
+   "data": "2026-12-11",
    "base": {
-    "nome": "Onsen em Nagano",
-    "desde": "2026-12-04T10:38:12+09:00",
-    "total": 15,
+    "nome": "道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町)",
+    "desde": "2026-12-04T12:49:05+09:00",
+    "total": 17,
     "acima_do_limiar": 0,
     "limiar_dias": 7
    },

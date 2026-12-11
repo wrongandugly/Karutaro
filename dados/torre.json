@@ -1,7 +1,7 @@
 {
  "robo": "torre",
  "nome": "AGAINDEX Control Tower",
- "gerado_em": "2026-12-11T10:30:25+09:00",
+ "gerado_em": "2026-12-11T10:31:16+09:00",
  "regra": "A torre OBSERVA: nunca controla, nunca dispara, nunca altera outro robô. Estado só de fonte gravada (Actions, livro de registros, genealogia, filas) — o que não tem fonte entra como degradação/cegueira declarada, nunca como número inventado.",
  "config": {
   "limiar_silencio_horas": 168,
@@ -9,39 +9,51 @@
   "janela_falhas_dias": 7
  },
  "familias_actions": {
-  ".github/workflows/codigo.yml": {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "ultima_execucao": "2026-12-11T01:28:39Z",
-   "ultimo_run_id": 48690444449,
+  ".github/workflows/dados.yml": {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "ultima_execucao": "2026-12-11T01:31:12Z",
+   "ultimo_run_id": 48690805180,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 14,
-   "falhas_na_janela": 2,
-   "parciais_na_janela": 4,
+   "corridas_na_janela_lida": 27,
+   "falhas_na_janela": 0,
+   "parciais_na_janela": 23,
    "horas_de_silencio": 0.0,
    "muda": false
   },
   "dynamic/pages/pages-build-deployment": {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "ultima_execucao": "2026-12-11T01:30:23Z",
-   "ultimo_run_id": 48690685207,
+   "ultima_execucao": "2026-12-11T01:31:12Z",
+   "ultimo_run_id": 48690803865,
    "estado": "em_execucao",
-   "corridas_na_janela_lida": 49,
+   "corridas_na_janela_lida": 51,
    "falhas_na_janela": 0,
-   "parciais_na_janela": 24,
+   "parciais_na_janela": 43,
    "horas_de_silencio": 0.0,
    "muda": false
   },
-  ".github/workflows/dados.yml": {
-   "familia": ".github/workflows/dados.yml",
-   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
-   "ultima_execucao": "2026-12-11T01:29:45Z",
-   "ultimo_run_id": 48690590665,
-   "estado": "em_execucao",
-   "corridas_na_janela_lida": 24,
+  ".github/workflows/diagnostico.yml": {
+   "familia": ".github/workflows/diagnostico.yml",
+   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
+   "ultima_execucao": "2026-12-11T01:30:56Z",
+   "ultimo_run_id": 48690766634,
+   "estado": "completa",
+   "corridas_na_janela_lida": 8,
    "falhas_na_janela": 0,
-   "parciais_na_janela": 22,
+   "parciais_na_janela": 0,
+   "horas_de_silencio": 0.0,
+   "muda": false
+  },
+  ".github/workflows/codigo.yml": {
+   "familia": ".github/workflows/codigo.yml",
+   "nome": "Vigia de código — portão central e ronda de saúde do código",
+   "ultima_execucao": "2026-12-11T01:30:53Z",
+   "ultimo_run_id": 48690759525,
+   "estado": "em_execucao",
+   "corridas_na_janela_lida": 7,
+   "falhas_na_janela": 1,
+   "parciais_na_janela": 3,
    "horas_de_silencio": 0.0,
    "muda": false
   },
@@ -99,22 +111,10 @@
    "ultima_execucao": "2026-12-11T01:13:06Z",
    "ultimo_run_id": 48688296937,
    "estado": "completa",
-   "corridas_na_janela_lida": 4,
+   "corridas_na_janela_lida": 1,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
    "horas_de_silencio": 0.3,
-   "muda": false
-  },
-  ".github/workflows/diagnostico.yml": {
-   "familia": ".github/workflows/diagnostico.yml",
-   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
-   "ultima_execucao": "2026-12-11T01:30:23Z",
-   "ultimo_run_id": 48690683528,
-   "estado": "completa",
-   "corridas_na_janela_lida": 10,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 2,
-   "horas_de_silencio": 0.4,
    "muda": false
   },
   ".github/workflows/jvgt-juiz.yml": {
@@ -123,109 +123,513 @@
    "ultima_execucao": "2026-12-11T01:04:17Z",
    "ultimo_run_id": 48687060269,
    "estado": "completa",
-   "corridas_na_janela_lida": 3,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 1,
-   "horas_de_silencio": 0.4,
-   "muda": false
-  },
-  ".github/workflows/jvgt-carteiro.yml": {
-   "familia": ".github/workflows/jvgt-carteiro.yml",
-   "nome": "JVGT — carteiro (drena a caixa de fotos)",
-   "ultima_execucao": "2026-12-11T00:55:34Z",
-   "ultimo_run_id": 48685822012,
-   "estado": "completa",
-   "corridas_na_janela_lida": 1,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.6,
-   "muda": false
-  },
-  ".github/workflows/banhos.yml": {
-   "familia": ".github/workflows/banhos.yml",
-   "nome": "Banhos — leitor de onsen de uso diurno",
-   "ultima_execucao": "2026-12-11T00:52:24Z",
-   "ultimo_run_id": 48685369831,
-   "estado": "completa",
-   "corridas_na_janela_lida": 4,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.6,
-   "muda": false
-  },
-  ".github/workflows/hunt.yml": {
-   "familia": ".github/workflows/hunt.yml",
-   "nome": "karutaro-hunt",
-   "ultima_execucao": "2026-12-11T00:48:44Z",
-   "ultimo_run_id": 48684837594,
-   "estado": "completa",
-   "corridas_na_janela_lida": 3,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.7,
-   "muda": false
-  },
-  ".github/workflows/jornal-varredura.yml": {
-   "familia": ".github/workflows/jornal-varredura.yml",
-   "nome": "Karutaro jornal — varredura SO FAR",
-   "ultima_execucao": "2026-12-11T00:37:00Z",
-   "ultimo_run_id": 48683134663,
-   "estado": "completa",
-   "corridas_na_janela_lida": 3,
-   "falhas_na_janela": 0,
-   "parciais_na_janela": 0,
-   "horas_de_silencio": 0.9,
-   "muda": false
-  },
-  ".github/workflows/ceu.yml": {
-   "familia": ".github/workflows/ceu.yml",
-   "nome": "karutaro-ceu",
-   "ultima_execucao": "2026-12-10T23:35:14Z",
-   "ultimo_run_id": 48673794148,
-   "estado": "completa",
    "corridas_na_janela_lida": 2,
    "falhas_na_janela": 0,
    "parciais_na_janela": 0,
-   "horas_de_silencio": 1.9,
+   "horas_de_silencio": 0.4,
    "muda": false
   }
  },
  "resumo_familias": {
-  "observadas": 11,
-  "com_corrida_recente": 11,
+  "observadas": 10,
+  "com_corrida_recente": 10,
   "mudas": 0,
   "em_falha": 0
  },
  "falhas_parciais_recentes": [
   {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690798734,
+   "em": "2026-12-11T01:31:10Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690794507,
+   "em": "2026-12-11T01:31:08Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48690793117,
+   "em": "2026-12-11T01:31:07Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48690786854,
+   "em": "2026-12-11T01:31:05Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690758277,
+   "em": "2026-12-11T01:30:53Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": ".github/workflows/codigo.yml",
    "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48690754183,
+   "em": "2026-12-11T01:30:51Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690752966,
+   "em": "2026-12-11T01:30:50Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690734302,
+   "em": "2026-12-11T01:30:43Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690685207,
+   "em": "2026-12-11T01:30:23Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690632006,
+   "em": "2026-12-11T01:30:03Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690589654,
+   "em": "2026-12-11T01:29:45Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690586824,
+   "em": "2026-12-11T01:29:44Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690585552,
+   "em": "2026-12-11T01:29:43Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690581509,
+   "em": "2026-12-11T01:29:41Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690580692,
+   "em": "2026-12-11T01:29:41Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690576744,
+   "em": "2026-12-11T01:29:39Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690574857,
+   "em": "2026-12-11T01:29:38Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690571195,
+   "em": "2026-12-11T01:29:36Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690569545,
+   "em": "2026-12-11T01:29:36Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690565824,
+   "em": "2026-12-11T01:29:34Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690564556,
+   "em": "2026-12-11T01:29:34Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690560909,
+   "em": "2026-12-11T01:29:32Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690559551,
+   "em": "2026-12-11T01:29:31Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690555397,
+   "em": "2026-12-11T01:29:29Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690554512,
+   "em": "2026-12-11T01:29:29Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690550013,
+   "em": "2026-12-11T01:29:27Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690548126,
+   "em": "2026-12-11T01:29:26Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690544471,
+   "em": "2026-12-11T01:29:25Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690543060,
+   "em": "2026-12-11T01:29:24Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690539473,
+   "em": "2026-12-11T01:29:22Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690538219,
+   "em": "2026-12-11T01:29:22Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690533814,
+   "em": "2026-12-11T01:29:20Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690533025,
+   "em": "2026-12-11T01:29:19Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690529359,
+   "em": "2026-12-11T01:29:18Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690527251,
+   "em": "2026-12-11T01:29:17Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690522688,
+   "em": "2026-12-11T01:29:15Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690521198,
+   "em": "2026-12-11T01:29:14Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690516749,
+   "em": "2026-12-11T01:29:12Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690514058,
+   "em": "2026-12-11T01:29:11Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690507912,
+   "em": "2026-12-11T01:29:08Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690502219,
+   "em": "2026-12-11T01:29:06Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690497835,
+   "em": "2026-12-11T01:29:04Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690491684,
+   "em": "2026-12-11T01:29:01Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690489331,
+   "em": "2026-12-11T01:29:00Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690487448,
+   "em": "2026-12-11T01:28:59Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690482662,
+   "em": "2026-12-11T01:28:57Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690481386,
+   "em": "2026-12-11T01:28:56Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690478379,
+   "em": "2026-12-11T01:28:55Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690476909,
+   "em": "2026-12-11T01:28:54Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690472862,
+   "em": "2026-12-11T01:28:52Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690472128,
+   "em": "2026-12-11T01:28:52Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690460030,
+   "em": "2026-12-11T01:28:47Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690455166,
+   "em": "2026-12-11T01:28:44Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690454050,
+   "em": "2026-12-11T01:28:44Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690449729,
+   "em": "2026-12-11T01:28:42Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690448929,
+   "em": "2026-12-11T01:28:41Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690443398,
+   "em": "2026-12-11T01:28:39Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/codigo.yml",
+   "nome": "Vigia de código — portão central e ronda de saúde do código",
+   "run_id": 48690438985,
+   "em": "2026-12-11T01:28:37Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/dados.yml",
+   "nome": "Braço de dados — empacotador, benchmark, painel, validade, genealogia, memória, grafo e torre",
+   "run_id": 48690438941,
+   "em": "2026-12-11T01:28:37Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690437688,
+   "em": "2026-12-11T01:28:37Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690432317,
+   "em": "2026-12-11T01:28:34Z",
+   "estado": "parcial",
+   "conclusao": "cancelled"
+  },
+  {
+   "familia": ".github/workflows/codigo.yml",
+   "nome": "Vigia de código — portão central e ronda de saúde do código",
+   "run_id": 48690427457,
+   "em": "2026-12-11T01:28:32Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
@@ -240,279 +644,71 @@
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/jvgt-juiz.yml",
-   "nome": "JVGT — juiz (aplica a prova visual)",
-   "run_id": 48685830286,
-   "em": "2026-12-11T00:55:38Z",
+   "run_id": 48690425708,
+   "em": "2026-12-11T01:28:31Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": ".github/workflows/codigo.yml",
    "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48690421913,
+   "em": "2026-12-11T01:28:29Z",
+   "estado": "falha",
+   "conclusao": "failure"
+  },
+  {
+   "familia": "dynamic/pages/pages-build-deployment",
+   "nome": "pages build and deployment",
+   "run_id": 48690420917,
+   "em": "2026-12-11T01:28:29Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48690089754,
+   "em": "2026-12-11T01:26:01Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/diagnostico.yml",
-   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
-   "run_id": 48685806804,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48689724911,
+   "em": "2026-12-11T01:23:23Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/diagnostico.yml",
-   "nome": "Diagnóstico — auto-diagnóstico dos vermelhos do vigia",
-   "run_id": 48685806804,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48687381685,
+   "em": "2026-12-11T01:06:28Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   },
   {
    "familia": "dynamic/pages/pages-build-deployment",
    "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": ".github/workflows/codigo.yml",
-   "nome": "Vigia de código — portão central e ronda de saúde do código",
-   "run_id": 48685806934,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
-   "estado": "parcial",
-   "conclusao": "cancelled"
-  },
-  {
-   "familia": "dynamic/pages/pages-build-deployment",
-   "nome": "pages build and deployment",
-   "run_id": 48685805769,
-   "em": "2026-12-11T00:55:28Z",
+   "run_id": 48687348064,
+   "em": "2026-12-11T01:06:13Z",
    "estado": "parcial",
    "conclusao": "cancelled"
   }
  ],
  "registro_execucoes": {
   "existe": true,
-  "linhas": 17,
+  "linhas": 18,
   "ilegíveis": 0,
   "familias_que_registram": [
    "braco-de-dados"
   ],
   "ultima_do_braco": {
-   "run_id": "48690590665",
-   "inicio": "2026-12-11T01:30:12Z",
-   "fim": "2026-12-11T10:30:25+09:00",
+   "run_id": "48690788404",
+   "inicio": "2026-12-11T01:31:10Z",
+   "fim": "2026-12-11T10:31:16+09:00",
    "estado": "completa",
    "pendencias_geradas": 0
   }
@@ -585,14 +781,14 @@
  },
  "rastreio_exemplo": {
   "arquivo": "dados/dataset-v1.jsonl",
-  "run_id": "48690590665",
+  "run_id": "48690788404",
   "familia": "braco-de-dados",
-  "registrado_em": "2026-12-11T10:30:25+09:00",
+  "registrado_em": "2026-12-11T10:31:16+09:00",
   "hash_da_corrida": "5df0bb7297a7adcdb0afcc9c63e77bd950074fec2483d636d996848793c4d7ae",
   "hash_atual": "5df0bb7297a7adcdb0afcc9c63e77bd950074fec2483d636d996848793c4d7ae",
   "confere": true
  },
- "genealogia_gerada_em": "2026-12-11T10:30:24+09:00",
+ "genealogia_gerada_em": "2026-12-11T10:31:15+09:00",
  "degradacoes": [],
  "cegueiras": [
   "Famílias sem epílogo de registro (todas exceto o braço de dados, na v1): a torre vê a corrida (Actions), mas não as entradas/saídas assinadas dela — rastreio de versão só existe onde há registro.",
