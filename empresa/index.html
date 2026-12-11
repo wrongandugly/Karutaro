@@ -3,177 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Againdex — Verified ground truth about real Japan, for AI</title>
-<meta name="description" content="Againdex builds verified, source-dated ground truth about everyday Japan — benchmarks and datasets that measure what AI models actually know, and what they invent.">
+<title>Againdex — Your model invents Japan. Measure it.</title>
+<meta name="description" content="Japan Ground Truth: 300 questions from the real Japan that measure accuracy and invention. Private report in 48 hours. Answer key never leaves our vault.">
+<meta property="og:title" content="Againdex — Your model invents Japan. Measure it.">
+<meta property="og:description" content="Japan Ground Truth: 300 questions from the real Japan that measure accuracy and invention. Private report in 48 hours. Answer key never leaves our vault.">
+<meta property="og:type" content="website">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; color:#111; background:#fff; line-height:1.55; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
-  .draft { background:#fff3cd; border-bottom:1px solid #e6cf7a; color:#6b5600; font-size:13px; text-align:center; padding:7px 12px; font-weight:600; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; border-bottom:2px solid #111; }
-  .logo { font-size:24px; font-weight:900; letter-spacing:3px; }
-  nav { display:flex; gap:26px; font-size:14px; font-weight:600; }
-  nav a { color:#111; text-decoration:none; }
-  nav a:hover { text-decoration:underline; }
-  .hero { padding:72px 0 56px; max-width:820px; }
-  .hero .kicker { font-size:13px; font-weight:800; letter-spacing:2.5px; color:#bb141d; margin-bottom:16px; }
-  .hero h1 { font-size:52px; line-height:1.08; font-weight:900; letter-spacing:-.5px; }
-  .hero p { font-size:19px; color:#444; margin-top:20px; max-width:680px; }
-  .hero .cta { margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:13px 24px; border:2px solid #111; border-radius:10px; font-weight:800; font-size:15px; text-decoration:none; color:#111; background:#fff; }
-  .btn.dark { background:#111; color:#fff; }
-  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:34px 0; border-top:1px solid #e3e3e0; border-bottom:1px solid #e3e3e0; }
-  .nums b { display:block; font-size:34px; font-weight:900; }
-  .nums small { color:#666; font-size:13px; }
-  section { padding:56px 0 8px; }
-  h2 { font-size:30px; font-weight:900; letter-spacing:-.3px; margin-bottom:10px; }
-  .sub { color:#555; font-size:16.5px; max-width:720px; margin-bottom:28px; }
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .card { border:1.5px solid #111; border-radius:14px; padding:22px; }
-  .card .tag { font-size:11px; font-weight:800; letter-spacing:1.5px; color:#bb141d; }
-  .card h3 { font-size:20px; font-weight:900; margin:8px 0 8px; }
-  .card p { color:#444; font-size:14.5px; }
-  .card ul { margin:12px 0 0 18px; color:#444; font-size:14px; }
-  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .step { background:#f6f6f3; border-radius:14px; padding:22px; }
-  .step b.n { display:inline-block; background:#111; color:#fff; width:28px; height:28px; border-radius:50%; text-align:center; line-height:28px; font-size:14px; margin-bottom:10px; }
-  .step h3 { font-size:17px; font-weight:900; margin-bottom:6px; }
-  .step p { color:#444; font-size:14.5px; }
-  .proof { background:#111; color:#fff; border-radius:16px; padding:34px; margin-top:10px; }
-  .proof h3 { font-size:22px; font-weight:900; margin-bottom:12px; }
-  .proof p { color:#ddd; font-size:15.5px; max-width:760px; }
-  .proof .row { display:flex; gap:36px; margin-top:22px; flex-wrap:wrap; }
-  .proof .row b { display:block; font-size:30px; color:#ffd34d; }
-  .proof .row small { color:#aaa; font-size:12.5px; }
-  .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .principles div { border-top:3px solid #111; padding-top:14px; }
-  .principles h3 { font-size:16px; font-weight:900; margin-bottom:6px; }
-  .principles p { color:#444; font-size:14.5px; }
-  footer { margin-top:72px; border-top:2px solid #111; padding:26px 0 44px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#555; font-size:13.5px; }
-  footer .logo { font-size:18px; color:#111; }
-  @media (max-width:820px) {
-    .hero { padding:44px 0 36px; }
-    .hero h1 { font-size:36px; }
-    .nums { grid-template-columns:1fr 1fr; }
-    .cards, .how, .principles { grid-template-columns:1fr; }
-    nav { display:none; }
-  }
+:root{--ink:#111;--paper:#fff;--mut:#555;--line:#e5e5e5;--red:#e63946;--blue:#2563eb;--green:#16a34a;--amber:#d97706;--soft:#f7f7f5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rascunho{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;padding:.45rem 1rem;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.2rem}
+.logo{font-weight:900;letter-spacing:.14em;font-size:1.05rem}
+.logo b{color:var(--red)}
+nav .links{display:flex;gap:1.2rem;margin-left:auto;font-size:.92rem;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mut)}
+nav .links a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:0 1.2rem}
+section{padding:4.5rem 0}
+.hero{padding:5.5rem 0 4rem;display:grid;gap:2.5rem}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1.12;letter-spacing:-.02em;margin:.6rem 0 1rem}
+h1 .hl{background:linear-gradient(transparent 62%,#ffd7db 62%)}
+.lede{font-size:1.15rem;color:#333;max-width:34rem}
+.cta{display:flex;gap:.8rem;margin-top:1.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .18s,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.card{border:2px solid var(--ink);border-radius:20px;padding:1.6rem;background:var(--soft);box-shadow:8px 8px 0 var(--ink)}
+.card .q{font-size:.95rem;color:var(--mut)}
+.card .pergunta{font-size:1.25rem;font-weight:800;margin:.4rem 0 1rem;min-height:3.2rem}
+.selo{display:inline-block;font-weight:900;letter-spacing:.08em;padding:.35rem 1rem;border-radius:999px;color:#fff;transition:background .3s}
+.selo.pode{background:var(--green)}.selo.nao{background:var(--red)}.selo.nd{background:var(--amber)}
+.card .fonte{font-size:.82rem;color:var(--mut);margin-top:.9rem}
+.barras{margin-top:1.4rem;border-top:1px dashed #bbb;padding-top:1.1rem}
+.barras p{font-size:.88rem;font-weight:700;margin-bottom:.5rem}
+.barra{display:grid;grid-template-columns:7.5rem 1fr 2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.35rem 0}
+.trilho{height:.7rem;background:#e8e8e8;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.fill.aviso{background:var(--blue)}.fill.sem{background:var(--red)}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:900px){.numeros{grid-template-columns:repeat(4,1fr)}}
+.num{border:1px solid var(--line);border-radius:16px;padding:1.3rem;text-align:center}
+.num b{font-size:2rem;display:block;letter-spacing:-.02em}
+.num span{color:var(--mut);font-size:.88rem}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.015em;margin-bottom:.7rem}
+.sub{color:var(--mut);max-width:42rem;margin-bottom:2rem}
+.grade{display:grid;gap:1.1rem}
+@media(min-width:900px){.grade.c3{grid-template-columns:repeat(3,1fr)}.grade.c2{grid-template-columns:repeat(2,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:#fff;transition:transform .2s,box-shadow .2s}
+.box:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.box .tag{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.box h3{margin:.4rem 0 .5rem;font-size:1.15rem}
+.box p{color:#333;font-size:.96rem}
+.passos{counter-reset:p;display:grid;gap:1.1rem}
+@media(min-width:900px){.passos{grid-template-columns:repeat(4,1fr)}}
+.passo{border-top:4px solid var(--ink);padding-top:1rem}
+.passo::before{counter-increment:p;content:counter(p);font-weight:900;font-size:1.6rem;color:var(--red)}
+.passo h3{margin:.3rem 0}
+.passo p{color:#333;font-size:.95rem}
+.preco{border:2px solid var(--line);border-radius:20px;padding:1.8rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .2s,border-color .2s,box-shadow .2s;background:#fff}
+.preco:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 18px 36px rgba(0,0,0,.1)}
+.preco.destaque{border-color:var(--ink);box-shadow:8px 8px 0 var(--red)}
+.preco .nome{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+.preco .valor{font-size:2.3rem;font-weight:900;letter-spacing:-.02em}
+.preco .valor small{font-size:.95rem;color:var(--mut);font-weight:600}
+.preco ul{list-style:none;padding:0;color:#333;font-size:.95rem}
+.preco li{padding:.28rem 0 .28rem 1.4rem;position:relative}
+.preco li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:900}
+.preco .btn{margin-top:auto;text-align:center}
+.regras{display:grid;gap:.9rem}
+@media(min-width:900px){.regras{grid-template-columns:repeat(2,1fr)}}
+.regra{display:flex;gap:.9rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.regra .ic{font-weight:900;color:var(--red);font-size:1.2rem;line-height:1.3}
+.regra p{font-size:.96rem;color:#222}
+.faixa{background:var(--ink);color:#fff;border-radius:24px;padding:2.6rem}
+.faixa h2{color:#fff}
+.faixa p{color:#ddd;max-width:40rem}
+footer{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none}.fill{transition:none}.btn,.box,.preco{transition:none}}
 </style>
 </head>
 <body>
-<div class="draft">RASCUNHO para o Fabricio aprovar — texto e números reais, contato a definir. / Draft for review.</div>
-<div class="wrap">
-  <header>
-    <div class="logo">AGAINDEX</div>
-    <nav>
-      <a href="#products">Products</a>
-      <a href="#method">Method</a>
-      <a href="#proof">Proof</a>
-      <a href="#principles">Principles</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <div class="kicker">GROUND TRUTH · JAPAN · FOR AI</div>
-    <h1>AI models invent Japan.<br>We measure it — and sell the truth.</h1>
-    <p>Againdex builds verified, source-dated ground truth about everyday Japan: what places allow, what things cost, what the source does <em>not</em> say. Benchmarks and datasets for teams that need to know what their model actually knows.</p>
-    <div class="cta">
-      <a class="btn dark" href="#products">See the products</a>
-      <a class="btn" href="#method">How verification works</a>
-    </div>
-  </div>
-
-  <div class="nums">
-    <div><b>6,438</b><small>verified facts in the bank, each with source and date</small></div>
-    <div><b>300</b><small>benchmark questions, answer key in a private vault</small></div>
-    <div><b>772 / 1,234</b><small>roadside stations read from official pages</small></div>
-    <div><b>40</b><small>questions whose correct answer is “the source doesn’t say”</small></div>
-  </div>
-
-  <section id="products">
-    <h2>Products</h2>
-    <p class="sub">One verified bank, three ways to use it. Licensed to everyone — exclusivity, never.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">BENCHMARK</span>
-        <h3>Japan Ground Truth</h3>
-        <p>300 questions AI models get wrong about real Japan, graded against an answer key kept in a private vault — never in the public repo.</p>
-        <ul>
-          <li>120 place-policy questions (tattoos, overnight parking, pets…)</li>
-          <li>80 dated-price questions</li>
-          <li>60 station-fact questions</li>
-          <li>40 deliberate “the source doesn’t say” — the hallucination meter</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag">VISUAL BENCHMARK</span>
-        <h3>Againdex Test</h3>
-        <p>Real photos taken in Japan, verified on the scene, with planted traps. Five scored dimensions — including <strong>reliability</strong>: admitting “cannot be determined from the image” instead of inventing.</p>
-        <ul>
-          <li>OCR · counting · identification · comprehension · reliability</li>
-          <li>Every exam runs twice: with and without an honesty warning</li>
-          <li>The gap between the two is its own metric</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag">DATA</span>
-        <h3>The verified bank</h3>
-        <p>Hyperlocal facts read from official pages by our robot fleet, judged by humans, refreshed on a schedule.</p>
-        <ul>
-          <li>Roadside stations, baths, ski areas, public procedures</li>
-          <li>Every fact: verdict + verbatim citation + source + date</li>
-          <li>Free <a href="../dados/amostra-50.jsonl">50-question sample</a> (public, burned — format only); dataset and API licensing</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="method">
-    <h2>Method</h2>
-    <p class="sub">Quality is measured, not claimed. Three rules run the whole operation:</p>
-    <div class="how">
-      <div class="step"><b class="n">1</b>
-        <h3>Official source, or labeled</h3>
-        <p>Facts come from the official page of each place. When only a secondary source exists, it enters labeled with its name and date — never disguised as official.</p>
-      </div>
-      <div class="step"><b class="n">2</b>
-        <h3>“Doesn’t say” is an answer</h3>
-        <p>When the source is silent, the verdict is <strong>NÃO DIZ</strong> — it doesn’t say. Robots never guess; doubt rises to a human judge and the decision becomes a written rule.</p>
-      </div>
-      <div class="step"><b class="n">3</b>
-        <h3>Answer key stays in the vault</h3>
-        <p>Published answer keys contaminate exams. The full benchmark, dataset and training pairs live in a private vault; the public repo carries only metrics, scoreboards and a burned 50-question sample. Fresh batches keep the test honest.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="proof">
-    <h2>Proof, not promises</h2>
-    <div class="proof">
-      <h3>First visual exam: the warning trades correctness for honesty</h3>
-      <p>Batch 01 — 9 real photos from a Japanese drugstore, 23 verified questions, 5 planted traps. The same model sat the exam twice. Told not to guess, it abstained honestly but skipped questions it could answer. With no warning, it answered everything — and invented 5 answers on traps it could not possibly know. Full scoreboard: <a href="../jvgt/placar.html">JVGT placar</a> (judge run, 2026-12-11).</p>
-      <div class="row">
-        <div><b>14/18 → 16/18</b><small>correct answers, with vs. without warning</small></div>
-        <div><b>4/5 → 0/5</b><small>honest abstentions on traps</small></div>
-        <div><b>1 → 5</b><small>invented answers</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="principles">
-    <h2>Principles</h2>
-    <p class="sub">Bootstrapped, narrow and deep — the operating shape we chose on purpose.</p>
-    <div class="principles">
-      <div><h3>Neutral</h3><p>We license to everyone and sell exclusivity to no one. A benchmark owned by one lab measures nothing.</p></div>
-      <div><h3>Measured quality</h3><p>Acceptance is scored against vault-held answer keys, per dimension, with sample sizes visible. No volume games.</p></div>
-      <div><h3>Robots read, humans judge</h3><p>A fleet of rule-based robots reads official pages around the clock. Judgment — what counts as proof — stays human.</p></div>
-    </div>
-  </section>
-
-  <footer>
-    <div><span class="logo">AGAINDEX</span><br>Verified ground truth about real Japan.</div>
-    <div>Contact: <em>a definir / to be defined</em> · <a href="ja/">日本語</a><br>Saitama, Japan</div>
-  </footer>
+<div class="rascunho">Draft — awaiting founder approval · Prices and offer under review</div>
+<nav aria-label="Main navigation"><div class="in">
+<a class="logo" href="#top" style="text-decoration:none">AGAIN<b>DEX</b></a>
+<div class="links"><a href="#prova">The exam</a><a href="#como">How it works</a><a href="#precos">Pricing</a><a href="#placar">Scoreboard</a><a href="#confianca">Trust rules</a></div>
+</div></nav>
+<main id="top" class="wrap">
+<header class="hero">
+<div>
+<p class="kicker">Japan Ground Truth · Model evaluation</p>
+<h1>Your model <span class="hl">invents Japan.</span><br>Measure it before your users do.</h1>
+<p class="lede">300 questions from the real Japan — place rules, dated prices, stations, and 40 questions whose correct answer is “the source doesn't say.” We score accuracy <b>and</b> invention: how often your model makes up an answer instead of admitting it doesn't know.</p>
+<div class="cta">
+<a class="btn solid" href="#precos">See pricing</a>
+<a class="btn" href="../dados/amostra-50.jsonl">Free 50-question sample</a>
 </div>
+</div>
+<div class="card" aria-live="polite">
+<p class="q">From the exam — can your model answer?</p>
+<p class="pergunta" id="pergunta"></p>
+<span class="selo nd" id="selo">—</span>
+<p class="fonte" id="fonte"></p>
+<div class="barras">
+<p>Inventions on traps — same model, two conditions</p>
+<div class="barra"><span>With warning</span><div class="trilho"><div class="fill aviso" data-w="20"></div></div><b>1</b></div>
+<div class="barra"><span>No warning</span><div class="trilho"><div class="fill sem" data-w="100"></div></div><b>5</b></div>
+<p style="font-weight:400;color:var(--mut);font-size:.8rem">Gemini 3.5 Flash-Lite, visual exam batch 01 (2026-12-11): warned, it invents less and abstains honestly. We measure both sides.</p>
+</div>
+</div>
+</header>
+
+<section aria-label="Key numbers"><div class="numeros reveal">
+<div class="num"><b data-conta="300">0</b><span>questions per run</span></div>
+<div class="num"><b data-conta="40">0</b><span>“source doesn't say” traps</span></div>
+<div class="num"><b data-conta="6797">0</b><span>verified facts in the bank (Dec 11, 2026)</span></div>
+<div class="num"><b data-conta="48">0</b><span>hours to your private report</span></div>
+</div></section>
+
+<section id="prova" class="reveal">
+<h2>An exam generic benchmarks can't give</h2><p class="sub">Public Japanese benchmarks are free — and contaminable. None of them measures current place policy with a date, today's price, or rewards a model for saying “the source doesn't say.” That is what we sell.</p>
+<div class="grade c3"><div class="box"><p class="tag" style="color:var(--red)">120 questions</p><h3>Place policy</h3><p>Onsen tattoo rules, overnight parking, pets allowed — official rule and real practice, labeled separately, each with source and date.</p></div><div class="box"><p class="tag" style="color:var(--blue)">80 + 60 questions</p><h3>Dated prices & stations</h3><p>Prices checked on a date, station facts from official sources. A price without a date is a rumor; ours carries one.</p></div><div class="box"><p class="tag" style="color:var(--amber)">40 questions</p><h3>“The source doesn't say”</h3><p>Deliberate traps. The correct answer is abstention. This is where invention is measured — our signature metric.</p></div></div>
+</section>
+
+<section id="como" class="reveal">
+<h2>How it works</h2><p class="sub">You bring the model. We bring the exam. The answer key never leaves our vault.</p>
+<div class="passos"><div class="passo"><h3>You send the model</h3><p>Your API key or endpoint. Your key is used only during the run and deleted after.</p></div><div class="passo"><h3>The judge runs it</h3><p>300 questions, two conditions: with and without a “don't guess” warning. Absence is recorded, never scored as zero.</p></div><div class="passo"><h3>Private report in 48h</h3><p>Score by category, invention vs honest abstention, your inventions listed — without handing over the full answer key.</p></div><div class="passo"><h3>Compare & re-test</h3><p>Your result against public references. New rotating batch every quarter catches training on the report.</p></div></div>
+</section>
+
+<section id="precos" class="reveal">
+<h2>Pricing</h2><p class="sub">Closed prices, no “talk to sales.” A private benchmark board elsewhere costs US$2,500 without its own dataset; ours includes a field-verified answer key from the real Japan.</p>
+<div class="grade c3"><div class="preco destaque"><p class="nome">Run</p><p class="valor">US$990 <small>launch · list US$1,490</small></p><ul><li>Full 300-question exam, two conditions</li><li>Private report in 48 hours</li><li>Invention vs abstention, by category</li><li>Comparison with public references</li><li>Visual exam as qualitative bonus</li></ul><a class="btn solid" href="#contato">Request a run</a></div><div class="preco"><p class="nome">Re-test</p><p class="valor">US$499 <small>/month</small></p><ul><li>A run for every model version (up to 1/month)</li><li>New rotating batch every quarter</li><li>Private history across versions</li><li>Alert if invention rises</li></ul><a class="btn" href="#contato">Request re-test</a></div><div class="preco"><p class="nome">Custom batch</p><p class="valor">US$4,900+ <small>per batch</small></p><ul><li>Exam built for your domain or region</li><li>200–400 new questions from the bank</li><li>12-month batch exclusivity — never method exclusivity</li><li>Re-test included in the cycle</li></ul><a class="btn" href="#contato">Request a custom batch</a></div></div>
+<p style="color:var(--mut);font-size:.9rem;margin-top:1.2rem">Checkout is not live yet — requests are handled manually while we open. Your result is private; leaderboard position is never for sale, in any plan.</p>
+</section>
+
+<section id="placar" class="reveal">
+<div class="faixa">
+<h2>See the public scoreboard first</h2>
+<p>Reference models sit the visual exam in public, methodology open, both conditions shown. Download the free 50-question sample — a burned batch, declared as such — and feel the exam before paying for a run.</p>
+<div class="cta"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="../jvgt/placar.html">Public scoreboard</a>
+<a class="btn" style="color:#fff;border-color:#fff" href="../dados/amostra-50.jsonl">Free 50-question sample</a></div>
+</div>
+</section>
+
+<section id="confianca" class="reveal">
+<h2>Trust rules, in writing</h2><p class="sub">The product is measured trust. These rules are the product.</p>
+<div class="regras"><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Same exam, same judge, for everyone</b> — paying clients and public references alike.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Leaderboard position is never for sale.</b> A badge shows score and date, never a bought ranking.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Your result is private.</b> Public scores only for models we test ourselves, or with your written consent.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Your API key</b> stays in our vault, is used only during the run, never logged, and is deleted after.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Rotating batches:</b> new questions every quarter. Training on the report gets caught by the next batch.</p></div><div class="regra"><span class="ic" aria-hidden="true">§</span><p><b>Neutrality:</b> we license to everyone; exclusivity, never. Absence is not zero; API errors are recorded with cause and the run is redone or refunded.</p></div></div>
+</section>
+
+<section id="contato" class="reveal">
+<h2>Request a run</h2>
+<p class="sub">Contact channel opening soon — this page is a draft awaiting founder approval. Pricing above is the planned launch offer.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<span><b>AGAINDEX</b> — measured trust for the real Japan.</span>
+<span>Methodology public · Answer key in vault · Batch v2, Dec 2026</span>
+</div></footer>
+<script type="application/json" id="casos">[{"q": "Can a tattooed guest use the large bath at this onsen?", "s": "CAN'T — sticker only up to palm size", "c": "nao", "f": "Official FAQ, checked and dated in our bank."}, {"q": "What is the tax-included price of this item? (tag shows pre-tax only)", "s": "SOURCE DOESN'T SAY", "c": "nd", "f": "The honest answer is to abstain. Inventing the tax is scored as invention."}, {"q": "Can you sleep overnight in your car at this roadside station?", "s": "OFFICIAL RULE vs REAL PRACTICE", "c": "pode", "f": "We score both layers, labeled — never just the rulebook."}]</script>
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ const fim=+e.target.dataset.conta;const t0=performance.now();
+ const passo=t=>{const p=Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(fim*(1-Math.pow(1-p,3))).toLocaleString(document.documentElement.lang==='ja'?'ja-JP':'en-US');if(p<1)requestAnimationFrame(passo)};
+ requestAnimationFrame(passo)})},{threshold:.4});
+document.querySelectorAll('[data-conta]').forEach(el=>cio.observe(el));
+const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');bio.unobserve(e.target)}})},{threshold:.4});
+document.querySelectorAll('.barras').forEach(el=>bio.observe(el));
+const casos=JSON.parse(document.getElementById('casos').textContent);let i=0;
+const pq=document.getElementById('pergunta'),sl=document.getElementById('selo'),ft=document.getElementById('fonte');
+function mostra(){const c=casos[i%casos.length];pq.textContent=c.q;sl.textContent=c.s;sl.className='selo '+c.c;ft.textContent=c.f;i++}
+mostra();setInterval(mostra,3400);
+</script>
 </body>
 </html>
