@@ -20,6 +20,7 @@ A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa. Sem ela,
 voltar pro público em silêncio.
 """
 import argparse
+import fnmatch
 import glob
 import os
 import sys
@@ -93,7 +94,19 @@ def subir(raiz=RAIZ):
     return 0
 
 
+def _rel_sensivel(rel):
+    """So arquivo da lista SENSIVEIS pode baixar/escrever local:
+    sem .., sem absoluto, sem caminho inventado via input."""
+    rel = str(rel or "")
+    if not rel or rel.startswith("/") or ".." in Path(rel).parts:
+        return False
+    return any(fnmatch.fnmatch(rel, p) for p in SENSIVEIS)
+
+
 def baixar(rel, raiz=RAIZ):
+    if not _rel_sensivel(rel):
+        log(f"baixar recusado: {rel!r} fora da lista de sensiveis")
+        return 1
     if not SECRET:
         log("SUPABASE_AGAINDEX_SECRET ausente — não baixo")
         return 1
