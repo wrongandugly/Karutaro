@@ -218,7 +218,7 @@ dialog#editor{max-width:980px}
 </div>
 <div class="edright">
 <h3>2 · Dados da carta</h3>
-<div class="sub">Preço pago e estimado são seus números — a página soma, não inventa mercado.</div>
+<div class="sub">Se a carta casar com o catálogo da casa, o valor de referência entra com fonte e data — você pode ajustar. Sem fonte conferida, fica “sem valor conferido”, nunca ¥0 inventado.</div>
 <div class="ident" id="identBox">
 <b class="tit">Identificar a carta</b>
 <p>Leitura automática no aparelho: nome, HP, número e raridade da carta cortada. Na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache) — <b>a foto não sai do aparelho</b>. O resultado é sugestão com confiança por campo; você confere e corrige antes de salvar. Carta holográfica com brilho pode ler só parte — aí o campo diz NÃO DIZ em vez de chutar.</p>
@@ -241,8 +241,9 @@ dialog#editor{max-width:980px}
 </div>
 <div class="frow">
 <div class="fld"><label for="fPago">Preço pago (¥)</label><input id="fPago" type="number" min="0" placeholder="0" inputmode="numeric"></div>
-<div class="fld"><label for="fEst">Valor estimado (¥)</label><input id="fEst" type="number" min="0" placeholder="0" inputmode="numeric"></div>
+<div class="fld"><label for="fEst">Valor estimado (¥)</label><input id="fEst" type="number" min="0" placeholder="sem valor conferido" inputmode="numeric"></div>
 </div>
+<div class="ident" id="refBox" hidden></div>
 <div class="fld"><label for="fFundo">Fundo da foto limpa</label><select id="fFundo"><option value="claro">Cinza claro (estilo marketplace)</option><option value="branco">Branco</option><option value="escuro">Preto</option></select></div>
 <div class="prevwrap"><img id="prevImg" alt="Prévia da carta cortada"><p><b>Prévia do corte.</b><br>É assim que a carta entra na coleção: centrada, planificada, fundo limpo e sombra contida.</p></div>
 <div class="err" id="edErr"></div>
@@ -285,7 +286,7 @@ dialog#editor{max-width:980px}
 </div></footer>
 
 <script>
-const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — vendas recentes PSA10", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — última venda PSA10", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — vendas PSA10", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK —相場 geral, ranking 25/11", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "Estado A médio ¥60.561 — PSA10 vale 2,52×"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "Estado A médio ¥96.669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "Estado A ¥1.318 → PSA10 19,27×"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "Esportes", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
+const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — vendas recentes PSA10", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — última venda PSA10", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — vendas PSA10", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK —相場 geral, ranking 25/11", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "Estado A médio ¥60.561 — PSA10 vale 2,52×"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "Estado A médio ¥96.669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "Estado A ¥1.318 → PSA10 19,27×"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "blastoise-ar", "jogo": "Pokémon", "nome": "カメックス", "jp": "カメックス AR", "cod": "M7 081/078", "ed": "Aura Seeker (ハドウシーカー)", "rar": "AR", "cond": "A (美品)", "preco": 1380, "var": 27.8, "fonte": "Card Rush via Tokyo Card Report — preço de venda em loja japonesa, com imposto, listagem padrão sem tag de condição, estoque 1", "data": "2026-12-11", "cor": "#2563eb", "hist": [["2026-11-27", 1080], ["2026-12-11", 1380]], "ask": 1380, "bid": null, "vendas": null, "nota": "Na mesma loja era ¥1.080 no lançamento (27/11). Preço de loja no Japão — fora daqui a mesma carta negocia bem mais caro em dólar."}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "Esportes", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
 const yen=v=>v==null?"—":"¥"+v.toLocaleString("ja-JP");
 let jogo="Todos",rar="Todas",favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
 const grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
@@ -358,17 +359,43 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("collect-it
 async function idbAll(){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("cartas").objectStore("cartas").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
 async function idbPut(rec){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function idbDel(id){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-const valorCarta=c=>(c.estimado||c.pago||0)*(c.qtd||1);
+/* nome limpo: raridade e numero tem campo proprio, nunca colados no nome */
+const RAR_SUFIXO=/\s+(SEC-P|SR-SP|SAR|CSR|CHR|SSR|QCSE|AR|SR|UR|RR|HR|SEC|SA|RC|SP)$/i;
+function limparNome(n){let t=String(n||"").trim(),antes="";
+ while(t!==antes){antes=t;t=t.replace(/\s+\d{1,3}\/\d{1,3}$/,"").replace(RAR_SUFIXO,"").trim()}
+ return t}
+/* precos por condicao alem da condicao principal do catalogo (mesma fonte/data) */
+const PRECOS_COND={lillie:{"A (美品)":60561},victini:{"A (美品)":96669},
+ gengar:{"A (美品)":1318},gardevoir:{"A (美品)":1223},marshadow:{"A (美品)":1186}};
+function precosDoCatalogo(cat){if(!cat||cat.preco==null)return{};
+ const o={};o[cat.cond]=cat.preco;Object.assign(o,PRECOS_COND[cat.id]||{});return o}
+function buscarReferencia(nome,cod,rar){
+ const num=(String(cod||"").match(/\d{1,3}\s*\/\s*\d{1,3}/)||[])[0];
+ const op=(String(cod||"").match(/OP\d{2}-\d{3}/i)||[])[0];
+ let cat=null;
+ if(num)cat=DADOS.find(c=>(c.cod||"").replace(/\s/g,"").includes(num.replace(/\s/g,"")))||null;
+ if(!cat&&op)cat=DADOS.find(c=>(c.cod||"").toUpperCase().includes(op.toUpperCase()))||null;
+ const n=limparNome(nome);
+ if(!cat&&n.length>=3)cat=DADOS.find(c=>limparNome(c.nome)===n||(c.jp||"").includes(n))||null;
+ if(cat&&rar&&cat.rar&&rar.toUpperCase()!==String(cat.rar).toUpperCase()&&!num&&!op)cat=null;
+ return cat}
+function referenciaPara(cat,cond){
+ const precos=precosDoCatalogo(cat);
+ if(cat&&cat.preco!=null&&precos[cond]!=null)
+  return {valor:precos[cond],fonte:cat.fonte,data:cat.data,cond,catId:cat.id};
+ return null}
+const valorCarta=c=>(c.estimado>0?c.estimado:0)*(c.qtd||1);
 function renderMinhas(){
  myUrls.forEach(u=>URL.revokeObjectURL(u));myUrls=[];
  const tot=minhas.reduce((t,c)=>t+valorCarta(c),0),pago=minhas.reduce((t,c)=>t+(c.pago||0)*(c.qtd||1),0);
+ const semValor=minhas.filter(c=>!(c.estimado>0)).length;
  const n=minhas.reduce((t,c)=>t+(c.qtd||1),0),jogos=new Set(minhas.map(c=>c.jogo)).size;
  const dif=tot-pago;
  $("mystats").innerHTML=`
-  <div class="stat dark"><small>Valor da coleção</small><b>${yen(tot)}</b><span>soma dos seus estimados</span></div>
+  <div class="stat dark"><small>Valor da coleção</small><b>${tot>0?yen(tot):"sem valor conferido"}</b><span>soma dos estimados${semValor?` · ${semValor} carta(s) sem valor conferido, fora da soma`:""}</span></div>
   <div class="stat"><small>Cartas</small><b>${n}</b><span>${jogos} jogo(s) · ${minhas.length} registro(s)</span></div>
   <div class="stat"><small>Total pago</small><b>${yen(pago)}</b><span>pelos seus números</span></div>
-  <div class="stat"><small>Estimado − pago</small><b class="${dif>0?"down":dif<0?"up":""}">${dif>0?"+":""}${yen(dif)}</b><span>estimativa sua, não mercado</span></div>`;
+  <div class="stat"><small>Estimado − pago</small><b class="${dif>0?"down":dif<0?"up":""}">${tot>0&&pago>0?(dif>0?"+":"")+yen(dif):"—"}</b><span>${tot>0&&pago>0?"pelos números acima":"precisa de estimado e pago"}</span></div>`;
  const q=$("myq").value.toLowerCase(),ord=$("mysort").value;
  let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+(c.cod||"")+" "+c.cond).toLowerCase().includes(q));
  const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
@@ -377,8 +404,10 @@ function renderMinhas(){
   <article class="mycard"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
-  <div class="preco">${yen(valorCarta(c))} <small>estimado</small></div>
-  <div class="fonte">${c.pago?`pago ${yen(c.pago*(c.qtd||1))} · `:""}foto sua, cortada no aparelho</div>
+  ${c.estimado>0?`<div class="preco">${yen(valorCarta(c))} <small>estimado${c.qtd>1?" total":""}</small></div>
+  <div class="fonte">${c.refFonte?`referência: ${esc(c.refFonte)} · ${esc(c.refData||"")}`:"estimado seu, sem fonte de mercado"}${c.pago?` · pago ${yen(c.pago*(c.qtd||1))}`:""}</div>`
+  :`<div class="preco" style="color:#6e6e73;font-size:16px">Sem valor conferido</div>
+  <div class="fonte">fora da soma da coleção — edite e informe um estimado, ou identifique a carta pra puxar a referência do catálogo${c.pago?` · pago ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
   <div class="acts"><button onclick="editarMinha('${c.id}')">Editar</button>
   <button onclick="baixarMinha('${c.id}')">Baixar foto</button>
   <button class="del" onclick="apagarMinha('${c.id}')">Apagar</button></div>
@@ -390,7 +419,14 @@ function renderMinhas(){
  const favsList=DADOS.filter(c=>favs.has(c.id));
  $("favline").innerHTML=favsList.length?`<b>Acompanhando do catálogo:</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — estimativa pelos últimos preços com fonte: <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
 }
-async function carregarMinhas(){try{minhas=await idbAll()}catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>Este navegador não liberou o cofre local (IndexedDB).</b><br>Sem ele a coleção não guarda. Tente fora do modo privado.</div>`;return}renderMinhas()}
+async function carregarMinhas(){try{minhas=await idbAll();
+ for(const c of minhas){let mudou=false;const limpo=limparNome(c.nome);
+  if(limpo&&limpo!==c.nome){c.nome=limpo;mudou=true}
+  if(!(c.estimado>0)){const cat=buscarReferencia(c.nome,c.cod,c.rar);
+   const ref=referenciaPara(cat,c.cond);
+   if(ref){c.estimado=ref.valor;c.refFonte=ref.fonte;c.refData=ref.data;mudou=true}}
+  if(mudou)try{await idbPut(c)}catch(e){}}
+ }catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>Este navegador não liberou o cofre local (IndexedDB).</b><br>Sem ele a coleção não guarda. Tente fora do modo privado.</div>`;return}renderMinhas()}
 window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 window.apagarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c||!confirm(`Apagar "${c.nome}" da sua coleção neste aparelho?`))return;await idbDel(id);await carregarMinhas()};
 
@@ -548,9 +584,32 @@ async function carregarFoto(file){
  $("stageImg").onload=()=>rodarDeteccao();
  if($("stageImg").complete&&$("stageImg").naturalWidth)rodarDeteccao();
 }
+function mostrarReferencia(){
+ const box=$("refBox");if(!box)return;
+ const nome=$("fNome").value,cod=$("fCod").value,rar=$("fRar").value.trim(),cond=$("fCond").value;
+ const cat=buscarReferencia(nome,cod,rar);
+ ed.refCat=cat;
+ if(!nome.trim()&&!cod.trim()){box.hidden=true;box.innerHTML="";return}
+ box.hidden=false;
+ if(!cat){box.innerHTML=`<b class="tit">Valor de referência</b><p>Sem casamento no catálogo da casa pra esta carta — <b>sem valor conferido</b>. O estimado fica o seu número, ou vazio fora da soma. A casa não inventa mercado.</p>`;return}
+ if(cat.preco==null){box.innerHTML=`<b class="tit">Valor de referência</b><p>Casou com o catálogo (<b>${esc(limparNome(cat.nome))}</b> · ${esc(cat.cod)}), mas o preço é <b>NÃO DIZ</b> — sem fonte conferida ainda.</p>`;return}
+ const precos=precosDoCatalogo(cat),ref=referenciaPara(cat,cond);
+ const faixa=Object.entries(precos).map(([k,v])=>`${esc(k)}: <b>${yen(v)}</b>`).join(" · ");
+ box.innerHTML=`<b class="tit">Valor de referência conferido</b>
+ <p><b>${esc(limparNome(cat.nome))}</b> · ${esc(cat.cod)} · ${esc(cat.rar)}<br>${faixa}<br>
+ <span style="color:#6e6e73;font-size:12.5px">Fonte: ${esc(cat.fonte)} · lido em ${esc(cat.data)}. Preço de referência, não promessa de venda — ajuste se a sua carta estiver diferente.</span></p>
+ ${ref?`<button class="btn buy" id="btnUsarRef" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar ${yen(ref.valor)} como estimado (${esc(cond)})</button>`
+ :`<p style="font-size:13px">Pra condição <b>${esc(cond)}</b> a fonte não diz — valor não aplicado sozinho. Escolha uma condição com preço acima ou informe seu estimado.</p>`}`;
+ const b=$("btnUsarRef");
+ if(b)b.onclick=()=>{const r=referenciaPara(ed.refCat,$("fCond").value);if(!r)return;
+  $("fEst").value=r.valor;ed.refUsada=r;
+  box.insertAdjacentHTML("beforeend",`<p style="font-size:13px"><b>Referência aplicada.</b> Você pode mudar o número — aí ele vira estimado seu.</p>`)}}
+["fNome","fCod","fRar","fCond"].forEach(i=>$(i).addEventListener("input",()=>{ed.refUsada=null;mostrarReferencia()}));
+$("fEst").addEventListener("input",()=>{ed.refUsada=null});
 function limparEditor(){
- ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
+ ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false,refUsada:null,refCat:null};
  ["fNome","fRar","fCod","fHp","fPago","fEst"].forEach(i=>$(i).value="");
+ $("refBox").hidden=true;$("refBox").innerHTML="";
  $("identSt").hidden=true;$("identRes").hidden=true;$("identRes").innerHTML="";sugestaoIdent=null;
  $("fJogo").value="Pokémon";$("fCond").value="A (美品)";$("fQtd").value=1;$("fFundo").value="claro";
  $("edErr").textContent="";$("drop").hidden=false;$("stage").hidden=true;$("edBtns").hidden=true;
@@ -561,6 +620,7 @@ window.editarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
  limparEditor();ed.id=id;ed.editandoSemFotoNova=true;ed.blobAtual=c.img;
  $("fNome").value=c.nome;$("fJogo").value=c.jogo;$("fRar").value=c.rar||"";$("fCod").value=c.cod||"";$("fHp").value=c.hp||"";
  $("fCond").value=c.cond;$("fQtd").value=c.qtd||1;$("fPago").value=c.pago||"";$("fEst").value=c.estimado||"";
+ ed.refUsada=c.refFonte?{valor:c.estimado,fonte:c.refFonte,data:c.refData}:null;mostrarReferencia();
  const url=URL.createObjectURL(c.img);
  const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");
   cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext("2d").drawImage(img,0,0);
@@ -591,7 +651,7 @@ $("btnBaixar").onclick=()=>{if(!ed.blobAtual){$("edErr").textContent="Suba uma f
  a.download=($("fNome").value.trim()||"minha-carta").replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-")+".jpg";a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 $("btnSalvar").onclick=async()=>{
- const nome=$("fNome").value.trim();
+ const nome=limparNome($("fNome").value);
  if(!nome){$("edErr").textContent="Dê um nome à carta pra salvar.";$("fNome").focus();return}
  if(!ed.blobAtual){$("edErr").textContent="Suba a foto da carta primeiro — o corte é a alma da coleção.";return}
  const antiga=ed.id?minhas.find(c=>c.id===ed.id):null;
@@ -599,7 +659,11 @@ $("btnSalvar").onclick=async()=>{
   nome,jogo:$("fJogo").value,rar:$("fRar").value.trim(),cod:$("fCod").value.trim(),hp:$("fHp").value.trim(),cond:$("fCond").value,
   qtd:Math.max(1,Math.min(999,+$("fQtd").value||1)),
   pago:Math.max(0,+$("fPago").value||0),estimado:Math.max(0,+$("fEst").value||0),
+  refFonte:null,refData:null,
   img:ed.blobAtual,criado:antiga?antiga.criado:Date.now(),atualizado:Date.now()};
+ if(!(rec.estimado>0)){const ref=referenciaPara(buscarReferencia(rec.nome,rec.cod,rec.rar),rec.cond);
+  if(ref){rec.estimado=ref.valor;rec.refFonte=ref.fonte;rec.refData=ref.data}}
+ else if(ed.refUsada&&ed.refUsada.valor===rec.estimado){rec.refFonte=ed.refUsada.fonte;rec.refData=ed.refUsada.data}
  try{await idbPut(rec)}catch(e){$("edErr").textContent="Não consegui guardar neste aparelho (cofre local indisponível ou cheio). Baixe a foto limpa pra não perder o corte.";return}
  $("editor").close();await carregarMinhas();
  document.getElementById("minha").scrollIntoView({behavior:"smooth"})};
@@ -720,9 +784,9 @@ $("btnIdent").onclick=async()=>{
   if(numero)cat=DADOS.find(c=>(c.cod||"").includes(numero))||null;
   if(!cat&&nome.length>=3)cat=DADOS.find(c=>(c.jp||"").includes(nome))||null;
   if(numConf<40)numero="";
-  const nomeSug=cat?cat.nome:[nome,numero,rar].filter(Boolean).join(" ");
+  const nomeSug=limparNome(cat?cat.nome:nome);
   sugestaoIdent={nome:nomeSug,jogo:cat?cat.jogo:jogo,rar:cat?cat.rar:rar,
-   cod:numero,hp};
+   cod:numero,hp,catId:cat?cat.id:null};
   const temAlgo=!!(nome||numero||parcial||rar||hp||cat);
   res.innerHTML=`<ul>
    ${campoIdent("Nome",cat?cat.nome:nome,cat?85:nomeConf,nome&&!cat?"leitura parcial é comum em carta holográfica — confira":"")}
@@ -730,6 +794,7 @@ $("btnIdent").onclick=async()=>{
    ${campoIdent("Número",numero||parcial,numConf,parcial&&!numero?"só o fim do número leu — complete":"")}
    ${campoIdent("Raridade",sugestaoIdent.rar,cat?85:rarConf,"")}
    ${campoIdent("HP",hp,hpConf,"")}
+   ${cat?campoIdent("Valor de referência",cat.preco!=null?yen(cat.preco)+" ("+cat.cond+")":"",cat.preco!=null?80:0,cat.preco!=null?cat.fonte+" · "+cat.data:"casou no catálogo, preço NÃO DIZ"):""}
    </ul>
    ${cat?`<p style="font-size:13px;margin:6px 0">Casou com o catálogo da casa: <b>${esc(cat.nome)}</b> (${esc(cat.cod)}). Confira se é a mesma carta.</p>`:""}
    ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>
@@ -743,6 +808,9 @@ $("btnIdent").onclick=async()=>{
    if(s.rar)$("fRar").value=s.rar;
    if(s.cod)$("fCod").value=s.cod;
    if(s.hp)$("fHp").value=s.hp;
+   mostrarReferencia();
+   const refAuto=referenciaPara(ed.refCat,$("fCond").value);
+   if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
    st.hidden=false;st.innerHTML="<b>Sugestão aplicada.</b> Confira nome, número e raridade contra a carta na mão antes de salvar — leitura automática erra, principalmente em holográfica."};
  }catch(e){
   st.innerHTML="<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher na mão — a foto continua só no aparelho.";
