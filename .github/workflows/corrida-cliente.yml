@@ -1,0 +1,95 @@
+name: karutaro-corrida-cliente
+# Corrida paga (ou ensaio): o cliente depositou a chave dele na
+# pagina empresa/chave.html; aqui o juiz busca pelo hash do token,
+# roda as duas condicoes, apaga a chave e guarda o relatorio como
+# artefato privado da corrida. Dispatch manual apenas.
+on:
+  workflow_dispatch:
+    inputs:
+      token_hash:
+        description: "sha256 do token da corrida (nunca o token)"
+        required: true
+      leva:
+        description: "leva do benchmark no cofre"
+        required: true
+        default: "v2"
+permissions:
+  contents: read
+concurrency:
+  group: karutaro-corrida-cliente
+  cancel-in-progress: false
+jobs:
+  corrida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes offline
+        run: |
+          python3 avaliacao/teste_avaliacao.py
+          python3 avaliacao/teste_corrida_cliente.py
+      - name: Baixa a leva do cofre privado
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 -m dados.cofre --baixar dados/benchmark-${{ inputs.leva }}.jsonl
+      - name: Busca a chave do cliente e roda a prova
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+          TOKEN_HASH: ${{ inputs.token_hash }}
+          LEVA: ${{ inputs.leva }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, "avaliacao")
+          import chave_cliente, corrida_cliente, provedores
+          import hashlib, json, time
+          from pathlib import Path
+          achado = chave_cliente.buscar(os.environ["TOKEN_HASH"])
+          if not achado:
+              raise SystemExit("nenhuma chave depositada pra esta corrida")
+          provedor, modelo, chave = achado
+          print(f"::add-mask::{chave}")
+          env = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY",
+                 "openrouter": "OPENROUTER_API_KEY",
+                 "cloudflare": "CLOUDFLARE_API_TOKEN"}
+          if provedor not in env:
+              raise SystemExit(f"provedor ainda nao suportado pelo juiz: {provedor}")
+          os.environ[env[provedor]] = chave
+          bruto = Path(f"dados/benchmark-{os.environ['LEVA']}.jsonl").read_bytes()
+          rows = [json.loads(l) for l in bruto.decode().splitlines() if l.strip()]
+          inicio = time.time()
+          try:
+              res = corrida_cliente.rodar(
+                  rows,
+                  lambda cond, prompt: provedores.texto(provedor, modelo, prompt),
+                  pausa=4.2, checkpoint="corrida-checkpoint.json")
+          finally:
+              st = chave_cliente.apagar(os.environ["TOKEN_HASH"])
+              print(f"chave do cliente apagada: HTTP {st}")
+          meta = {"modelo": f"{provedor}/{modelo}", "leva": os.environ["LEVA"],
+                  "hash_leva": hashlib.sha256(bruto).hexdigest(),
+                  "data": corrida_cliente.agora(), "estado": res["estado"],
+                  "motivo": res["motivo"], "chamadas": res["chamadas"],
+                  "duracao_s": round(time.time() - inicio, 1)}
+          resumos = corrida_cliente.resumo(res["registros"])
+          Path("corrida-cliente.json").write_text(json.dumps(
+              {"meta": meta, "resumo": resumos, "registros": res["registros"]},
+              ensure_ascii=False, indent=1), "utf-8")
+          Path("relatorio-cliente.html").write_text(
+              corrida_cliente.relatorio_html(meta, resumos, res["registros"]), "utf-8")
+          print(json.dumps({"meta": meta, "resumo": resumos}, ensure_ascii=False))
+          PY
+      - name: Guarda relatorio como artefato privado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-corrida
+          path: |
+            relatorio-cliente.html
+            corrida-cliente.json
+          retention-days: 30
