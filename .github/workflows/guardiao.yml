@@ -1,0 +1,55 @@
+name: guardiao-semanal
+# Inventario completo de secrets (so nomes) + idade do banco.
+# Complementa o sentinela: aqui a deriva de inventario e as
+# expiracoes desconhecidas aparecem; alerta vira UMA issue viva.
+on:
+  schedule:
+    - cron: '30 22 * * 0'  # segunda 07:30 JST
+  push:
+    paths:
+      - 'guardiao/**'
+      - '.github/workflows/guardiao.yml'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: guardiao
+  cancel-in-progress: false
+jobs:
+  guardiao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite do guardiao
+        run: python3 -m guardiao.teste_guardiao
+      - name: Ronda do guardiao
+        run: python3 -m guardiao.guardiao
+      - name: Issue de alerta (uma viva so)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERDE=$(python3 -c "import json; print(json.load(open('guardiao/estado.json'))['verde'])")
+          NUM=$(gh issue list --search '[guardiao] in:title' --state open --json number --jq '.[0].number // empty')
+          if [ "$VERDE" = "True" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body "Guardiao verde de novo. Fechando."
+              gh issue close "$NUM"
+            fi
+            echo "verde, sem issue"
+          else
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file guardiao/relatorio.md
+              echo "issue $NUM atualizada"
+            else
+              gh issue create --title '[guardiao] expiracao ou deriva de inventario' --body-file guardiao/relatorio.md
+            fi
+          fi
+      - name: Grava o relatorio
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "guardiao: relatorio semanal" guardiao/relatorio.md guardiao/estado.json
