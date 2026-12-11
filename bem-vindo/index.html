@@ -1,106 +1,108 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Againdex — ようこそ · Welcome · Bem-vindo</title>
-<meta name="description" content="Againdex — we measure AI invention against field-verified facts. Escolha sua língua · Choose your language · 言語を選んでください">
-<meta property="og:title" content="Againdex">
-<meta property="og:description" content="ようこそ · Welcome · Bem-vindo — escolha sua língua.">
-<meta property="og:type" content="website">
+<title>AGAINDEX</title>
+<meta name="description" content="AGAINDEX — field-verified facts, with source and date.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0a0a0a;--paper:#fff;--red:#e0231c;--blue:#1c5fe0;--gold:#d9a400}
-html,body{height:100%}
-body{font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;display:flex;flex-direction:column;min-height:100svh}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 24px;text-align:center;perspective:1100px}
-.logo{font-weight:900;letter-spacing:.34em;font-size:13px;text-transform:uppercase}
-.logo b{color:var(--red)}
-.stage{position:relative;width:min(340px,72vw);aspect-ratio:1;margin:18px 0 6px;transform-style:preserve-3d;will-change:transform}
-.layer{position:absolute;inset:0;will-change:transform}
-.layer svg{width:100%;height:100%;overflow:visible}
-.shadow{position:absolute;left:12%;right:12%;bottom:-4%;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.22),transparent 70%);filter:blur(4px)}
-.hello{font-size:clamp(38px,8vw,64px);font-weight:900;letter-spacing:-.02em;min-height:1.25em;transition:opacity .45s ease,transform .45s ease}
-.hello.out{opacity:0;transform:translateY(10px)}
-.sub{color:#555;font-size:15px;margin:6px 0 30px}
-.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;perspective:900px}
-.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:22px 30px 18px;min-width:158px;box-shadow:0 10px 0 var(--ink);transform-style:preserve-3d;transition:box-shadow .18s ease;will-change:transform}
-.card .big{display:block;font-size:27px;font-weight:900;transform:translateZ(34px)}
-.card .small{display:block;margin-top:5px;font-size:12.5px;color:#666;letter-spacing:.14em;text-transform:uppercase;transform:translateZ(20px)}
-.card.jp{border-color:var(--red);box-shadow:0 10px 0 var(--red)}
-.card.en{border-color:var(--blue);box-shadow:0 10px 0 var(--blue)}
-.card.pt{border-color:var(--gold);box-shadow:0 10px 0 var(--gold)}
-.card:active{box-shadow:0 3px 0 var(--ink)}
-.skip{margin-top:34px;font-size:14px;color:#666}
-.skip a{color:inherit}
-.motion{margin-top:14px;background:none;border:1.5px solid #ccc;border-radius:999px;padding:7px 16px;font-size:13px;color:#555;cursor:pointer;display:none}
-footer{padding:16px;text-align:center;font-size:12px;color:#999;letter-spacing:.18em;text-transform:uppercase}
-.exit{transition:opacity .5s ease,transform .5s ease}
-body.leaving main{opacity:0;transform:scale(1.04)}
-@media (prefers-reduced-motion:reduce){.hello{transition:none}.exit{transition:none}}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:#fbfbfd;color:#1d1d1f;overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* luz ambiente: profundidade, nao objeto */
+  .luz{position:fixed;inset:-20%;pointer-events:none;will-change:transform}
+  .luz i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .luz i:nth-child(1){width:55vmax;height:55vmax;left:-12vmax;top:-22vmax;background:radial-gradient(circle,#dbe7ff,transparent 65%);animation:deriva 26s ease-in-out infinite alternate}
+  .luz i:nth-child(2){width:48vmax;height:48vmax;right:-16vmax;top:8vmax;background:radial-gradient(circle,#ffe9d6,transparent 65%);animation:deriva 32s ease-in-out infinite alternate-reverse}
+  .luz i:nth-child(3){width:42vmax;height:42vmax;left:22vmax;bottom:-26vmax;background:radial-gradient(circle,#e6f4ea,transparent 65%);animation:deriva 38s ease-in-out infinite alternate}
+  @keyframes deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vmax,2.5vmax,0) scale(1.08)}}
+
+  main{
+    position:relative;height:100dvh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:6dvh 24px calc(4dvh + env(safe-area-inset-bottom));
+    transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
+  }
+  body.saindo main{opacity:0;transform:scale(1.04)}
+
+  .ola-wrap{height:1.25em;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+  #ola{
+    font-size:clamp(56px,13vw,120px);font-weight:200;letter-spacing:-.02em;line-height:1.1;
+    text-align:center;white-space:nowrap;
+    transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1),filter .9s;
+  }
+  #ola.troca{opacity:0;transform:translateY(14px);filter:blur(6px)}
+  .sub{
+    font-size:clamp(15px,2.6vw,19px);font-weight:400;color:#6e6e73;text-align:center;
+    letter-spacing:.01em;margin-bottom:7dvh;max-width:34em;line-height:1.5;
+    animation:surge 1.2s .3s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes surge{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* lista de linguas estilo iOS */
+  nav{
+    width:min(420px,100%);border-radius:18px;overflow:hidden;
+    background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.07),inset 0 0 0 .5px rgba(0,0,0,.06);
+    animation:surge 1.2s .55s cubic-bezier(.4,0,.2,1) both;
+  }
+  nav a{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:17px 20px;text-decoration:none;color:#1d1d1f;
+    font-size:17px;font-weight:400;letter-spacing:.01em;
+    transition:background .35s;
+  }
+  nav a + a{box-shadow:inset 0 .5px 0 rgba(0,0,0,.09)}
+  nav a:hover{background:rgba(0,0,0,.03)}
+  nav a:active{background:rgba(0,0,0,.07)}
+  nav a .nome{font-weight:500}
+  nav a .trad{color:#86868b;font-size:14px;margin-left:10px}
+  nav a .seta{color:#c7c7cc;font-size:15px;font-weight:300;transition:transform .35s cubic-bezier(.4,0,.2,1),color .35s}
+  nav a:hover .seta{transform:translateX(3px);color:#86868b}
+
+  .pular{margin-top:28px;animation:surge 1.2s .8s cubic-bezier(.4,0,.2,1) both}
+  .pular a{color:#0066cc;text-decoration:none;font-size:15px}
+  .pular a:hover{text-decoration:underline}
+
+  footer{
+    position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));
+    text-align:center;font-size:11px;font-weight:600;letter-spacing:.42em;color:#aeaeb2;
+    text-indent:.42em;animation:surge 1.2s 1s cubic-bezier(.4,0,.2,1) both;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .luz i{animation:none}
+    #ola,.sub,nav,.pular,footer{animation:none;transition:none}
+    main{transition:none}
+  }
 </style>
 </head>
 <body>
-<main class="exit" id="main">
-  <div class="logo">AGAIN<b>DEX</b></div>
+<div class="luz" id="luz" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <div class="stage" id="stage" aria-hidden="true">
-    <div class="shadow"></div>
-    <!-- camada fundo: olhão (oval alto de rabiscos, centro branco) -->
-    <div class="layer" data-depth="14">
-      <svg viewBox="0 0 400 400">
-        <g fill="#fff" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round">
-          <ellipse cx="140" cy="150" rx="62" ry="96" transform="rotate(-4 140 150)"/>
-          <ellipse cx="142" cy="148" rx="57" ry="91" transform="rotate(3 142 148)" fill="none"/>
-          <ellipse cx="138" cy="152" rx="66" ry="100" transform="rotate(-8 138 152)" fill="none" stroke-width="4"/>
-          <ellipse cx="141" cy="149" rx="52" ry="86" transform="rotate(6 141 149)" fill="none" stroke-width="4"/>
-        </g>
-      </svg>
-    </div>
-    <!-- camada meio: olhinho -->
-    <div class="layer" data-depth="30">
-      <svg viewBox="0 0 400 400">
-        <g fill="#fff" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round">
-          <ellipse cx="288" cy="168" rx="30" ry="44" transform="rotate(4 288 168)"/>
-          <ellipse cx="289" cy="167" rx="26" ry="40" transform="rotate(-5 289 167)" fill="none" stroke-width="4"/>
-          <ellipse cx="287" cy="169" rx="33" ry="47" transform="rotate(8 287 169)" fill="none" stroke-width="3.5"/>
-        </g>
-      </svg>
-    </div>
-    <!-- camada frente: sorriso ondulado + dentes brancos à direita -->
-    <div class="layer" data-depth="52">
-      <svg viewBox="0 0 400 400">
-        <path d="M70 268 Q140 306 210 282 Q285 258 338 226" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
-        <g fill="#fff" stroke="#0a0a0a" stroke-width="4.5" stroke-linejoin="round">
-          <path d="M238 272 l4 34 q10 6 18 0 l-2-38 z"/>
-          <path d="M266 264 l4 30 q9 6 17-1 l-3-34 z"/>
-          <path d="M292 254 l5 26 q8 5 15-2 l-4-29 z"/>
-        </g>
-      </svg>
-    </div>
-  </div>
+<main>
+  <div class="ola-wrap"><div id="ola">Hello</div></div>
+  <p class="sub">Field-verified facts, with source and date.<br>Choose your language to begin.</p>
 
-  <div class="hello" id="hello">ようこそ</div>
-  <p class="sub">言語を選んでください · Choose your language · Escolha sua língua</p>
-
-  <nav class="cards" aria-label="Idioma / Language / 言語">
-    <a class="card jp" href="../empresa/ja/" data-lang="ja"><span class="big">日本語</span><span class="small">Japanese</span></a>
-    <a class="card en" href="../empresa/" data-lang="en"><span class="big">English</span><span class="small">Inglês · 英語</span></a>
-    <a class="card pt" href="../casa/" data-lang="pt"><span class="big">Português</span><span class="small">Portuguese</span></a>
+  <nav aria-label="Language">
+    <a href="../casa/ja/" data-lang="ja"><span><span class="nome">日本語</span><span class="trad">Japanese</span></span><span class="seta">›</span></a>
+    <a href="../casa/en/" data-lang="en"><span><span class="nome">English</span></span><span class="seta">›</span></a>
+    <a href="../casa/" data-lang="pt"><span><span class="nome">Português</span><span class="trad">Portuguese</span></span><span class="seta">›</span></a>
   </nav>
 
-  <button class="motion" id="motion" type="button">Ativar movimento 3D · Enable motion</button>
-  <p class="skip"><a href="../casa/" id="skip">Entrar sem escolher →</a></p>
+  <p class="pular"><a href="../casa/" id="skip">Continue without choosing</a></p>
 </main>
-<footer>Field-verified facts · fonte + data</footer>
+
+<footer>AGAINDEX</footer>
 
 <script>
 (function(){
   "use strict";
   var KEY="againdex-lang";
   var params=new URLSearchParams(location.search);
-  var routes={ja:"../empresa/ja/",en:"../empresa/",pt:"../casa/"};
-  // visita seguinte: entrada direta, sem pré-página (exceto ?trocar=1)
+  var routes={ja:"../casa/ja/",en:"../casa/en/",pt:"../casa/"};
   try{
     var saved=localStorage.getItem(KEY);
     if(saved&&routes[saved]&&!params.has("trocar")){location.replace(routes[saved]);return;}
@@ -108,67 +110,54 @@ body.leaving main{opacity:0;transform:scale(1.04)}
 
   var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // boas-vindas girando
-  var hellos=["ようこそ","Welcome","Bem-vindo","Bienvenido","환영합니다"];
-  var hi=0,hello=document.getElementById("hello");
-  if(!reduced)setInterval(function(){
-    hello.classList.add("out");
-    setTimeout(function(){hi=(hi+1)%hellos.length;hello.textContent=hellos[hi];hello.classList.remove("out");},460);
-  },2400);
-
-  // parallax 3D em camadas
-  var stage=document.getElementById("stage");
-  var layers=[].slice.call(stage.querySelectorAll(".layer"));
-  var tx=0,ty=0,cx=0,cy=0;
-  function aim(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));}
-  addEventListener("pointermove",function(e){
-    aim((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2);
-  },{passive:true});
-  addEventListener("touchmove",function(e){
-    var t=e.touches[0];if(t)aim((t.clientX/innerWidth-.5)*2,(t.clientY/innerHeight-.5)*2);
-  },{passive:true});
-  function onTilt(e){
-    if(e.gamma==null)return;
-    aim(e.gamma/28,(e.beta-42)/28);
+  /* o "Hello" que respira: uma lingua de cada vez, devagar */
+  var olas=["Hello","こんにちは","Olá","Hola","안녕하세요","Bonjour"];
+  var i=0,ola=document.getElementById("ola");
+  if(!reduced){
+    setInterval(function(){
+      ola.classList.add("troca");
+      setTimeout(function(){
+        i=(i+1)%olas.length;
+        ola.textContent=olas[i];
+        ola.classList.remove("troca");
+      },900);
+    },3400);
   }
-  var motionBtn=document.getElementById("motion");
-  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){
-    motionBtn.style.display="inline-block";
-    motionBtn.addEventListener("click",function(){
-      DeviceOrientationEvent.requestPermission().then(function(r){
-        if(r==="granted"){addEventListener("deviceorientation",onTilt);motionBtn.style.display="none";}
-      }).catch(function(){});
-    });
-  }else if(window.DeviceOrientationEvent&&"ontouchstart" in window){
-    addEventListener("deviceorientation",onTilt);
-  }
-  (function loop(){
-    cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
-    var amp=reduced?0.25:1;
-    stage.style.transform="rotateY("+(cx*13*amp)+"deg) rotateX("+(-cy*11*amp)+"deg)";
-    layers.forEach(function(l){
-      var d=+l.dataset.depth*amp;
-      l.style.transform="translate3d("+(cx*d)+"px,"+(cy*d*.7)+"px,0)";
-    });
-    requestAnimationFrame(loop);
-  })();
 
-  // cartões 3D
-  document.querySelectorAll(".card").forEach(function(card){
-    card.addEventListener("pointermove",function(e){
-      if(reduced)return;
-      var r=card.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform="rotateY("+(x*20)+"deg) rotateX("+(-y*16)+"deg) translateY(-5px)";
+  /* profundidade: a luz segue, quase sem se notar */
+  var luz=document.getElementById("luz"),tx=0,ty=0,cx=0,cy=0;
+  if(!reduced){
+    addEventListener("pointermove",function(e){
+      tx=(e.clientX/innerWidth-.5)*-26;
+      ty=(e.clientY/innerHeight-.5)*-18;
+    },{passive:true});
+    addEventListener("deviceorientation",function(e){
+      if(e.gamma==null)return;
+      tx=Math.max(-26,Math.min(26,e.gamma*-.7));
+      ty=Math.max(-18,Math.min(18,(e.beta-45)*-.45));
+    },{passive:true});
+    (function anima(){
+      cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
+      luz.style.transform="translate3d("+cx+"px,"+cy+"px,0)";
+      requestAnimationFrame(anima);
+    })();
+  }
+
+  /* saida cinematografica ao escolher */
+  function ir(href){
+    if(reduced){location.href=href;return;}
+    document.body.classList.add("saindo");
+    setTimeout(function(){location.href=href;},680);
+  }
+  document.querySelectorAll("nav a[data-lang]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      try{localStorage.setItem(KEY,a.dataset.lang);}catch(err){}
+      ir(a.getAttribute("href"));
     });
-    card.addEventListener("pointerleave",function(){card.style.transform="";});
-    card.addEventListener("click",function(e){
-      e.preventDefault();
-      try{localStorage.setItem(KEY,card.dataset.lang);}catch(err){}
-      document.body.classList.add("leaving");
-      var href=card.getAttribute("href");
-      setTimeout(function(){location.href=href;},reduced?0:420);
-    });
+  });
+  document.getElementById("skip").addEventListener("click",function(ev){
+    ev.preventDefault(); ir("../casa/");
   });
 })();
 </script>
