@@ -1,4 +1,4 @@
-# Sentinela — 2026-12-11 10:32 JST
+# Sentinela — 2026-12-11 13:03 JST
 
 **Tudo verde.**
 
@@ -8,8 +8,8 @@
 - 🟢 diretório estações: último sinal há 0.0 dias
 - 🟢 braço de dados: último sinal há 0.0 dias
 - 🟢 carteiro JVGT: último sinal há 0.0 dias
-- 🟢 coleta da cesta: último sinal há 4.0 dias
-- 🟢 faxina: último sinal há 0.0 dias
+- 🟢 coleta da cesta: último sinal há 4.1 dias
+- 🟢 faxina: último sinal há 0.1 dias
 
 ## Fachada (páginas no ar)
 - 🟢 casa: 200 com marcador
