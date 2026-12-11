@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar a Againdex no aparelho — AGAINDEX</title>
+<meta name="description" content="Como colocar a casa Againdex na tela inicial do celular ou do computador, em menos de um minuto. Sem loja, sem conta, sem custo.">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<style>
+  :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
+    --line:rgba(17,17,17,.1);--red:#bb141d}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+    "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;background:var(--paper);
+    color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .agxnav{position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -20px;
+    padding-left:20px;padding-right:20px}
+  .agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .agxlogo{font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--ink);text-decoration:none}
+  .agxlinks{display:flex;flex-wrap:wrap;gap:2px 15px;margin-top:2px}
+  .agxlinks a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;
+    font-weight:600;color:var(--mut);text-decoration:none}
+  .agxlinks a:hover{color:var(--ink)}
+  header{padding:36px 0 6px;text-align:left}
+  header img{width:84px;height:84px;border-radius:20px;display:block;
+    box-shadow:0 6px 24px rgba(17,17,17,.14)}
+  h1{font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.12;margin-top:18px}
+  .sub{font-size:16.5px;color:var(--mut);margin-top:12px;max-width:34em}
+  .sub b{color:var(--ink)}
+  #instalarAgora{display:none;margin-top:22px;background:var(--ink);color:#fff;
+    border:0;border-radius:14px;padding:16px 26px;font-size:16px;font-weight:700;
+    cursor:pointer;font-family:inherit}
+  #instalarAgora:hover{background:#000}
+  #jaInstalado{display:none;margin-top:22px;font-weight:700;color:#0a6b2d}
+  .atalho{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .atalho a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
+    border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+    font-size:14.5px;font-weight:600;text-decoration:none}
+  .atalho a.destaque{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  section{margin-top:44px;scroll-margin-top:110px}
+  h2{font-size:23px;font-weight:800;letter-spacing:-.015em}
+  h2 .onde{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--red);text-transform:uppercase;margin-bottom:6px}
+  .passos{margin-top:18px;display:grid;gap:12px}
+  .passo{display:flex;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:16px}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);
+    color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;
+    justify-content:center;margin-top:1px}
+  .passo p{font-size:15.5px}
+  .passo p b{font-weight:700}
+  .botao{display:inline-flex;align-items:center;gap:6px;vertical-align:-6px;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:2px 9px;font-weight:700;font-size:14px;white-space:nowrap}
+  .botao svg{width:17px;height:17px;flex:none}
+  .nota{font-size:14px;color:var(--mut);margin-top:12px}
+  .grade{margin-top:18px;display:grid;gap:12px}
+  @media(min-width:560px){.grade{grid-template-columns:1fr 1fr}}
+  .cartao{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .cartao h3{font-size:16px;font-weight:800}
+  .cartao p{font-size:14.5px;color:var(--mut);margin-top:6px}
+  .cartao p b{color:var(--ink)}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;margin-top:10px}
+  summary{font-weight:700;font-size:15.5px;cursor:pointer;min-height:28px}
+  details p{font-size:14.5px;color:var(--mut);margin-top:8px}
+  details p b{color:var(--ink)}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--mut);line-height:2;text-align:center}
+  footer a{color:var(--ink);font-weight:600;text-decoration:none;margin:0 7px;white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="agxnav" aria-label="Navegação Againdex">
+    <div class="linha1"><a class="agxlogo" href="../">AGAINDEX</a></div>
+    <div class="agxlinks">
+      <a href="../">Casa</a><a href="../#salas">Salas</a>
+      <a href="../../diretorio/michi-no-eki.html">Estações</a>
+      <a href="../../diretorio/banhos.html">Banhos</a>
+      <a href="../../jvgt/placar.html">Placar</a>
+      <a href="../../empresa/">Para empresas →</a>
+    </div>
+  </nav>
+
+  <header>
+    <img src="../../icons/icon-192.png" alt="Ícone da Againdex: o mascote de olho grande rabiscado" width="84" height="84">
+    <h1>A Againdex na sua tela inicial</h1>
+    <p class="sub">Dá pra instalar a casa como aplicativo, direto do navegador:
+    <b>sem loja, sem conta, sem custo</b> e em menos de um minuto.
+    Depois ela abre com um toque, em tela cheia, sem a barra do navegador —
+    igual a um app comum. Só instala quem quiser; nada aqui empurra você.</p>
+    <button id="instalarAgora" type="button">Instalar agora</button>
+    <p id="jaInstalado">✓ Você já está usando a Againdex instalada. Bom proveito!</p>
+    <div class="atalho" aria-label="Ir direto pro seu aparelho">
+      <a href="#android" data-plat="android">Android</a>
+      <a href="#iphone" data-plat="ios">iPhone e iPad</a>
+      <a href="#pc" data-plat="pc">Computador</a>
+    </div>
+  </header>
+
+  <section id="android">
+    <h2><span class="onde">Android · Chrome</span>Três toques e pronto</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span>
+        <p>Abra a <b>casa Againdex</b> no Chrome do celular
+        (esta página já serve).</p></div>
+      <div class="passo"><span class="num">2</span>
+        <p>Toque no menu
+        <span class="botao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>⋮</span>
+        no canto superior direito do Chrome.</p></div>
+      <div class="passo"><span class="num">3</span>
+        <p>Toque em <b>“Instalar app”</b> — em alguns aparelhos aparece
+        <b>“Adicionar à tela inicial”</b>. Confirme em <b>Instalar</b>.</p></div>
+    </div>
+    <p class="nota">Pronto: o ícone do mascote aparece na tela inicial e na
+    gaveta de aplicativos. Se o botão <b>Instalar agora</b> estiver visível
+    no topo desta página, ele faz o mesmo em um toque só.</p>
+  </section>
+
+  <section id="iphone">
+    <h2><span class="onde">iPhone e iPad · Safari</span>Pelo botão de compartilhar</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span>
+        <p>Abra a <b>casa Againdex</b> no <b>Safari</b>.
+        (No iPhone, só o Safari consegue instalar; Chrome e outros
+        navegadores não têm essa opção.)</p></div>
+      <div class="passo"><span class="num">2</span>
+        <p>Toque no botão de compartilhar
+        <span class="botao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>Compartilhar</span>
+        na barra de baixo (no iPad, no topo).</p></div>
+      <div class="passo"><span class="num">3</span>
+        <p>Role a lista e toque em <b>“Adicionar à Tela de Início”</b>
+        <span class="botao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6M9 12h6"/></svg></span>,
+        depois em <b>Adicionar</b>, no canto superior direito.</p></div>
+    </div>
+    <p class="nota">O ícone do mascote entra na tela de início e a casa abre
+    em tela cheia, como aplicativo.</p>
+  </section>
+
+  <section id="pc">
+    <h2><span class="onde">Computador · Chrome ou Edge</span>Um clique na barra de endereço</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span>
+        <p>Abra a <b>casa Againdex</b> no Chrome ou no Edge.</p></div>
+      <div class="passo"><span class="num">2</span>
+        <p>Clique no ícone de instalar
+        <span class="botao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 9v5M9.5 11.5 12 14l2.5-2.5"/><path d="M9 21h6"/></svg></span>
+        que aparece no fim da barra de endereço. Se não aparecer, abra o menu
+        <span class="botao">⋮</span> e procure <b>“Instalar Againdex…”</b>.</p></div>
+      <div class="passo"><span class="num">3</span>
+        <p>Clique em <b>Instalar</b>. A casa ganha janela própria e atalho
+        na área de trabalho e no menu de aplicativos.</p></div>
+    </div>
+  </section>
+
+  <section id="depois">
+    <h2><span class="onde">Depois de instalar</span>O que muda — e o que não muda</h2>
+    <div class="grade">
+      <div class="cartao"><h3>Abre como aplicativo</h3>
+        <p>Um toque no ícone e a casa abre em tela cheia, sem barra de
+        endereço nem abas. É a mesma casa, com as mesmas salas.</p></div>
+      <div class="cartao"><h3>Sempre a versão nova</h3>
+        <p>Com internet, a casa busca a versão mais recente a cada abertura.
+        <b>Você nunca fica preso numa versão velha</b> — não precisa
+        atualizar nada na mão.</p></div>
+      <div class="cartao"><h3>Funciona sem internet, em parte</h3>
+        <p>Sem rede, abrem a <b>casa, o contador, o timer, os cards e o
+        WeatherFit</b> na última versão vista. Diretórios que você já
+        visitou também. Já <b>previsão do tempo, céu ao vivo e preços
+        novos precisam de internet</b> — sem rede, o número que aparece é
+        o da última visita, com a data dele.</p></div>
+      <div class="cartao"><h3>Nada sai do aparelho</h3>
+        <p>Instalar não cria conta nem manda dado pra gente. Suas coleções,
+        textos e tempos continuam <b>só no seu aparelho</b>, como antes.</p></div>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <h2><span class="onde">Perguntas honestas</span>Antes de decidir</h2>
+    <details><summary>Ocupa muito espaço?</summary>
+      <p>Pouco: o ícone e uma cópia das páginas principais somam
+      <b>menos de 2 MB</b> — menos que uma foto. Páginas que você visita
+      podem guardar cópia pra abrir sem internet; o aparelho apaga essas
+      cópias sozinho se faltar espaço.</p></details>
+    <details><summary>Precisa de conta ou de pagar?</summary>
+      <p>Não. <b>Sem conta, sem loja, sem custo.</b> É o mesmo site,
+      só com atalho e tela cheia.</p></details>
+    <details><summary>É seguro? Instala programa no aparelho?</summary>
+      <p>Não instala programa nenhum: é o próprio navegador guardando a
+      página como aplicativo, do jeito oficial que Chrome, Safari e Edge
+      oferecem pra qualquer site. Nada roda escondido e nada é enviado
+      pra gente.</p></details>
+    <details><summary>Não achei a opção de instalar. E agora?</summary>
+      <p>No <b>Android</b>, use o Chrome atualizado; se já instalou uma
+      vez, a opção some do menu. No <b>iPhone</b>, tem que ser pelo
+      Safari — em outro navegador a opção não existe. No
+      <b>computador</b>, Chrome ou Edge; Firefox e Safari de Mac não
+      instalam deste jeito. Em qualquer caso, a casa continua funcionando
+      no navegador, sem instalar nada.</p></details>
+    <details><summary>Como desinstalo?</summary>
+      <p>Igual a qualquer aplicativo: <b>pressione e segure o ícone</b> e
+      escolha <b>Desinstalar</b> (Android), <b>Remover App</b> (iPhone) ou
+      clique com o botão direito no atalho e escolha
+      <b>Desinstalar</b> (computador). Não sobra nada e a casa continua
+      no navegador quando quiser voltar.</p></details>
+  </section>
+
+  <footer>
+    A casa é grátis pra quem entrar — e o dado de quem entra nunca é vendido.<br>
+    <a href="../">Casa</a><a href="../#salas">Salas</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../empresa/">Para empresas</a>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* registra o service worker (cache honesto: rede primeiro) */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../../sw.js').catch(function () {});
+  }
+  /* já está instalada? */
+  var instalada = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  if (instalada) document.getElementById('jaInstalado').style.display = 'block';
+
+  /* botão de um toque, quando o navegador oferece */
+  var guardado = null;
+  var botao = document.getElementById('instalarAgora');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    guardado = e;
+    if (!instalada) botao.style.display = 'inline-block';
+  });
+  botao.addEventListener('click', function () {
+    if (!guardado) return;
+    guardado.prompt();
+    guardado.userChoice.then(function () {
+      guardado = null;
+      botao.style.display = 'none';
+    });
+  });
+  window.addEventListener('appinstalled', function () {
+    botao.style.display = 'none';
+    document.getElementById('jaInstalado').style.display = 'block';
+  });
+
+  /* destaca o aparelho de quem está lendo */
+  var ua = navigator.userAgent || '';
+  var plat = /iPhone|iPad|iPod/.test(ua) ? 'ios'
+    : /Android/.test(ua) ? 'android' : 'pc';
+  var link = document.querySelector('.atalho a[data-plat="' + plat + '"]');
+  if (link) link.classList.add('destaque');
+})();
+</script>
+</body>
+</html>
