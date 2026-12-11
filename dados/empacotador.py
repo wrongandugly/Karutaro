@@ -456,8 +456,64 @@ def de_procedimentos(raiz, stats, quar):
     return linhas
 
 
+# campo da ficha de banho -> tópico canônico (política local)
+TOPICOS_BANHOS = {
+    "day_use": "banho sem hospedagem (day use)",
+    "tatuagem": "tatuagem",
+    "banho_privativo": "banho privativo",
+    "chuveiro": "chuveiro",
+    "sala_privativa": "sala privativa",
+    "funcionamento_24h": "funcionamento 24 horas",
+}
+VEREDITO_BANHO = {"PODE": "PODE", "NAO_PODE": "NÃO PODE",
+                  "PODE_COM_CONDICAO": "PODE COM CONDIÇÃO (ver citação)"}
+
+
+def de_banhos(raiz, stats, quar):
+    """Fichas de banhos/cafés (banhos/fichas/*.json): só camada
+    OFICIAL com trecho verbatim vira política; NAO_DIZ vira
+    nao_diz. SEGUNDO_A_FONTE fica fora do dataset (camada
+    rotulada é vitrine, não gabarito)."""
+    linhas = []
+    pasta = raiz / "banhos" / "fichas"
+    if not pasta.exists():
+        return linhas
+    for caminho in sorted(pasta.glob("*.json")):
+        try:
+            d = json.loads(caminho.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        nome = (d.get("nome") or "").strip()
+        if not nome or nome_lixo(nome):
+            continue
+        for campo, topico in TOPICOS_BANHOS.items():
+            v = (d.get("ficha") or {}).get(campo)
+            if not isinstance(v, dict):
+                continue
+            veredito = v.get("veredito") or ""
+            url = v.get("url") or ""
+            data = _data(v.get("data") or d.get("gerado_em"))
+            trecho = (v.get("trecho") or "").strip()
+            if not url or not data:
+                continue
+            fonte = f"site oficial ({_host(url)})"
+            if veredito == "NAO_DIZ":
+                linhas.append(_linha(
+                    f"{nome} — {topico}: a fonte oficial não diz",
+                    "nao_diz", "", fonte, url, data))
+            elif (veredito in VEREDITO_BANHO
+                  and v.get("camada") == "OFICIAL"):
+                if not trecho:
+                    stats["excluidos_sem_citacao"] += 1
+                    continue
+                linhas.append(_linha(
+                    f"{nome} — {topico}: {VEREDITO_BANHO[veredito]}",
+                    "politica_local", trecho, fonte, url, data))
+    return linhas
+
+
 FONTES = (de_facts_json, de_waves, de_precos_varejo,
-          de_indice_vida, de_hoteis, de_procedimentos)
+          de_indice_vida, de_hoteis, de_procedimentos, de_banhos)
 
 
 def _carrega_exclusoes(raiz):
