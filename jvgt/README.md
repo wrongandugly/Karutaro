@@ -20,6 +20,18 @@ cena registrada por quem estava lá, gabarito trancado. A assinatura é
   regras, dúvida sobe pro Jarbas, ausência não é zero. Placar em
   `resultados/` — público, sem respostas.
 
+- **Ficha de identidade** (`ficha.py`): cada foto vira item de
+  inventário — id estável, hash SHA-256 (duplicada detectada),
+  leva/versão, origem, categoria/tema, dimensões testadas, armadilha,
+  rosto borrado/placa, perguntas ligadas com status
+  (ativa/aposentada/queimada), aplicações e modelos que viram.
+  A ficha completa mora no cofre privado junto da foto
+  (`<foto>.ficha.json`); o carteiro preenche o automático ao
+  arquivar, o juiz atualiza aplicações ao aplicar (ausência não
+  conta), e o repo público só recebe o resumo seguro
+  (`inventario.json`: contagens por categoria/status — sem verdade
+  da cena, sem gabarito, sem hash, sem localização).
+
 ## Regras da casa
 
 - Gabarito publicado contamina a prova: fotos, perguntas e respostas
