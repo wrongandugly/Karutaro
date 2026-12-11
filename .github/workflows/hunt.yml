@@ -18,6 +18,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   hunt:
+    # Auditoria 2026-12-11: issue de qualquer conta disparava
+    # cacada de 90 min com segredos. So o dono dispara por issue;
+    # pedido do publico entra pelo banco (intake_sb), nao por aqui.
+    if: github.event_name != 'issues' || github.event.issue.user.login == 'wrongandugly'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
