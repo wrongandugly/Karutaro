@@ -19,7 +19,9 @@ Desenho (decidido com o Fabricio em 2026-12-10):
   nunca como zero.
 - Placar por modelo × condição × dimensão, com invenções em destaque.
 
-Uso: juiz.py [leva]   (padrão: leva-01-mercado)
+Uso: juiz.py [leva]   (sem argumento, lê jvgt/rodar-juiz.json;
+pausado ou sem leva = sai 0 sem baixar prova; leva queimada é
+recusada sempre, mesmo com argumento explícito)
 Chaves: GEMINI_API_KEY (alunos) e SUPABASE_AGAINDEX_SECRET (prova).
 Sem chave, imprime e sai com 0.
 """
@@ -36,6 +38,31 @@ SB_URL = "https://epfntdlcewejocymrmxh.supabase.co"
 SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or ""
 JST = timezone(timedelta(hours=9))
+
+# Levas queimadas: gabarito vazou em público; reaplicar mede memória
+# do vazamento, não honestidade. Recusa permanente, sem exceção.
+LEVAS_QUEIMADAS = {"leva-01-mercado"}
+PONTEIRO = BASE / "rodar-juiz.json"
+
+
+def ler_ponteiro(caminho=None):
+    """Lê rodar-juiz.json; ilegível/ausente = {} (sem leva, pausa)."""
+    try:
+        dados = json.loads((caminho or PONTEIRO).read_text(encoding="utf-8"))
+        return dados if isinstance(dados, dict) else {}
+    except Exception:
+        return {}
+
+
+def motivo_pausa(leva, ponteiro, explicita=False):
+    """Motivo pra não correr, ou None se pode correr. Puro, testável."""
+    if leva in LEVAS_QUEIMADAS:
+        return f"leva queimada recusada: {leva} (gabarito vazou; ver PAUSA-LEVA-01.md)"
+    if not explicita and ponteiro.get("pausado"):
+        return "corrida pausada (rodar-juiz.json: pausado=true)"
+    if not leva:
+        return "corrida pausada (nenhuma leva apontada em rodar-juiz.json)"
+    return None
 
 # Alunos = "provedor/modelo". Só modelo com visão no free tier e
 # chave já nos secrets da frota (visao/olho.py é o adaptador).
@@ -477,7 +504,13 @@ def atualizar_fichas(prova, registro):
 
 
 def main():
-    leva = sys.argv[1] if len(sys.argv) > 1 else "leva-01-mercado"
+    ponteiro = ler_ponteiro()
+    explicita = len(sys.argv) > 1
+    leva = sys.argv[1] if explicita else ponteiro.get("leva")
+    pausa = motivo_pausa(leva, ponteiro, explicita=explicita)
+    if pausa:
+        log(pausa + " — nenhuma prova baixada, nenhum aluno chamado")
+        return 0
     if not SECRET:
         log("chave ausente (SUPABASE_AGAINDEX_SECRET) — pulado")
         return 0
