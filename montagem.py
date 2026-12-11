@@ -536,6 +536,12 @@ def montar():
     """Monta o diretório a partir do banco. Devolve (arquivos, resumo):
     arquivos = {caminho relativo: conteúdo texto}."""
     estacoes, sem_par_registro = juntar_registro()
+    if len(estacoes) < 1000:
+        # base/cadastro ilegivel (_load devolve vazio) NAO pode
+        # virar diretorio vazio publicado + ondas apagadas
+        raise RuntimeError(
+            f'registro com {len(estacoes)} estacoes (<1000): '
+            'entrada ilegivel, montagem abortada sem publicar')
     idx, colisoes = indice_registro(estacoes)
     resumo = {'registro': len(estacoes),
               'registro_sem_par_cadastro': sem_par_registro,
@@ -869,10 +875,12 @@ def _pagina(estacoes, records, prov, relatos):
     n_lidas = len(records)
     datas = [prov[i]['lido_em'] for i in prov if prov[i]['lido_em']]
     montado_em = _fmt_data(max(datas)) if datas else ''
-    json_data = json.dumps(DATA, ensure_ascii=False)
+    json_data = json.dumps(DATA, ensure_ascii=False).replace(
+        '</', '<\\/')  # dado nao fecha o <script> da pagina
 
     coords = _load(BASE / 'muni-coords.json', {})
-    coords_json = json.dumps(coords, ensure_ascii=False)
+    coords_json = json.dumps(coords, ensure_ascii=False).replace(
+        '</', '<\\/')
     leaflet_css = (BASE / 'vendor/leaflet.css').read_text(encoding='utf-8')
     leaflet_js = (BASE / 'vendor/leaflet.js').read_text(
         encoding='utf-8').replace('</script', '<\\/script')
