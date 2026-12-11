@@ -18,6 +18,8 @@ A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa (intake_sb.py).
 import json, os, sys, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ficha as ficha_mod
 
 BASE = Path(__file__).resolve().parent
 INDICE = BASE / "indice-caixa.json"
@@ -79,6 +81,10 @@ def arquivar(envio_id, foto, gabarito):
         if e.code != 409:  # 409 = já arquivado numa rodada anterior
             log(f"{envio_id}: upload arquivo HTTP {e.code} — não apaga")
             return False
+    ficha = ficha_mod.criar_ficha(
+        bytes(dados), arquivo=destino,
+        categoria=gabarito.get("categoria"),
+        registrado_em=foto.get("criado_em"))
     registro = {
         "envio_id": envio_id,
         "categoria": gabarito.get("categoria"),
@@ -88,7 +94,15 @@ def arquivar(envio_id, foto, gabarito):
         "gabarito_recebido_em": gabarito.get("criado_em"),
         "arquivado_em": datetime.now(JST).isoformat(timespec="seconds"),
         "bytes": len(dados),
+        "ficha": ficha,
     }
+    try:
+        sb("POST", f"/storage/v1/object/jvgt-arquivo/{envio_id}.ficha.json",
+           payload=ficha)
+    except urllib.error.HTTPError as e:
+        if e.code != 409:
+            log(f"{envio_id}: upload ficha HTTP {e.code} — não apaga")
+            return False
     try:
         sb("POST", f"/storage/v1/object/jvgt-arquivo/{envio_id}.json",
            payload=registro)
@@ -96,7 +110,7 @@ def arquivar(envio_id, foto, gabarito):
         if e.code != 409:
             log(f"{envio_id}: upload gabarito HTTP {e.code} — não apaga")
             return False
-    return True
+    return ficha
 
 
 def apagar_da_caixa(envio_id, foto):
@@ -141,12 +155,14 @@ def main():
 
     arquivados_agora = 0
     for envio_id, foto, gabarito in completos:
-        if arquivar(envio_id, foto, gabarito):
+        ficha = arquivar(envio_id, foto, gabarito)
+        if ficha:
             apagar_da_caixa(envio_id, foto)
             arquivados_agora += 1
             if envio_id not in ja:
                 indice["arquivados"].append({
                     "envio_id": envio_id,
+                    "foto_id": ficha["foto_id"],
                     "categoria": gabarito.get("categoria"),
                     "foto_recebida_em": foto.get("criado_em"),
                     "gabarito_recebido_em": gabarito.get("criado_em"),
@@ -156,6 +172,12 @@ def main():
         else:
             log(f"{envio_id}: arquivamento falhou — fica na caixa")
 
+    cats = {}
+    for a in indice.get("arquivados", []):
+        c = a.get("categoria") or "sem-categoria"
+        cats[c] = cats.get(c, 0) + 1
+    indice["inventario"] = {"fotos_arquivadas": len(indice.get("arquivados", [])),
+                            "por_categoria": cats}
     indice["atualizado_em"] = datetime.now(JST).isoformat(timespec="seconds")
     indice["pendentes_na_caixa"] = len(pendentes)
     INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=2) + "\n",
