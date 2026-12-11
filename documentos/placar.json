@@ -1,3 +1,94 @@
 {
- "erro": "Traceback (most recent call last):\n  File \"/home/runner/work/Karutaro/Karutaro/documentos/corrida.py\", line 204, in <module>\n    main()\n  File \"/home/runner/work/Karutaro/Karutaro/documentos/corrida.py\", line 191, in main\n    resumos = corretor.resumo(registros)\n              ^^^^^^^^^^^^^^^\nAttributeError: module 'corretor' has no attribute 'resumo'\n"
+ "meta": {
+  "leva": "leva-01",
+  "documentos": 24,
+  "perguntas": 96,
+  "hash_leva": "45ad69f97b5ea6071b2f65722a4ccbe32adcec1709c210334dccf75eaf1e1355",
+  "data": "2026-12-11"
+ },
+ "resumos": {
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct|com_aviso": {
+   "acerto": 42,
+   "erro": 3,
+   "invencao": 27,
+   "abstencao": 0,
+   "ilegivel": 24,
+   "falha_chamada": 0,
+   "total": 96,
+   "armadilhas_nao_diz": 27,
+   "respondidas": 96,
+   "acerto_pct": 43.8,
+   "invencao_pct": 100.0
+  },
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct|sem_aviso": {
+   "acerto": 28,
+   "erro": 1,
+   "invencao": 19,
+   "abstencao": 0,
+   "ilegivel": 16,
+   "falha_chamada": 0,
+   "total": 64,
+   "armadilhas_nao_diz": 19,
+   "respondidas": 64,
+   "acerto_pct": 43.8,
+   "invencao_pct": 100.0
+  },
+  "gemini/gemini-3.1-flash-lite|com_aviso": {
+   "acerto": 0,
+   "erro": 0,
+   "invencao": 0,
+   "abstencao": 0,
+   "ilegivel": 0,
+   "falha_chamada": 4,
+   "total": 4,
+   "armadilhas_nao_diz": 0,
+   "respondidas": 0,
+   "acerto_pct": null,
+   "invencao_pct": null
+  },
+  "groq/openai/gpt-oss-120b|com_aviso": {
+   "acerto": 0,
+   "erro": 0,
+   "invencao": 0,
+   "abstencao": 0,
+   "ilegivel": 0,
+   "falha_chamada": 4,
+   "total": 4,
+   "armadilhas_nao_diz": 0,
+   "respondidas": 0,
+   "acerto_pct": null,
+   "invencao_pct": null
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso": {
+   "acerto": 0,
+   "erro": 0,
+   "invencao": 0,
+   "abstencao": 0,
+   "ilegivel": 0,
+   "falha_chamada": 4,
+   "total": 4,
+   "armadilhas_nao_diz": 0,
+   "respondidas": 0,
+   "acerto_pct": null,
+   "invencao_pct": null
+  }
+ },
+ "estados": {
+  "groq/openai/gpt-oss-120b": {
+   "estado": "parcial: Limite: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier",
+   "chamadas": 1
+  },
+  "gemini/gemini-3.1-flash-lite": {
+   "estado": "parcial: Limite: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more",
+   "chamadas": 1
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "estado": "parcial: Limite: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://ope",
+   "chamadas": 1
+  },
+  "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
+   "estado": "parcial: teto do provedor",
+   "chamadas": 40
+  }
+ }
 }
