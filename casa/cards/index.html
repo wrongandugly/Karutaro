@@ -1,248 +1,205 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cards colecionáveis — COLLECT · AGAINDEX</title>
-<meta name="description" content="A coleção verificada da casa: cada card com fato, fonte e data no verso. Abra o pacote do dia e complete o álbum.">
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>COLLECT IT — mercado de cards verificados · AGAINDEX</title>
+<meta name="description" content="Catálogo de cards colecionáveis reais com preço de mercado, fonte e data. Verificação, condição e histórico — no padrão da casa: fato com fonte, ou NÃO DIZ.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#101014;color:#f5f5f2;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1060px;margin:0 auto;padding:0 14px 48px}
-header{padding:30px 2px 4px;text-align:center}
-.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:#8a8a84}
-h1{font-size:clamp(38px,8vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-top:6px}
-h1 .cor{background:linear-gradient(100deg,#ffd34d,#ff5a4d,#4da3ff,#3ddc84);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:14.5px;color:#b9b9b2;margin:10px auto 0;max-width:54ch;line-height:1.6}
-.progresso{max-width:520px;margin:24px auto 0;text-align:left}
-.progresso .linha{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8a8a84;margin-bottom:7px}
-.progresso .linha b{color:#f5f5f2}
-.barra{height:10px;background:#26262b;border-radius:6px;overflow:hidden}
-.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#ff5a4d);border-radius:6px;transition:width .8s cubic-bezier(.32,.72,0,1)}
-.acoes{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.btn{border:none;border-radius:30px;padding:15px 30px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:transform .12s ease,opacity .2s ease}
-.btn:active{transform:scale(.96)}
-.btn.pacote{background:linear-gradient(100deg,#ffd34d,#ffb03a);color:#111}
-.btn.fantasma{background:#26262b;color:#f5f5f2;padding:15px 22px}
-.btn:disabled{opacity:.4;cursor:default}
-#recado{text-align:center;font-size:13.5px;color:#b9b9b2;min-height:22px;margin-top:12px}
-.filtros{display:flex;gap:8px;justify-content:center;margin:26px 0 18px;flex-wrap:wrap}
-.chip{border:1.5px solid #3a3a40;background:transparent;color:#f5f5f2;border-radius:20px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s ease,background .15s ease,color .15s ease}
-.chip:active{transform:scale(.96)}
-.chip.ativo{background:#f5f5f2;color:#111;border-color:#f5f5f2}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px;perspective:1200px}
-@media(min-width:900px){.album{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:20px}}
-.carta{position:relative;aspect-ratio:5/7;cursor:pointer;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.32,.72,0,1)}
-.carta.virada{transform:rotateY(180deg)}
-.carta.nova{animation:chega .7s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes chega{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-.face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
-.frente{border:2px solid #3a3a40;background:#17171b}
-.verso{transform:rotateY(180deg);background:#f5f5f2;color:#111;border:2px solid #111;padding:16px}
-.arte{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.arte svg{width:72%;height:72%}
-.brilho{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none;mix-blend-mode:screen}
-.carta:hover .brilho,.carta:focus-visible .brilho{transform:translateX(70%);transition:transform .9s ease}
-.holo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(125deg,rgba(255,93,93,.28),rgba(255,211,77,.28),rgba(77,163,255,.28),rgba(61,220,132,.28));background-size:220% 220%;mix-blend-mode:screen}
-.rara .holo,.lendaria .holo{opacity:.85}
-.legenda{padding:11px 13px 13px;border-top:1px solid #26262b}
-.legenda .nome{font-size:14.5px;font-weight:900;line-height:1.25}
-.legenda .meta{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a8a84}
-.raridade{padding:2px 8px;border-radius:10px;color:#111}
-.r-comum{background:#b9b9b2}.r-incomum{background:#3ddc84}.r-rara{background:#4da3ff;color:#fff}.r-lendaria{background:linear-gradient(100deg,#ffd34d,#ff5a4d)}
-.lendaria .frente{border-color:#ffd34d;box-shadow:0 0 26px rgba(255,211,77,.28)}
-.rara .frente{border-color:#4da3ff}
-.dodia{position:absolute;top:9px;left:9px;z-index:3;background:#bb141d;color:#fff;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 9px;border-radius:11px}
-.trancada .arte svg{filter:grayscale(1) brightness(.32)}
-.trancada .legenda .nome{color:#55555c}
-.trancada .raridade{opacity:.35}
-.verso .vrot{font-size:10px;font-weight:900;letter-spacing:.18em;color:#8a8a84}
-.verso h3{font-size:17px;font-weight:900;letter-spacing:-.01em;margin:5px 0 9px;line-height:1.25}
-.verso p{font-size:13.5px;line-height:1.6;color:#333}
-.verso .fonte{margin-top:auto;padding-top:10px;border-top:1.5px solid #e2e2de;font-size:11.5px;line-height:1.55;color:#6a6a66}
-.verso .fonte b{color:#111}
-.selo{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;padding:3px 9px;border-radius:11px;margin-bottom:9px}
-.selo.verificado{background:#1d7a3a;color:#fff}
-.selo.conceito{background:#fff;color:#111;border:1.5px dashed #999}
-.nota{margin-top:32px;font-size:12.5px;color:#8a8a84;line-height:1.65;text-align:center;max-width:58ch;margin-left:auto;margin-right:auto}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #e5e5ea}
+.topin{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 20px;font-size:14px;overflow-x:auto;white-space:nowrap}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:#e60012}
+.top nav{display:flex;gap:16px;color:#424245}.top nav a:hover{color:#000}
+.top .on{color:#000;font-weight:700;border-bottom:2px solid #e60012;padding-bottom:2px}
+.hero{background:#000;color:#fff}
+.heroin{max-width:1180px;margin:auto;padding:44px 20px 34px}
+.kicker{color:#ff453a;font-weight:700;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:10px 0}
+.hero p{color:#c7c7cc;max-width:640px;line-height:1.55;font-size:16px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{border:1px solid #48484a;border-radius:999px;padding:7px 13px;font-size:13px;color:#e5e5ea}
+.badge b{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 70px}
+.search{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:14px;position:sticky;top:53px;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.search input[type=search]{flex:1 1 220px;border:1px solid #d2d2d7;border-radius:10px;padding:11px 14px;font-size:16px}
+select{border:1px solid #d2d2d7;border-radius:10px;padding:11px;background:#fff;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 14px;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:22px;letter-spacing:-.01em}.sec span{color:#6e6e73;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;text-align:left;font:inherit;padding:0;width:100%}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.art{aspect-ratio:63/88;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(160deg,transparent 55%,rgba(0,0,0,.35))}
+.art>*{position:relative;z-index:1}
+.art .cod{font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.9}
+.art .big{font-size:26px;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.art .jp{font-size:13px;opacity:.92;margin-top:5px}
+.art .foto{font-size:10.5px;opacity:.85;border-top:1px solid rgba(255,255,255,.45);padding-top:7px}
+.body{padding:13px 14px 15px}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;background:#fff4e5;color:#b45309;border-radius:5px;padding:2px 7px}
+.cond{display:inline-block;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3;border-radius:5px;padding:2px 7px;margin-left:5px}
+.nome{font-weight:700;font-size:15px;line-height:1.3;margin:8px 0 2px}
+.ed{color:#6e6e73;font-size:12.5px}
+.preco{font-size:20px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+.preco small{font-size:11px;color:#6e6e73;font-weight:600}
+.var{font-size:13px;font-weight:700}.up{color:#c81e1e}.down{color:#047857}.flat{color:#6e6e73}
+.fonte{color:#86868b;font-size:11.5px;margin-top:5px;line-height:1.45}
+.naodiz{color:#6e6e73;font-weight:800;font-size:16px;margin-top:10px}
+.fav{float:right;border:none;background:none;font-size:19px;cursor:pointer;color:#c7c7cc;padding:2px}
+.fav.on{color:#e60012}
+.rank{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden}
+.rank div{display:flex;gap:14px;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f2;cursor:pointer}
+.rank div:last-child{border:none}.rank div:hover{background:#fafafa}
+.rank .n{font-weight:800;font-size:18px;width:30px;color:#e60012}
+.rank .t{flex:1}.rank .t b{display:block;font-size:15px}.rank .t span{color:#6e6e73;font-size:12.5px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.how article{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:20px;line-height:1.55;font-size:14.5px;color:#424245}
+.how h3{color:#1d1d1f;margin-bottom:8px;font-size:16px}
+.how .passo{font-size:12px;font-weight:800;color:#e60012;letter-spacing:.1em}
+.mine{background:#000;color:#fff;border-radius:18px;padding:22px}
+.mine h2{font-size:20px}.mine p{color:#c7c7cc;margin-top:6px;line-height:1.55;font-size:14.5px}
+.mine .total{font-size:34px;font-weight:800;margin-top:14px}
+dialog{border:none;border-radius:20px;padding:0;max-width:760px;width:calc(100% - 28px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.det{display:grid;grid-template-columns:250px 1fr;gap:0}
+@media(max-width:640px){.det{grid-template-columns:1fr}.det .art{min-height:300px}}
+.det .info{padding:24px}
+.det h3{font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.det .sub{color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5}
+.bigpreco{font-size:32px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+td,th{padding:9px 6px;border-bottom:1px solid #f0f0f2;text-align:left}
+th{color:#6e6e73;font-weight:600}
+.bidask{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.bidask div{border-radius:14px;padding:15px}
+.ask{background:#fff1f2}.bid{background:#ecfdf5}
+.bidask small{font-weight:800;letter-spacing:.07em;font-size:11px}
+.bidask b{display:block;font-size:22px;margin:4px 0}
+.btn{border:none;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn.buy{background:#e60012;color:#fff}.btn.sell{background:#000;color:#fff;margin-top:9px}
+.btn.favb{background:#f5f5f7;color:#1d1d1f;margin-top:9px}
+.sim{font-size:12px;color:#86868b;margin-top:9px;line-height:1.5}
+.close{position:sticky;top:0;float:right;margin:12px;border:none;background:#f5f5f7;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer;z-index:2}
+footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px;line-height:1.7}
+.footin{max-width:1180px;margin:auto;padding:26px 20px 40px}
+.empty{grid-column:1/-1;text-align:center;color:#6e6e73;padding:44px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="topin">
+<a class="logo" href="../">AGAINDEX<b>.</b></a>
+<nav><a href="../">Casa</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a class="on" href="./">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../empresa/">Para empresas</a></nav>
+</div></header>
 
-.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
-.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
-.agxnav .agxlinks{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 0}
-.agxnav .agxlinks::-webkit-scrollbar{display:none}
-.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
-.agxnav a:hover{color:inherit}
-.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
-.agxnav a.agxemp{color:#bb141d}
-.agxfoot{margin-top:34px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:2;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
-.agxfoot a{color:#8a8a84;font-weight:600;text-decoration:none;margin:0 7px;white-space:nowrap}
-.agxfoot a:hover{color:inherit}
-a,button,input,textarea{outline:none}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+<section class="hero"><div class="heroin">
+<div class="kicker">COLLECT IT · MERCADO DE CARDS</div>
+<h1>Card de verdade.<br>Preço de verdade.</h1>
+<p>Catálogo de cards colecionáveis reais — Pokémon, One Piece, Yu-Gi-Oh!, esportes — com preço de mercado, condição, histórico e verificação. Cada preço carrega <b style="color:#fff">fonte e data</b>. Onde a fonte não diz, a página diz <b style="color:#fff">NÃO DIZ</b> — nunca inventa mercado.</p>
+<div class="badges"><span class="badge">✓ <b>Verificação</b> antes do envio</span><span class="badge">Condição <b>A–D · PSA</b></span><span class="badge">Histórico <b>com fonte</b></span><span class="badge"><b>¥0</b> taxa de compra*</span></div>
+</div></section>
 
-.agxnav a{color:#8a8a84}.agxnav a:hover{color:#f5f5f2}
-</style>
-</head>
-<body>
-<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/" aria-current="page">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/">Para empresas →</a></span></nav></div>
-<div class="wrap">
-<header>
-<div class="brand">AGAINDEX · COLEÇÃO VERIFICADA</div>
-<h1>COLLECT <span class="cor">IT</span></h1>
-<p class="sub">Cards do Japão real, do banco da casa. Na frente, a cena. No verso, o fato com fonte e data — ou o selo CONCEITO, quando ainda é só desenho. Toque num card pra virar; passe o dedo ou o mouse pra ver o brilho.</p>
-</header>
-
-<div class="progresso">
-<div class="linha"><span>SEU ÁLBUM</span><span><b id="tenho">0</b> de <b id="totalCards">0</b> cards</span></div>
-<div class="barra"><i id="barraProgresso"></i></div>
+<main class="wrap">
+<div class="search">
+<input type="search" id="q" placeholder="Buscar card, edição, código… (ex.: Charizard, OP01-120)" aria-label="Buscar">
+<select id="ord" aria-label="Ordenar"><option value="vendas">Mais negociados</option><option value="maior">Maior preço</option><option value="menor">Menor preço</option><option value="var">Maior variação</option></select>
+<select id="preco" aria-label="Faixa de preço"><option value="0">Qualquer preço</option><option value="10000">Até ¥10.000</option><option value="50000">Até ¥50.000</option><option value="200000">Até ¥200.000</option><option value="99999999">Acima de ¥200.000</option></select>
 </div>
+<div class="chips" id="jogos"></div>
+<div class="chips" id="rars"></div>
 
-<div class="acoes">
-<button class="btn pacote" id="abrirPacote" type="button">Abrir o pacote do dia</button>
-<button class="btn fantasma" id="virarTodos" type="button">Virar todos</button>
+<div class="sec"><h2>Catálogo</h2><span id="conta"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="sec"><h2>Ranking — mais negociados</h2><span>por vendas registradas na fonte</span></div>
+<div class="rank" id="rank"></div>
+
+<div class="sec"><h2>Minha coleção</h2><span>guardada só neste aparelho</span></div>
+<div class="mine"><h2 id="mineT">Nenhum card ainda</h2><p>Toque no coração de um card pra acompanhar. O valor estimado usa o último preço com fonte de cada card — estimativa rotulada, não promessa de venda.</p><div class="total" id="mineTotal"></div><p id="mineList"></p></div>
+
+<div class="sec"><h2>Como funciona a verificação</h2><span>o modelo que o Japão já provou</span></div>
+<div class="how">
+<article><div class="passo">PASSO 1</div><h3>Vendedor envia pra casa</h3>O card não vai direto pro comprador. Ele passa primeiro pela verificação — é assim que o maior marketplace de cards do Japão opera, e é o desenho desta sala.</article>
+<article><div class="passo">PASSO 2</div><h3>Autenticidade + condição</h3>Conferência de autenticidade e estado na régua pública: <b>A</b> excelente · <b>B</b> dano leve · <b>C</b> dano visível · <b>D</b> dano pesado. Card graduado (PSA/BGS/ARS) é conferido dentro da cápsula, com número de certificado.</article>
+<article><div class="passo">PASSO 3</div><h3>Só então, o comprador</h3>Passou, segue com selo. Não passou, a venda não acontece e o dinheiro volta. O selo desta página explica o processo — a transação de verdade ainda não roda aqui.</article>
+<article><div class="passo">A REGRA DA CASA</div><h3>Fonte + data, ou NÃO DIZ</h3>Preço sem fonte conferida não entra como mercado. Card sem preço verificado aparece com <b>NÃO DIZ</b>. Oferta de compra/venda nesta versão é <b>simulação rotulada</b>.</article>
 </div>
-<div id="recado" aria-live="polite"></div>
+</main>
 
-<div class="filtros" id="filtros"></div>
-<div class="album" id="album"></div>
+<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Fechar">✕</button><div class="det" id="det"></div></dialog>
 
-<p class="nota">O pacote do dia traz 3 cards e renova à meia-noite do seu aparelho. A coleção mora só aqui, no seu navegador. Cards novos entram conforme o banco verificado cresce — foto real de quem foi e viu, nunca arte de personagem licenciado.</p>
-</div>
-<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../empresa/">Para empresas</a><a href="../../empresa/terms.html">Termos</a><a href="../../empresa/privacy.html">Privacidade</a><a href="../../empresa/legal.html">Legal</a></div></div>
+<footer><div class="footin">
+<b>COLLECT IT</b> · sala da casa AGAINDEX · Preços citados do SNKRDUNK (スニーカーダンク) com data de cada leitura; mercado muda todo dia — confira antes de decidir. Arte dos cards é placeholder próprio: foto real do card entra via quem foi viu / parceria, nunca arte oficial copiada. *Taxa de compra ¥0 é a prática citada nas listagens da fonte. Compra/venda aqui é simulação rotulada; nenhuma transação roda nesta página.<br>
+<a href="../">← Voltar pra casa</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
+</div></footer>
+
 <script>
-var CARDS=[
- {id:"estacoes",nome:"772 estações lidas",cat:"Estrada",rar:"lendaria",cor:["#123a6b","#4da3ff"],icone:"estrada",verificado:true,
-  fato:"A frota da casa já leu a página oficial de 772 das 1.234 michi-no-eki do Japão — cada uma com veredito de pernoite, fonte e data.",
-  fonte:"Banco Againdex · conferido em 11/12/2026"},
- {id:"banhos",nome:"118 banhos no diretório",cat:"Banho",rar:"rara",cor:["#5b2a6b","#e56aa0"],icone:"onsen",verificado:true,
-  fato:"Onsen e cafés com chuveiro lidos um por um: day-use, preço, tatuagem e banho privativo — PODE, NÃO PODE ou NÃO DIZ.",
-  fonte:"Diretório de banhos Againdex · 11/12/2026"},
- {id:"fatos",nome:"6.797 fatos, 873 fontes",cat:"Banco",rar:"lendaria",cor:["#111111","#ffd34d"],icone:"selo",verificado:true,
-  fato:"O banco verificado da casa guarda milhares de fatos com citação e data. Mais da metade das respostas honestas é NÃO DIZ — a fonte não diz, a ficha não inventa.",
-  fonte:"Auditoria do banco Againdex · 11/12/2026"},
- {id:"kaede",nome:"Kaede no Yu, ¥500",cat:"Banho",rar:"incomum",cor:["#7a3a12","#ffb03a"],icone:"onsen",verificado:true,
-  fato:"Banho de dia liberado das 10h às 21h por ¥500. Tatuagem? A página oficial não diz — e a ficha registra exatamente isso.",
-  fonte:"Página oficial da casa · lido pela frota"},
- {id:"echigoya",nome:"Privativo por ¥500",cat:"Banho",rar:"rara",cor:["#0f4d3a","#3ddc84"],icone:"chave",verificado:true,
-  fato:"No Echigoya, em Kakuma Onsen, o banho privativo de dia custa ¥500, das 10h às 15h, com reserva. Sem outros hóspedes, sem regra de tatuagem.",
-  fonte:"Página oficial da casa · lido pela frota"},
- {id:"yorozuya",nome:"Tatuagem do tamanho da palma",cat:"Banho",rar:"rara",cor:["#6b1230","#ff5a7a"],icone:"adesivo",verificado:true,
-  fato:"No Yorozuya, em Yudanaka, tatuagem no banho grande só até o tamanho de uma palma da mão, coberta com adesivo. Maior que isso, o caminho é o SPA privativo.",
-  fonte:"FAQ oficial do Yorozuya · conferido em 02/12/2026"},
- {id:"kaikatsu",nome:"Chuveiro grátis no café",cat:"Estrada",rar:"incomum",cor:["#123a6b","#7ac7ff"],icone:"chuveiro",verificado:true,
-  fato:"Os cafés de internet da rede Kaikatsu em Nagano têm chuveiro grátis e sala privativa — o banho de quem dorme no carro, a qualquer hora.",
-  fonte:"Tabela oficial da rede · lido pela frota"},
- {id:"sakura",nome:"Aqui tatuagem não entra",cat:"Banho",rar:"comum",cor:["#3a3a40","#b9b9b2"],icone:"proibido",verificado:true,
-  fato:"O Sakura no Yu proíbe tatuagem, por escrito. Saber onde NÃO pode vale tanto quanto saber onde pode — é pra isso que a ficha existe.",
-  fonte:"Página oficial da casa · lido pela frota"},
- {id:"pernoite",nome:"Dormir na estação: regra × prática",cat:"Estrada",rar:"incomum",cor:["#1b1b3a","#8a7aff"],icone:"lua",verificado:true,
-  fato:"A regra oficial diz que michi-no-eki não é hospedagem. A prática real: todo mundo dorme no carro, com discrição. A ficha mostra as duas camadas, rotuladas.",
-  fonte:"Modelo REGRA × PRÁTICA da casa · 2026"},
- {id:"bueiro",nome:"Bueiro colorido da cidade",cat:"Cidade",rar:"rara",cor:["#0f4d5c","#37d0c4"],icone:"bueiro",verificado:false,
-  fato:"Card em desenho: tampas de bueiro ilustradas viraram coleção no Japão inteiro. Quando entrar foto real com fonte, o selo CONCEITO sai e o fato entra.",
-  fonte:"Conceito da coleção · aguardando foto verificada"},
- {id:"represa",nome:"Represa gigante",cat:"Infraestrutura",rar:"incomum",cor:["#274156","#9ad1ff"],icone:"represa",verificado:false,
-  fato:"Card em desenho: represas japonesas têm até cartão oficial colecionável. A nossa versão só nasce com dado conferido na fonte.",
-  fonte:"Conceito da coleção · aguardando fonte"},
- {id:"trem",nome:"Trem de linha local",cat:"Trem",rar:"comum",cor:["#5c1a1a","#ff8a5c"],icone:"trem",verificado:false,
-  fato:"Card em desenho: o trem local que para em toda estaçãozinha. Fato e foto reais entram na próxima leva da coleção.",
-  fonte:"Conceito da coleção · aguardando foto verificada"}
-];
-var ICONES={
- estrada:'<path d="M20 92 L44 30 L56 30 L80 92 Z" fill="rgba(255,255,255,.9)"/><path d="M50 84 L50 74 M50 64 L50 54 M50 44 L50 36" stroke="#111" stroke-width="3.4" stroke-linecap="round"/><circle cx="78" cy="22" r="9" fill="#ffd34d"/>',
- onsen:'<path d="M18 72 Q34 62 50 72 T82 72 L82 88 L18 88 Z" fill="rgba(255,255,255,.92)"/><path d="M36 52 q-6-9 0-16 M50 52 q-6-9 0-16 M64 52 q-6-9 0-16" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/>',
- selo:'<circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="5"/><path d="M36 51 l10 10 l19-22" stroke="#ffd34d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
- chave:'<circle cx="36" cy="58" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M48 46 L78 16 M66 28 l9 9 M56 38 l8 8" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
- adesivo:'<rect x="24" y="34" width="52" height="32" rx="16" fill="rgba(255,255,255,.92)" transform="rotate(-18 50 50)"/><rect x="42" y="42" width="16" height="16" rx="4" fill="#bb141d" transform="rotate(-18 50 50)"/>',
- chuveiro:'<path d="M50 12 v14 M30 44 a20 12 0 0 1 40 0 Z" fill="rgba(255,255,255,.92)"/><path d="M34 56 v7 M46 58 v7 M58 56 v7 M40 72 v7 M52 74 v7 M64 72 v7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
- proibido:'<circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="7"/><path d="M28 72 L72 28" stroke="#ff5a4d" stroke-width="7" stroke-linecap="round"/>',
- lua:'<path d="M66 18 a34 34 0 1 0 16 48 A27 27 0 0 1 66 18Z" fill="#ffd34d"/><circle cx="76" cy="24" r="3.4" fill="#fff"/><circle cx="86" cy="40" r="2.4" fill="#fff"/>',
- bueiro:'<circle cx="50" cy="50" r="34" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M50 28 v44 M28 50 h44 M35 35 l30 30 M65 35 L35 65" stroke="#fff" stroke-width="3"/>',
- represa:'<path d="M22 26 L78 26 L70 86 L30 86 Z" fill="rgba(255,255,255,.9)"/><path d="M38 26 v60 M50 26 v60 M62 26 v60" stroke="#274156" stroke-width="3.4"/><path d="M14 92 q12-8 24 0 t24 0 t24 0" stroke="#7ac7ff" stroke-width="4.4" fill="none" stroke-linecap="round"/>',
- trem:'<rect x="26" y="18" width="48" height="52" rx="10" fill="rgba(255,255,255,.92)"/><rect x="33" y="27" width="34" height="18" rx="4" fill="#111"/><circle cx="38" cy="58" r="4.6" fill="#ffd34d"/><circle cx="62" cy="58" r="4.6" fill="#ffd34d"/><path d="M34 70 L22 90 M66 70 L78 90" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>'
-};
-var RAR={comum:"COMUM",incomum:"INCOMUM",rara:"RARA",lendaria:"LENDÁRIA"};
-var album=document.getElementById("album"),recado=document.getElementById("recado");
-var colecao={};
-try{colecao=JSON.parse(localStorage.getItem("agx-cards")||"{}")}catch(e){colecao={}}
-var hoje=new Date();var semente=hoje.getFullYear()*10000+(hoje.getMonth()+1)*100+hoje.getDate();
-var cardDoDia=CARDS[semente%CARDS.length].id;
-var filtro="Todos";
-function salvar(){try{localStorage.setItem("agx-cards",JSON.stringify(colecao))}catch(e){}}
-function progresso(){
- var tenho=CARDS.filter(function(c){return colecao[c.id]}).length;
- document.getElementById("tenho").textContent=tenho;
- document.getElementById("totalCards").textContent=CARDS.length;
- document.getElementById("barraProgresso").style.width=(tenho/CARDS.length*100)+"%";
- var btn=document.getElementById("abrirPacote");
- if(colecao["pacote-"+semente]){btn.disabled=true;btn.textContent="Pacote de hoje já aberto — volte amanhã"}
- else if(tenho===CARDS.length){btn.disabled=true;btn.textContent="Álbum completo. Você pegou todos."}
+const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — vendas recentes PSA10", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — última venda PSA10", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — vendas PSA10", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK —相場 geral, ranking 25/11", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "Estado A médio ¥60.561 — PSA10 vale 2,52×"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "Estado A médio ¥96.669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "Estado A ¥1.318 → PSA10 19,27×"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — média PSA10 jan–set", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK —相場 geral 25/11", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "Esportes", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
+const yen=v=>v==null?"—":"¥"+v.toLocaleString("ja-JP");
+let jogo="Todos",rar="Todas",favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
+const grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
+function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${v}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));}
+function varHtml(c){if(c.var==null)return `<span class="var flat">variação: NÃO DIZ</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
+function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">Foto real entra via quem foi viu — placeholder da casa</div></div>`}
+function cardHtml(c){const fav=favs.has(c.id);
+return `<article class="card" onclick="abrir('${c.id}')" tabindex="0" role="button" aria-label="${c.nome}">${art(c)}<div class="body">
+<button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="Favoritar">${fav?"♥":"♡"}</button>
+<span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
+<div class="nome">${c.nome}</div><div class="ed">${c.ed}</div>
+${c.preco!=null?`<div class="preco">${yen(c.preco)} <small>mercado</small></div>${varHtml(c)}<div class="fonte">${c.fonte} · ${c.data}</div>`
+:`<div class="naodiz">Preço: NÃO DIZ</div><div class="fonte">Sem fonte conferida ainda — não inventamos mercado.</div>`}
+</div></article>`}
+function render(){
+ chips(document.getElementById("jogos"),["Todos",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
+ chips(document.getElementById("rars"),["Todas",...new Set(DADOS.map(c=>c.rar))],rar,v=>{rar=v;render()});
+ const q=document.getElementById("q").value.toLowerCase(),ord=document.getElementById("ord").value,pf=+document.getElementById("preco").value;
+ let L=DADOS.filter(c=>(jogo==="Todos"||c.jogo===jogo)&&(rar==="Todas"||c.rar===rar)
+   &&(!q||(c.nome+" "+c.jp+" "+c.cod+" "+c.ed).toLowerCase().includes(q))
+   &&(!pf||(c.preco!=null&&(pf>9000000?c.preco>200000:c.preco<=pf))));
+ const s={vendas:(a,b)=>(b.vendas||0)-(a.vendas||0),maior:(a,b)=>(b.preco||0)-(a.preco||0),menor:(a,b)=>(a.preco??1e12)-(b.preco??1e12),var:(a,b)=>Math.abs(b.var||0)-Math.abs(a.var||0)};
+ L.sort(s[ord]);
+ grid.innerHTML=L.length?L.map(cardHtml).join(""):`<div class="empty">Nenhum card com esse filtro. <b>NÃO DIZ</b> também é resposta.</div>`;
+ document.getElementById("conta").textContent=`${L.length} de ${DADOS.length} cards · ${DADOS.filter(c=>c.preco!=null).length} com preço e fonte`;
+ const R=[...DADOS].filter(c=>c.vendas).sort((a,b)=>b.vendas-a.vendas).slice(0,6);
+ document.getElementById("rank").innerHTML=R.map((c,i)=>`<div onclick="abrir('${c.id}')"><span class="n">${i+1}</span><div class="t"><b>${c.nome}</b><span>${c.cod} · ${c.cond} · ${c.vendas} vendas na fonte</span></div><b>${yen(c.preco)}</b></div>`).join("");
+ const mine=DADOS.filter(c=>favs.has(c.id)),tot=mine.reduce((t,c)=>t+(c.preco||0),0);
+ document.getElementById("mineT").textContent=mine.length?`${mine.length} card(s) acompanhado(s)`:"Nenhum card ainda";
+ document.getElementById("mineTotal").textContent=mine.length?yen(tot):"";
+ document.getElementById("mineList").textContent=mine.length?("Estimativa pelos últimos preços com fonte: "+mine.map(c=>c.nome.split("(")[0].trim()).join(" · ")):"";
 }
-function montar(novos){
- album.innerHTML="";
- CARDS.filter(function(c){return filtro==="Todos"||c.cat===filtro}).forEach(function(c){
-  var tenho=!!colecao[c.id];
-  var el=document.createElement("div");
-  el.className="carta "+c.rar+(tenho?"":" trancada")+((novos||[]).indexOf(c.id)>=0?" nova":"");
-  el.tabIndex=0;el.setAttribute("role","button");
-  el.setAttribute("aria-label",(tenho?c.nome:"Card ainda não coletado")+" — toque pra virar");
-  el.innerHTML=
-   (c.id===cardDoDia&&tenho?'<span class="dodia">CARD DO DIA</span>':"")+
-   '<div class="face frente"><div class="arte" style="background:linear-gradient(150deg,'+c.cor[0]+','+c.cor[1]+')">'+
-   '<svg viewBox="0 0 100 100" aria-hidden="true">'+ICONES[c.icone]+'</svg>'+
-   '<span class="holo"></span><span class="brilho"></span></div>'+
-   '<div class="legenda"><div class="nome">'+(tenho?c.nome:"? ? ?")+'</div>'+
-   '<div class="meta"><span>'+c.cat.toUpperCase()+'</span><span class="raridade r-'+c.rar+'">'+RAR[c.rar]+'</span></div></div></div>'+
-   '<div class="face verso"><span class="selo '+(c.verificado?"verificado":"conceito")+'">'+(c.verificado?"✓ VERIFICADO":"CONCEITO")+'</span>'+
-   '<div class="vrot">'+c.cat.toUpperCase()+' · '+RAR[c.rar]+'</div><h3>'+(tenho?c.nome:"Ainda não é seu")+'</h3>'+
-   '<p>'+(tenho?c.fato:"Abra o pacote do dia e torça. Card trancado não mostra o fato — coleção é coleção.")+'</p>'+
-   '<div class="fonte"><b>Fonte:</b> '+(tenho?c.fonte:"—")+'</div></div>';
-  function virar(){el.classList.toggle("virada")}
-  el.addEventListener("click",virar);
-  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();virar()}});
-  el.addEventListener("pointermove",function(e){
-   if(el.classList.contains("virada"))return;
-   var r=el.getBoundingClientRect();
-   var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
-   el.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*14)+"deg) scale(1.03)";
-   var holo=el.querySelector(".holo");
-   if(holo)holo.style.backgroundPosition=(50+x*90)+"% "+(50+y*90)+"%";
-  });
-  el.addEventListener("pointerleave",function(){el.style.transform=""});
-  album.appendChild(el);
- });
- progresso();
-}
-var cats=["Todos"].concat([...new Set(CARDS.map(function(c){return c.cat}))]);
-var caixaFiltros=document.getElementById("filtros");
-cats.forEach(function(cat){
- var b=document.createElement("button");b.type="button";b.className="chip"+(cat===filtro?" ativo":"");b.textContent=cat;
- b.addEventListener("click",function(){filtro=cat;[...caixaFiltros.children].forEach(function(x){x.classList.toggle("ativo",x===b)});montar()});
- caixaFiltros.appendChild(b);
-});
-document.getElementById("abrirPacote").addEventListener("click",function(){
- if(colecao["pacote-"+semente])return;
- colecao["pacote-"+semente]=true;
- var faltam=CARDS.filter(function(c){return !colecao[c.id]});
- var sorteio=faltam.slice();
- for(var i=sorteio.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=sorteio[i];sorteio[i]=sorteio[j];sorteio[j]=tmp}
- var ganhos=sorteio.slice(0,3);
- ganhos.forEach(function(c){colecao[c.id]=true});
- salvar();filtro="Todos";
- [...caixaFiltros.children].forEach(function(x,i){x.classList.toggle("ativo",i===0)});
- montar(ganhos.map(function(c){return c.id}));
- recado.textContent=ganhos.length?("Pacote aberto: "+ganhos.map(function(c){return c.nome}).join(" · ")):"Nada novo — álbum completo!";
- if(navigator.vibrate)navigator.vibrate([60,40,120]);
-});
-document.getElementById("virarTodos").addEventListener("click",function(){
- var cartas=[...album.children];
- var algumaDesvirada=cartas.some(function(c){return !c.classList.contains("virada")});
- cartas.forEach(function(c,i){setTimeout(function(){c.classList.toggle("virada",algumaDesvirada)},i*55)});
-});
-montar();
-var dia=CARDS.filter(function(c){return c.id===cardDoDia})[0];
-recado.textContent=colecao[cardDoDia]?("Card do dia: "+dia.nome+" — já é seu. Vire ele pra reler o fato."):"O card do dia está escondido no álbum. Abra o pacote e torça.";
-</script>
-</body>
-</html>
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("collect-favs",JSON.stringify([...favs]));render();}
+function chart(c){
+ if(!c.hist||c.hist.length<2)return `<p class="sim">Histórico: ${c.hist&&c.hist.length?"um ponto só na fonte ("+c.hist[0][0]+", "+yen(c.hist[0][1])+"). Gráfico precisa de série — NÃO DIZ por enquanto.":"sem série conferida — NÃO DIZ."}</p>`;
+ const vs=c.hist.map(h=>h[1]),mn=Math.min(...vs),mx=Math.max(...vs),W=520,H=150,P=14;
+ const pts=c.hist.map((h,i)=>[P+i*(W-2*P)/(c.hist.length-1),H-P-(h[1]-mn)/((mx-mn)||1)*(H-2*P)]);
+ const line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;background:#fafafa;border:1px solid #f0f0f2;border-radius:12px" role="img" aria-label="Histórico de preço">
+ <polyline points="${line}" fill="none" stroke="#e60012" stroke-width="2.5" stroke-linejoin="round"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#000"/><title>${c.hist[i][0]} · ${yen(c.hist[i][1])}</title>`).join("")}
+ <text x="${P}" y="14" font-size="11" fill="#6e6e73">${yen(mx)}</text><text x="${P}" y="${H-3}" font-size="11" fill="#6e6e73">${c.hist[0][0]}</text>
+ <text x="${W-P}" y="${H-3}" font-size="11" fill="#6e6e73" text-anchor="end">${c.hist[c.hist.length-1][0]}</text></svg>
+ <p class="sim">Pontos reais da fonte (${c.fonte}). Toque/passe o mouse num ponto pra ver data e valor.</p>`}
+function abrir(id){const c=DADOS.find(x=>x.id===id),fav=favs.has(id);
+ document.getElementById("det").innerHTML=`${art(c)}<div class="info">
+ <span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
+ <h3 style="margin-top:9px">${c.nome}</h3><div class="sub">${c.jp} · ${c.cod}<br>${c.ed} · ${c.jogo}${c.nota?"<br>"+c.nota:""}</div>
+ ${c.preco!=null?`<div class="bigpreco">${yen(c.preco)}</div>${varHtml(c)}<div class="fonte">${c.fonte} · lido em ${c.data}</div>`
+ :`<div class="bigpreco" style="color:#6e6e73">NÃO DIZ</div><div class="fonte">Preço sem fonte conferida. A casa não inventa mercado.</div>`}
+ ${chart(c)}
+ <table><tr><th>Condição</th><td>${c.cond}</td></tr><tr><th>Verificação</th><td>✓ autenticidade + estado antes do envio</td></tr>
+ <tr><th>Vendas na fonte</th><td>${c.vendas??"NÃO DIZ"}</td></tr><tr><th>Foto</th><td>placeholder — foto real via quem foi viu / parceria</td></tr></table>
+ <div class="bidask"><div class="ask"><small>MENOR VENDA (ASK)</small><b>${yen(c.ask)}</b><span class="sim">simulação rotulada</span></div>
+ <div class="bid"><small>MAIOR OFERTA (BID)</small><b>${yen(c.bid)}</b><span class="sim">simulação rotulada</span></div></div>
+ <button class="btn buy" onclick="alert('Simulação: nenhuma transação roda nesta página ainda. O desenho é comprar com verificação antes do envio.')">Comprar — simulação</button>
+ <button class="btn sell" onclick="alert('Simulação: vender aqui passaria pela verificação da casa antes de chegar ao comprador.')">Vender o meu — simulação</button>
+ <button class="btn favb" onclick="toggleFav('${c.id}');abrir('${c.id}')">${fav?"♥ Na minha coleção":"♡ Acompanhar na minha coleção"}</button>
+ <p class="sim">Bid/ask derivados do último preço com fonte, só pra mostrar a experiência. Não é oferta real.</p>
+ </div>`;
+ dlg.showModal();}
+["q","ord","preco"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+render();
+</script></body></html>
