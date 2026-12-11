@@ -1,12 +1,12 @@
 # AGAINDEX Knowledge Graph — a janela humana
 
-Gerado em 2026-12-11T10:35:31+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
+Gerado em 2026-12-11T13:01:49+09:00 por dados/grafo.py. Camada DERIVADA sobre a genealogia + a memória + o dataset: a verdade continua nas fichas e no dataset — o grafo é o mapa das entidades e das relações gravadas entre elas, regenerado a cada corrida, nunca editado à mão.
 
 ## Tamanho
 
-- **Nós:** 12068 — dataset: 3; evento: 57; fato: 6797; ficha: 1633; fonte: 1645; lugar: 1633; pergunta: 300
-- **Arestas:** 27287 — avaliado_por: 300; extraido_de: 6376; incluido_em: 7147; mudou_em: 238; sobre: 6613; usado_em: 6613
-- **Fatos do dataset no grafo:** 6797 de 6797 linhas (100.0%) — identidades distintas (fato, url); 0 linha(s) duplicada(s) da mesma identidade, contadas, viram um nó só.
+- **Nós:** 12065 — dataset: 3; evento: 57; fato: 6798; ficha: 1632; fonte: 1643; lugar: 1632; pergunta: 300
+- **Arestas:** 27291 — avaliado_por: 300; extraido_de: 6377; incluido_em: 7148; mudou_em: 238; sobre: 6614; usado_em: 6614
+- **Fatos do dataset no grafo:** 6798 de 6798 linhas (100.0%) — identidades distintas (fato, url); 0 linha(s) duplicada(s) da mesma identidade, contadas, viram um nó só.
 
 ## Maiores centros — fontes (fatos extraídos)
 
@@ -14,24 +14,24 @@ Gerado em 2026-12-11T10:35:31+09:00 por dados/grafo.py. Camada DERIVADA sobre a 
 - 15 fatos — https://www.city.gyoda.lg.jp/material/files/group/18/r8chikubetsu.pdf
 - 11 fatos — https://www.kirara289.jp/
 - 9 fatos — https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai
-- 7 fatos — https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E5%B0%BE%E7%80%AC%E3%81%8B%E3%81%9F%E3%81%97%E3%81%AA
-- 7 fatos — https://sanriku-travel.jp/archive/contents-2151
-- 7 fatos — https://nasushiobara-kanko.jp/spots/11689/
-- 7 fatos — http://www.michinoeki-haga.gr.jp/
-- 7 fatos — https://www.city.kuji.lg.jp/soshiki/sangyokensetsu/1/4/2/1331.html
-- 7 fatos — https://gunma-kanko.jp/spots/616
+- 7 fatos — https://www.kashiwaya.org/blog/?p=6337
+- 7 fatos — https://michishonan.official.ec/
+- 7 fatos — https://www.e-komachi.jp/farm_stand_list/michinoeki_jyumonji/
+- 7 fatos — https://iwatetabi.jp/spots/69106/
+- 7 fatos — https://www.hakone.or.jp/501
+- 7 fatos — https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/11_nishine.html
 
 ## Maiores centros — lugares (fatos sobre)
 
 - 380 fatos — 道の駅よしおか温泉 (facts.json::道の駅よしおか温泉)
 - 52 fatos — 道の駅検索サイト (新潟県・富山県・石川県) (facts.json::道の駅検索サイト (新潟県・富山県・石川県))
 - 32 fatos — 道後温泉 (facts.json::道後温泉)
-- 24 fatos — 道の駅 (facts.json::道の駅)
-- 24 fatos — 道の駅霊山たけやま (facts.json::道の駅霊山たけやま)
 - 24 fatos — 道の駅甘楽 (facts.json::道の駅甘楽)
-- 20 fatos — 車中泊ノート (facts.json::車中泊ノート)
+- 24 fatos — 道の駅 (facts.json::道の駅)
 - 20 fatos — 道の駅おが (facts.json::道の駅おが)
-- 16 fatos — 道の駅 甘楽 (facts.json::道の駅 甘楽)
+- 20 fatos — 車中泊ノート (facts.json::車中泊ノート)
+- 20 fatos — 道の駅霊山たけやま (facts.json::道の駅霊山たけやま)
+- 16 fatos — 道の駅 公式ホームページ 全国「道の駅」連絡会 (facts.json::道の駅 公式ホームページ 全国「道の駅」連絡会)
 - 16 fatos — 道の駅 六合 (facts.json::道の駅 六合)
 
 ## Cobertura e limites declarados
