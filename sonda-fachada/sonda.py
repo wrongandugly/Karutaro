@@ -61,14 +61,21 @@ def ler_letreiro(html):
         m = re.search(padrao, html)
         return _num(m.group(1)) if m else None
     m_data = re.search(
-        r"n[úu]meros conferidos em (\d{2})/(\d{2})/(\d{4})", html)
+        r"[Nn][úu]meros conferidos em (\d{2})/(\d{2})/(\d{4})", html)
+    # formato atual (redesign 2026-12-11): <b><i>771</i> de 1.234</b>
+    # <small>estações...; formato antigo: <b>771</b> de 1.234 estações.
+    # Os dois têm de ler — senão a sonda acusa "não li" em tudo.
     return {
         "estacoes_lidas": pega(
-            r"<b>([\d.,]+)</b>\s+de\s+[\d.,]+\s+esta"),
+            r"<b>(?:<i>)?([\d.,]+)(?:</i>)?(?:</b>)?\s+de\s+[\d.,]+"),
         "estacoes_total": pega(
-            r"<b>[\d.,]+</b>\s+de\s+([\d.,]+)\s+esta"),
-        "banhos_lidos": pega(r"<b>([\d.,]+)</b>\s+banhos lidos"),
-        "fatos": pega(r"<b>([\d.,]+)</b>\s+fatos verificados"),
+            r"<b>(?:<i>)?[\d.,]+(?:</i>)?(?:</b>)?\s+de\s+([\d.,]+)"),
+        "banhos_lidos": pega(
+            r"<b>(?:<i>)?([\d.,]+)(?:</i>)?</b>\s*(?:<small>)?"
+            r"banhos lidos"),
+        "fatos": pega(
+            r"<b>(?:<i>)?([\d.,]+)(?:</i>)?</b>\s*(?:<small>)?"
+            r"fatos verificados"),
         "conferido_em": (
             f"{m_data.group(3)}-{m_data.group(2)}-{m_data.group(1)}"
             if m_data else None),

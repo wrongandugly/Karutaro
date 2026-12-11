@@ -51,6 +51,18 @@ def main():
     assert s.ler_pulso_banhos(BAN) == {"lidas": 118}
     assert s.ler_letreiro("nada")["fatos"] is None  # não li != zero
 
+    # formato do redesign 2026-12-11 (<i> dentro do <b>, <small> depois,
+    # "Números" com maiúscula) lê igual — foi o que quebrou a sonda
+    casa_nova = ("AGAINDEX <b><i>771</i> de 1.234</b>"
+                 "<small>estações de estrada lidas a fundo</small> "
+                 "<b><i>118</i></b><small>banhos lidos, casa a casa</small> "
+                 "<b><i>6.250</i></b><small>fatos verificados</small> "
+                 "Números conferidos em 11/12/2026")
+    assert s.ler_letreiro(casa_nova) == {
+        "estacoes_lidas": 771, "estacoes_total": 1234,
+        "banhos_lidos": 118, "fatos": 6250,
+        "conferido_em": "2026-12-11"}, s.ler_letreiro(casa_nova)
+
     # divergência real de hoje: 772x771 e 6797x6798 viram problema
     p, _, _, _ = s.sondar(paginas(), raiz_fake(6798), date(2026, 12, 11))
     assert any("772 × 771" in x for x in p), p
