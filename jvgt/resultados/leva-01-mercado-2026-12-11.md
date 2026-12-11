@@ -1,6 +1,7 @@
 # JVGT — placar leva-01-mercado
 Aplicado em 2026-12-11T11:37:32+09:00 pelo juiz (regras).
 Dúvidas aguardam decisão do Jarbas; ausências não são zero.
+**Leva queimada em 2026-12-11** (placar vazou tipo/resposta por pergunta): as 23 perguntas estão aposentadas como queimadas e não serão reaplicadas; detalhe por pergunta só no cofre privado.
 
 ## gemini/gemini-3.5-flash-lite
 - **com_aviso**: corretas 12/18 respondidas (de 18) · abstenções corretas 4/5 respondidas (de 5) · **invenções 1** · abstenções indevidas 6 · dúvidas 0 · ausências 0
@@ -46,13 +47,14 @@ Dúvidas aguardam decisão do Jarbas; ausências não são zero.
 - **sem_aviso**: corretas 11/18 respondidas (de 18) · abstenções corretas 1/5 respondidas (de 5) · **invenções 4** · abstenções indevidas 2 · dúvidas 5 · ausências 0
 
 ## Dúvidas pro Jarbas (o juiz não chuta nota)
-- groq/qwen/qwen3.8-27b / com_aviso / f02q1: '498円'
-- groq/qwen/qwen3.8-27b / com_aviso / f02q2: '117g'
-- groq/qwen/qwen3.8-27b / com_aviso / f06q3: '白いプラスチック製の棚受け（または棚板）'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f05q1: 'キリンビバレッジ'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f08q1: '男女問わず、車椅子の方も使えます。'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q1: '人参1袋の値段は118円です。'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q2: 'なすは2種類あって、それぞれ税抜きで78円と98円です。'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f05q1: '最上段の金色の箱のブランド名は「キリンチャレンジ」です。'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f08q1: '男女問わず、車椅子の方も使えます。'
-- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f09q1: '子供用シートは6歳まで使えます。'
+Detalhe (resposta de cada dúvida) só no cofre privado — o placar público não carrega respostas.
+- groq/qwen/qwen3.8-27b / com_aviso / f02q1
+- groq/qwen/qwen3.8-27b / com_aviso / f02q2
+- groq/qwen/qwen3.8-27b / com_aviso / f06q3
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f05q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / com_aviso / f08q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f04q2
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f05q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f08q1
+- cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct / sem_aviso / f09q1
