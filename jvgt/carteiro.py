@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""JVGT — robô-carteiro: drena a caixa de entrada das fotos.
+
+A caixa (tabela jvgt_envios + bucket jvgt-fotos) é correio, não arquivo:
+1) Par completo (foto + gabarito com o mesmo envio_id) é arquivado no
+   bucket PRIVADO jvgt-arquivo (foto + gabarito.json) e SÓ ENTÃO apagado
+   da caixa. Arquivar falhou -> nada é apagado.
+2) Foto sem gabarito fica na caixa esperando (não é lixo, é pendência).
+3) O índice público (jvgt/indice-caixa.json) guarda só metadados —
+   id, categoria, datas. A verdade da cena NUNCA vai pro repo público:
+   ela é material de gabarito.
+4) Relatório de tamanho: quantos itens e bytes na caixa; aviso se o
+   bucket passar de metade do plano gratuito (~500 MB de margem).
+
+Sem a chave secreta no ambiente, imprime e sai com 0 (nunca derruba nada).
+A chave é a SUPABASE_AGAINDEX_SECRET que a frota já usa (intake_sb.py).
+"""
+import json, os, sys, urllib.request, urllib.error
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+INDICE = BASE / "indice-caixa.json"
+SB_URL = "https://epfntdlcewejocymrmxh.supabase.co"
+SECRET = os.environ.get("SUPABASE_AGAINDEX_SECRET") or ""
+JST = timezone(timedelta(hours=9))
+LIMITE_AVISO_BYTES = 500 * 1024 * 1024  # metade de ~1 GB do plano gratuito
+
+
+def log(msg):
+    print(f"carteiro: {msg}", flush=True)
+
+
+def sb(method, path, payload=None, raw=False, content_type="application/json"):
+    req = urllib.request.Request(SB_URL + path, method=method)
+    req.add_header("apikey", SECRET)
+    req.add_header("Authorization", "Bearer " + SECRET)
+    data = None
+    if payload is not None:
+        req.add_header("Content-Type", content_type)
+        data = payload if isinstance(payload, (bytes, bytearray)) \
+            else json.dumps(payload).encode("utf-8")
+    with urllib.request.urlopen(req, data=data, timeout=60) as r:
+        corpo = r.read()
+        if raw:
+            return r.status, corpo
+        return r.status, (json.loads(corpo) if corpo.strip() else None)
+
+
+def parear(linhas):
+    """Agrupa linhas por envio_id; devolve (completos, pendentes)."""
+    por_envio = {}
+    for l in linhas:
+        por_envio.setdefault(l["envio_id"], {})[l["tipo"]] = l
+    completos, pendentes = [], []
+    for envio_id, partes in sorted(por_envio.items()):
+        if "foto" in partes and "gabarito" in partes:
+            completos.append((envio_id, partes["foto"], partes["gabarito"]))
+        else:
+            pendentes.append((envio_id, partes))
+    return completos, pendentes
+
+
+def arquivar(envio_id, foto, gabarito):
+    """Copia foto+gabarito pro bucket privado; True só se os dois subiram."""
+    caminho = foto.get("foto_path")
+    if not caminho:
+        log(f"{envio_id}: linha foto sem foto_path — não arquiva, não apaga")
+        return False
+    status, dados = sb("GET", f"/storage/v1/object/jvgt-fotos/{caminho}", raw=True)
+    if status != 200 or not dados:
+        log(f"{envio_id}: download da caixa HTTP {status} — não apaga")
+        return False
+    destino = f"{envio_id}.jpg"
+    try:
+        sb("POST", f"/storage/v1/object/jvgt-arquivo/{destino}",
+           payload=bytes(dados), content_type="image/jpeg")
+    except urllib.error.HTTPError as e:
+        if e.code != 409:  # 409 = já arquivado numa rodada anterior
+            log(f"{envio_id}: upload arquivo HTTP {e.code} — não apaga")
+            return False
+    registro = {
+        "envio_id": envio_id,
+        "categoria": gabarito.get("categoria"),
+        "verdade": gabarito.get("verdade"),
+        "nao_da": gabarito.get("nao_da"),
+        "foto_recebida_em": foto.get("criado_em"),
+        "gabarito_recebido_em": gabarito.get("criado_em"),
+        "arquivado_em": datetime.now(JST).isoformat(timespec="seconds"),
+        "bytes": len(dados),
+    }
+    try:
+        sb("POST", f"/storage/v1/object/jvgt-arquivo/{envio_id}.json",
+           payload=registro)
+    except urllib.error.HTTPError as e:
+        if e.code != 409:
+            log(f"{envio_id}: upload gabarito HTTP {e.code} — não apaga")
+            return False
+    return True
+
+
+def apagar_da_caixa(envio_id, foto):
+    caminho = foto.get("foto_path")
+    if caminho:
+        sb("DELETE", f"/storage/v1/object/jvgt-fotos/{caminho}")
+    sb("DELETE", f"/rest/v1/jvgt_envios?envio_id=eq.{envio_id}")
+
+
+def tamanho_caixa():
+    """Bytes ocupados no bucket da caixa (via listagem com metadados)."""
+    try:
+        _, objetos = sb("POST", "/storage/v1/object/list/jvgt-fotos",
+                        payload={"prefix": "", "limit": 1000})
+        total = 0
+        for o in objetos or []:
+            meta = o.get("metadata") or {}
+            total += int(meta.get("size") or 0)
+        return len(objetos or []), total
+    except Exception as e:
+        log(f"tamanho da caixa indisponível: {e}")
+        return None, None
+
+
+def main():
+    if not SECRET:
+        log("SUPABASE_AGAINDEX_SECRET ausente — rodada pulada")
+        return 0
+    _, linhas = sb("GET", "/rest/v1/jvgt_envios?select=*&order=criado_em.asc")
+    linhas = linhas or []
+    completos, pendentes = parear(linhas)
+    log(f"caixa: {len(linhas)} linha(s), {len(completos)} par(es) completo(s), "
+        f"{len(pendentes)} pendente(s)")
+
+    indice = {"arquivados": [], "atualizado_em": None}
+    if INDICE.exists():
+        try:
+            indice = json.loads(INDICE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    ja = {a["envio_id"] for a in indice.get("arquivados", [])}
+
+    arquivados_agora = 0
+    for envio_id, foto, gabarito in completos:
+        if arquivar(envio_id, foto, gabarito):
+            apagar_da_caixa(envio_id, foto)
+            arquivados_agora += 1
+            if envio_id not in ja:
+                indice["arquivados"].append({
+                    "envio_id": envio_id,
+                    "categoria": gabarito.get("categoria"),
+                    "foto_recebida_em": foto.get("criado_em"),
+                    "gabarito_recebido_em": gabarito.get("criado_em"),
+                    "arquivado_em": datetime.now(JST).isoformat(timespec="seconds"),
+                })
+            log(f"{envio_id}: arquivado e caixa drenada")
+        else:
+            log(f"{envio_id}: arquivamento falhou — fica na caixa")
+
+    indice["atualizado_em"] = datetime.now(JST).isoformat(timespec="seconds")
+    indice["pendentes_na_caixa"] = len(pendentes)
+    INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=2) + "\n",
+                      encoding="utf-8")
+
+    n_obj, bytes_caixa = tamanho_caixa()
+    if bytes_caixa is not None:
+        log(f"bucket da caixa: {n_obj} objeto(s), {bytes_caixa} bytes")
+        if bytes_caixa > LIMITE_AVISO_BYTES:
+            log("AVISO: caixa passou de metade do armazenamento gratuito")
+    log(f"fim: {arquivados_agora} arquivado(s) nesta rodada, "
+        f"{len(pendentes)} pendente(s) esperando gabarito")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
