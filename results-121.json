@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 121,
  "want_what": "道の駅 南ふらの (北海道空知郡南富良野町)",
- "swept_at": "2026-12-11T14:01:21+09:00",
+ "swept_at": "2026-12-11T20:16:37+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -13,7 +13,8 @@
  "swept": 2,
  "rejected": 0,
  "notes": [
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 11/12/2026."
  ],
  "sources": [
@@ -43,8 +44,19 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198961, Requested 1919. Please tr",
- "quota_abort": true,
+ "eye_error": "HTTPError code=503: HTTP Error 503: Service Unavailable",
+ "armadilha": [
+  {
+   "lugar": "南ふらの",
+   "criterio": "onsen",
+   "pergunta": "駅内または隣接施設に温泉や浴室はありますか？入浴料はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado_sem_olho"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -56,7 +68,8 @@
      "criterion": "onsen",
      "label": "Tem banho/onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "rebaixado_sem_olho"
     },
     {
      "criterion": "shachuu",
@@ -77,7 +90,7 @@
      "quote": "営業時間 9:00～17:00（6～9月は19:00まで）"
     }
    ],
-   "read_at": "2026-12-11T14:01:21+09:00",
+   "read_at": "2026-12-11T20:16:37+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18788"
    ],
@@ -86,8 +99,8 @@
   {
    "layer": "oficial",
    "name": "道の駅 南ふらの",
-   "url": "https://hokkaido-michinoeki.jp/michinoeki/222/",
-   "domain": "hokkaido-michinoeki.jp",
+   "url": "https://minamifurano-kousya.com/",
+   "domain": "minamifurano-kousya.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -105,22 +118,19 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar? Tem dog run?",
      "verdict": "sim",
-     "quote": "そして、ドッグランも完備しています。"
+     "quote": "ドッグランも完備。 ぜひ、愛犬と一緒に遊びに来て下さい。"
     },
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "2025年4月26日にリニューアルオープンしました。"
+     "quote": "営業時間を見る（PDF）"
     }
    ],
-   "read_at": "2026-12-11T14:01:21+09:00",
+   "read_at": "2026-12-11T20:16:37+09:00",
    "read_pages": [
-    "https://hokkaido-michinoeki.jp/michinoeki/222/",
-    "https://hokkaido-michinoeki.jp/stamprally2026",
-    "https://hokkaido-michinoeki.jp/michiekiinfo/minamifuranoinfo/41032/"
-   ],
-   "endereco": "等一覧"
+    "https://minamifurano-kousya.com/"
+   ]
   }
  ],
  "answered": 2,
@@ -129,8 +139,10 @@
   "【南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
   "【道の駅 南ふらの】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: PODE · Está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 4,
+ "eye_errors": {
+  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+ },
+ "eye_calls": 10,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
