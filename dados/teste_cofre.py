@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from dados.cofre import SENSIVEIS, arquivos_sensiveis, baixar
+from dados.cofre import (MAPA_COFRE, SENSIVEIS,
+                         arquivos_sensiveis, baixar,
+                         caminho_cofre)
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -36,6 +38,23 @@ def main():
     assert baixar("../fora.json") == 1
     assert baixar("/etc/passwd") == 1
     assert baixar("dados/amostra-50.jsonl") == 1
+
+    # organização do cofre (2026-12-11): todo sensível tem destino
+    # por categoria, nada mora solto na raiz do bucket
+    for padrao in SENSIVEIS:
+        if "*" in padrao:
+            destino = caminho_cofre(
+                "dados/memoria/retratos/retrato-2026-12-11-abc.json")
+            assert destino == ("retratos-banco/"
+                               "retrato-2026-12-11-abc.json"), destino
+        else:
+            assert padrao in MAPA_COFRE, f"{padrao} sem destino no cofre"
+            destino = caminho_cofre(padrao)
+            assert "/" in destino, f"{destino} solto na raiz do cofre"
+    assert caminho_cofre("dados/benchmark-v2.jsonl") == \
+        "provas-texto/benchmark-v2.jsonl"
+    assert caminho_cofre("gabarito.json") == \
+        "gabaritos/gabarito-estacoes-selftest.json"
 
     print("TODOS OS TESTES DO COFRE PASSARAM")
     return 0
