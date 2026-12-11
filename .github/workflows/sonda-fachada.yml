@@ -1,0 +1,56 @@
+name: sonda-fachada-diaria
+# Sonda da fachada: paginas no ar (200 + marcador) e numeros
+# cruzados (letreiro da casa x diretorios x dados/metricas.json).
+# Complementa o sentinela; problema vira UMA issue viva (sem spam),
+# verde comenta e fecha.
+on:
+  schedule:
+    - cron: '0 22 * * *'  # 07:00 JST do dia seguinte
+  push:
+    paths:
+      - 'sonda-fachada/**'
+      - '.github/workflows/sonda-fachada.yml'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: sonda-fachada
+  cancel-in-progress: false
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite da sonda (rede mockada)
+        run: python3 sonda-fachada/teste_sonda.py
+      - name: Sonda contra a fachada real
+        run: python3 sonda-fachada/sonda.py
+      - name: Issue de alerta (uma viva so)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERDE=$(python3 -c "import json; print(json.load(open('sonda-fachada/estado.json'))['verde'])")
+          NUM=$(gh issue list --search '[sonda-fachada] in:title' --state open --json number --jq '.[0].number // empty')
+          if [ "$VERDE" = "True" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body "Sonda da fachada verde de novo: paginas no ar e numeros batendo. Fechando."
+              gh issue close "$NUM"
+            fi
+            echo "verde, sem issue"
+          else
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file sonda-fachada/relatorio.md
+              echo "issue $NUM atualizada"
+            else
+              gh issue create --title '[sonda-fachada] fachada quebrada ou numero divergindo' --body-file sonda-fachada/relatorio.md
+            fi
+          fi
+      - name: Grava o relatorio
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "sonda-fachada: relatorio diario" sonda-fachada/relatorio.md sonda-fachada/estado.json
