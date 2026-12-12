@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+<title>Timer — TIME IT · AGAINDEX</title>
+<meta name="description" content="タイマーとポモドーロ・テクニック全部入り。集中・休憩・今日のトマト・今のタスク・割り込みメモ。すべて端末の中だけに保存されます。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#0e0e10;color:#f5f5f2;-webkit-font-smoothing:antialiased;transition:background 1.2s ease}
+body.respirando{background:#121216}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 44px;text-align:center}
+header{padding:26px 2px 0}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:#8a8a84}
+h1{font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:5px}
+h1 .cor{color:#ffd34d}
+.palco{position:relative;width:min(82vw,420px);aspect-ratio:1;margin:26px auto 6px}
+.palco svg{width:100%;height:100%;transform:rotate(-90deg)}
+.trilha{fill:none;stroke:#26262b;stroke-width:10}
+.anel{fill:none;stroke:#ffd34d;stroke-width:10;stroke-linecap:round;transition:stroke .6s ease}
+.anel.urgente{stroke:#ff5a4d}
+.ponto{fill:#fff;transition:opacity .4s ease}
+.centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#relogio{font-size:clamp(56px,15vw,88px);font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+#rotulo{font-size:12px;font-weight:800;letter-spacing:.2em;color:#8a8a84;text-transform:uppercase;min-height:16px}
+#estado{font-size:13.5px;color:#b9b9b2;min-height:20px}
+.presets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.chip{border:1.5px solid #3a3a40;background:transparent;color:#f5f5f2;border-radius:22px;padding:10px 16px;min-height:56px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease,color .15s ease}
+.chip small{display:block;font-size:11px;font-weight:600;color:#8a8a84;margin-top:1px}
+.chip:hover{border-color:#f5f5f2}
+.chip:active{transform:scale(.96)}
+.chip.ativo{background:#ffd34d;border-color:#ffd34d;color:#111}
+.chip.ativo small{color:#6b5a14}
+.personalizado{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.personalizado .ou{font-size:13px}
+.personalizado input{width:76px;padding:11px;border:1.5px solid #3a3a40;border-radius:14px;background:#17171b;color:#f5f5f2;font:inherit;font-size:17px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.personalizado span{color:#8a8a84;font-weight:700}
+.controles{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{border:none;border-radius:30px;padding:16px 34px;font:inherit;font-size:16px;font-weight:900;cursor:pointer;transition:transform .12s ease,background .2s ease,color .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.principal{background:#ffd34d;color:#111;min-width:190px}
+.btn.principal.pausar{background:#f5f5f2}
+.btn.secundario{background:#26262b;color:#f5f5f2;padding:16px 24px}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* --- Pomodoro --- */
+.modos{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.modo{border:1.5px solid #3a3a40;background:transparent;color:#8a8a84;border-radius:24px;padding:10px 22px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .12s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.modo:active{transform:scale(.96)}
+.modo.ativo{background:#f5f5f2;border-color:#f5f5f2;color:#111}
+.anel.fase-foco{stroke:#ff6b57}
+.anel.fase-curta{stroke:#3ddc84}
+.anel.fase-longa{stroke:#4da3ff}
+.anel.urgente{stroke:#ff5a4d}
+#tomates{font-size:17px;letter-spacing:3px;min-height:22px}
+#painelPom{display:none;text-align:center}
+body.pomodoro #painelPom{display:block}
+body.pomodoro #painelTimer{display:none}
+.tarefa{margin-top:20px}
+.tarefa label{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase;margin-bottom:8px}
+.tarefa input{width:min(92vw,440px);padding:13px 16px;border:1.5px solid #3a3a40;border-radius:16px;background:#17171b;color:#f5f5f2;font:inherit;font-size:16px;font-weight:600;text-align:center}
+.tarefa input::placeholder{color:#5c5c58}
+.tarefa input:focus{border-color:#ff6b57}
+.placar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.placar .caixa{background:#17171b;border:1px solid #26262b;border-radius:16px;padding:12px 18px;min-width:104px}
+.placar .num{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.placar .leg{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a8a84;text-transform:uppercase;margin-top:2px}
+.pomacoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn.interrupcao{background:#26262b;color:#f5f5f2;padding:13px 22px;font-size:14px}
+.btn.pular{background:transparent;border:1.5px solid #3a3a40;color:#b9b9b2;padding:13px 22px;font-size:14px}
+.config{margin-top:26px;background:#141417;border:1px solid #26262b;border-radius:20px;padding:18px 16px 14px;text-align:center}
+.config h2{font-size:12px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase}
+.config .presets{margin-top:14px}
+.config .campos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.config .campo{display:flex;flex-direction:column;gap:6px;align-items:center}
+.config .campo label{font-size:11px;font-weight:700;color:#8a8a84}
+.config .campo input{width:68px;padding:10px;border:1.5px solid #3a3a40;border-radius:12px;background:#17171b;color:#f5f5f2;font:inherit;font-size:16px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.historico{margin-top:22px;text-align:left;max-width:440px;margin-left:auto;margin-right:auto}
+.historico h2{font-size:12px;font-weight:800;letter-spacing:.18em;color:#8a8a84;text-transform:uppercase;text-align:center}
+.historico ul{list-style:none;margin-top:10px}
+.historico li{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid #222227;font-size:14px;color:#b9b9b2}
+.historico li b{color:#f5f5f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metodo{margin-top:34px;text-align:left;max-width:56ch;margin-left:auto;margin-right:auto;color:#b9b9b2;font-size:15px;line-height:1.75}
+.metodo h2{color:#f5f5f2;font-size:20px;font-weight:900;letter-spacing:-.01em;text-align:center;margin-bottom:12px}
+.metodo p{margin-bottom:12px}
+.metodo b{color:#f5f5f2}
+.nota{margin-top:26px;font-size:12.5px;color:#8a8a84;line-height:1.65;max-width:46ch;margin-left:auto;margin-right:auto}
+#flash{position:fixed;inset:0;background:#ffd34d;opacity:0;pointer-events:none;z-index:60}
+#flash.on{animation:pisca 1.1s ease 3}
+@keyframes pisca{0%,100%{opacity:0}35%{opacity:.55}}
+.confete{position:fixed;top:-12px;width:9px;height:14px;z-index:61;pointer-events:none;border-radius:2px}
+
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 26px 2px 0;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.agxnav .agxlinks a{padding:8px 2px}
+@media(max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:13px;font-size:12.5px}}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:inherit}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:34px;padding:16px 4px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:1.5;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{display:inline-block;color:#8a8a84;font-weight:600;text-decoration:none;margin:2px 3px;padding:9px 8px;min-height:38px;white-space:nowrap;border-radius:8px}
+.agxfoot a:hover{color:inherit}
+a,button,input,textarea{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+.agxnav a{color:#8a8a84}.agxnav a:hover{color:#f5f5f2}
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12">
+<meta name="agx-build" content="2026-12-12">
+</head>
+<body>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><span class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../timer/">PT</a><a href="../../en/timer/">EN</a><a href="./" aria-current="true">日本語</a></span></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../cards/">カード · PT</a><a href="../contador/">COUNT IT</a><a href="../timer/" aria-current="page">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav></div>
+<div class="wrap">
+<header>
+<div class="brand">AGAINDEX · ツール</div>
+<h1>TIME <span class="cor">IT</span></h1>
+</header>
+
+<div class="modos" role="tablist" aria-label="モード">
+<button class="modo ativo" id="modoTimer" type="button" role="tab" aria-selected="true">タイマー</button>
+<button class="modo" id="modoPom" type="button" role="tab" aria-selected="false">🍅 Pomodoro</button>
+</div>
+
+<div class="palco" role="timer" aria-label="残り時間">
+<svg viewBox="0 0 300 300" aria-hidden="true">
+<circle class="trilha" cx="150" cy="150" r="138"></circle>
+<circle class="anel" id="anel" cx="150" cy="150" r="138"></circle>
+<circle class="ponto" id="ponto" r="7" cx="288" cy="150" opacity="0"></circle>
+</svg>
+<div class="centro">
+<div id="rotulo">あなたの時間</div>
+<div id="relogio">10:00</div>
+<div id="estado"></div>
+<div id="tomates" aria-label="このサイクルのポモドーロ"></div>
+</div>
+</div>
+
+<div id="painelTimer">
+<div class="presets" id="presets"></div>
+
+<div class="personalizado">
+<span class="ou">または自分の時間：</span>
+<input id="min" type="number" min="0" max="999" value="10" inputmode="numeric" aria-label="分"><span>min</span>
+<input id="seg" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="秒"><span>秒</span>
+</div>
+</div>
+
+<div id="painelPom">
+<div class="tarefa">
+<label for="tarefaAtual">何に集中していますか？</label>
+<input id="tarefaAtual" type="text" maxlength="80" placeholder="例：日本語の勉強、レポートを書く…" autocomplete="off">
+</div>
+<div class="placar">
+<div class="caixa"><div class="num" id="pomHoje">0</div><div class="leg">🍅 今日</div></div>
+<div class="caixa"><div class="num" id="pomSessao">0</div><div class="leg">🍅 このセッション</div></div>
+<div class="caixa"><div class="num" id="pomInterrupcoes">0</div><div class="leg">今日の割り込み</div></div>
+</div>
+<div class="pomacoes">
+<button class="btn interrupcao" id="btnInterrupcao" type="button">✋ 割り込みを記録</button>
+<button class="btn pular" id="btnPular" type="button">フェーズをスキップ →</button>
+</div>
+<div class="config">
+<h2>サイクルのリズム</h2>
+<div class="presets" id="pomPresets"></div>
+<div class="campos">
+<div class="campo"><label for="cfgFoco">集中（分）</label><input id="cfgFoco" type="number" min="1" max="180"></div>
+<div class="campo"><label for="cfgCurta">短い休憩</label><input id="cfgCurta" type="number" min="1" max="60"></div>
+<div class="campo"><label for="cfgLonga">長い休憩</label><input id="cfgLonga" type="number" min="1" max="90"></div>
+<div class="campo"><label for="cfgAte">長い休憩までの🍅</label><input id="cfgAte" type="number" min="2" max="12"></div>
+</div>
+</div>
+<div class="historico" id="historico"></div>
+<div class="metodo">
+<h2>ポモドーロ・テクニック</h2>
+<p>1980年代後半、フランチェスコ・シリルが大学生のときに考えました。名前の由来は、彼が使っていたトマト型のキッチンタイマー。考え方はシンプルです。大きな仕事と何時間も格闘する代わりに、<b>短い集中ブロック</b>と本当の休憩を繰り返します。</p>
+<p>基本のサイクルは、ひとつの仕事に<b>25分集中</b>して<b>5分休憩</b>、<b>4ポモドーロ</b>終わったら<b>15〜30分の長い休憩</b>。集中のあいだ、あるのはその仕事だけ。メッセージや思いつき、誰かの声で割り込まれたら、<b>メモして戻る</b>だけ。ポモドーロは殺しません。上の✋ボタンはそのためのものです。</p>
+<p>効く理由は三つ。短いブロックは始めるハードルを下げ（「たった25分」）、決まった休憩は罪悪感なしに休ませてくれて、トマトを数えるとぼんやりした一日が目に見える進み具合になります。本当に中断して投げ出したポモドーロは数えません。ドラマなしで、最初からやり直しです。</p>
+</div>
+</div>
+
+<div class="controles">
+<button class="btn principal" id="principal" type="button">スタート · 10:00</button>
+<button class="btn secundario" id="maisUm" type="button" disabled>+1 min</button>
+<button class="btn secundario" id="zerar" type="button" disabled>リセット</button>
+</div>
+
+<p class="nota">アラーム音は端末の中で作られます。ダウンロードは不要。カウント中は、端末が許せば画面が起きたままになります。タブを切り替えても時計はずれません。刻みではなく、実時間で数えているからです。</p>
+</div>
+<div id="flash"></div>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../cards/">カード · PT</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a href="../../../empresa/ja/">企業向け</a><a href="../../../empresa/terms.html">規約</a><a href="../../../empresa/privacy.html">プライバシー</a><a href="../../../empresa/legal.html">法務</a></div></div>
+<script>
+var PRESETS=[
+ {nome:"半熟卵",detalhe:"黄身とろとろ",seg:6*60},
+ {nome:"固ゆで卵",detalhe:"黄身しっかり",seg:10*60},
+ {nome:"お茶",detalhe:"ゆっくり抽出",seg:3*60},
+ {nome:"集中",detalhe:"ポモドーロ",seg:25*60},
+ {nome:"休憩",detalhe:"集中のあいだに",seg:5*60},
+ {nome:"仮眠",detalhe:"パワーナップ",seg:20*60},
+ {nome:"パスタ",detalhe:"アルデンテ、袋を確認",seg:9*60},
+ {nome:"ストレッチ",detalhe:"体を動かす",seg:60}
+];
+var CIRC=2*Math.PI*138;
+var anel=document.getElementById("anel"),ponto=document.getElementById("ponto");
+anel.style.strokeDasharray=CIRC;anel.style.strokeDashoffset=CIRC;
+var total=0,restante=0,fimEm=0,rodando=false,raf=null,wakeLock=null,audio=null,rotuloAtual="",fonte="personalizado";
+var relogio=document.getElementById("relogio"),rotulo=document.getElementById("rotulo"),estado=document.getElementById("estado");
+var btnPrincipal=document.getElementById("principal"),btnMais=document.getElementById("maisUm"),btnZerar=document.getElementById("zerar");
+function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+ var mm=(h>0&&m<10?"0":"")+m,sss=ss<10?"0"+ss:ss;
+ return h>0?h+":"+mm+":"+sss:mm+":"+sss}
+function desenhar(){
+ relogio.textContent=fmt(restante);
+ var frac=total>0?restante/total:0;
+ anel.style.strokeDashoffset=CIRC*(1-frac);
+ anel.className="anel"+(modo==="pom"?" fase-"+pom.fase:"")+(rodando&&restante<=10&&restante>0?" urgente":"");
+ if(total>0&&restante>0){
+  var ang=(1-frac)*2*Math.PI;
+  ponto.setAttribute("cx",150+138*Math.cos(ang));
+  ponto.setAttribute("cy",150+138*Math.sin(ang));
+  ponto.setAttribute("opacity",rodando?"1":"0.35");
+ }else ponto.setAttribute("opacity","0");
+ document.title=(rodando||restante>0?fmt(restante)+(modo==="pom"?" "+NOME_FASE[pom.fase].toLowerCase():"")+" · ":"")+"Timer — TIME IT · AGAINDEX";
+}
+function sincronizarCampos(segundos){
+ document.getElementById("min").value=Math.floor(segundos/60);
+ document.getElementById("seg").value=segundos%60;
+}
+function tempoDosCampos(){
+ var m=parseInt(document.getElementById("min").value||"0",10),s=parseInt(document.getElementById("seg").value||"0",10);
+ if(isNaN(m))m=0;if(isNaN(s))s=0;
+ return Math.max(1,Math.min(999*60+59,m*60+s));
+}
+function escolher(segundos,nome,chip){
+ parar(false);total=segundos;restante=segundos;rotuloAtual=nome;
+ fonte=chip?"preset":"personalizado";
+ sincronizarCampos(segundos);
+ rotulo.textContent=nome;estado.textContent="準備OK — スタートをタップ";
+ [...document.querySelectorAll(".chip[data-seg]")].forEach(function(c){
+  c.classList.toggle("ativo",c===chip);
+  c.setAttribute("aria-pressed",c===chip?"true":"false");
+ });
+ btnPrincipal.disabled=false;btnPrincipal.textContent="スタート · "+fmt(segundos);btnPrincipal.className="btn principal";
+ btnMais.disabled=false;btnZerar.disabled=false;
+ desenhar();
+}
+function previewPersonalizado(){
+ if(modo!=="timer"||rodando)return;
+ escolher(tempoDosCampos(),"あなたの時間",null);
+}
+var caixaPresets=document.getElementById("presets");
+PRESETS.forEach(function(p){
+ var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.seg=p.seg;
+ b.innerHTML=p.nome+" · "+fmt(p.seg)+"<small>"+p.detalhe+"</small>";
+ b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){escolher(p.seg,p.nome,b);btnPrincipal.click()});
+ caixaPresets.appendChild(b);
+});
+["min","seg"].forEach(function(id){
+ var campo=document.getElementById(id);
+ campo.addEventListener("input",previewPersonalizado);
+ campo.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();previewPersonalizado();btnPrincipal.click()}
+ });
+});
+async function acordada(ligar){
+ try{
+  if(ligar&&"wakeLock" in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request("screen")}
+  if(!ligar&&wakeLock){await wakeLock.release();wakeLock=null}
+ }catch(e){}
+}
+document.addEventListener("visibilitychange",function(){if(rodando&&document.visibilityState==="visible")acordada(true)});
+function som(tipo){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  var notas=[880,880,1174.66,880,1174.66,1567.98];
+  if(tipo==="foco")notas=[1318.5,1046.5,783.99];            /* foco acabou: desce, hora de pausar */
+  if(tipo==="pausa")notas=[659.25,880,1318.5,1318.5];       /* pausa acabou: sobe, volta pro foco */
+  if(tipo==="ciclo")notas=[783.99,1046.5,1318.5,1567.98,2093]; /* ciclo fechado: arpejo de celebração */
+  notas.forEach(function(f,i){
+   var o=audio.createOscillator(),g=audio.createGain();
+   o.type="sine";o.frequency.value=f;
+   var t0=audio.currentTime+i*0.28;
+   g.gain.setValueAtTime(0.0001,t0);
+   g.gain.exponentialRampToValueAtTime(0.5,t0+0.03);
+   g.gain.exponentialRampToValueAtTime(0.0001,t0+0.55);
+   o.connect(g).connect(audio.destination);o.start(t0);o.stop(t0+0.6);
+  });
+ }catch(e){}
+}
+function confetes(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cores=["#ffd34d","#ff5a4d","#4da3ff","#3ddc84","#f5f5f2"];
+ for(var i=0;i<70;i++){
+  var c=document.createElement("div");c.className="confete";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=cores[i%cores.length];
+  document.body.appendChild(c);
+  var dx=(Math.random()-0.5)*220,rot=Math.random()*720-360,dur=1800+Math.random()*1400;
+  c.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},
+             {transform:"translate("+dx+"px,"+(innerHeight+60)+"px) rotate("+rot+"deg)",opacity:0.9}],
+            {duration:dur,easing:"cubic-bezier(.2,.7,.3,1)",delay:Math.random()*350})
+   .onfinish=(function(el){return function(){el.remove()}})(c);
+ }
+}
+function terminou(){
+ if(modo==="pom"){pomTerminouFase();return}
+ rodando=false;restante=0;desenhar();
+ rotulo.textContent=rotuloAtual||"時間";
+ estado.textContent="おわり。"+(rotuloAtual?"（"+rotuloAtual+"）":"");
+ btnPrincipal.textContent="もう一度";btnPrincipal.className="btn principal";btnPrincipal.disabled=false;
+ btnMais.disabled=true;
+ document.body.classList.remove("respirando");
+ acordada(false);som();confetes();
+ var f=document.getElementById("flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");
+ if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{new Notification("TIME IT — おわり",{body:rotuloAtual||"時間になりました。"})}catch(e){}
+ }
+}
+function tick(){
+ if(!rodando)return;
+ restante=(fimEm-Date.now())/1000;
+ if(restante<=0){terminou();return}
+ desenhar();
+ raf=requestAnimationFrame(tick);
+}
+function parar(manter){
+ rodando=false;if(raf)cancelAnimationFrame(raf);
+ document.body.classList.remove("respirando");acordada(false);
+ if(!manter)desenhar();
+}
+btnPrincipal.addEventListener("click",function(){
+ if(modo==="timer"&&!rodando&&fonte==="personalizado"&&restante>=total){
+  total=tempoDosCampos();restante=total;rotuloAtual="あなたの時間";rotulo.textContent="あなたの時間";
+ }
+ if(total===0)return;
+ if(rodando){
+  restante=(fimEm-Date.now())/1000;parar(true);
+  btnPrincipal.textContent="つづける";btnPrincipal.className="btn principal";
+  estado.textContent=fmt(restante)+" で一時停止中";desenhar();return;
+ }
+ if(restante<=0)restante=total;
+ fimEm=Date.now()+restante*1000;rodando=true;
+ btnPrincipal.textContent="一時停止";btnPrincipal.className="btn principal pausar";
+ btnMais.disabled=false;btnZerar.disabled=false;
+ estado.textContent=modo==="pom"?(pom.fase==="foco"?"完全集中 — 仕事だけ 🍅":"本当の休憩 — 立って、水を飲んで、窓の外を"):"カウント中…";
+ document.body.classList.add("respirando");
+ acordada(true);
+ if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(function(){});
+ tick();
+});
+btnMais.addEventListener("click",function(){
+ total+=60;
+ if(rodando)fimEm+=60000;
+ else{restante+=60;sincronizarCampos(total);
+  if(modo==="timer")btnPrincipal.textContent="スタート · "+fmt(restante)}
+ desenhar();
+});
+btnZerar.addEventListener("click",function(){
+ if(modo==="pom"){parar(false);pomCarregarFase(pom.fase);estado.textContent="フェーズをやり直し — トマトはそのまま";return}
+ parar(false);
+ previewPersonalizado();
+ estado.textContent="";
+});
+document.addEventListener("keydown",function(e){
+ if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){
+  e.preventDefault();if(!btnPrincipal.disabled)btnPrincipal.click();
+ }
+});
+
+/* ================= Pomodoro =================
+   Método completo: foco → pausa curta → … → pausa longa a cada N
+   pomodoros. Contadores, tarefa e configuração só no aparelho. */
+var modo="timer";
+var NOME_FASE={foco:"集中",curta:"短い休憩",longa:"長い休憩"};
+var pom={fase:"foco",noCiclo:0,sessao:0};
+var POM_PADRAO={foco:25,curta:5,longa:15,ate:4};
+var pomDados={config:Object.assign({},POM_PADRAO),tarefa:"",dias:{}};
+try{
+ var salvo=JSON.parse(localStorage.getItem("agx-pomodoro")||"null");
+ if(salvo&&salvo.config){pomDados=salvo;pomDados.config=Object.assign({},POM_PADRAO,salvo.config);pomDados.dias=salvo.dias||{}}
+}catch(e){}
+function pomSalvar(){try{localStorage.setItem("agx-pomodoro",JSON.stringify(pomDados))}catch(e){}}
+function pomHoje(){
+ var d=new Date(),chave=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ if(!pomDados.dias[chave])pomDados.dias[chave]={pomodoros:0,interrupcoes:0,tarefas:{}};
+ return pomDados.dias[chave];
+}
+function duracaoFase(fase,cfg){return (fase==="foco"?cfg.foco:fase==="curta"?cfg.curta:cfg.longa)*60}
+/* próxima fase do ciclo: função pura, testável */
+function proximaFase(fase,noCiclo,ate){
+ if(fase==="curta")return{fase:"foco",noCiclo:noCiclo,fechouCiclo:false};
+ if(fase==="longa")return{fase:"foco",noCiclo:0,fechouCiclo:false};
+ var n=noCiclo+1;
+ if(n>=ate)return{fase:"longa",noCiclo:n,fechouCiclo:true};
+ return{fase:"curta",noCiclo:n,fechouCiclo:false};
+}
+function pomTomates(){
+ var ate=pomDados.config.ate,txt="";
+ for(var i=0;i<ate;i++)txt+=i<pom.noCiclo?"🍅":"○";
+ document.getElementById("tomates").textContent=modo==="pom"?txt:"";
+}
+function pomPlacar(){
+ var hoje=pomHoje();
+ document.getElementById("pomHoje").textContent=hoje.pomodoros;
+ document.getElementById("pomSessao").textContent=pom.sessao;
+ document.getElementById("pomInterrupcoes").textContent=hoje.interrupcoes;
+ pomTomates();pomHistorico();
+}
+function pomHistorico(){
+ var caixa=document.getElementById("historico");
+ var chaves=Object.keys(pomDados.dias).sort().reverse().slice(0,7);
+ if(!chaves.length){caixa.innerHTML="";return}
+ var diasSemana=["日","月","火","水","木","金","土"];
+ var html="<h2>最近の日々</h2><ul>";
+ chaves.forEach(function(chave){
+  var dia=pomDados.dias[chave],partes=chave.split("-");
+  var data=new Date(+partes[0],+partes[1]-1,+partes[2]);
+  var rotuloDia=diasSemana[data.getDay()]+" "+partes[2]+"/"+partes[1];
+  var tarefas=Object.keys(dia.tarefas||{}).sort(function(a,b){return dia.tarefas[b]-dia.tarefas[a]});
+  var detalhe=tarefas.length?" · "+tarefas.slice(0,2).map(function(t){return t+" ×"+dia.tarefas[t]}).join(", "):"";
+  html+="<li><span>"+rotuloDia+detalhe.replace(/</g,"&lt;")+"</span><b>🍅 "+dia.pomodoros+(dia.interrupcoes?" · ✋ "+dia.interrupcoes:"")+"</b></li>";
+ });
+ caixa.innerHTML=html+"</ul>";
+}
+function pomProximoPasso(){
+ var cfg=pomDados.config;
+ if(pom.fase==="foco"){
+  var n=pom.noCiclo+1;
+  return n>=cfg.ate?"次は長い休憩 "+cfg.longa+"分 🎉":"次は短い休憩 "+cfg.curta+"分";
+ }
+ return "次は集中 "+cfg.foco+"分 🍅";
+}
+function pomCarregarFase(fase){
+ pom.fase=fase;
+ total=duracaoFase(fase,pomDados.config);restante=total;rotuloAtual=NOME_FASE[fase].toLowerCase();
+ rotulo.textContent=NOME_FASE[fase];
+ estado.textContent=pomProximoPasso();
+ btnPrincipal.disabled=false;
+ btnPrincipal.textContent=fase==="foco"?"集中をはじめる":"休憩をはじめる";
+ btnPrincipal.className="btn principal";
+ btnMais.disabled=true;btnZerar.disabled=false;
+ desenhar();pomPlacar();
+}
+function pomIniciarAutomatico(){
+ fimEm=Date.now()+restante*1000;rodando=true;
+ btnPrincipal.textContent="一時停止";btnPrincipal.className="btn principal pausar";
+ btnMais.disabled=false;btnZerar.disabled=false;
+ estado.textContent=pom.fase==="foco"?"完全集中 — 仕事だけ 🍅":"本当の休憩 — 立って、水を飲んで、窓の外を";
+ document.body.classList.add("respirando");acordada(true);tick();
+}
+function pomAvisar(titulo,corpo){
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{new Notification(titulo,{body:corpo})}catch(e){}
+ }
+}
+function pomTerminouFase(){
+ rodando=false;restante=0;
+ var cfg=pomDados.config,eraFoco=pom.fase==="foco";
+ var prox=proximaFase(pom.fase,pom.noCiclo,cfg.ate);
+ if(eraFoco){
+  var hoje=pomHoje();hoje.pomodoros++;pom.sessao++;
+  var tarefa=(pomDados.tarefa||"").trim()||"名前のないタスク";
+  hoje.tarefas[tarefa]=(hoje.tarefas[tarefa]||0)+1;
+  pomSalvar();
+ }
+ pom.noCiclo=prox.noCiclo;
+ if(prox.fechouCiclo){
+  som("ciclo");confetes();
+  var f=document.getElementById("flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");
+  pomAvisar("🍅 サイクル完了！","長い休憩 "+cfg.longa+"分。おつかれさま。");
+ }else if(eraFoco){
+  som("foco");pomAvisar("集中完了 🍅","短い休憩 "+cfg.curta+"分。");
+ }else{
+  som("pausa");pomAvisar("休憩おわり","集中に戻ります："+cfg.foco+"分。");
+ }
+ pomCarregarFase(prox.fase);
+ estado.textContent=(prox.fechouCiclo?"サイクル完了 🎉 ":"")+(eraFoco?"ポモドーロを数えました 🍅 · ":"")+pomProximoPasso();
+ pomIniciarAutomatico(); /* avanço automático entre fases */
+}
+document.getElementById("btnInterrupcao").addEventListener("click",function(){
+ var hoje=pomHoje();hoje.interrupcoes++;pomSalvar();pomPlacar();
+ estado.textContent="割り込みを記録しました ✋（今日 "+hoje.interrupcoes+" 回）— 仕事に戻りましょう";
+ if(navigator.vibrate)navigator.vibrate(60);
+});
+document.getElementById("btnPular").addEventListener("click",function(){
+ var estavaRodando=rodando;parar(false);
+ var destino;
+ if(pom.fase==="foco")destino="curta";              /* pular foco não conta tomate */
+ else{if(pom.fase==="longa")pom.noCiclo=0;destino="foco"}
+ pomCarregarFase(destino);
+ estado.textContent="フェーズをスキップしました · "+pomProximoPasso();
+ if(estavaRodando)pomIniciarAutomatico();
+});
+/* tarefa atual */
+var campoTarefa=document.getElementById("tarefaAtual");
+campoTarefa.value=pomDados.tarefa||"";
+campoTarefa.addEventListener("input",function(){pomDados.tarefa=campoTarefa.value;pomSalvar()});
+/* configuração */
+var POM_PRESETS=[
+ {nome:"定番",detalhe:"25 · 5 · 15",cfg:{foco:25,curta:5,longa:15,ate:4}},
+ {nome:"短め",detalhe:"15 · 3 · 10",cfg:{foco:15,curta:3,longa:10,ate:4}},
+ {nome:"長め",detalhe:"50 · 10 · 30",cfg:{foco:50,curta:10,longa:30,ate:4}},
+ {nome:"Sprint",detalhe:"10 · 2 · 10",cfg:{foco:10,curta:2,longa:10,ate:4}}
+];
+var camposCfg={foco:"cfgFoco",curta:"cfgCurta",longa:"cfgLonga",ate:"cfgAte"};
+function pomRefletirConfig(){
+ Object.keys(camposCfg).forEach(function(k){document.getElementById(camposCfg[k]).value=pomDados.config[k]});
+ [...document.querySelectorAll("#pomPresets .chip")].forEach(function(chip,i){
+  var c=POM_PRESETS[i].cfg,g=pomDados.config;
+  chip.classList.toggle("ativo",c.foco===g.foco&&c.curta===g.curta&&c.longa===g.longa&&c.ate===g.ate);
+ });
+}
+var caixaPomPresets=document.getElementById("pomPresets");
+POM_PRESETS.forEach(function(p){
+ var b=document.createElement("button");b.type="button";b.className="chip";
+ b.innerHTML=p.nome+"<small>"+p.detalhe+"</small>";
+ b.addEventListener("click",function(){
+  pomDados.config=Object.assign({},p.cfg);pomSalvar();pomRefletirConfig();
+  if(!rodando)pomCarregarFase(pom.fase);
+ });
+ caixaPomPresets.appendChild(b);
+});
+Object.keys(camposCfg).forEach(function(k){
+ document.getElementById(camposCfg[k]).addEventListener("change",function(e){
+  var limites={foco:[1,180],curta:[1,60],longa:[1,90],ate:[2,12]};
+  var v=parseInt(e.target.value,10);
+  if(isNaN(v))v=POM_PADRAO[k];
+  pomDados.config[k]=Math.min(limites[k][1],Math.max(limites[k][0],v));
+  pomSalvar();pomRefletirConfig();
+  if(!rodando)pomCarregarFase(pom.fase);
+ });
+});
+/* troca de modo */
+function trocarModo(novo){
+ if(modo===novo)return;
+ modo=novo;parar(false);
+ document.body.classList.toggle("pomodoro",modo==="pom");
+ var bT=document.getElementById("modoTimer"),bP=document.getElementById("modoPom");
+ bT.classList.toggle("ativo",modo==="timer");bP.classList.toggle("ativo",modo==="pom");
+ bT.setAttribute("aria-selected",modo==="timer");bP.setAttribute("aria-selected",modo==="pom");
+ if(modo==="pom"){pomRefletirConfig();pomCarregarFase(pom.fase)}
+ else{
+  document.getElementById("tomates").textContent="";
+  previewPersonalizado();
+  estado.textContent="";
+ }
+}
+document.getElementById("modoTimer").addEventListener("click",function(){trocarModo("timer")});
+document.getElementById("modoPom").addEventListener("click",function(){trocarModo("pom")});
+pomRefletirConfig();pomPlacar();
+previewPersonalizado();
+estado.textContent="";
+</script>
+</body>
+</html>
