@@ -4,7 +4,7 @@
    (offline), pra casa abrir mesmo sem internet. */
 'use strict';
 
-var VERSAO = 'againdex-v1-2026-12-11';
+var VERSAO = 'againdex-v2-2026-12-12';
 var ESSENCIAL = [
   'casa/',
   'casa/instalar/',
@@ -12,6 +12,16 @@ var ESSENCIAL = [
   'casa/timer/',
   'casa/cards/',
   'casa/weatherfit.html',
+  'casa/en/',
+  'casa/ja/',
+  'casa/en/contador/',
+  'casa/ja/contador/',
+  'casa/en/timer/',
+  'casa/ja/timer/',
+  'diretorio/en/michi-no-eki.html',
+  'diretorio/ja/michi-no-eki.html',
+  'diretorio/en/banhos.html',
+  'diretorio/ja/banhos.html',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -52,7 +62,7 @@ self.addEventListener('fetch', function (e) {
   if (ehPagina) {
     /* rede primeiro: a versão nova sempre ganha; cache é só o plano B offline */
     e.respondWith(
-      fetch(req).then(function (resp) {
+      fetch(req, { cache: 'no-cache' }).then(function (resp) {
         if (resp && resp.ok) {
           var copia = resp.clone();
           caches.open(VERSAO).then(function (c) { c.put(req, copia); });
