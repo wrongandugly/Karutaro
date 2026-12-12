@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#0d0b07"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+<title>給料を使え SPEND YOUR SALARY · AGAINDEX</title>
+<meta name="description" content="価格と出典と日付つきの、本物のモノのショーケース。ごっこのカートをいっぱいにして、給料のどれだけ — そして人生のどれだけ（働く日と時間で）— が消えたか見てください。">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #e5e5ea}
+.topin{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:8px 20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.topin::-webkit-scrollbar{display:none}
+.top nav a{padding:9px 2px;display:inline-block}
+@media(max-width:560px){.topin{gap:13px;padding:8px 14px;font-size:13px}.top nav{gap:13px}}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:#e60012}
+.top nav{display:flex;gap:16px;color:#424245}.top nav a:hover{color:#000}
+.top .on{color:#000;font-weight:700;border-bottom:2px solid #b8860b;padding-bottom:2px}
+.hero{background:radial-gradient(120% 160% at 80% -20%,#3a2c07 0%,#171204 46%,#0d0b07 100%);color:#fff;overflow:hidden;position:relative}
+.heroin{max-width:1180px;margin:auto;padding:46px 20px 36px;position:relative}
+.kicker{color:#ffd34d;font-weight:700;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.04;letter-spacing:-.02em;margin:10px 0}
+h1 .ouro{background:linear-gradient(100deg,#ffe9a3,#ffd34d 45%,#c9930a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d8d2c2;max-width:640px;line-height:1.55;font-size:16px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{border:1px solid #57491f;border-radius:999px;padding:7px 13px;font-size:13px;color:#efe6cc}
+.badge b{color:#ffd34d}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 150px}
+/* régua do salário — nunca fixa por cima: recolhe ao escolher */
+.regua{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px;box-shadow:0 10px 34px rgba(60,44,0,.07);position:relative}
+.regua-detalhe{overflow:hidden;max-height:640px;opacity:1;transition:max-height .45s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+.regua.recolhida .regua-detalhe{max-height:0;opacity:0;pointer-events:none}
+.regua.recolhida{padding:13px 18px}
+.regua-mini{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.regua.recolhida .regua-mini{display:flex}
+.regua.recolhida .linha1{display:none}
+.regua-mini b{font-size:15px}
+.regua-mini button{border:1.5px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.regua-fechar{border:none;background:#f0f0f2;width:34px;height:34px;border-radius:50%;font-size:16px;flex:none}
+.regua .linha1{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.regua h2{font-size:15px;letter-spacing:.02em}
+.regua .priv{font-size:12px;color:#6e6e73}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset{border:1.5px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;transition:transform .12s ease,background .15s ease}
+.preset:active{transform:scale(.96)}
+.preset.on{background:#171204;color:#ffd34d;border-color:#171204}
+.preset small{font-weight:400;opacity:.75}
+.exato{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.exato label{font-size:13px;color:#424245}
+.exato input{width:150px;border:1.5px solid #d2d2d7;border-radius:10px;padding:9px 12px;font-size:16px}
+.exato button{background:#171204;color:#ffd34d;border:none;border-radius:10px;padding:10px 16px;font-weight:700}
+.exato button:active{transform:scale(.96)}
+.premissa{font-size:12px;color:#6e6e73;margin-top:10px;line-height:1.55}
+.medidor{margin-top:16px}
+.medidor .nums{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#424245}
+.medidor .nums b{color:#1d1d1f;font-size:15px}
+.medidor .falta b{color:#1d7a3a}
+.medidor.estourou .falta b{color:#c81e1e}
+.trilho{height:14px;background:#ece7d8;border-radius:8px;overflow:hidden;margin-top:8px;position:relative}
+.trilho i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ffd34d,#e8a90c);transition:width .7s cubic-bezier(.32,.72,0,1)}
+.medidor.estourou .trilho i{background:linear-gradient(90deg,#ff8a5c,#e60012)}
+.tempo-total{font-size:13px;color:#6e6e73;margin-top:7px}
+.tempo-total b{color:#8a6408}
+/* vitrine */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px;align-items:center}
+.chip{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:8px 15px;font-size:14px}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.chips select{margin-left:auto;border:1px solid #d2d2d7;border-radius:10px;padding:9px;background:#fff;font-size:14px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 14px;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:22px;letter-spacing:-.01em}.sec span{color:#6e6e73;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.item{background:#fff;border:1px solid #e5e5ea;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.arte{aspect-ratio:4/3;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;overflow:hidden}
+.arte .glifo{font-size:52px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));align-self:center;margin:auto 0}
+.arte .cat{font-size:10.5px;font-weight:800;letter-spacing:.14em;opacity:.92}
+.arte .cod{font-size:11px;font-weight:700;opacity:.85;text-align:right}
+.arte::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.28) 50%,transparent 56%);transform:translateX(-75%);pointer-events:none}
+.item:hover .arte::after{transform:translateX(75%);transition:transform .9s ease}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nome{font-size:15px;font-weight:800;line-height:1.3}
+.jp{font-size:12px;color:#6e6e73}
+.preco{font-size:21px;font-weight:900;letter-spacing:-.01em;margin-top:2px}
+.preco small{font-size:12px;font-weight:600;color:#6e6e73}
+.tempo{font-size:13px;color:#8a6408;font-weight:700}
+.fonte{font-size:11.5px;color:#6e6e73;line-height:1.5;margin-top:auto;padding-top:8px;border-top:1px solid #f0f0f2}
+.fonte a{color:#0066cc;font-weight:600}
+.pr{display:inline-block;background:#fff4d6;border:1px solid #e8c95c;color:#7a5b00;font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:6px;padding:1px 6px;vertical-align:1px}
+.add{margin-top:10px;border:none;border-radius:12px;padding:12px;background:#171204;color:#ffd34d;font-weight:800;font-size:14.5px;transition:transform .12s ease}
+.add:active{transform:scale(.96)}
+.add:disabled{background:#e9e9ec;color:#8a8a8e;cursor:default}
+.naodiz{color:#8a8a8e}
+/* carrinho flutuante */
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;border:none;border-radius:999px;background:#171204;color:#fff;padding:15px 22px;font-weight:800;font-size:15px;box-shadow:0 14px 36px rgba(0,0,0,.32);display:flex;gap:10px;align-items:center}
+#fab:active{transform:scale(.96)}
+#fab .qtd{background:#ffd34d;color:#171204;border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;font-size:14px}
+#fab .qtd.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.voa{position:fixed;z-index:90;pointer-events:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+/* gaveta do carrinho */
+.veu{position:fixed;inset:0;background:rgba(10,8,2,.52);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.veu.aberto{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;z-index:85;background:#fff;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+@media(min-width:641px){.gaveta{top:0;right:0;height:100dvh;width:min(430px,94vw);transform:translateX(105%);border-radius:22px 0 0 22px}}
+@media(max-width:640px){.gaveta{left:0;right:0;bottom:0;max-height:88dvh;transform:translateY(105%);border-radius:22px 22px 0 0}}
+.gaveta.aberta{transform:none}
+.gaveta header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px}
+.gaveta h2{font-size:20px;letter-spacing:-.01em}
+.fechar{border:none;background:#f0f0f2;width:34px;height:34px;border-radius:50%;font-size:16px}
+.mentirinha{margin:6px 20px 0;background:#fff8e1;border:1px dashed #d9b23c;color:#6b5200;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.5}
+.lista{overflow-y:auto;padding:14px 20px;flex:1}
+.vazio{text-align:center;color:#6e6e73;padding:38px 10px;line-height:1.6}
+.linha-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f2;align-items:center}
+.mini-arte{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex:none}
+.linha-item .info{flex:1;min-width:0}
+.linha-item .n{font-weight:700;font-size:14px;line-height:1.3}
+.linha-item .t{font-size:12px;color:#8a6408;font-weight:600}
+.qtd-ctl{display:flex;align-items:center;gap:8px}
+.qtd-ctl button{width:30px;height:30px;border-radius:50%;border:1.5px solid #d2d2d7;background:#fff;font-weight:800}
+.qtd-ctl button:active{transform:scale(.92)}
+.linha-item .p{font-weight:800;font-size:14.5px;white-space:nowrap}
+.rodape-gaveta{padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid #e5e5ea;background:#fbfbfa}
+.soma{display:flex;justify-content:space-between;font-size:14px;color:#424245;margin-bottom:5px}
+.soma b{color:#1d1d1f}
+.soma.grande{font-size:18px;font-weight:900;color:#1d1d1f}
+#checkout{width:100%;margin-top:12px;border:none;border-radius:14px;padding:16px;background:linear-gradient(100deg,#ffd34d,#e8a90c);color:#171204;font-weight:900;font-size:16px}
+#checkout:active{transform:scale(.98)}
+#checkout:disabled{opacity:.45;cursor:default}
+.limpar{width:100%;margin-top:9px;border:none;background:none;color:#6e6e73;font-size:13px;text-decoration:underline}
+/* checkout + recibo */
+#palco{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 120% at 50% 0%,#2a2007 0%,#0d0b07 70%);color:#fff;display:none;overflow-y:auto}
+#palco.aberto{display:block}
+.palco-in{max-width:520px;margin:auto;padding:44px 20px 60px;text-align:center}
+.palco-in .kicker{color:#ffd34d}
+.passo-txt{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.01em;margin:14px 0 8px;min-height:1.3em}
+.passo-sub{color:#cbbf9d;font-size:14.5px;line-height:1.6;min-height:3em}
+.barra-check{height:10px;background:#33290f;border-radius:6px;overflow:hidden;margin:26px 0 8px}
+.barra-check i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#e8a90c);border-radius:6px;transition:width .6s cubic-bezier(.32,.72,0,1)}
+.recibo{background:#fffdf4;color:#1d1d1f;border-radius:6px 6px 0 0;padding:26px 24px 8px;text-align:left;margin-top:8px;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;transform:translateY(26px);opacity:0;transition:transform .8s cubic-bezier(.32,.72,0,1),opacity .8s ease}
+.recibo.saiu{transform:none;opacity:1}
+.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fffdf4 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,#fffdf4 0) 8px 0/16px 16px repeat-x}
+.recibo .cab{text-align:center;border-bottom:2px dashed #d8d2bd;padding-bottom:14px}
+.recibo .cab .marca{font-weight:900;letter-spacing:.14em;font-size:13px}
+.recibo .cab .marca b{color:#e60012}
+.recibo .cab h3{font-size:21px;letter-spacing:-.01em;margin-top:4px}
+.recibo .cab p{font-size:12px;color:#6e6e73;margin-top:3px}
+.recibo table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+.recibo td{padding:6px 0;vertical-align:top}
+.recibo td.v{text-align:right;font-weight:700;white-space:nowrap}
+.recibo td .rt{display:block;font-size:11.5px;color:#8a6408;font-weight:600}
+.recibo .tot{border-top:2px dashed #d8d2bd;padding-top:12px}
+.recibo .tot .soma{font-size:14px}
+.recibo .tot .grande{font-size:22px}
+.carimbo{display:inline-block;border:3px solid #1d7a3a;color:#1d7a3a;font-weight:900;letter-spacing:.1em;border-radius:8px;padding:5px 14px;transform:rotate(-4deg);margin:16px 0 4px;font-size:15px}
+.carimbo.estourou{border-color:#c81e1e;color:#c81e1e}
+.barras{height:44px;margin:16px 0 6px;background:repeating-linear-gradient(90deg,#1d1d1f 0 2px,transparent 2px 5px,#1d1d1f 5px 6px,transparent 6px 11px,#1d1d1f 11px 14px,transparent 14px 17px)}
+.recibo .pe{text-align:center;font-size:11.5px;color:#6e6e73;line-height:1.6;padding-bottom:16px}
+.acoes-recibo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.acoes-recibo button{border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;border:1.5px solid #57491f;background:transparent;color:#ffd34d}
+.acoes-recibo button:active{transform:scale(.96)}
+.acoes-recibo .principal{background:linear-gradient(100deg,#ffd34d,#e8a90c);color:#171204;border:none}
+.aviso{margin-top:34px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:18px;font-size:13.5px;line-height:1.65;color:#424245}
+.aviso b{color:#1d1d1f}
+footer{border-top:1px solid #e5e5ea;background:#fff}
+.footin{max-width:1180px;margin:auto;padding:26px 20px 150px;font-size:13px;color:#6e6e73;line-height:1.7}
+.footin a{color:#0066cc}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .item:hover{transform:none}
+  .recibo{transform:none}
+}
+.langsel{display:flex;gap:10px;font-size:13px;font-weight:800;white-space:nowrap;margin-left:auto}.langsel a{color:#777;text-decoration:none;padding-bottom:2px}.langsel a.on{color:#111;border-bottom:3px solid #b8860b}
+</style><meta name="agx-build" content="2026-12-12-dinheiro-gaste">
+</head><body>
+<header class="top"><div class="topin">
+<a class="logo" href="../">AGAINDEX<b>.</b></a>
+<nav aria-label="AGAINDEX ナビゲーション"><a href="../">ホーム</a><a href="../#salas">部屋</a><a class="on" aria-current="page" href="./">給料</a><a href="../cards/">カード</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a class="emp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></nav>
+<span class="langsel"><a href="../../gaste-salario/">PT</a><a href="../../en/gaste-salario/">EN</a><a class="on" aria-current="true" href="./">日本語</a></span>
+</div></header>
+
+<section class="hero"><div class="heroin">
+<div class="kicker">給料を使え · SPEND YOUR SALARY</div>
+<h1>カートをいっぱいに。<br><span class="ouro">人生</span>が去っていくのを見て。</h1>
+<p>本物のモノのショーケース — 価格にはすべて<b style="color:#fff">出典と日付</b>つき。買い物はごっこでも、計算は本物です。すべて<b style="color:#fff">¥と人生の時間</b>（働く日と時間）で。出所が価格を言わないところでは、ショーケースは<b style="color:#fff">記載なし</b>と言います。</p>
+<div class="badges"><span class="badge">価格に<b>出典＋日付</b></span><span class="badge">お会計は<b>ごっこ</b></span><span class="badge">給料は<b>端末の中だけ</b></span><span class="badge">アフィリエイトには必ず<b>PRバッジ</b></span></div>
+</div></section>
+
+<main class="wrap">
+<section class="regua" id="regua" aria-label="あなたの給料">
+<div class="regua-mini"><span>💴 給料：<b id="salMini">¥296,600</b></span><button id="salTrocar" type="button">変更</button><span class="priv">🔒 この端末の中だけ</span></div>
+<div class="linha1"><h2>💴 どの給料を使いますか？</h2><span class="priv">🔒 この端末の中だけ — 何も送信されません</span><button class="regua-fechar" id="salFechar" type="button" aria-label="閉じて今の給料を使う">✕</button></div>
+<div class="regua-detalhe" id="reguaDetalhe">
+<div class="presets" id="presets">
+<button class="preset" data-sal="296600">日本の中央値 <small>¥296,600/月</small></button>
+<button class="preset" data-sal="340600">日本の平均 <small>¥340,600/月</small></button>
+<button class="preset" data-sal="188320">最低賃金 <small>≈¥188,320/月</small></button>
+</div>
+<div class="exato">
+<label for="salExato">または正確な額：</label>
+<input id="salExato" type="number" inputmode="numeric" min="1" placeholder="¥ / 月">
+<button id="salAplicar">これを使う</button>
+</div>
+<p class="premissa">中央値と平均：フルタイム労働者の所定内月給、2025年6月 — 厚生労働省（MHLW）『賃金構造基本統計調査 2025』、2026-12-11に確認した出典による。最低賃金：¥1,177/時間（全国平均、2026年10月）× 160時間 — 私たちの計算、明記済み。<b>人生の時間</b>は宣言した前提<b>月20日 × 8時間</b>を使います。前提が変われば、計算も変わります。</p>
+</div>
+<div class="medidor" id="medidor">
+<div class="nums"><span>カートの中：<b id="mGasto">¥0</b> <span id="mPct">（給料の0%）</span></span><span class="falta">残り：<b id="mFalta">¥296,600</b></span></div>
+<div class="trilho"><i id="mBarra"></i></div>
+<div class="tempo-total" id="mTempo">カートは空：人生の<b>0日</b>が約束済み。今のところは。</div>
+</div>
+</section>
+
+<div class="chips" id="filtros">
+<button class="chip on" data-cat="tudo">すべて</button>
+<button class="chip" data-cat="Cards">Cards</button>
+<button class="chip" data-cat="お風呂">お風呂</button>
+<button class="chip" data-cat="買い物かご">暮らしのかご</button>
+<select id="ord" aria-label="ショーケースを並べ替え">
+<option value="vitrine">ショーケースの順</option>
+<option value="menor">価格が安い順</option>
+<option value="maior">価格が高い順</option>
+</select>
+</div>
+
+<div class="sec"><h2>ショーケース</h2><span id="conta"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="aviso"><b>ショーケースの作り方。</b>すべての品は、名前のある出典から読んだ価格と、読んだ日付つきで入ります — SNKRDUNKのカード、艦隊が読んだ公式ページのお風呂、MAFFの週次シリーズのお米。確認した価格のない品は<b>記載なし</b>と出て、カートに入りません。家は価格を発明しません。各品のアートは家自前のプレースホルダーです — 本物の写真は、行って見た人か提携から入り、公式写真のコピーは決して使いません。<b>PRバッジ：</b>ショーケースのリンクにアフィリエイト報酬が乗るとき、そのリンクは見える<span class="pr">PR</span>バッジつきで生まれます — そして報酬が品を選ぶことは決してありません。選ぶのは出典つきデータです。今日、ここで報酬を払うリンクはありません。</div>
+</main>
+
+<footer><div class="footin">
+<b>給料を使え</b> · AGAINDEXの家の一部屋 · 買い物は明記されたシミュレーションです：支払いは起きず、支払い情報は聞かれず、注文は送信されません。価格は各品に引用された出典の、引用された日付のものです — 市場は毎日動きます。本物の判断の前に出典を確認してください。給料とカートはこの端末の中だけに住みます（localStorage）。<br>
+<a href="../">← ホームへ戻る</a> · <a href="../cards/">COLLECT IT</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
+</div></footer>
+
+<button id="fab" aria-label="カートを開く">🛒 カート <span class="qtd" id="fabQtd">0</span> <span id="fabTotal">¥0</span></button>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="カート">
+<header><h2>🛒 あなたのカート</h2><button class="fechar" id="fecharGaveta" aria-label="カートを閉じる">✕</button></header>
+<p class="mentirinha"><b>ごっこ</b>の買い物：請求も送信もありません。本物なのは計算 — ¥と人生の時間で。</p>
+<div class="lista" id="lista"></div>
+<div class="rodape-gaveta">
+<div class="soma"><span>小計</span><b id="gSub">¥0</b></div>
+<div class="soma"><span>人生の時間で</span><b id="gTempo">0日</b></div>
+<div class="soma"><span>給料のうち</span><b id="gPct">0%</b></div>
+<div class="soma grande"><span>今月の残り</span><span id="gFalta">¥296,600</span></div>
+<button id="checkout" disabled>ごっこの購入を閉じる →</button>
+<button class="limpar" id="limpar">カートを空にする</button>
+</div>
+</aside>
+
+<section id="palco" aria-label="ごっこのお会計">
+<div class="palco-in">
+<div class="kicker">お会計 · ごっこ</div>
+<div class="passo-txt" id="passoTxt">カートを確認中…</div>
+<p class="passo-sub" id="passoSub">カードも支払いも本物の注文もなし。落ち着いて計算だけ。</p>
+<div class="barra-check" id="barraCheck"><i id="barraCheckFill"></i></div>
+<div id="reciboBox"></div>
+<div class="acoes-recibo" id="acoesRecibo" hidden>
+<button class="principal" id="compartilhar">レシートを共有</button>
+<button id="copiar">テキストをコピー</button>
+<button id="deNovo">もう一度使う</button>
+<button id="voltarVitrine">ショーケースへ戻る</button>
+</div>
+<p class="passo-sub" id="recadoRecibo" style="margin-top:16px"></p>
+</div>
+</section>
+
+<script>
+"use strict";
+/* ===== dado real do repo: cards SNKRDUNK (casa/cards/), banhos lidos pela frota, cesta MAFF ===== */
+const ITENS=[
+{id:"kaede",cat:"お風呂",nome:"楓の湯のお風呂 — 長野・湯田中",jp:"楓の湯 · 大人、日帰り",preco:500,glifo:"♨️",cor:"#0e7490",fonte:"市の公式ページ、艦隊が読取",data:"2026-11-19",link:"../../../diretorio/ja/banhos.html",linkTxt:"お風呂のファイルを見る"},
+{id:"echigoya",cat:"お風呂",nome:"越後屋の貸切風呂 — 角間温泉",jp:"越後屋 · 日帰り、予約制",preco:500,glifo:"🛁",cor:"#155e75",fonte:"艦隊の読取 — 価格は出典で再確認を",data:"2026-11-19",link:"../../../diretorio/ja/banhos.html",linkTxt:"お風呂のファイルを見る",rotulo:"要再確認"},
+{id:"kosha",cat:"お風呂",nome:"高社之湯のお風呂 — 長野・北志賀",jp:"高社之湯 · 大人、冬料金",preco:1000,glifo:"♨️",cor:"#0369a1",fonte:"家の出典で艦隊が読取",data:"2026-11-19",link:"../../../diretorio/ja/banhos.html",linkTxt:"お風呂のファイルを見る"},
+{id:"franky",cat:"Cards",nome:"Franky L-P — One Piece",jp:"フランキー L-P · OP18 · 状態A",preco:2000,glifo:"🃏",cor:"#0369a1",fonte:"SNKRDUNK —相場 一般",data:"2026-11-25",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"arroz",cat:"買い物かご",nome:"お米 5 kg — スーパーの平均",jp:"暮らしのかご · 税込",preco:2747,glifo:"🍚",cor:"#b45309",fonte:"MAFF — スーパーPOS週次シリーズ",data:"2026-11-02〜08の週"},
+{id:"marshadow",cat:"Cards",nome:"Marshadow AR — Pokémon",jp:"マーシャドー AR · M1L 069/063 · PSA 10",preco:13911,glifo:"🃏",cor:"#374151",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"gardevoir",cat:"Cards",nome:"Mega Gardevoir ex SR — Pokémon",jp:"メガサーナイトex SR · M1S 078/063 · PSA 10",preco:15000,glifo:"🃏",cor:"#be185d",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"gengar",cat:"Cards",nome:"Mega Gengar ex — Pokémon",jp:"メガゲンガーex · MBG 003/021 · PSA 10",preco:25400,glifo:"🃏",cor:"#4c1d95",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"greninja",cat:"Cards",nome:"Greninja ex SAR — Pokémon",jp:"ゲッコウガex SAR · SV5a 090/066 · PSA 10",preco:49662,glifo:"🃏",cor:"#155e75",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"loki",cat:"Cards",nome:"Loki SEC-P (Amano) — One Piece",jp:"ロキ SEC-P · OP18 · 状態A",preco:53000,glifo:"🃏",cor:"#92400e",fonte:"SNKRDUNK —相場 一般",data:"2026-11-25",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"robin",cat:"Cards",nome:"Nico Robin SR-SP — One Piece",jp:"ニコ・ロビン SR-SP · OP18 · 状態A",preco:95000,glifo:"🃏",cor:"#6d28d9",fonte:"SNKRDUNK —相場 一般",data:"2026-11-25",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"shamrock",cat:"Cards",nome:"Shamrock SEC-P (Amano, foil) — One Piece",jp:"シャムロック聖 SEC-P · OP18-119 · 状態A",preco:110000,glifo:"🃏",cor:"#065f46",fonte:"SNKRDUNK —相場 一般",data:"2026-11-25",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"lillie",cat:"Cards",nome:"Lillie's Determination SAR — Pokémon",jp:"リーリエの決心 SAR · M1L 091/063 · PSA 10",preco:152730,glifo:"🃏",cor:"#0ea5e9",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"victini",cat:"Cards",nome:"Victini P (promo) — Pokémon",jp:"ビクティニ P · SV-P 288 · PSA 10",preco:170427,glifo:"🃏",cor:"#dc2626",fonte:"SNKRDUNK — PSA10平均 1〜9月",data:"2026-09-30",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"charizard-r",cat:"Cards",nome:"Charizard R 1ED — Pokémon",jp:"リザードン R :1ED · CP6 011/087 · PSA 10",preco:179999,glifo:"🔥",cor:"#ea580c",fonte:"SNKRDUNK — PSA10直近売却",data:"2026-11-23",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"gunko",cat:"Cards",nome:"Gunko SR-SP — One Piece",jp:"軍子宮 SR-SP · OP18-065 · 状態A",preco:360000,glifo:"🃏",cor:"#1e3a8a",fonte:"SNKRDUNK —相場 一般、ランキング",data:"2026-11-25",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"charizard-ex",cat:"Cards",nome:"Charizard EX SR 1ED — Pokémon",jp:"リザードンEX SR :1ED · CP6 090/087 · PSA 10",preco:570000,glifo:"🔥",cor:"#991b1b",fonte:"SNKRDUNK — PSA10売却",data:"2026-11-19",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"shanks",cat:"Cards",nome:"Shanks SEC-P (Serial, Akagami) — One Piece",jp:"シャンクス SEC-P · OP01-120 · PSA 10",preco:666000,glifo:"🃏",cor:"#b91c1c",fonte:"SNKRDUNK — PSA10直近の売却",data:"2026-12-04",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"dragonite",cat:"Cards",nome:"Dragonite V Alt Art — Pokémon",jp:"カイリューV SA · S7R 074/067 · PSA 10",preco:null,glifo:"🃏",cor:"#b45309",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"blueeyes",cat:"Cards",nome:"Blue-Eyes White Dragon (25th) — Yu-Gi-Oh!",jp:"青眼の白龍 · QCCP-JP001 · PSA 10",preco:null,glifo:"🐉",cor:"#1d4ed8",link:"../cards/",linkTxt:"COLLECT ITで見る"},
+{id:"ohtani",cat:"Cards",nome:"大谷翔平ルーキー（Topps Chrome）— スポーツ",jp:"大谷翔平 RC · 2018 #150 · PSA 10",preco:null,glifo:"⚾",cor:"#065f46",link:"../cards/",linkTxt:"COLLECT ITで見る"}
+];
+const DIAS_MES=20, HORAS_DIA=8;
+const $=id=>document.getElementById(id);
+const yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
+const reduzido=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let salario=296600, carrinho={}, filtro="tudo", ordem="vitrine", salarioSalvo=false;
+try{
+  const s=JSON.parse(localStorage.getItem("agx-salario")||"null");
+  if(s&&s.salario>0){salario=s.salario;salarioSalvo=true;}
+  if(s&&s.carrinho)carrinho=s.carrinho;
+}catch(e){}
+function recolherRegua(){$("regua").classList.add("recolhida");}
+function abrirRegua(){$("regua").classList.remove("recolhida");}
+function salvar(){try{localStorage.setItem("agx-salario",JSON.stringify({salario: salario,carrinho:carrinho}));}catch(e){}}
+function horasDe(v){return v/(salario/(DIAS_MES*HORAS_DIA));}
+function tempoTxt(v){
+  const h=horasDe(v);
+  if(h<1)return Math.max(1,Math.round(h*60))+" 分の仕事";
+  if(h<HORAS_DIA)return (Math.round(h*10)/10).toLocaleString("ja-JP")+" 時間の仕事";
+  const d=h/HORAS_DIA;
+  return (Math.round(d*10)/10).toLocaleString("ja-JP")+(d<1.05?" 日":" 日")+"の仕事";
+}
+function total(){let t=0,q=0;for(const id in carrinho){const it=ITENS.find(i=>i.id===id);if(it&&it.preco!=null){t+=it.preco*carrinho[id];q+=carrinho[id];}}return{total:t,qtd:q};}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function renderVitrine(){
+  let lista=ITENS.filter(i=>filtro==="tudo"||i.cat===filtro);
+  if(ordem==="menor")lista=[...lista].sort((a,b)=>(a.preco??Infinity)-(b.preco??Infinity));
+  if(ordem==="maior")lista=[...lista].sort((a,b)=>(b.preco??-1)-(a.preco??-1));
+  $("conta").textContent=lista.length+" 品 · "+lista.filter(i=>i.preco!=null).length+" 品に価格と出典 · "+lista.filter(i=>i.preco==null).length+" 品は記載なし";
+  $("grid").innerHTML=lista.map(it=>{
+    const noCarrinho=carrinho[it.id]||0;
+    const precoHtml=it.preco!=null
+      ?`<div class="preco">${yen(it.preco)} <small>· ${tempoTxt(it.preco)}</small></div>
+        <div class="tempo">${(it.preco/salario*100).toLocaleString("ja-JP",{maximumFractionDigits:1})}%（給料の）</div>`
+      :`<div class="preco naodiz">記載なし</div><div class="tempo naodiz">出典で確認した価格なし — カートに入りません</div>`;
+    const fonteHtml=it.preco!=null
+      ?`<div class="fonte"><b>出典：</b> ${esc(it.fonte)} · ${esc(it.data)}${it.rotulo?` · <span class="pr">${esc(it.rotulo)}</span>`:""}${it.link?`<br><a href="${it.link}">${esc(it.linkTxt)} →</a>`:""}</div>`
+      :`<div class="fonte">価格はまだ出典と日付つきで読まれていません。艦隊が確認したら、価格がここに入ります。${it.link?`<br><a href="${it.link}">${esc(it.linkTxt)} →</a>`:""}</div>`;
+    const botao=it.preco!=null
+      ?`<button class="add" data-add="${it.id}">カートに入れる${noCarrinho?` · カートに${noCarrinho}`:""}</button>`
+      :`<button class="add" disabled title="出典つき価格なし、カートなし — 家のルール">価格なし、カートなし</button>`;
+    return `<article class="item">
+      <div class="arte" style="background:linear-gradient(150deg,${it.cor},#14100a 130%)">
+        <span class="cat">${esc(it.cat.toUpperCase())}</span><span class="glifo" aria-hidden="true">${it.glifo}</span><span class="cod">家のアート</span>
+      </div>
+      <div class="corpo"><div class="nome">${esc(it.nome)}</div><div class="jp">${esc(it.jp)}</div>
+      ${precoHtml}${fonteHtml}${botao}</div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",ev=>adicionar(b.dataset.add,ev.currentTarget)));
+}
+
+function renderRegua(){
+  const {total:t,qtd}=total();
+  const falta=salario-t, pct=salario?t/salario*100:0;
+  $("mGasto").textContent=yen(t);
+  $("mPct").textContent="("+pct.toLocaleString("ja-JP",{maximumFractionDigits:1})+"%（給料の）)";
+  $("mFalta").textContent=(falta<0?"−":"")+yen(Math.abs(falta));
+  $("mBarra").style.width=Math.min(100,pct)+"%";
+  $("medidor").classList.toggle("estourou",falta<0);
+  $("mTempo").innerHTML=t===0
+    ?"カートは空：人生の<b>0日</b>が約束済み。今のところは。"
+    :falta<0
+      ?`もう<b>${tempoTxt(t)}</b>使いました — 給料を<b>${tempoTxt(-falta)}</b>超えています。カートより先に月が終わりました。`
+      :`それは人生の<b>${tempoTxt(t)}</b>です。月の残りを生きる給料は<b>${tempoTxt(falta)}</b>残っています。`;
+  $("fabQtd").textContent=qtd;
+  $("fabTotal").textContent=yen(t);
+  $("salMini").textContent=yen(salario);
+  document.querySelectorAll(".preset").forEach(p=>p.classList.toggle("on",+p.dataset.sal===salario));
+}
+
+function renderCarrinho(){
+  const {total:t,qtd}=total();
+  const falta=salario-t;
+  const ids=Object.keys(carrinho).filter(id=>carrinho[id]>0);
+  $("lista").innerHTML=ids.length?ids.map(id=>{
+    const it=ITENS.find(i=>i.id===id),q=carrinho[id];
+    return `<div class="linha-item">
+      <div class="mini-arte" style="background:linear-gradient(150deg,${it.cor},#14100a 130%)">${it.glifo}</div>
+      <div class="info"><div class="n">${esc(it.nome)}</div><div class="t">${yen(it.preco)}／個 · ${tempoTxt(it.preco*q)}</div></div>
+      <div class="qtd-ctl"><button data-menos="${id}" aria-label="一つ減らす">−</button><b>${q}</b><button data-mais="${id}" aria-label="一つ増やす">+</button></div>
+      <div class="p">${yen(it.preco*q)}</div></div>`;
+  }).join(""):`<div class="vazio">🛒<br><b>カートは空です。</b><br>この引き出しを閉めて、ショーケースから何か放り込んでください。ごっこで、罪悪感なし — 噛みつくのは計算です。</div>`;
+  $("gSub").textContent=yen(t);
+  $("gTempo").textContent=t?tempoTxt(t):"0日";
+  $("gPct").textContent=(salario?t/salario*100:0).toLocaleString("ja-JP",{maximumFractionDigits:1})+"%";
+  $("gFalta").textContent=(falta<0?"−":"")+yen(Math.abs(falta));
+  $("gFalta").style.color=falta<0?"#c81e1e":"#1d7a3a";
+  $("checkout").disabled=qtd===0;
+  document.querySelectorAll("[data-mais]").forEach(b=>b.onclick=()=>{carrinho[b.dataset.mais]++;atualizar();});
+  document.querySelectorAll("[data-menos]").forEach(b=>b.onclick=()=>{const id=b.dataset.menos;carrinho[id]--;if(carrinho[id]<=0)delete carrinho[id];atualizar();});
+}
+function atualizar(){salvar();renderVitrine();renderRegua();renderCarrinho();}
+
+function voarParaCarrinho(origemEl,it){
+  const fab=$("fab");
+  if(reduzido||!origemEl){fab.animate([{transform:"scale(1)"},{transform:"scale(1.07)"},{transform:"scale(1)"}],{duration:280,easing:"ease-out"});return;}
+  const card=origemEl.closest(".item"), arte=card?card.querySelector(".arte"):origemEl;
+  const a=arte.getBoundingClientRect(), f=fab.getBoundingClientRect();
+  const clone=document.createElement("div");
+  clone.className="voa";clone.textContent=it.glifo;
+  clone.style.background=`linear-gradient(150deg,${it.cor},#14100a 130%)`;
+  const w=Math.min(a.width,120),h=w*0.75;
+  clone.style.width=w+"px";clone.style.height=h+"px";
+  clone.style.left=(a.left+a.width/2-w/2)+"px";clone.style.top=(a.top+a.height/2-h/2)+"px";
+  document.body.appendChild(clone);
+  const dx=(f.left+f.width/2)-(a.left+a.width/2), dy=(f.top+f.height/2)-(a.top+a.height/2);
+  const anim=clone.animate([
+    {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},
+    {transform:`translate(${dx*0.55}px,${dy*0.55-90}px) scale(.62) rotate(-7deg)`,opacity:1,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) scale(.14) rotate(4deg)`,opacity:.85}
+  ],{duration:640,easing:"cubic-bezier(.32,.72,0,1)"});
+  anim.onfinish=()=>{clone.remove();
+    const q=$("fabQtd");q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop");
+    fab.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"});
+  };
+}
+function adicionar(id,el){
+  const it=ITENS.find(i=>i.id===id);
+  if(!it||it.preco==null)return;
+  carrinho[id]=(carrinho[id]||0)+1;
+  voarParaCarrinho(el,it);
+  atualizar();
+}
+
+/* salário — escolher recolhe o bloco e libera a vitrine */
+document.querySelectorAll(".preset").forEach(p=>p.addEventListener("click",()=>{salario=+p.dataset.sal;$("salExato").value="";atualizar();recolherRegua();}));
+$("salAplicar").addEventListener("click",()=>{
+  const v=Math.floor(+$("salExato").value);
+  if(v>0){salario=v;atualizar();recolherRegua();}
+  else{$("salExato").focus();$("salExato").placeholder="¥で額を入れてください";}
+});
+$("salExato").addEventListener("keydown",e=>{if(e.key==="Enter")$("salAplicar").click();});
+$("salFechar").addEventListener("click",()=>{atualizar();recolherRegua();});
+$("salTrocar").addEventListener("click",abrirRegua);
+if(salarioSalvo)recolherRegua();
+
+/* filtros */
+document.querySelectorAll("#filtros .chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll("#filtros .chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");filtro=c.dataset.cat;renderVitrine();
+}));
+$("ord").addEventListener("change",e=>{ordem=e.target.value;renderVitrine();});
+
+/* gaveta */
+function abrirGaveta(){$("veu").classList.add("aberto");$("gaveta").classList.add("aberta");}
+function fecharGaveta(){$("veu").classList.remove("aberto");$("gaveta").classList.remove("aberta");}
+$("fab").addEventListener("click",abrirGaveta);
+$("fecharGaveta").addEventListener("click",fecharGaveta);
+$("veu").addEventListener("click",fecharGaveta);
+$("limpar").addEventListener("click",()=>{carrinho={};atualizar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharGaveta();}});
+
+/* checkout de mentirinha + recibo */
+let reciboTexto="";
+$("checkout").addEventListener("click",()=>{
+  const {total:t,qtd}=total();
+  if(qtd===0)return;
+  fecharGaveta();
+  const palco=$("palco");palco.classList.add("aberto");palco.scrollTop=0;
+  document.body.style.overflow="hidden";
+  $("acoesRecibo").hidden=true;$("reciboBox").innerHTML="";$("recadoRecibo").textContent="";
+  const falta=salario-t;
+  const passos=[
+    ["カートを確認中…",qtd+(qtd===1?" item":" itens")+" · "+yen(t)+" · "+tempoTxt(t)+"。"],
+    ["ごっこの棚に取り置き中…","本物の在庫には触れていません。売り手にも知らせていません。"],
+    ["存在しないレジを通っています…","カードも支払いもなし。レジは計算だけをします — そして計算は本物です。"],
+    [falta<0?"給料で足りませんでした。":"ごっこの購入が完了しました。",falta<0?yen(-falta)+"不足 — 月を超えて"+tempoTxt(-falta)+"。レシートが物語ります。":yen(falta)+"残り — 月の残りを生きる給料"+tempoTxt(falta)+"。"]
+  ];
+  let i=0;
+  const mostrarPasso=()=>{
+    $("passoTxt").textContent=passos[i][0];
+    $("passoSub").textContent=passos[i][1];
+    $("barraCheckFill").style.width=((i+1)/passos.length*100)+"%";
+    i++;
+    if(i<passos.length)setTimeout(mostrarPasso,reduzido?350:950);
+    else setTimeout(()=>mostrarRecibo(t,qtd,falta),reduzido?200:700);
+  };
+  mostrarPasso();
+});
+function mostrarRecibo(t,qtd,falta){
+  const ids=Object.keys(carrinho).filter(id=>carrinho[id]>0);
+  const linhas=ids.map(id=>{
+    const it=ITENS.find(i=>i.id===id),q=carrinho[id];
+    return `<tr><td>${esc(it.nome)}${q>1?" × "+q:""}<span class="rt">${tempoTxt(it.preco*q)} · 出典：${esc(it.fonte)}、${esc(it.data)}</span></td><td class="v">${yen(it.preco*q)}</td></tr>`;
+  }).join("");
+  const pct=(t/salario*100).toLocaleString("ja-JP",{maximumFractionDigits:1});
+  const hoje=new Date().toLocaleDateString("ja-JP");
+  $("reciboBox").innerHTML=`<div class="recibo" id="recibo">
+    <div class="cab"><div class="marca">AGAINDEX<b>.</b></div><h3>🧾 ごっこのレシート</h3>
+    <p>給料を使え · ${hoje} · 支払いは起きていません</p></div>
+    <table>${linhas}</table>
+    <div class="tot">
+      <div class="soma"><span>月給（選んだ物差し）</span><b>${yen(salario)}</b></div>
+      <div class="soma grande"><span>使った合計</span><span>${yen(t)}</span></div>
+      <div class="soma"><span>人生の時間で</span><b>${tempoTxt(t)}（給料の${pct}%）</b></div>
+      <div class="soma"><span>${falta<0?"給料を超えた分":"今月の残り"}</span><b style="color:${falta<0?"#c81e1e":"#1d7a3a"}">${yen(Math.abs(falta))} · ${tempoTxt(Math.abs(falta))}</b></div>
+    </div>
+    <div style="text-align:center"><span class="carimbo${falta<0?" estourou":""}">${falta<0?"給料オーバー":"ごっこで支払い済み"}</span></div>
+    <div class="barras" aria-hidden="true"></div>
+    <p class="pe">人生の時間の前提：月20日 × 8時間。<br>価格は出典と日付つき、品ごとに上へ。<br>使わずに使ってくれてありがとう。またどうぞ。</p>
+  </div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("recibo").classList.add("saiu")));
+  $("acoesRecibo").hidden=false;
+  reciboTexto=`🧾 給料を使いました（ごっこ）— AGAINDEX\n`+
+    ids.map(id=>{const it=ITENS.find(i=>i.id===id);return `• ${it.nome}${carrinho[id]>1?" × "+carrinho[id]:""} — ${yen(it.preco*carrinho[id])} (${tempoTxt(it.preco*carrinho[id])})`;}).join("\n")+
+    `\n合計：${yen(t)} = ${tempoTxt(t)}（給料${yen(salario)}の${pct}%）\n`+
+    (falta<0?`給料を${yen(-falta)}超えました（${tempoTxt(-falta)}）。`:`月の残りに${yen(falta)}残りました（${tempoTxt(falta)}）。`)+
+    `\nごっこの買い物、本物の計算：https://wrongandugly.github.io/Karutaro/casa/ja/gaste-salario/`;
+}
+function fecharPalco(){$("palco").classList.remove("aberto");document.body.style.overflow="";}
+$("voltarVitrine").addEventListener("click",fecharPalco);
+$("deNovo").addEventListener("click",()=>{carrinho={};atualizar();fecharPalco();window.scrollTo({top:0,behavior:reduzido?"auto":"smooth"});});
+$("copiar").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(reciboTexto);$("recadoRecibo").textContent="レシートをコピーしました — どこにでも貼ってください。📋";}
+  catch(e){$("recadoRecibo").textContent=reciboTexto;}
+});
+$("compartilhar").addEventListener("click",async()=>{
+  if(navigator.share){try{await navigator.share({title:"給料を使いました（ごっこ）",text:reciboTexto});}catch(e){}}
+  else $("copiar").click();
+});
+
+atualizar();
+</script>
+</body></html>
