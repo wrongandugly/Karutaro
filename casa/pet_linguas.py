@@ -18,11 +18,11 @@ def header(lang):
     if lang == "en":
         links = ('<a href="../">Home</a><a href="../#salas">Rooms</a>'
                  '<a class="on" aria-current="page" href="./">Pet</a>'
-                 '<a href="../../cards/">Cards · PT</a><a href="../contador/">Count It</a>'
+                 '<a href="../cards/">Cards</a><a href="../contador/">Count It</a>'
                  '<a href="../timer/">Time It</a>'
                  '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
                  '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-                 '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+                 '<a href="../placar/">Scoreboard</a>'
                  '<a class="emp" href="../../../empresa/" title="For companies">Companies ↗</a>')
         sel = ('<span class="langsel"><a href="../../pet/">PT</a>'
                '<a class="on" aria-current="true" href="./">EN</a>'
@@ -31,11 +31,11 @@ def header(lang):
     else:
         links = ('<a href="../">ホーム</a><a href="../#salas">部屋</a>'
                  '<a class="on" aria-current="page" href="./">ペット</a>'
-                 '<a href="../../cards/">カード · PT</a><a href="../contador/">COUNT IT</a>'
+                 '<a href="../cards/">カード</a><a href="../contador/">COUNT IT</a>'
                  '<a href="../timer/">TIME IT</a>'
                  '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
                  '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-                 '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+                 '<a href="../placar/">スコア</a>'
                  '<a class="emp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a>')
         sel = ('<span class="langsel"><a href="../../pet/">PT</a>'
                '<a href="../../en/pet/">EN</a>'
@@ -48,12 +48,12 @@ def header(lang):
 def footnav(lang):
     if lang == "en":
         return ('<div class="footnav"><a href="../">← Back home</a>'
-                '<a href="../../cards/">COLLECT IT · PT</a><a href="../contador/">COUNT IT</a>'
+                '<a href="../cards/">COLLECT IT</a><a href="../contador/">COUNT IT</a>'
                 '<a href="../timer/">TIME IT</a>'
                 '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
                 '<a href="../../../diretorio/en/banhos.html">Baths</a></div>')
     return ('<div class="footnav"><a href="../">← ホームへ戻る</a>'
-            '<a href="../../cards/">COLLECT IT · PT</a><a href="../contador/">COUNT IT</a>'
+            '<a href="../cards/">COLLECT IT</a><a href="../contador/">COUNT IT</a>'
             '<a href="../timer/">TIME IT</a>'
             '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
             '<a href="../../../diretorio/ja/banhos.html">お風呂</a></div>')
