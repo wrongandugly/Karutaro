@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+<title>Character counter — COUNT IT · AGAINDEX</title>
+<meta name="description" content="Count characters, words and reading time live, measured against the famous limits. Everything stays on your device.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f4f2;color:#111;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 44px}
+header{padding:30px 2px 4px}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:#8a8a84}
+h1{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+h1 .cor{color:#bb141d}
+.sub{font-size:14px;color:#5c5c58;margin-top:8px;max-width:52ch;line-height:1.55}
+.grande{display:flex;align-items:baseline;gap:14px;margin:26px 0 4px;flex-wrap:wrap}
+#numGrande{font-size:clamp(72px,18vw,132px);font-weight:900;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums;transition:color .25s ease}
+#numGrande.estourou{color:#bb141d}
+#numGrande.alerta{color:#b45309}
+.grande .restam.aviso{color:#b45309}
+.grande .rot{font-size:13px;font-weight:700;letter-spacing:.14em;color:#8a8a84}
+.grande .restam{font-size:15px;font-weight:700;color:#5c5c58}
+.grande .restam b{color:#111}
+.grande .restam.neg b{color:#bb141d}
+textarea{width:100%;min-height:180px;margin-top:14px;padding:18px;border:2px solid #111;border-radius:18px;background:#fff;font:inherit;font-size:17px;line-height:1.6;resize:vertical;transition:border-color .2s ease,box-shadow .2s ease}
+textarea:focus{border-color:#bb141d;box-shadow:0 0 0 4px rgba(187,20,29,.12)}
+textarea.estourou{border-color:#bb141d;animation:treme .3s ease}
+@keyframes treme{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.acoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:2px solid #111;background:#fff;border-radius:22px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .12s ease,background .15s ease,color .15s ease}
+.btn:active{transform:scale(.96)}
+.btn.preto{background:#111;color:#fff}
+.btn.ok{background:#1d7a3a;border-color:#1d7a3a;color:#fff}
+#desfazer{display:none;background:#fff7e0;border-color:#b45309;color:#7a3c06}
+#desfazer.mostra{display:inline-block}
+.limites{margin-top:30px}
+.limites h2,.stats h2{font-size:12px;font-weight:800;letter-spacing:.18em;color:#8a8a84;margin-bottom:12px}
+.lim{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 14px;background:#fff;border:1.5px solid #e2e2de;border-radius:14px;margin-bottom:8px;cursor:pointer;transition:border-color .15s ease,transform .12s ease;text-align:left;font:inherit;width:100%}
+.lim:hover{border-color:#111}
+.lim:active{transform:scale(.995)}
+.lim.ativo{background:#111;border-color:#111;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.lim.ativo .nome small{color:#c9c9c2}
+.lim.ativo .valor{color:#fff}
+.lim.ativo .valor.neg{color:#ff8a80}
+.lim.ativo .barra{background:#3a3a36}
+.lim.ativo .barra i{background:#ffd34d}
+.lim.ativo .barra i.estourou{background:#ff5a4d}
+.lim .selo{display:none}
+.lim.ativo .selo{display:inline-block;margin-left:8px;background:#ffd34d;color:#111;font-size:10px;font-weight:900;letter-spacing:.12em;padding:2px 7px;border-radius:20px;vertical-align:2px}
+.lim .nome{font-size:14.5px;font-weight:800}
+.lim .nome small{display:block;font-size:12px;font-weight:600;color:#8a8a84;margin-top:1px}
+.lim .valor{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#5c5c58;align-self:center}
+.lim .valor.neg{color:#bb141d}
+.barra{grid-column:1/-1;height:7px;background:#eee;border-radius:5px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:#111;border-radius:5px;transition:width .35s cubic-bezier(.32,.72,0,1),background .25s ease}
+.barra i.perto{background:#c9a227}
+.barra i.estourou{background:#bb141d}
+.stats{margin-top:30px}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.grade{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1.5px solid #e2e2de;border-radius:16px;padding:16px}
+.stat .v{font-size:30px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .r{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#8a8a84;margin-top:3px;text-transform:uppercase}
+.stat.larga{grid-column:span 2}
+.stat .v.pequeno{font-size:20px;padding-top:6px;word-break:break-word}
+footer.nota{margin-top:28px;font-size:12.5px;color:#8a8a84;line-height:1.6;text-align:center}
+
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:inherit;border-bottom:1px solid rgba(128,128,128,.25);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 26px 2px 0;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.agxnav .agxlinks a{padding:8px 2px}
+@media(max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:13px;font-size:12.5px}}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:inherit}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:34px;padding:16px 4px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;line-height:1.5;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxfoot a{display:inline-block;color:#8a8a84;font-weight:600;text-decoration:none;margin:2px 3px;padding:9px 8px;min-height:38px;white-space:nowrap;border-radius:8px}
+.agxfoot a:hover{color:inherit}
+a,button,input,textarea{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12">
+<meta name="agx-build" content="2026-12-12">
+</head>
+<body>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav" aria-label="AGAINDEX navigation"><span class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../contador/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/contador/">日本語</a></span></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../cards/">Cards · PT</a><a href="../contador/" aria-current="page">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav></div>
+<div class="wrap">
+<header>
+<div class="brand">AGAINDEX · TOOL</div>
+<h1>COUNT <span class="cor">IT</span></h1>
+<p class="sub">Type or paste — the count happens live, right on your device, and nothing you write leaves it. Tap any limit to make it the ruler for the big number.</p>
+</header>
+
+<div class="grande" aria-live="polite">
+<div id="numGrande">0</div>
+<div>
+<div class="rot" id="rotGrande">CHARACTERS</div>
+<div class="restam" id="restam"></div>
+</div>
+</div>
+
+<textarea id="texto" placeholder="Write here… the big number counts along." aria-label="Text to count" autofocus></textarea>
+
+<div class="acoes">
+<button class="btn preto" id="copiar" type="button">Copy text</button>
+<button class="btn" id="limpar" type="button">Clear</button>
+<button class="btn" id="exemplo" type="button">Sample text</button>
+<button class="btn" id="desfazer" type="button">↩ Undo</button>
+</div>
+
+<section class="limites">
+<h2>FAMOUS LIMITS — TAP TO USE AS YOUR RULER</h2>
+<div id="listaLimites"></div>
+</section>
+
+<section class="stats">
+<h2>INSIDE THE TEXT</h2>
+<div class="grade">
+<div class="stat"><div class="v" id="sPalavras">0</div><div class="r">Words</div></div>
+<div class="stat"><div class="v" id="sFrases">0</div><div class="r">Sentences</div></div>
+<div class="stat"><div class="v" id="sParagrafos">0</div><div class="r">Paragraphs</div></div>
+<div class="stat"><div class="v" id="sLeitura">0s</div><div class="r">Reading time</div></div>
+<div class="stat"><div class="v" id="sSemEspaco">0</div><div class="r">No spaces</div></div>
+<div class="stat"><div class="v" id="sMedia">0</div><div class="r">Letters per word</div></div>
+<div class="stat larga"><div class="v pequeno" id="sRepetida">—</div><div class="r">Most repeated word</div></div>
+</div>
+</section>
+
+<footer class="nota">Reading time assumes 200 words a minute. The limits are each platform’s public ones; emoji and accents count as one character here — some platforms count differently.</footer>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../cards/">Cards · PT</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a href="../../../empresa/">For companies</a><a href="../../../empresa/terms.html">Terms</a><a href="../../../empresa/privacy.html">Privacy</a><a href="../../../empresa/legal.html">Legal</a></div></div>
+<script>
+var LIMITES=[
+ {nome:"Post on X / Twitter",sub:"the classic 280",max:280},
+ {nome:"SMS",sub:"one text message",max:160},
+ {nome:"Video title",sub:"YouTube",max:100},
+ {nome:"Instagram bio",sub:"who you are, in 150",max:150},
+ {nome:"Instagram caption",sub:"room for a short story",max:2200},
+ {nome:"Threads post",sub:"half a thousand letters",max:500},
+ {nome:"Discord message",sub:"without Nitro",max:2000},
+ {nome:"Search description",sub:"the snippet Google shows",max:160}
+];
+var regua=null, estourouAntes=false;
+var ta=document.getElementById("texto");
+function fmt(n){return n.toLocaleString("en-US")}
+var segmentador=null;
+try{segmentador=new Intl.Segmenter("en-US",{granularity:"grapheme"})}catch(e){}
+function grafemas(s){if(segmentador){var n=0;for(var g of segmentador.segment(s))n++;return n}return [...s].length}
+function contar(t){
+ var chars=grafemas(t);
+ var semEspaco=grafemas(t.replace(/\s/g,""));
+ var palavras=(t.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]);
+ var frases=(t.match(/[^.!?…]+[.!?…]+/g)||[]).length;
+ if(frases===0&&palavras.length>0)frases=1;
+ var paragrafos=t.trim()?t.trim().split(/\n\s*\n|\n/).filter(function(p){return p.trim()}).length:0;
+ var freq={},top=null,topN=0;
+ palavras.forEach(function(p){var k=p.toLowerCase();freq[k]=(freq[k]||0)+1;if(freq[k]>topN){topN=freq[k];top=k}});
+ return{chars:chars,semEspaco:semEspaco,palavras:palavras.length,frases:frases,paragrafos:paragrafos,top:top,topN:topN};
+}
+var lista=document.getElementById("listaLimites");
+LIMITES.forEach(function(L,i){
+ var b=document.createElement("button");b.type="button";b.className="lim";b.dataset.i=i;
+ b.innerHTML='<span class="nome">'+L.nome+'<span class="selo">RULER</span><small>'+L.sub+'</small></span><span class="valor"></span><span class="barra"><i></i></span>';
+ b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",function(){regua=(regua===i?null:i);atualizar()});
+ lista.appendChild(b);
+});
+var anim={de:0,para:0,inicio:0};
+function numeroGrande(alvo){
+ var el=document.getElementById("numGrande");
+ var atual=parseInt(el.dataset.v||"0",10);
+ if(atual===alvo){el.textContent=fmt(alvo);return}
+ anim={de:atual,para:alvo,inicio:performance.now()};
+ el.dataset.v=alvo;
+ function passo(agora){
+  var p=Math.min(1,(agora-anim.inicio)/280);
+  var e=1-Math.pow(1-p,3);
+  el.textContent=fmt(Math.round(anim.de+(anim.para-anim.de)*e));
+  if(p<1&&parseInt(el.dataset.v,10)===anim.para)requestAnimationFrame(passo);
+ }
+ requestAnimationFrame(passo);
+}
+function atualizar(){
+ var t=ta.value,c=contar(t);
+ numeroGrande(c.chars);
+ var restam=document.getElementById("restam"),rot=document.getElementById("rotGrande");
+ var estourou=false;
+ if(regua!==null){
+  var L=LIMITES[regua],resta=L.max-c.chars;
+  rot.textContent="OF "+fmt(L.max)+" · "+L.nome.toUpperCase();
+  restam.innerHTML=resta>=0?"<b>"+fmt(resta)+"</b> left":"<b>"+fmt(-resta)+"</b> over the limit";
+  restam.className="restam"+(resta<0?" neg":"");
+  estourou=resta<0;
+ }else{
+  rot.textContent="CHARACTERS";
+  if(c.chars>280){restam.innerHTML="past X’s <b>280</b> — tap a limit to use it as your ruler";restam.className="restam aviso"}
+  else{restam.innerHTML="";restam.className="restam"}
+ }
+ document.getElementById("numGrande").className=estourou?"estourou":(regua===null&&c.chars>280?"alerta":"");
+ if(estourou&&!estourouAntes){ta.classList.remove("estourou");void ta.offsetWidth;ta.classList.add("estourou");if(navigator.vibrate)navigator.vibrate(60)}
+ estourouAntes=estourou;
+ [...lista.children].forEach(function(b,i){
+  var L=LIMITES[i],resta=L.max-c.chars;
+  b.classList.toggle("ativo",regua===i);b.setAttribute("aria-pressed",regua===i?"true":"false");
+  var v=b.querySelector(".valor");
+  v.textContent=fmt(c.chars)+" / "+fmt(L.max)+(resta<0?" · +"+fmt(-resta):"");
+  v.className="valor"+(resta<0?" neg":"");
+  var barra=b.querySelector(".barra i"),pct=Math.min(100,c.chars/L.max*100);
+  barra.style.width=pct+"%";
+  barra.className=resta<0?"estourou":(pct>=85?"perto":"");
+ });
+ document.getElementById("sPalavras").textContent=fmt(c.palavras);
+ document.getElementById("sFrases").textContent=fmt(c.frases);
+ document.getElementById("sParagrafos").textContent=fmt(c.paragrafos);
+ var seg=Math.round(c.palavras/200*60);
+ document.getElementById("sLeitura").textContent=seg<60?seg+"s":Math.floor(seg/60)+"min "+(seg%60)+"s";
+ document.getElementById("sSemEspaco").textContent=fmt(c.semEspaco);
+ document.getElementById("sMedia").textContent=c.palavras?(c.semEspaco/c.palavras).toFixed(1):"0";
+ document.getElementById("sRepetida").textContent=c.top&&c.topN>1?("“"+c.top+"” × "+c.topN):"—";
+ try{localStorage.setItem("agx-contador",t)}catch(e){}
+}
+ta.addEventListener("input",function(){esconderDesfazer();atualizar()});
+var textoAnterior=null;
+function guardarAnterior(){
+ textoAnterior=ta.value;
+ document.getElementById("desfazer").classList.toggle("mostra",textoAnterior.length>0);
+}
+function esconderDesfazer(){textoAnterior=null;document.getElementById("desfazer").classList.remove("mostra")}
+document.getElementById("desfazer").addEventListener("click",function(){
+ if(textoAnterior===null)return;
+ ta.value=textoAnterior;esconderDesfazer();atualizar();ta.focus();
+});
+document.getElementById("limpar").addEventListener("click",function(){guardarAnterior();ta.value="";atualizar();ta.focus()});
+document.getElementById("exemplo").addEventListener("click",function(){
+ guardarAnterior();
+ ta.value="The Againdex house checks facts about Japan one by one: every place with a verdict, a source and a date. When the source doesn’t say, the file says NOT STATED — inventing is easy; proving is the hard part.";
+ atualizar();ta.focus();
+});
+document.getElementById("copiar").addEventListener("click",function(){
+ var b=this;
+ function feito(){b.textContent="Copied ✓";b.classList.add("ok");setTimeout(function(){b.textContent="Copy text";b.classList.remove("ok")},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(feito,function(){ta.select();document.execCommand("copy");feito()})}
+ else{ta.select();document.execCommand("copy");feito()}
+});
+try{var salvo=localStorage.getItem("agx-contador");if(salvo)ta.value=salvo}catch(e){}
+atualizar();
+</script>
+</body>
+</html>
