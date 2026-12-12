@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGAINDEX — 今いくら？ 暮らしの買い物かご、出典つき</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1c1a15;background:#FFF9EC;font-size:15px;line-height:1.45}
+ .wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+ .mast{background:#000;color:#fff;font-weight:bold;letter-spacing:3px;font-size:13px;padding:9px 12px;border-radius:6px}
+ h1{font-size:27px;margin:14px 0 2px}
+ h1 .dourado{color:#B8860B}
+ a{color:#8A6100;text-decoration:underline;cursor:pointer}
+ .line{padding:7px 0;border-bottom:1px solid #eee}
+ .meta{font-size:13px;color:#4a463c}
+ .note{font-size:12.5px;color:#6b6656}
+ .pad{padding:12px 14px}
+ .big{font-size:17px;font-weight:bold}
+ /* HEROI — a sala em 3 segundos */
+ .heroi{background:#FFB703;border:3px solid #000;border-radius:16px;padding:16px;margin:16px 0;box-shadow:5px 5px 0 #000}
+ .heroi-rotulo{font-size:12px;font-weight:bold;letter-spacing:2px}
+ .heroi-num{font-size:56px;font-weight:900;line-height:1.02;letter-spacing:-1px}
+ .heroi-base{font-size:12.5px;font-weight:bold}
+ .manchetes{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+ .manchete{background:#fff;border:2px solid #000;border-radius:999px;padding:4px 11px;font-size:13.5px}
+ .mover{margin-top:12px;font-size:14.5px}
+ .carimbo-wrap{margin-top:12px;text-align:right}
+ .carimbo-wrap:empty{display:none;margin:0}
+ .carimbo-in{display:inline-block;border:3px double #8A6100;color:#7A5200;background:rgba(255,255,255,.92);padding:7px 12px;border-radius:8px;transform:rotate(-4deg);font-size:12px;line-height:1.4;text-align:center;letter-spacing:.4px;font-weight:bold}
+ .carimbo-in b{font-size:20px}
+ /* PAINEIS das camadas */
+ .painel{background:#fff;border:2px solid #E7D8AE;border-radius:14px;margin:18px 0;overflow:hidden}
+ .painel .who{font-weight:bold;font-size:12px;letter-spacing:1.5px;padding:9px 14px}
+ .painel .who.ouro{background:#F5B301;color:#000}
+ .painel.selo{border-color:#B8860B}
+ .painel.selo .who{background:#8A6100;color:#fff}
+ .painel.mc{border:3px solid #F5B301;background:#FFF6DB}
+ .painel.mc .who{background:#FFB703;color:#000}
+ #selo-oficial,#minha-cesta{padding:12px 14px}
+ #selo-oficial .big{font-size:30px;font-weight:900;color:#8A6100}
+ /* CARDS dos itens */
+ .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:12px}
+ .card{border:2px solid #ccc;border-radius:12px;padding:10px 11px;background:#fff}
+ .card-nome{font-weight:bold;font-size:13px;line-height:1.3}
+ .card-preco{font-size:25px;font-weight:900;line-height:1.15;margin:2px 0}
+ .card-preco .suf{font-size:14px;font-weight:bold;color:#555}
+ .card .meta{font-size:11.5px}
+ .card-var{margin-top:5px}
+ .chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:bold;color:#fff;background:#888}
+ .chip.sobe{background:#C0392B}
+ .chip.cai{background:#1E7B34}
+ .chip.comeco{background:#F1EAD2;color:#6b6656;border:1px solid #D9C98F}
+ .hist svg{display:block;margin:5px 0 1px}
+ /* MINHA CESTA */
+ .mc-row{display:flex;gap:8px;align-items:baseline;margin:8px 0;flex-wrap:wrap}
+ .mc-row .mc-nome{min-width:200px}
+ .mc-row input[type=number]{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;width:76px}
+ .mc-total{border-top:2px solid #B8860B;margin-top:10px;padding-top:8px}
+ .mc-total .big{font-size:25px;font-weight:900;color:#8A6100}
+ .mc-tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:bold;background:#F1EAD2;color:#6B5A00;border:1px solid #D9C98F}
+ .mc-presets{margin:2px 0 8px}
+ .mc-presets .mapbtn{padding:5px 12px;font-size:13px;margin:3px 2px}
+ .mc-swap{margin-top:9px;background:#FFF6DB;border:1px solid #D9C98F;border-radius:10px;padding:8px 10px;font-size:13.5px}
+ /* POVO — relato nunca tem selo: tracejado pra sempre */
+ .povo{border:2px dashed #B8860B;border-radius:14px;padding:10px 12px;margin:16px 0;background:#FFFDF4}
+ .povo .who{font-weight:bold;font-size:12px;letter-spacing:1px;color:#8A6100}
+ .povo-form{background:#fff;border:2px solid #E7D8AE;border-radius:14px;margin:16px 0;overflow:hidden}
+ .povo-form .who{font-weight:bold;font-size:12px;letter-spacing:1.5px;padding:9px 14px;background:#F5B301}
+ .povo-form .corpo{padding:4px 14px 12px}
+ .prow{margin:9px 0}
+ .mapbtn{border:2px solid #000;background:#FFB703;color:#000;font-weight:bold;border-radius:9px;padding:7px 14px;font-size:14px;cursor:pointer;margin:4px 0}
+ .mapbtn:disabled{opacity:.45;cursor:default}
+ .povo-form select,.povo-form input[type=number],.povo-form input[type=text]{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ .seal{border:1px solid #D9C98F;background:#FFF6DB;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#4a463c;margin-top:14px}
+ /* SELO — grupos por dentro do indice */
+ .selo-itens{margin-top:10px;border-top:1px solid #eee;padding-top:9px}
+ .si-row{display:flex;gap:8px;align-items:center;margin:5px 0;flex-wrap:wrap}
+ .si-nome{font-weight:bold;min-width:70px}
+ /* VAREJO — preco oficial do mes (mini-cards) */
+ .vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:12px}
+ .vcard{border:2px solid #E7D8AE;border-top:8px solid #F5B301;border-radius:12px;padding:10px 11px;background:#fff}
+ @media (max-width:420px){ .heroi-num{font-size:46px} .cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} }
+ /* LEITURA DO ROBO — linha de veredito (so aparece com o campo 'leitura') */
+ .leitura{margin-top:10px;background:#FFF6DB;border-left:5px solid #B8860B;border-radius:8px;padding:8px 11px;font-size:14px}
+ #selo-leitura{margin:-8px 0 18px}
+ .heroi .leitura{background:rgba(255,255,255,.88);border-left-color:#000}
+ /* BOTOES DE SEGMENTO (lentes do grafico, modos e toggles) */
+ .segbtn{border:2px solid #000;background:#fff;color:#000;font-weight:bold;border-radius:999px;padding:5px 13px;font-size:13.5px;cursor:pointer;margin:2px}
+ .segbtn.on{background:#FFB703}
+ .graf-btns{margin:6px 0 2px}
+ #selo-grafico svg{display:block;width:100%}
+ /* PODER DE COMPRA */
+ .pc-in{border:2px solid #C9920A;border-radius:8px;padding:6px;font-size:14px;background:#fff;max-width:100%}
+ .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+ .pc-bloco{background:#FFF6DB;border:2px solid #E7D8AE;border-radius:12px;padding:10px 12px}
+ .pc-bloco .rot{font-size:11.5px;font-weight:bold;letter-spacing:1px;color:#8A6100}
+ .pc-bloco .val{font-size:29px;font-weight:900;line-height:1.12;margin:2px 0}
+ .lensrow{margin:10px 0}
+ .lensrow .topo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;align-items:center}
+ .lensbar{height:16px;border-radius:999px;background:#F1EAD2;margin-top:3px;overflow:hidden}
+ .lensbar i{display:block;height:100%;border-radius:999px}
+ /* O QUE MEU SALARIO FAZ */
+ .faz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:10px}
+ .faz-card{border:2px solid #E7D8AE;border-top:8px solid #F5B301;border-radius:12px;padding:10px 11px;background:#fff}
+ .faz-card .n{font-size:27px;font-weight:900;line-height:1.12;margin:2px 0}
+ /* COMPARADOR DE CIDADES */
+ .comp-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;flex-wrap:wrap}
+ .comp-row .nm{min-width:170px}
+ .comp-row .bar{flex:1;min-width:90px;height:15px;background:#F1EAD2;border-radius:999px;overflow:hidden}
+ .comp-row .bar i{display:block;height:100%;border-radius:999px}
+ .comp-row .vl{font-weight:900;white-space:nowrap}
+ .comp-row.ref{background:#FFF6DB;border:2px solid #000;border-radius:10px;padding:4px 7px}
+ @media (max-width:420px){ .pc-grid{grid-template-columns:1fr} .comp-row .nm{min-width:130px} }
+.langsel{display:flex;gap:10px;font-size:13px;font-weight:800;white-space:nowrap;margin-left:auto}.langsel a{color:#777;text-decoration:none;padding-bottom:2px}.langsel a.on{color:#111;border-bottom:3px solid #b8860b}
+</style><meta name="agx-build" content="2026-12-12-dinheiro-cesta">
+</head><body><!-- QUANTO TA? v2 — sala dourada (familia BOLSO) --><div class="wrap">
+<div class="mast" style="display:flex;align-items:center">AGAINDEX<span class="langsel"><a href="../" style="color:#bbb">PT</a><a href="../en/" style="color:#bbb">EN</a><a class="on" aria-current="true" href="./" style="color:#ffd34d">日本語</a></span></div><!-- v2.3: poder de compra, o que meu salario faz, comparador de cidades, grafico de 10 anos e slots de leitura -->
+<div class="meta" style="margin-top:8px"><a href="../../diretorio/ja/michi-no-eki.html">← 道の駅：1,234駅</a></div>
+
+ <h1>今<span class="dourado">いくら？</span></h1>
+ <div class="meta">日本の暮らしの買い物かご：お米と燃料がいくらか — そして、みんながいくら払ったと言うか。<b>混ざらない三つの層</b>があります。出典と日付つきの公式ファイルから取るカルタローの収集、政府の公式スタンプであるe-Statの月次CPI、そして払った人の報告（<b>未確認</b>のまま公開）。</div>
+
+ <div class="heroi">
+  <div id="heroi-corpo"><div class="note" style="color:#5c4a00">今週のかごを読み込み中…</div></div>
+  <div class="carimbo-wrap" id="selo-carimbo"></div>
+  <div class="leitura" id="heroi-leitura" style="display:none"></div>
+ </div>
+
+ <div class="painel"><div class="who ouro">私たちの収集 — カルタロー</div>
+  <div id="coleta"><div class="note pad">今週の収集を読み込み中…</div></div>
+ </div>
+
+ <div class="painel selo"><div class="who">公式スタンプ — 日本政府 · 月次CPI</div>
+  <div id="selo-oficial"><div class="note">公式スタンプを読み込み中…</div></div>
+ </div>
+
+ <div class="leitura" id="selo-leitura" style="display:none"></div>
+
+ <div class="painel" id="painel-varejo" style="display:none"><div class="who ouro" id="varejo-who">今月の公式価格 — 日本政府 · 月次小売</div>
+  <div id="preco-oficial"></div>
+ </div>
+ <div class="painel" id="painel-comparador" style="display:none"><div class="who ouro">都市比較 — 日本中で同じかご</div>
+  <div id="comparador"></div>
+ </div>
+
+ <div class="painel" id="painel-poder" style="display:none"><div class="who ouro">購買力 — あなたの給料 × 公式価格</div>
+  <div id="poder"></div>
+ </div>
+
+
+ <div class="painel mc"><div class="who">私のかご — この端末の中だけ</div>
+  <div class="note" style="padding:10px 14px 0">家で月にどれだけ使うかを入れると、収集価格であなたのかごがいくらか — そして最初に収集した週にいくらだったかが見えます。スタータープロフィール、あなたのかごの<b>価格の写真</b>（この端末の中の、あなたの履歴）、保存や投稿用の<b>カード</b>があります。数量は<b>この端末の中だけ</b>に残ります（外に出ません、アカウントも登録もなし）。</div>
+  <div id="minha-cesta"><div class="note">価格を読み込み中…</div></div>
+ </div>
+
+ <div class="povo-form"><div class="who">いくら払いましたか？</div>
+  <div class="corpo">
+  <div class="note">かごの品を買いましたか？払った額を教えてください — <b>「払った人の声」、未確認</b>として入ります。私たちは確認せず、公式収集と混ぜません。名前も登録もなし。この端末では品ごとに一回まで。</div>
+  <div class="prow">品目： <select id="qp-item">
+   <option value="arroz5kg">お米 5 kg</option>
+   <option value="gasolina">ガソリン（リットル）</option>
+   <option value="diesel">軽油（リットル）</option>
+   <option value="lampiao">灯油（18 L）</option>
+   <option value="outro">かごの他の品</option>
+  </select></div>
+  <div class="prow">払った価格： ¥ <input type="number" id="qp-preco" min="1" max="1000000" step="any" inputmode="decimal" placeholder="例：2780"></div>
+  <div class="prow">市： <input type="text" id="qp-cidade" maxlength="80" placeholder="例：行田市（任意）"></div>
+  <button class="mapbtn" id="qp-btn">報告する</button> <span class="note" id="qp-msg"></span>
+  </div>
+ </div>
+
+ <div class="povo"><div class="who">払った人の声（未確認）</div>
+  <div id="relatos"><div class="note">報告を読み込み中…</div></div>
+  <div class="note">訪問者が払ったと言う価格です。ここで価格を確かめるのは上の層の公式収集 — 報告は、ラベルつきで街が話している声です。</div>
+ </div>
+
+ <div class="seal">収集の出典：お米 — 農林水産省 KSP-POS、5 kg米の週次全国平均。燃料 — 資源エネルギー庁、石油製品価格の週次調査、埼玉分。かご指数は最初に収集した週を100とします。Againdexの家のページ、カルタローが配信。</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fmt(v){
+  if(v === null || v === undefined || isNaN(Number(v))) return '—';
+  const n = Number(v);
+  if(Math.abs(n - Math.round(n)) < 0.001) return Math.round(n).toLocaleString('ja-JP');
+  return n.toLocaleString('ja-JP',{minimumFractionDigits:1, maximumFractionDigits:1});
+}
+function fmtPct(v){
+  if(v === null || v === undefined || isNaN(Number(v))) return '—';
+  const n = Number(v);
+  return (n > 0 ? '+' : '') + n.toLocaleString('ja-JP',{minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+}
+const ITENS = {arroz5kg:'お米 5 kg', gasolina:'ガソリン（リットル）', diesel:'軽油（リットル）', lampiao:'灯油（18 L）', outro:'かごの他の品'};
+const SB_URL = 'https://epfntdlcewejocymrmxh.supabase.co';
+const SB_KEY = 'sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI';
+
+// ---------- series da coleta (mesma ordem do caderno; 'cor' = cor do cartao) ----------
+function dm(iso){ const p = (iso || '').split('-'); return p.length === 3 ? Number(p[1]) + '月' + Number(p[2]) + '日' : (iso || ''); }
+const SERIES = [
+ {id:'arroz5kg', nome:'お米 5 kg（全体の平均）', curto:'お米 5 kg', suf:'', mcUnid:'5 kg袋', mcDef:1, cor:'#C9920A',
+  valor:e => e.arroz && e.arroz.preco_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'全国'},
+ {id:'arroz_marca', nome:'銘柄米 5 kg', curto:'銘柄米', suf:'', mcUnid:'5 kg袋', mcDef:0, cor:'#7C5CBF',
+  valor:e => e.arroz && e.arroz.marca_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'全国'},
+ {id:'arroz_mistura', nome:'ブレンド米・PB米 5 kg', curto:'ブレンド米', suf:'', mcUnid:'5 kg袋', mcDef:0, cor:'#9C6B30',
+  valor:e => e.arroz && e.arroz.mistura_5kg, data:e => e.arroz && e.arroz.semana, tipo:'semana', fonte:e => e.arroz && e.arroz.fonte, area:'全国'},
+ {id:'gasolina', nome:'ガソリン（リットル）', curto:'ガソリン', suf:'/L', mcUnid:'リットル', mcDef:40, cor:'#E07B00',
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.gasolina_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'haioku', nome:'ハイオク（リットル）', curto:'Haioku', suf:'/L', mcUnid:'リットル', mcDef:0, cor:'#2F5DA8',
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.haioku_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'diesel', nome:'軽油（リットル）', curto:'軽油', suf:'/L', mcUnid:'リットル', mcDef:0, cor:'#607D8B',
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.diesel_l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'lampiao', nome:'灯油・店頭（18 L）', curto:'灯油（店頭）', suf:'', mcUnid:'18 L缶', mcDef:0, cor:'#B3541E',
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'},
+ {id:'lampiao_entrega', nome:'灯油・配達（18 L）', curto:'灯油（配達）', suf:'', mcUnid:'18 L缶', mcDef:0, cor:'#A03D63',
+  valor:e => e.combustivel_saitama && e.combustivel_saitama.lampiao_entrega_18l, data:e => e.combustivel_saitama && e.combustivel_saitama.levantamento, tipo:'data', fonte:e => e.combustivel_saitama && e.combustivel_saitama.fonte, area:'Saitama'}
+];
+function rotuloData(s, e){
+  const d = s.data(e); if(!d) return '';
+  return s.tipo === 'semana' ? dm(d.split('/')[0]) : dm(d);
+}
+function rotuloPeriodo(s, e){
+  const d = s.data(e); if(!d) return '';
+  return s.tipo === 'semana' ? '週：' + dm(d.split('/')[0]) : '調査 ' + dm(d);
+}
+function pontosDaSerie(s, cad){
+  const pts = [];
+  (cad || []).forEach(e => {
+    const v = s.valor(e);
+    if(v !== null && v !== undefined && !isNaN(Number(v))) pts.push({valor:Number(v), rotulo:rotuloData(s, e), periodo:rotuloPeriodo(s, e), entrada:e});
+  });
+  return pts;
+}
+function grafSerie(pts, cor){
+  cor = cor || '#000';
+  const ult = pts.slice(-12);
+  const W = 320, H = 80, BASE = 62, TOP = 10;
+  const max = Math.max.apply(null, ult.map(p => p.valor));
+  const n = ult.length, passo = (W - 8) / n, bw = Math.min(46, passo - 8);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="価格の履歴">';
+  ult.forEach((p, i) => {
+    const bh = Math.max(3, (p.valor / max) * (BASE - TOP));
+    const x = 4 + i * passo + (passo - bw) / 2, y = BASE - bh;
+    const op = i === n - 1 ? '' : ' fill-opacity="0.35"';
+    s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + cor + '"' + op + '/>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" font-size="9" text-anchor="middle" fill="#333">' + fmt(p.valor) + '</text>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (BASE + 12) + '" font-size="8.5" text-anchor="middle" fill="#888">' + esc(p.rotulo) + '</text>';
+  });
+  s += '<line x1="0" y1="' + BASE + '" x2="' + W + '" y2="' + BASE + '" stroke="#ddd" stroke-width="1"/>';
+  return s + '</svg>';
+}
+
+// ---------- HEROI — indice, manchetes e quem mais mexeu (so com dado real) ----------
+function renderHeroi(){
+  const box = $('heroi-corpo');
+  if(!box || !CAD || !CAD.length) return;
+  const ultE = CAD[CAD.length - 1];
+  let h = '';
+  if(ultE.indice && ultE.indice.cesta !== null && ultE.indice.cesta !== undefined){
+    h += '<div class="heroi-rotulo">かご指数</div>' +
+         '<div class="heroi-num">' + fmt(ultE.indice.cesta) + '</div>' +
+         '<div class="heroi-base">100＝最初に収集した週</div>';
+  }
+  const MANCHETES = ['arroz5kg', 'gasolina', 'diesel', 'lampiao'];
+  let man = '';
+  MANCHETES.forEach(id => {
+    const s = SERIES.find(x => x.id === id);
+    const v = s && s.valor(ultE);
+    if(v === null || v === undefined) return;
+    man += '<span class="manchete"><b>' + esc(s.curto) + '</b> ¥' + fmt(v) + esc(s.suf) + '</span>';
+  });
+  if(man) h += '<div class="manchetes">' + man + '</div>';
+  let mov = null;
+  SERIES.forEach(s => {
+    const pts = pontosDaSerie(s, CAD);
+    if(pts.length >= 2){
+      const dv = (pts[pts.length - 1].valor / pts[pts.length - 2].valor - 1) * 100;
+      if(!mov || Math.abs(dv) > Math.abs(mov.dv)) mov = {s: s, dv: dv};
+    }
+  });
+  if(mov){
+    h += '<div class="mover">今週いちばん動いたのは：<b>' + esc(mov.s.curto) + '</b> ' +
+         '<span class="chip ' + (mov.dv > 0 ? 'sobe' : (mov.dv < 0 ? 'cai' : '')) + '">' + fmtPct(mov.dv) + '</span></div>';
+  }else{
+    h += '<div class="mover">シリーズ開始直後 — いちばん動いた品は次回の週次収集で登場します。</div>';
+  }
+  box.innerHTML = h;
+}
+
+// ---------- (a) NOSSA COLETA + histórico ----------
+let CAD = null;
+async function carregaColeta(){
+  const box = $('coleta');
+  try{
+    const r = await fetch('../../indice-vida.json');
+    if(!r.ok) throw new Error('http ' + r.status);
+    const cad = await r.json();
+    if(!Array.isArray(cad) || !cad.length) throw new Error('vazio');
+    CAD = cad;
+    const ultE = cad[cad.length - 1];
+    let cards = '';
+    SERIES.forEach(s => {
+      const pts = pontosDaSerie(s, cad);
+      if(!pts.length) return;
+      const ult = pts[pts.length - 1];
+      cards += '<div class="card" style="border-color:' + s.cor + ';border-top:8px solid ' + s.cor + '">' +
+           '<div class="card-nome" style="color:' + s.cor + '">' + esc(s.nome) + '</div>' +
+           '<div class="card-preco">¥' + fmt(ult.valor) + '<span class="suf">' + esc(s.suf) + '</span></div>' +
+           '<div class="meta">' + esc(s.area) + ' · ' + esc(ult.periodo) + '</div>' +
+           '<div class="hist">' + grafSerie(pts, s.cor) + '</div>';
+      if(pts.length >= 2){
+        const ant = pts[pts.length - 2], prim = pts[0];
+        const vSem = (ult.valor / ant.valor - 1) * 100;
+        const vBase = (ult.valor / prim.valor - 1) * 100;
+        cards += '<div class="card-var"><span class="chip ' + (vSem > 0 ? 'sobe' : (vSem < 0 ? 'cai' : '')) + '">' + fmtPct(vSem) + ' 今週</span>' +
+                 ' <span class="meta">開始時から ' + esc(prim.rotulo) + ': <b>' + fmtPct(vBase) + '</b></span></div>';
+      }else{
+        cards += '<div class="card-var"><span class="chip comeco">シリーズ開始</span>' +
+                 ' <span class="meta">比較は次回の週次収集で登場します。</span></div>';
+      }
+      const f = s.fonte(ultE);
+      if(f) cards += '<div class="note">出典：' + esc(f) + '</div>';
+      cards += '</div>';
+    });
+    if(!cards) throw new Error('sem itens');
+    let h = '<div class="cards">' + cards + '</div>';
+    if(ultE.coletado_em) h += '<div class="note" style="padding:0 14px 12px">カルタローが収集：' + esc(ultE.coletado_em) + '.</div>';
+    box.innerHTML = h;
+    renderHeroi();
+    renderLeituraHeroi();
+  }catch(err){
+    CAD = null;
+    box.innerHTML = '<div class="note pad">今週の収集は現在利用できません。</div>';
+    const hb = $('heroi-corpo');
+    if(hb) hb.innerHTML = '<div class="note" style="color:#5c4a00">今週の収集は現在利用できません。</div>';
+  }
+  renderMinhaCesta();
+}
+
+// ---------- (b) MINHA CESTA — só neste aparelho ----------
+const MC_KEY = 'minhaCesta1';
+const MC_INICIO_KEY = 'minhaCestaInicio';
+// Itens mensais da cesta: camada oficial do mes (varejo e-Stat, precos-varejo.json).
+// Unidade NUNCA inventada: o arquivo nao afirma unidade pra ovo/leite, entao a
+// quantidade e "unidade(s)" do produto, identificado pelo nome verbatim do arquivo.
+// Se o arquivo nao chegar, as duas linhas ficam desligadas em silencio.
+let VAR = null;
+const MC_MENSAIS = [
+ {id:'ovos', curto:'卵', mcUnid:'個', mcDef:0, cor:'#B8860B',
+  acha:precos => (precos || []).find(p => (p.item || '').indexOf('鶏卵') >= 0)},
+ {id:'leite', curto:'牛乳', mcUnid:'個', mcDef:0, cor:'#7A8450',
+  acha:precos => (precos || []).find(p => (p.item || '').indexOf('牛乳') >= 0)}
+];
+function mcEntradaMensal(m){
+  if(!VAR || !Array.isArray(VAR.precos)) return null;
+  const p = m.acha(VAR.precos);
+  if(!p || p.preco_yen === null || p.preco_yen === undefined || isNaN(Number(p.preco_yen))) return null;
+  return p;
+}
+function mcPrecosAtuais(){
+  const out = {};
+  if(CAD && CAD.length){
+    const ultE = CAD[CAD.length - 1];
+    SERIES.forEach(s => {
+      const v = s.valor(ultE);
+      if(v !== null && v !== undefined && !isNaN(Number(v))) out[s.id] = Number(v);
+    });
+  }
+  MC_MENSAIS.forEach(m => {
+    const p = mcEntradaMensal(m);
+    if(p) out[m.id] = Number(p.preco_yen);
+  });
+  return out;
+}
+function mcQuantidades(){
+  let q = {};
+  try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
+  const out = {};
+  SERIES.forEach(s => {
+    const v = Number(q[s.id]);
+    out[s.id] = isNaN(v) || v < 0 ? s.mcDef : v;
+  });
+  MC_MENSAIS.forEach(m => {
+    const v = Number(q[m.id]);
+    out[m.id] = isNaN(v) || v < 0 ? m.mcDef : v;
+  });
+  return out;
+}
+// Foto dos precos: tirada no PRIMEIRO salvamento na versao nova (mcSet/mcPreset).
+// A cesta salva (minhaCesta1) nunca e apagada por isso — a foto e outro arquivo.
+function mcFoto(){
+  try{
+    const f = JSON.parse(localStorage.getItem(MC_INICIO_KEY) || 'null');
+    return f && f.precos && typeof f.precos === 'object' ? f : null;
+  }catch(e){ return null; }
+}
+function mcGaranteFoto(){
+  if(mcFoto()) return;
+  const precos = mcPrecosAtuais();
+  if(!Object.keys(precos).length) return;
+  const q = mcQuantidades();
+  let total = 0;
+  Object.keys(precos).forEach(id => { if(q[id]) total += q[id] * precos[id]; });
+  try{ localStorage.setItem(MC_INICIO_KEY, JSON.stringify({data:new Date().toISOString(), precos:precos, total:total})); }catch(e){}
+}
+function mcSet(id, val){
+  const n = Number(val);
+  let q = {};
+  try{ q = JSON.parse(localStorage.getItem(MC_KEY) || '{}') || {}; }catch(e){ q = {}; }
+  q[id] = isNaN(n) || n < 0 ? 0 : n;
+  try{ localStorage.setItem(MC_KEY, JSON.stringify(q)); }catch(e){}
+  mcGaranteFoto();
+  renderMinhaCesta();
+}
+// Perfis: SUGESTOES de ponto de partida (nao sao medias oficiais) — a pagina diz isso.
+const MC_PRESETS = {
+  solteiro:{q:{arroz5kg:1, ovos:2, leite:4, gasolina:20}},
+  casal:{q:{arroz5kg:2, ovos:3, leite:6, gasolina:40}},
+  familia:{q:{arroz5kg:3, ovos:4, leite:10, gasolina:60}}
+};
+function mcPreset(nome){
+  const p = MC_PRESETS[nome];
+  if(!p) return;
+  const q = {};
+  SERIES.forEach(s => { q[s.id] = 0; });
+  MC_MENSAIS.forEach(m => { q[m.id] = 0; });
+  Object.keys(p.q).forEach(id => { q[id] = p.q[id]; });
+  try{ localStorage.setItem(MC_KEY, JSON.stringify(q)); }catch(e){}
+  mcGaranteFoto();
+  renderMinhaCesta();
+}
+function mcApagar(){
+  try{ localStorage.removeItem(MC_KEY); localStorage.removeItem(MC_INICIO_KEY); }catch(e){}
+  renderMinhaCesta();
+}
+// Historia pessoal: as MESMAS quantidades de hoje, precos da foto x precos de hoje.
+function mcHistoriaCalc(){
+  const foto = mcFoto();
+  if(!foto) return null;
+  const q = mcQuantidades();
+  const hoje = mcPrecosAtuais();
+  let antes = 0, agora = 0, tem = false, fora = [], mover = null;
+  SERIES.concat(MC_MENSAIS).forEach(s => {
+    const qt = q[s.id];
+    if(!qt) return;
+    const pf = foto.precos[s.id], pa = hoje[s.id];
+    if(pf !== null && pf !== undefined && pa !== null && pa !== undefined){
+      antes += qt * Number(pf); agora += qt * Number(pa); tem = true;
+      const imp = (Number(pa) - Number(pf)) * qt;
+      if(imp !== 0 && (!mover || Math.abs(imp) > Math.abs(mover.impacto))) mover = {curto:s.curto, impacto:imp};
+    }else{
+      fora.push(s.curto);
+    }
+  });
+  if(!tem) return {foto:foto, tem:false, fora:fora};
+  const d = new Date(foto.data);
+  const mesAno = isNaN(d) ? '' : d.getFullYear() + '年' + MESES_PT[d.getMonth()];
+  return {foto:foto, tem:true, antes:antes, agora:agora, dv:(agora / antes - 1) * 100, mesAno:mesAno, mover:mover, fora:fora};
+}
+function renderMinhaCesta(){
+  const box = $('minha-cesta');
+  if(!box) return;
+  if(!CAD || !CAD.length){
+    box.innerHTML = '<div class="note">現在、収集価格がありません — 少し待って再試行してください。</div>';
+    return;
+  }
+  const ultE = CAD[CAD.length - 1], primE = CAD[0];
+  const q = mcQuantidades();
+  const precos = mcPrecosAtuais();
+  let h = '<div class="mc-presets"><span class="note"><b>スタータープロフィール</b> — 出発点の提案で、公式平均では<b>ありません</b>。家の量に合わせてください：</span><br>' +
+    '<button class="mapbtn" onclick="mcPreset(\'solteiro\')">一人暮らし</button> ' +
+    '<button class="mapbtn" onclick="mcPreset(\'casal\')">二人暮らし</button> ' +
+    '<button class="mapbtn" onclick="mcPreset(\'familia\')">家族</button></div>';
+  SERIES.forEach(s => {
+    const pu = s.valor(ultE);
+    if(pu === null || pu === undefined) return;
+    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(s.curto) + '</b> <span class="note">¥' + fmt(pu) + esc(s.suf) + '</span> <span class="mc-tag">週次収集</span></span>' +
+         '<input type="number" min="0" step="any" inputmode="decimal" value="' + q[s.id] + '" onchange="mcSet(\'' + s.id + '\', this.value)" aria-label="数量：' + esc(s.curto) + '"> <span class="note">' + esc(s.mcUnid) + ' / 月</span></div>';
+  });
+  const areaMensal = VAR && VAR.area === 'さいたま市' ? 'Saitama-shi' : (VAR && VAR.area ? VAR.area : '');
+  MC_MENSAIS.forEach(m => {
+    const p = mcEntradaMensal(m);
+    if(!p) return; // sem o arquivo oficial do mes, a linha fica desligada em silencio
+    h += '<div class="mc-row"><span class="mc-nome"><b>' + esc(m.curto) + '</b> <span class="note">¥' + fmt(p.preco_yen) + '</span> <span class="mc-tag">今月の公式 · ' + esc(areaMensal) + '</span>' +
+         '<br><span class="note">' + esc(p.item) + '</span></span>' +
+         '<input type="number" min="0" step="any" inputmode="decimal" value="' + q[m.id] + '" onchange="mcSet(\'' + m.id + '\', this.value)" aria-label="数量：' + esc(m.curto) + '"> <span class="note">' + esc(m.mcUnid) + ' / 月</span></div>';
+  });
+  // totais: hoje = tudo que tem preco atual; comparacao = so itens com preco nas DUAS pontas
+  let hoje = 0, temHoje = false, antes = 0, hojeComp = 0, temComp = false, semHist = [];
+  SERIES.forEach(s => {
+    const qt = q[s.id]; if(!qt) return;
+    const pu = s.valor(ultE), pa = s.valor(primE);
+    if(pu !== null && pu !== undefined){ hoje += qt * Number(pu); temHoje = true; }
+    if(CAD.length >= 2 && pu !== null && pu !== undefined && pa !== null && pa !== undefined){
+      antes += qt * Number(pa); hojeComp += qt * Number(pu); temComp = true;
+    }else if(CAD.length >= 2 && pu !== null && pu !== undefined){
+      semHist.push(s.curto);
+    }
+  });
+  MC_MENSAIS.forEach(m => {
+    const qt = q[m.id]; if(!qt) return;
+    const pu = precos[m.id];
+    if(pu !== null && pu !== undefined){ hoje += qt * pu; temHoje = true; }
+  });
+  h += '<div class="mc-total">';
+  if(temHoje){
+    h += '<span class="big">今日のあなたのかご：¥' + fmt(hoje) + '/月</span>';
+  }else{
+    h += '<span class="note">数量を入れて、かごの費用を見てください。</span>';
+  }
+  if(CAD.length >= 2 && temComp){
+    const dv = (hojeComp / antes - 1) * 100;
+    h += '<br><span class="meta">最初に収集した週、この同じかごは <b>¥' + fmt(antes) + '</b> → 今日 <b>¥' + fmt(hojeComp) + '</b> (<b>' + fmtPct(dv) + '</b>)</span>';
+    if(semHist.length) h += '<br><span class="note">比較の外（最初の週に価格なし）：' + esc(semHist.join(', ')) + '.</span>';
+  }else if(CAD.length < 2){
+    h += '<br><span class="note">過去との比較は、二週目の収集が届いたときに登場します。</span>';
+  }
+  // troca real, da mesma camada semanal: arroz de marca -> arroz mistura
+  const qMarca = q['arroz_marca'] || 0;
+  if(qMarca > 0 && precos['arroz_marca'] !== undefined && precos['arroz_mistura'] !== undefined){
+    const dif = precos['arroz_marca'] - precos['arroz_mistura'];
+    if(dif > 0){
+      h += '<div class="mc-swap"><b>銘柄米</b>（¥' + fmt(precos['arroz_marca']) + '）を<b>ブレンド</b>（¥' + fmt(precos['arroz_mistura']) + '）に替えると：<b>−¥' + fmt(dif) + '／袋</b> → <b>−¥' + fmt(dif * qMarca) + '/月</b>（あなたの使用量で）。どちらの価格も週次収集から — 計算はそれだけ、説教なし。</div>';
+    }
+  }
+  // historia pessoal: a foto dos precos
+  if(!mcFoto()){
+    h += '<br><span class="note">📷 あなたの履歴は今日から：かごを最初に調整したとき、価格の写真を撮ります — それ以降、<b>あなた</b>のかごが写真からどれだけ動いたか、何がいちばん重かったかが見えます。</span>';
+  }else{
+    const hist = mcHistoriaCalc();
+    if(hist && hist.tem && hist.agora !== hist.antes){
+      const dv = hist.dv;
+      h += '<br><span class="meta">📷 あなたのかご（' + esc(hist.mesAno) + '・価格の写真）：<b>¥' + fmt(hist.antes) + '</b> → 今日：<b>¥' + fmt(hist.agora) + '</b> (<b>' + (dv > 0 ? '▲ ' : '▼ ') + fmtPct(dv) + '</b>)</span>';
+      if(hist.mover){
+        h += '<br><span class="meta">' + (hist.mover.impacto > 0 ? 'いちばん重かったもの：' : '財布をいちばん楽にしたもの：') + '<b>' + esc(hist.mover.curto) + '</b> ' + (hist.mover.impacto > 0 ? '+' : '−') + '¥' + fmt(Math.abs(hist.mover.impacto)) + '（写真から）</span>';
+      }
+      if(hist.fora.length) h += '<br><span class="note">写真の外（記録された価格なし）：' + esc(hist.fora.join(', ')) + '.</span>';
+    }else if(hist && hist.tem){
+      h += '<br><span class="note">📷 価格の写真：' + esc(hist.mesAno) + ' — かごの比較は、価格が動いたときに登場します。</span>';
+    }
+  }
+  h += '<br><button class="mapbtn" onclick="mcCartao()">カードを作る</button> <button class="mapbtn" onclick="mcApagar()">かごを消す</button></div>';
+  box.innerHTML = h;
+  atualizaPoderCestas();
+}
+// ---------- (b2) CARTAO DA MINHA CESTA — PNG 1080x1350 (4:5), so com numero real ----------
+function mcCartaoDados(){
+  const q = mcQuantidades();
+  const precos = mcPrecosAtuais();
+  let total = 0, tem = false;
+  Object.keys(precos).forEach(id => { if(q[id]){ total += q[id] * precos[id]; tem = true; } });
+  const hist = mcHistoriaCalc();
+  let historia = '今、記録を始めたところ';
+  if(hist && hist.tem && hist.agora !== hist.antes){
+    historia = 'あなたのかご（' + hist.mesAno + '）：¥' + fmt(hist.antes) + ' → 今日 ¥' + fmt(hist.agora) + ' (' + fmtPct(hist.dv) + ')';
+  }
+  let mover = '';
+  if(hist && hist.tem && hist.mover){
+    mover = (hist.mover.impacto > 0 ? 'いちばん重かったもの：' : 'いちばん楽にしたもの：') + hist.mover.curto + ' ' + (hist.mover.impacto > 0 ? '+' : '−') + '¥' + fmt(Math.abs(hist.mover.impacto));
+  }
+  return {total:tem ? total : 0, totalTxt:'¥' + fmt(total) + '/月', historia:historia, mover:mover, endereco:'wrongandugly.github.io/Karutaro/cesta/ja'};
+}
+function mcQuebra(x, texto, maxW){
+  const palavras = String(texto).split(' ');
+  const linhas = [];
+  let atual = '';
+  palavras.forEach(p => {
+    const t = atual ? atual + ' ' + p : p;
+    if(atual && x.measureText(t).width > maxW){ linhas.push(atual); atual = p; }
+    else atual = t;
+  });
+  if(atual) linhas.push(atual);
+  return linhas;
+}
+function mcCartao(){
+  const d = mcCartaoDados();
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1350;
+  const x = cv.getContext('2d');
+  if(!x) return;
+  x.fillStyle = '#FFF9EC'; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = '#000000'; x.fillRect(0, 0, 1080, 118);
+  x.fillStyle = '#FFFFFF'; x.textAlign = 'center';
+  x.font = '900 52px Arial, sans-serif';
+  x.fillText('A G A I N D E X', 540, 76);
+  x.fillStyle = '#FFB703'; x.fillRect(56, 168, 968, 600);
+  x.strokeStyle = '#000000'; x.lineWidth = 6; x.strokeRect(56, 168, 968, 600);
+  x.fillStyle = '#000000';
+  x.font = '900 58px Arial, sans-serif';
+  x.fillText('今いくら？', 540, 272);
+  x.font = '900 84px Arial, sans-serif';
+  x.fillText('私のかご', 540, 378);
+  x.fillStyle = '#5C4300';
+  x.font = '900 148px Arial, sans-serif';
+  x.fillText('¥' + fmt(d.total), 540, 548);
+  x.fillStyle = '#000000';
+  x.font = 'bold 44px Arial, sans-serif';
+  x.fillText('月あたり', 540, 618);
+  x.fillStyle = '#5C4A00';
+  x.font = '28px Arial, sans-serif';
+  x.fillText('日本の暮らしの買い物かご、カルタロー収集価格で', 540, 706);
+  x.fillStyle = '#000000';
+  x.font = 'bold 40px Arial, sans-serif';
+  let yy = 884;
+  mcQuebra(x, d.historia, 940).forEach(l => { x.fillText(l, 540, yy); yy += 56; });
+  if(d.mover){
+    x.font = 'bold 38px Arial, sans-serif';
+    x.fillText(d.mover, 540, yy + 18);
+  }
+  x.fillStyle = '#000000'; x.fillRect(0, 1232, 1080, 118);
+  x.fillStyle = '#FFFFFF'; x.font = 'bold 34px Arial, sans-serif';
+  x.fillText(d.endereco, 540, 1304);
+  if(cv.toBlob){
+    cv.toBlob(b => {
+      if(!b) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'watashi-no-kago.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { try{ URL.revokeObjectURL(a.href); }catch(e){} }, 4000);
+    });
+  }
+}
+
+// ---------- (c) QUEM PAGOU DIZ — faixa de relatos ----------
+const MAPA_COLETA = {arroz5kg:'arroz5kg', gasolina:'gasolina', diesel:'diesel', lampiao:'lampiao'};
+function coletaDoItem(item){
+  const sid = MAPA_COLETA[item];
+  if(!sid || !CAD || !CAD.length) return null;
+  const s = SERIES.find(x => x.id === sid);
+  const ultE = CAD[CAD.length - 1];
+  const v = s.valor(ultE);
+  if(v === null || v === undefined) return null;
+  return {valor:Number(v), suf:s.suf, periodo:rotuloPeriodo(s, ultE)};
+}
+async function carregaRelatos(){
+  const box = $('relatos');
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/precos_resumo?select=*',
+      {headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY}});
+    if(!r.ok) throw new Error('sb ' + r.status);
+    const rows = await r.json();
+    const com = rows.filter(x => Number(x.relatos) >= 1);
+    if(!com.length){
+      box.innerHTML = '<div class="note">まだ報告がありません — 最初の一つは、上のフォームからあなたのかもしれません。</div>';
+      return;
+    }
+    box.innerHTML = com.map(x => {
+      let rec = '';
+      if(x.recente){ const d = new Date(x.recente); if(!isNaN(d)) rec = ' · 最新：' + d.toLocaleDateString('ja-JP'); }
+      const faixa = x.relatos + (Number(x.relatos) === 1 ? ' 件の報告' : ' 件の報告') + ' · ¥' + fmt(x.min_yen) + ' 〜 ¥' + fmt(x.max_yen) + rec;
+      const col = coletaDoItem(x.item);
+      if(col){
+        return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b><br>' +
+               '私たちの収集 <b>¥' + fmt(col.valor) + esc(col.suf) + '</b> <span class="note">(' + esc(col.periodo) + ')</span>' +
+               ' &nbsp;|&nbsp; 払った人の声：中央値 <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + faixa + '</span></div>';
+      }
+      return '<div class="line"><b>' + esc(ITENS[x.item] || x.item) + '</b> — 報告の中央値 <b>¥' + fmt(x.mediana_yen) + '</b><br><span class="note">' + faixa + '</span></div>';
+    }).join('');
+  }catch(err){
+    box.innerHTML = '<div class="note">報告は現在利用できません。</div>';
+  }
+}
+
+// ---------- (d) QUEM PAGOU DIZ — formulario ----------
+function jaRelatou(item){
+  try{ return !!localStorage.getItem('qpd1:' + item); }catch(e){ return false; }
+}
+function atualizaForm(){
+  const item = $('qp-item').value;
+  const btn = $('qp-btn'), msg = $('qp-msg');
+  if(jaRelatou(item)){
+    btn.disabled = true;
+    msg.textContent = 'この品はこの端末で報告済みです。ありがとう！';
+  }else{
+    btn.disabled = false;
+    msg.textContent = '';
+  }
+}
+$('qp-item').addEventListener('change', atualizaForm);
+$('qp-btn').onclick = async () => {
+  const item = $('qp-item').value;
+  const preco = Number($('qp-preco').value);
+  const cidade = $('qp-cidade').value.trim();
+  const btn = $('qp-btn'), msg = $('qp-msg');
+  if(jaRelatou(item)){ atualizaForm(); return; }
+  if(!preco || preco <= 0){ msg.textContent = '払った価格を入れてください。'; return; }
+  btn.disabled = true; msg.textContent = '記録中…';
+  const body = {item: item, preco_yen: preco, cidade: cidade ? cidade : null, rotulo: 'relato-nao-conferido'};
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/precos_relatos', {method: 'POST',
+      headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+      body: JSON.stringify(body)});
+    if(!r.ok) throw new Error('sb ' + r.status);
+    try{ localStorage.setItem('qpd1:' + item, '1'); }catch(e){}
+    msg.textContent = 'ありがとう — 報告は「払った人の声」、未確認として入ります。';
+    carregaRelatos();
+  }catch(err){
+    btn.disabled = false;
+    msg.textContent = '今は記録できませんでした。少し待って再試行してください。';
+  }
+};
+
+// ---------- (e) SELO OFICIAL — e-Stat (IPC mensal) ----------
+// Codigo de tempo mensal da e-Stat (sistema oficial de codigos de tempo, documento
+// da propria e-Stat): [ano 4][tipo 1: 0 = ano civil][meio-periodo 1: 0 = sem recorte]
+// [periodo 4 = mes de inicio (2) + mes de fim (2)]. Num mes avulso, inicio == fim:
+// 0101 = janeiro, 0202 = fevereiro, ..., 1010 = outubro, 1212 = dezembro.
+// Ancora provada em producao: "2026001010" = outubro de 2026 (o coletor gravou esse
+// codigo na divulgacao do IPC de outubro, em 2026-11-27). Periodo com inicio != fim
+// (trimestre, semestre) ou codigo fora do padrao devolve null — nunca chutamos um mes.
+const MESES_PT = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+function estatMes(cod){
+  if(!/^\d{10}$/.test(cod || '')) return null;
+  if(cod.charAt(4) !== '0' || cod.charAt(5) !== '0') return null; // so ano civil (tipo 0), sem recorte de semestre
+  const ano = Number(cod.slice(0, 4));
+  const ini = Number(cod.slice(6, 8));
+  const fim = Number(cod.slice(8, 10));
+  if(!ano || ini < 1 || ini > 12 || ini !== fim) return null;
+  return {ano: ano, mes: ini};
+}
+async function carregaSeloOficial(){
+  const box = $('selo-oficial');
+  try{
+    const r = await fetch('../../indice-estat.json');
+    if(!r.ok) throw new Error('http ' + r.status);
+    const cad = await r.json();
+    const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
+    if(!e || e.cpi_total_yoy_pct === null || e.cpi_total_yoy_pct === undefined) throw new Error('vazio');
+    const ref = estatMes(e.mes);
+    if(!ref) throw new Error('mes?');
+    const yoy = Number(e.cpi_total_yoy_pct);
+    if(isNaN(yoy)) throw new Error('yoy?');
+    const sc = $('selo-carimbo');
+    if(sc) sc.innerHTML = '<span class="carimbo-in">公式スタンプ · 日本政府<br><b>' + fmtPct(yoy) + '</b>（12か月）<br>' + ref.ano + '年' + MESES_PT[ref.mes - 1] + '</span>';
+    let h = '<div class="line"><span class="big">' + fmtPct(yoy) + '</span>' +
+      ' <span class="meta"> — 前年同月と比べた日本の価格（消費者物価指数、CPI、全国）</span>' +
+      '<br><span class="meta">基準月：<b>' + ref.ano + '年' + MESES_PT[ref.mes - 1] + '</b> （' + ref.ano + '年' + ref.mes + '月）</span></div>';
+    // grupos por dentro do indice (campo 'itens' da linha mensal; se um dia a
+    // linha vier sem ele, o bloco rende exatamente como antes — sem linha falsa)
+    const GRUPOS_SELO = [['食料', '食料'], ['エネルギー', 'エネルギー'], ['米類', '米類']];
+    if(e.itens && typeof e.itens === 'object'){
+      let rows = '';
+      GRUPOS_SELO.forEach(par => {
+        const v = e.itens[par[0]];
+        if(v === null || v === undefined || isNaN(Number(v))) return;
+        const n = Number(v);
+        rows += '<div class="si-row"><span class="si-nome">' + par[1] + '</span>' +
+                '<span class="chip ' + (n > 0 ? 'sobe' : (n < 0 ? 'cai' : '')) + '">' + fmtPct(n) + '</span>' +
+                '<span class="note">12か月（' + par[0] + '）</span></div>';
+      });
+      if(rows){
+        h += '<div class="selo-itens"><div class="meta"><b>指数の中身</b> — 12か月のグループ：</div>' + rows;
+        const arrozYoy = Number(e.itens['米類']);
+        if(!isNaN(arrozYoy) && arrozYoy < 0) h += '<div class="note">お米は2025年の急騰を返しているところ — だから下落がこれほど大きい。</div>';
+        h += '</div>';
+      }
+    }
+    if(histValido(e.historico)) h += '<div class="selo-itens"><div class="meta"><b>10年の指数</b> — 公式の長い線、月ごと：</div><div id="selo-grafico"></div></div>';
+    h += '<div class="note">素直な読み方：これは政府の公式温度計です — 日本中で12か月に価格がどれだけ上がった（下がった）か。棚の価格ではありません。棚はすぐ上の「私たちの収集」です。各層はその場所に、混ぜずに。</div>';
+    if(e.fonte) h += '<div class="note">出典：' + esc(e.fonte) + '</div>';
+    if(e.coletado_em) h += '<div class="note">カルタローが収集：' + esc(e.coletado_em) + '.</div>';
+    if(e.credito) h += '<div class="note">' + esc(e.credito) + '</div>';
+    box.innerHTML = h;
+    ESTAT = e;
+    HIST = histValido(e.historico) ? e.historico : null;
+    renderGraficoSelo();
+    mostraLeitura($('selo-leitura'), e.leitura_ja);
+    renderPoder();
+  }catch(err){
+    ESTAT = null; HIST = null;
+    box.innerHTML = '<div class="note">公式スタンプは現在利用できません。</div>';
+  }
+}
+
+// ---------- (f) PREÇO OFICIAL DO MÊS — varejo e-Stat (小売物価統計調査) ----------
+// Camada oficial propria: preco medio mensal da pesquisa de varejo do governo,
+// na capital da provincia. Se o arquivo faltar ou vier vazio, o painel nem
+// aparece — nunca numero inventado. Unidade so onde o arquivo afirma uma.
+const VAREJO_GLOSS = [
+ ['コシヒカリ」以外', 'うるち米（その他の品種）'],
+ ['コシヒカリ', 'コシヒカリ'],
+ ['ガソリン', 'ガソリン'],
+ ['鶏卵', '鶏卵'],
+ ['牛乳', '牛乳']
+];
+function glossVarejo(item){
+  const s = item || '';
+  for(let i = 0; i < VAREJO_GLOSS.length; i++){
+    if(s.indexOf(VAREJO_GLOSS[i][0]) >= 0) return VAREJO_GLOSS[i][1];
+  }
+  return '';
+}
+async function carregaVarejo(){
+  const painel = $('painel-varejo'), box = $('preco-oficial');
+  if(!painel || !box) return;
+  try{
+    const r = await fetch('../../precos-varejo.json');
+    if(!r.ok) throw new Error('http ' + r.status);
+    const cad = await r.json();
+    const e = Array.isArray(cad) ? cad[cad.length - 1] : cad;
+    if(!e || !Array.isArray(e.precos) || !e.precos.length) throw new Error('vazio');
+    VAR = e;
+    const ref = estatMes(e.mes_codigo);
+    const mesTxt = ref ? ref.ano + '年' + MESES_PT[ref.mes - 1] : (e.mes || '');
+    const who = $('varejo-who');
+    if(who) who.textContent = '今月の公式価格 — さいたま市' + (mesTxt ? ' · ' + mesTxt.toUpperCase() : '');
+    const areaTxt = e.area === 'さいたま市' ? 'さいたま市 (Saitama-shi)' : (e.area || '');
+    let h = '<div class="pad" style="padding-bottom:0"><span class="big">公式平均価格 — ' + esc(areaTxt) + (mesTxt ? ', ' + mesTxt : '') + '</span>' +
+      '<br><span class="note">県庁所在地の月次公式平均 — 毎週の棚は上の「私たちの収集」です。各層はその場所に、混ぜずに。</span></div>';
+    let cards = '';
+    e.precos.forEach(p => {
+      if(!p || p.preco_yen === null || p.preco_yen === undefined || isNaN(Number(p.preco_yen))) return;
+      const g = glossVarejo(p.item);
+      cards += '<div class="vcard"><div class="card-nome" style="color:#8A6100">' + esc(g || p.item || '') + '</div>' +
+        '<div class="card-preco">¥' + fmt(p.preco_yen) + (p.unidade ? '<span class="suf"> / ' + esc(p.unidade) + '</span>' : '') + '</div>' +
+        '<div class="meta">' + esc(p.item || '') + '</div></div>';
+    });
+    if(!cards) throw new Error('sem itens');
+    h += '<div class="vcards">' + cards + '</div>';
+    h += '<div style="padding:0 14px 12px">';
+    if(e.fonte) h += '<div class="note">出典：' + esc(e.fonte) + '</div>';
+    if(e.coletado_em) h += '<div class="note">カルタローが収集：' + esc(e.coletado_em) + '.</div>';
+    if(e.credito) h += '<div class="note">' + esc(e.credito) + '</div>';
+    h += '</div>';
+    box.innerHTML = h;
+    painel.style.display = '';
+    if(CAD) renderMinhaCesta();
+    renderComparador();
+  }catch(err){
+    painel.style.display = 'none';
+    VAR = null;
+    if(CAD) renderMinhaCesta();
+  }
+}
+
+
+// ---------- (g) LEITURA DO ROBO — slots de veredito (a Parte 3 preenche) ----------
+// Os slots so aparecem se o JSON trouxer o campo 'leitura' (string) na ultima
+// linha. Hoje nenhum arquivo traz — os slots ficam escondidos, sem texto falso.
+function mostraLeitura(el, txt){
+  if(!el) return;
+  if(typeof txt === 'string' && txt.trim()){
+    el.textContent = txt;
+    el.style.display = '';
+  }else{
+    el.style.display = 'none';
+  }
+}
+function renderLeituraHeroi(){
+  const ultE = CAD && CAD.length ? CAD[CAD.length - 1] : null;
+  mostraLeitura($('heroi-leitura'), ultE && ultE.leitura_ja);
+}
+
+// ---------- (h) GRAFICO LONGO DO SELO — 120 meses do indice oficial ----------
+let ESTAT = null, HIST = null, seloCampoAtual = 'total';
+const SELO_CAMPOS = [
+ ['total', '総合', '#B8860B'],
+  ['comida', '食料', '#E07B00'],
+  ['energia', 'エネルギー', '#2F5DA8'],
+  ['arroz', '米類', '#1E7B34']
+];
+function histValido(h){
+  return Array.isArray(h) && h.length >= 2 && h.every(x => x && estatMes(x.mes));
+}
+function grafLinhaIPC(hist, campo, cor){
+  const pts = [];
+  hist.forEach(x => {
+    const v = Number(x[campo]);
+    if(!isNaN(v)) pts.push({v: v, ref: estatMes(x.mes)});
+  });
+  if(pts.length < 2) return '';
+  const W = 640, H = 230, PL = 8, PR = 8, PT = 26, PB = 30;
+  let mn = Math.min.apply(null, pts.map(p => p.v)), mx = Math.max.apply(null, pts.map(p => p.v));
+  const folga = (mx - mn) * 0.12 || 1; mn -= folga; mx += folga;
+  const X = i => PL + (W - PL - PR) * i / (pts.length - 1);
+  const Y = v => PT + (H - PT - PB) * (1 - (v - mn) / (mx - mn));
+  let linha = '', area = '';
+  pts.forEach((p, i) => {
+    const c = (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1) + ' ';
+    linha += c; area += c;
+  });
+  area += 'L' + X(pts.length - 1).toFixed(1) + ' ' + (H - PB) + ' L' + X(0).toFixed(1) + ' ' + (H - PB) + ' Z';
+  let iMn = 0, iMx = 0;
+  pts.forEach((p, i) => { if(p.v < pts[iMn].v) iMn = i; if(p.v > pts[iMx].v) iMx = i; });
+  const rot = p => MESES_PT[p.ref.mes - 1].slice(0, 3) + '/' + p.ref.ano;
+  const rotFull = p => p.ref.ano + '年' + MESES_PT[p.ref.mes - 1];
+  function ponto(i, ancora, dy, txt){
+    const p = pts[i];
+    return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4" fill="' + cor + '" stroke="#fff" stroke-width="1.5"/>' +
+      '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.v) + dy).toFixed(1) + '" font-size="12" font-weight="bold" text-anchor="' + ancora + '" fill="#333">' + txt + '</text>';
+  }
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="10年の価格指数">';
+  s += '<path d="' + area + '" fill="' + cor + '" fill-opacity="0.18"/>';
+  s += '<path d="' + linha + '" fill="none" stroke="' + cor + '" stroke-width="2.5"/>';
+  s += ponto(0, 'start', -8, fmt(pts[0].v) + ' · ' + rot(pts[0]));
+  s += ponto(pts.length - 1, 'end', -8, fmt(pts[pts.length - 1].v) + ' · ' + rot(pts[pts.length - 1]));
+  if(iMx !== 0 && iMx !== pts.length - 1) s += ponto(iMx, 'middle', -8, '最大 ' + fmt(pts[iMx].v) + ' · ' + rot(pts[iMx]));
+  if(iMn !== 0 && iMn !== pts.length - 1) s += ponto(iMn, 'middle', 16, '最小 ' + fmt(pts[iMn].v) + ' · ' + rot(pts[iMn]));
+  s += '<text x="' + PL + '" y="' + (H - 8) + '" font-size="11" fill="#888">' + rotFull(pts[0]) + '</text>';
+  s += '<text x="' + (W - PR) + '" y="' + (H - 8) + '" font-size="11" text-anchor="end" fill="#888">' + rotFull(pts[pts.length - 1]) + '</text>';
+  return s + '</svg>';
+}
+function seloGrafCampo(c){
+  seloCampoAtual = c;
+  renderGraficoSelo();
+}
+function renderGraficoSelo(){
+  const box = $('selo-grafico');
+  if(!box) return;
+  if(!HIST){ box.innerHTML = ''; return; }
+  const cfg = SELO_CAMPOS.find(x => x[0] === seloCampoAtual) || SELO_CAMPOS[0];
+  let btns = '';
+  SELO_CAMPOS.forEach(c => {
+    btns += '<button class="segbtn' + (c[0] === seloCampoAtual ? ' on' : '') + '" onclick="seloGrafCampo(\'' + c[0] + '\')">' + c[1] + '</button>';
+  });
+  box.innerHTML = '<div class="graf-btns">' + btns + '</div>' + grafLinhaIPC(HIST, cfg[0], cfg[2]) +
+    '<div class="note">消費者物価指数（' + cfg[1].toLowerCase() + '）、月ごと — 100＝2025年平均。注記（開始、終了、最小、最大）は系列自体から計算します。</div>';
+}
+
+// ---------- (i) PODER DE COMPRA — salario x indices oficiais (tudo neste aparelho) ----------
+const PC_KEY = 'poderCompra1';
+let pcMontado = false;
+function estatCod(ano, mes){
+  const m = ('0' + mes).slice(-2);
+  return String(ano) + '00' + m + m;
+}
+function pcEstadoSalvo(){
+  try{ return JSON.parse(localStorage.getItem(PC_KEY) || 'null') || {}; }catch(e){ return {}; }
+}
+function pcSalvar(st){
+  try{ localStorage.setItem(PC_KEY, JSON.stringify(st)); }catch(e){}
+}
+function pcAnos(){
+  const anos = [];
+  (HIST || []).forEach(x => {
+    const r = estatMes(x.mes);
+    if(r && anos.indexOf(r.ano) < 0) anos.push(r.ano);
+  });
+  return anos.sort((a, b) => a - b);
+}
+function pcMesesDoAno(ano){
+  const ms = [];
+  (HIST || []).forEach(x => {
+    const r = estatMes(x.mes);
+    if(r && r.ano === Number(ano)) ms.push(r.mes);
+  });
+  return ms.sort((a, b) => a - b);
+}
+function pcEstadoAtual(){
+  const salvo = pcEstadoSalvo();
+  const st = {modo: 'mes', salario: 300000, hora: 1500, horas: 160, ano: null, mes: null};
+  ['modo', 'salario', 'hora', 'horas', 'ano', 'mes'].forEach(k => {
+    if(salvo[k] !== undefined && salvo[k] !== null) st[k] = salvo[k];
+  });
+  if(!st.ano){
+    const anos = pcAnos();
+    if(anos.length){
+      const ultAno = anos[anos.length - 1];
+      st.ano = anos.indexOf(ultAno - 5) >= 0 ? ultAno - 5 : anos[0];
+      const ms = pcMesesDoAno(st.ano);
+      st.mes = ms[ms.length - 1];
+    }
+  }
+  return st;
+}
+// Total da Minha Cesta da pessoa; se ela nunca montou (ou zerou tudo), a cesta
+// padrao da pagina — e a tela diz que e a padrao.
+function pcTotalCesta(){
+  if(!CAD || !CAD.length) return null;
+  const q = mcQuantidades();
+  const precos = mcPrecosAtuais();
+  let total = 0, tem = false;
+  Object.keys(precos).forEach(id => { if(q[id]){ total += q[id] * precos[id]; tem = true; } });
+  let personalizada = false;
+  try{ personalizada = !!localStorage.getItem(MC_KEY); }catch(e){}
+  if(tem && total > 0) return {total: total, padrao: !personalizada};
+  total = 0; tem = false;
+  const ultE = CAD[CAD.length - 1];
+  SERIES.forEach(s => {
+    const v = s.valor(ultE);
+    if(s.mcDef && v !== null && v !== undefined && !isNaN(Number(v))){ total += s.mcDef * Number(v); tem = true; }
+  });
+  return tem && total > 0 ? {total: total, padrao: true} : null;
+}
+function pcCalc(st, hist, cesta){
+  if(!hist || !hist.length) return null;
+  const map = {};
+  hist.forEach(x => { map[x.mes] = x; });
+  const hojeE = hist[hist.length - 1];
+  const refE = map[estatCod(st.ano, st.mes)];
+  if(!hojeE || !refE) return null;
+  const S = st.modo === 'hora' ? (Number(st.hora) || 0) * (Number(st.horas) || 0) : (Number(st.salario) || 0);
+  if(!(S > 0)) return {semSalario: true, refE: refE, hojeE: hojeE};
+  if(refE.mes === hojeE.mes) return {mesmoMes: true, S: S, refE: refE, hojeE: hojeE};
+  const LENTES = [['total', '総合'], ['comida', '食料'], ['energia', 'エネルギー'], ['arroz', '米類']];
+  const lentes = LENTES.map(par => {
+    const k = par[0], ri = Number(refE[k]), hi = Number(hojeE[k]);
+    if(isNaN(ri) || isNaN(hi) || ri <= 0) return null;
+    return {k: k, nome: par[1], ref: ri, hoje: hi,
+      precisa: Math.round(S * hi / ri), vale: Math.round(S * ri / hi),
+      dPreco: (hi / ri - 1) * 100, dPoder: (ri / hi - 1) * 100};
+  }).filter(Boolean);
+  if(!lentes.length) return null;
+  const tot = lentes.find(l => l.k === 'total') || lentes[0];
+  const com = lentes.find(l => l.k === 'comida');
+  let cestas = null;
+  if(cesta && cesta.total > 0 && com){
+    const cestaEntao = cesta.total * (com.ref / com.hoje);
+    cestas = {hoje: S / cesta.total, entao: S / cestaEntao, cestaEntao: cestaEntao, padrao: cesta.padrao};
+  }
+  return {S: S, refE: refE, hojeE: hojeE, lentes: lentes, total: tot, cestas: cestas};
+}
+// ---------- (j) O QUE MEU SALARIO FAZ — traducoes com os precos de hoje ----------
+// Ancora 1: um CX-5 usado ≈ ¥458 mil — laudo QUANTO VALE (Againdex), 2026-11-28.
+// Ancora 2: casa mediana em Gyoda ¥13.000.000 — MLIT, imoveis residenciais 2023–2025.
+const PC_ANCORAS = {cx5: 458000, casa: 13000000};
+function pcFazCalc(S, precos){
+  const out = {};
+  if(precos.cestaTotal > 0) out.cestas = S / precos.cestaTotal;
+  if(precos.gasolinaL > 0) out.tanques = S / (50 * precos.gasolinaL);
+  if(precos.arroz5kg > 0) out.pacotes = S / precos.arroz5kg;
+  out.cx5 = PC_ANCORAS.cx5 / S;
+  out.casa = PC_ANCORAS.casa / S;
+  out.casaAnos = out.casa / 12;
+  return out;
+}
+function pcFazHtml(S, cesta){
+  const precos = mcPrecosAtuais();
+  const f = pcFazCalc(S, {cestaTotal: cesta ? cesta.total : null, gasolinaL: precos['gasolina'], arroz5kg: precos['arroz5kg']});
+  let cards = '';
+  if(f.cestas !== undefined){
+    const anos = Math.floor(f.cestas / 12), resto = Math.round(f.cestas - anos * 12);
+    const tempo = anos > 0 ? ' ≈ ' + anos + '年' + (resto > 0 && resto < 12 ? resto + 'か月' : '') + '分のあなたのかご' : '';
+    cards += '<div class="faz-card"><div class="card-nome" style="color:#8A6100">月のかご</div><div class="n">' + fmt(f.cestas) + '</div><div class="note">給料一つで買えるあなたのかご' + tempo + '</div></div>';
+  }
+  if(f.tanques !== undefined) cards += '<div class="faz-card"><div class="card-nome" style="color:#E07B00">ガソリン</div><div class="n">' + fmt(f.tanques) + '</div><div class="note">50 Lタンク、収集のガソリン価格（¥' + fmt(precos['gasolina']) + '/L)</div></div>';
+  if(f.pacotes !== undefined) cards += '<div class="faz-card"><div class="card-nome" style="color:#C9920A">お米</div><div class="n">' + fmt(f.pacotes) + '</div><div class="note">5 kg袋、収集のお米価格（¥' + fmt(precos['arroz5kg']) + ')</div></div>';
+  cards += '<div class="faz-card"><div class="card-nome" style="color:#607D8B">中古のCX-5</div><div class="n">' + fmt(f.cx5) + '</div><div class="note">給料何か月分で中古CX-5 ≈ 45.8万円 — いくらの価値？レポート（Againdex）、2026-11-28</div></div>';
+  cards += '<div class="faz-card"><div class="card-nome" style="color:#7C5CBF">行田の家</div><div class="n">' + fmt(f.casa) + '</div><div class="note">給料何か月分で行田の中央値の家、¥13,000,000 ≈ ' + fmt(f.casaAnos) + ' 年分の給料 — MLIT、住宅不動産 2023–2025</div></div>';
+  return '<div class="meta" style="margin-top:14px"><b>私の給料でできること</b> — 給料を本物のモノに翻訳：</div>' +
+    '<div class="faz-grid">' + cards + '</div>' +
+    '<div class="note" style="margin-top:8px">私たちの出典の今日の価格での一枚絵です — インフォグラフィックの遊びで、金融アドバイスではありません。</div>';
+}
+function renderPoder(){
+  const painel = $('painel-poder'), box = $('poder');
+  if(!painel || !box) return;
+  if(!HIST){ painel.style.display = 'none'; return; }
+  painel.style.display = '';
+  if(!pcMontado){ montaFormPoder(); pcMontado = true; }
+  renderPoderSaida();
+}
+function montaFormPoder(){
+  const box = $('poder');
+  if(!box) return;
+  const st = pcEstadoAtual();
+  const anos = pcAnos();
+  let optsAno = '';
+  anos.forEach(a => { optsAno += '<option value="' + a + '"' + (a === Number(st.ano) ? ' selected' : '') + '>' + a + '</option>'; });
+  const meses = pcMesesDoAno(st.ano);
+  let optsMes = '';
+  meses.forEach(m => { optsMes += '<option value="' + m + '"' + (m === Number(st.mes) ? ' selected' : '') + '>' + MESES_PT[m - 1] + '</option>'; });
+  box.innerHTML =
+    '<div class="pad">' +
+    '<div class="note">あなたの給料で買えたもの — そして今日買えるもの — 公式価格指数（CPI、e-Stat）で。<b>給料はこの端末から出ません</b>：計算はここで、アカウントも登録もなし。</div>' +
+    '<div class="prow" style="margin-top:10px"><button class="segbtn' + (st.modo === 'mes' ? ' on' : '') + '" id="pc-modo-mes" onclick="pcModo(\'mes\')">月給</button> ' +
+    '<button class="segbtn' + (st.modo === 'hora' ? ' on' : '') + '" id="pc-modo-hora" onclick="pcModo(\'hora\')">時給</button></div>' +
+    '<div class="prow" id="pc-wrap-salario"' + (st.modo === 'hora' ? ' style="display:none"' : '') + '>給料： ¥ <input type="number" class="pc-in" id="pc-salario" min="0" step="any" inputmode="decimal" value="' + (st.salario || '') + '" onchange="pcLerForm()"></div>' +
+    '<div class="prow" id="pc-wrap-hora"' + (st.modo === 'mes' ? ' style="display:none"' : '') + '>時給： ¥ <input type="number" class="pc-in" id="pc-hora" min="0" step="any" inputmode="decimal" value="' + (st.hora || '') + '" onchange="pcLerForm()"> × <input type="number" class="pc-in" id="pc-horas" min="0" step="any" inputmode="decimal" value="' + (st.horas || '') + '" onchange="pcLerForm()" style="width:76px"> 時間/月</div>' +
+    '<div class="prow">比較する月： <select class="pc-in" id="pc-mes" onchange="pcLerForm()">' + optsMes + '</select> <select class="pc-in" id="pc-ano" onchange="pcAnoMudou()">' + optsAno + '</select></div>' +
+    '<div id="pc-saida"></div>' +
+    '</div>';
+}
+function pcModo(m){
+  const st = pcEstadoAtual();
+  st.modo = m;
+  pcSalvar(st);
+  montaFormPoder();
+  renderPoderSaida();
+}
+function pcAnoMudou(){
+  const st = pcEstadoAtual();
+  const a = $('pc-ano');
+  if(a) st.ano = Number(a.value);
+  const ms = pcMesesDoAno(st.ano);
+  if(ms.length) st.mes = ms[ms.length - 1];
+  pcSalvar(st);
+  montaFormPoder();
+  renderPoderSaida();
+}
+function pcLerForm(){
+  const st = pcEstadoAtual();
+  const s = $('pc-salario'), h = $('pc-hora'), hs = $('pc-horas'), a = $('pc-ano'), m = $('pc-mes');
+  if(s) st.salario = Number(s.value) || 0;
+  if(h) st.hora = Number(h.value) || 0;
+  if(hs) st.horas = Number(hs.value) || 0;
+  if(a) st.ano = Number(a.value);
+  if(m) st.mes = Number(m.value);
+  pcSalvar(st);
+  renderPoderSaida();
+}
+function renderPoderSaida(){
+  const out = $('pc-saida');
+  if(!out || !HIST) return;
+  const st = pcEstadoAtual();
+  const cesta = pcTotalCesta();
+  const r = pcCalc(st, HIST, cesta);
+  if(!r){ out.innerHTML = '<div class="note">現在、公式履歴がありません。</div>'; return; }
+  const refR = estatMes(r.refE.mes), hojeR = estatMes(r.hojeE.mes);
+  const refNome = refR.ano + '年' + MESES_PT[refR.mes - 1];
+  const hojeNome = hojeR.ano + '年' + MESES_PT[hojeR.mes - 1];
+  if(r.semSalario){ out.innerHTML = '<div class="note">給料を入れて計算を見てください。</div>'; return; }
+  if(r.mesmoMes){ out.innerHTML = '<div class="note">それは指数の最新月です — まだ比較する過去がありません。もっと古い年を選んでください。</div>'; return; }
+  const t = r.total;
+  let h = '<div class="pc-grid">' +
+    '<div class="pc-bloco"><div class="rot">今日、次と同じ購買力を持つには：' + refNome.toUpperCase() + '</div><div class="val">¥' + fmt(t.precisa) + '</div><div class="note">今日これだけ稼ぐ必要があります — 基準の給料は ¥' + fmt(r.S) + '</div></div>' +
+    '<div class="pc-bloco"><div class="rot">今日の給料を次の年のお金で：' + refR.ano + '</div><div class="val">¥' + fmt(t.vale) + '</div><div class="note">¥' + fmt(r.S) + '（今日）は、次の年のお金でこれだけ：' + refNome + '</div></div>' +
+    '</div>' +
+    '<div class="pc-bloco" style="margin:10px 0"><div class="rot">同じ給料のままだった人の購買力</div><div class="val">' + fmtPct(t.dPoder) + '</div><div class="note">価格は上がりました：' + fmtPct(t.dPreco) + '（' + refNome + ' → ' + hojeNome + '）— 止まった給料ではこれだけ少なく買えます</div></div>';
+  const lentes = r.lentes.slice().sort((a, b) => b.dPreco - a.dPreco);
+  const mx = Math.max.apply(null, lentes.map(l => Math.abs(l.dPreco))) || 1;
+  const CORES = {total: '#B8860B', comida: '#E07B00', energia: '#2F5DA8', arroz: '#1E7B34'};
+  h += '<div class="meta" style="margin-top:12px"><b>レンズ別</b> — 価格がいちばん動いたところ（' + refNome + ' → ' + hojeNome + '）：</div>';
+  lentes.forEach(l => {
+    const w = Math.max(3, Math.abs(l.dPreco) / mx * 100);
+    h += '<div class="lensrow"><div class="topo"><span><b>' + l.nome + '</b> <span class="note">指数 ' + fmt(l.ref) + ' → ' + fmt(l.hoje) + '</span></span>' +
+      '<span class="chip ' + (l.dPreco > 0 ? 'sobe' : (l.dPreco < 0 ? 'cai' : '')) + '">' + fmtPct(l.dPreco) + '</span></div>' +
+      '<div class="lensbar"><i style="width:' + w.toFixed(1) + '%;background:' + CORES[l.k] + '"></i></div>' +
+      '<div class="note">このレンズでは：稼ぐ必要があるのは ¥' + fmt(l.precisa) + ' · 給料の価値は ¥' + fmt(l.vale) + '（' + refR.ano + '年のお金で）' + '</div></div>';
+  });
+  if(r.cestas){
+    h += '<div class="pc-bloco" style="margin-top:12px"><div class="rot">かごで数えると — あなたのかご</div>' +
+      '<div class="val">' + fmt(r.cestas.entao) + ' → ' + fmt(r.cestas.hoje) + '</div>' +
+      '<div class="note">あなたの給料で買えたのは <b>' + fmt(r.cestas.entao) + ' かご</b>（' + refNome + '）；今日買えるのは <b>' + fmt(r.cestas.hoje) + '</b>。今日のあなたのかご（' + (r.cestas.padrao ? 'ページの標準、' : '') + '¥' + fmt(cesta.total) + '/月）を公式食料指数で付け直したもの — ラベルはこれ、ごまかしなし。</div></div>';
+  }
+  h += pcFazHtml(r.S, cesta);
+  out.innerHTML = h;
+}
+function atualizaPoderCestas(){
+  if(pcMontado && HIST) renderPoderSaida();
+}
+
+// ---------- (k) COMPARADOR DE CIDADES — a mesma cesta no Japão inteiro ----------
+const COMP_KEY = 'comparadorCidades1';
+let compMontado = false;
+const COMP_GLOSS = {
+ '特別区部': '東京（23区）', 'さいたま市': 'Saitama', '大阪市': 'Osaka', '名古屋市': 'Nagoya',
+ '福岡市': 'Fukuoka', '札幌市': 'Sapporo', '仙台市': 'Sendai', '広島市': 'Hiroshima', '京都市': 'Kyoto',
+ '神戸市': 'Kobe', '横浜市': 'Yokohama', '川崎市': 'Kawasaki', '千葉市': 'Chiba', '北九州市': 'Kitakyushu',
+ '新潟市': 'Niigata', '静岡市': 'Shizuoka', '浜松市': 'Hamamatsu', '岡山市': 'Okayama', '熊本市': 'Kumamoto',
+ '鹿児島市': 'Kagoshima', '松山市': 'Matsuyama', '宇都宮市': 'Utsunomiya', '前橋市': 'Maebashi', '水戸市': 'Mito',
+ '岐阜市': 'Gifu', '津市': 'Tsu', '大津市': 'Otsu', '奈良市': 'Nara', '和歌山市': 'Wakayama',
+ '金沢市': 'Kanazawa', '富山市': 'Toyama', '福井市': 'Fukui', '甲府市': 'Kofu', '長野市': 'Nagano',
+ '山形市': 'Yamagata', '福島市': 'Fukushima', '盛岡市': 'Morioka', '秋田市': 'Akita', '青森市': 'Aomori',
+ '那覇市': 'Naha', '高松市': 'Takamatsu', '高知市': 'Kochi', '徳島市': 'Tokushima', '山口市': 'Yamaguchi',
+ '鳥取市': 'Tottori', '松江市': 'Matsue', '佐賀市': 'Saga', '長崎市': 'Nagasaki', '大分市': 'Oita',
+ '宮崎市': 'Miyazaki', '相模原市': 'Sagamihara', '堺市': 'Sakai'
+};
+function rotuloCidade(n){
+  const g = COMP_GLOSS[n];
+  return n;
+}
+function numOu(v, def){
+  const n = Number(v);
+  return isNaN(n) || n < 0 ? def : n;
+}
+function compEstadoSalvo(){
+  try{ return JSON.parse(localStorage.getItem(COMP_KEY) || 'null') || {}; }catch(e){ return {}; }
+}
+function compSalvar(st){
+  try{ localStorage.setItem(COMP_KEY, JSON.stringify(st)); }catch(e){}
+}
+function compEstado(){
+  const s = compEstadoSalvo();
+  const q = s.q || {};
+  return {arroz: s.arroz === 'comum' ? 'comum' : 'koshi',
+    q: {arroz: numOu(q.arroz, 1), gasolina: numOu(q.gasolina, 40), ovos: numOu(q.ovos, 2), leite: numOu(q.leite, 4)},
+    ref: s.ref || 'さいたま市'};
+}
+// As chaves dos itens sao os nomes verbatim do arquivo — resolvidas por trecho,
+// nunca por chute: se um dia o arquivo mudar o nome, o painel fica quieto.
+function compChaves(){
+  if(!VAR || !VAR.cidades) return null;
+  const nomes = Object.keys(VAR.cidades);
+  if(!nomes.length) return null;
+  // uniao das chaves de TODAS as cidades: se a primeira da lista um dia vier
+  // sem um item, a resolucao nao pode morrer por causa dela
+  const ks = [];
+  nomes.forEach(n => {
+    Object.keys(VAR.cidades[n] || {}).forEach(k => { if(ks.indexOf(k) < 0) ks.push(k); });
+  });
+  const find = pred => ks.find(pred);
+  const ch = {
+    koshi: find(k => k.indexOf('コシヒカリ') >= 0 && k.indexOf('以外') < 0),
+    comum: find(k => k.indexOf('コシヒカリ') >= 0 && k.indexOf('以外') >= 0),
+    gasolina: find(k => k.indexOf('ガソリン') >= 0),
+    ovos: find(k => k.indexOf('鶏卵') >= 0),
+    leite: find(k => k.indexOf('牛乳') >= 0)
+  };
+  return ch.koshi && ch.comum && ch.gasolina && ch.ovos && ch.leite ? ch : null;
+}
+function compPrecoCidade(itens, st, ch){
+  const linhas = [
+    [st.arroz === 'comum' ? ch.comum : ch.koshi, st.q.arroz],
+    [ch.gasolina, st.q.gasolina],
+    [ch.ovos, st.q.ovos],
+    [ch.leite, st.q.leite]
+  ];
+  let total = 0, faltam = 0;
+  linhas.forEach(par => {
+    const v = itens ? itens[par[0]] : null;
+    if(v === null || v === undefined || isNaN(Number(v))) faltam++;
+    else total += Number(v) * par[1];
+  });
+  return {total: total, faltam: faltam};
+}
+function compRanking(st, ch){
+  const rows = [];
+  Object.keys(VAR.cidades).forEach(nome => {
+    const r = compPrecoCidade(VAR.cidades[nome], st, ch);
+    rows.push({nome: nome, total: r.total, faltam: r.faltam});
+  });
+  rows.sort((a, b) => a.total - b.total);
+  return rows;
+}
+function renderComparador(){
+  const painel = $('painel-comparador'), box = $('comparador');
+  if(!painel || !box) return;
+  const ch = compChaves();
+  if(!VAR || !VAR.cidades || !ch){ painel.style.display = 'none'; return; }
+  painel.style.display = '';
+  if(!compMontado){ montaFormComparador(); compMontado = true; }
+  renderComparadorLista();
+}
+function montaFormComparador(){
+  const box = $('comparador');
+  if(!box) return;
+  const st = compEstado();
+  const nomes = Object.keys(VAR.cidades).sort();
+  let opts = '';
+  nomes.forEach(n => { opts += '<option value="' + esc(n) + '"' + (n === st.ref ? ' selected' : '') + '>' + esc(rotuloCidade(n)) + '</option>'; });
+  box.innerHTML = '<div class="pad">' +
+    '<div class="note">同じ基本のかごを、<b>今月の公式価格</b>で値付け：<b>' + nomes.length + ' 都市</b> — 政府の小売調査は、日本中の県庁所在地と中核都市をカバーします。数量と基準都市を調整してください。</div>' +
+    '<div class="prow" style="margin-top:8px">お米： <button class="segbtn' + (st.arroz === 'koshi' ? ' on' : '') + '" onclick="compArroz(\'koshi\')">Koshihikari</button> <button class="segbtn' + (st.arroz === 'comum' ? ' on' : '') + '" onclick="compArroz(\'comum\')">普通</button></div>' +
+    '<div class="prow">お米 5 kg × <input type="number" class="pc-in" id="comp-q-arroz" min="0" step="any" inputmode="decimal" value="' + st.q.arroz + '" onchange="compLerForm()" style="width:64px"> · ' +
+    'ガソリン（L）× <input type="number" class="pc-in" id="comp-q-gasolina" min="0" step="any" inputmode="decimal" value="' + st.q.gasolina + '" onchange="compLerForm()" style="width:64px"> · ' +
+    '卵 × <input type="number" class="pc-in" id="comp-q-ovos" min="0" step="any" inputmode="decimal" value="' + st.q.ovos + '" onchange="compLerForm()" style="width:64px"> · ' +
+    '牛乳 × <input type="number" class="pc-in" id="comp-q-leite" min="0" step="any" inputmode="decimal" value="' + st.q.leite + '" onchange="compLerForm()" style="width:64px"></div>' +
+    '<div class="prow">基準都市： <select class="pc-in" id="comp-ref" onchange="compLerForm()">' + opts + '</select></div>' +
+    '<div id="comp-lista"></div>' +
+    '<div id="comp-fontes" style="margin-top:10px"></div>' +
+    '</div>';
+}
+function compArroz(t){
+  const st = compEstado();
+  st.arroz = t;
+  compSalvar(st);
+  montaFormComparador();
+  renderComparadorLista();
+}
+function compLerForm(){
+  const st = compEstado();
+  const qa = $('comp-q-arroz'), qg = $('comp-q-gasolina'), qo = $('comp-q-ovos'), ql = $('comp-q-leite'), rf = $('comp-ref');
+  if(qa) st.q.arroz = numOu(qa.value, 0);
+  if(qg) st.q.gasolina = numOu(qg.value, 0);
+  if(qo) st.q.ovos = numOu(qo.value, 0);
+  if(ql) st.q.leite = numOu(ql.value, 0);
+  if(rf) st.ref = rf.value;
+  compSalvar(st);
+  renderComparadorLista();
+}
+function renderComparadorLista(){
+  const box = $('comp-lista');
+  if(!box) return;
+  const ch = compChaves();
+  if(!ch){ box.innerHTML = ''; return; }
+  const st = compEstado();
+  const rows = compRanking(st, ch);
+  if(!rows.length){ box.innerHTML = ''; return; }
+  const refRow = rows.find(r => r.nome === st.ref) || rows[0];
+  const refPos = rows.indexOf(refRow) + 1;
+  const mx = Math.max.apply(null, rows.map(r => r.total)) || 1;
+  let h = '<div class="meta" style="margin:10px 0">かご（' + esc(VAR.mes || '') + '）· ' + rows.length + ' 都市 · いちばん安い：<b>' + esc(rotuloCidade(rows[0].nome)) + ' ¥' + fmt(rows[0].total) + '</b> · いちばん高い：<b>' + esc(rotuloCidade(rows[rows.length - 1].nome)) + ' ¥' + fmt(rows[rows.length - 1].total) + '</b><br>' +
+    '基準：<b>' + esc(rotuloCidade(refRow.nome)) + '</b> は <b>' + rows.length + '都市中' + refPos + '位</b>、¥' + fmt(refRow.total) + '/月。</div>';
+  rows.forEach((r, i) => {
+    const w = Math.max(2, r.total / mx * 100);
+    const d = r.total - refRow.total;
+    const dp = refRow.total ? (r.total / refRow.total - 1) * 100 : 0;
+    const delta = r.nome === refRow.nome ? '<span class="note">基準</span>'
+      : '<span class="note">' + (d > 0 ? '+¥' : '−¥') + fmt(Math.abs(d)) + ' (' + fmtPct(dp) + ')</span>';
+    h += '<div class="comp-row' + (r.nome === refRow.nome ? ' ref' : '') + '"><span class="nm"><b>' + (i + 1) + '位</b> ' + esc(rotuloCidade(r.nome)) + (r.faltam ? ' <span class="chip comeco">品不足</span>' : '') + '</span>' +
+      '<span class="bar"><i style="width:' + w.toFixed(1) + '%;background:' + (r.nome === refRow.nome ? '#B8860B' : '#F5B301') + '"></i></span>' +
+      '<span class="vl">¥' + fmt(r.total) + '</span>' + delta + '</div>';
+  });
+  box.innerHTML = h;
+  const f = $('comp-fontes');
+  if(f){
+    let fh = '';
+    if(VAR.fonte) fh += '<div class="note">出典：' + esc(VAR.fonte) + '</div>';
+    if(VAR.coletado_em) fh += '<div class="note">カルタローが収集：' + esc(VAR.coletado_em) + '.</div>';
+    if(VAR.credito) fh += '<div class="note">' + esc(VAR.credito) + '</div>';
+    f.innerHTML = fh;
+  }
+}
+
+
+carregaColeta().then(() => carregaRelatos());
+carregaSeloOficial();
+carregaVarejo();
+atualizaForm();
+</script>
+</body></html>
