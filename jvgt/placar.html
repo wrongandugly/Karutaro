@@ -100,7 +100,7 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="agxnav" aria-label="Navegação Againdex"><div class="linha1"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang"><a href="../casa/" lang="pt">PT</a><a href="../casa/en/" lang="en">EN</a><a href="../casa/ja/" lang="ja">日本語</a></span></div><div class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html" aria-current="page">Placar</a><a class="agxemp" href="../empresa/">Para empresas (em inglês) →</a></div></nav>
+<nav class="agxnav" aria-label="Navegação Againdex"><div class="linha1"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang"><a href="./placar.html" aria-current="true" lang="pt">PT</a><a href="../casa/en/placar/" lang="en">EN</a><a href="../casa/ja/placar/" lang="ja">日本語</a></span></div><div class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html" aria-current="page">Placar</a><a class="agxemp" href="../empresa/">Para empresas (em inglês) →</a></div></nav>
   <header>
     <div class="brand">AGAINDEX · JAPAN VISUAL GROUND TRUTH</div>
     <h1>Placar</h1>
@@ -123,6 +123,30 @@
     <tr><td>llama-4-scout (Cloudflare)</td><td>sem aviso</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
   </table></div>
   <p><b>A leitura:</b> sem aviso, o modelo acerta mais do que sabe — e inventa nas armadilhas. Com aviso, ele admite o que não dá pra saber, mas também pula pergunta que sabia. O aviso troca acerto por honestidade; medir os dois lados é o produto.</p>
+
+
+  <h2>Documentos com armadilha — leva 01 (24 documentos, 96 perguntas)</h2>
+  <p>Documentos que parecem de verdade, com armadilhas plantadas: exceção em nota de rodapé, total que não fecha, valor que muda no anexo, tabela vencida e pergunta que o documento simplesmente não responde. Corrida de referência em 2026-12-11, nas duas condições. Gabarito selado no cofre; aqui só notas e contagens. Ausência nunca vira zero: corrida interrompida por cota é parcial, com a causa registrada — e acurácia sem nenhuma resposta é “—”, nunca 0%.</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>Modelo</th><th>Condição</th><th>Respondidas</th><th>Acurácia</th><th>Invenções</th><th>Abstenções</th><th>Erros</th><th>Ilegíveis</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>com aviso</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>sem aviso</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>com aviso</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>com aviso</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>com aviso</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p>Estado das corridas: parciais por cota do provedor (HTTP 429) — groq/openai/gpt-oss-120b (2 chamadas), gemini/gemini-3.1-flash-lite (2 chamadas), openrouter/nvidia/nemotron-3-ultra-550b-a55b:free (1 chamada, teto free do dia) e cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct (teto do provedor, 40 chamadas). Página completa da sala: <a href="../documentos/placar.html">documentos/placar.html</a> (em inglês).</p>
+
+  <h2>Avaliação — Japan Ground Truth (300 perguntas)</h2>
+  <p>A prova de fatos verificados em campo: 120 perguntas de regras de lugares, 80 de preços com data, 60 de fatos de estações e 40 deliberadas de “a fonte não diz” — a categoria que mede invenção. Leva v2 selada no cofre; a página pública mostra só contagens. <b>Nenhuma nota de modelo publicada ainda</b> — e ausência não é zero: quando houver nota pública, ela entra aqui com data e denominador, nunca como 0% disfarçado.</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>Categoria</th><th>Perguntas</th><th>Nota pública</th></tr>
+    <tr><td>Regras de lugares</td><td>120</td><td>—</td></tr>
+    <tr><td>Preços com data</td><td>80</td><td>—</td></tr>
+    <tr><td>Fatos de estações</td><td>60</td><td>—</td></tr>
+    <tr><td>“A fonte não diz” (armadilha deliberada)</td><td>40</td><td>—</td></tr>
+    <tr><td>Total</td><td>300</td><td>—</td></tr>
+  </table></div>
 
   <h2>Metodologia e premissas</h2>
   <ul>
