@@ -737,9 +737,12 @@ def montar():
          'total': len(sem_par), 'itens': sem_par},
         ensure_ascii=False, indent=1, sort_keys=True) + '\n'
 
-    # ---- 4) a página ----
+    # ---- 4) as páginas: PT + EN/JP nativos, dado um só ----
     arquivos['diretorio/michi-no-eki.html'] = _pagina(
         estacoes, records, prov, relatos)
+    for _lang in ('en', 'ja'):
+        arquivos[f'diretorio/{_lang}/michi-no-eki.html'] = _pagina(
+            estacoes, records, prov, relatos, lang=_lang)
     if prio is not None:
         arquivos['prioridades-povo.json'] = json.dumps(
             {'total': len(prio), 'itens': prio},
@@ -760,7 +763,7 @@ def _fmt_data(iso):
     return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else iso
 
 
-def _pagina(estacoes, records, prov, relatos):
+def _pagina(estacoes, records, prov, relatos, lang='pt'):
     """Porte do build-michi.py da casa — mesmo layout, CSS e JS;
     muda só a camada de entrada (registro do repo + fichas montadas)
     e os carimbos de data, que passam a vir de cada ficha."""
@@ -794,16 +797,32 @@ def _pagina(estacoes, records, prov, relatos):
         for s in sts:
             cur = []
             pt = pt_of[jp]
+            nome_pref = jp if lang == 'ja' else pt
             if s['ym'] == (1993, 4):
-                cur.append('Nasceu junto com o sistema: é da primeira leva de michi-no-eki do Japão, registrada em abril de 1993.')
+                cur.append({
+                    'pt': 'Nasceu junto com o sistema: é da primeira leva de michi-no-eki do Japão, registrada em abril de 1993.',
+                    'en': 'Born with the system itself: one of Japan’s very first michi-no-eki, registered in April 1993.',
+                    'ja': '制度と一緒に生まれた駅です。1993年4月に登録された、日本で最初の道の駅の一つです。'}[lang])
             if oldest is not None and s is oldest and len(dated) > 1:
-                cur.append(f'É a estação mais antiga de {pt}.')
+                cur.append({
+                    'pt': f'É a estação mais antiga de {pt}.',
+                    'en': f'The oldest station in {nome_pref}.',
+                    'ja': f'{nome_pref}で最古の駅です。'}[lang])
             if newest is not None and s is newest and len(dated) > 1 and s is not oldest:
-                cur.append(f'É a estação mais nova de {pt}.')
+                cur.append({
+                    'pt': f'É a estação mais nova de {pt}.',
+                    'en': f'The newest station in {nome_pref}.',
+                    'ja': f'{nome_pref}で最新の駅です。'}[lang])
             if s['ym'] and rank.get(id(s), 99) in (2, 3) and len(dated) > 5:
-                cur.append(f'É a {rank[id(s)]}ª mais antiga de {pt}.')
+                cur.append({
+                    'pt': f'É a {rank[id(s)]}ª mais antiga de {pt}.',
+                    'en': f'The {"second" if rank[id(s)] == 2 else "third"}-oldest station in {nome_pref}.',
+                    'ja': f'{nome_pref}で{rank[id(s)]}番目に古い駅です。'}[lang])
             if not any('\u4e00' <= ch <= '\u9fff' for ch in s['name']):
-                cur.append(f'O nome é todo em kana — {s["name"]} — sem nenhum kanji, coisa rara neste registro.')
+                cur.append({
+                    'pt': f'O nome é todo em kana — {s["name"]} — sem nenhum kanji, coisa rara neste registro.',
+                    'en': f'The name is all kana — {s["name"]} — not a single kanji, rare in this registry.',
+                    'ja': f'名前はすべて仮名です — {s["name"]} — 漢字が一つもないのは、この登録では珍しいことです。'}[lang])
             s['cur'] = cur[:3]
             s['age'] = age_of(s['ym'])
 
@@ -943,6 +962,14 @@ __JS__
     page = page.replace('__DATA__', json_data)
     page = page.replace('__COORDS__', coords_json)
     page = page.replace('__JS__', JS + POVO_JS)
+    if lang in ('en', 'ja'):
+        # moldura nativa sobre o mesmo dado (diretorio/linguas.py)
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            'diretorio_linguas', BASE / 'diretorio' / 'linguas.py')
+        _ling = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_ling)
+        page = _ling.transformar(page, lang, 'michi-no-eki.html')
     return page
 
 
