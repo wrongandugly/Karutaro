@@ -3,7 +3,7 @@ on:
   push:
     paths: ["ceu-request.json"]
   schedule:
-    - cron: "17 * * * *"   # de hora em hora (creditos OpenSky anonimos: ~7/rodada)
+    - cron: "7,27,47 * * * *"   # a cada 20 min (OpenSky anonimo: 4 creditos/rodada, 288/dia de 400)
   workflow_dispatch:
 jobs:
   ceu:
