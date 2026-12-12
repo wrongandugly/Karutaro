@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 176,
  "want_what": "道の駅 かわうち湖 (青森県むつ市)",
- "swept_at": "2026-12-06T20:52:27+09:00",
+ "swept_at": "2026-12-12T21:47:57+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,13 +10,13 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 06/12/2026."
+  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
@@ -45,6 +45,8 @@
    "label": "Estação está fechada?"
   }
  ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 301s",
+ "quota_abort": true,
  "armadilha": [
   {
    "lugar": "かわうち湖",
@@ -97,7 +99,7 @@
      "quote": "営業時間 9:00～17:00＜休　木曜日＞≪冬期閉鎖あり≫"
     }
    ],
-   "read_at": "2026-12-06T20:52:27+09:00",
+   "read_at": "2026-12-12T21:47:57+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18904"
    ],
@@ -134,7 +136,7 @@
      "quote": "平日：9時から16時 \n\n 土日祝：9時から17時\n・定休日：毎週木曜日（祝日の場合は、営業いたします。）"
     }
    ],
-   "read_at": "2026-12-06T20:52:27+09:00",
+   "read_at": "2026-12-12T21:47:57+09:00",
    "read_pages": [
     "https://www.city.mutsu.lg.jp/bunka/nihonichi/michinoeki_kawauchiko.html",
     "https://www.city.mutsu.lg.jp/government/about/annai/index.html"
@@ -172,7 +174,7 @@
      "quote": "営業時間 9:00～16:00"
     }
    ],
-   "read_at": "2026-12-06T20:52:27+09:00",
+   "read_at": "2026-12-12T21:47:57+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_2796.html",
     "https://aomori-tourism.com/faq",
@@ -209,53 +211,14 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "月・火・水・金 09:00 - 16:00 土・日・祝日 09:00 - 17:00"
+     "quote": "■ 定休日 冬期閉鎖11月下旬～4月中旬"
     }
    ],
-   "read_at": "2026-12-06T20:52:27+09:00",
+   "read_at": "2026-12-12T21:47:57+09:00",
    "read_pages": [
     "https://tabelog.com/aomori/A0204/A020401/2005121/"
    ],
    "endereco": "青森県    むつ市  川内町 字福浦山314"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道後温泉",
-   "url": "https://tsplus.asahi.co.jp/spot/3100053",
-   "domain": "tsplus.asahi.co.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "日本最古といわれる温泉"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "日本最古といわれる温泉がアートを活用したまちづくりで進化中"
-    }
-   ],
-   "read_at": "2026-12-06T20:52:27+09:00",
-   "read_pages": [
-    "https://tsplus.asahi.co.jp/spot/3100053",
-    "https://tsplus.asahi.co.jp/articles/guide/",
-    "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
-    "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
-   ]
   }
  ],
  "answered": 3,
@@ -265,7 +228,10 @@
   "【道の駅「かわうち湖」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅かわうち湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+ },
  "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 1,

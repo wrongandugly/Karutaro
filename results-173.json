@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 173,
  "want_what": "道の駅 はしかみ (青森県三戸郡階上町)",
- "swept_at": "2026-12-01T19:05:03+09:00",
+ "swept_at": "2026-12-12T21:42:56+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,9 +13,10 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
@@ -44,7 +45,57 @@
    "label": "Estação está fechada?"
   }
  ],
+ "armadilha": [
+  {
+   "lugar": "はしかみ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "温泉施設",
+   "tipo": "fragmento",
+   "acao": "corrigido"
+  }
+ ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "はしかみ",
+   "url": "https://www.michi-no-eki.jp/stations/views/18901",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～18:00　＜休12/31～1/1＞"
+    }
+   ],
+   "read_at": "2026-12-12T21:42:56+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18901"
+   ],
+   "endereco": "039-1201 青森県三戸郡階上町大字道仏字耳ヶ吠3-3"
+  },
   {
    "layer": "oficial",
    "name": "道の駅はしかみ",
@@ -76,126 +127,11 @@
      "quote": "営業時間 9:00〜18:00"
     }
    ],
-   "read_at": "2026-12-01T19:05:03+09:00",
+   "read_at": "2026-12-12T21:42:56+09:00",
    "read_pages": [
     "http://www.michinoeki-hashikami.jp/",
     "http://www.michinoeki-hashikami.jp/access"
    ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅はしかみ（ふるさとにぎわい広場）",
-   "url": "https://www.town.hashikami.lg.jp/index.cfm/10,0,61,html",
-   "domain": "www.town.hashikami.lg.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 　午前9時から午後6時まで"
-    }
-   ],
-   "read_at": "2026-12-01T19:05:03+09:00",
-   "read_pages": [
-    "https://www.town.hashikami.lg.jp/index.cfm/10,0,61,html",
-    "https://www.town.hashikami.lg.jp/index.cfm/6,0,74,html",
-    "https://www.town.hashikami.lg.jp/index.cfm/10,html"
-   ],
-   "endereco": "階上町大字道仏字耳ケ吠3-3（  地図  ）"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 はしかみ",
-   "url": "https://hashikami.online/michinoeki/",
-   "domain": "hashikami.online",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間    9:00 – 18:00    定休日    休館日 12月31日・1月1日"
-    }
-   ],
-   "read_at": "2026-12-01T19:05:03+09:00",
-   "read_pages": [
-    "https://hashikami.online/michinoeki/"
-   ],
-   "endereco": "青森県三戸郡階上町道仏耳ケ吠3-3    営業時間    9:00 – 18:00    定休日"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅はしかみ",
-   "url": "https://visithachinohe.com/spot/mitinoekihashikami/",
-   "domain": "visithachinohe.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間  9:00～18:00  休館日  12月31日、1月1日"
-    }
-   ],
-   "read_at": "2026-12-01T19:05:03+09:00",
-   "read_pages": [
-    "https://visithachinohe.com/spot/mitinoekihashikami/",
-    "https://visithachinohe.com/guide",
-    "https://visithachinohe.com/access"
-   ],
-   "endereco": "青森県三戸郡階上町大字道仏字耳ヶ吠3-3    地図を開く    電話番号  0178-88-180"
   },
   {
    "layer": "oficial",
@@ -228,7 +164,7 @@
      "quote": "営業時間 9：00～18：00"
     }
    ],
-   "read_at": "2026-12-01T19:05:03+09:00",
+   "read_at": "2026-12-12T21:42:56+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_475.html",
     "https://aomori-tourism.com/faq",
@@ -238,16 +174,54 @@
    "endereco": "青森県三戸郡階上町大字道仏字耳ヶ吠3-3"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "雪のふるさと　やすづか",
-   "url": "https://www.michi-no-eki.jp/stations/view/442",
-   "domain": "www.michi-no-eki.jp",
+   "layer": "oficial",
+   "name": "道の駅はしかみ（ふるさとにぎわい広場）",
+   "url": "https://www.town.hashikami.lg.jp/sections/index.cfm?footer=34",
+   "domain": "www.town.hashikami.lg.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉施設"
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T21:42:56+09:00",
+   "read_pages": [
+    "https://www.town.hashikami.lg.jp/sections/index.cfm?footer=34",
+    "https://www.town.hashikami.lg.jp/index.cfm/6,0,74,html",
+    "https://www.town.hashikami.lg.jp/index.cfm/10,html"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "あるでぃ〜ば",
+   "url": "https://aldiva.jp/",
+   "domain": "aldiva.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -265,23 +239,69 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～18:00"
+     "quote": "令和８年１２月、令和９年１月の定休日及び行事予定カレンダー"
     }
    ],
-   "read_at": "2026-12-01T19:05:03+09:00",
+   "read_at": "2026-12-12T21:42:56+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/view/442"
+    "https://aldiva.jp/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅はしかみ",
+   "url": "https://visithachinohe.com/spot/mitinoekihashikami/",
+   "domain": "visithachinohe.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間  9:00～18:00  休館日  12月31日、1月1日"
+    }
    ],
-   "endereco": "942-0531 新潟県上越市安塚区樽田140"
+   "read_at": "2026-12-12T21:42:56+09:00",
+   "read_pages": [
+    "https://visithachinohe.com/spot/mitinoekihashikami/",
+    "https://visithachinohe.com/guide",
+    "https://visithachinohe.com/access"
+   ],
+   "endereco": "青森県三戸郡階上町大字道仏字耳ヶ吠3-3    地図を開く    電話番号  0178-88-180"
   }
  ],
- "answered": 5,
+ "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "【はしかみ】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅はしかみ（ふるさとにぎわい広場）】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 6
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+ },
+ "eye_calls": 8,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }

@@ -23771,5 +23771,213 @@
    "criterio": "onsen",
    "url": "https://www.michi-no-eki.jp/stations/views/18900"
   }
+ },
+ {
+  "id": "L-c8c428",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "A leitura encontrou apenas o fragmento \"温泉施設\" e concluiu que há onsen.",
+  "did": "Interpretou a menção genérica como confirmação da existência do onsen.",
+  "result": "Veredito mudou de \"nao\" para \"sim\" sem evidência suficiente.",
+  "lesson": "Confirme a presença de onsen com evidência explícita, não apenas com menção genérica.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18901"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "c8c4283fbbf6",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 173",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18901"
+  }
+ },
+ {
+  "id": "L-91e820",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "A citação continha \"温泉施設\" mas o número citado estava fora da citação.",
+  "did": "Usou informação fora da citação para afirmar a existência do onsen.",
+  "result": "Veredito rebaixado para \"nao_diz\" por falta de evidência direta.",
+  "lesson": "Use somente dados que estejam dentro da citação; ignore números externos.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://www.michi-no-eki.jp/stations/views/18902"
+  },
+  "status": "segurada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "91e820370350",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 174",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18902"
+  },
+  "motivo": "afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide"
+ },
+ {
+  "id": "L-18a79d",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "A citação continha \"温泉施設\" mas o número citado estava fora da citação.",
+  "did": "Baseou a resposta no número fora da citação.",
+  "result": "Veredito rebaixado para \"nao_diz\" por ausência de prova direta.",
+  "lesson": "Use somente informações contidas na citação; descarte dados externos.",
+  "evidence": {
+   "quote": "温泉施設",
+   "url": "https://goodones.jp/station/wakinosawa/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "18a79ddfec3a",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 175",
+   "criterio": "onsen",
+   "url": "https://goodones.jp/station/wakinosawa/"
+  }
+ },
+ {
+  "id": "L-6442e5",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "A resposta foi baseada no princípio nacional de que pernoitar com objetivo de hospedagem é proibido.",
+  "did": "Aplicou regra geral ao local sem fonte específica do local.",
+  "result": "Resposta \"nao\" sem evidência local, gerando dúvida.",
+  "lesson": "Exija fonte específica do local; não use normas gerais para casos particulares.",
+  "evidence": {
+   "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。",
+   "url": "https://www.michinoeki-higamatsu.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6442e55dc19f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 171",
+   "criterio": "car_sleep",
+   "url": "https://www.michinoeki-higamatsu.com/"
+  }
+ },
+ {
+  "id": "L-f96dfb",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "Mesma situação anterior, usando página municipal como fonte.",
+  "did": "Aplicou princípio nacional ao local sem comprovação local.",
+  "result": "Resposta \"nao\" sem evidência direta do local.",
+  "lesson": "Busque declaração explícita do local; não se baseie apenas em normas gerais.",
+  "evidence": {
+   "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。",
+   "url": "https://www.city.higashimatsushima.miyagi.jp/jikan/kankou20240501.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f96dfb23d429",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 171",
+   "criterio": "car_sleep",
+   "url": "https://www.city.higashimatsushima.miyagi.jp/jikan/kankou20240501.html"
+  }
+ },
+ {
+  "id": "L-594ba7",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "Resposta baseada no mesmo princípio nacional usando outra página de estação.",
+  "did": "Generalizou a norma nacional ao local sem fonte local.",
+  "result": "Resposta \"nao\" sem comprovação específica.",
+  "lesson": "Requeira evidência direta do local; evite inferir a partir de regras gerais.",
+  "evidence": {
+   "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。",
+   "url": "https://www.michi-no-eki.jp/stations/views/22523"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "594ba717584a",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 171",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/22523"
+  }
+ },
+ {
+  "id": "L-b41aca",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "Mesmo erro usando outra URL de estação.",
+  "did": "Aplicou princípio geral ao local sem fonte específica.",
+  "result": "Resposta \"nao\" sem evidência local.",
+  "lesson": "Sempre procure declaração explícita do local; não use normas gerais como substituto.",
+  "evidence": {
+   "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/2439"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b41acad8f723",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 171",
+   "criterio": "car_sleep",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/2439"
+  }
+ },
+ {
+  "id": "L-de80ad",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "A lista de instalações não menciona onsen e a leitura concluiu que não há onsen.",
+  "did": "Inferiu ausência de onsen pela falta de menção na lista.",
+  "result": "Veredito \"nao_diz\" por falta de prova explícita.",
+  "lesson": "Não conclua ausência de onsen apenas pela falta de menção; procure declaração explícita de inexistência ou existência.",
+  "evidence": {
+   "quote": "主な施設・サービス   物産館（スペイン生活文化館）  産直施設「七彩館」  レストラン絵馬  花き展示館  道路・観光情報館  七戸町立鷹山宇一記念美術館  絵馬館  スペイン民芸資料館  24時間利用可能なトイレ",
+   "url": "https://www.michi-no-eki.jp/stations/views/18900"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "de80ade60104",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 172",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18900"
+  }
+ },
+ {
+  "id": "L-639bdc",
+  "created_run": "48973583741",
+  "created_at": "2026-12-12T21:58:36+09:00",
+  "situation": "Mesmo tipo de inferência usando página de turismo da região.",
+  "did": "Assumiu que não há onsen porque a lista não o citava.",
+  "result": "Veredito \"nao_diz\" sem evidência direta.",
+  "lesson": "Exija fonte que mencione explicitamente a presença ou ausência de onsen; ausência de menção não é prova.",
+  "evidence": {
+   "quote": "主な施設・サービス   物産館（スペイン生活文化館）  産直施設「七彩館」  レストラン絵馬  花き展示館  道路・観光情報館  七戸町立鷹山宇一記念美術館  絵馬館  スペイン民芸資料館  24時間利用可能なトイレ",
+   "url": "https://aomori-tourism.com/spot/detail_332.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "639bdc80ebaa",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 172",
+   "criterio": "onsen",
+   "url": "https://aomori-tourism.com/spot/detail_332.html"
+  }
  }
 ]

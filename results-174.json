@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 174,
  "want_what": "道の駅 虹の湖 (青森県黒石市)",
- "swept_at": "2026-12-01T19:06:53+09:00",
+ "swept_at": "2026-12-12T21:44:33+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 6,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,16 +13,15 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -45,10 +44,22 @@
    "label": "Estação está fechada?"
   }
  ],
+ "armadilha": [
+  {
+   "lugar": "虹の湖",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
-   "layer": "fora_do_assunto",
-   "name": "虹の湖公園",
+   "layer": "oficial",
+   "name": "道の駅・虹の湖",
    "url": "http://www.nijinokopark.jp/",
    "domain": "www.nijinokopark.jp",
    "answers": [
@@ -73,13 +84,87 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "(11月上旬～4月中旬まで虹の湖は冬期閉鎖)"
     }
    ],
-   "read_at": "2026-12-01T19:06:53+09:00",
+   "read_at": "2026-12-12T21:44:33+09:00",
    "read_pages": [
     "http://www.nijinokopark.jp/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "虹の湖",
+   "url": "https://www.michi-no-eki.jp/stations/views/18902",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～16:00（営業時間短縮あり）"
+    }
+   ],
+   "read_at": "2026-12-12T21:44:33+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18902"
+   ],
+   "endereco": "036-0402 青森県黒石市大字沖浦字山神1-5"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅・虹の湖",
+   "url": "http://nijinokopark.jp/",
+   "domain": "nijinokopark.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "sim",
+     "quote": "(11月上旬～4月中旬まで虹の湖は冬期閉鎖)"
+    }
+   ],
+   "read_at": "2026-12-12T21:44:33+09:00",
+   "read_pages": [
+    "http://nijinokopark.jp/"
    ]
   },
   {
@@ -113,7 +198,7 @@
      "quote": "営業時間\n9:00～17:00"
     }
    ],
-   "read_at": "2026-12-01T19:06:53+09:00",
+   "read_at": "2026-12-12T21:44:33+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_267.html",
     "https://aomori-tourism.com/faq",
@@ -153,7 +238,7 @@
      "quote": "道の駅「虹の湖」内施設等（虹の湖公園ホームページ）"
     }
    ],
-   "read_at": "2026-12-01T19:06:53+09:00",
+   "read_at": "2026-12-12T21:44:33+09:00",
    "read_pages": [
     "https://www.city.kuroishi.aomori.jp/kankou/spot/kankou/nijinoko.html",
     "https://www.city.kuroishi.aomori.jp/siteguide.html"
@@ -190,95 +275,28 @@
      "quote": "営業時間 ９：００～１７：００"
     }
    ],
-   "read_at": "2026-12-01T19:06:53+09:00",
+   "read_at": "2026-12-12T21:44:33+09:00",
    "read_pages": [
     "https://kuroishi.or.jp/sightseeing/mitinoekinijinoko"
    ],
    "endereco": "青森県黒石市大字沖浦字山神１－５"
-  },
-  {
-   "layer": "oficial",
-   "name": "虹の湖",
-   "url": "https://goodones.jp/station/niji-no-ko/",
-   "domain": "goodones.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "冬季閉鎖があるため訪問前に営業をご確認ください。"
-    }
-   ],
-   "read_at": "2026-12-01T19:06:53+09:00",
-   "read_pages": [
-    "https://goodones.jp/station/niji-no-ko/",
-    "https://www.kurumatabi.com/rvpark/list.html",
-    "https://goodones.jp/guide/"
-   ],
-   "endereco": "青森県黒石市大字沖浦字山神1-5 確認日：2026-11-07  詳細・出典を確認 ↓     電話"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "浅虫温泉",
-   "url": "https://www.michi-no-eki.jp/stations/search/11/all/all",
-   "domain": "www.michi-no-eki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-01T19:06:53+09:00",
-   "read_pages": [
-    "https://www.michi-no-eki.jp/stations/search/11/all/all"
-   ]
   }
  ],
- "answered": 4,
+ "answered": 6,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅虹の湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅「虹の湖」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅　虹の湖公園】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 6 páginas oficiais — 6 responderam às suas perguntas.",
+  "【道の駅・虹の湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: PODE",
+  "【虹の湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅・虹の湖】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: PODE"
  ],
- "eye_errors": {},
- "eye_calls": 7
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+ },
+ "eye_calls": 8,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }

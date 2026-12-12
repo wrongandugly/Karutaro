@@ -54,3 +54,7 @@
 - **L-1c3baa** (2026-12-11T15:02:48+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Para critérios de serviços como 'onsen', a menção a uma 'facilidade' ou 'instalação' ('施設') não é prova suficiente de disponibilidade. Exija confirmação de operação, horários ou explicitação de que o serviço está ativo. Se a página apenas lista a existência física da estrutura sem confirmar o serviço, mantenha 'não diz'.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19822>
+
+- **L-91e820** (2026-12-12T21:58:36+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
+  - Lição: Use somente dados que estejam dentro da citação; ignore números externos.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18902>
