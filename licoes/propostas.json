@@ -441,7 +441,16 @@
   },
   "status": "provisoria",
   "passes": 0,
-  "historico": [],
+  "historico": [
+   {
+    "at": "2026-12-12T14:58:12+09:00",
+    "passed": 5,
+    "total": 5,
+    "base": 5,
+    "alvo_ok": null,
+    "passe": false
+   }
+  ],
   "dedo": "24bd1fda79bb",
   "alvo": {
    "tipo": "contradicao",
@@ -23025,6 +23034,144 @@
    "caso": "QUERO 106",
    "criterio": "dog",
    "url": "http://www.denenplaza.co.jp/"
+  }
+ },
+ {
+  "id": "L-258654",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "A leitura encontrou a palavra \"ドッグラン\" em um fragmento e assumiu que o local oferece dog run para visitantes.",
+  "did": "Interpretou a menção isolada como confirmação da disponibilidade do serviço.",
+  "result": "Veredito \"sim\" pode estar incorreto se o texto não indicar acesso público.",
+  "lesson": "Sempre verifique o contexto ao redor da menção para confirmar que o serviço está disponível ao público, não apenas citado.",
+  "evidence": {
+   "quote": "ドッグラン",
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "258654000cea",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 108",
+   "criterio": "dog",
+   "url": "https://www.dan-b.com/michi_shirasawa/page1_1.html"
+  }
+ },
+ {
+  "id": "L-91ff26",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" sobre horário de fechamento, mas outra camada citou \"休館日 年中無休\".",
+  "did": "Considerou a citação da camada secundária como resposta definitiva.",
+  "result": "Mantém‑se \"não diz\" apesar da informação de que o local nunca fecha.",
+  "lesson": "Priorize a resposta da fonte oficial; só altere o veredito se uma fonte secundária declarar explicitamente a informação requerida.",
+  "evidence": {
+   "quote": "休館日 年中無休",
+   "url": "https://www.nakaya-ryokan.com/tourism/727.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "91ff26a71fb6",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 107",
+   "criterio": "closed",
+   "url": "https://www.nakaya-ryokan.com/tourism/727.html"
+  }
+ },
+ {
+  "id": "L-f02e09",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "A fonte oficial respondeu \"não diz\" ao critério \"dog\", porém outra camada citou \"ドックランは無料でご利用いただけます。\"",
+  "did": "Usou a citação da camada secundária para mudar o veredito para \"sim\".",
+  "result": "Possível mudança indevida se a citação não for suficientemente clara ou confiável.",
+  "lesson": "Antes de substituir \"não diz\", confirme que a fonte secundária fornece uma afirmação explícita e verificável sobre o critério.",
+  "evidence": {
+   "quote": "ドックランは無料でご利用いただけます。",
+   "url": "https://denenplaza.co.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f02e09e91194",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 106",
+   "criterio": "dog",
+   "url": "https://denenplaza.co.jp/"
+  }
+ },
+ {
+  "id": "L-0af5b9",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "Mesmo caso de \"dog\"; fonte oficial \"não diz\" e camada secundária cita \"ドックランは無料でご利用いただけます。\"",
+  "did": "Aceitou a citação como prova suficiente.",
+  "result": "Risco de erro se a citação não indicar disponibilidade geral.",
+  "lesson": "Cheque se a frase indica acesso público ao serviço antes de alterar o veredito de \"não diz\".",
+  "evidence": {
+   "quote": "ドックランは無料でご利用いただけます。",
+   "url": "https://www.michi-no-eki.jp/stations/views/19081"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0af5b9d64498",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 106",
+   "criterio": "dog",
+   "url": "https://www.michi-no-eki.jp/stations/views/19081"
+  }
+ },
+ {
+  "id": "L-4c728c",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "Critério \"dog\"; oficial \"não diz\", camada secundária repete \"ドックランは無料でご利用いただけます。\"",
+  "did": "Considerou a frase como confirmação da presença de dog run.",
+  "result": "Possível veredito incorreto se a frase não especificar quem pode usar.",
+  "lesson": "Analise quem tem direito ao uso mencionado; se for restrito, mantenha \"não diz\" para o público geral.",
+  "evidence": {
+   "quote": "ドックランは無料でご利用いただけます。",
+   "url": "https://www.kawabakankou.gunma.jp/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4c728cf0ec60",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 106",
+   "criterio": "dog",
+   "url": "https://www.kawabakankou.gunma.jp/"
+  }
+ },
+ {
+  "id": "L-98780e",
+  "created_run": "48939001805",
+  "created_at": "2026-12-12T14:58:12+09:00",
+  "situation": "Critério \"dogrun\"; oficial \"não diz\", camada secundária cita \"私営会員制ドッグランが併設されています。\"",
+  "did": "Interpretou a presença de um dog run privado como disponibilidade para todos.",
+  "result": "Veredito pode estar errado, pois o dog run é só para membros.",
+  "lesson": "Identifique qualificadores de acesso (ex.: privado, só para membros) e, se houver restrição, mantenha \"não diz\" para o público geral.",
+  "evidence": {
+   "quote": "私営会員制ドッグランが併設されています。",
+   "url": "https://www.michi-no-eki.jp/stations/views/19086"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "98780e7ee114",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 111",
+   "criterio": "dogrun",
+   "url": "https://www.michi-no-eki.jp/stations/views/19086"
   }
  }
 ]
