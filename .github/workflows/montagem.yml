@@ -20,6 +20,8 @@ on:
   push:
     paths:
       - 'montagem.py'
+      - 'diretorio/linguas.py'
+      - 'diretorio/teste_linguas.py'
       - '.github/workflows/montagem.yml'
       - 'facts.json'
       - 'results-*.json'
@@ -41,6 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Suite das linguas do diretorio (vigia EN/JP)
+        run: python3 -m diretorio.teste_linguas
       - name: Monta o diretorio a partir do banco
         run: python3 montagem.py
       - name: Grava o diretorio se mudou
