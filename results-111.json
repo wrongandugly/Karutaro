@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 111,
  "want_what": "道の駅 ららん藤岡 (群馬県藤岡市)",
- "swept_at": "2026-12-11T10:20:12+09:00",
+ "swept_at": "2026-12-12T13:01:03+09:00",
  "fits": [],
  "fits_total": 5,
  "near": [],
@@ -10,25 +10,18 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 8,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 11/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
    "found": 5
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
   }
  ],
  "passada": "completa",
@@ -49,6 +42,19 @@
   {
    "id": "status",
    "label": "Está fechada ou em reforma?"
+  }
+ ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "道の駅ららん藤岡",
+   "criterio": "onsen",
+   "pergunta": "道の駅ららん藤岡に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -80,10 +86,10 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "●営業時間/定休日\n店舗により営業時間が異なります\n※詳細は「お店の紹介」にてご確認ください"
+     "quote": "高速道路からも、一般道路からも、立ち寄れる道の駅"
     }
    ],
-   "read_at": "2026-12-11T10:20:12+09:00",
+   "read_at": "2026-12-12T13:01:03+09:00",
    "read_pages": [
     "http://www.laranfujioka.com/",
     "https://www.laranfujioka.com/faq",
@@ -120,10 +126,10 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間：      \n     平日10:00～16:30\n土日祝10:00～17:00     \n     ※12月～3月の冬季営業時間は30分短縮\n休み：元日（天候により休園あり）"
+     "quote": "高速道路からも、一般道路からも、立ち寄れる道の駅"
     }
    ],
-   "read_at": "2026-12-11T10:20:12+09:00",
+   "read_at": "2026-12-12T13:01:03+09:00",
    "read_pages": [
     "https://www.laranfujioka.com/",
     "https://www.laranfujioka.com/faq",
@@ -133,16 +139,17 @@
    "endereco": "〒375-0005　群馬県藤岡市中1131-8​"
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
-   "domain": "www.kanto-michinoeki.jp",
+   "layer": "oficial",
+   "name": "道の駅ららん藤岡",
+   "url": "https://www.michi-no-eki.jp/stations/views/19086",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "shachuhaku",
@@ -159,19 +166,15 @@
     {
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "営業時間 10:00～20:00"
     }
    ],
-   "read_at": "2026-12-11T10:20:12+09:00",
+   "read_at": "2026-12-12T13:01:03+09:00",
    "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
+    "https://www.michi-no-eki.jp/stations/views/19086"
    ],
-   "endereco": "〒375-0005　群馬県藤岡市中1060-5"
+   "endereco": "375-0005 群馬県藤岡市中1060-5"
   },
   {
    "layer": "oficial",
@@ -201,10 +204,10 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "開園時間 9:00～（店舗により異なります） 定休日 無し（店舗により異なります）"
+     "quote": "定休日  無し（店舗により異なります）"
     }
    ],
-   "read_at": "2026-12-11T10:20:12+09:00",
+   "read_at": "2026-12-12T13:01:03+09:00",
    "read_pages": [
     "https://fujioka-kanko.net/spot/lalanfujioka",
     "https://fujioka-kanko.net/access"
@@ -242,122 +245,12 @@
      "quote": "■営業時間／10：00～21：00　定休日／無休（季節･店舗により異なる）"
     }
    ],
-   "read_at": "2026-12-11T10:20:12+09:00",
+   "read_at": "2026-12-12T13:01:03+09:00",
    "read_pages": [
     "https://gunma-kanko.jp/spots/598",
     "https://gunma-kanko.jp/access"
    ],
    "endereco": "藤岡市中1131-8"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅ららん藤岡",
-   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1",
-   "domain": "ja.wikipedia.org",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00 - 18:00（農産物直売所） 9:30 - 17:00 （藤岡市観光案内所）"
-    }
-   ],
-   "read_at": "2026-12-11T10:20:12+09:00",
-   "read_pages": [
-    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1"
-   ],
-   "endereco": "\":{\"wt\":\"中1131番地8\"},\"座標\":{\"wt\":\"{{Coord|format=dms"
-  },
-  {
-   "layer": "artigo",
-   "name": "DogHuggy",
-   "url": "https://doghuggy.com/media/7897",
-   "domain": "doghuggy.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-11T10:20:12+09:00",
-   "read_pages": [
-    "https://doghuggy.com/media/7897",
-    "https://doghuggy.com/media/1620"
-   ]
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "DogHuggy",
-   "url": "https://prtimes.jp/topics/keywords/DogHuggy",
-   "domain": "prtimes.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-11T10:20:12+09:00",
-   "read_pages": [
-    "https://prtimes.jp/topics/keywords/DogHuggy"
-   ]
   }
  ],
  "answered": 5,
@@ -365,12 +258,14 @@
   "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
   "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 9,
+ "eye_errors": {
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
