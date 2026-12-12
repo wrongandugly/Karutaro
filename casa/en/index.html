@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
+<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
 <title>AGAINDEX — the house</title>
 <style>
   /* AGAINDEX · sistema de design premium — contenção, coerência, zero névoa.
@@ -216,6 +216,7 @@ header img{width:52px;height:52px;border-radius:14px;flex:0 0 auto}
 @media (min-width:900px){.agxnav{margin:0 -32px;padding-left:32px;padding-right:32px}
   .agxnav .agxlinks a{flex:0 1 auto;padding:0 18px;font-size:13.5px}header{padding-top:34px}}
 </style>
+<meta name="agx-build" content="2026-12-12">
 </head>
 <body>
 <div class="wrap">
@@ -347,15 +348,15 @@ header img{width:52px;height:52px;border-radius:14px;flex:0 0 auto}
       <div class="txt"><span class="nome">COLLECT IT</span><span class="tag novo">NEW</span>
       <div class="linha">A real-Japan card album: rarity, holographic shine and a verified fact on the back. Room in Portuguese for now.</div></div>
     </a>
-    <a class="mini" href="../contador/" data-porta>
+    <a class="mini" href="contador/" data-porta>
       <img src="../capas/count-it.webp" alt="Count It cover — character counter" loading="lazy">
       <div class="txt"><span class="nome">COUNT IT</span><span class="tag novo">NEW</span>
-      <div class="linha">Count characters, words and famous limits live, as you type. Room in Portuguese for now.</div></div>
+      <div class="linha">Count characters, words and famous limits live, as you type.</div></div>
     </a>
-    <a class="mini" href="../timer/" data-porta>
+    <a class="mini" href="timer/" data-porta>
       <img src="../capas/time-it.webp" alt="Time It cover — timer" loading="lazy">
       <div class="txt"><span class="nome">TIME IT</span><span class="tag novo">NEW</span>
-      <div class="linha">A timer with a ring of light: egg, tea, focus and nap, alarm on your device. Room in Portuguese for now.</div></div>
+      <div class="linha">A timer with a ring of light: egg, tea, focus and nap, alarm on your device.</div></div>
     </a>
   </div>
 
