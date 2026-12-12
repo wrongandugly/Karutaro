@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+<title>COLLECT IT — 確かめたカード相場 · AGAINDEX</title>
+<meta name="description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #e5e5ea}
+.topin{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:8px 20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.topin::-webkit-scrollbar{display:none}
+.top nav a{padding:9px 2px;display:inline-block}
+@media(max-width:560px){.topin{gap:13px;padding:8px 14px;font-size:13px}.top nav{gap:13px}}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:#e60012}
+.top nav{display:flex;gap:16px;color:#424245}.top nav a:hover{color:#000}
+.top .on{color:#000;font-weight:700;border-bottom:2px solid #e60012;padding-bottom:2px}
+.langsel{display:flex;gap:2px;flex:none;border:1px solid #d2d2d7;border-radius:999px;padding:2px;background:#fff}
+.langsel a{padding:5px 10px;border-radius:999px;font-size:12.5px;color:#424245}
+.langsel a[aria-current="true"]{background:#000;color:#fff;font-weight:700}
+.hero{background:#000;color:#fff}
+.heroin{max-width:1180px;margin:auto;padding:44px 20px 34px}
+.kicker{color:#ff453a;font-weight:700;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:10px 0}
+.hero p{color:#c7c7cc;max-width:640px;line-height:1.55;font-size:16px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{border:1px solid #48484a;border-radius:999px;padding:7px 13px;font-size:13px;color:#e5e5ea}
+.badge b{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 70px}
+.search{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:14px;position:sticky;top:53px;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.search input[type=search]{flex:1 1 220px;border:1px solid #d2d2d7;border-radius:10px;padding:11px 14px;font-size:16px}
+select{border:1px solid #d2d2d7;border-radius:10px;padding:11px;background:#fff;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 14px;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:22px;letter-spacing:-.01em}.sec span{color:#6e6e73;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;text-align:left;font:inherit;padding:0;width:100%}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.art{aspect-ratio:63/88;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(160deg,transparent 55%,rgba(0,0,0,.35))}
+.art>*{position:relative;z-index:1}
+.art .cod{font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.9}
+.art .big{font-size:26px;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.art .jp{font-size:13px;opacity:.92;margin-top:5px}
+.art .foto{font-size:10.5px;opacity:.85;border-top:1px solid rgba(255,255,255,.45);padding-top:7px}
+.body{padding:13px 14px 15px}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;background:#fff4e5;color:#b45309;border-radius:5px;padding:2px 7px}
+.cond{display:inline-block;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3;border-radius:5px;padding:2px 7px;margin-left:5px}
+.nome{font-weight:700;font-size:15px;line-height:1.3;margin:8px 0 2px}
+.ed{color:#6e6e73;font-size:12.5px}
+.preco{font-size:20px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+.preco small{font-size:11px;color:#6e6e73;font-weight:600}
+.var{font-size:13px;font-weight:700}.up{color:#c81e1e}.down{color:#047857}.flat{color:#6e6e73}
+.fonte{color:#86868b;font-size:11.5px;margin-top:5px;line-height:1.45}
+.naodiz{color:#6e6e73;font-weight:800;font-size:16px;margin-top:10px}
+.fav{float:right;border:none;background:none;font-size:19px;cursor:pointer;color:#c7c7cc;padding:2px}
+.fav.on{color:#e60012}
+.rank{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden}
+.rank div{display:flex;gap:14px;align-items:center;padding:13px 16px;border-bottom:1px solid #f0f0f2;cursor:pointer}
+.rank div:last-child{border:none}.rank div:hover{background:#fafafa}
+.rank .n{font-weight:800;font-size:18px;width:30px;color:#e60012}
+.rank .t{flex:1}.rank .t b{display:block;font-size:15px}.rank .t span{color:#6e6e73;font-size:12.5px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.how article{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:20px;line-height:1.55;font-size:14.5px;color:#424245}
+.how h3{color:#1d1d1f;margin-bottom:8px;font-size:16px}
+.how .passo{font-size:12px;font-weight:800;color:#e60012;letter-spacing:.1em}
+.mine{background:#000;color:#fff;border-radius:18px;padding:22px}
+.mine h2{font-size:20px}.mine p{color:#c7c7cc;margin-top:6px;line-height:1.55;font-size:14.5px}
+.mine .total{font-size:34px;font-weight:800;margin-top:14px}
+dialog{border:none;border-radius:20px;padding:0;max-width:760px;width:calc(100% - 28px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.det{display:grid;grid-template-columns:250px 1fr;gap:0}
+@media(max-width:640px){.det{grid-template-columns:1fr}.det .art{min-height:300px}}
+.det .info{padding:24px}
+.det h3{font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.det .sub{color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5}
+.bigpreco{font-size:32px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+td,th{padding:9px 6px;border-bottom:1px solid #f0f0f2;text-align:left}
+th{color:#6e6e73;font-weight:600}
+.bidask{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.bidask div{border-radius:14px;padding:15px}
+.ask{background:#fff1f2}.bid{background:#ecfdf5}
+.bidask small{font-weight:800;letter-spacing:.07em;font-size:11px}
+.bidask b{display:block;font-size:22px;margin:4px 0}
+.btn{border:none;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn.buy{background:#e60012;color:#fff}.btn.sell{background:#000;color:#fff;margin-top:9px}
+.btn.favb{background:#f5f5f7;color:#1d1d1f;margin-top:9px}
+.sim{font-size:12px;color:#86868b;margin-top:9px;line-height:1.5}
+.close{position:sticky;top:0;float:right;margin:12px;border:none;background:#f5f5f7;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer;z-index:2}
+footer{border-top:1px solid #e5e5ea;background:#fff;color:#6e6e73;font-size:13px;line-height:1.7}
+.footin{max-width:1180px;margin:auto;padding:26px 20px calc(40px + env(safe-area-inset-bottom))}
+.footin a{display:inline-block;padding:9px 6px;min-height:38px}
+.empty{grid-column:1/-1;text-align:center;color:#6e6e73;padding:44px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Minha coleção (cartas próprias, só no aparelho) ===== */
+.hero .cta{display:inline-block;margin-top:22px;background:#e60012;color:#fff;font-weight:800;border:none;border-radius:999px;padding:14px 24px;font-size:16px;cursor:pointer}
+.hero .cta2{display:inline-block;margin:22px 0 0 10px;background:transparent;color:#fff;font-weight:700;border:1px solid #48484a;border-radius:999px;padding:13px 20px;font-size:15px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:16px}
+.stat small{display:block;color:#6e6e73;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.stat b{display:block;font-size:25px;letter-spacing:-.02em;margin-top:5px}
+.stat span{color:#6e6e73;font-size:12.5px}
+.stat.dark{background:#000;color:#fff;border-color:#000}.stat.dark small,.stat.dark span{color:#aeaeb2}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.toolbar .sp{flex:1}
+.abtn{border:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:800;cursor:pointer;background:#e60012;color:#fff}
+.abtn.ghost{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+.toolbar input[type=search]{border:1px solid #d2d2d7;border-radius:10px;padding:11px 14px;font-size:16px;flex:1 1 180px;background:#fff}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:560px){.mygrid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.mycard{background:#fff;border:1px solid #e5e5ea;border-radius:16px;overflow:hidden;text-align:left;font:inherit;padding:0;width:100%}
+.mycard .ph{background:#f4f4f6;aspect-ratio:72/101;display:flex;align-items:center;justify-content:center}
+.mycard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mycard .bd{padding:13px 14px 15px}
+.mycard .acts{display:flex;gap:8px;margin-top:12px}
+.mycard .acts button{flex:1;border:1px solid #d2d2d7;background:#fff;border-radius:10px;padding:9px 4px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
+.mycard .acts button.del{color:#c81e1e}
+.emptybox{grid-column:1/-1;background:#fff;border:1.5px dashed #c7c7cc;border-radius:18px;padding:38px 24px;text-align:center;color:#424245;line-height:1.6}
+.emptybox b{color:#1d1d1f;font-size:18px}
+.emptybox .abtn{margin-top:16px}
+.priv{color:#6e6e73;font-size:13px;line-height:1.6;margin-top:14px}
+.priv b{color:#1d1d1f}
+/* editor */
+dialog{margin:auto}
+dialog#editor{max-width:980px}
+#editor .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5}
+.edgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+@media(max-width:760px){.edgrid{grid-template-columns:1fr}}
+.edleft{background:#111;padding:20px}
+.edleft h3{color:#fff;font-size:19px;margin-bottom:4px}
+.edleft p{color:#aeaeb2;font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.handle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(230,0,18,.92);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab;touch-action:none;padding:0;z-index:3}
+.handle:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.edbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.edbtns button{border:1px solid #48484a;background:#1c1c1e;color:#fff;border-radius:999px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
+.detectmsg{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#1c1c1e;color:#e5e5ea}
+.detectmsg.ok{border:1px solid #30d158}.detectmsg.warn{border:1px solid #ffd60a}
+.ident{border:1.5px solid #111;border-radius:14px;padding:13px;margin-bottom:15px;background:#fff}
+.ident b.tit{font-size:14.5px}
+.ident p{font-size:12.5px;color:#6e6e73;line-height:1.5;margin:5px 0 10px}
+.ident .btn{width:auto;padding:11px 16px;font-size:14px}
+.ident .st{font-size:13px;margin-top:9px;line-height:1.5}
+.ident ul{list-style:none;margin:10px 0 4px}
+.ident li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #f0f0f2;font-size:14px;flex-wrap:wrap}
+.ident li small{color:#6e6e73;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;min-width:74px}
+.conf{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px}
+.conf.certa{background:#e6f7ec;color:#067647}.conf.prov{background:#fff4e5;color:#b45309}.conf.nao{background:#f5f5f7;color:#6e6e73}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+.edright{padding:24px}
+.edright h3{font-size:20px;margin-bottom:4px}
+.edright .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:16px}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#424245;margin-bottom:6px;text-transform:uppercase}
+.fld input,.fld select{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px 13px;font-size:16px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prevwrap{display:flex;gap:14px;align-items:center;background:#f5f5f7;border-radius:14px;padding:12px;margin:16px 0}
+.prevwrap img{width:86px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);display:block}
+.prevwrap p{font-size:13px;color:#424245;line-height:1.55}
+.err{color:#c81e1e;font-size:13.5px;font-weight:700;min-height:20px;margin:6px 0}
+.drop{border:2px dashed #c7c7cc;border-radius:16px;padding:30px 20px;text-align:center;color:#424245;line-height:1.6;cursor:pointer;background:#fafafa}
+.drop b{color:#1d1d1f;font-size:17px}
+.drop.over{border-color:#e60012;background:#fff5f5}
+
+/* ===== Navegacao celular primeiro: grade compacta estilo marketplace ===== */
+html,body{overflow-x:hidden}
+.mycard{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.mycard:active{transform:scale(.975)}
+.mycard:focus-visible,.card:focus-visible{outline:3px solid #e60012;outline-offset:2px}
+.mycard .toque{display:flex;align-items:center;gap:4px;color:#e60012;font-weight:800;font-size:12.5px;margin-top:9px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;border:none;border-radius:999px;background:#e60012;color:#fff;font-weight:800;font-size:14.5px;padding:13px 18px;box-shadow:0 10px 28px rgba(230,0,18,.38);cursor:pointer;min-height:50px}
+.fab:active{transform:scale(.96)}
+body{padding-bottom:84px}
+#minhaDlg .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.mydet{padding:0;clear:both}
+.mydet .ph{background:#f4f4f6;display:flex;justify-content:center;padding:18px 18px 6px}
+.mydet .ph img{width:min(300px,78vw);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.20);display:block}
+.mydet .info{padding:16px 22px 26px}
+.mydet h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:9px;overflow-wrap:anywhere}
+.mydet .acts{display:grid;gap:9px;margin-top:18px}
+.mydet .acts button{border:1px solid #d2d2d7;background:#fff;border-radius:13px;padding:15px 16px;font-size:16px;font-weight:800;cursor:pointer;min-height:54px;width:100%}
+.mydet .acts button.editar{background:#000;color:#fff;border-color:#000}
+.mydet .acts button.del{color:#c81e1e}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 40px}
+ .heroin{padding:26px 16px 22px}
+ h1{font-size:32px}
+ .hero p{font-size:14.5px}
+ .badges{gap:7px}.badge{font-size:12px;padding:6px 10px}
+ .sec{margin:22px 0 10px}.sec h2{font-size:20px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:12px}.stat b{font-size:20px}
+ .toolbar{gap:8px}
+ .toolbar .abtn{flex:1 1 auto;padding:12px 10px;font-size:14px}
+ .toolbar input[type=search]{flex:1 1 58%;min-width:0}
+ .toolbar select{flex:1 1 34%;min-width:0}
+ .mygrid,.grid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .mycard,.card{border-radius:12px}
+ .mycard .bd,.card .body{padding:8px 8px 10px}
+ .mycard .nome,.card .nome{font-size:12.5px;line-height:1.25;margin:6px 0 1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+ .mycard .ed,.card .ed{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mycard .rar,.mycard .cond,.card .rar,.card .cond{font-size:9.5px;padding:2px 5px;margin-left:0}
+ .mycard .cond,.card .cond{display:none}
+ .mycard .preco,.card .preco{font-size:14.5px;margin-top:6px;white-space:nowrap}
+ .mycard .preco small,.card .preco small{display:none}
+ .mycard .fonte,.card .fonte{display:none}
+ .mycard .toque{font-size:11px;margin-top:6px}
+ .card .var{font-size:10.5px}
+ .card .naodiz{font-size:12.5px;margin-top:6px}
+ .art{padding:9px}
+ .art .cod{font-size:8.5px}
+ .art .big{font-size:15px}
+ .art .jp{font-size:10.5px}
+ .art .foto{display:none}
+ .fav{font-size:16px;padding:0}
+ .search{top:49px;padding:10px;gap:8px}
+ .search input[type=search]{flex:1 1 100%}
+ .search select{flex:1 1 44%;min-width:0}
+ .chip{padding:8px 12px;font-size:13px}
+ .how{grid-template-columns:1fr}
+ .rank div{padding:12px}
+ dialog{width:calc(100% - 16px);max-height:94vh;border-radius:18px}
+ .det .art{min-height:220px}
+ .det .info{padding:18px}
+ .bidask{grid-template-columns:1fr 1fr;gap:9px}
+ .bidask b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.mycard,.fab{transition:none}.mycard:active,.fab:active{transform:none}}
+
+/* ===== Modo pack: foto com varias cartas, ranking por valor conferido ===== */
+dialog#packDlg{max-width:980px}
+#packDlg .close{position:absolute;top:10px;right:10px;float:none;margin:0;z-index:5;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.packwrap{padding:22px}
+.packwrap h3{font-size:21px;letter-spacing:-.01em;margin-bottom:4px}
+.packwrap .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:14px;max-width:680px}
+.packstage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:12px}
+.packstage img{display:block;width:100%;height:auto;pointer-events:none}
+.packbox{position:absolute;border:2.5px solid #30d158;border-radius:8px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.packbox.sel{border-color:#e60012}
+.packbox b{position:absolute;top:-13px;left:-9px;background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.packbox.sel b{background:#e60012}
+.packstatus{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#f5f5f7;color:#1d1d1f}
+.packstatus.warn{border:1px solid #ffd60a;background:#fffbe6}
+.packstatus.ok{border:1px solid #30d158;background:#f2fbf5}
+.packrank{display:grid;gap:10px;margin-top:16px}
+.packitem{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:12px;align-items:start}
+.packitem.topo{border:2px solid #f5b301;background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 10px 26px rgba(245,179,1,.20)}
+.packitem .ph img{width:86px;border-radius:8px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.packitem .pos{font-size:12px;font-weight:800;letter-spacing:.06em;color:#6e6e73;text-transform:uppercase}
+.packitem.topo .pos{color:#b45309}
+.packitem .pnome{font-weight:800;font-size:16.5px;line-height:1.3;margin:2px 0;overflow-wrap:anywhere}
+.packitem .pvalor{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-top:5px}
+.packitem .pvalor small{font-size:11px;color:#6e6e73;font-weight:700}
+.packitem .semvalor{font-size:16px;font-weight:800;color:#6e6e73;margin-top:5px}
+.packitem .fonte{font-size:12px}
+.packitem .pflds{display:grid;grid-template-columns:1.4fr .8fr .7fr;gap:8px;margin-top:10px}
+.packitem .pflds label{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#6e6e73;text-transform:uppercase;display:block;margin-bottom:4px}
+.packitem .pflds input{width:100%;border:1px solid #d2d2d7;border-radius:9px;padding:9px 10px;font-size:14.5px;background:#fff}
+.packitem .pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.packitem .pacts button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.packitem .pacts button.del{color:#c81e1e}
+.packbtns{display:grid;gap:9px;margin-top:16px}
+#packDlg [hidden]{display:none!important}
+.packbtns .btn{min-height:52px}
+@media(max-width:640px){
+ .packwrap{padding:16px 14px 22px}
+ .packitem{grid-template-columns:64px 1fr;gap:10px;padding:10px}
+ .packitem .ph img{width:64px}
+ .packitem .pflds{grid-template-columns:1fr 1fr}
+ .packitem .pflds .wide{grid-column:1/-1}
+ .packitem .pnome{font-size:15px}
+ .packitem .pvalor{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.packitem{transition:none}}
+</style><meta name="agx-build" content="2026-12-12">
+</head><body>
+<header class="top"><div class="topin">
+<a class="logo" href="../">AGAINDEX<b>.</b></a>
+<span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span><nav><a href="../">ホーム</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a class="on" href="./">カード</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../empresa/ja/">企業向け</a></nav>
+</div></header>
+
+<section class="hero"><div class="heroin">
+<div class="kicker">COLLECT IT · カード相場</div>
+<h1>本物のカードに、<br>本物の相場を。</h1>
+<p>実在するコレクションカードのカタログ。ポケモン、ワンピース、遊戯王、スポーツまで。相場価格・状態・価格の推移・検品を載せ、どの価格にも<b style="color:#fff">出典と日付</b>があります。出典に書かれていなければ、このページは<b style="color:#fff">「記載なし」</b>と言います。相場を作り話にすることはありません。</p>
+<div><button class="cta" onclick="abrirEditor()">＋ マイカードを追加</button><button class="cta2" onclick="document.getElementById('minha').scrollIntoView({behavior:'smooth'})">マイコレクションを見る</button></div>
+<div class="badges"><span class="badge">✓ 発送前に<b>検品</b></span><span class="badge">状態 <b>A〜D · PSA</b></span><span class="badge">価格の推移は<b>出典付き</b></span><span class="badge">購入手数料 <b>0円</b>*</span></div>
+</div></section>
+
+<main class="wrap">
+
+<div class="sec" id="minha"><h2>マイコレクション</h2><span>あなたのカード、あなたの写真。この端末の中だけに保存</span></div>
+<div class="stats" id="mystats"></div>
+<div class="toolbar">
+<button class="abtn" id="btnAdd">＋ マイカードを追加</button>
+<button class="abtn ghost" id="btnExemplo">サンプルカードで試す</button>
+<button class="abtn ghost" id="btnPack">🎴 パックを開ける（5枚）</button>
+<span class="sp"></span>
+<input type="search" id="myq" placeholder="マイコレクションを検索…" aria-label="マイコレクションを検索">
+<select id="mysort" aria-label="マイコレクションの並び替え"><option value="novo">新しい順</option><option value="valor">価値の高い順</option><option value="nome">名前</option><option value="jogo">ゲーム</option></select>
+</div>
+<div class="mygrid" id="mygrid"></div>
+<p class="priv"><b>プライバシー、小さな文字なしで：</b>写真はこの端末の中で切り抜かれ、この端末の中だけに保存されます（ブラウザのIndexedDB）。サーバーへのアップロードはなく、アカウントも不要です。ブラウザのデータを消すとコレクションも一緒に消えます。手元にコピーがほしいときは、各カードの綺麗な写真をダウンロードしてください。</p>
+<p class="priv" id="favline"></p>
+
+<dialog id="editor" aria-label="マイコレクションにカードを追加">
+<button class="close" id="edClose" aria-label="閉じる">✕</button>
+<div class="edgrid">
+<div class="edleft">
+<h3>1 · 写真と切り抜き</h3>
+<p>カードの写真を選んでください。ページが4つの角を見つけて、綺麗な背景の上に商品写真のように平らに整えます。ずれたら、赤い点を本当の角までドラッグしてください。</p>
+<div class="drop" id="drop" role="button" tabindex="0"><b>タップして写真を選ぶ</b><br>または画像をここにドラッグ<br><span style="font-size:13px;color:#6e6e73">JPG・PNG・カメラ写真 · この端末の中だけ</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="stage" id="stage" hidden>
+<img id="stageImg" alt="あなたのカードの写真">
+<svg id="stageSvg" preserveAspectRatio="none"><polygon id="stagePoly" fill="rgba(230,0,18,.14)" stroke="#e60012" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<div class="edbtns" id="edBtns" hidden>
+<button id="btnDetect" type="button">◎ 角をもう一度探す</button>
+<button id="btnTrocar" type="button">写真を変える</button>
+<button id="btnInteira" type="button">写真全体を使う</button>
+<button id="btnGirar" type="button">⟳ 90°回転</button>
+</div>
+<div class="detectmsg" id="detectMsg" hidden></div>
+</div>
+<div class="edright">
+<h3>2 · カードの情報</h3>
+<div class="sub">家のカタログと一致すれば、参考価格が出典と日付付きで入ります。調整もできます。確かめた出典がなければ「確認済みの価格なし」のまま。作り話の0円にはなりません。</div>
+<div class="ident" id="identBox">
+<b class="tit">カードを読み取る</b>
+<p>端末の中で自動で読み取ります。切り抜いたカードから名前・HP・番号・レアリティを。初回だけ読み取りエンジンをダウンロードします（約9MB、その後はキャッシュ）— <b>写真が端末の外に出ることはありません</b>。結果は項目ごとの確からしさ付きの提案です。保存前に確認して直してください。キラキラ光るホログラムカードは一部しか読めないことがあります。そのとき項目は当てずっぽうではなく「記載なし」と言います。</p>
+<button class="btn sell" id="btnIdent" type="button" style="margin:0">🔎 端末で読み取る</button>
+<div class="st" id="identSt" hidden></div>
+<div id="identRes" hidden></div>
+</div>
+<div class="fld"><label for="fNome">カード名 *</label><input id="fNome" placeholder="例：リザードンex SAR" autocomplete="off"></div>
+<div class="frow">
+<div class="fld"><label for="fJogo">ゲーム</label><select id="fJogo"><option>Pokémon</option><option>One Piece</option><option>Yu-Gi-Oh!</option><option>Magic</option><option value="Esportes">スポーツ</option><option value="Outro">その他</option></select></div>
+<div class="fld"><label for="fRar">レアリティ</label><input id="fRar" placeholder="例：SAR、SEC-P、PSA 10" autocomplete="off"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fCod">番号 / コード</label><input id="fCod" placeholder="例：081/078、OP01-120" autocomplete="off"></div>
+<div class="fld"><label for="fHp">HP（あれば）</label><input id="fHp" placeholder="例：170" inputmode="numeric" autocomplete="off"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fCond">状態</label><select id="fCond"><option>A (美品)</option><option value="B (dano leve)">B（軽い傷）</option><option value="C (dano visível)">C（目立つ傷）</option><option value="D (dano pesado)">D（大きな傷）</option><option>PSA 10</option><option>PSA 9</option><option value="Graduada (outra)">鑑定済み（その他）</option><option value="Não sei">わからない</option></select></div>
+<div class="fld"><label for="fQtd">枚数</label><input id="fQtd" type="number" min="1" max="999" value="1" inputmode="numeric"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="fPago">買った価格（円）</label><input id="fPago" type="number" min="0" placeholder="0" inputmode="numeric"></div>
+<div class="fld"><label for="fEst">見積価格（円）</label><input id="fEst" type="number" min="0" placeholder="確認済みの価格なし" inputmode="numeric"></div>
+</div>
+<div class="ident" id="refBox" hidden></div>
+<div class="fld"><label for="fFundo">綺麗な写真の背景</label><select id="fFundo"><option value="claro">明るいグレー（マーケットプレイス風）</option><option value="branco">白</option><option value="escuro">黒</option></select></div>
+<div class="prevwrap"><img id="prevImg" alt="切り抜いたカードのプレビュー"><p><b>切り抜きプレビュー。</b><br>コレクションにはこう入ります。中央に、平らに、綺麗な背景と控えめな影で。</p></div>
+<div class="err" id="edErr"></div>
+<button class="btn buy" id="btnSalvar">マイコレクションに保存</button>
+<button class="btn favb" id="btnBaixar" type="button">綺麗な写真をダウンロード（JPG）</button>
+<p class="sim">切り抜きの正直な限界：背景から浮き立つ長方形を探します。カード全体が写っていて、背景が違う色で、強い反射のない光だとうまくいきます。光るスリーブ、テーブルと同じ色のカード、写真で切れた角は検出をだますことがあります。そのときは赤い点で微調整を。結果はプレビューであなたが認めたものになります。</p>
+</div>
+</div>
+</dialog>
+
+
+<dialog id="packDlg" aria-label="パックを開ける：複数カードの写真">
+<button class="close" id="packClose" aria-label="閉じる">✕</button>
+<div class="packwrap">
+<h3>🎴 パックを開ける — いちばん価値があるのは？</h3>
+<div class="sub">パックのカードを<b>重ならないように横に並べて</b>、違う色のテーブルの上で撮ってください。ページが1枚ずつ見つけて切り抜き、端末の中で読み取り、家のカタログの<b>確認済み参考価格</b>で並べます。出典と日付付きです。確認済みの価格がないカードは価格ランキングの外に置かれます。0円にも当てずっぽうにもなりません。写真が端末の外に出ることはありません。</div>
+<div class="drop" id="packDrop" role="button" tabindex="0"><b>タップしてパックの写真を選ぶ</b><br>5枚を横に並べて、全体が写るように<br><span style="font-size:13px;color:#6e6e73">JPG・PNG・カメラ写真 · この端末の中だけ</span></div>
+<input type="file" id="packFile" accept="image/*" hidden>
+<div class="toolbar" style="margin-top:12px">
+<button class="abtn ghost" id="btnPackExemplo" type="button">サンプルパックで試す</button>
+<button class="abtn ghost" id="btnPackManual" type="button" hidden>＋ 足りないカード</button>
+<button class="abtn ghost" id="btnPackTrocar" type="button" hidden>写真を変える</button>
+</div>
+<div class="packstage" id="packStage" hidden><img id="packImg" alt="複数カードのパック写真"></div>
+<div class="packstatus" id="packStatus" hidden></div>
+<div class="packrank" id="packRank"></div>
+<div class="packbtns" id="packBtns" hidden>
+<button class="btn buy" id="btnPackSalvarTodas" type="button">全部マイコレクションに保存</button>
+<button class="btn sell" id="btnPackSalvarTopo" type="button">目立つ1枚だけ保存</button>
+</div>
+<p class="sim">正直な限界：重なったカード、光るスリーブ、傾いた写真、カードと同じ色のテーブルは、検出と読み取りをだますことがあります。緑の枠がずれたら、カードの<b>角を調整</b>をタップして赤い点をドラッグしてください。価格は出典と日付のある相場の参考で、売れる約束ではありません。状態A（美品）の価格です。傷んだカードはそれより安くなります。</p>
+</div>
+</dialog>
+
+<div class="search">
+<input type="search" id="q" placeholder="カード・弾・コードを検索…（例：リザードン、OP01-120）" aria-label="検索">
+<select id="ord" aria-label="並び替え"><option value="vendas">取引が多い順</option><option value="maior">価格が高い順</option><option value="menor">価格が安い順</option><option value="var">変動が大きい順</option></select>
+<select id="preco" aria-label="価格帯"><option value="0">価格を問わない</option><option value="10000">1万円まで</option><option value="50000">5万円まで</option><option value="200000">20万円まで</option><option value="99999999">20万円超</option></select>
+</div>
+<div class="chips" id="jogos"></div>
+<div class="chips" id="rars"></div>
+
+<div class="sec"><h2>カタログ</h2><span id="conta"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="sec"><h2>ランキング — 取引が多い順</h2><span>出典に記録された成約数で</span></div>
+<div class="rank" id="rank"></div>
+
+
+<div class="sec"><h2>検品の仕組み</h2><span>日本で実証済みのやり方</span></div>
+<div class="how">
+<article><div class="passo">ステップ1</div><h3>売り手が家へ送る</h3>カードは買い手へ直接は行きません。まず検品を通ります。日本最大のカードマーケットプレイスのやり方で、この部屋の設計も同じです。</article>
+<article><div class="passo">ステップ2</div><h3>本物かどうか＋状態</h3>公開の物差しで本物かどうかと状態を確かめます。<b>A</b> すばらしい · <b>B</b> 軽い傷 · <b>C</b> 目立つ傷 · <b>D</b> 大きな傷。鑑定済みカード（PSA/BGS/ARS）はケースの中のまま、証明書番号と一緒に確かめます。</article>
+<article><div class="passo">ステップ3</div><h3>そのあとで、買い手へ</h3>通れば印付きで進みます。通らなければ取引は成立せず、お金は戻ります。このページの印は仕組みの説明です。本当の取引はまだここでは動きません。</article>
+<article><div class="passo">家のルール</div><h3>出典＋日付、なければ記載なし</h3>確かめた出典のない価格は相場として入りません。確かめた価格のないカードは<b>「記載なし」</b>と出ます。この版の売買の申し出は<b>表示付きのシミュレーション</b>です。</article>
+</div>
+</main>
+
+<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="閉じる">✕</button><div class="det" id="det"></div></dialog>
+
+
+<dialog id="minhaDlg" aria-label="マイカードの詳細">
+<button class="close" id="minhaClose" aria-label="戻る">✕</button>
+<div class="mydet" id="minhaDet"></div>
+</dialog>
+<button class="fab" id="fabAdd" onclick="abrirEditor()" aria-label="マイカードを追加">＋ マイカード</button>
+<footer><div class="footin">
+<b>COLLECT IT</b> · AGAINDEXの家の部屋 · 価格はSNKRDUNK（スニーカーダンク）から、各読み取りの日付付きで引用しています。相場は毎日変わります。決める前に確かめてください。カタログのカード絵は自前のプレースホルダーで、公式アートのコピーではありません。マイコレクションでは写真はあなたのものです。切り抜きは端末の中で動き、写真がサーバーへ上がることはありません。*購入手数料0円は、出典の出品に書かれた慣例です。ここの売買は表示付きのシミュレーションで、このページで取引が動くことはありません。<br>
+<a href="../">← 家に戻る</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
+</div></footer>
+
+<script>
+const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — PSA10の直近の成約", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — PSA10の直近の成約", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — PSA10の成約", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK — 一般相場、11月25日のランキング", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "状態Aの平均 ¥60,561 — PSA10は2.52倍"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "状態Aの平均 ¥96,669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "状態A ¥1,318 → PSA10は19.27倍"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "blastoise-ar", "jogo": "Pokémon", "nome": "カメックス", "jp": "カメックス AR", "cod": "M7 081/078", "ed": "Aura Seeker (ハドウシーカー)", "rar": "AR", "cond": "A (美品)", "preco": 1380, "var": 27.8, "fonte": "Card Rush（Tokyo Card Report経由）— 日本の店の販売価格、税込、状態タグなしの標準出品、在庫1", "data": "2026-12-11", "cor": "#2563eb", "hist": [["2026-11-27", 1080], ["2026-12-11", 1380]], "ask": 1380, "bid": null, "vendas": null, "nota": "同じ店では発売時（11月27日）に¥1,080でした。日本の店頭価格です。海外では同じカードがドルでもっと高く取引されています。"}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "スポーツ", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
+const yen=v=>v==null?"—":"¥"+v.toLocaleString("ja-JP");
+let jogo="すべて",rar="すべて",favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
+const grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
+function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${v}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));}
+function varHtml(c){if(c.var==null)return `<span class="var flat">変動：記載なし</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
+function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">本物の写真は見た人から — 家のプレースホルダー</div></div>`}
+function cardHtml(c){const fav=favs.has(c.id);
+return `<article class="card" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="${c.nome}を開く">${art(c)}<div class="body">
+<button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="お気に入り">${fav?"♥":"♡"}</button>
+<span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
+<div class="nome">${c.nome}</div><div class="ed">${c.ed}</div>
+${c.preco!=null?`<div class="preco">${yen(c.preco)} <small>相場</small></div>${varHtml(c)}<div class="fonte">${c.fonte} · ${c.data}</div>`
+:`<div class="naodiz">価格：記載なし</div><div class="fonte">確かめた出典はまだありません。相場は作りません。</div>`}
+</div></article>`}
+function render(){
+ chips(document.getElementById("jogos"),["すべて",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
+ chips(document.getElementById("rars"),["すべて",...new Set(DADOS.map(c=>c.rar))],rar,v=>{rar=v;render()});
+ const q=document.getElementById("q").value.toLowerCase(),ord=document.getElementById("ord").value,pf=+document.getElementById("preco").value;
+ let L=DADOS.filter(c=>(jogo==="すべて"||c.jogo===jogo)&&(rar==="すべて"||c.rar===rar)
+   &&(!q||(c.nome+" "+c.jp+" "+c.cod+" "+c.ed).toLowerCase().includes(q))
+   &&(!pf||(c.preco!=null&&(pf>9000000?c.preco>200000:c.preco<=pf))));
+ const s={vendas:(a,b)=>(b.vendas||0)-(a.vendas||0),maior:(a,b)=>(b.preco||0)-(a.preco||0),menor:(a,b)=>(a.preco??1e12)-(b.preco??1e12),var:(a,b)=>Math.abs(b.var||0)-Math.abs(a.var||0)};
+ L.sort(s[ord]);
+ grid.innerHTML=L.length?L.map(cardHtml).join(""):`<div class="empty">その条件のカードはありません。<b>「記載なし」</b>も答えのひとつです。</div>`;
+ document.getElementById("conta").textContent=`${DADOS.length}枚中${L.length}枚 · 価格と出典があるのは${DADOS.filter(c=>c.preco!=null).length}枚`;
+ const R=[...DADOS].filter(c=>c.vendas).sort((a,b)=>b.vendas-a.vendas).slice(0,6);
+ document.getElementById("rank").innerHTML=R.map((c,i)=>`<div onclick="abrir('${c.id}')"><span class="n">${i+1}</span><div class="t"><b>${c.nome}</b><span>${c.cod} · ${c.cond} · 出典で${c.vendas}件の成約</span></div><b>${yen(c.preco)}</b></div>`).join("");
+ if(window.__colecaoPronta)renderMinhas();
+}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("collect-favs",JSON.stringify([...favs]));render();}
+function chart(c){
+ if(!c.hist||c.hist.length<2)return `<p class="sim">価格の推移：${c.hist&&c.hist.length?"出典にあるのは1点だけ（"+c.hist[0][0]+"、"+yen(c.hist[0][1])+"）。グラフには系列が必要です。今は記載なし。":"確かめた系列はありません。記載なし。"}</p>`;
+ const vs=c.hist.map(h=>h[1]),mn=Math.min(...vs),mx=Math.max(...vs),W=520,H=150,P=14;
+ const pts=c.hist.map((h,i)=>[P+i*(W-2*P)/(c.hist.length-1),H-P-(h[1]-mn)/((mx-mn)||1)*(H-2*P)]);
+ const line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;background:#fafafa;border:1px solid #f0f0f2;border-radius:12px" role="img" aria-label="価格の推移">
+ <polyline points="${line}" fill="none" stroke="#e60012" stroke-width="2.5" stroke-linejoin="round"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#000"/><title>${c.hist[i][0]} · ${yen(c.hist[i][1])}</title>`).join("")}
+ <text x="${P}" y="14" font-size="11" fill="#6e6e73">${yen(mx)}</text><text x="${P}" y="${H-3}" font-size="11" fill="#6e6e73">${c.hist[0][0]}</text>
+ <text x="${W-P}" y="${H-3}" font-size="11" fill="#6e6e73" text-anchor="end">${c.hist[c.hist.length-1][0]}</text></svg>
+ <p class="sim">出典の本物の点です（${c.fonte}）。点をタップ／ホバーすると日付と価格が見えます。</p>`}
+function abrir(id){const c=DADOS.find(x=>x.id===id),fav=favs.has(id);
+ document.getElementById("det").innerHTML=`${art(c)}<div class="info">
+ <span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
+ <h3 style="margin-top:9px">${c.nome}</h3><div class="sub">${c.jp} · ${c.cod}<br>${c.ed} · ${c.jogo}${c.nota?"<br>"+c.nota:""}</div>
+ ${c.preco!=null?`<div class="bigpreco">${yen(c.preco)}</div>${varHtml(c)}<div class="fonte">${c.fonte} · ${c.data}に読み取り</div>`
+ :`<div class="bigpreco" style="color:#6e6e73">記載なし</div><div class="fonte">確かめた出典のない価格です。家は相場を作りません。</div>`}
+ ${chart(c)}
+ <table><tr><th>状態</th><td>${c.cond}</td></tr><tr><th>検品</th><td>✓ 発送前に本物かどうかと状態を</td></tr>
+ <tr><th>出典の成約数</th><td>${c.vendas??"記載なし"}</td></tr><tr><th>写真</th><td>プレースホルダー — 本物の写真は見た人／提携から</td></tr></table>
+ <div class="bidask"><div class="ask"><small>最安の売り（ASK）</small><b>${yen(c.ask)}</b><span class="sim">表示付きシミュレーション</span></div>
+ <div class="bid"><small>最高の買い（BID）</small><b>${yen(c.bid)}</b><span class="sim">表示付きシミュレーション</span></div></div>
+ <button class="btn buy" onclick="alert('シミュレーション：このページではまだ取引は動きません。発送前の検品付きで買う設計です。')">買う — シミュレーション</button>
+ <button class="btn sell" onclick="alert('シミュレーション：ここで売ると、買い手に届く前に家の検品を通ります。')">自分のを売る — シミュレーション</button>
+ <button class="btn favb" onclick="toggleFav('${c.id}');abrir('${c.id}')">${fav?"♥ マイコレクションにある":"♡ マイコレクションで追う"}</button>
+ <p class="sim">Bid/askは出典のある直近価格から出したもので、体験を見せるためだけです。本当の申し出ではありません。</p>
+ </div>`;
+ dlg.showModal();}
+["q","ord","preco"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+render();
+
+/* ===== Minha coleção: foto própria, corte no aparelho, IndexedDB ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const condLabel=v=>({"B (dano leve)":"B（軽い傷）","C (dano visível)":"C（目立つ傷）","D (dano pesado)":"D（大きな傷）","Graduada (outra)":"鑑定済み（その他）","Não sei":"わからない"}[v]||v);const jogoLabel=v=>({"Esportes":"スポーツ","Outro":"その他"}[v]||v);const fonteLabel=v=>String(v||"").replace("vendas recentes PSA10","PSA10の直近の成約").replace("última venda PSA10","PSA10の直近の成約").replace("vendas PSA10","PSA10の成約").replace("média PSA10 jan–set","PSA10の平均（1〜9月）").replace("相場 geral, ranking 25/11","一般相場、11月25日のランキング").replace("相場 geral 25/11","一般相場、11月25日");
+let minhas=[],myUrls=[];
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("collect-it",1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore("cartas",{keyPath:"id"})};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbAll(){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("cartas").objectStore("cartas").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+async function idbPut(rec){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function idbDel(id){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("cartas","readwrite");tx.objectStore("cartas").delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+/* nome limpo: raridade e numero tem campo proprio, nunca colados no nome */
+const RAR_SUFIXO=/\s+(SEC-P|SR-SP|SAR|CSR|CHR|SSR|QCSE|AR|SR|UR|RR|HR|SEC|SA|RC|SP)$/i;
+function limparNome(n){let t=String(n||"").trim(),antes="";
+ while(t!==antes){antes=t;t=t.replace(/\s+\d{1,3}\/\d{1,3}$/,"").replace(RAR_SUFIXO,"").trim()}
+ return t}
+/* precos por condicao alem da condicao principal do catalogo (mesma fonte/data) */
+const PRECOS_COND={lillie:{"A (美品)":60561},victini:{"A (美品)":96669},
+ gengar:{"A (美品)":1318},gardevoir:{"A (美品)":1223},marshadow:{"A (美品)":1186}};
+function precosDoCatalogo(cat){if(!cat||cat.preco==null)return{};
+ const o={};o[cat.cond]=cat.preco;Object.assign(o,PRECOS_COND[cat.id]||{});return o}
+function buscarReferencia(nome,cod,rar){
+ const num=(String(cod||"").match(/\d{1,3}\s*\/\s*\d{1,3}/)||[])[0];
+ const op=(String(cod||"").match(/OP\d{2}-\d{3}/i)||[])[0];
+ let cat=null;
+ if(num)cat=DADOS.find(c=>(c.cod||"").replace(/\s/g,"").includes(num.replace(/\s/g,"")))||null;
+ if(!cat&&op)cat=DADOS.find(c=>(c.cod||"").toUpperCase().includes(op.toUpperCase()))||null;
+ const n=limparNome(nome);
+ if(!cat&&n.length>=3)cat=DADOS.find(c=>limparNome(c.nome)===n||(c.jp||"").includes(n))||null;
+ if(cat&&rar&&cat.rar&&rar.toUpperCase()!==String(cat.rar).toUpperCase()&&!num&&!op)cat=null;
+ return cat}
+function referenciaPara(cat,cond){
+ const precos=precosDoCatalogo(cat);
+ if(cat&&cat.preco!=null&&precos[cond]!=null)
+  return {valor:precos[cond],fonte:cat.fonte,data:cat.data,cond,catId:cat.id};
+ return null}
+const valorCarta=c=>(c.estimado>0?c.estimado:0)*(c.qtd||1);
+function renderMinhas(){
+ myUrls.forEach(u=>URL.revokeObjectURL(u));myUrls=[];
+ const tot=minhas.reduce((t,c)=>t+valorCarta(c),0),pago=minhas.reduce((t,c)=>t+(c.pago||0)*(c.qtd||1),0);
+ const semValor=minhas.filter(c=>!(c.estimado>0)).length;
+ const n=minhas.reduce((t,c)=>t+(c.qtd||1),0),jogos=new Set(minhas.map(c=>c.jogo)).size;
+ const dif=tot-pago;
+ $("mystats").innerHTML=`
+  <div class="stat dark"><small>コレクションの価値</small><b>${tot>0?yen(tot):"確認済みの価格なし"}</b><span>見積の合計${semValor?` · 確認済みの価格がないカード${semValor}枚は合計の外`:""}</span></div>
+  <div class="stat"><small>カード</small><b>${n}</b><span>${jogos}ゲーム · ${minhas.length}件の記録</span></div>
+  <div class="stat"><small>払った合計</small><b>${yen(pago)}</b><span>あなたの数字で</span></div>
+  <div class="stat"><small>見積 − 支払い</small><b class="${dif>0?"down":dif<0?"up":""}">${tot>0&&pago>0?(dif>0?"+":"")+yen(dif):"—"}</b><span>${tot>0&&pago>0?"上の数字で":"見積と支払いが必要です"}</span></div>`;
+ const q=$("myq").value.toLowerCase(),ord=$("mysort").value;
+ let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+(c.cod||"")+" "+c.cond).toLowerCase().includes(q));
+ const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
+ L.sort(s[ord]);
+ $("mygrid").innerHTML=L.length?L.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
+  <article class="mycard" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="${esc(c.nome)}を開く"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
+  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
+  ${c.estimado>0?`<div class="preco">${yen(valorCarta(c))} <small>見積${c.qtd>1?"合計":""}</small></div>
+  <div class="fonte">${c.refFonte?`参考：${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"あなたの見積、相場の出典なし"}${c.pago?` · 支払い ${yen(c.pago*(c.qtd||1))}`:""}</div>`
+  :`<div class="preco" style="color:#6e6e73">確認済みの価格なし</div>
+  <div class="fonte">コレクションの合計の外です。カードをタップして編集し、見積を入れてください${c.pago?` · 支払い ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
+  <div class="toque">タップで開く ›</div>
+  </div></article>`}).join("")
+ :`<div class="emptybox"><b>${minhas.length?"その検索では何もありません。":"コレクションは1枚の写真から始まります。"}</b><br>
+   あなたのカードの写真を選んでください。ページが角を見つけて背景を切り取り、商品写真のように綺麗なカードにします。写真が端末の外に出ることはありません。<br>
+   <button class="abtn" onclick="abrirEditor()">＋ マイカードを追加</button>
+   <button class="abtn ghost" onclick="cartaExemplo()">サンプルカードで試す</button>
+   <button class="abtn ghost" onclick="abrirPack()">🎴 パックを開ける（5枚）</button></div>`;
+ const favsList=DADOS.filter(c=>favs.has(c.id));
+ $("favline").innerHTML=favsList.length?`<b>カタログで追跡中：</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — 出典のある直近価格での見積： <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
+}
+async function carregarMinhas(){try{minhas=await idbAll();
+ for(const c of minhas){let mudou=false;const limpo=limparNome(c.nome);
+  if(limpo&&limpo!==c.nome){c.nome=limpo;mudou=true}
+  if(!(c.estimado>0)){const cat=buscarReferencia(c.nome,c.cod,c.rar);
+   const ref=referenciaPara(cat,c.cond);
+   if(ref){c.estimado=ref.valor;c.refFonte=ref.fonte;c.refData=ref.data;mudou=true}}
+  if(mudou)try{await idbPut(c)}catch(e){}}
+ }catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>このブラウザはローカルの保管庫（IndexedDB）を許可しませんでした。</b><br>それがないとコレクションは保存できません。プライベートモードの外で試してください。</div>`;return}renderMinhas()}
+window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* detalhe da minha carta: toque no cartao abre; acoes moram aqui, nao no cartao */
+let minhaDetUrl=null;
+window.abrirMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
+ if(minhaDetUrl)URL.revokeObjectURL(minhaDetUrl);
+ minhaDetUrl=URL.createObjectURL(c.img);
+ $("minhaDet").innerHTML=`
+  <div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>
+  <div class="info">
+  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <h3>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</h3>
+  <div class="sub" style="color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}<br>状態：${esc(condLabel(c.cond))}${c.qtd>1?` · 枚数：${c.qtd}`:""}</div>
+  ${c.estimado>0?`<div class="bigpreco">${yen(valorCarta(c))}</div>
+  <div class="fonte" style="font-size:12.5px">${c.qtd>1?`見積合計（1枚 ${yen(c.estimado)}）· `:"見積 · "}${c.refFonte?`参考：${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"あなたの見積、相場の出典なし"}</div>`
+  :`<div class="bigpreco" style="color:#6e6e73;font-size:24px">確認済みの価格なし</div>
+  <div class="fonte" style="font-size:12.5px">コレクションの合計の外です。編集して見積を入れるか、カードを読み取ってカタログの参考価格を引いてください。</div>`}
+  <table><tr><th>買った価格</th><td>${c.pago?yen(c.pago*(c.qtd||1)):"未入力"}</td></tr>
+  <tr><th>写真</th><td>あなたのもの、この端末で切り抜き</td></tr></table>
+  <div class="acts">
+   <button class="editar" onclick="fecharMinha();editarMinha('${c.id}')">✎ カードを編集</button>
+   <button onclick="baixarMinha('${c.id}')">⬇ 綺麗な写真をダウンロード</button>
+   <button class="del" onclick="apagarMinha('${c.id}')">コレクションから削除</button>
+   <button onclick="fecharMinha()">‹ コレクションに戻る</button>
+  </div></div>`;
+ const d=$("minhaDlg");if(!d.open)d.showModal();d.scrollTop=0};
+window.fecharMinha=()=>{const d=$("minhaDlg");if(d.open)d.close()};
+$("minhaClose").onclick=fecharMinha;
+$("minhaDlg").addEventListener("click",e=>{if(e.target===$("minhaDlg"))fecharMinha()});
+window.apagarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c||!confirm(`この端末のコレクションから「${c.nome}」を削除しますか？`))return;await idbDel(id);fecharMinha();await carregarMinhas()};
+
+/* ----- detecção de cantos: bordas retas longas + proporção da carta ----- */
+function detectarCantos(srcCanvas){
+ const W=360,H=Math.max(80,Math.round(srcCanvas.height*W/srcCanvas.width));
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(srcCanvas,0,0,W,H);
+ const d=ctx.getImageData(0,0,W,H).data;
+ const gx=new Float32Array(W*H),gy=new Float32Array(W*H);
+ const px=(x,y,c)=>d[(y*W+x)*4+c];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let mx=0,my=0;
+  for(let c=0;c<3;c++){mx=Math.max(mx,Math.abs(px(x+1,y,c)-px(x-1,y,c)));my=Math.max(my,Math.abs(px(x,y+1,c)-px(x,y-1,c)))}
+  gx[y*W+x]=mx;gy[y*W+x]=my}
+ const col=new Float32Array(W),row=new Float32Array(H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){col[x]+=gx[y*W+x];row[y]+=gy[y*W+x]}
+ function peaks(v,n,sep){const idx=[...v.keys()].sort((a,b)=>v[b]-v[a]),out=[];
+  for(const i of idx){if(out.every(j=>Math.abs(i-j)>sep))out.push(i);if(out.length>=n)break}
+  return out.sort((a,b)=>a-b)}
+ const xs=peaks(col,26,6),ys=peaks(row,26,6);
+ const colP=new Float32Array((H+1)*W),rowP=new Float32Array(H*(W+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)colP[(y+1)*W+x]=colP[y*W+x]+gx[y*W+x];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)rowP[y*(W+1)+x+1]=rowP[y*(W+1)+x]+gy[y*W+x];
+ const vline=(x,y1,y2)=>(colP[y2*W+x]-colP[y1*W+x])/Math.max(1,y2-y1);
+ const hline=(y,x1,x2)=>(rowP[y*(W+1)+x2]-rowP[y*(W+1)+x1])/Math.max(1,x2-x1);
+ const all=[...gx,...gy].sort((a,b)=>a-b),scale=all[Math.floor(all.length*.99)]||1;
+ let best=null;
+ for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){
+  const x1=xs[i],x2=xs[j],w=x2-x1;if(w<W*.16)continue;
+  for(let k=0;k<ys.length;k++)for(let l=k+1;l<ys.length;l++){
+   const y1=ys[k],y2=ys[l],h=y2-y1,asp=w/h,area=w*h/(W*H);
+   if(!((asp>.52&&asp<.95)||(asp>1.05&&asp<1.9)))continue;
+   if(area<.05||area>.88)continue;
+   const edge=(vline(x1,y1,y2)+vline(x2,y1,y2)+hline(y1,x1,x2)+hline(y2,x1,x2))/4/scale;
+   const target=asp<1?.716:1.397;
+   const aspScore=Math.exp(-(Math.log(asp/target)**2)/(2*.16*.16));
+   const score=edge*(.35+.65*aspScore)*(.42+.58*Math.pow(Math.min(1,area/.32),.7))*(asp>1?.8:1);
+   if(!best||score>best.score)best={score,edge,asp,area,x1,y1,x2,y2};
+  }}
+ if(!best||best.edge<.18)return null;
+ /* margem mínima pra não comer a borda da carta */
+ const mx=W*.003,my=H*.002;
+ const X1=Math.max(0,best.x1-mx)/W,X2=Math.min(W,best.x2+mx)/W;
+ const Y1=Math.max(0,best.y1-my)/H,Y2=Math.min(H,best.y2+my)/H;
+ return {pontos:[{x:X1,y:Y1},{x:X2,y:Y1},{x:X2,y:Y2},{x:X1,y:Y2}],
+   confianca:best.edge,area:best.area,paisagem:best.asp>1};
+}
+/* ----- planificação em perspectiva ----- */
+function homografia(dst,src){ /* dst rect -> src quad */
+ const A=[],b=[];
+ for(let i=0;i<4;i++){const{x,y}=dst[i],{x:u,y:v}=src[i];
+  A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+  A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;
+  [A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+  const div=A[i][i]||1e-9;for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/div;
+   for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ return b.map((v,i)=>v/(A[i][i]||1e-9));
+}
+function planificar(srcCanvas,pontos,paisagem){
+ const CW=paisagem?880:630,CH=paisagem?630:880;
+ const card=document.createElement("canvas");card.width=CW;card.height=CH;
+ const cctx=card.getContext("2d");
+ const sctx=srcCanvas.getContext("2d",{willReadFrequently:true});
+ const sd=sctx.getImageData(0,0,srcCanvas.width,srcCanvas.height);
+ const out=cctx.createImageData(CW,CH);
+ const src=pontos.map(p=>({x:p.x*srcCanvas.width,y:p.y*srcCanvas.height}));
+ const dst=[{x:0,y:0},{x:CW-1,y:0},{x:CW-1,y:CH-1},{x:0,y:CH-1}];
+ const h=homografia(dst,src),SW=srcCanvas.width,SH=srcCanvas.height;
+ for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){
+  const den=h[6]*x+h[7]*y+1,sx=(h[0]*x+h[1]*y+h[2])/den,sy=(h[3]*x+h[4]*y+h[5])/den;
+  const o=(y*CW+x)*4;
+  if(sx<0||sy<0||sx>=SW-1||sy>=SH-1){out.data[o+3]=0;continue}
+  const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;
+  for(let c=0;c<3;c++){
+   const p00=sd.data[(y0*SW+x0)*4+c],p10=sd.data[(y0*SW+x0+1)*4+c];
+   const p01=sd.data[((y0+1)*SW+x0)*4+c],p11=sd.data[((y0+1)*SW+x0+1)*4+c];
+   out.data[o+c]=(p00*(1-fx)+p10*fx)*(1-fy)+(p01*(1-fx)+p11*fx)*fy}
+  out.data[o+3]=255}
+ cctx.putImageData(out,0,0);
+ /* cantos arredondados */
+ const r=26,mask=document.createElement("canvas");mask.width=CW;mask.height=CH;
+ const m=mask.getContext("2d");m.beginPath();m.roundRect(0,0,CW,CH,r);m.clip();m.drawImage(card,0,0);
+ return mask;
+}
+function compor(cardCanvas,fundo){
+ const pad=46,W=cardCanvas.width+pad*2,H=cardCanvas.height+pad*2;
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d");
+ const cores={claro:["#f7f7f9","#e9e9ee"],branco:["#ffffff","#f2f2f4"],escuro:["#2a2a2e","#111113"]}[fundo]||["#f7f7f9","#e9e9ee"];
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,cores[0]);g.addColorStop(1,cores[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.shadowColor="rgba(0,0,0,.28)";ctx.shadowBlur=34;ctx.shadowOffsetY=16;
+ ctx.drawImage(cardCanvas,pad,pad);ctx.restore();
+ ctx.drawImage(cardCanvas,pad,pad);
+ return cv;
+}
+/* ----- editor ----- */
+let ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
+function msgDetect(txt,cls){const m=$("detectMsg");m.hidden=false;m.className="detectmsg "+(cls||"");m.innerHTML=txt}
+function desenharStage(){
+ const st=$("stage");st.querySelectorAll(".handle").forEach(e=>e.remove());
+ if(!ed.pontos)return;
+ const nomes=["左上の角","右上の角","右下の角","左下の角"];
+ ed.pontos.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="handle";
+  b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";b.setAttribute("aria-label",nomes[i]+"をドラッグ");
+  b.addEventListener("pointerdown",ev=>{ev.preventDefault();b.setPointerCapture(ev.pointerId);
+   const move=e=>{const r=st.getBoundingClientRect();
+    p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()};
+   const up=()=>{b.removeEventListener("pointermove",move);b.removeEventListener("pointerup",up)};
+   b.addEventListener("pointermove",move);b.addEventListener("pointerup",up)});
+  b.addEventListener("keydown",ev=>{const s=ev.shiftKey?.01:.003;let usado=true;
+   if(ev.key==="ArrowLeft")p.x-=s;else if(ev.key==="ArrowRight")p.x+=s;
+   else if(ev.key==="ArrowUp")p.y-=s;else if(ev.key==="ArrowDown")p.y+=s;else usado=false;
+   if(usado){ev.preventDefault();p.x=Math.min(1,Math.max(0,p.x));p.y=Math.min(1,Math.max(0,p.y));
+    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()}});
+  st.appendChild(b)});
+ desenharPoly();
+}
+function desenharPoly(){const svg=$("stageSvg"),img=$("stageImg");
+ svg.setAttribute("viewBox",`0 0 ${img.naturalWidth||100} ${img.naturalHeight||100}`);
+ $("stagePoly").setAttribute("points",ed.pontos.map(p=>`${p.x*(img.naturalWidth||100)},${p.y*(img.naturalHeight||100)}`).join(" "))}
+let previaTimer=null;
+function atualizarPrevia(){clearTimeout(previaTimer);previaTimer=setTimeout(()=>{
+ if(!ed.src||!ed.pontos)return;
+ const w=Math.abs(ed.pontos[1].x-ed.pontos[0].x),h=Math.abs(ed.pontos[3].y-ed.pontos[0].y);
+ ed.paisagem=(w*ed.src.width)>(h*ed.src.height)*1.05;
+ const final=compor(planificar(ed.src,ed.pontos,ed.paisagem),$("fFundo").value);
+ $("prevImg").src=final.toDataURL("image/jpeg",.85);
+ final.toBlob(b=>{ed.blobAtual=b},"image/jpeg",.92);
+},60)}
+function rodarDeteccao(){
+ const r=detectarCantos(ed.src);
+ if(r){ed.pontos=r.pontos;ed.paisagem=r.paisagem;
+  msgDetect(`<b>角を自動で見つけました。</b>赤い点を確かめてください。カードの角からずれていたらドラッグを。横のプレビューが結果です。`,"ok")}
+ else{ed.pontos=[{x:.14,y:.08},{x:.86,y:.08},{x:.86,y:.92},{x:.14,y:.92}];
+  msgDetect(`<b>この写真では角をひとりで見つけられませんでした。</b>赤い点4つをカードの角までドラッグしてください。プレビューはすぐ更新されます。カードと色が大きく違う背景だと検出しやすくなります。`,"warn")}
+ desenharStage();atualizarPrevia();
+}
+async function carregarFoto(file){
+ let bmp;
+ try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+ catch(e){bmp=await createImageBitmap(file)}
+ const max=1600,esc2=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ ed.src=cv;ed.editandoSemFotoNova=false;
+ $("stageImg").src=cv.toDataURL("image/jpeg",.88);
+ $("drop").hidden=true;$("stage").hidden=false;$("edBtns").hidden=false;
+ $("stageImg").onload=()=>rodarDeteccao();
+ if($("stageImg").complete&&$("stageImg").naturalWidth)rodarDeteccao();
+}
+function mostrarReferencia(){
+ const box=$("refBox");if(!box)return;
+ const nome=$("fNome").value,cod=$("fCod").value,rar=$("fRar").value.trim(),cond=$("fCond").value;
+ const cat=buscarReferencia(nome,cod,rar);
+ ed.refCat=cat;
+ if(!nome.trim()&&!cod.trim()){box.hidden=true;box.innerHTML="";return}
+ box.hidden=false;
+ if(!cat){box.innerHTML=`<b class="tit">参考価格</b><p>このカードは家のカタログと一致しません — <b>確認済みの価格なし</b>。見積はあなたの数字のままか、空欄で合計の外です。家は相場を作りません。</p>`;return}
+ if(cat.preco==null){box.innerHTML=`<b class="tit">参考価格</b><p>カタログと一致しました（<b>${esc(limparNome(cat.nome))}</b> · ${esc(cat.cod)}）が、価格は<b>記載なし</b>です。確かめた出典はまだありません。</p>`;return}
+ const precos=precosDoCatalogo(cat),ref=referenciaPara(cat,cond);
+ const faixa=Object.entries(precos).map(([k,v])=>`${esc(condLabel(k))}: <b>${yen(v)}</b>`).join(" · ");
+ box.innerHTML=`<b class="tit">確認済みの参考価格</b>
+ <p><b>${esc(limparNome(cat.nome))}</b> · ${esc(cat.cod)} · ${esc(cat.rar)}<br>${faixa}<br>
+ <span style="color:#6e6e73;font-size:12.5px">出典：${esc(cat.fonte)} · ${esc(cat.data)}に読み取り。参考価格で、売れる約束ではありません。あなたのカードが違えば調整してください。</span></p>
+ ${ref?`<button class="btn buy" id="btnUsarRef" type="button" style="width:auto;padding:11px 16px;font-size:14px">${yen(ref.valor)}を見積にする（${esc(cond)}）</button>`
+ :`<p style="font-size:13px">状態<b>${esc(cond)}</b>については出典に書かれていません。価格は勝手に適用されません。上の価格のある状態を選ぶか、あなたの見積を入れてください。</p>`}`;
+ const b=$("btnUsarRef");
+ if(b)b.onclick=()=>{const r=referenciaPara(ed.refCat,$("fCond").value);if(!r)return;
+  $("fEst").value=r.valor;ed.refUsada=r;
+  box.insertAdjacentHTML("beforeend",`<p style="font-size:13px"><b>参考価格を適用しました。</b>数字は変えられます。そのときはあなたの見積になります。</p>`)}}
+["fNome","fCod","fRar","fCond"].forEach(i=>$(i).addEventListener("input",()=>{ed.refUsada=null;mostrarReferencia()}));
+$("fEst").addEventListener("input",()=>{ed.refUsada=null});
+function limparEditor(){
+ ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false,refUsada:null,refCat:null};
+ ["fNome","fRar","fCod","fHp","fPago","fEst"].forEach(i=>$(i).value="");
+ $("refBox").hidden=true;$("refBox").innerHTML="";
+ $("identSt").hidden=true;$("identRes").hidden=true;$("identRes").innerHTML="";sugestaoIdent=null;
+ $("fJogo").value="Pokémon";$("fCond").value="A (美品)";$("fQtd").value=1;$("fFundo").value="claro";
+ $("edErr").textContent="";$("drop").hidden=false;$("stage").hidden=true;$("edBtns").hidden=true;
+ $("detectMsg").hidden=true;$("prevImg").removeAttribute("src");$("file").value="";
+}
+window.abrirEditor=()=>{limparEditor();$("editor").showModal()};
+window.editarMinha=async id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
+ limparEditor();ed.id=id;ed.editandoSemFotoNova=true;ed.blobAtual=c.img;
+ $("fNome").value=c.nome;$("fJogo").value=c.jogo;$("fRar").value=c.rar||"";$("fCod").value=c.cod||"";$("fHp").value=c.hp||"";
+ $("fCond").value=c.cond;$("fQtd").value=c.qtd||1;$("fPago").value=c.pago||"";$("fEst").value=c.estimado||"";
+ ed.refUsada=c.refFonte?{valor:c.estimado,fonte:c.refFonte,data:c.refData}:null;mostrarReferencia();
+ const url=URL.createObjectURL(c.img);
+ const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");
+  cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext("2d").drawImage(img,0,0);
+  ed.src=cv;ed.pontos=[{x:.064,y:.047},{x:.936,y:.047},{x:.936,y:.953},{x:.064,y:.953}];
+  $("stageImg").src=url;$("drop").hidden=true;$("stage").hidden=false;$("edBtns").hidden=false;
+  msgDetect(`切り抜き済みの写真を編集中です。元の写真から切り直すには<b>写真を変える</b>で元を選んでください。`,"");
+  desenharStage();atualizarPrevia()};
+ img.src=url;$("editor").showModal()};
+$("btnAdd").onclick=abrirEditor;
+$("edClose").onclick=()=>$("editor").close();
+$("editor").addEventListener("click",e=>{if(e.target===$("editor"))$("editor").close()});
+$("drop").onclick=()=>$("file").click();
+$("drop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
+$("btnTrocar").onclick=()=>$("file").click();
+$("file").onchange=()=>{if($("file").files[0])carregarFoto($("file").files[0])};
+["dragover","dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();
+ $("drop").classList.toggle("over",ev==="dragover");
+ if(ev==="drop"&&e.dataTransfer.files[0])carregarFoto(e.dataTransfer.files[0])}));
+$("btnDetect").onclick=()=>{if(ed.src)rodarDeteccao()};
+$("btnInteira").onclick=()=>{ed.pontos=[{x:.01,y:.01},{x:.99,y:.01},{x:.99,y:.99},{x:.01,y:.99}];desenharStage();atualizarPrevia()};
+$("btnGirar").onclick=()=>{if(!ed.src)return;const cv=document.createElement("canvas");
+ cv.width=ed.src.height;cv.height=ed.src.width;const x=cv.getContext("2d");
+ x.translate(cv.width/2,cv.height/2);x.rotate(Math.PI/2);x.drawImage(ed.src,-ed.src.width/2,-ed.src.height/2);
+ ed.src=cv;$("stageImg").src=cv.toDataURL("image/jpeg",.88);$("stageImg").onload=()=>rodarDeteccao()};
+$("fFundo").onchange=atualizarPrevia;
+$("btnBaixar").onclick=()=>{if(!ed.blobAtual){$("edErr").textContent="まず写真を選んでください。綺麗な写真がダウンロードできるようになります。";return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(ed.blobAtual);
+ a.download=($("fNome").value.trim()||"minha-carta").replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-")+".jpg";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$("btnSalvar").onclick=async()=>{
+ const nome=limparNome($("fNome").value);
+ if(!nome){$("edErr").textContent="保存するにはカードに名前をください。";$("fNome").focus();return}
+ if(!ed.blobAtual){$("edErr").textContent="まずカードの写真を選んでください。切り抜きがコレクションの魂です。";return}
+ const antiga=ed.id?minhas.find(c=>c.id===ed.id):null;
+ const rec={id:ed.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+  nome,jogo:$("fJogo").value,rar:$("fRar").value.trim(),cod:$("fCod").value.trim(),hp:$("fHp").value.trim(),cond:$("fCond").value,
+  qtd:Math.max(1,Math.min(999,+$("fQtd").value||1)),
+  pago:Math.max(0,+$("fPago").value||0),estimado:Math.max(0,+$("fEst").value||0),
+  refFonte:null,refData:null,
+  img:ed.blobAtual,criado:antiga?antiga.criado:Date.now(),atualizado:Date.now()};
+ if(!(rec.estimado>0)){const ref=referenciaPara(buscarReferencia(rec.nome,rec.cod,rec.rar),rec.cond);
+  if(ref){rec.estimado=ref.valor;rec.refFonte=ref.fonte;rec.refData=ref.data}}
+ else if(ed.refUsada&&ed.refUsada.valor===rec.estimado){rec.refFonte=ed.refUsada.fonte;rec.refData=ed.refUsada.data}
+ try{await idbPut(rec)}catch(e){$("edErr").textContent="この端末に保存できませんでした（ローカルの保管庫が使えないか、いっぱいです）。切り抜きを失わないよう、綺麗な写真をダウンロードしてください。";return}
+ $("editor").close();await carregarMinhas();
+ document.getElementById("minha").scrollIntoView({behavior:"smooth"})};
+["myq","mysort"].forEach(i=>$(i).addEventListener("input",renderMinhas));
+
+/* ----- identificação da carta: OCR no aparelho (Tesseract.js, jpn+eng) -----
+   O motor baixa uma vez do CDN e fica em cache; a foto nunca sai do aparelho.
+   Resultado é sugestão com confiança por campo — nada salva sem ele conferir. */
+let sugestaoIdent=null,ocrWorkerCache={};
+const OCR_CDN={script:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+ worker:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
+ core:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5",
+ jpnLang:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0_best_int",
+ engLang:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int"};
+function ocrCfg(){return Object.assign({},OCR_CDN,window.__OCR_TEST||{})}
+function carregarScript(src){return new Promise((res,rej)=>{const t=document.createElement("script");
+ t.src=src;t.onload=res;t.onerror=()=>rej(new Error("読み取りエンジン用のネットワークがありません"));document.head.appendChild(t)})}
+async function ocrWorker(lang){
+ if(ocrWorkerCache[lang])return ocrWorkerCache[lang];
+ const cfg=ocrCfg();
+ if(!window.Tesseract)await carregarScript(cfg.script);
+ const w=await Tesseract.createWorker([lang],1,{workerPath:cfg.worker,corePath:cfg.core,
+  langPath:lang==="jpn"?cfg.jpnLang:cfg.engLang,gzip:true});
+ ocrWorkerCache[lang]=w;return w}
+function recorteOCR(card,reg,inv){
+ const [x0,y0,x1,y1]=reg,W=card.width,H=card.height;
+ const sw=Math.max(8,Math.round(W*(x1-x0))),sh=Math.max(8,Math.round(H*(y1-y0)));
+ const esc=3,pad=14,cv=document.createElement("canvas");
+ cv.width=sw*esc;cv.height=sh*esc;
+ const x=cv.getContext("2d",{willReadFrequently:true});
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+ x.drawImage(card,Math.round(W*x0),Math.round(H*y0),sw,sh,0,0,sw*esc,sh*esc);
+ const img=x.getImageData(0,0,cv.width,cv.height),d=img.data;
+ let mn=255,mx=0;const cinza=new Float32Array(cv.width*cv.height);
+ for(let i=0,j=0;i<d.length;i+=4,j++){const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];cinza[j]=g;if(g<mn)mn=g;if(g>mx)mx=g}
+ const amp=Math.max(1,mx-mn);
+ for(let i=0,j=0;i<d.length;i+=4,j++){let g=(cinza[j]-mn)*255/amp;if(inv)g=255-g;
+  d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}
+ x.putImageData(img,0,0);
+ const out=document.createElement("canvas");out.width=cv.width+pad*2;out.height=cv.height+pad*2;
+ const ox=out.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,out.width,out.height);
+ ox.drawImage(cv,pad,pad);return out}
+async function ocrPass(lang,card,reg,inv,psm,whitelist){
+ const w=await ocrWorker(lang);
+ await w.setParameters({tessedit_pageseg_mode:String(psm||7),tessedit_char_whitelist:whitelist||""});
+ const {data}=await w.recognize(recorteOCR(card,reg,inv));
+ return {texto:(data.text||"").replace(/\s+/g," ").trim(),conf:data.confidence||0,
+  palavras:(data.words||[]).map(p=>({t:p.text,c:p.confidence}))}}
+function confLabel(c){return c>=75?["確かに読めた","certa"]:c>=40?["たぶん","prov"]:["読めなかった","nao"]}
+function campoIdent(rotulo,valor,conf,extra){
+ const [txt,cls]=valor?confLabel(Math.max(conf,extra?45:0)):["読めなかった","nao"];
+ return `<li><small>${rotulo}</small><b>${valor?esc(valor):"記載なし"}</b><span class="conf ${cls}">${txt}</span>${extra?`<span style="color:#6e6e73;font-size:12.5px">${esc(extra)}</span>`:""}</li>`}
+$("btnIdent").onclick=async()=>{
+ const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
+ if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>まず写真を選んでください</b> — 読み取りは、角を確かめた切り抜きカードの上で動きます。";return}
+ btn.disabled=true;res.hidden=true;st.hidden=false;
+ const passo=t=>{st.innerHTML=t};
+ try{
+  passo("切り抜いたカードを準備中…");
+  const card=planificar(ed.src,ed.pontos,ed.paisagem);
+  const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
+  passo("読み取りエンジンをダウンロード中（初回だけ、約9MB）。名前を読んでいます…写真は端末の中です。");
+  const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
+  passo("別のやり方で名前を読んでいます（コントラスト反転）…");
+  const nomeB=await ocrPass("jpn",card,REG.nome,true,7);
+  passo("下部の番号とレアリティを読んでいます…");
+  const numJ=await ocrPass("jpn",card,REG.numero,false,7);
+  const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
+  passo("HPを読み、番号を英語で確かめています…");
+  const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
+  const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
+  const numEI=await ocrPass("eng",card,REG.numero,true,7,"0123456789/ARSHPEX");
+  const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
+  const nomeC=await ocrPass("jpn",card,[.05,0,.78,.125],true,6);
+  const rodE=await ocrPass("eng",card,REG.rodape,false,6,"0123456789/ARSHPEXIllus.");
+  window.__identDebug={nomeA,nomeB,nomeC,numJ,rodJ,rodE,hpE,numE,numEI,hpJ};
+
+  /* nome: sequência katakana/kanji/latina mais longa das duas leituras */
+  let nome="",nomeConf=0;
+  for(const r of [nomeA,nomeB,nomeC]){
+   const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]);
+   const junto=kata.join("");
+   if(junto.length>=2&&junto.length>=nome.length){
+    nome=junto.replace(/^ー+/,"").replace(/[ーッ]+$/,"");nomeConf=Math.max(...r.palavras.map(p=>p.c),r.conf)}
+   const outros=(r.texto.match(/[一-龯]{2,}|[A-Za-z][A-Za-z'’.-]{2,}/g)||[]);
+   for(const t of outros)if(t.length>nome.length){nome=t;nomeConf=r.conf}}
+  /* HP: número de 2–3 dígitos na região do topo direito */
+  let hp="",hpConf=0;
+  for(const r of [hpE,hpJ]){const ms=r.texto.match(/\d{2,3}/g)||[];
+   for(const m of ms){const v=+m;if(v>=30&&v<=400&&v%10===0&&r.conf>=hpConf){hp=m;hpConf=Math.max(r.conf,45)}}}
+  /* número da carta e raridade */
+  const textosNum=[numJ,rodJ,rodE,numE,numEI];
+  let numero="",numConf=0,parcial="";
+  const votosNum={};
+  for(const r of textosNum){
+   const m=r.texto.replace(/[Oo]/g,"0").match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+   if(m){const cand=m[1].padStart(3,"0")+"/"+m[2].padStart(3,"0");
+    votosNum[cand]=(votosNum[cand]||{n:0,conf:0});votosNum[cand].n++;
+    votosNum[cand].conf=Math.max(votosNum[cand].conf,r.conf)}
+   const p=r.texto.match(/\/\s*(\d{2,3})\b/);if(p&&!parcial)parcial="/"+p[1].padStart(3,"0")}
+  for(const cand in votosNum){const v=votosNum[cand],score=v.conf+(v.n-1)*25;
+   if(score>numConf){numero=cand;numConf=Math.min(90,score)}}
+  const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","EX","GX","R","C","U"];
+  let rar="",rarConf=0;
+  for(const r of textosNum)for(const t of RARS){
+   const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
+   if(w&&w.c>rarConf){rar=t;rarConf=w.c}
+   else if(!rar&&new RegExp("(?:^|[^A-Za-z])"+t+"(?:[^A-Za-z]|$)").test(r.texto.toUpperCase())){rar=t;rarConf=45}}
+  if(rar&&rarConf<40)rarConf=45;
+  /* jogo: pelo formato do código/HP */
+  let jogo="",jogoConf=0;
+  const tudo=[nomeA,nomeB,nomeC,numJ,rodJ,hpE,numE].map(r=>r.texto).join(" ");
+  const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
+  if(mOP){jogo="One Piece";jogoConf=80;if(!numero)numero=mOP[0].toUpperCase().replace(/\s/g,"")}
+  else if(numero||parcial||hp){jogo="Pokémon";jogoConf=55}
+  /* casamento com o catálogo local: código exato ou nome japonês contido */
+  let cat=null;
+  if(numero)cat=DADOS.find(c=>(c.cod||"").includes(numero))||null;
+  if(!cat&&nome.length>=3)cat=DADOS.find(c=>(c.jp||"").includes(nome))||null;
+  if(numConf<40)numero="";
+  const nomeSug=limparNome(cat?cat.nome:nome);
+  sugestaoIdent={nome:nomeSug,jogo:cat?cat.jogo:jogo,rar:cat?cat.rar:rar,
+   cod:numero,hp,catId:cat?cat.id:null};
+  const temAlgo=!!(nome||numero||parcial||rar||hp||cat);
+  res.innerHTML=`<ul>
+   ${campoIdent("名前",cat?cat.nome:nome,cat?85:nomeConf,nome&&!cat?"ホログラムカードでは部分的な読み取りがよくあります。確かめてください":"")}
+   ${campoIdent("ゲーム",sugestaoIdent.jogo,cat?85:jogoConf,"")}
+   ${campoIdent("番号",numero||parcial,numConf,parcial&&!numero?"番号の終わりだけ読めました。補ってください":"")}
+   ${campoIdent("レアリティ",sugestaoIdent.rar,cat?85:rarConf,"")}
+   ${campoIdent("HP",hp,hpConf,"")}
+   ${cat?campoIdent("参考価格",cat.preco!=null?yen(cat.preco)+" ("+cat.cond+")":"",cat.preco!=null?80:0,cat.preco!=null?cat.fonte+" · "+cat.data:"カタログと一致、価格は記載なし"):""}
+   </ul>
+   ${cat?`<p style="font-size:13px;margin:6px 0">家のカタログと一致しました：<b>${esc(cat.nome)}</b>（${esc(cat.cod)}）。同じカードか確かめてください。</p>`:""}
+   ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">この提案を使う</button>
+   <span style="font-size:12.5px;color:#6e6e73"> 項目を埋めます。保存前に確認して直してください。勝手に保存されることはありません。</span>`
+   :`<p style="font-size:13px;margin:6px 0"><b>この写真では確かに読めるものがありませんでした。</b>ホログラムの光、スリーブ、小さな文字が犯人です。まっすぐで反射のない、カードが大きく写る写真を試すか、手で埋めてください。サーバー補助の識別はこのページでは有効になっていません。ここから何も送られず、プライバシーの約束はそのままです。</p>`}`;
+  res.hidden=false;st.hidden=true;
+  const bu=$("btnUsarIdent");
+  if(bu)bu.onclick=()=>{const s=sugestaoIdent;if(!s)return;
+   if(s.nome)$("fNome").value=s.nome;
+   if(s.jogo)$("fJogo").value=s.jogo;
+   if(s.rar)$("fRar").value=s.rar;
+   if(s.cod)$("fCod").value=s.cod;
+   if(s.hp)$("fHp").value=s.hp;
+   mostrarReferencia();
+   const refAuto=referenciaPara(ed.refCat,$("fCond").value);
+   if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
+   st.hidden=false;st.innerHTML="<b>提案を適用しました。</b>保存前に、手元のカードと名前・番号・レアリティを照らしてください。自動読み取りは間違えます。特にホログラムで。"};
+ }catch(e){
+  st.innerHTML="<b>読み取りが動きませんでした：</b>"+esc(e.message||"エラー")+"。初回にネットワークがないとエンジンをダウンロードできません。その後はキャッシュに残ります。手で埋めることもできます。写真は端末の中だけです。";
+ }finally{btn.disabled=false}
+};
+
+
+/* ===== Modo pack: varias cartas numa foto, ranking por valor conferido =====
+   Deteccao multipla (retangulos em pe, sem sobreposicao), corte e OCR
+   reaproveitando planificar/ocrPass/buscarReferencia. Tudo no aparelho. */
+function detectarVarias(srcCanvas,maxN){
+ const W=560,H=Math.max(120,Math.round(srcCanvas.height*W/srcCanvas.width));
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(srcCanvas,0,0,W,H);
+ const d=ctx.getImageData(0,0,W,H).data;
+ const gx=new Float32Array(W*H),gy=new Float32Array(W*H);
+ const px=(x,y,c)=>d[(y*W+x)*4+c];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let mx=0,my=0;
+  for(let c=0;c<3;c++){mx=Math.max(mx,Math.abs(px(x+1,y,c)-px(x-1,y,c)));my=Math.max(my,Math.abs(px(x,y+1,c)-px(x,y-1,c)))}
+  gx[y*W+x]=mx;gy[y*W+x]=my}
+ const col=new Float32Array(W),row=new Float32Array(H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){col[x]+=gx[y*W+x];row[y]+=gy[y*W+x]}
+ function peaks(v,n,sep){const idx=[...v.keys()].sort((a,b)=>v[b]-v[a]),out=[];
+  for(const i of idx){if(out.every(j=>Math.abs(i-j)>sep))out.push(i);if(out.length>=n)break}
+  return out.sort((a,b)=>a-b)}
+ const xs=peaks(col,36,4),ys=peaks(row,36,4);
+ const colP=new Float32Array((H+1)*W),rowP=new Float32Array(H*(W+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)colP[(y+1)*W+x]=colP[y*W+x]+gx[y*W+x];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)rowP[y*(W+1)+x+1]=rowP[y*(W+1)+x]+gy[y*W+x];
+ const vline=(x,y1,y2)=>(colP[y2*W+x]-colP[y1*W+x])/Math.max(1,y2-y1);
+ const hline=(y,x1,x2)=>(rowP[y*(W+1)+x2]-rowP[y*(W+1)+x1])/Math.max(1,x2-x1);
+ const all=[...gx,...gy].sort((a,b)=>a-b),scale=all[Math.floor(all.length*.99)]||1;
+ const yPares=[];
+ for(let k=0;k<ys.length;k++)for(let l=k+1;l<ys.length;l++)
+  yPares.push([ys[k],ys[l],ys[l]-ys[k]]);
+ const cands=[];
+ for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){
+  const x1=xs[i],x2=xs[j],w=x2-x1;if(w<W*.07||w>W*.55)continue;
+  const hMin=w/.92,hMax=w/.55;
+  for(const [y1,y2,h] of yPares){
+   if(h<hMin||h>hMax)continue;
+   const asp=w/h,area=w*h/(W*H);
+   if(area<.015||area>.55)continue;
+   const edge=(vline(x1,y1,y2)+vline(x2,y1,y2)+hline(y1,x1,x2)+hline(y2,x1,x2))/4/scale;
+   if(edge<.16)continue;
+   const aspScore=Math.exp(-(Math.log(asp/.716)**2)/(2*.14*.14));
+   const score=edge*(.3+.7*aspScore)*(.68+.32*Math.min(1,area/.14));
+   cands.push({score,edge,area,x1,y1,x2,y2});
+  }}
+ cands.sort((a,b)=>b.score-a.score);
+ const escolhidas=[];
+ for(const c of cands){
+  if(escolhidas.length>=(maxN||8))break;
+  let conflito=false;
+  for(const e of escolhidas){
+   const ix=Math.max(0,Math.min(c.x2,e.x2)-Math.max(c.x1,e.x1));
+   const iy=Math.max(0,Math.min(c.y2,e.y2)-Math.max(c.y1,e.y1));
+   const inter=ix*iy,menor=Math.min((c.x2-c.x1)*(c.y2-c.y1),(e.x2-e.x1)*(e.y2-e.y1));
+   const uniao=(c.x2-c.x1)*(c.y2-c.y1)+(e.x2-e.x1)*(e.y2-e.y1)-inter;
+   if(inter/uniao>.16||inter/menor>.32){conflito=true;break}}
+  if(!conflito)escolhidas.push(c)}
+ /* cartas de um pack tem tamanho parecido: fora sub-retangulos internos */
+ if(escolhidas.length>2){
+  const larguras=escolhidas.map(c=>c.x2-c.x1).sort((a,b)=>a-b);
+  const mediana=larguras[Math.floor(larguras.length/2)];
+  for(let i=escolhidas.length-1;i>=0;i--){
+   const w=escolhidas[i].x2-escolhidas[i].x1;
+   if(w<mediana*.72||w>mediana*1.4)escolhidas.splice(i,1)}}
+ /* ordem de leitura: fileira de cima primeiro, esquerda pra direita */
+ escolhidas.sort((a,b)=>{
+  const ha=a.y2-a.y1,hb=b.y2-b.y1;
+  if(Math.abs((a.y1+a.y2)-(b.y1+b.y2))>Math.min(ha,hb)*.8)return a.y1-b.y1;
+  return a.x1-b.x1});
+ const mx=W*.002,my=H*.0015;
+ return escolhidas.map(c=>({pontos:[
+   {x:Math.max(0,c.x1-mx)/W,y:Math.max(0,c.y1-my)/H},
+   {x:Math.min(W,c.x2+mx)/W,y:Math.max(0,c.y1-my)/H},
+   {x:Math.min(W,c.x2+mx)/W,y:Math.min(H,c.y2+my)/H},
+   {x:Math.max(0,c.x1-mx)/W,y:Math.min(H,c.y2+my)/H}],
+  confianca:c.edge,area:c.area}));
+}
+/* identificacao leve de uma carta ja planificada (mesmas regioes do editor) */
+async function identificarCartaPack(card){
+ const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
+ const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
+ const nomeB=await ocrPass("jpn",card,REG.nome,true,7);
+ const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
+ const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
+ const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
+ const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
+ let nome="",nomeConf=0;
+ for(const r of [nomeA,nomeB]){
+  const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]).join("");
+  if(kata.length>=2&&kata.length>=nome.length){
+   nome=kata.replace(/^ー+/,"").replace(/[ーッ]+$/,"");
+   nomeConf=Math.max(...r.palavras.map(p=>p.c),r.conf)}
+  for(const t of (r.texto.match(/[一-龯]{2,}|[A-Za-z][A-Za-z'’.-]{2,}/g)||[]))
+   if(t.length>nome.length){nome=t;nomeConf=r.conf}}
+ let hp="";
+ for(const m of ((hpE.texto+" "+hpJ.texto).match(/\d{2,3}/g)||[])){const v=+m;
+  if(v>=30&&v<=400&&v%10===0)hp=m}
+ const textos=[numE,rodJ];
+ let numero="",numConf=0,parcial="";const votos={};
+ for(const r of textos){
+  const m=r.texto.replace(/[Oo]/g,"0").match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
+  if(m){const cand=m[1].padStart(3,"0")+"/"+m[2].padStart(3,"0");
+   votos[cand]=(votos[cand]||{n:0,conf:0});votos[cand].n++;
+   votos[cand].conf=Math.max(votos[cand].conf,r.conf)}
+  const p=r.texto.match(/\/\s*(\d{2,3})\b/);if(p&&!parcial)parcial="/"+p[1].padStart(3,"0")}
+ for(const cand in votos){const v=votos[cand],s=v.conf+(v.n-1)*25;
+  if(s>numConf){numero=cand;numConf=Math.min(90,s)}}
+ if(numConf<40)numero="";
+ const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","R","C","U"];
+ let rar="",rarConf=0;
+ for(const r of textos)for(const t of RARS){
+  const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
+  if(w&&w.c>rarConf){rar=t;rarConf=w.c}}
+ const tudo=[nomeA,nomeB,numE,rodJ,hpE].map(r=>r.texto).join(" ");
+ const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
+ let jogo="";
+ if(mOP){jogo="One Piece";if(!numero)numero=mOP[0].toUpperCase().replace(/\s/g,"")}
+ else if(numero||parcial||hp)jogo="Pokémon";
+ const cat=buscarReferencia(nome,numero,rar);
+ return {nome:limparNome(cat?cat.nome:nome),nomeLido:nome,jogo:cat?cat.jogo:jogo,
+  rar:cat?cat.rar:rar,cod:numero,parcial,hp,cat,
+  conf:{nome:nomeConf,numero:numConf,rar:rarConf}};
+}
+const RAR_RANK={"SEC-P":100,"SR-SP":95,"SAR":90,"CSR":85,"CHR":82,"SSR":80,"QCSE":78,"SEC":75,"UR":72,"HR":70,"SR":65,"AR":60,"SA":58,"RR":55,"SP":50,"RC":45,"R":30,"U":20,"C":10};
+let pack={src:null,cartas:[],sel:-1,rodando:false};
+function packStatus(txt,cls){const s=$("packStatus");s.hidden=false;
+ s.className="packstatus "+(cls||"");s.innerHTML=txt}
+function packRefDe(c){
+ c.cat=buscarReferencia(c.nome,c.cod,c.rar);
+ c.ref=referenciaPara(c.cat,"A (美品)");
+ return c.ref}
+function packOrdenadas(){
+ const comValor=pack.cartas.filter(c=>c.ref&&c.ref.valor>0)
+  .sort((a,b)=>b.ref.valor-a.ref.valor);
+ const semValor=pack.cartas.filter(c=>!(c.ref&&c.ref.valor>0))
+  .sort((a,b)=>(RAR_RANK[String(b.rar||"").toUpperCase()]||0)-(RAR_RANK[String(a.rar||"").toUpperCase()]||0));
+ return {comValor,semValor,ordem:[...comValor,...semValor]}}
+function desenharPackStage(){
+ const st=$("packStage");
+ st.querySelectorAll(".packbox,.handle").forEach(e=>e.remove());
+ pack.cartas.forEach((c,i)=>{
+  const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
+  const b=document.createElement("div");b.className="packbox"+(i===pack.sel?" sel":"");
+  b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
+  b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
+  b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
+  b.innerHTML=`<b>${i+1}</b>`;st.appendChild(b)});
+ if(pack.sel>=0&&pack.cartas[pack.sel]){
+  const c=pack.cartas[pack.sel];
+  c.pontos.forEach((p,pi)=>{
+   const h=document.createElement("button");h.type="button";h.className="handle";
+   h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";
+   h.setAttribute("aria-label","カード"+(pack.sel+1)+"の角"+(pi+1)+"をドラッグ");
+   h.addEventListener("pointerdown",ev=>{ev.preventDefault();h.setPointerCapture(ev.pointerId);
+    const move=e=>{const r=st.getBoundingClientRect();
+     p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+     p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+     h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";desenharPackStage()};
+    const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);
+     recortarCartaPack(pack.sel);c.identStale=true;renderPackRank()};
+    h.addEventListener("pointermove",move);h.addEventListener("pointerup",up)});
+   st.appendChild(h)})}
+}
+function recortarCartaPack(i){
+ const c=pack.cartas[i];if(!c||!pack.src)return;
+ const card=planificar(pack.src,c.pontos,false);
+ c.cardCanvas=card;
+ const final=compor(card,"claro");
+ if(c.url)URL.revokeObjectURL(c.url);
+ final.toBlob(b=>{c.blob=b;if(c.url)URL.revokeObjectURL(c.url);
+  c.url=URL.createObjectURL(b);renderPackRank()},"image/jpeg",.92);
+ c.thumb=final.toDataURL("image/jpeg",.82);
+}
+function renderPackRank(){
+ const {comValor,semValor,ordem}=packOrdenadas();
+ const topo=comValor[0]||null;
+ const btnTopo=$("btnPackSalvarTopo");
+ $("packBtns").hidden=!pack.cartas.length;
+ if(btnTopo)btnTopo.textContent=topo?"目立つ1枚だけ保存 👑":"レアリティがいちばん高い1枚だけ保存";
+ $("packRank").innerHTML=ordem.map(c=>{
+  const i=pack.cartas.indexOf(c);
+  const ehTopo=topo&&c===topo;
+  const pos=comValor.includes(c)?"価値で"+(comValor.indexOf(c)+1)+"位"
+   :(comValor.length?"価格ランキングの外":"読めたレアリティ");
+  return `<article class="packitem${ehTopo?" topo":""}" data-pack="${i}">
+   <div class="ph">${c.thumb?`<img src="${c.thumb}" alt="切り抜いたカード${i+1}">`:""}</div>
+   <div>
+    <div class="pos">${ehTopo?"👑 パックでいちばん価値がある · ":""}カード${i+1} · ${pos}</div>
+    <div class="pnome">${esc(c.nome||"まだ識別できていません")}</div>
+    <div class="ed">${esc(c.jogo||"ゲームは記載なし")}${c.cod?" · "+esc(c.cod):c.parcial?" · 番号の一部 "+esc(c.parcial):""}${c.hp?" · HP "+esc(c.hp):""}${c.rar?" · "+esc(c.rar):""}</div>
+    ${c.lendo?`<div class="semvalor">端末でカードを読んでいます…</div>`
+     :c.ref?`<div class="pvalor">${yen(c.ref.valor)} <small>参考 · 状態A（美品）</small></div>
+       <div class="fonte">出典：${esc(c.ref.fonte)} · ${esc(c.ref.data)}に読み取り</div>`
+     :c.cat&&c.cat.preco==null?`<div class="semvalor">確認済みの価格なし</div>
+       <div class="fonte">カタログと一致しました（${esc(limparNome(c.cat.nome))} · ${esc(c.cat.cod)}）が、価格は記載なしです。確かめた出典がありません。</div>`
+     :c.cat?`<div class="semvalor">状態Aの確認済み価格なし</div>
+       <div class="fonte">カタログには別の状態の価格があります（${esc(c.cat.cond)}：${yen(c.cat.preco)} · ${esc(c.cat.fonte)} · ${esc(c.cat.data)}）。パックの生カードは鑑定済みではないので、ランキングには入りません。</div>`
+     :`<div class="semvalor">確認済みの価格なし</div>
+       <div class="fonte">家のカタログと一致しません。価格ランキングの外です。当てずっぽうなしで。</div>`}
+    ${c.identStale?`<div class="fonte"><b>角を調整しました。</b>このカードを読み直すには、もう一度読み取るをタップしてください。</div>`:""}
+    <div class="pflds">
+     <div class="wide"><label>名前</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="確認／修正"></div>
+     <div><label>番号</label><input data-pf="cod" value="${esc(c.cod||"")}" placeholder="081/078"></div>
+     <div><label>レアリティ</label><input data-pf="rar" value="${esc(c.rar||"")}" placeholder="AR, SAR…"></div>
+    </div>
+    <div class="pacts">
+     <button type="button" data-pact="ajustar">◎ 角を調整</button>
+     <button type="button" data-pact="ident">🔎 もう一度読み取る</button>
+     <button type="button" class="del" data-pact="remover">削除</button>
+    </div>
+   </div></article>`}).join("");
+ $("packRank").querySelectorAll(".packitem").forEach(el=>{
+  const i=+el.dataset.pack;
+  el.querySelectorAll("[data-pf]").forEach(inp=>{
+   inp.addEventListener("change",()=>{
+    pack.cartas[i][inp.dataset.pf]=inp.value.trim();
+    if(inp.dataset.pf==="nome")pack.cartas[i].nome=limparNome(inp.value);
+    packRefDe(pack.cartas[i]);renderPackRank()})});
+  el.querySelectorAll("[data-pact]").forEach(b=>{
+   b.onclick=async()=>{
+    if(b.dataset.pact==="ajustar"){pack.sel=pack.sel===i?-1:i;desenharPackStage();renderPackRank();
+     if(pack.sel===i)$("packStage").scrollIntoView({behavior:"smooth",block:"center"})}
+    else if(b.dataset.pact==="remover"){
+     pack.cartas.splice(i,1);pack.sel=-1;desenharPackStage();renderPackRank();packResumo()}
+    else if(b.dataset.pact==="ident"){await identificarUmaPack(i)}}})});
+}
+function packResumo(){
+ const {comValor,semValor}=packOrdenadas();
+ if(!pack.cartas.length){packStatus("<b>カードが見つかりませんでした。</b>まっすぐな写真で、カード全体が離れて写り、テーブルの色が大きく違うとよいです。または足りないカードを追加して、角を手で調整してください。","warn");return}
+ if(comValor.length){
+  const t=comValor[0];
+  packStatus(`<b>パックに${pack.cartas.length}枚。</b>確認済みの価格でいちばん価値があるのは<b>${esc(t.nome||"カード"+(pack.cartas.indexOf(t)+1))}</b> — 参考<b>${yen(t.ref.valor)}</b>（${esc(t.ref.fonte)} · ${esc(t.ref.data)}）。${semValor.length?` 確認済みの価格がないカード${semValor.length}枚は価格ランキングの外に残りました。`:""}`,"ok")}
+ else if(pack.cartas.every(c=>c.leituraFalhou))
+  packStatus(`<b>${pack.cartas.length}枚見つかりましたが、読み取りが動きませんでした</b>（OCRエンジンがダウンロードできませんでした。初回にネットワークなし）。名前と番号を手で埋めてください。価格は出典と日付付きでカタログと照合します。`,"warn");
+ else packStatus(`<b>パックに${pack.cartas.length}枚、確認済みの価格があるものはありません。</b>読めたレアリティ順に並べました。それはレアリティで、価値ではありません。各カードの名前／番号を確かめてください。カタログと一致すれば、価格が出典と日付付きで入ります。`,"warn");
+}
+async function identificarUmaPack(i){
+ const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
+ c.lendo=true;renderPackRank();
+ try{
+  const id=await identificarCartaPack(c.cardCanvas);
+  c.nome=id.nome||c.nome;c.jogo=id.jogo||c.jogo;c.rar=id.rar||c.rar;
+  c.cod=id.cod||c.cod;c.parcial=id.parcial;c.hp=id.hp||c.hp;c.cat=id.cat;
+  c.identStale=false;c.leituraFalhou=false;
+ }catch(e){c.leituraFalhou=true;packStatus("<b>読み取りが動きませんでした：</b>"+esc(e.message||"エラー")+"。初回にネットワークがないとエンジンをダウンロードできません。その後はキャッシュに残ります。名前と番号は手で埋められます。価格はカタログと照合します。","warn")}
+ c.lendo=false;packRefDe(c);renderPackRank();
+}
+async function processarPack(){
+ desenharPackStage();
+ pack.cartas.forEach((c,i)=>recortarCartaPack(i));
+ renderPackRank();
+ if(!pack.cartas.length){packResumo();return}
+ packStatus(`<b>${pack.cartas.length}枚見つかりました。</b>端末の中で1枚ずつ読み取っています。初回は読み取りエンジンをダウンロードします（約9MB、その後はキャッシュ）。写真はここから出ません。`);
+ for(let i=0;i<pack.cartas.length;i++){
+  packStatus(`端末で${pack.cartas.length}枚中${i+1}枚目を読み取り中…`);
+  await identificarUmaPack(i)}
+ packResumo();renderPackRank();
+}
+async function carregarPack(file){
+ let bmp;
+ try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+ catch(e){try{bmp=await createImageBitmap(file)}
+  catch(e2){packStatus("<b>この写真を開けませんでした。</b>別の画像（JPGかPNG）を試してください。写真は端末の中だけです。","warn");return}}
+ const max=2200,esc2=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ pack={src:cv,cartas:[],sel:-1,rodando:false};
+ $("packImg").src=cv.toDataURL("image/jpeg",.88);
+ $("packDrop").hidden=true;$("packStage").hidden=false;
+ $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
+ const dets=detectarVarias(cv,8);
+ pack.cartas=dets.map(d=>({pontos:d.pontos,nome:"",jogo:"",rar:"",cod:"",hp:"",
+  parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null}));
+ await processarPack();
+}
+window.abrirPack=()=>{
+ pack={src:null,cartas:[],sel:-1,rodando:false};
+ $("packDrop").hidden=false;$("packStage").hidden=true;
+ $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
+ $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
+ const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
+$("packClose").onclick=()=>$("packDlg").close();
+$("packDlg").addEventListener("click",e=>{if(e.target===$("packDlg"))$("packDlg").close()});
+$("packDrop").onclick=()=>$("packFile").click();
+$("packDrop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("packFile").click()}};
+$("btnPackTrocar").onclick=()=>$("packFile").click();
+$("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile").files[0])};
+["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
+ $("packDrop").classList.toggle("over",ev==="dragover");
+ if(ev==="drop"&&e.dataTransfer.files[0])carregarPack(e.dataTransfer.files[0])}));
+$("btnPackManual").onclick=()=>{
+ if(!pack.src)return;
+ const n=pack.cartas.length,off=Math.min(.6,.08*n);
+ pack.cartas.push({pontos:[{x:off,y:.12},{x:off+.17,y:.12},{x:off+.17,y:.88},{x:off,y:.88}],
+  nome:"",jogo:"",rar:"",cod:"",hp:"",parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null});
+ pack.sel=pack.cartas.length-1;
+ recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();
+ packStatus("<b>カードを手で追加しました。</b>赤い点4つを写真の中の角までドラッグして、もう一度読み取るをタップしてください。","warn");
+ $("packStage").scrollIntoView({behavior:"smooth",block:"center"})};
+async function salvarCartasPack(lista){
+ if(!lista.length)return;
+ let salvas=0;
+ for(const c of lista){
+  if(!c.blob)continue;
+  const rec={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   nome:limparNome(c.nome)||"パックのカード",jogo:c.jogo||"Pokémon",rar:c.rar||"",
+   cod:c.cod||"",hp:c.hp||"",cond:"A (美品)",qtd:1,pago:0,
+   estimado:c.ref?c.ref.valor:0,
+   refFonte:c.ref?c.ref.fonte:null,refData:c.ref?c.ref.data:null,
+   img:c.blob,criado:Date.now(),atualizado:Date.now()};
+  try{await idbPut(rec);salvas++}catch(e){}}
+ if(salvas){$("packDlg").close();await carregarMinhas();
+  document.getElementById("minha").scrollIntoView({behavior:"smooth"})}
+ else packStatus("<b>この端末に保存できませんでした</b>（ローカルの保管庫が使えないか、いっぱいです）。","warn");
+}
+$("btnPackSalvarTodas").onclick=()=>salvarCartasPack(pack.cartas);
+$("btnPackSalvarTopo").onclick=()=>{
+ const {comValor,ordem}=packOrdenadas();
+ salvarCartasPack(ordem.length?[ordem[0]]:[])};
+/* pack de exemplo: 5 cartas de arte propria da casa, pra testar deteccao */
+window.packExemplo=()=>{
+ const cv=document.createElement("canvas");cv.width=1900;cv.height=820;
+ const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,1900,820);g.addColorStop(0,"#8a6b4a");g.addColorStop(1,"#6e543a");
+ x.fillStyle=g;x.fillRect(0,0,1900,820);
+ x.strokeStyle="rgba(0,0,0,.18)";x.lineWidth=3;
+ for(let i=0;i<10;i++){x.beginPath();x.moveTo(0,90*i+30);x.lineTo(1900,90*i+8);x.stroke()}
+ const exemplos=[["サンプルA","C","001/100","#64748b"],["サンプルB","U","002/100","#0ea5e9"],
+ ["サンプルC","R","003/100","#16a34a"],["サンプルD","AR","004/100","#7c3aed"],
+ ["サンプルE","SAR","005/100","#e60012"]];
+ exemplos.forEach((ex,i)=>{
+  const cx=205+i*375,cy=415;
+  x.save();x.translate(cx,cy);x.rotate((i-2)*.012);
+  x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=24;x.shadowOffsetY=13;
+  const cg=x.createLinearGradient(-150,-215,150,215);
+  cg.addColorStop(0,ex[3]);cg.addColorStop(1,"#111827");
+  x.fillStyle=cg;x.beginPath();x.roundRect(-150,-215,300,430,18);x.fill();
+  x.shadowColor="transparent";
+  x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=4;
+  x.beginPath();x.roundRect(-134,-199,268,398,13);x.stroke();
+  x.fillStyle="#fff";x.font="800 27px sans-serif";x.fillText(ex[0],-118,-150);
+  x.font="700 19px sans-serif";x.fillText("HP 100",62,-150);
+  x.beginPath();x.arc(0,-8,78,0,7);x.fillStyle="rgba(255,255,255,.92)";x.fill();
+  x.fillStyle="#111";x.beginPath();x.ellipse(-28,-28,13,32,-.15,0,7);x.fill();
+  x.beginPath();x.ellipse(32,-22,7,15,.1,0,7);x.fill();
+  x.strokeStyle="#111";x.lineWidth=5;x.beginPath();
+  x.moveTo(-54,30);x.quadraticCurveTo(0,60,58,22);x.stroke();
+  x.fillStyle="#fff";x.font="700 21px sans-serif";
+  x.fillText(ex[2]+"  "+ex[1],-118,178);
+  x.font="400 16px sans-serif";x.fillText("家の絵。",-118,202);
+  x.restore()});
+ cv.toBlob(b=>carregarPack(new File([b],"pack-exemplo.jpg",{type:"image/jpeg"})),"image/jpeg",.92)};
+$("btnPackExemplo").onclick=packExemplo;
+const _btnPack=$("btnPack");if(_btnPack)_btnPack.onclick=abrirPack;
+
+/* carta de exemplo: arte própria gerada no aparelho, pra testar o corte */
+window.cartaExemplo=()=>{
+ limparEditor();$("editor").showModal();
+ const cv=document.createElement("canvas");cv.width=1000;cv.height=760;
+ const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,1000,760);g.addColorStop(0,"#8a6b4a");g.addColorStop(1,"#6e543a");
+ x.fillStyle=g;x.fillRect(0,0,1000,760);
+ x.strokeStyle="rgba(0,0,0,.18)";x.lineWidth=3;
+ for(let i=0;i<9;i++){x.beginPath();x.moveTo(0,90*i+30);x.lineTo(1000,90*i+10);x.stroke()}
+ x.save();x.translate(500,385);x.rotate(-.045);
+ x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=26;x.shadowOffsetY=14;
+ const cg=x.createLinearGradient(-190,-265,190,265);cg.addColorStop(0,"#1d4ed8");cg.addColorStop(.55,"#0ea5e9");cg.addColorStop(1,"#f59e0b");
+ x.fillStyle=cg;x.beginPath();x.roundRect(-190,-265,380,530,22);x.fill();
+ x.shadowColor="transparent";
+ x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=5;x.beginPath();x.roundRect(-172,-247,344,494,16);x.stroke();
+ x.fillStyle="#fff";x.font="800 34px sans-serif";x.fillText("サンプルカード",-150,-195);
+ x.font="700 22px sans-serif";x.fillText("AGAINDEX · 切り抜きテスト",-150,-162);
+ x.beginPath();x.arc(0,-10,105,0,7);x.fillStyle="rgba(255,255,255,.92)";x.fill();
+ x.fillStyle="#111";x.beginPath();x.ellipse(-38,-35,17,42,-.15,0,7);x.fill();
+ x.beginPath();x.ellipse(42,-28,9,20,.1,0,7);x.fill();
+ x.strokeStyle="#111";x.lineWidth=6;x.beginPath();x.moveTo(-72,38);x.quadraticCurveTo(0,78,78,28);x.stroke();
+ x.fillStyle="#fff";x.beginPath();x.moveTo(38,52);x.lineTo(58,50);x.lineTo(48,76);x.closePath();x.fill();
+ x.font="700 24px sans-serif";x.fillText("HP 100 · EX 001/001",-150,205);
+ x.font="400 19px sans-serif";x.fillText("家の絵 — 公式カードではありません。",-150,238);
+ x.restore();
+ cv.toBlob(b=>{carregarFoto(new File([b],"carta-exemplo.jpg",{type:"image/jpeg"}));
+  $("fNome").value="AGAINDEX サンプルカード";$("fRar").value="EX";$("fEst").value=1000},"image/jpeg",.92)};
+$("btnExemplo").onclick=cartaExemplo;
+window.__colecaoPronta=true;
+carregarMinhas();
+
+</script></body></html>
