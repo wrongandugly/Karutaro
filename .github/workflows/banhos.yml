@@ -30,6 +30,8 @@ on:
       - 'banhos/leitor.py'
       - 'banhos/teste_banhos.py'
       - 'banhos/montagem.py'
+      - 'diretorio/linguas.py'
+      - 'diretorio/teste_linguas.py'
       - 'banhos/teste_montagem.py'
       - 'banhos/fila-cafes.json'
       - 'banhos/cafes.py'
@@ -98,6 +100,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.teste_montagem
+      - name: Suíte das línguas do diretório (vigia EN/JP)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m diretorio.teste_linguas
       - name: Monta a página pública dos banhos (das fichas)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -107,4 +113,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html diretorio/en/banhos.html diretorio/ja/banhos.html
