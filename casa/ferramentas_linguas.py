@@ -18,7 +18,7 @@ NAV = {
         '<span class="agxlang"><a href="../../contador/">PT</a>'
         '<a href="./" aria-current="true">EN</a><a href="../../ja/contador/">日本語</a></span></span>'
         '<span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a>'
-        '<a href="../../cards/">Cards · PT</a><a href="../contador/"{cur_c}>Count It</a>'
+        '<a href="../cards/">Cards</a><a href="../contador/"{cur_c}>Count It</a>'
         '<a href="../timer/"{cur_t}>Time It</a>'
         '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
         '<a href="../../../diretorio/en/banhos.html">Baths</a>'
@@ -29,7 +29,7 @@ NAV = {
         '<span class="agxlang"><a href="../../contador/">PT</a>'
         '<a href="../../en/contador/">EN</a><a href="./" aria-current="true">日本語</a></span></span>'
         '<span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a>'
-        '<a href="../../cards/">カード · PT</a><a href="../contador/"{cur_c}>COUNT IT</a>'
+        '<a href="../cards/">カード</a><a href="../contador/"{cur_c}>COUNT IT</a>'
         '<a href="../timer/"{cur_t}>TIME IT</a>'
         '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
         '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
@@ -38,7 +38,7 @@ NAV = {
 }
 FOOT = {
  "en": ('<div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a>'
-        '<a href="../../cards/">Cards · PT</a><a href="../contador/">Count It</a>'
+        '<a href="../cards/">Cards</a><a href="../contador/">Count It</a>'
         '<a href="../timer/">Time It</a>'
         '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
         '<a href="../../../diretorio/en/banhos.html">Baths</a>'
@@ -48,7 +48,7 @@ FOOT = {
         '<a href="../../../empresa/privacy.html">Privacy</a>'
         '<a href="../../../empresa/legal.html">Legal</a></div>'),
  "ja": ('<div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a>'
-        '<a href="../../cards/">カード · PT</a><a href="../contador/">COUNT IT</a>'
+        '<a href="../cards/">カード</a><a href="../contador/">COUNT IT</a>'
         '<a href="../timer/">TIME IT</a>'
         '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
         '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
