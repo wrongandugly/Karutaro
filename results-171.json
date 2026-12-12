@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 171,
  "want_what": "道の駅 東松島 (宮城県東松島市)",
- "swept_at": "2026-12-01T19:02:22+09:00",
+ "swept_at": "2026-12-12T20:20:01+09:00",
  "fits": [],
  "fits_total": 5,
  "near": [],
@@ -13,14 +13,16 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 6
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -41,6 +43,28 @@
   {
    "id": "closed",
    "label": "Estação está fechada?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "道の駅東松島",
+   "criterio": "car_sleep",
+   "pergunta": "車中泊は可能ですか？規則や制限はありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "道の駅東松島は駐車場が広く、のびのびと、ゆっくりと車中泊をすることが可能です。道の駅によっては車中泊を禁止しているところもありますが、ここの道の駅は禁止されていません。",
+   "tipo": "negacao",
+   "acao": "confirmado"
+  },
+  {
+   "lugar": "道の駅東松島",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -72,10 +96,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "1階物販エリア 9:00～19:00"
+     "quote": "物販エリア　9：00～19：00 飲食エリア　11：00～19：00 軽食エリア　9：00～17：00 観光案内エリア　9：00～17：00 コンビニエンスストア 24時間営業"
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
     "https://www.michinoeki-higamatsu.com/"
    ]
@@ -111,22 +135,23 @@
      "quote": "道の駅東松島は、令和6年11月27日にグランドオープンしました。"
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
     "https://www.city.higashimatsushima.miyagi.jp/jikan/kankou20240501.html"
    ]
   },
   {
    "layer": "oficial",
-   "name": "道の駅 東松島 HPについて東松島観光物産公社https://higashimatsushima-kanko.com>道の駅-東松島-h...",
-   "url": "https://higashimatsushima-kanko.com/%E9%81%93%E3%81%AE%E9%A7%85-%E6%9D%B1%E6%9D%BE%E5%B3%B6-hp%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
-   "domain": "higashimatsushima-kanko.com",
+   "name": "道の駅東松島",
+   "url": "https://www.michi-no-eki.jp/stations/views/22523",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -143,20 +168,21 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "営業時間 9:00~19:00（施設により異なる）"
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
-    "https://higashimatsushima-kanko.com/%E9%81%93%E3%81%AE%E9%A7%85-%E6%9D%B1%E6%9D%BE%E5%B3%B6-hp%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/"
-   ]
+    "https://www.michi-no-eki.jp/stations/views/22523"
+   ],
+   "endereco": "981-0504 宮城県東松島市小松字上二間堀112番地5"
   },
   {
    "layer": "oficial",
-   "name": "道の駅 東松島",
-   "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=21392",
-   "domain": "www.miyagi-kankou.or.jp",
+   "name": "道の駅・東松島",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/2439",
+   "domain": "www.michinoeki-tohoku.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -180,23 +206,20 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "休業日 \n           年中無休"
+     "quote": "定休日 \n 無休"
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
-    "https://www.miyagi-kankou.or.jp/theme/detail.php?id=21392",
-    "https://www.miyagi-kankou.or.jp/page/guide/",
-    "https://www.miyagi-kankou.or.jp/page/access_kennai/",
-    "https://www.miyagi-kankou.or.jp/page/access_kengai/"
+    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/2439"
    ],
-   "endereco": "東松島市小松字上二間堀112番地5"
+   "endereco": "宮城県東松島市小松字上二間堀 112番地5  MAP"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅 東松島",
-   "url": "https://www.umimachi-sanpo.com/spot100/200/",
-   "domain": "www.umimachi-sanpo.com",
+   "layer": "fora_do_assunto",
+   "name": "道の駅マップ",
+   "url": "https://michinoeki-map.com/miyagi/higashimatsushima/",
+   "domain": "michinoeki-map.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -207,8 +230,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "道の駅での 仮眠は構いませんが、宿泊目的の利用はご遠慮ください 、というのが国土交通省の原則です。"
     },
     {
      "criterion": "dog",
@@ -219,24 +242,24 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00～19:00 定休日 年中無休"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
-    "https://www.umimachi-sanpo.com/spot100/200/",
-    "https://www.umimachi-sanpo.com/faq/",
-    "https://www.umimachi-sanpo.com/guide/",
-    "https://www.umimachi-sanpo.com/access/"
+    "https://michinoeki-map.com/miyagi/higashimatsushima/",
+    "https://michinoeki-map.com/guides/shachuhaku-rule/",
+    "https://michinoeki-map.com/guides/",
+    "https://michinoeki-map.com/guides/manner/"
    ],
-   "endereco": "/宮城県東松島市小松字上二間堀112-5"
+   "endereco": "宮城県東松島市小松字上二間堀112番地5    種類  道の駅    営業時間    物販エリア 9"
   },
   {
    "layer": "oficial",
    "name": "道の駅東松島",
-   "url": "https://kahoku.news/articles/20241128khn000011.html",
-   "domain": "kahoku.news",
+   "url": "https://higashimatsushima.kotonohaya.com/",
+   "domain": "higashimatsushima.kotonohaya.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -247,8 +270,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "道の駅東松島は駐車場が広く、のびのびと、ゆっくりと車中泊をすることが可能です。道の駅によっては車中泊を禁止しているところもありますが、ここの道の駅は禁止されていません。"
     },
     {
      "criterion": "dog",
@@ -260,22 +283,32 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業は１階の物販エリアが午前９時～午後７時、展望デッキを含む２階の飲食エリアが午前１１時～午後７時。"
+     "quote": "定休日はありません。全てが365日営業です。年末年始も営業しています。"
     }
    ],
-   "read_at": "2026-12-01T19:02:22+09:00",
+   "read_at": "2026-12-12T20:20:01+09:00",
    "read_pages": [
-    "https://kahoku.news/articles/20241128khn000011.html"
+    "https://higashimatsushima.kotonohaya.com/",
+    "https://higashimatsushima.kotonohaya.com/parking/",
+    "https://higashimatsushima.kotonohaya.com/michinoeki-photo/",
+    "https://higashimatsushima.kotonohaya.com/sleeping-in-the-car/"
    ]
   }
  ],
  "answered": 5,
  "verdict": [
-  "Li 6 páginas oficiais — 5 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅 東松島】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅東松島】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 東松島】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅東松島】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 7
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+ },
+ "eye_calls": 7,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }

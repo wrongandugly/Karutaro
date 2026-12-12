@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 170,
  "want_what": "道の駅 硯上の里おがつ (宮城県石巻市)",
- "swept_at": "2026-12-01T19:00:54+09:00",
+ "swept_at": "2026-12-12T20:18:25+09:00",
  "fits": [],
  "fits_total": 5,
  "near": [],
@@ -10,12 +10,12 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
@@ -44,43 +44,26 @@
    "label": "Estação está fechada?"
   }
  ],
- "places": [
+ "armadilha": [
   {
-   "layer": "fora_do_assunto",
+   "lugar": "硯上の里おがつ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "温泉施設",
+   "tipo": "fragmento",
+   "acao": "corrigido"
+  }
+ ],
+ "places_quarentena": [
+  {
    "name": "ホームページ作成サービス「グーペ」",
-   "url": "https://ogatsu-rs.jp/",
-   "domain": "ogatsu-rs.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-01T19:00:54+09:00",
-   "read_pages": [
-    "https://ogatsu-rs.jp/"
-   ]
-  },
+   "motivo": "titulo_de_pagina",
+   "url": "https://ogatsu-rs.jp/"
+  }
+ ],
+ "places": [
   {
    "layer": "oficial",
    "name": "道の駅 硯上の里 おがつ",
@@ -109,10 +92,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～16:30"
+     "quote": "年末年始営業案内"
     }
    ],
-   "read_at": "2026-12-01T19:00:54+09:00",
+   "read_at": "2026-12-12T20:18:25+09:00",
    "read_pages": [
     "https://kenjounosato-ogatsu.jp/",
     "https://kenjounosato-ogatsu.jp/facility/",
@@ -120,6 +103,44 @@
     "https://kenjounosato-ogatsu.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e6%a1%88%e5%86%85/"
    ],
    "endereco": "宮城県石巻市雄勝町下雄勝2-17"
+  },
+  {
+   "layer": "oficial",
+   "name": "硯上の里おがつ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19964",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～16：30"
+    }
+   ],
+   "read_at": "2026-12-12T20:18:25+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19964"
+   ],
+   "endereco": "986-1335 宮城県石巻市雄勝町下雄勝二丁目5番地"
   },
   {
    "layer": "oficial",
@@ -149,10 +170,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間  9時から17時まで"
+     "quote": "営業時間 9時から17時まで"
     }
    ],
-   "read_at": "2026-12-01T19:00:54+09:00",
+   "read_at": "2026-12-12T20:18:25+09:00",
    "read_pages": [
     "https://www.city.ishinomaki.lg.jp/cont/10220000/2525/20200521155110.html",
     "https://www.city.ishinomaki.lg.jp/d0190/webaccessibility.html"
@@ -161,9 +182,9 @@
   },
   {
    "layer": "oficial",
-   "name": "硯上の里 おがつ",
-   "url": "https://www.i-kanko.com/local_info/%E7%A1%AF%E4%B8%8A%E3%81%AE%E9%87%8C%E3%80%80%E3%81%8A%E3%81%8C%E3%81%A4/",
-   "domain": "www.i-kanko.com",
+   "name": "道の駅・硯上の里（けんじょうのさと）おがつ",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/222",
+   "domain": "www.michinoeki-tohoku.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -187,27 +208,26 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間：9時から16時30分まで"
+     "quote": "定休日 \t 館内各テナントについてはHP参照"
     }
    ],
-   "read_at": "2026-12-01T19:00:54+09:00",
+   "read_at": "2026-12-12T20:18:25+09:00",
    "read_pages": [
-    "https://www.i-kanko.com/local_info/%E7%A1%AF%E4%B8%8A%E3%81%AE%E9%87%8C%E3%80%80%E3%81%8A%E3%81%8C%E3%81%A4/",
-    "https://www.i-kanko.com/accesses/",
-    "https://www.i-kanko.com/local_info_cat/guide/"
-   ]
+    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/222"
+   ],
+   "endereco": "宮城県石巻市雄勝町下雄勝二丁目17番地  MAP"
   },
   {
    "layer": "oficial",
    "name": "道の駅 硯上の里おがつ",
-   "url": "https://www.tohokukanko.jp/attractions/detail_1008616.html",
-   "domain": "www.tohokukanko.jp",
+   "url": "https://michiroku.com/eki/st_d2ee43ae5d/",
+   "domain": "michiroku.com",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "情報なし：温泉、多目的トイレ、無線LAN、EV充電、シャワー、公園、キャンプ場。"
     },
     {
      "criterion": "car_sleep",
@@ -218,71 +238,37 @@
     {
      "criterion": "dog",
      "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "RVステーションと2か所のドッグランを備える。"
     },
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "雄勝の特産品をメインとした物産販売や、お寿司・珈琲店などの飲食店、雑貨・日用品を取り扱うお店などが営業している雄勝観光物産交流館（通称：おがつ・たなこや）と国の伝統工芸品の指定を受けた「雄勝硯」の展示や販売を行っている雄勝伝統産業会館が隣接しています。"
+     "quote": "9:00〜16:30／雄勝硯伝統産業会館 9:00〜16:30（火曜定休）／伝八寿司 11:00〜16:00"
     }
    ],
-   "read_at": "2026-12-01T19:00:54+09:00",
+   "read_at": "2026-12-12T20:18:25+09:00",
    "read_pages": [
-    "https://www.tohokukanko.jp/attractions/detail_1008616.html",
-    "https://www.tohokukanko.jp/faq",
-    "https://www.tohokukanko.jp/areaguide/index.html",
-    "https://www.tohokukanko.jp/transport/index.html"
+    "https://michiroku.com/eki/st_d2ee43ae5d/"
    ],
-   "endereco": "宮城県石巻市雄勝町下雄勝二丁目17番地"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 硯上の里 おがつ",
-   "url": "https://miwork.jp/spot/michinoeki-ogatsu/",
-   "domain": "miwork.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間： ▼観光物産交流館 ▼雄勝硯伝統産業会館 ・9:00～16:30"
-    }
-   ],
-   "read_at": "2026-12-01T19:00:54+09:00",
-   "read_pages": [
-    "https://miwork.jp/spot/michinoeki-ogatsu/",
-    "https://miwork.jp/spot-search/?slugs=parking"
-   ],
-   "endereco": "〒986-1335 宮城県石巻市雄勝町下雄勝2-17  [ Google Mapsで⾒る ]"
+   "endereco": "宮城県石巻市  所在地は市町村単位で掲載しています。    宮城県の中で   宮城県の19駅のうち、"
   }
  ],
  "answered": 5,
  "verdict": [
   "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅 硯上の里 おがつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 硯上の里おがつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【硯上の里 おがつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【硯上の里おがつ】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅 硯上の里おがつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 9
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+ },
+ "eye_calls": 8,
+ "sinais_dificeis": {
+  "fetch_falhas": 1,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }
