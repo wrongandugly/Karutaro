@@ -25,8 +25,8 @@ TEXTOS = [
   'content="The Sunday ritual of house AGAINDEX: a calm letter with the week’s real numbers — stations read, baths, verified facts, scoreboard and basket — every number with source and date."',
   'content="AGAINDEXの日曜の儀式。今週の本当の数字を載せた静かな手紙です。読んだ道の駅、お風呂、証明済みの事実、スコア、買い物かご。すべての数字に出典と日付つき。"'),
  ('<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/sunday-letter/" lang="en">EN</a><a href="../ja/sunday-letter/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../carta/" aria-current="page">Carta</a><a href="../cards/">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/" title="Para empresas">Empresas ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../carta/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/sunday-letter/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="./" aria-current="page">Letter</a><a href="../cards/">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../carta/" lang="pt">PT</a><a href="../../en/sunday-letter/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="./" aria-current="page">手紙</a><a href="../cards/">カード</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
+  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../carta/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/sunday-letter/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="./" aria-current="page">Letter</a><a href="../cards/">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
+  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../carta/" lang="pt">PT</a><a href="../../en/sunday-letter/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="./" aria-current="page">手紙</a><a href="../cards/">カード</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../placar/">スコア</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
  ('AGAINDEX · RITUAL DE DOMINGO', 'AGAINDEX · THE SUNDAY RITUAL', 'AGAINDEX · 日曜の儀式'),
  ('Uma carta por semana, sem pressa: os números reais da casa, o que mudou e o que a fonte ainda não diz. Nada inventado — cada número carrega fonte e data.',
   'One letter a week, in no hurry: the house’s real numbers, what changed and what the source still does not say. Nothing invented — every number carries its source and date.',
@@ -185,7 +185,7 @@ def gerar(lang):
         ('"../../dados/metricas.json"', '"../../../dados/metricas.json"'),
         ('"../../diretorio/resumo.json"', '"../../../diretorio/resumo.json"'),
         ('"../../indice-vida.json"', '"../../../indice-vida.json"'),
-        ('href="../../jvgt/placar.html"', 'href="../../../jvgt/placar.html"'),
+        ('href="../../jvgt/placar.html"', 'href="../placar/"'),
     ]:
         assert velho in html, velho
         html = html.replace(velho, novo)
@@ -197,7 +197,7 @@ def gerar(lang):
                 '<a href="../contador/">Count It</a><a href="../timer/">Time It</a>'
                 '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
                 '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-                '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+                '<a href="../placar/">Scoreboard</a>'
                 '<a href="../../../empresa/">For companies</a></div>')
     else:
         foot = ('<div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a>'
@@ -205,7 +205,7 @@ def gerar(lang):
                 '<a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a>'
                 '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
                 '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-                '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+                '<a href="../placar/">スコア</a>'
                 '<a href="../../../empresa/ja/">企業向け</a></div>')
     html, n = re.subn(r'<div class="agxfoot">.*?</div>', foot, html, count=1, flags=re.S)
     assert n == 1
