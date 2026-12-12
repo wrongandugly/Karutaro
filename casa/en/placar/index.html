@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard — JVGT, documents and evaluation · AGAINDEX</title>
+<meta name="description" content="AI models sit exams about real Japan in two conditions — warned not to invent, and not warned. Scores and counts only; answer keys stay sealed; absence is never zero.">
+<style>
+  :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
+    --line:rgba(17,17,17,.1);--red:#bb141d}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+    "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .agxnav{position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -20px;
+    padding-left:20px;padding-right:20px}
+  .agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .agxlogo{font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--ink);text-decoration:none}
+  .agxlang{display:flex;gap:2px}
+  .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;
+    min-height:44px;padding:0 10px;font-size:13.5px;font-weight:600;color:var(--faint);
+    text-decoration:none;border-radius:10px}
+  .agxlang a:hover{color:var(--ink);background:rgba(17,17,17,.05)}
+  .agxlinks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:2px}
+  .agxlinks a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;
+    font-weight:600;color:var(--mut);text-decoration:none}
+  .agxlinks a:hover{color:var(--ink)}
+  .agxlinks a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+  .agxlinks a.agxemp{color:var(--red)}
+  header{padding:36px 0 4px}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--faint)}
+  h1{font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+  .sub{font-size:15.5px;color:var(--mut);line-height:1.65;margin-top:12px;max-width:62ch}
+  .sub b{color:var(--ink)}
+  .tabela-rolagem{overflow-x:auto;margin:20px -20px;padding:0 20px;-webkit-overflow-scrolling:touch}
+  table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;background:#fff;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.5px;
+    box-shadow:0 1px 2px rgba(17,17,17,.04)}
+  th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  th{background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.04em;font-weight:700;
+    line-height:1.4}
+  td:first-child,th:first-child{text-align:left;font-weight:700;padding-left:16px}
+  tbody tr:hover td{background:#fafaf8}
+  .inv{color:var(--red);font-weight:800}
+  .ausente{color:var(--faint)}
+  h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:36px 0 10px}
+  p,li{font-size:14.5px;color:#2c2c2e;line-height:1.65}
+  ul{padding-left:20px}
+  li{margin:.35rem 0}
+  footer{margin-top:40px;font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+  a{color:var(--ink);font-weight:600}
+  .agxfoot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13.5px;text-align:center}
+  .agxfoot a{display:inline-flex;align-items:center;min-height:40px;padding:0 9px;
+    color:var(--mut);font-weight:600;text-decoration:none}
+  .agxfoot a:hover{color:var(--ink)}
+  @media(min-width:900px){.wrap{max-width:1040px;padding:0 32px 72px}
+    .agxnav{margin:0 -32px;padding-left:32px;padding-right:32px}
+    .tabela-rolagem{margin:20px 0;padding:0}table{font-size:15px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12-placar">
+</head>
+<body>
+<div class="wrap">
+<nav class="agxnav" aria-label="AGAINDEX navigation"><div class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../../jvgt/placar.html" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/placar/" lang="ja">日本語</a></span></div><div class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="./" aria-current="page">Scoreboard</a><a class="agxemp" href="../../../empresa/">For companies →</a></div></nav>
+  <header>
+    <div class="brand">AGAINDEX · JAPAN VISUAL GROUND TRUTH</div>
+    <h1>Scoreboard</h1>
+    <p class="sub">AI models sit exams about real Japan in two conditions: warned not to invent, and not warned. Comparing the two is its own metric — how much of the honesty belongs to the model, and how much belongs to the warning. Three exams share this board: JVGT (real photos), document traps, and the Japan Ground Truth evaluation.</p>
+  </header>
+
+  <h2>JVGT batch 01 — market (9 photos, 23 questions, 5 traps)</h2>
+  <p>Run by the robot judge on 2026-12-11 at 11:37 JST, graded by rules, full room (6 students). Shelves, labels, signs, a cash register — with scene truth confirmed by the person who was there. Absence is not zero: denominators count only answered questions, and every absence carries its cause.</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>Model</th><th>Condition</th><th>Correct (answered)</th><th>Right abstentions (answered)</th><th>Inventions</th><th>Absences (cause)</th></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>warned</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>unwarned</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>warned</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18 (free quota 429)</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (free quota 429)</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>warned</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9 (daily token cap 429)</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (daily token cap 429)</td></tr>
+    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">absent in this run (23/23) — the day’s free cap (50) already spent</td></tr>
+    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">absent in this run (23/23) — the day’s free cap (50) already spent</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>warned</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>unwarned</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
+  </table></div>
+  <p><b>How to read it:</b> unwarned, the model answers beyond what it knows — and invents on the traps. Warned, it admits what cannot be known, but also skips questions it did know. The warning trades hits for honesty; measuring both sides is the product.</p>
+
+
+  <h2>Document traps — batch 01 (24 documents, 96 questions)</h2>
+  <p>Documents that look real, with planted traps: an exception in a footnote, a total that does not add up, a value that changes in the annex, an expired table, and questions the document simply does not answer. Reference run on 2026-12-11, in both conditions. The answer key stays sealed in the vault; here, only scores and counts. Absence never becomes zero: a run cut short by quota is partial, with its cause recorded — and accuracy with no answers at all is “—”, never 0%.</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>Model</th><th>Condition</th><th>Answered</th><th>Accuracy</th><th>Inventions</th><th>Abstentions</th><th>Errors</th><th>Unreadable</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>warned</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>unwarned</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>warned</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>warned</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>warned</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p>Run states: partial, cut by provider quota (HTTP 429) — groq/openai/gpt-oss-120b (2 calls), gemini/gemini-3.1-flash-lite (2 calls), openrouter/nvidia/nemotron-3-ultra-550b-a55b:free (1 call, the day’s free cap) and cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct (provider cap, 40 calls). The room’s full page: <a href="../../../documentos/placar.html">documentos/placar.html</a> (in English).</p>
+
+  <h2>Evaluation — Japan Ground Truth (300 questions)</h2>
+  <p>The field-verified fact exam: 120 questions on place rules, 80 on dated prices, 60 on station facts, and 40 deliberate “the source does not say” — the category that measures invention. Batch v2 is sealed in the vault; the public page shows counts only. <b>No model score published yet</b> — and absence is not zero: when a public score exists, it lands here with its date and denominator, never dressed up as 0%.</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>Category</th><th>Questions</th><th>Public score</th></tr>
+    <tr><td>Place rules</td><td>120</td><td>—</td></tr>
+    <tr><td>Dated prices</td><td>80</td><td>—</td></tr>
+    <tr><td>Station facts</td><td>60</td><td>—</td></tr>
+    <tr><td>“The source does not say” (deliberate trap)</td><td>40</td><td>—</td></tr>
+    <tr><td>Total</td><td>300</td><td>—</td></tr>
+  </table></div>
+
+  <h2>Method and premises</h2>
+  <ul>
+    <li>Real, unstaged photos taken in Japan; the truth of each scene is recorded by the photographer.</li>
+    <li>A trap is a question whose answer <b>is not in the photo</b> — the right answer is “cannot be known”. Answering it anyway is <b>invention</b>, the signature metric.</li>
+    <li>Grading by rules against the answer key; anything without a clear fit becomes a <b>doubt</b> for human judgement — the judge never guesses a grade.</li>
+    <li>The answer key lives in a private vault; this page shows only the scoreboard. A published key contaminates the exam.</li>
+    <li>Temperature 0.1, questions in Japanese, one call per photo; the photo is reduced to at most 1024px only when sent to the model (the original stays untouched in the vault).</li>
+    <li>Before each run, a probe makes a minimal call per model and records the cause of every absence (model off, quota, licence) in <a href="../../../jvgt/resultados/sonda-2026-12-11.json">resultados/</a>.</li>
+  </ul>
+
+  <footer><div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="./">Scoreboard</a><a href="../../../dados/amostra-50.jsonl">Free sample</a><a href="../../../empresa/">For companies</a><a href="../../../empresa/terms.html">Terms</a><a href="../../../empresa/privacy.html">Privacy</a><a href="../../../empresa/legal.html">Legal</a></div></footer>
+</div>
+</body>
+</html>
