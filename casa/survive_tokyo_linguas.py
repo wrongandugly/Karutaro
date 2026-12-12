@@ -23,23 +23,23 @@ def nav(lang):
                   cur[2], ' aria-current="true"' if lang == "ja" else ""))
     if lang == "en":
         links = ('<a href="../">Home</a><a href="../#salas">Rooms</a>'
-                 '<a href="../../cards/">Cards · PT</a>'
+                 '<a href="../cards/">Cards</a>'
                  '<a href="./" aria-current="page">Survive Tokyo</a>'
                  '<a href="../contador/">Count It</a><a href="../timer/">Time It</a>'
                  '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
                  '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-                 '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+                 '<a href="../placar/">Scoreboard</a>'
                  '<a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a>')
         return ('<nav class="agxnav" aria-label="AGAINDEX navigation"><span class="linha1">'
                 '<a class="agxlogo" href="../">AGAINDEX</a>' + langsel + '</span>'
                 '<span class="agxlinks">' + links + '</span></nav>')
     links = ('<a href="../">ホーム</a><a href="../#salas">部屋</a>'
-             '<a href="../../cards/">カード · PT</a>'
+             '<a href="../cards/">カード</a>'
              '<a href="./" aria-current="page">SURVIVE TOKYO</a>'
              '<a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a>'
              '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
              '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-             '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+             '<a href="../placar/">スコア</a>'
              '<a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a>')
     return ('<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><span class="linha1">'
             '<a class="agxlogo" href="../">AGAINDEX</a>' + langsel + '</span>'
@@ -47,25 +47,25 @@ def nav(lang):
 
 FOOT = {
  "en": ('<div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a>'
-        '<a href="../../cards/">Cards · PT</a><a href="./">Survive Tokyo</a>'
+        '<a href="../cards/">Cards</a><a href="./">Survive Tokyo</a>'
         '<a href="../contador/">Count It</a><a href="../timer/">Time It</a>'
         '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
         '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-        '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+        '<a href="../placar/">Scoreboard</a>'
         '<a href="../../../empresa/">For companies</a>'
         '<a href="../../../empresa/terms.html">Terms</a>'
         '<a href="../../../empresa/privacy.html">Privacy</a>'
         '<a href="../../../empresa/legal.html">Legal</a></div>'),
  "ja": ('<div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a>'
-        '<a href="../../cards/">カード · PT</a><a href="./">SURVIVE TOKYO</a>'
+        '<a href="../cards/">カード</a><a href="./">SURVIVE TOKYO</a>'
         '<a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a>'
         '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
         '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-        '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+        '<a href="../placar/">スコア</a>'
         '<a href="../../../empresa/ja/">企業向け</a>'
-        '<a href="../../../empresa/terms.html">規約</a>'
-        '<a href="../../../empresa/privacy.html">プライバシー</a>'
-        '<a href="../../../empresa/legal.html">法務</a></div>'),
+        '<a href="../../../empresa/ja/terms.html">規約</a>'
+        '<a href="../../../empresa/ja/privacy.html">プライバシー</a>'
+        '<a href="../../../empresa/ja/legal.html">法務</a></div>'),
 }
 
 # moldura nativa: (texto PT exato, EN, JP) — preços/datas idênticos
@@ -106,8 +106,8 @@ T = [
   '<b>Eggs ¥314 · Milk ¥248</b> — official government retail prices (総務省統計局, via e-Stat), Saitama City, October 2026; collected by the house on 30/11/2026. It’s the neighboring city, not Tokyo — that’s why the label names the city.',
   '<b>卵 ¥314 · 牛乳 ¥248</b> — 政府の公式小売価格（総務省統計局、e-Stat経由）、さいたま市、2026年10月。家が2026/11/30に収集。東京ではなく隣の市なので、ラベルに市名を書いています。'),
  ('<b>Arroz 5 kg ¥2.740</b> — Ministério da Agricultura (農林水産省 KSP-POS, nacional, semanal), semana de 23–29/11/2026; coletado em 07/12/2026. Mora na <a href="../../cesta/">cesta da casa</a>.',
-  '<b>Rice 5 kg ¥2,740</b> — Ministry of Agriculture (農林水産省 KSP-POS, nationwide, weekly), week of 23–29/11/2026; collected on 07/12/2026. It lives in the <a href="../../../cesta/">house basket · PT</a>.',
-  '<b>米 5 kg ¥2,740</b> — 農林水産省（KSP-POS、全国・週次）、2026/11/23–29の週。2026/12/07収集。<a href="../../../cesta/">家のバスケット · PT</a>にあります。'),
+  '<b>Rice 5 kg ¥2,740</b> — Ministry of Agriculture (農林水産省 KSP-POS, nationwide, weekly), week of 23–29/11/2026; collected on 07/12/2026. It lives in the <a href="../../../cesta/en/">house basket</a>.',
+  '<b>米 5 kg ¥2,740</b> — 農林水産省（KSP-POS、全国・週次）、2026/11/23–29の週。2026/12/07収集。<a href="../../../cesta/ja/">家のバスケット</a>にあります。'),
  ('<b>Sentō ¥550</b> — tarifa oficial com teto por lei provincial (統制額） de Saitama, valendo desde 01/04/2026, lida no <a href="../../casa/banho.html">diretório de banhos</a>. Tóquio tem tarifa própria; o jogo usa a lida e diz isso.',
   '<b>Sentō ¥550</b> — official price-capped fare （統制額） of Saitama, in force since 01/04/2026, read in the <a href="../../../diretorio/en/banhos.html">baths directory</a>. Tokyo has its own fare; the game uses the one it read, and says so.',
   '<b>銭湯 ¥550</b> — 埼玉県の統制額（公定の上限料金）、2026/04/01から有効。<a href="../../../diretorio/ja/banhos.html">お風呂ディレクトリ</a>で読みました。東京には東京の料金があります。ゲームは読んだ料金を使い、それを明記します。'),
