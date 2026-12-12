@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京を生き抜く — SURVIVE TOKYO · AGAINDEX</title>
+<meta name="description" content="所持金カツカツで東京の1週間。寝る・食べる・移動する・風呂に入る。家のデータにある実価格は出典と日付つき、それ以外は明記した推定値です。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0e1a;--surface:#151a2e;--surface2:#1c2340;--text:#f2f3fa;--muted:#9aa3c7;--line:rgba(154,163,199,.22);--neon:#ff4d6d;--neon2:#ffd34d;--neon3:#4dd8ff;--ok:#3ddc84;--bad:#ff5a4d}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 56px;position:relative;z-index:2}
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:13px 2px;background:rgba(11,14,26,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.agxnav .agxlogo{font-weight:800;letter-spacing:.18em;font-size:13px;text-decoration:none;white-space:nowrap;color:inherit}
+.agxnav .agxlinks{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 26px 2px 0;flex:1;min-width:0;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#8a8a84;text-decoration:none;transition:color .18s ease}
+.agxnav a:hover{color:var(--text)}
+.agxnav a[aria-current="page"]{color:inherit;border-bottom:2px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px 2px 8px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.agxfoot a{color:#8a8a84;text-decoration:none}.agxfoot a:hover{color:var(--text)}
+/* céu da cidade */
+.ceu{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background 1.2s ease}
+.ceu .predios{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;min-height:190px}
+.ceu .lua{position:absolute;top:9vh;right:12vw;width:44px;height:44px;border-radius:50%;background:#f7ead0;box-shadow:0 0 42px 10px rgba(247,234,208,.35);transition:opacity 1.2s ease,transform 1.2s ease}
+.ceu .sol{position:absolute;top:8vh;left:10vw;width:52px;height:52px;border-radius:50%;background:#ffd34d;box-shadow:0 0 52px 16px rgba(255,211,77,.4);transition:opacity 1.2s ease,transform 1.2s ease}
+header{padding:34px 2px 6px;text-align:center}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+h1{font-size:clamp(40px,9vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1.0;margin-top:8px}
+h1 .cor{background:linear-gradient(100deg,var(--neon2),var(--neon),var(--neon3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:15px;color:var(--muted);margin:12px auto 0;max-width:56ch;line-height:1.65}
+.sub b{color:var(--text)}
+.legenda{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:12px;font-weight:700}
+.legenda span{border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:rgba(21,26,46,.75)}
+.ponto-fonte{color:var(--ok)}.ponto-est{color:var(--neon2)}
+/* modos */
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:26px auto 0}
+@media(max-width:560px){.modos{grid-template-columns:1fr}}
+.modo{background:rgba(21,26,46,.85);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;text-align:left;color:var(--text);font:inherit;cursor:pointer;transition:transform .15s cubic-bezier(.32,.72,0,1),border-color .15s ease}
+.modo:hover{transform:translateY(-2px);border-color:var(--neon3)}
+.modo:active{transform:scale(.97)}
+.modo .m-nome{font-weight:900;font-size:16px}
+.modo .m-grana{font-size:24px;font-weight:900;color:var(--neon2);margin:4px 0}
+.modo .m-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.melhor{text-align:center;font-size:13px;color:var(--muted);margin-top:14px;min-height:20px}
+.melhor b{color:var(--neon2)}
+/* HUD */
+.hud{position:sticky;top:49px;z-index:40;background:rgba(11,14,26,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:22px;display:none}
+.hud.on{display:block}
+.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hud-dia{font-weight:900;font-size:15px;letter-spacing:.04em}
+.hud-dia .fase{color:var(--neon3);font-weight:800}
+.hud-grana{font-size:26px;font-weight:900;color:var(--neon2);font-variant-numeric:tabular-nums;transition:color .3s ease}
+.hud-grana.apertado{color:var(--bad)}
+.medidores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.med .rot{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.med .rot b{color:var(--text)}
+.trilho{height:10px;background:#232a4a;border-radius:6px;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:6px;transition:width .7s cubic-bezier(.32,.72,0,1)}
+#barraGrana{background:linear-gradient(90deg,var(--neon2),#ffb03a)}
+#barraEnergia{background:linear-gradient(90deg,var(--neon3),var(--ok))}
+.despensa{font-size:12px;color:var(--muted);margin-top:9px;min-height:16px}
+.despensa b{color:var(--text)}
+/* cena */
+.cena{margin-top:18px;display:none}
+.cena.on{display:block}
+.cena-card{background:rgba(21,26,46,.88);border:1px solid var(--line);border-radius:20px;padding:24px 22px;animation:entra .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cena-hora{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--neon)}
+.cena-titulo{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.15}
+.cena-texto{font-size:15px;color:var(--muted);line-height:1.65;max-width:60ch}
+.opcoes{display:grid;gap:10px;margin-top:18px}
+.opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;color:var(--text);font:inherit;cursor:pointer;transition:transform .14s cubic-bezier(.32,.72,0,1),border-color .14s ease,background .14s ease}
+.opcao:hover{border-color:var(--neon3);transform:translateY(-1px)}
+.opcao:active{transform:scale(.98)}
+.opcao:disabled{opacity:.38;cursor:default;transform:none}
+.opcao .tecla{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--muted)}
+.opcao .meio{flex:1;min-width:0}
+.opcao .o-nome{font-weight:800;font-size:15.5px;line-height:1.3}
+.opcao .o-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+.opcao .o-fonte{font-size:11.5px;margin-top:5px;font-weight:700}
+.opcao .o-preco{flex:0 0 auto;text-align:right}
+.opcao .o-valor{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.opcao .o-valor.ganha{color:var(--ok)}
+.opcao .o-efeito{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.evento{margin-top:14px;border:1.5px dashed var(--neon2);background:rgba(255,211,77,.07);border-radius:16px;padding:16px 18px;animation:entra .45s cubic-bezier(.2,.9,.3,1)}
+.evento .e-rot{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--neon2)}
+.evento .e-texto{font-size:15px;line-height:1.6;margin-top:5px}
+.btn{border:none;border-radius:30px;padding:15px 30px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:transform .12s ease,opacity .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.principal{background:linear-gradient(100deg,var(--neon2),#ffb03a);color:#141414}
+.btn.fantasma{background:var(--surface2);color:var(--text);border:1px solid var(--line);padding:15px 22px}
+.diario{margin-top:20px;display:none}
+.diario.on{display:block}
+.diario h2{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-bottom:10px}
+.diario ul{list-style:none;display:grid;gap:6px}
+.diario li{font-size:13.5px;color:var(--muted);background:rgba(21,26,46,.7);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.5;animation:entra .4s ease}
+.diario li b{color:var(--text)}
+.diario li .delta{float:right;font-weight:900;font-variant-numeric:tabular-nums}
+.delta.menos{color:var(--bad)}.delta.mais{color:var(--ok)}
+/* veredito */
+.veredito{display:none;margin-top:22px}
+.veredito.on{display:block}
+.cartao{background:linear-gradient(160deg,#1c2340,#12172c 60%);border:1.5px solid var(--neon);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 0 44px rgba(255,77,109,.22);animation:entra .5s cubic-bezier(.2,.9,.3,1)}
+.cartao .v-rot{font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--neon3)}
+.cartao .v-titulo{font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:8px 0 4px}
+.cartao .v-estilo{font-size:16px;color:var(--neon2);font-weight:800}
+.cartao .v-numeros{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:20px 0 6px}
+.cartao .v-num .n{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.cartao .v-num .r{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.cartao .v-texto{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:52ch;margin:12px auto 0}
+.v-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#recado{text-align:center;font-size:13.5px;color:var(--muted);min-height:22px;margin-top:12px}
+.fontes{margin-top:34px;background:rgba(21,26,46,.8);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.fontes h2{font-size:13px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.fontes li{font-size:13.5px;color:var(--muted);line-height:1.65;margin-left:18px;margin-bottom:7px}
+.fontes b{color:var(--text)}
+.fontes a{color:var(--neon3)}
+.nota{font-size:13px;color:var(--muted);line-height:1.65;margin-top:18px;text-align:center;max-width:58ch;margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.15s !important}
+  .ceu,.ceu .lua,.ceu .sol{transition:opacity .3s ease}
+}
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12">
+</head>
+<body>
+<div class="ceu" id="ceu" aria-hidden="true">
+  <div class="sol" id="sol"></div><div class="lua" id="lua"></div>
+  <svg class="predios" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 V190 h60 v-50 h50 v60 h40 V120 h70 v80 h45 v-110 h55 v110 h60 V150 h50 v-40 h60 v90 h45 V100 h65 v100 h50 v-60 h55 v60 h60 V130 h70 v70 h45 v-90 h55 v90 h60 V160 h50 v-50 h60 v90 h45 V115 h65 v85 h50 v-55 h55 v55 h65 V300 Z" fill="#0a0d1c"/>
+    <g fill="#ffd34d" opacity=".85">
+      <rect x="85" y="155" width="7" height="9"/><rect x="100" y="175" width="7" height="9"/><rect x="200" y="140" width="7" height="9"/><rect x="290" y="115" width="7" height="9"/><rect x="305" y="145" width="7" height="9"/><rect x="420" y="125" width="7" height="9"/><rect x="520" y="150" width="7" height="9"/><rect x="640" y="120" width="7" height="9"/><rect x="760" y="145" width="7" height="9"/><rect x="880" y="130" width="7" height="9"/><rect x="1000" y="155" width="7" height="9"/><rect x="1100" y="140" width="7" height="9"/>
+    </g>
+    <g fill="#4dd8ff" opacity=".8">
+      <rect x="150" y="210" width="7" height="9"/><rect x="350" y="190" width="7" height="9"/><rect x="580" y="205" width="7" height="9"/><rect x="820" y="195" width="7" height="9"/><rect x="1050" y="200" width="7" height="9"/>
+    </g>
+    <g fill="#ff4d6d" opacity=".9">
+      <rect x="245" y="105" width="9" height="5"/><rect x="705" y="90" width="9" height="5"/><rect x="955" y="100" width="9" height="5"/>
+    </g>
+  </svg>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:0 14px;position:relative;z-index:2"><nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><span class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../survive-tokyo/">PT</a><a href="../../en/survive-tokyo/">EN</a><a href="./" aria-current="true">日本語</a></span></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../cards/">カード · PT</a><a href="./" aria-current="page">SURVIVE TOKYO</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav></div>
+
+<div class="wrap">
+<header>
+  <div class="brand">AGAINDEX · サバイバルの部屋</div>
+  <h1>SURVIVE<br><span class="cor">TOKYO</span></h1>
+  <p class="sub">所持金はカツカツ。寝る・食べる・移動する・風呂に入る——すべての選択が、円か体力で請求してきます。ログイン不要、すべてこの端末の中で完結します。</p>
+  <div class="legenda">
+    <span><span class="ponto-fonte">●</span> 家のデータの実価格（出典と日付つき）</span>
+    <span><span class="ponto-est">○</span> ゲームの推定値（明記）</span>
+  </div>
+</header>
+
+<section id="inicio">
+  <div class="modos" role="group" aria-label="挑戦を選ぶ">
+    <button class="modo" type="button" data-modo="dia">
+      <div class="m-nome">1日だけ</div><div class="m-grana">¥2.000</div>
+      <div class="m-desc">東京で24時間。ぐっすり寝るか、ちゃんと食べるか。両方は無理。</div>
+    </button>
+    <button class="modo" type="button" data-modo="semana">
+      <div class="m-nome">カツカツの1週間</div><div class="m-grana">¥10.000</div>
+      <div class="m-desc">7日間。毎晩ホテルに泊まったら予算が破裂します。知恵と工夫で生き抜いて。</div>
+    </button>
+    <button class="modo" type="button" data-modo="folga">
+      <div class="m-nome">少し余裕のある1週間</div><div class="m-grana">¥20.000</div>
+      <div class="m-desc">少しだけ余裕のある7日間。ただ生き延びるだけじゃなく、粋にフィニッシュしよう。</div>
+    </button>
+  </div>
+  <p class="melhor" id="melhor"></p>
+</section>
+
+<div class="hud" id="hud" aria-live="polite">
+  <div class="hud-top">
+    <div class="hud-dia" id="hudDia">Dia 1 <span class="fase" id="hudFase"></span></div>
+    <div class="hud-grana" id="hudGrana">¥10.000</div>
+  </div>
+  <div class="medidores">
+    <div class="med"><div class="rot"><span>所持金</span><b id="rotGrana"></b></div><div class="trilho"><i id="barraGrana"></i></div></div>
+    <div class="med"><div class="rot"><span>体力</span><b id="rotEnergia"></b></div><div class="trilho"><i id="barraEnergia"></i></div></div>
+  </div>
+  <div class="despensa" id="despensa"></div>
+</div>
+
+<section class="cena" id="cena"></section>
+
+<section class="veredito" id="veredito"></section>
+<p id="recado" role="status"></p>
+
+<section class="diario" id="diario"><h2>記録ノート</h2><ul id="diarioLista"></ul></section>
+
+<section class="fontes">
+  <h2>価格の出典 ●</h2>
+  <ul>
+    <li><b>卵 ¥314 · 牛乳 ¥248</b> — 政府の公式小売価格（総務省統計局、e-Stat経由）、さいたま市、2026年10月。家が2026/11/30に収集。東京ではなく隣の市なので、ラベルに市名を書いています。</li>
+    <li><b>米 5 kg ¥2,740</b> — 農林水産省（KSP-POS、全国・週次）、2026/11/23–29の週。2026/12/07収集。<a href="../../../cesta/">家のバスケット · PT</a>にあります。</li>
+    <li><b>銭湯 ¥550</b> — 埼玉県の統制額（公定の上限料金）、2026/04/01から有効。<a href="../../../diretorio/ja/banhos.html">お風呂ディレクトリ</a>で読みました。東京には東京の料金があります。ゲームは読んだ料金を使い、それを明記します。</li>
+    <li><b>シャワーカフェ：パック ¥590、シャワー無料、個室あり</b> — 快活CLUBの店舗を2026/12/09に公式ページで確認（長野・新潟）、<a href="../../../diretorio/ja/banhos.html">お風呂とカフェのディレクトリ</a>に記録。カフェで一晩は推定値○、シャワー無料は事実●です。</li>
+    <li>それ以外——電車、おにぎり、カプセル、ホステル、バイト——はすべて<b>明記した推定値○</b>です。ゲームの丸い数字で、確認済み価格として出すことはありません。</li>
+  </ul>
+</section>
+<p class="nota">街は正直なハプニングを配ります。雨、割引、道端の小銭。体力がゼロになれば、翌日にツケが回ります。赤字で終われば、1週間はそこで終了です。</p>
+</div>
+
+<div style="max-width:1120px;margin:0 auto;padding:0 14px 30px;position:relative;z-index:2"><div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../cards/">カード · PT</a><a href="./">SURVIVE TOKYO</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a href="../../../empresa/ja/">企業向け</a><a href="../../../empresa/terms.html">規約</a><a href="../../../empresa/privacy.html">プライバシー</a><a href="../../../empresa/legal.html">法務</a></div></div>
+
+<script>
+/*__CORE_INICIO__*/
+"use strict";
+var MODOS = {
+  dia:    { nome: "1日だけ",          dias: 1, grana: 2000 },
+  semana: { nome: "カツカツの1週間",  dias: 7, grana: 10000 },
+  folga:  { nome: "少し余裕のある1週間",   dias: 7, grana: 20000 }
+};
+/* fonte: "real" = preço do banco da casa (fonte+data na tela) · "est" = estimativa declarada */
+var FASES = [
+  { id:"manha", hora:"07:00", rotulo:"朝", titulo:"起きた。朝ごはんはどうする？",
+    texto:"東京はもう起きています。胃袋も起きています。朝しっかり食べれば夜まで体力がもちます。抜けば、ツケは後で請求されます。",
+    opcoes:[
+      { nome:"スーパー：卵と牛乳", desc:"卵のパックと牛乳1本。備蓄で朝3回分まかなえます。", preco:562, energia:14, tag:"mercado", fonte:"real", fonteTxt:"● 卵 ¥314 + 牛乳 ¥248 — e-Stat公式小売、さいたま市、2026年10月", despensa:3 },
+      { nome:"コンビニのおにぎり", desc:"おにぎりひとつ、歩きながら胃袋へ。", preco:160, energia:8, tag:"konbini", fonte:"est", fonteTxt:"○ 明記した推定値" },
+      { nome:"朝食はスキップ", desc:"水と気合。体力が心配そうに見ています。", preco:0, energia:-10, tag:"jejum", fonte:"est", fonteTxt:"○ 無料、でも体は知っている" }
+    ]},
+  { id:"andar", hora:"10:00", rotulo:"移動", titulo:"東京を横断する",
+    texto:"用事は東京の反対側。電車は早いがお金が減ります。歩きは無料だが、体力が請求されます。",
+    opcoes:[
+      { nome:"電車ひと乗り", desc:"座って流れる街を眺める。無事に到着。", preco:180, energia:-2, tag:"trem", fonte:"est", fonteTxt:"○ 明記した推定値" },
+      { nome:"街を見ながら歩く", desc:"1時間の通りと寄り道。足が代金を支払います。", preco:0, energia:-16, tag:"andarilho", fonte:"est", fonteTxt:"○ 無料" },
+      { nome:"1日乗車券", desc:"一日中乗り降り自由。夜の体力を温存できます。", preco:600, energia:4, tag:"passe", fonte:"est", fonteTxt:"○ 明記した推定値" }
+    ]},
+  { id:"tarde", hora:"15:00", rotulo:"午後", titulo:"午後は自由。さて、どうする？",
+    texto:"遊び、休息、あるいは財布を補うバイト。1週間は、こういう午後の積み重ねでできています。",
+    opcoes:[
+      { nome:"バイト：チラシ配り", desc:"忙しい交差点で3時間。財布は潤うが、体はすり減ります。", preco:-1500, energia:-18, tag:"bico", fonte:"est", fonteTxt:"○ 推定の稼ぎ" },
+      { nome:"木陰の公園ベンチ", desc:"横になれば、ビルの間の空。無料で急速チャージ。", preco:0, energia:16, tag:"parque", fonte:"est", fonteTxt:"○ 無料" },
+      { nome:"小さな美術館", desc:"展示とエアコン。頭の中だけ、いいアイデアでいっぱいに。", preco:500, energia:6, tag:"cultura", fonte:"est", fonteTxt:"○ 明記した推定値" },
+      { nome:"ゲームセンター", desc:"コインとネオン。次こそ当たりだという心地よい幻想。", preco:500, energia:2, tag:"fliperama", fonte:"est", fonteTxt:"○ 明記した推定値" }
+    ]},
+  { id:"noite", hora:"21:00", rotulo:"夜", titulo:"風呂とベッド：今夜はどこで？",
+    texto:"予算を左右する最大の決断。まともな風呂とベッドは高くつきます。即興で済ませれば、体力が請求されます。",
+    opcoes:[
+      { nome:"ホステルのドミトリーベッド", desc:"風呂、ベッド、そして世界中から集まった人々のいびき合唱団。", preco:2800, energia:70, tag:"hostel", fonte:"est", fonteTxt:"○ 明記した推定値" },
+      { nome:"カプセルホテル", desc:"光る引き出し、テレビ、そして静寂。金欠の宇宙飛行士のように眠る。", preco:3200, energia:80, tag:"capsula", fonte:"est", fonteTxt:"○ 明記した推定値" },
+      { nome:"シャワーカフェで一晩", desc:"個室、無料シャワー、リクライニングシート。住んでないのに住んでる風——東京の定番。", preco:1480, energia:45, tag:"cafe", fonte:"est", fonteTxt:"○ 一晩は推定 · ● シャワー無料と個室は2026/12/09に確認" },
+      { nome:"銭湯＋公園ベンチ", desc:"銭湯で本物の湯に浸かり、あとは街でいちばん正直なベンチへ。", preco:550, energia:22, tag:"sento", fonte:"real", fonteTxt:"● 銭湯 ¥550 — 埼玉の公定料金、2026/04/01から（家のディレクトリ）" },
+      { nome:"公園ベンチのみ", desc:"風呂もベッドもなし。街がベンチを貸して、残りは体力で回収します。", preco:0, energia:8, tag:"banco", fonte:"est", fonteTxt:"○ 無料、でも明日こたえる" }
+    ]}
+];
+var EVENTOS = [
+  { nome:"突然の雨", texto:"予報なしに空が閉じます。歩いた人はずぶ濡れ、乗車券の人は眺めるだけ。", aplica:function(s){ if(s.ultimaTag==="andarilho"){ s.energia-=10; return "体力 −10：濡れた服、湿った気分。"; } return "屋根の下でした。雨はただの景色に。"; } },
+  { nome:"道端の小銭", texto:"駅近くの舗装の上で光るもの。持ち主を待つ¥100硬貨です。", aplica:function(s){ s.grana+=100; return "+¥100、ポケットへ。"; } },
+  { nome:"割引弁当", texto:"店が今夜の弁当に値下げシールを貼りました。夕食の半分が解決。", aplica:function(s){ if(s.grana>=200){ s.grana-=200; s.energia+=10; return "−¥200、体力 +10。救いの値下げシール。"; } return "¥200の値下げ分すら足りません。ショーケースはまた今度。"; } },
+  { nome:"電車の遅延", texto:"ホームのアナウンス、みんなでため息。20分立ちっぱなし。", aplica:function(s){ s.energia-=6; return "体力 −6：立ち待ちの代金。"; } },
+  { nome:"スーパーで米が特売", texto:"入口の棚に5 kgの袋、家のバスケットの価格。自炊できる人には金、あなたにはただの重り。", aplica:function(s){ return "見て、計算して、立ち去ります。キッチンがなければ、袋はただ綺麗なだけ。"; } },
+  { nome:"突然のお誘い", texto:"友だちの友だちが公園のお茶に誘ってくれました。いいおしゃべりはタダ。", aplica:function(s){ s.energia+=8; return "体力 +8。人も栄養になります。"; } },
+  { nome:"腰の痛み", texto:"昨夜の寝床のツケが午後に請求書を持ってきました。割引なし。", aplica:function(s){ if(s.energia<35){ s.energia-=8; return "体力 −8。昨日のベンチからよろしくとのことです。"; } return "伸びをして、深呼吸して、出発。今回はうまく逃げ切りました。"; } }
+];
+function novoJogo(modoId, rng){
+  var m = MODOS[modoId];
+  return { modo:modoId, diasTotal:m.dias, granaInicial:m.grana, grana:m.grana,
+    energia:70, dia:1, fase:0, despensa:0, tags:{}, diario:[], ultimaTag:null,
+    eventoHoje:false, fim:false, motivoFim:null, rng:rng||Math.random };
+}
+function opcoesDaFase(s){
+  var f = FASES[s.fase], ops = f.opcoes.slice();
+  if(f.id==="tarde" && s.dia%2===0){
+    ops = ops.map(function(op){ return op.tag==="bico"
+      ? { nome:"バイトを探すが、見つからない", desc:"今日は交差点に人が多すぎます。手ぶらで引き返します。", preco:0, energia:-6, tag:"sem-bico", fonte:"est", fonteTxt:"○ バイトは毎日あるわけじゃない" }
+      : op; });
+  }
+  if(f.id==="manha" && s.despensa>0){
+    ops.unshift({ nome:"備蓄の卵と牛乳", desc:"支払い済み。作って、座って食べて、人間に戻って出発。", preco:0, energia:16, tag:"despensa", fonte:"real", fonteTxt:"● 支払い済み：卵 ¥314 + 牛乳 ¥248（e-Stat、さいたま市、2026年10月）", usaDespensa:true });
+  }
+  return ops;
+}
+function aplicarEscolha(s, op){
+  s.grana -= op.preco;
+  s.energia = Math.max(0, Math.min(100, s.energia + op.energia));
+  s.ultimaTag = op.tag;
+  s.tags[op.tag] = (s.tags[op.tag]||0)+1;
+  if(op.despensa) s.despensa += op.despensa;
+  if(op.usaDespensa) s.despensa -= 1;
+  s.diario.push({ dia:s.dia, fase:FASES[s.fase].rotulo, nome:op.nome, delta:-op.preco });
+  if(s.grana < 0){ s.fim = true; s.motivoFim = "vermelho"; return { fim:true }; }
+  /* evento honesto: 40% ao fim da tarde, uma vez por dia */
+  var evento = null;
+  if(FASES[s.fase].id==="tarde" && !s.eventoHoje && s.rng() < 0.4){
+    s.eventoHoje = true;
+    var ev = EVENTOS[Math.floor(s.rng()*EVENTOS.length)];
+    var efeito = ev.aplica(s);
+    s.energia = Math.max(0, Math.min(100, s.energia));
+    evento = { nome:ev.nome, texto:ev.texto, efeito:efeito };
+    s.diario.push({ dia:s.dia, fase:"ハプニング", nome:ev.nome, delta:0 });
+    if(s.grana < 0){ s.fim = true; s.motivoFim = "vermelho"; return { fim:true, evento:evento }; }
+  }
+  s.fase += 1;
+  if(s.fase >= FASES.length){
+    s.fase = 0; s.eventoHoje = false;
+    if(s.dia >= s.diasTotal){ s.fim = true; s.motivoFim = "completou"; }
+    else {
+      s.dia += 1;
+      if(s.energia <= 5){ s.energia = 25; s.diario.push({ dia:s.dia, fase:"朝", nome:"体が請求：起き上がれず、朝を失った", delta:0 }); }
+    }
+  }
+  return { fim:s.fim, evento:evento };
+}
+function estiloDe(s){
+  var t = s.tags, pares = Object.keys(t).map(function(k){return [k,t[k]];}).sort(function(a,b){return b[1]-a[1];});
+  var topo = pares.length ? pares[0][0] : "";
+  var mapa = { cafe:"シャワーカフェ住人", banco:"公園ベンチの哲学者", sento:"銭湯信者", hostel:"ドミトリーの住人", capsula:"引き出し宇宙飛行士", bico:"プロのチラシ配り", andarilho:"東京ウォーカー", mercado:"備蓄の経済学者", despensa:"備蓄の経済学者", cultura:"小さな美術館の観光客", fliperama:"コインハンター", parque:"木陰ベンチの常連", passe:"1日乗車券オーナー", trem:"模範的乗客", konbini:"コンビニ愛好家", jejum:"都会の断食僧" };
+  return mapa[topo] || "慎ましきサバイバー";
+}
+function veredito(s){
+  var sobrou = s.grana, estilo = estiloDe(s);
+  if(s.motivoFim==="vermelho") return { titulo:"東京の勝ち（"+s.dia+"日目）", estilo:estilo, texto:"所持金がゼロを通り過ぎました。ベンチ暮らしの予算で高いベッドに泊まる贅沢を、東京は許してくれません。もう一度挑戦を。シャワーカフェと銭湯が味方です。" };
+  var nota = sobrou >= s.granaInicial*0.35 ? "祝杯の分まで残して" : sobrou >= 500 ? "財布がかすかに呼吸しながら" : "ギリギリ、でも立ったまま";
+  return { titulo:(s.diasTotal===1?"1日":"1週間")+"を生き抜いた、"+nota, estilo:estilo,
+    texto:"¥"+s.granaInicial.toLocaleString("ja-JP")+"のうち¥"+sobrou.toLocaleString("ja-JP")+"を残し、体力"+s.energia+"/100でフィニッシュ。生き抜き方は「"+estilo+"」。" };
+}
+/*__CORE_FIM__*/
+
+/* ===== tela ===== */
+var $ = function(id){ return document.getElementById(id); };
+var jogo = null, granaMostrada = 0, animId = null;
+var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function yen(n){ return (n<0?"−¥":"¥") + Math.abs(n).toLocaleString("ja-JP"); }
+function ceuDaFase(){
+  var f = jogo ? FASES[jogo.fase].id : "noite";
+  var ceus = { manha:["linear-gradient(180deg,#2b3a6b 0%,#7a5a7e 55%,#0b0e1a 100%)",1,.15],
+               andar:["linear-gradient(180deg,#1d3a6e 0%,#3a5a8e 55%,#0b0e1a 100%)",1,0],
+               tarde:["linear-gradient(180deg,#3a2b5e 0%,#8e4a5e 55%,#0b0e1a 100%)",.55,.35],
+               noite:["linear-gradient(180deg,#070a18 0%,#141a36 60%,#0b0e1a 100%)",0,1] };
+  var c = ceus[f] || ceus.noite;
+  $("ceu").style.background = c[0];
+  $("sol").style.opacity = c[1]; $("lua").style.opacity = c[2];
+}
+function animaGrana(){
+  cancelAnimationFrame(animId);
+  var alvo = jogo.grana, de = granaMostrada, t0 = performance.now(), dur = reduzido ? 1 : 550;
+  function passo(t){
+    var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    granaMostrada = Math.round(de + (alvo-de)*e);
+    $("hudGrana").textContent = yen(granaMostrada);
+    if(p<1) animId = requestAnimationFrame(passo);
+  }
+  animId = requestAnimationFrame(passo);
+}
+function pintaHud(){
+  $("hudDia").innerHTML = jogo.dia + "日目 / 全" + jogo.diasTotal + "日" + ' <span class="fase">· ' + FASES[jogo.fase].rotulo + " " + FASES[jogo.fase].hora + "</span>";
+  $("hudGrana").classList.toggle("apertado", jogo.grana < jogo.granaInicial*0.15);
+  $("barraGrana").style.width = Math.max(0, Math.min(100, jogo.grana/jogo.granaInicial*100)) + "%";
+  $("rotGrana").textContent = yen(jogo.grana) + " / " + yen(jogo.granaInicial);
+  $("barraEnergia").style.width = jogo.energia + "%";
+  $("rotEnergia").textContent = jogo.energia + "/100";
+  $("despensa").innerHTML = jogo.despensa>0 ? "備蓄：卵と牛乳の朝食 <b>" + jogo.despensa + "回分</b>、支払い済み。" : "";
+  animaGrana(); ceuDaFase();
+}
+function pintaDiario(){
+  $("diario").classList.add("on");
+  $("diarioLista").innerHTML = jogo.diario.slice().reverse().map(function(d){
+    var delta = d.delta===0 ? "" : '<span class="delta '+(d.delta>0?"mais":"menos")+'">'+(d.delta>0?"+":"−")+"¥"+Math.abs(d.delta).toLocaleString("ja-JP")+"</span>";
+    return "<li><b>"+d.dia+"日目 · "+d.fase+"</b> — "+d.nome+delta+"</li>";
+  }).join("");
+}
+function pintaCena(evento){
+  var f = FASES[jogo.fase], ops = opcoesDaFase(jogo);
+  var html = '<div class="cena-card"><div class="cena-hora">'+jogo.dia+'日目'+" · "+f.hora+" · "+f.rotulo.toUpperCase()+'</div>'
+    + '<div class="cena-titulo">'+f.titulo+'</div><p class="cena-texto">'+f.texto+'</p><div class="opcoes">';
+  ops.forEach(function(op,i){
+    var semGrana = op.preco > 0 && op.preco > jogo.grana && jogo.diasTotal>1 && f.id!=="noite";
+    var valor = op.preco<0 ? "+"+yen(-op.preco) : op.preco===0 ? "¥0" : yen(op.preco);
+    var efeito = (op.energia>0?"体力 +"+op.energia:op.energia<0?"体力 "+op.energia:"体力 ±0") + (semGrana?" · 予算オーバー":"");
+    html += '<button class="opcao" type="button" data-i="'+i+'"'+(semGrana?" disabled":"")+'>'
+      + '<span class="tecla">'+(i+1)+'</span><span class="meio"><span class="o-nome">'+op.nome+'</span>'
+      + '<span class="o-desc" style="display:block">'+op.desc+'</span>'
+      + '<span class="o-fonte '+(op.fonte==="real"?"ponto-fonte":"ponto-est")+'" style="display:block">'+op.fonteTxt+'</span></span>'
+      + '<span class="o-preco"><span class="o-valor'+(op.preco<0?" ganha":"")+'">'+valor+'</span>'
+      + '<span class="o-efeito" style="display:block">'+efeito+'</span></span></button>';
+  });
+  html += "</div>";
+  if(evento) html += '<div class="evento"><div class="e-rot">ハプニング · '+evento.nome.toUpperCase()+'</div><p class="e-texto">'+evento.texto+' <b>'+evento.efeito+'</b></p></div>';
+  html += "</div>";
+  $("cena").innerHTML = html;
+  $("cena").classList.add("on");
+  Array.prototype.forEach.call($("cena").querySelectorAll(".opcao"), function(btn){
+    btn.addEventListener("click", function(){ escolhe(ops[+btn.dataset.i]); });
+  });
+  pintaHud();
+}
+function escolhe(op){
+  var r = aplicarEscolha(jogo, op);
+  pintaDiario();
+  if(r.fim){ pintaHud(); mostraVeredito(); }
+  else pintaCena(r.evento);
+  window.scrollTo({ top: $("hud").offsetTop - 60, behavior: reduzido ? "auto" : "smooth" });
+}
+function mostraVeredito(){
+  $("cena").classList.remove("on"); $("cena").innerHTML = "";
+  var v = veredito(jogo);
+  var textoPost = "SURVIVE TOKYO · AGAINDEX\n" + v.titulo + "\n残金 " + yen(jogo.grana) + " / " + yen(jogo.granaInicial) + " · 体力 " + jogo.energia + "/100\n生き抜き方：" + v.estilo;
+  var melhor = null;
+  try {
+    melhor = JSON.parse(localStorage.getItem("survive-tokyo-melhor") || "null");
+    if(jogo.motivoFim==="completou" && (!melhor || jogo.grana > melhor.grana)){
+      melhor = { grana:jogo.grana, modo:MODOS[jogo.modo].nome, estilo:v.estilo };
+      localStorage.setItem("survive-tokyo-melhor", JSON.stringify(melhor));
+    }
+  } catch(e){}
+  $("veredito").innerHTML = '<div class="cartao"><div class="v-rot">判定 · '+MODOS[jogo.modo].nome.toUpperCase()+'</div>'
+    + '<div class="v-titulo">'+v.titulo+'</div><div class="v-estilo">'+v.estilo+'</div>'
+    + '<div class="v-numeros"><div class="v-num"><div class="n">'+yen(jogo.grana)+'</div><div class="r">残金</div></div>'
+    + '<div class="v-num"><div class="n">'+jogo.energia+'/100</div><div class="r">体力</div></div>'
+    + '<div class="v-num"><div class="n">'+jogo.dia+'/'+jogo.diasTotal+'</div><div class="r">日数</div></div></div>'
+    + '<p class="v-texto">'+v.texto+'</p>'
+    + '<div class="v-acoes"><button class="btn principal" type="button" id="btnDeNovo">もう一度遊ぶ</button>'
+    + '<button class="btn fantasma" type="button" id="btnCopiar">判定をコピー</button>'
+    + '<button class="btn fantasma" type="button" id="btnCompartilhar">シェア</button></div></div>';
+  $("veredito").classList.add("on");
+  $("btnDeNovo").addEventListener("click", voltaInicio);
+  $("btnCopiar").addEventListener("click", function(){
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(textoPost).then(function(){ recado("判定をコピーしました。好きなところに貼ってください。"); }, function(){ recado(textoPost); });
+    else recado(textoPost);
+  });
+  $("btnCompartilhar").addEventListener("click", function(){
+    if(navigator.share) navigator.share({ title:"SURVIVE TOKYO · AGAINDEX", text:textoPost }).catch(function(){});
+    else if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(textoPost).then(function(){ recado("この端末ではシェアできないので、判定をコピーしました。"); });
+    else recado(textoPost);
+  });
+  pintaMelhor();
+}
+function recado(t){ $("recado").textContent = t; }
+var BEST={"Um dia só": "1日だけ", "A semana apertada": "カツカツの1週間", "Semana com folga": "少し余裕のある1週間", "Morador de café com chuveiro": "シャワーカフェ住人", "Filósofo do banco de parque": "公園ベンチの哲学者", "Devoto do sentō": "銭湯信者", "Cidadão do dormitório": "ドミトリーの住人", "Astronauta de gaveta": "引き出し宇宙飛行士", "Panfleteiro profissional": "プロのチラシ配り", "Andarilho de Tóquio": "東京ウォーカー", "Economista da despensa": "備蓄の経済学者", "Turista de museu pequeno": "小さな美術館の観光客", "Caçador de ficha": "コインハンター", "Sócio do banco na sombra": "木陰ベンチの常連", "Dono do passe do dia": "1日乗車券オーナー", "Passageiro exemplar": "模範的乗客", "Cliente fiel da conveniência": "コンビニ愛好家", "Monge do jejum urbano": "都会の断食僧", "Sobrevivente discreto": "慎ましきサバイバー"};
+function pintaMelhor(){
+  var m = null;
+  try { m = JSON.parse(localStorage.getItem("survive-tokyo-melhor") || "null"); } catch(e){}
+  $("melhor").innerHTML = m ? "これまでのベスト：「"+(BEST[m.modo]||m.modo)+"」で残金 <b>"+yen(m.grana)+"</b> — "+(BEST[m.estilo]||m.estilo)+"。" : "";
+}
+function comeca(modo){
+  jogo = novoJogo(modo);
+  granaMostrada = jogo.grana;
+  $("inicio").style.display = "none";
+  $("veredito").classList.remove("on"); $("veredito").innerHTML = "";
+  $("diario").classList.remove("on"); $("diarioLista").innerHTML = "";
+  $("hud").classList.add("on");
+  recado("");
+  pintaCena(null);
+}
+function voltaInicio(){
+  jogo = null;
+  $("hud").classList.remove("on");
+  $("cena").classList.remove("on"); $("cena").innerHTML = "";
+  $("veredito").classList.remove("on"); $("veredito").innerHTML = "";
+  $("diario").classList.remove("on");
+  $("inicio").style.display = "";
+  recado("");
+  ceuDaFase(); pintaMelhor();
+  window.scrollTo({ top:0, behavior: reduzido ? "auto" : "smooth" });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".modo"), function(b){
+  b.addEventListener("click", function(){ comeca(b.dataset.modo); });
+});
+document.addEventListener("keydown", function(e){
+  if(!jogo || jogo.fim) return;
+  var n = parseInt(e.key, 10);
+  if(n>=1 && n<=5){
+    var btns = $("cena").querySelectorAll(".opcao:not(:disabled)");
+    var ops = opcoesDaFase(jogo).filter(function(op){ return !(op.preco>0 && op.preco>jogo.grana && jogo.diasTotal>1 && FASES[jogo.fase].id!=="noite"); });
+    if(ops[n-1]) escolhe(ops[n-1]);
+  }
+});
+ceuDaFase(); pintaMelhor();
+</script>
+</body>
+</html>
