@@ -3,7 +3,7 @@
 ceu.py — o robo do ceu (sala O CEU AGORA).
 Le 4 fontes vivas e grava ceu-agora.json:
   fogos   = NASA FIRMS (VIIRS, mundo, ultimas 24h) — chave no cofre (NASA_FIRMS_KEY)
-  avioes  = OpenSky (anonimo, dentro dos creditos: mundo 4 + Japao 3 por rodada)
+  avioes  = OpenSky (anonimo, 4 creditos/rodada; Japao contado da leitura mundial)
   sismo   = USGS (feed publico M4.5+ 24h, sem chave)
   iss     = wheretheiss.at (sem chave)
 Cada fonte falha sozinha: o que nao responder vira null + nota honesta no JSON.
@@ -121,7 +121,7 @@ def fogos(key):
 
 
 def avioes():
-    """OpenSky anonimo: estados globais (4 creditos) + caixa do Japao (3 creditos)."""
+    """OpenSky anonimo: estados globais (4 creditos); Japao contado da mesma leitura."""
     out = {"mundo": None, "japao": None, "fonte": "OpenSky · ao vivo"}
     try:
         d = json.loads(get("https://opensky-network.org/api/states/all", timeout=90).decode())
@@ -133,20 +133,15 @@ def avioes():
                 (s[1] or "").strip(), s[2] or "",
                 round(s[11], 1) if s[11] is not None else 0] for s in st
                if s[8] is False and s[5] is not None and s[6] is not None][:6000]
+        out["japao"] = sum(1 for s in st if s[8] is False and s[5] is not None
+                           and s[6] is not None and JP_BOX[0] <= s[6] <= JP_BOX[1]
+                           and JP_BOX[2] <= s[5] <= JP_BOX[3])
         out["pontos"] = pts
         # B34: o contador conta DEPOIS do corte [:6000] — o numero
         # que a sala mostra e o numero de pontos que o mapa tem.
         out["mundo"] = len(pts)
     except Exception as e:
         out["nota_mundo"] = type(e).__name__
-    try:
-        u = ("https://opensky-network.org/api/states/all?lamin=%s&lomin=%s&lamax=%s&lomax=%s"
-             % (JP_BOX[0], JP_BOX[2], JP_BOX[1], JP_BOX[3]))
-        d = json.loads(get(u, timeout=90).decode())
-        st = d.get("states") or []
-        out["japao"] = sum(1 for s in st if s[8] is False)
-    except Exception as e:
-        out["nota_japao"] = type(e).__name__
     return out
 
 
