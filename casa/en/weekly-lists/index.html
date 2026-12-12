@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+<title>WEEKLY LISTS — lists from the proven bank | AGAINDEX</title>
+<meta name="description" content="Lists cut from Againdex proven files: onsen with private baths, tattoos with a cover sticker, free-shower cafes, baths up to ¥650 and off-hours baths. Every item with source and date.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f4f2;color:#111;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 40px}
+.agxnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:9px 2px;margin:0 0 6px;background:rgba(244,244,242,.92);backdrop-filter:blur(6px);border-bottom:2px solid #111}
+.agxnav .agxlogo{font-weight:900;letter-spacing:2px;font-size:14px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlinks{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700;white-space:nowrap;padding:2px 0}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav a{color:#333;text-decoration:none}
+.agxnav a:hover{color:#bb141d}
+.agxnav a[aria-current="page"]{color:#111;border-bottom:3px solid #bb141d;padding-bottom:1px}
+.agxnav a.agxemp{color:#bb141d}
+.agxfoot{margin-top:26px;padding-top:14px;border-top:2px solid #111;font-size:13px;line-height:2;text-align:center}
+.agxfoot a{color:#333;font-weight:700;text-decoration:none;margin:0 7px;white-space:nowrap}
+.agxfoot a:hover{color:#bb141d}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:1fr;gap:22px;padding:34px 0 8px}
+.hero img{width:100%;max-width:520px;border-radius:14px;display:block}
+.kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:#8a6d1d}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:900;margin:8px 0 12px}
+.lede{font-size:16.5px;color:#333;max-width:640px}
+.lede b{color:#111}
+.estado{margin-top:16px;padding:12px 14px;background:#111;color:#f4f4f2;border-radius:10px;font-size:14px;max-width:640px}
+.estado b{color:#ffd968}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.indice a{font-size:13px;font-weight:800;color:#111;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:7px 13px;background:#fff}
+.indice a:hover{background:#111;color:#fff}
+.lista{margin-top:44px}
+.lista-head{display:flex;gap:16px;align-items:flex-start;border-top:3px solid #111;padding-top:18px}
+.lista-num{font-size:15px;font-weight:900;color:#8a6d1d;border:1.5px solid #c9a227;border-radius:999px;padding:4px 10px;white-space:nowrap;margin-top:4px}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.2}
+.criterio{font-size:14.5px;color:#444;max-width:760px;margin-top:7px}
+.criterio b{color:#111}
+.item{background:#fff;border:1px solid #e2e0d8;border-radius:12px;padding:16px 18px;margin-top:12px}
+.item-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.item h3{font-size:18px;font-weight:900}
+.lugar{font-size:13px;color:#666;font-weight:700}
+.fato{font-size:14.5px;margin-top:6px;color:#222}
+.trecho{font-size:13px;color:#555;margin-top:8px;padding:9px 12px;background:#faf6e9;border-left:3px solid #c9a227;border-radius:0 8px 8px 0;word-break:break-all}
+.meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:11px}
+.chip{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#eef3fb;color:#274b8f;border:1px solid #a9c2e8}
+.provado{font-size:12px;color:#146c2e;font-weight:700}
+.links{margin-top:10px;font-size:13px}
+.links a{color:#111;font-weight:800;text-decoration:none;border-bottom:2px solid #c9a227;margin-right:14px}
+.links a:hover{color:#bb141d}
+.sub{font-size:17px;font-weight:900;margin:26px 0 2px}
+.lista-rodape{font-size:13px;color:#555;margin-top:14px;max-width:760px;line-height:1.65}
+.regra{margin-top:48px;border-top:3px solid #111;padding-top:16px;font-size:13.5px;color:#444;max-width:760px;line-height:1.7}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.15fr .85fr;align-items:center}
+  .lista .item{padding:18px 22px}
+}
+</style>
+
+<style id="agx-premium">/* polimento premium (frente C) */
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#8a6d1d;color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid #8a6d1d;outline-offset:3px;border-radius:4px}
+.agxnav{background:#f4f4f2;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #dededa;padding:13px 2px;gap:18px}
+.agxnav .agxlogo{font-size:13px;letter-spacing:.18em;font-weight:800}
+.agxnav .agxlinks{gap:18px;font-weight:600}
+.agxnav a{color:#6a6a66;transition:color .18s ease}
+.agxnav a:hover{color:#111}
+.agxnav a[aria-current="page"]{border-bottom:2px solid #bb141d}
+.agxfoot{border-top:1px solid #dededa;font-size:12.5px}
+.agxfoot a{color:#6a6a66;font-weight:600}
+@media (max-width:560px){.agxnav{gap:12px}.agxnav .agxlinks{gap:14px;font-size:12.5px}}
+.hero{padding-top:40px}
+.hero img{border-radius:18px;box-shadow:0 12px 32px rgba(17,17,17,.10)}
+.kicker{letter-spacing:.24em;font-size:10.5px}
+h1{letter-spacing:-.025em;line-height:1.08}
+.lede{line-height:1.65;color:#4a4a46}
+.estado{border-radius:16px;padding:16px 18px;line-height:1.65}
+.indice a{border:1px solid #d9d9d3;font-weight:700;padding:8px 14px;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.indice a:hover{border-color:#111}
+.lista{margin-top:52px}
+.lista-head{border-top:1px solid #111}
+.lista-num{border-width:1px;font-variant-numeric:tabular-nums}
+h2{letter-spacing:-.02em}
+.criterio{line-height:1.65;color:#4a4a46}
+.item{border-color:#e4e4dc;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.item h3{letter-spacing:-.01em}
+.fato{line-height:1.6}
+.trecho{border-left-width:2px;border-radius:0 10px 10px 0;line-height:1.65}
+.chip{font-weight:700}
+.links a{transition:color .18s ease}
+.regra{border-top:1px solid #111}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}html{scroll-behavior:auto}}
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12-listas">
+</head>
+<body>
+<div class="wrap">
+<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../lista-mock.html" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>
+
+<header class="hero">
+  <div>
+    <p class="kicker">THE LISTS ROOM · WEEKLY LISTS</p>
+    <h1>Lists born from the proven bank</h1>
+    <p class="lede">Nothing here is opinion, and no price comes from memory. Each list is cut from the <b>132 bath files</b> the house robots read on official pages (118 onsen and 14 shower cafes, in Fukushima, Ishikawa, Nagano, Niigata, Toyama and Yamagata), and every item carries the quote that proves the fact, the source layer and the reading date.</p>
+    <p class="estado"><b>Live state:</b> files read from Dec 7 to Dec 10, 2026; page generated on Dec 11, 2026 with 52 items in 5 lists. When a new file proves a fact, the item joins the next generation — and when the quote does not prove it, the item stays out, with the reason written down.</p>
+    <nav class="indice" aria-label="The lists on this page">
+      <a href="#privativo">01 · Private bath (10)</a>
+      <a href="#tatuagem">02 · Tattoo & sticker (2 + 6 banned)</a>
+      <a href="#cafes">03 · Free-shower cafe (14)</a>
+      <a href="#barato">04 · Bath up to ¥650 (13)</a>
+      <a href="#fora-de-hora">05 · Off hours (7)</a>
+    </nav>
+  </div>
+  <img src="../../capas/weekly-lists.webp" alt="WEEKLY LISTS room cover" width="520" loading="lazy">
+</header>
+
+<section class="lista" id="privativo">
+  <div class="lista-head"><span class="lista-num">01</span>
+    <div><h2>Onsen with a private bath</h2><p class="criterio">A bath you can book just for yourself and whoever comes with you (貸切風呂) — the way out if your tattoo is too big for a sticker, or you simply want privacy. Only houses whose page proves the private bath exists get in: <b>10 of 118 onsen read</b>. For the rest, the source does not say — and we write NOT STATED, never guess that they do not have one.</p></div></div>
+  <article class="item">
+  <div class="item-top"><h3 lang="ja">休石温泉 太田屋</h3><span class="lugar">郡山市 · Fukushima</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“貸切家族風呂、半露天と内湯がそれぞれございます。”</p>
+  <div class="meta"><span class="chip">adult entry ¥700</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 10, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-3915311192034019">see the file in the baths directory →</a> <a href="https://yasumiishi-onsen.com/onsen.php" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">粟津温泉総湯</h3><span class="lugar">小松市 · Ishikawa</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“ホテル敷地内から湧き出る源泉を利用した温泉大浴場と誰でもまわりを気にすることなく利用できる貸切家族風呂がございます。”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#ishikawa-10912">see the file in the baths directory →</a> <a href="https://www.komatsuguide.jp/spot/detail_215.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">ゆもとや</h3><span class="lugar">新潟市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“貸切風呂あり”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">according to the cited source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#yumotoya">see the file in the baths directory →</a> <a href="https://niigata-kankou.or.jp/spot/detail_30958.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">佐渡温泉 御宿おぎの湯</h3><span class="lugar">佐渡市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“佐渡島でも珍しい貸切風呂をご用意しております。”</p>
+  <div class="meta"><span class="chip">adult entry ¥500</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#ogi-no-yu">see the file in the baths directory →</a> <a href="https://oginoyu.com/onsen/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">大観荘せなみの湯</h3><span class="lugar">村上市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“そんな方に、専用貸切露天風呂 をご用意しました。”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#taikanso-senami-no-yu">see the file in the baths directory →</a> <a href="https://www.taikanso.senaminoyu.co.jp/onsen/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">月岡温泉</h3><span class="lugar">新発田市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“大浴場や貸切露天風呂には 当館の自家源泉が入った オリジナルシャンプー、 コンディショナー、 ボディソープをご用意しております。”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-833887628763937">see the file in the baths directory →</a> <a href="http://www.kahou.com/onsen/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">白玉の湯 泉慶</h3><span class="lugar">新発田市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“大浴場や貸切露天風呂には当館の自家源泉が入ったオリジナルシャンプー、コンディショナー、ボディソープをご用意しております。”</p>
+  <div class="meta"><span class="chip">hours 10:00–16:30</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#shiratama-no-yu-senkei">see the file in the baths directory →</a> <a href="https://www.senkei.com/onsen/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">笹倉温泉 龍雲荘</h3><span class="lugar">糸魚川市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“感謝の気持ちを込めて、 応援感謝プラン（貸切風呂無料） をご用意しております。”</p>
+  <div class="meta"><span class="chip">adult entry ¥850</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#sasakura-onsen-ryuunso">see the file in the baths directory →</a> <a href="https://sasakura-onsen.com/news/%e7%9a%86%e3%81%95%e3%81%be%e3%81%ae%e5%bf%9c%e6%8f%b4%e3%81%ab%e6%84%9f%e8%ac%9d%ef%bc%81%e3%80%8c%e6%b8%a9%e6%b3%89%e5%ae%bf%e3%83%bb%e3%83%9b%e3%83%86%e3%83%ab%e7%b7%8f%e9%81%b8%e6%8c%992026/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">自在館</h3><span class="lugar">魚沼市 · Niigata</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“貸切風呂などもございますので、どうぞ早めにご来館いただき、お部屋へご案内するまでの間、ごゆっくりご入浴くださいませ。”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#jizaikan">see the file in the baths directory →</a> <a href="https://www.jizaikan.jp/sisetu.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">雨晴温泉 磯はなび</h3><span class="lugar">高岡市 · Toyama</span></div>
+  <p class="fato">Has a private bath (貸切風呂), proven in the quote below.</p>
+  <p class="trecho" lang="ja">“露天風呂付大浴場｢ゆらく｣、貸切風呂がございますお風呂棟の総称を天海の湯と呼びます。”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#toyama-90124">see the file in the baths directory →</a> <a href="https://www.isohanabi.jp/hotspring/" rel="noopener">source</a></p>
+</article>
+  <p class="lista-rodape">Four files marked “has one” in the bank stayed out of this list because the quoted passage proved something else (renting the whole inn, a private room, a reserved operating day). If a re-reading proves the bath, they join. The private bath’s price and hours are almost never on the page — check the file and the source before you go.</p>
+</section>
+<section class="lista" id="tatuagem">
+  <div class="lista-head"><span class="lista-num">02</span>
+    <div><h2>Tattoos: where a sticker works — and where you cannot enter</h2><p class="criterio">Only what is written on the house’s page counts. Of 118 onsen read, <b>2 accept tattoos covered with a sticker</b>, <b>6 ban them in writing</b> and 109 say nothing about tattoos (NOT STATED is not a “yes”). One more file seemed to accept them, but the passage was ambiguous — it stays out until a re-reading proves it.</p></div></div>
+  <article class="item">
+  <div class="item-top"><h3 lang="ja">長峰温泉ゆったりの郷</h3><span class="lugar">上越市 · Niigata</span></div>
+  <p class="fato">Tattoos can enter <b>covered with a sticker</b> — the condition is written on the house’s page, in the quote below.</p>
+  <p class="trecho" lang="ja">“また入れ墨・タトゥーを入れている方は、シール等で隠してのご利用お願いいたします。”</p>
+  <div class="meta"><span class="chip">hours 10:00–21:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-1388527732067049">see the file in the baths directory →</a> <a href="https://yuttarinosato.com/access.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">星野温泉 トンボの湯</h3><span class="lugar">軽井沢町 · Nagano</span></div>
+  <p class="fato">Tattoos can enter <b>covered with a sticker</b> — the condition is written on the house’s page, in the quote below.</p>
+  <p class="trecho" lang="ja">“ただし、指定のカバーシール8枚でタトゥー等が隠せる場合に限り、入浴可能です。”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#tonbo-no-yu">see the file in the baths directory →</a> <a href="https://www.hoshino-area.jp/tombo-no-yu/" rel="noopener">source</a></p>
+</article><h3 class="sub">And where it is banned in writing</h3><article class="item">
+  <div class="item-top"><h3 lang="ja">秋葉温泉花水</h3><span class="lugar">新潟市秋葉区 · Niigata</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“・入れ墨・タトゥー・タトゥーシール、ボディペイントをされている方のご入館を固くお断りいたします。”</p>
+  <div class="meta"><span class="chip">hours 09:30–21:30</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-1039651110028067">see the file in the baths directory →</a> <a href="https://casui.net/guide/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">金井温泉金北の里</h3><span class="lugar">佐渡市 · Niigata</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“●入れ墨、タトゥーのある方、暴力団関係者の入場は固くお断りいたします。”</p>
+  <div class="meta"><span class="chip">hours 15:00–22:00</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-465701296345157">see the file in the baths directory →</a> <a href="https://kinpokunosato.jimdofree.com/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">千手温泉千年の湯</h3><span class="lugar">十日町市 · Niigata</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“刺青、タトゥー、タトゥーシール、ボディペイント等をされている方の入館は固くお断りいたします。”</p>
+  <div class="meta"><span class="chip">hours 10:00–21:00</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-576185130655531">see the file in the baths directory →</a> <a href="https://machidukuri-kawanishi.com/sennennoyu/guide" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">日帰り温泉 縄文の湯</h3><span class="lugar">南魚沼市 · Niigata</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“２．暴力団員や反社会的団体構成員と認められる方、入れ墨・タトゥー・ボディペインティングのある方、泥酔者のご入館は固くお断りします。”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-987194077015855">see the file in the baths directory →</a> <a href="https://jkokusai.co.jp/ski/jomonnoyu/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">弥彦 桜井郷温泉 さくらの湯</h3><span class="lugar">弥彦村 · Niigata</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“泥酔の方、イレズミ及びタトゥーのある方のご入館は固くお断り致します。”</p>
+  <div class="meta"><span class="chip">adult entry ¥1,100</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#sakura-no-yu-yahiko">see the file in the baths directory →</a> <a href="https://www.hotel-juraku.co.jp/sakura/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">黒部・宇奈月温泉 やまのは</h3><span class="lugar">黒部市 · Toyama</span></div>
+  <p class="fato">Tattoos <b>cannot enter</b> — a ban written on the house’s page.</p>
+  <p class="trecho" lang="ja">“泥酔者および刺青（入れ墨）タトゥーをされている方のご利用・ご入場はお断りしております。”</p>
+  <div class="meta"><span class="chip">hours 15:00–22:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#toyama-103252">see the file in the baths directory →</a> <a href="https://yamanoha.orixhotelsandresorts.com/" rel="noopener">source</a></p>
+</article>
+  <p class="lista-rodape">For a tattoo too big for a sticker, the proven route is list 01: a private bath, shared with no one.</p>
+</section>
+<section class="lista" id="cafes">
+  <div class="lista-head"><span class="lista-num">03</span>
+    <div><h2>Free-shower cafes (for people sleeping in the car)</h2><p class="criterio">An internet cafe with a shower is a bath in the practical sense: walk in, shower, sleep in the private room. The <b>14 shops read</b> (all Kaikatsu CLUB 快活CLUB, in Nagano and Niigata) prove a free shower and a lockable room. Whether they run 24 hours, the page read <b>does not say</b> for any of the 14 — so the list does not claim it.</p></div></div>
+  <article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 上田バイパス店</h3><span class="lugar">上田市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥590</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 590円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-ueda-bypass">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20382.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 上田産業道路店</h3><span class="lugar">上田市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥590</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 590円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-ueda-sangyo-doro">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20386.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 新潟赤道店</h3><span class="lugar">新潟市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥590</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 590円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-niigata-sekido">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20366.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 松本南店</h3><span class="lugar">松本市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥590</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 590円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-matsumoto-minami">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20384.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 長岡川崎店</h3><span class="lugar">長岡市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥590</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 590円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-nagaoka-kawasaki">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20368.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 新潟桜木インター店</h3><span class="lugar">新潟市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円 1,160円 1,430円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-niigata-sakuragi-inter">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/shop/images/2026/20365_1116price.png" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 新発田店</h3><span class="lugar">新発田市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-shibata">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20363.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 諏訪赤沼店</h3><span class="lugar">諏訪市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-suwa-akanuma">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20387.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 長岡蓮潟店</h3><span class="lugar">長岡市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-nagaoka-hasugata">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20361.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 長野南バイパス店</h3><span class="lugar">長野市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-nagano-minami-bypass">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20390.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 長野高田店</h3><span class="lugar">長野市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥600</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 600円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-nagano-takada">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20383.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 新津程島店</h3><span class="lugar">新潟市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥650</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 650円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-niitsu-hodojima">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20370.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 長野昭和通り店</h3><span class="lugar">長野市 · Nagano</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥650</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 650円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-nagano-showa-dori">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20389.json" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">快活CLUB 上越市役所前店</h3><span class="lugar">上越市 · Niigata</span></div>
+  <p class="fato"><b>Free</b> shower for cafe users, a lockable private room, and the 3-hour pack costs <b>¥660</b> (the chain’s official price table).</p>
+  <p class="trecho" lang="ja">“3時間パック 660円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaikatsu-joetsu-shiyakusho-mae">see the file in the baths directory →</a> <a href="https://www.kaikatsu.jp/public/20362.json" rel="noopener">source</a></p>
+</article>
+  <p class="lista-rodape">Sorted by the cheapest 3-hour pack. The shower is free inside the cafe’s paid time — it is not a stand-alone bath.</p>
+</section>
+<section class="lista" id="barato">
+  <div class="lista-head"><span class="lista-num">04</span>
+    <div><h2>A day bath for up to ¥650</h2><p class="criterio">Ranked by the adult price proven on the house’s page. Only <b>28 of 118 onsen</b> have a proven price in their file — the rest is NOT STATED, neither expensive nor cheap. Here are the 13 that cost ¥650 or less.</p></div></div>
+  <article class="item">
+  <div class="item-top"><h3 lang="ja">公衆浴場 鹿島の湯 蓮華の湯</h3><span class="lugar">大町市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥400</b>.</p>
+  <p class="trecho" lang="ja">“大人 400 円 小人 200 円”</p>
+  <div class="meta"><span class="chip">hours 10:00–21:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-973168614214285">see the file in the baths directory →</a> <a href="https://yuru-to.net/detail.php?oid=53201" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">佐渡温泉 御宿おぎの湯</h3><span class="lugar">佐渡市 · Niigata</span></div>
+  <p class="fato">Adult entry for <b>¥500</b>.</p>
+  <p class="trecho" lang="ja">“大人500円、小人250円、貸切風呂2,000円”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#ogi-no-yu">see the file in the baths directory →</a> <a href="https://oginoyu.com/onsen/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">信州不動温泉 さぎり荘</h3><span class="lugar">長野市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥500</b>.</p>
+  <p class="trecho" lang="ja">“利用料金 大人500円”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-1131467505244405">see the file in the baths directory →</a> <a href="https://www.sagirisou.com/hotspa.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">湯田中駅前温泉 楓の湯</h3><span class="lugar">山ノ内町 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥500</b>.</p>
+  <p class="trecho" lang="ja">“一般（中学生以上）500円、小学生300円※町民割引もございます（要証明書）※入湯税を含む※回数券もございます”</p>
+  <div class="meta"><span class="chip">hours 10:00–21:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kaede-no-yu">see the file in the baths directory →</a> <a href="https://www.info-yamanouchi.net/about/kaede/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">辰口温泉総湯 里山の湯</h3><span class="lugar">能美市 · Ishikawa</span></div>
+  <p class="fato">Adult entry for <b>¥510</b>.</p>
+  <p class="trecho" lang="ja">“大人（中学生以上）/510円”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#ishikawa-5757">see the file in the baths directory →</a> <a href="http://www.city.nomi.ishikawa.jp/toshi/satoyamanoyu.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">千里浜なぎさ温泉 里湯ちりはま</h3><span class="lugar">羽咋郡宝達志水町 · Ishikawa</span></div>
+  <p class="fato">Adult entry for <b>¥550</b>.</p>
+  <p class="trecho" lang="ja">“大人（中学生以上）550円”</p>
+  <div class="meta"><span class="chip">hours 11:00–14:00</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#ishikawa-21337">see the file in the baths directory →</a> <a href="https://www.hodatsushimizu.jp/kanko/kanko/2/1462.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">みはらしの湯</h3><span class="lugar">伊那市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥600</b>.</p>
+  <p class="trecho" lang="ja">“大人 （中学生以上） 600円 児童（小学生）300円”</p>
+  <div class="meta"><span class="chip">hours 10:00–21:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#miharashi-no-yu">see the file in the baths directory →</a> <a href="https://www.ina-city-kankou.co.jp/miharashinoyu/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">出湯温泉 華報寺の湯</h3><span class="lugar">阿賀野市 · Niigata</span></div>
+  <p class="fato">Adult entry for <b>¥600</b>.</p>
+  <p class="trecho" lang="ja">“●大人：600円”</p>
+  <div class="meta"><span class="chip">hours 08:00–18:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#kehoji-no-yu">see the file in the baths directory →</a> <a href="https://niigata-kankou.or.jp/spot/detail_11330.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">子安温泉</h3><span class="lugar">上高井郡高山村 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥600</b>.</p>
+  <p class="trecho" lang="ja">“大人（中学生以上）600円”</p>
+  <div class="meta"><span class="chip">hours 10:00–20:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-1311637696817659">see the file in the baths directory →</a> <a href="https://koyasu-onsen.com/informations/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">安曇野しゃくなげの湯</h3><span class="lugar">安曇野市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥600</b>. Weekday price — weekends may cost more (see quote).</p>
+  <p class="trecho" lang="ja">“大人（中学生以上）平日：600円 土日祝：700円、 小人（小学生）400円”</p>
+  <div class="meta"><span class="chip">hours 09:30–21:30</span><span class="chip">day visit welcome</span><span class="provado">according to the cited source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#shakunage-no-yu">see the file in the baths directory →</a> <a href="https://db.go-nagano.net/topics_detail6/id=6098" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">松之山温泉センター 鷹の湯</h3><span class="lugar">十日町市 · Niigata</span></div>
+  <p class="fato">Adult entry for <b>¥600</b>.</p>
+  <p class="trecho" lang="ja">“一般（中学生以上）600円 小学生300円（幼児無料）”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#taka-no-yu-matsunoyama">see the file in the baths directory →</a> <a href="https://www.matunoyama.net/02_onsen.html" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">別所温泉 相染閣 あいそめの湯</h3><span class="lugar">上田市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥650</b>.</p>
+  <p class="trecho" lang="ja">“大人１名650円、小中学生300円です。”</p>
+  <div class="meta"><span class="chip">hours 10:00–22:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#aisome-no-yu">see the file in the baths directory →</a> <a href="https://www.bessho-spa.jp/aisome/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">湯楽里館</h3><span class="lugar">東御市 · Nagano</span></div>
+  <p class="fato">Adult entry for <b>¥650</b>.</p>
+  <p class="trecho" lang="ja">“大人650円 小学生300円 小学生未満無料”</p>
+  <div class="meta"><span class="chip">hours 10:00–22:00</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#yurarikan">see the file in the baths directory →</a> <a href="https://tomi-kosya.com/yurari/" rel="noopener">source</a></p>
+</article>
+  <p class="lista-rodape">Three prices from the bank stayed out: one was a night surcharge, one was member golf and one was a ropeway pass. A bath price only gets in when the quote proves it is a bath price.</p>
+</section>
+<section class="lista" id="fora-de-hora">
+  <div class="lista-head"><span class="lista-num">05</span>
+    <div><h2>Off-hours baths: opens early or closes late</h2><p class="criterio">For leaving the road at dawn or arriving at night. Only <b>40 of 118 onsen</b> have proven hours in their file; of those, 7 open by 7:00 or close at 22:00 or later.</p></div></div>
+  <article class="item">
+  <div class="item-top"><h3 lang="ja">下諏訪温泉 新湯</h3><span class="lugar">諏訪郡下諏訪町 · Nagano</span></div>
+  <p class="fato">A bath that opens early, at <b>5:30</b> and closes late, at <b>22:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“営業時間 5時30分～22時00分まで （最終受付 21時30分）”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-880532266833911">see the file in the baths directory →</a> <a href="http://shimosuwaonsen.jp/item/686" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">小布施温泉 あけびの湯</h3><span class="lugar">小布施町 · Nagano</span></div>
+  <p class="fato">A bath that opens early, at <b>6:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“営業時間6:00〜21:00”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#akebi-no-yu">see the file in the baths directory →</a> <a href="https://obuse-akebinoyu.co.jp/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">川中島温泉 テルメDome</h3><span class="lugar">長野市 · Nagano</span></div>
+  <p class="fato">A bath that closes late, at <b>midnight</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“ご利用時間： 10:00～24:00”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 10, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-425938112825794">see the file in the baths directory →</a> <a href="http://www.kawanakajimaonsen.com/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">別所温泉 相染閣 あいそめの湯</h3><span class="lugar">上田市 · Nagano</span></div>
+  <p class="fato">A bath that closes late, at <b>22:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“●開館時間： 10時〜22時 ※ 入館受付は 21時20分 まで”</p>
+  <div class="meta"><span class="chip">adult entry ¥650</span><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#aisome-no-yu">see the file in the baths directory →</a> <a href="https://www.bessho-spa.jp/aisome/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">湯楽里館</h3><span class="lugar">東御市 · Nagano</span></div>
+  <p class="fato">A bath that closes late, at <b>22:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“10:00～22:00(最終受付21:15）”</p>
+  <div class="meta"><span class="chip">adult entry ¥650</span><span class="chip">day visit welcome</span><span class="provado">according to the cited source · read on Dec 7, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#yurarikan">see the file in the baths directory →</a> <a href="https://db.go-nagano.net/topics_detail6/id=4362" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">金井温泉金北の里</h3><span class="lugar">佐渡市 · Niigata</span></div>
+  <p class="fato">A bath that closes late, at <b>22:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“営業時間 １5：００～２２：００  ( 最終受付   21：30)”</p>
+  <div class="meta"><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#places-465701296345157">see the file in the baths directory →</a> <a href="https://kinpokunosato.jimdofree.com/" rel="noopener">source</a></p>
+</article><article class="item">
+  <div class="item-top"><h3 lang="ja">黒部・宇奈月温泉 やまのは</h3><span class="lugar">黒部市 · Toyama</span></div>
+  <p class="fato">A bath that closes late, at <b>22:00</b> (day-visit hours).</p>
+  <p class="trecho" lang="ja">“営業時間 15：00～22：00”</p>
+  <div class="meta"><span class="chip">day visit welcome</span><span class="provado">house’s official source · read on Dec 9, 2026</span></div>
+  <p class="links"><a href="../../../diretorio/en/banhos.html#toyama-103252">see the file in the baths directory →</a> <a href="https://yamanoha.orixhotelsandresorts.com/" rel="noopener">source</a></p>
+</article>
+  <p class="lista-rodape">Last entry is usually before closing — each item’s quote shows it when the house publishes it. Closed days are not in this list: check the source.</p>
+</section>
+
+<p class="regra"><b>The room’s rule:</b> a list only with items backed by a file with source and date. What the source does not say, we write NOT STATED — absence of proof never becomes “doesn’t have”, and a price only gets in when the quote proves it is a bath price. The full files, with every CAN / CAN’T / NOT STATED field, live in the <a href="../../../diretorio/en/banhos.html">baths directory</a>.</p>
+
+<div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a href="../../../dados/amostra-50.jsonl">Free sample</a><a href="../../../empresa/">For companies</a><a href="../../../empresa/terms.html">Terms</a><a href="../../../empresa/privacy.html">Privacy</a><a href="../../../empresa/legal.html">Legal</a></div>
+</div>
+</body>
+</html>
