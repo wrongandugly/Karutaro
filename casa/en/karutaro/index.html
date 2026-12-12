@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARUTARO — You ask. He hunts.</title>
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#ffffff; --red:#BB141D; --grey:#6f6f6f;
+    --soft:#f4f4f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+    background:#e9e9e6; color:var(--ink)}
+  .phone{max-width:430px; margin:0 auto; background:var(--paper);
+    min-height:100vh; box-shadow:0 0 0 1px #ccc}
+  header{border-bottom:3px solid var(--ink); padding:18px 20px 14px;
+    display:flex; justify-content:space-between; align-items:flex-end}
+  .wordmark{font-size:34px; font-weight:900; letter-spacing:-1.5px; line-height:.95}
+  .wordmark .dot{color:var(--red)}
+  .tagline{font-size:11px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; margin-top:5px}
+  .hamb{font-size:22px; font-weight:900; line-height:1; padding-bottom:4px}
+  .subbar{display:flex; justify-content:space-between; gap:10px; padding:8px 20px;
+    border-bottom:1px solid var(--ink);
+    font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase}
+  .subbar .live{color:var(--red); text-align:right}
+  .kicker{font-size:11px; font-weight:900; letter-spacing:2.4px; text-transform:uppercase; color:var(--red)}
+  /* ---------- character ---------- */
+  .char{text-align:center; flex:none}
+  .char img{height:122px; width:auto; display:block; margin:0 auto; transform-origin:50% 90%}
+  .char .cap{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--grey); margin-top:4px; max-width:140px; line-height:1.35}
+  @keyframes kbob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
+  @keyframes khunt{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+  @keyframes kfound{0%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}55%{transform:translateY(0)}75%{transform:translateY(-5px)}}
+  @keyframes kwatch{0%,100%{transform:translateY(3px) rotate(1deg)}50%{transform:translateY(1px) rotate(.4deg)}}
+  .st-procurando{animation:kbob 3s ease-in-out infinite}
+  .st-cacando{animation:khunt .9s ease-in-out infinite}
+  .st-achou{animation:kfound 1.2s ease-in-out infinite}
+  .st-vigiando{animation:kwatch 4.5s ease-in-out infinite}
+  /* ---------- form ---------- */
+  .talk{margin:22px 20px 0; border:3px solid var(--ink); padding:18px 16px 16px}
+  .talk h2{font-size:21px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .talk p{font-size:13px; color:#333; line-height:1.45; margin:6px 0 12px}
+  .field{border:2px solid var(--ink); padding:9px 12px; margin-bottom:9px}
+  .field .lab{font-size:10px; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--grey)}
+  .field input{border:none; outline:none; width:100%; font-size:16px; font-weight:700;
+    margin-top:3px; font-family:inherit; background:transparent; color:var(--ink)}
+  .field input::placeholder{color:#a9a9a4; font-weight:400}
+  .field select{border:none; outline:none; width:100%; font-size:16px; font-weight:700;
+    margin-top:3px; font-family:inherit; background:transparent; color:var(--ink)}
+  /* ---------- fact delivery ---------- */
+  .fact{border-bottom:1px solid #d8d8d4; padding:14px 0}
+  .fact .fname{font-size:16px; font-weight:900; line-height:1.3}
+  .fact .fname a{color:var(--ink); text-decoration:none; border-bottom:2px solid var(--red)}
+  .fact .ans{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:9px}
+  .fact .flab{font-size:13.5px; font-weight:700}
+  .fchip{font-size:10.5px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase;
+    padding:5px 9px; border:2px solid var(--ink); white-space:nowrap}
+  .fchip.sim{background:var(--red); border-color:var(--red); color:#fff}
+  .fchip.nao{background:var(--ink); color:#fff}
+  .fchip.diz{color:var(--grey); border-color:#c9c9c4}
+  .fact .fquote{font-size:12.5px; color:#444; line-height:1.55; margin-top:5px; font-style:italic}
+  .fact .fm{font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:8px}
+  .postbtn{display:block; width:100%; text-align:center; background:var(--red); color:#fff;
+    border:none; cursor:pointer; font-size:15px; font-weight:900; letter-spacing:2px;
+    text-transform:uppercase; padding:15px 0; margin-top:4px; font-family:inherit}
+  .talk .fine{font-size:11px; color:var(--grey); text-align:center; margin-top:9px; line-height:1.5}
+  .talk .ok{font-size:13px; font-weight:900; color:var(--red); text-align:center; margin-top:9px; display:none}
+  /* ---------- poster ---------- */
+  .hunt{padding:22px 20px 6px}
+  .hunt h1{font-size:27px; font-weight:900; line-height:1.08; letter-spacing:-.5px; margin:8px 0 6px}
+  .hunt .spec{font-size:14px; color:#222; line-height:1.45}
+  .hunt .spec b{font-weight:900}
+  .statusrow{display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap}
+  .chip{border:2px solid var(--ink); padding:5px 10px; font-size:11px; font-weight:900;
+    letter-spacing:1px; text-transform:uppercase; background:var(--paper)}
+  .chip.red{background:var(--red); border-color:var(--red); color:#fff}
+  .chip.solid{background:var(--ink); color:#fff}
+  .ceiling{font-size:34px; font-weight:900; letter-spacing:-1px; color:var(--red); margin-top:6px}
+  .ceiling small{font-size:12px; font-weight:700; letter-spacing:.5px; color:var(--grey)}
+  /* ---------- delivery ---------- */
+  .delivery{padding:14px 20px 4px}
+  .delivery-head{display:flex; justify-content:space-between; align-items:baseline;
+    border-top:3px solid var(--ink); padding-top:14px; margin-bottom:4px}
+  .delivery-head h2{font-size:19px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .delivery-head .when{font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey)}
+  .counts{font-size:13px; line-height:1.55; color:#262626; padding:10px 0 2px}
+  .counts b{font-weight:900}
+  .fit{display:flex; gap:12px; border-bottom:1px solid #d8d8d4; padding:14px 0}
+  .fit img{width:74px; height:74px; object-fit:cover; flex:none; border:2px solid var(--ink); background:var(--soft)}
+  .fit .noimg{width:74px; height:74px; flex:none; border:2px solid var(--ink); background:var(--soft);
+    display:flex; align-items:center; justify-content:center; font-size:22px}
+  .fit .body{flex:1; min-width:0}
+  .fit .num{font-size:10px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .fit .t{font-size:14.5px; font-weight:900; line-height:1.3; margin:3px 0}
+  .fit .p{font-size:21px; font-weight:900; letter-spacing:-.5px}
+  .fit .m{font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:3px}
+  .fit .open{display:inline-block; margin-top:7px; background:var(--ink); color:#fff; text-decoration:none;
+    font-size:10.5px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; padding:7px 12px}
+  /* ---------- quase / discards ---------- */
+  .near-sec{margin-top:22px}
+  .near-head{font-size:15px; font-weight:900; letter-spacing:1px; text-transform:uppercase;
+    border-top:3px solid var(--ink); padding-top:14px}
+  .near-sub{font-size:12.5px; color:var(--grey); line-height:1.5; margin:6px 0 2px}
+  .fit .over{font-size:12px; font-weight:900; color:var(--red); letter-spacing:0; white-space:nowrap}
+  .fit .reason{font-size:12.5px; font-weight:700; color:var(--red); line-height:1.45; margin-top:5px}
+  .verdict{border:3px solid var(--ink); padding:14px 14px 10px; margin:14px 0 4px}
+  .verdict .v-head{font-size:11px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .verdict p{font-size:13.5px; line-height:1.55; color:#262626; margin-top:7px}
+  .verdict p.v-first{font-size:15px; font-weight:900; color:var(--ink); line-height:1.45}
+  .trap{border:2px solid var(--red); padding:14px 14px 12px; margin:14px 0}
+  .trap .num{font-size:11px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .trap p{font-size:13.5px; line-height:1.55; color:#262626; margin-top:6px}
+  .empty{border:2px dashed #b9b9b3; padding:18px 14px; margin:14px 0; text-align:center}
+  .empty .big{font-size:17px; font-weight:900; line-height:1.35}
+  .empty .small{font-size:12.5px; color:var(--grey); margin-top:5px; line-height:1.5}
+  footer{margin-top:26px; border-top:3px solid var(--ink); padding:14px 20px 26px;
+    font-size:11px; line-height:1.6; color:var(--grey)}
+  footer .fm{font-weight:900; color:var(--ink); letter-spacing:1.5px; text-transform:uppercase; font-size:11px}
+  .clearbtn{background:none; border:none; color:var(--grey); font-size:11px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase; cursor:pointer; text-decoration:underline; padding:4px 0}
+  /* ---------- suas procuras ---------- */
+  .mine{padding:22px 20px 4px}
+  .mine-head{border-top:3px solid var(--ink); padding-top:14px; margin-bottom:4px}
+  .mine-head h2{font-size:19px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .mine-head .sub{font-size:12.5px; color:var(--grey); margin-top:4px; line-height:1.5}
+  .mycard{border:3px solid var(--ink); padding:14px; margin:14px 0}
+  .mycard .mq{font-size:19px; font-weight:900; line-height:1.2; letter-spacing:-.3px}
+  .mycard .mmeta{font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:4px}
+  .mystat{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .mycard .mdelivery{margin-top:6px}
+  .vitrine-tag{margin:22px 20px 0; font-size:11px; font-weight:900; letter-spacing:2px;
+    text-transform:uppercase; color:var(--grey); border-top:1px solid #d8d8d4; padding-top:14px}
+
+  .langsel{display:flex;gap:2px;flex:none}
+  .langsel a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+    padding:0 8px;font-size:12px;font-weight:700;color:var(--grey);text-decoration:none;border-radius:10px}
+  .langsel a[aria-current="true"]{background:var(--ink);color:#fff}
+  .subbar{flex-wrap:wrap;align-items:center}
+  @media (prefers-reduced-motion:reduce){
+    .st-procurando,.st-cacando,.st-achou,.st-vigiando{animation:none}
+  }
+</style>
+<meta name="agx-build" content="2026-12-12-karutaro">
+</head>
+<body>
+<div class="phone">
+
+  <header>
+    <div>
+      <div class="wordmark">KARUTARO<span class="dot">.</span></div>
+      <div class="tagline">カルタロ · You ask. He hunts.</div>
+    </div>
+    <div class="char">
+      <img id="karu-img" class="st-procurando" src="../../../assets/pose-759144caa8.webp" alt="Karutaro">
+      <div class="cap" id="karu-cap">Ready to hunt.</div>
+    </div>
+    <div class="hamb">≡</div>
+  </header>
+  <div class="subbar">
+    <span>The want board · prototype</span>
+    <nav class="langsel" aria-label="Language · Língua · 言語"><a href="../../../" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/karutaro/" lang="ja">日本語</a></nav>
+    <span class="live" id="robot-state">● Karutaro is waking up…</span>
+  </div>
+
+  <!-- ============ TALK TO THE ROBOT ============ -->
+  <section class="talk">
+    <h2>Talk to Karutaro</h2>
+    <p>Write it once, in your own language: a product you want to buy, or a fact about a place in Japan. Karutaro translates the search himself, sweeps Japanese classifieds and auctions, and for fact hunts reads the places’ official pages. The delivery lands right here, under your hunts — no need to keep searching yourself.</p>
+    <form id="want-form">
+      <div class="field"><div class="lab">What you want</div>
+        <input id="f-what" type="text" placeholder="e.g. Nintendo Switch, 225/65R17 wheels…" required></div>
+      <div class="field"><div class="lab">Kind of hunt</div>
+        <select id="f-kind">
+          <option value="produto" selected>Product — something to buy</option>
+          <option value="fato">Fact or place — something to find out</option>
+        </select></div>
+      <div class="field"><div class="lab">Ceiling (optional)</div>
+        <input id="f-ceiling" type="number" min="0" inputmode="numeric" placeholder="¥ — the most you will pay"></div>
+      <div class="field"><div class="lab">Details / specs (optional)</div>
+        <input id="f-details" type="text" placeholder="model, size, colour, what decides it…"></div>
+      <div class="field"><div class="lab">Needed by (optional)</div>
+        <input id="f-deadline" type="date"></div>
+      <button class="postbtn" type="submit">Send Karutaro hunting</button>
+    </form>
+    <div class="ok" id="form-ok">✔ Noted! Karutaro picks it up on the next round — the delivery lands here.</div>
+    <div class="fine">Free · No purchase happens here — the board only finds; you deal with the seller directly. Delivery notes arrive in the hunter’s own words (Portuguese).</div>
+  </section>
+
+  <!-- ============ SUAS PROCURAS ============ -->
+  <section class="mine" id="mine" style="display:none">
+    <div class="mine-head">
+      <h2>Your hunts</h2>
+      <div class="sub">Kept on this device. Karutaro updates the progress by himself — leave the page open and the delivery appears here.</div>
+    </div>
+    <div id="mine-list"></div>
+  </section>
+
+  <div class="vitrine-tag" id="vitrine-tag" style="display:none">Showcase — Karutaro’s latest delivery</div>
+
+  <!-- ============ CURRENT WANT POSTER ============ -->
+  <section class="hunt" id="poster" style="display:none">
+    <div class="kicker" id="poster-kicker">Want No. 001</div>
+    <h1 id="poster-what"></h1>
+    <p class="spec" id="poster-spec"></p>
+    <div class="ceiling" id="poster-ceiling"></div>
+    <div class="statusrow" id="poster-chips"></div>
+  </section>
+
+  <!-- ============ DELIVERY ============ -->
+  <section class="delivery" id="delivery" style="display:none">
+    <div class="delivery-head">
+      <h2>Karutaro’s delivery</h2>
+      <span class="when" id="delivery-when"></span>
+    </div>
+    <div id="delivery-body"></div>
+  </section>
+
+  <section class="delivery" id="virgin">
+    <div class="empty">
+      <div class="big">No hunts yet — talk to Karutaro.</div>
+      <div class="small">The board is blank. Write what you want up above and Karutaro heads out hunting right away.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fm">KARUTARO. — You ask. He hunts.</div>
+    Karutaro’s board · Wrong and Ugly.<br>
+    He only reads public pages — never buys, never messages a seller.<br>
+    Sources swept: Yahoo! Auctions · Yahoo!フリマ · Mercari · Rakuten · Jimoty · Up Garage · Hard Off · Treasure Factory · eBay.
+  </footer>
+
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const yen = n => n === null || n === undefined ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
+const pad = n => String(n).padStart(3, "0");
+const POSES = {
+  procurando: "../../../assets/pose-759144caa8.webp",
+  cacando: "../../../assets/pose-70e2f0d6f3.webp",
+  achou: "../../../assets/pose-0611d5b213.webp",
+  vigiando: "../../../assets/pose-70d7e3d2b8.webp"
+};
+const CAPTIONS = {
+  procurando: "Ready to hunt.",
+  cacando: "Hunting…",
+  achou: "Found it! See the delivery 👇",
+  vigiando: "On watch — nothing new yet."
+};
+function setPose(state, cap){
+  const img = $("karu-img");
+  if(!img) return;
+  if(POSES[state]) img.src = POSES[state];
+  img.className = "st-" + state;
+  $("karu-cap").textContent = cap || CAPTIONS[state] || "";
+}
+const curto = w => { w = (w || "").trim(); return w.length > 46 ? w.slice(0, 46) + "…" : w; };
+function kindLabel(f){
+  if(f.kind !== "auction") return "";
+  return f.buyout ? " · auction — buy it now" : " · current bid";
+}
+function fmtDate(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-US") + " · " + d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+}
+async function loadState(){
+  let st;
+  try{
+    const r = await fetch("../../../board.json", {cache:"no-store"});
+    st = await r.json();
+  }catch(e){
+    $("robot-state").textContent = "● Karutaro is offline right now — try again in a minute";
+    setPose("procurando");
+    return;
+  }
+  render(st);
+}
+function render(st){
+  const want = st.want, res = st.results;
+  const has = want && want.active && want.what;
+  $("virgin").style.display = has ? "none" : "block";
+  $("vitrine-tag").style.display = has ? "block" : "none";
+  $("poster").style.display = has ? "block" : "none";
+  $("delivery").style.display = has ? "block" : "none";
+  if(!has){
+    $("robot-state").textContent = "● Karutaro is waiting for a hunt";
+    setPose("procurando");
+    return;
+  }
+  $("robot-state").textContent = res && res.swept_at
+    ? "● last sweep " + fmtDate(res.swept_at)
+    : "● hunt registered — first sweep soon";
+  if(!res || !res.swept_at) setPose("cacando", "Hunting: " + curto(want.what) + "…");
+  else if((res.fits && res.fits.length) || (res.kind === "fato" && res.answered > 0)) setPose("achou", "Found: " + curto(want.what) + " 👇");
+  else setPose("vigiando");
+  $("poster-kicker").textContent = "Want No. " + pad(want.number || 1);
+  $("poster-what").textContent = want.what;
+  let spec = "";
+  if(want.details) spec += want.details + " ";
+  if(want.deadline) spec += "· Needed by <b>" + want.deadline + "</b>";
+  $("poster-spec").innerHTML = spec;
+  $("poster-ceiling").innerHTML = want.ceiling
+    ? yen(want.ceiling) + " <small>CEILING — ABOVE THIS, IT ONLY SHOWS UNDER ALMOST</small>"
+    : "<small>NO CEILING SET</small>";
+  $("poster-chips").innerHTML =
+    '<span class="chip red">Hunting</span>' +
+    '<span class="chip">Full round every hour</span>' +
+    '<span class="chip solid">Posted ' + fmtDate(want.posted_at) + '</span>';
+  // delivery
+  const body = $("delivery-body");
+  if(!res || !res.swept_at){
+    $("delivery-when").textContent = "";
+    body.innerHTML = '<div class="empty"><div class="big">Karutaro has not swept yet.</div>' +
+      '<div class="small">The first delivery appears on the next round — he heads out as soon as you ask, and the full round runs every hour. Still on watch.</div></div>';
+    return;
+  }
+  $("delivery-when").textContent = "Last sweep " + fmtDate(res.swept_at);
+  body.innerHTML = deliveryHtml(res);
+}
+function deliveryHtml(res){
+  let h = '';
+  if(res.verdict && res.verdict.length){
+    h += '<div class="verdict"><div class="v-head">Karutaro’s summary</div>' +
+      res.verdict.map((line, i) => '<p class="' + (i === 0 ? 'v-first' : '') + '">' + escapeHtml(line) + '</p>').join("") +
+      '</div>';
+  }
+  if(res.kind === "fato"){
+    h += factHtml(res);
+    return h;
+  }
+  h += '<p class="counts">Karutaro looked at <b>' + res.swept + ' listings</b>, set aside <b>' +
+    res.rejected + '</b> (above the ceiling, off-target or duplicates) and kept <b>' +
+    res.fits_total + '</b>.</p>';
+  if(res.fits && res.fits.length){
+    res.fits.forEach((f, i) => {
+      h += '<div class="fit">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">Find ' + pad(i+1) + '</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + '</div>' +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">Open the listing</a>' +
+        '</div></div>';
+    });
+  } else {
+    h += '<div class="empty"><div class="big">Nothing found yet — still on watch.</div>' +
+      '<div class="small">Nothing inside the ceiling and the specs on this sweep. The hunt stays alive.</div></div>';
+  }
+  const nearList = (res.near || []).concat(res.unconfirmed || []);
+  if(nearList.length){
+    h += '<div class="near-sec"><div class="near-head">ALMOST — above the ceiling or unconfirmed</div>' +
+      '<p class="near-sub">These are NOT confirmed finds: either they passed the ceiling, or the title does not confirm the fit. They stay here, with the reason, for you to decide.</p>';
+    nearList.forEach((f, i) => {
+      h += '<div class="fit near-item">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">Almost ' + pad(i+1) + '</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + (f.over ? ' <span class="over">+' + yen(f.over) + ' above the ceiling</span>' : '') + '</div>' +
+        (f.reason ? '<div class="reason">✕ Set aside: ' + escapeHtml(f.reason) + '</div>' : '') +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">Open the listing</a>' +
+        '</div></div>';
+    });
+    h += '</div>';
+  }
+  if(res.examples && res.examples.length){
+    h += '<div class="near-sec"><div class="near-head">The filter at work</div>' +
+      '<p class="near-sub">Examples Karutaro set aside on this sweep — so you can see the criterion working.</p>';
+    res.examples.forEach(f => {
+      h += '<div class="fit near-item">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">Set aside</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + '</div>' +
+        (f.reason ? '<div class="reason">✕ ' + escapeHtml(f.reason) + '</div>' : '') +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">Open the listing</a>' +
+        '</div></div>';
+    });
+    h += '</div>';
+  }
+  if(res.notes && res.notes.length){
+    h += '<div class="trap"><div class="num">⚠ Traps &amp; Karutaro’s notes</div>' +
+      res.notes.map(n => "<p>" + escapeHtml(n) + "</p>").join("") + '</div>';
+  }
+  if(res.sources && res.sources.length){
+    h += '<p class="counts">Sources: ' + res.sources.map(s =>
+      "<b>" + s.name + "</b> " + (s.status === "ok" ? "(" + s.found + " seen)" : "(no answer)")
+    ).join(" · ") + '</p>';
+  }
+  return h;
+}
+function factHtml(res){
+  let h = "";
+  if(res.eye === "off"){
+    h += '<div class="empty"><div class="big">The eye is not switched on yet.</div>' +
+      '<div class="small">This is a fact/place hunt and needs the eye (Gemini). Once the key is in the GitHub vault, he starts reading the places’ official pages.</div></div>';
+    return h;
+  }
+  const places = res.places || [];
+  h += '<p class="counts">Karutaro read <b>' + places.length + ' official pages</b> — ' +
+    '<b>' + (res.answered || 0) + '</b> answered your questions, each verdict with the page’s own words.</p>';
+  if(!places.length){
+    h += '<div class="empty"><div class="big">No official page found on this sweep.</div>' +
+      '<div class="small">The search did not bring back the places’ pages — still on watch.</div></div>';
+  }
+  places.forEach(p => {
+    h += '<div class="fact"><div class="fname"><a href="' + p.url + '" target="_blank" rel="noopener">' +
+      escapeHtml(p.name) + '</a></div>';
+    (p.answers || []).forEach(a => {
+      const chip = a.verdict === "sim" ? '<span class="fchip sim">Can</span>'
+        : a.verdict === "nao" ? '<span class="fchip nao">Can’t</span>'
+        : '<span class="fchip diz">Not stated</span>';
+      h += '<div class="ans"><span class="flab">' + escapeHtml(a.label) + '</span>' + chip + '</div>';
+      if(a.quote) h += '<div class="fquote">“' + escapeHtml(a.quote) + '”</div>';
+    });
+    h += '<div class="fm">Source: ' + escapeHtml(p.domain) + ' · read on ' + fmtDate(p.read_at) + '</div></div>';
+  });
+  if(res.notes && res.notes.length){
+    h += '<div class="trap"><div class="num">⚠ Karutaro’s notes</div>' +
+      res.notes.map(n => "<p>" + escapeHtml(n) + "</p>").join("") + '</div>';
+  }
+  return h;
+}
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const SB_URL = "https://epfntdlcewejocymrmxh.supabase.co";
+const SB_KEY = "sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI";
+$("want-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const what = $("f-what").value.trim();
+  if(!what) return;
+  const btn = $("want-form").querySelector("button[type=submit]");
+  const kind = $("f-kind").value;
+  const teto = parseInt($("f-ceiling").value, 10);
+  const det = $("f-details").value.trim();
+  const prazo = $("f-deadline").value || "";
+  const fim = ok => {
+    $("form-ok").textContent = ok
+      ? "✔ Noted! Follow your hunt right below — it updates by itself."
+      : "✔ One more tap: confirm the hunt on the GitHub screen that opened. The delivery lands here in a few minutes.";
+    $("form-ok").style.display = "block";
+    $("want-form").reset();
+    setPose("cacando");
+    $("robot-state").textContent = "● hunt sent — Karutaro is already out hunting";
+    if(btn){ btn.disabled = false; btn.textContent = "Send Karutaro hunting"; }
+    if(ok){ const m = $("mine"); if(m) m.scrollIntoView({behavior: "smooth", block: "start"}); }
+  };
+  if(btn){ btn.disabled = true; btn.textContent = "Noting it down…"; }
+  const pid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16); });
+  try{
+    const r = await fetch(SB_URL + "/rest/v1/pedidos", {
+      method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                "Content-Type": "application/json", "Prefer": "return=minimal"},
+      body: JSON.stringify({id: pid, o_que: what, tipo: kind,
+        teto_yen: isNaN(teto) ? null : teto,
+        detalhes: det || null, prazo: prazo || null, origem: "site"})
+    });
+    if(!r.ok) throw new Error("sb " + r.status);
+    saveMine({id: pid, what: what, kind: kind,
+      ceiling: isNaN(teto) ? null : teto, at: Date.now()});
+    fim(true);
+    // acorda o robo na hora (porteiro); se ele falhar, o turno de 1h pega
+    fetch(SB_URL + "/functions/v1/acorda-karutaro", {method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY}
+    }).catch(() => {});
+  }catch(e){
+    const body = "What: " + what + "\n" +
+      "Kind: " + kind + "\n" +
+      "Ceiling (¥): " + ($("f-ceiling").value || "") + "\n" +
+      "Details: " + det + "\n" +
+      "Deadline: " + prazo + "\n\n<!-- karutaro:quero -->";
+    const url = "https://github.com/wrongandugly/karutaro/issues/new?title=" +
+      encodeURIComponent("WANT: " + what) + "&body=" + encodeURIComponent(body);
+    window.open(url, "_blank");
+    fim(false);
+  }
+});
+
+/* ---------- suas procuras: guardadas neste aparelho, status ao vivo ---------- */
+const MINE_KEY = "karutaroMeusPedidos";
+const mineState = {}; // id -> {status, numero, delivery}
+function loadMine(){
+  try{ return JSON.parse(localStorage.getItem(MINE_KEY)) || []; }catch(e){ return []; }
+}
+function saveMineList(l){
+  try{ localStorage.setItem(MINE_KEY, JSON.stringify(l.slice(0, 10))); }catch(e){}
+}
+function saveMine(p){
+  const l = loadMine().filter(x => x.id !== p.id);
+  l.unshift(p);
+  saveMineList(l);
+  renderMine();
+  pollMine();
+}
+function forgetMine(id){
+  delete mineState[id];
+  saveMineList(loadMine().filter(x => x.id !== id));
+  renderMine();
+}
+async function fetchPedido(id){
+  const r = await fetch(SB_URL + "/rest/v1/rpc/pedido_status", {
+    method: "POST",
+    headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+              "Content-Type": "application/json"},
+    body: JSON.stringify({p_id: id})
+  });
+  if(!r.ok) return null;
+  const rows = await r.json();
+  return rows && rows.length ? rows[0] : null;
+}
+async function fetchDelivery(numero){
+  try{
+    const r = await fetch("../../../results-" + numero + ".json", {cache: "no-store"});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+function mineStatusHtml(p, st){
+  const s = st ? st.status : "novo";
+  const num = st && st.numero ? st.numero : null;
+  const nchip = num ? '<span class="chip">Want No. ' + pad(num) + '</span>' : '';
+  if(s === "entregue") return '<span class="chip red">Delivered</span>' + nchip;
+  if(s === "cacando") return '<span class="chip red">Hunting</span>' + nchip +
+    '<span class="chip">Updates by itself</span>';
+  if(s === "arquivado") return '<span class="chip solid">This hunt was already out</span>' + nchip;
+  return '<span class="chip">Noted — Karutaro picks it up in a moment</span>';
+}
+function renderMine(){
+  const l = loadMine();
+  $("mine").style.display = l.length ? "block" : "none";
+  if(!l.length) return;
+  $("mine-list").innerHTML = l.map(p => {
+    const st = mineState[p.id];
+    const del = st && st.delivery;
+    let h = '<div class="mycard"><div class="mq">' + escapeHtml(p.what) + '</div>' +
+      '<div class="mmeta">' + (p.ceiling ? yen(p.ceiling) + ' ceiling · ' : '') +
+      'asked on ' + fmtDate(new Date(p.at).toISOString()) + '</div>' +
+      '<div class="mystat">' + mineStatusHtml(p, st) + '</div>';
+    if(del) h += '<div class="mdelivery">' + deliveryHtml(del) + '</div>';
+    else if(st && st.status === "cacando")
+      h += '<p class="counts">Karutaro is out in the shops right now. The delivery appears here by itself — leave the page open.</p>';
+    h += '<button class="clearbtn" onclick="forgetMine(\'' + p.id + '\')">forget this hunt</button></div>';
+    return h;
+  }).join("");
+}
+async function pollMine(){
+  const l = loadMine();
+  if(!l.length) return;
+  let changed = false;
+  for(const p of l){
+    let row = null;
+    try{ row = await fetchPedido(p.id); }catch(e){}
+    if(!row) continue;
+    const prev = mineState[p.id] || {};
+    const st = {status: row.status, numero: row.numero, delivery: prev.delivery};
+    if(row.numero && row.status !== "novo"){
+      const d = await fetchDelivery(row.numero);
+      if(d) st.delivery = d;
+    }
+    if(st.status !== prev.status || st.numero !== prev.numero ||
+       (st.delivery && (!prev.delivery || st.delivery.swept_at !== prev.delivery.swept_at)))
+      changed = true;
+    mineState[p.id] = st;
+  }
+  if(changed) renderMine();
+  // a pose do Karutaro reflete a procura mais recente DESTE aparelho
+  const first = l[0], fst = mineState[first.id];
+  if(fst){
+    if(fst.status === "entregue") setPose("achou", "Found: " + curto(first.what) + " 👇");
+    else if(fst.status === "cacando" || fst.status === "arquivado")
+      setPose("cacando", "Hunting: " + curto(first.what) + "…");
+  }
+}
+
+loadState();
+setInterval(loadState, 60000);
+renderMine();
+pollMine();
+setInterval(pollMine, 30000);
+</script>
+</body>
+</html>
