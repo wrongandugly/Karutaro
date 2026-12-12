@@ -1,37 +1,40 @@
 {
  "want": {
-  "number": 183,
-  "what": "道の駅 いまべつ (青森県東津軽郡今別町)",
+  "number": 107,
+  "what": "道の駅 みなかみ水紀行館 (群馬県利根郡みなかみ町)",
   "ceiling": null,
-  "details": "Onda do robô — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.michinoeki-tohoku.com/michinoeki/aomori/365 — e siga os links até o site próprio da estação, se houver.",
+  "details": "Onda do robô (teste vigiado) — estação de estrada (道の駅). Leia a página oficial desta estação e responda SOMENTE o que estiver escrito nela, com citação literal em japonês: (1) tem banho ou onsen na estação ou em prédio anexo? quanto custa o banho? (2) a página publica alguma regra sobre dormir ou pernoitar no carro (車中泊)? (3) cachorro pode entrar? tem ドッグラン (área própria para cachorro)? (4) a estação está fechada ou em reforma? Comece pela página oficial: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6 — e siga os links até o site próprio da estação, se houver.",
   "deadline": null,
-  "posted_at": "2026-11-30T13:12:00+09:00",
+  "posted_at": "2026-11-29T14:06:39+09:00",
   "active": true,
   "kind": "fato",
-  "note": "onda-robo-4 · Tohoku completo + Tochigi/Chiba · fila contínua · Jarbas confere por amostragem + armadilhas"
+  "note": "onda-robo-1 · Gunma lote 1 · Jarbas confere todas à mão",
+  "qa_nota": "Releitura de validacao 2026-11-30: regua de fechamento em codigo + filtro de assunto."
  },
  "results": {
   "kind": "fato",
-  "want_number": 183,
-  "want_what": "道の駅 いまべつ (青森県東津軽郡今別町)",
-  "swept_at": "2026-12-12T09:17:24+09:00",
+  "want_number": 107,
+  "want_what": "道の駅 みなかみ水紀行館 (群馬県利根郡みなかみ町)",
+  "swept_at": "2026-12-12T11:32:44+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 3,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 6,
   "rejected": 0,
   "notes": [
+   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+   "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
   ],
   "sources": [
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 4
    }
   ],
   "passada": "completa",
@@ -39,36 +42,277 @@
   "criteria": [
    {
     "id": "onsen",
-    "label": "Tem banho ou onsen?"
+    "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?"
    },
    {
     "id": "car_sleep",
-    "label": "Pode dormir no carro?"
+    "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?"
    },
    {
     "id": "dog",
-    "label": "Cachorro pode entrar?"
+    "label": "Cachorro pode entrar? Tem ドッグラン?"
    },
    {
     "id": "closed",
-    "label": "Estação está fechada?"
+    "label": "A estação está fechada ou em reforma?"
    }
   ],
-  "places": [],
-  "answered": 0,
+  "armadilha": [
+   {
+    "lugar": "道の駅「水紀行館」",
+    "criterio": "dog",
+    "pergunta": "犬は入れますか？ドッグランはありますか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "sim",
+    "citacao": "そして、 愛犬とのみなかみ観光にもおすすめ。隣接する清流公園にはドッグランがあり、自然を感じながら愛犬との時間を楽しめます。※ドッグランは冬季閉鎖。じゃぶじゃぶ池など、一部ペットが利用できない場所があります。",
+    "tipo": "negacao",
+    "acao": "confirmado"
+   }
+  ],
+  "places": [
+   {
+    "layer": "oficial",
+    "name": "道の駅みなかみ水紀行館",
+    "url": "https://mizunofurusato.com/",
+    "domain": "mizunofurusato.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "休館日 年中無休"
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://mizunofurusato.com/"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅よしおか温泉",
+    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
+    "domain": "www.kanto-michinoeki.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "sim",
+      "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認ください。\n＜利用可能時間＞AM11:00～翌AM9:00まで ＜車室数＞2車室"
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 \n\n10:00～21:00 ＜レストラン「和」＞ 11:00～20:00\n12月31日（木） 営業時間10:00～18:00 レストラン11:00～15:00 ラストオーダー14:00\n1月1日（金） 営業時間10:00～18:00 レストラン営業時間 11:00～15:00 ラストオーダー14:00 1月14日（木）レストランは営業致します 11:00～15:00 ラストオーダー14:00\n12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）\n営業時間 \n 8:30～17:00\n12月の休園日  ９日（水） \n 1月の休園日  １３日（水）\n営業時間 \n \n 月～金 9:00～17:30 土・日・祝日 9:00～18:00"
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=6",
+     "http://www.yoshioka-onsen.jp/",
+     "http://www.ootakionsen.co.jp/",
+     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+     "https://nozawa-onsen.jp/"
+    ],
+    "endereco": "〒379-1617　群馬県利根郡みなかみ町湯原1681-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅「水紀行館」",
+    "url": "https://www.enjoy-minakami.jp/spot/8213/",
+    "domain": "www.enjoy-minakami.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "sim",
+      "quote": "そして、 愛犬とのみなかみ観光にもおすすめ。隣接する清流公園にはドッグランがあり、自然を感じながら愛犬との時間を楽しめます。※ドッグランは冬季閉鎖。じゃぶじゃぶ池など、一部ペットが利用できない場所があります。"
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "営業時間 9:00~17:00（軽食は9：00~16：30） 休業日 年中無休（水産学習館など一部定休日あり）"
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://www.enjoy-minakami.jp/spot/8213/",
+     "https://www.enjoy-minakami.jp/faq/",
+     "https://www.enjoy-minakami.jp/access/"
+    ],
+    "endereco": "群馬県利根郡みなかみ町湯原1681-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "道の駅 みなかみ水紀行館",
+    "url": "https://migumi.jp/workplace/mizukikoukan/",
+    "domain": "migumi.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao",
+      "quote": "館内には、みなかみ町の新鮮な農産物や特産品、お土産などが並ぶ売店「満店横町」のほか、軽食コーナーや観光案内所があります。"
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://migumi.jp/workplace/mizukikoukan/"
+    ],
+    "endereco": "〒379-1617  群馬県利根郡みなかみ町湯原1681-1"
+   },
+   {
+    "layer": "oficial",
+    "name": "天空の湯 なかや旅館",
+    "url": "https://www.nakaya-ryokan.com/tourism/727.html",
+    "domain": "www.nakaya-ryokan.com",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://www.nakaya-ryokan.com/tourism/727.html",
+     "https://www.nakaya-ryokan.com/access.html",
+     "https://reserve.489ban.net/client/nakaya-ryokan/0/detail/478559"
+    ]
+   },
+   {
+    "layer": "fora_do_assunto",
+    "name": "猿ヶ京温泉旅館協同組合",
+    "url": "https://takuminosato.jp/",
+    "domain": "takuminosato.jp",
+    "answers": [
+     {
+      "criterion": "onsen",
+      "label": "Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "car_sleep",
+      "label": "A página publica alguma regra sobre dormir ou pernoitar no carro?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "dog",
+      "label": "Cachorro pode entrar? Tem ドッグラン?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "closed",
+      "label": "A estação está fechada ou em reforma?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-12T11:32:44+09:00",
+    "read_pages": [
+     "https://takuminosato.jp/",
+     "https://takuminosato.jp/access/",
+     "http://www.sarugakyo-ryokan.com/"
+    ]
+   }
+  ],
+  "answered": 3,
   "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+   "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
+   "【道の駅みなかみ水紀行館】 Tem banho ou onsen na estação ou em prédio anexo Quanto custa: NÃO DIZ · A página publica alguma regra sobre dormir ou pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem ドッグラン: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+   "【道の駅「水紀行館」】 Tem banho ou onsen na estação ou em prédio anexo Quanto custa: NÃO DIZ · A página publica alguma regra sobre dormir ou pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem ドッグラン: PODE · A estação está fechada ou em reforma: NÃO PODE",
+   "【道の駅 みなかみ水紀行館】 Tem banho ou onsen na estação ou em prédio anexo Quanto custa: NÃO DIZ · A página publica alguma regra sobre dormir ou pernoitar no carro: NÃO DIZ · Cachorro pode entrar Tem ドッグラン: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
   ],
   "eye_errors": {},
-  "eye_calls": 0,
+  "eye_calls": 10,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
-   "nav_seguida": false
-  },
-  "estacionada": {
-   "motivo": "OUTRO",
-   "nota": "leitura não completou (sem lugares lidos)"
+   "nav_seguida": true
   }
  },
  "wants": [
@@ -5830,27 +6074,5 @@
    "note": "onda-robo-auto · montador · 奈良県 · passada leve (Pacote B)"
   }
  ],
- "changes": [
-  {
-   "name": "道の駅たかのす　ぶっさん館",
-   "url": "https://www.akita-tourism.com/member/content/39",
-   "at": "2026-12-12T08:48:01+09:00",
-   "diffs": [
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "from": "nao_diz",
-     "to": "sim",
-     "quote": "ペット同伴"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "from": "nao_diz",
-     "to": "nao",
-     "quote": "受付時間 9:00~17:00(土日祝日、年末年始除く)"
-    }
-   ]
-  }
- ]
+ "changes": []
 }

@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 144,
  "want_what": "道の駅 ふじみ (群馬県前橋市)",
- "swept_at": "2026-12-12T07:27:07+09:00",
+ "swept_at": "2026-12-12T11:07:31+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,18 +10,26 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 8,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 3
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
+   "status": "ok",
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -44,28 +52,7 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198807, Requested 2482. Please",
  "armadilha": [
-  {
-   "lugar": "道の駅ふじみ",
-   "criterio": "onsen",
-   "pergunta": "道の駅ふじみには温泉施設がありますか？また、その利用料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "富士見温泉ふれあい館",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "ふじみ",
-   "criterio": "onsen",
-   "pergunta": "道の駅ふじみには温泉施設がありますか？また、その利用料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "敷地内には、家族連れに人気のある「ふれあい公園」や希少源泉と天然水、地元の食材が堪能できる「富士見温泉ふれあい館」があります。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
   {
    "lugar": "道の駅 ふじみ",
    "criterio": "onsen",
@@ -75,9 +62,59 @@
    "citacao": "温泉施設「富士見温泉見晴らしの湯NSP群馬」と地元農産物を販売する「風ラインふじみ農産物直売所」、子どもたちがのびのび遊べる「ふれあい公園」があります。",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅ふじみ",
+   "criterio": "onsen",
+   "pergunta": "道の駅ふじみには温泉施設がありますか？また、その利用料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "敷地内には、家族連れに人気のある「ふれあい公園」や希少源泉と天然水、地元の食材が堪能できる「富士見温泉ふれあい館」があります。",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅 ふじみ",
+   "url": "https://www.maebashi-cvb.com/spot/3002",
+   "domain": "www.maebashi-cvb.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "sim",
+     "quote": "日本最大級の広大なドッグランの他にも楽しい設備がいっぱい！"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間  【富士見温泉】 ＜温泉＞ 　月～金曜　10:00-20:00 (19:30が最終入館) 　土・日曜・祝日　11:00-21:00 (20:30が最終入館) ＜レストラン赤城＞ 　月～金曜　11:00-20:00 (L.O. 19:00) 　土・日曜・祝日　11:00-21:00 (L.O. 20:00)  【農産物直売所・風ラインふじみ】 9:00-17:00    休業日  【富士見温泉】 【農産物直売所・風ラインふじみ】 毎週木曜日 (但し祝祭日の場合は営業)"
+    }
+   ],
+   "read_at": "2026-12-12T11:07:31+09:00",
+   "read_pages": [
+    "https://www.maebashi-cvb.com/spot/3002",
+    "https://www.maebashi-cvb.com/access",
+    "https://www.city.maebashi.gunma.jp/bunka_sports_kanko/kanko/3/13829.html"
+   ],
+   "endereco": "〒371-0105　群馬県前橋市富士見町石井1569-1    電話番号   027-230-555"
+  },
   {
    "layer": "oficial",
    "name": "道の駅ふじみ",
@@ -88,8 +125,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen e quanto custa?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "shachuhaku",
@@ -110,52 +146,14 @@
      "quote": "営業時間 9:00-17:00"
     }
    ],
-   "read_at": "2026-12-12T07:27:07+09:00",
+   "read_at": "2026-12-12T11:07:31+09:00",
    "read_pages": [
     "https://kazelinefujimi.sakura.ne.jp/"
    ]
   },
   {
-   "layer": "oficial",
-   "name": "ふじみ",
-   "url": "https://www.michi-no-eki.jp/stations/views/19100",
-   "domain": "www.michi-no-eki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "温泉施設：月・火・水10:00～20:00　金・土・日・祝10:00～21:00　農産物直売所:3~9月9:00~18:00　10月~2月9:00~17:00"
-    }
-   ],
-   "read_at": "2026-12-12T07:27:07+09:00",
-   "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/19100"
-   ],
-   "endereco": "371-0105 群馬県前橋市富士見町石井1569-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 ふじみ",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=24",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
@@ -184,7 +182,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-12T07:27:07+09:00",
+   "read_at": "2026-12-12T11:07:31+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=24",
     "http://www.yoshioka-onsen.jp/",
@@ -196,9 +194,9 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 ふじみ",
-   "url": "https://www.maebashi-cvb.com/spot/3002",
-   "domain": "www.maebashi-cvb.com",
+   "name": "道の駅ふじみ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19100",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -223,22 +221,20 @@
      "criterion": "status",
      "label": "Está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "営業時間  【富士見温泉】 ＜温泉＞ 　月～金曜　10:00-20:00 (19:30が最終入館) 　土・日曜・祝日　11:00-21:00 (20:30が最終入館)"
+     "quote": "営業時間 温泉施設：月・火・水10:00～20:00　金・土・日・祝10:00～21:00　農産物直売所:3~9月9:00~18:00　10月~2月9:00~17:00"
     }
    ],
-   "read_at": "2026-12-12T07:27:07+09:00",
+   "read_at": "2026-12-12T11:07:31+09:00",
    "read_pages": [
-    "https://www.maebashi-cvb.com/spot/3002",
-    "https://www.maebashi-cvb.com/access",
-    "https://www.city.maebashi.gunma.jp/bunka_sports_kanko/kanko/3/13829.html"
+    "https://www.michi-no-eki.jp/stations/views/19100"
    ],
-   "endereco": "〒371-0105　群馬県前橋市富士見町石井1569-1    電話番号   027-230-555"
+   "endereco": "371-0105 群馬県前橋市富士見町石井1569-1"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅ふじみ",
-   "url": "https://kazelinefujimi.jp/contact.php",
-   "domain": "kazelinefujimi.jp",
+   "layer": "fora_do_assunto",
+   "name": "道後温泉",
+   "url": "https://tsplus.asahi.co.jp/spot/12500267",
+   "domain": "tsplus.asahi.co.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -265,21 +261,138 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-12T07:27:07+09:00",
+   "read_at": "2026-12-12T11:07:31+09:00",
    "read_pages": [
-    "https://kazelinefujimi.jp/contact.php"
+    "https://tsplus.asahi.co.jp/spot/12500267",
+    "https://tsplus.asahi.co.jp/articles/guide/",
+    "https://tsplus.asahi.co.jp/overseas/article/guide20261127/",
+    "https://tsplus.asahi.co.jp/overseas/article/guide20261120/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "ピクトレ 〜ぼくとわたしの電柱合戦〜",
+   "url": "https://pictree.greenwaygrid.global/news/815",
+   "domain": "pictree.greenwaygrid.global",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:07:31+09:00",
+   "read_pages": [
+    "https://pictree.greenwaygrid.global/news/815",
+    "https://pictree.greenwaygrid.global/faq"
+   ],
+   "endereco": "〒371-0101 群馬県前橋市富士見町赤城山１"
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅ふじみ",
+   "url": "https://www.tabirai.net/localinfo/article/article-27371/",
+   "domain": "www.tabirai.net",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "sim",
+     "quote": "道の駅に併設されている温泉施設「富士見温泉見晴らしの湯ふれあい館」"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "【営業時間】 ・富士見温泉 ＜温泉＞ 月～金曜　10:00～20:00 (19:30が最終入館) 土・日曜・祝日　10:00～21:00 (20:30が最終入館) ＜レストラン赤城＞ 月～金曜　11:00～20:00 (L.O. 19:00) 土・日曜・祝日　11:00～21:00 (L.O. 20:00) ・農産物直売所・風ラインふじみ 3～9月　9:00~18:00 10～2月　9:00~17:00"
+    }
+   ],
+   "read_at": "2026-12-12T11:07:31+09:00",
+   "read_pages": [
+    "https://www.tabirai.net/localinfo/article/article-27371/",
+    "https://www.tabirai.net/s/faq/",
+    "https://www.tabirai.net/faq/",
+    "https://www.tabirai.net/localinfo/article/article-22974/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "Não identificado (página CSS)",
+   "url": "https://www.instagram.com/p/DcA1X-SoE_l/",
+   "domain": "www.instagram.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar e tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:07:31+09:00",
+   "read_pages": [
+    "https://www.instagram.com/p/DcA1X-SoE_l/"
    ]
   }
  ],
  "answered": 3,
  "verdict": [
-  "Li 5 páginas oficiais — 3 responderam às suas perguntas.",
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【道の駅 ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: PODE · Está fechada ou em reforma: NÃO PODE",
   "【道の駅ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅 ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "【道の駅ふじみ】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅ふじみ】 Tem banho ou onsen e quanto custa: PODE · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
  ],
  "eye_errors": {},
- "eye_calls": 8,
+ "eye_calls": 11,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

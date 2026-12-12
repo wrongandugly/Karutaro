@@ -2,25 +2,33 @@
  "kind": "fato",
  "want_number": 106,
  "want_what": "道の駅 川場田園 (群馬県利根郡川場村)",
- "swept_at": "2026-12-12T08:53:17+09:00",
+ "swept_at": "2026-12-12T11:00:07+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 10,
  "rejected": 0,
  "notes": [
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "3 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 4
+  },
+  {
+   "name": "Artigos/blogs (contexto, sem selo)",
+   "status": "ok",
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -43,9 +51,51 @@
    "label": "A estação está fechada ou em reforma?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198058, Requested 3007. Please",
- "quota_abort": true,
+ "estacionada": {
+  "motivo": "TEMPO",
+  "nota": "orcamento de 12 chamadas de olho estourou sem completar a leitura"
+ },
+ "parcial": true,
+ "eye_error": "estacionada: orcamento de olho",
  "places": [
+  {
+   "layer": "oficial",
+   "name": "川場田園プラザ",
+   "url": "http://www.denenplaza.co.jp/",
+   "domain": "www.denenplaza.co.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "ファーマーズマーケット  無休  全日  9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "http://www.denenplaza.co.jp/",
+    "http://www.denenplaza.co.jp/access/",
+    "http://www.denenplaza.co.jp/static/document_note-d560338ccd6aaec756b8c68f9a18ab98.pdf"
+   ]
+  },
   {
    "layer": "oficial",
    "name": "川場田園プラザ",
@@ -74,24 +124,338 @@
      "criterion": "status",
      "label": "A estação está fechada ou em reforma?",
      "verdict": "nao",
-     "quote": "12月1日（火）より冬季営業期間となり、定休日を変更させていただきます。"
+     "quote": "ファーマーズマーケット  無休  全日  9:00～17:00"
     }
    ],
-   "read_at": "2026-12-12T08:53:17+09:00",
+   "read_at": "2026-12-12T11:00:07+09:00",
    "read_pages": [
     "https://denenplaza.co.jp/",
     "https://denenplaza.co.jp/access/",
     "https://denenplaza.co.jp/static/document_note-d560338ccd6aaec756b8c68f9a18ab98.pdf"
    ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=5",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=5",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒378-0111　群馬県利根郡川場村大字萩室385"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "KAWABA ONLINE STORE",
+   "url": "https://kawaba-onlinestore.com/?srsltid=AY6E961s-UeNovcp5nI1FZz59LjqEuw4yGhjtLinlXXHs8FIXVSGQx-7",
+   "domain": "kawaba-onlinestore.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://kawaba-onlinestore.com/?srsltid=AY6E961s-UeNovcp5nI1FZz59LjqEuw4yGhjtLinlXXHs8FIXVSGQx-7",
+    "https://kawaba-onlinestore.com/pages/faq",
+    "https://kawaba-onlinestore.com/pages/guide"
+   ],
+   "endereco": "の検索中にエラーが発生しました\","
+  },
+  {
+   "layer": "oficial",
+   "name": "川場田園プラザ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19081",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～20:30（施設により異なる）"
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19081"
+   ],
+   "endereco": "378-0111 群馬県利根郡川場村大字萩室385"
+  },
+  {
+   "layer": "oficial",
+   "name": "川場谷野営場",
+   "url": "https://www.kawabakankou.gunma.jp/",
+   "domain": "www.kawabakankou.gunma.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "川場谷野営場の駐車場利用を制限します。 ■利用制限期間：令和８年 6 月 26日（金）8:00 から 6 月 30 日（火）12:00 まで"
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://www.kawabakankou.gunma.jp/",
+    "https://www.kawabakankou.gunma.jp/others/access.html",
+    "https://www.kawabakankou.gunma.jp/news/2026/000175.html"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 川場田園プラザ",
+   "url": "https://jafmate.jp/drive/sp_20251120.html",
+   "domain": "jafmate.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao",
+     "quote": "周辺にはスキー場や管理釣り場、キャンプ場、温泉施設が点在していてレジャーのついでに立ち寄りやすいという“地の利”は、来場者数に影響していると考えられますが、道の駅 川場田園プラザはリピート率、満足度などいろいろなランキングで全国1位を獲得しています。 / 近くの日帰り温泉→帰宅"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間：ファーマーズマーケット/8時30分～18時（平日は9時～）・無休、カワバプレミア/9時30分～17時（平日は10時～）・水休、KAWABA CHEESE/平日11時～15時・土日祝10時～16時・木金休、ピッツェリア ラコルト/10時～16時・水休、そば処虚空蔵/11時～16時（平日は～15時）・木休、ミート工房（山賊焼コーナー）/10時～14時30分・火休ほか / ※営業時間、定休日は店舗によって異なり、また季節等によって変動する場合があります。"
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://jafmate.jp/drive/sp_20251120.html",
+    "https://jafmate.jp/series/car/traffic_topics.html",
+    "https://jafmate.jp/series/safety/kikenyosoku.html",
+    "https://jafmate.jp/series/safety/traffic_rules_quiz.html"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅 川場田園プラザ♨️",
+   "url": "https://syachuhaku-blog.fxtec.info/post-3615/",
+   "domain": "syachuhaku-blog.fxtec.info",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "sim",
+     "quote": "入浴施設：《かわば田園温泉 楽楽の湯》1000円、詳細　4点（高額のため減点）"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://syachuhaku-blog.fxtec.info/post-3615/",
+    "https://yuru-to.net/?lat=36.68726753350501&lon=139.107563638316&z=12&tp=255&ek=1&sp=1&li=1",
+    "https://syachuhaku-blog.fxtec.info/post-4678/",
+    "https://syachuhaku-blog.fxtec.info/post-3616/",
+    "https://syachuhaku-blog.fxtec.info/post-25592/"
+   ]
+  },
+  {
+   "layer": "artigo",
+   "name": "道の駅川場田園プラザ",
+   "url": "https://everydayfes.com/kawabata-denen-plaza",
+   "domain": "everydayfes.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao",
+     "quote": "また「車中泊禁止」の看板もありませんでした。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://everydayfes.com/kawabata-denen-plaza",
+    "https://everydayfes.com/roppongi",
+    "https://everydayfes.com/oedo-onsen",
+    "https://everydayfes.com/shitaurakaigan-park"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "não_identificado",
+   "url": "https://www.instagram.com/denenplaza_kawaba_official/",
+   "domain": "www.instagram.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen? Quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Há regras sobre dormir no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "A estação está fechada ou em reforma?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-12T11:00:07+09:00",
+   "read_pages": [
+    "https://www.instagram.com/denenplaza_kawaba_official/"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 4,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO DIZ · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE"
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO DIZ · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO DIZ · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "【川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO DIZ · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE",
+  "Contexto (sem selo): 【道の駅 川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO PODE · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou.",
+  "Contexto (sem selo): 【道の駅 川場田園プラザ♨️】 Tem banho ou onsen Quanto custa: PODE · Há regras sobre dormir no carro (車中泊): NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou.",
+  "Contexto (sem selo): 【道の駅川場田園プラザ】 Tem banho ou onsen Quanto custa: NÃO DIZ · Há regras sobre dormir no carro (車中泊): NÃO PODE · Cachorro pode entrar Tem dog run: NÃO DIZ · A estação está fechada ou em reforma: NÃO DIZ — dito por artigo/blog; a página oficial não confirmou."
  ],
  "eye_errors": {},
- "eye_calls": 4,
+ "eye_calls": 12,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
