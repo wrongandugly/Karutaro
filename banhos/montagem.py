@@ -492,7 +492,7 @@ def _rank_day_use(ficha):
     return {"PODE": 0, "NAO_PODE": 2}.get(v, 1)
 
 
-def montar(lugares, fichas, cafes=None, estacionados=None):
+def montar(lugares, fichas, cafes=None, estacionados=None, lang='pt'):
     """Função pura: (fila, fichas) → HTML da página.
     Organização por província: índice no topo com contagem
     por província e âncora suave pra cada seção; busca e
@@ -664,7 +664,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
         + (f" Página atualizada em {montado_em}."
            if montado_em else ""))
 
-    return f"""<!DOCTYPE html>
+    pagina = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){{}});</script>
@@ -701,6 +701,15 @@ def montar(lugares, fichas, cafes=None, estacionados=None):
 <script>{JS}</script>
 </body></html>
 """
+    if lang in ("en", "ja"):
+        # moldura nativa sobre o mesmo dado (diretorio/linguas.py)
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            "diretorio_linguas", RAIZ / "diretorio" / "linguas.py")
+        _ling = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_ling)
+        pagina = _ling.transformar(pagina, lang, "banhos.html")
+    return pagina
 
 
 JS = """
@@ -760,20 +769,31 @@ def main():
     cafes = carregar_cafes()
     estado = _load(ESTADO, {}) or {}
     estacionados = set((estado.get("estacionados") or {}).keys())
-    pagina = montar(lugares, fichas, cafes, estacionados)
+    paginas = {SAIDA: montar(lugares, fichas, cafes, estacionados),
+               RAIZ / "diretorio" / "en" / "banhos.html":
+                   montar(lugares, fichas, cafes, estacionados,
+                          lang="en"),
+               RAIZ / "diretorio" / "ja" / "banhos.html":
+                   montar(lugares, fichas, cafes, estacionados,
+                          lang="ja")}
     print(f"montagem banhos: {len(fichas)} ficha(s) lida(s), "
           f"{len(lugares)} casa(s) na fila; cafés com chuveiro: "
           f"{len(cafes[1])} lida(s) de {len(cafes[0])} loja(s)")
     if dry:
         print("dry-run: nada gravado")
         return 0
-    atual = SAIDA.read_text(encoding="utf-8") if SAIDA.exists() else None
-    if atual == pagina:
-        print("sem mudança: página idêntica, nada gravado")
-        return 0
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(pagina, encoding="utf-8")
-    print(f"gravado: {SAIDA.relative_to(RAIZ)}")
+    mudaram = 0
+    for destino, pagina in paginas.items():
+        atual = (destino.read_text(encoding="utf-8")
+                 if destino.exists() else None)
+        if atual == pagina:
+            continue
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina, encoding="utf-8")
+        mudaram += 1
+        print(f"gravado: {destino.relative_to(RAIZ)}")
+    if not mudaram:
+        print("sem mudança: páginas idênticas, nada gravado")
     return 0
 
 
