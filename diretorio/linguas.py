@@ -371,6 +371,7 @@ FRASES = [
     ("Filtros", "Filters", "絞り込み"),
     (">Todas</button>", ">All</button>", ">すべて</button>"),
     (">Day-use PODE</button>", ">Day use: CAN</button>", ">日帰りできる</button>"),
+    ('<span class="selo-rot">Day-use</span>', '<span class="selo-rot">Day use</span>', '<span class="selo-rot">日帰り</span>'),
     (">Tatuagem pode</button>", ">Tattoos allowed</button>", ">タトゥー可</button>"),
     (">Tem privativo</button>", ">Has a private bath</button>", ">貸切あり</button>"),
     (">Preço conhecido</button>", ">Price known</button>", ">料金が分かる</button>"),
