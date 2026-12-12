@@ -20,8 +20,8 @@ TEXTOS = [
  ('<title>O CÉU AGORA — AGAINDEX</title>',
   '<title>THE SKY NOW — AGAINDEX</title>', '<title>THE SKY NOW いまの空 — AGAINDEX</title>'),
  ('<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./ceu-cenas.html" aria-current="true" lang="pt">PT</a><a href="en/the-sky-now/" lang="en">EN</a><a href="ja/the-sky-now/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/" title="Para empresas">Empresas ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../ceu-cenas.html" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/the-sky-now/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../ceu-cenas.html" lang="pt">PT</a><a href="../../en/the-sky-now/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../../../jvgt/placar.html">スコア · PT</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
+  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../ceu-cenas.html" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/the-sky-now/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
+  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../ceu-cenas.html" lang="pt">PT</a><a href="../../en/the-sky-now/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../placar/">スコア</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
  ('AGAINDEX · SALA DO CÉU', 'AGAINDEX · THE SKY ROOM', 'AGAINDEX · 空の部屋'),
  ('<h1>O CÉU AGORA</h1>', '<h1>THE SKY NOW</h1>', '<h1>いまの空</h1>'),
  ('Quatro espetáculos ao vivo sobre a sua cabeça. Um de cada vez — é só rolar. Em cada mapa: arraste, aproxime com dois dedos e <b>toque num ponto</b> pra abrir a ficha dele.',
@@ -193,7 +193,7 @@ def gerar(lang):
         foot = ('<div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a>'
                 '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
                 '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-                '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+                '<a href="../placar/">Scoreboard</a>'
                 '<a href="../../../dados/amostra-50.jsonl">Free sample</a>'
                 '<a href="../../../empresa/">For companies</a>'
                 '<a href="../../../empresa/terms.html">Terms</a>'
@@ -203,12 +203,12 @@ def gerar(lang):
         foot = ('<div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a>'
                 '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
                 '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-                '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+                '<a href="../placar/">スコア</a>'
                 '<a href="../../../dados/amostra-50.jsonl">無料サンプル</a>'
                 '<a href="../../../empresa/ja/">企業向け</a>'
-                '<a href="../../../empresa/terms.html">規約</a>'
-                '<a href="../../../empresa/privacy.html">プライバシー</a>'
-                '<a href="../../../empresa/legal.html">法務</a></div>')
+                '<a href="../../../empresa/ja/terms.html">規約</a>'
+                '<a href="../../../empresa/ja/privacy.html">プライバシー</a>'
+                '<a href="../../../empresa/ja/legal.html">法務</a></div>')
     html, n = re.subn(r'<div class="agxfoot">.*?</div>', foot, html, count=1, flags=re.S)
     assert n == 1
     html = html.replace("</head>",
