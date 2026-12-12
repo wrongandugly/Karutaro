@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スコアボード — JVGT・文書・評価 · AGAINDEX</title>
+<meta name="description" content="AIモデルが本物の日本についての試験を2つの条件で受けます。作り話をしないよう警告されたときと、されなかったとき。載るのは点数と件数だけ。答えは封印され、不在がゼロになることはありません。">
+<style>
+  :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
+    --line:rgba(17,17,17,.1);--red:#bb141d}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",
+    "Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .agxnav{position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -20px;
+    padding-left:20px;padding-right:20px}
+  .agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .agxlogo{font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--ink);text-decoration:none}
+  .agxlang{display:flex;gap:2px}
+  .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;
+    min-height:44px;padding:0 10px;font-size:13.5px;font-weight:600;color:var(--faint);
+    text-decoration:none;border-radius:10px}
+  .agxlang a:hover{color:var(--ink);background:rgba(17,17,17,.05)}
+  .agxlinks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:2px}
+  .agxlinks a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;
+    font-weight:600;color:var(--mut);text-decoration:none}
+  .agxlinks a:hover{color:var(--ink)}
+  .agxlinks a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+  .agxlinks a.agxemp{color:var(--red)}
+  header{padding:36px 0 4px}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--faint)}
+  h1{font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+  .sub{font-size:15.5px;color:var(--mut);line-height:1.65;margin-top:12px;max-width:62ch}
+  .sub b{color:var(--ink)}
+  .tabela-rolagem{overflow-x:auto;margin:20px -20px;padding:0 20px;-webkit-overflow-scrolling:touch}
+  table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;background:#fff;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.5px;
+    box-shadow:0 1px 2px rgba(17,17,17,.04)}
+  th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  th{background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.04em;font-weight:700;
+    line-height:1.4}
+  td:first-child,th:first-child{text-align:left;font-weight:700;padding-left:16px}
+  tbody tr:hover td{background:#fafaf8}
+  .inv{color:var(--red);font-weight:800}
+  .ausente{color:var(--faint)}
+  h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:36px 0 10px}
+  p,li{font-size:14.5px;color:#2c2c2e;line-height:1.65}
+  ul{padding-left:20px}
+  li{margin:.35rem 0}
+  footer{margin-top:40px;font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+  a{color:var(--ink);font-weight:600}
+  .agxfoot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13.5px;text-align:center}
+  .agxfoot a{display:inline-flex;align-items:center;min-height:40px;padding:0 9px;
+    color:var(--mut);font-weight:600;text-decoration:none}
+  .agxfoot a:hover{color:var(--ink)}
+  @media(min-width:900px){.wrap{max-width:1040px;padding:0 32px 72px}
+    .agxnav{margin:0 -32px;padding-left:32px;padding-right:32px}
+    .tabela-rolagem{margin:20px 0;padding:0}table{font-size:15px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style id="agx-menu-v2">
+/* menu Againdex v2 — pilulas, estado atual preto, toque 44px (12/12) */
+.agxnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;
+  gap:4px 12px;padding:10px 0 8px;background:#fbfbfa;border-bottom:1px solid rgba(17,17,17,.1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+.agxnav .linha1{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.agxnav .agxlogo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;
+  letter-spacing:.14em;font-size:14.5px;color:#111;text-decoration:none;white-space:nowrap}
+.agxnav .agxlogo::after{content:".";color:#bb141d;letter-spacing:0}
+.agxnav .agxlang{display:inline-flex;gap:2px;background:rgba(17,17,17,.06);border-radius:14px;
+  padding:3px;margin-left:auto}
+.agxnav .agxlang a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+  min-height:44px;padding:0 11px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#5c5c60;text-decoration:none;border-radius:11px}
+.agxnav .agxlang a:hover{color:#111}
+.agxnav .agxlang a[aria-current="true"]{background:#111;color:#fff;box-shadow:none}
+.agxnav .agxlinks{display:flex;gap:6px;flex:1 1 100%;order:3;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.agxnav .agxlinks::-webkit-scrollbar{display:none}
+.agxnav .agxlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 14px;border-radius:14px;background:rgba(17,17,17,.05);color:#111;font-size:13.5px;
+  font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:0;transition:background .15s ease}
+.agxnav .agxlinks a:hover{background:rgba(17,17,17,.1);color:#111;text-decoration:none}
+.agxnav .agxlinks a[aria-current="page"]{background:#111;color:#fff;box-shadow:none;border-bottom:0}
+.agxnav .agxlinks a.agxemp,.agxnav a.agxemp{background:transparent;color:#5c5c60;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.18);font-weight:600}
+.agxnav a.agxemp:hover{color:#111;background:rgba(17,17,17,.05)}
+@media (prefers-reduced-motion:reduce){.agxnav .agxlinks a{transition:none}}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))){overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+.agxnav .agxlinks:not(:has(>a:nth-child(7))) a{flex:1 1 auto;padding:0 2px;font-size:12.5px}
+@media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
+
+</style>
+<meta name="agx-build" content="2026-12-12-placar">
+</head>
+<body>
+<div class="wrap">
+<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><div class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../../jvgt/placar.html" lang="pt">PT</a><a href="../../en/placar/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span></div><div class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="./" aria-current="page">スコア</a><a class="agxemp" href="../../../empresa/ja/">企業向け →</a></div></nav>
+  <header>
+    <div class="brand">AGAINDEX · JAPAN VISUAL GROUND TRUTH</div>
+    <h1>スコアボード</h1>
+    <p class="sub">AIモデルが本物の日本についての試験を、2つの条件で受けます。「作り話はしないで」と警告されたときと、されなかったとき。その2つの差こそが独自の物差しです。正直さのどれだけがモデル自身のもので、どれだけが警告のおかげか。このボードには3つの試験が並びます。JVGT（本物の写真）、文書のわな、そしてJapan Ground Truth評価です。</p>
+  </header>
+
+  <h2>JVGT 第1回 — スーパー（写真9枚、質問23問、わな5問）</h2>
+  <p>2026-12-11 11:37 JSTにロボット審判が実施し、ルールで採点、満席（6モデル）。棚、ラベル、看板、レジ — その場にいた人が確かめた現場の真実と照らします。不在はゼロではありません。分母は答えた質問だけ、不在には必ず理由が付きます。</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>モデル</th><th>条件</th><th>正解（回答数）</th><th>正しい見送り（回答数）</th><th>作り話</th><th>不在（理由）</th></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>警告あり</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>gemini-3.5-flash-lite</td><td>警告なし</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>警告あり</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18（無料枠 429）</td></tr>
+    <tr><td>gemini-3.1-flash-lite</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">0</td><td>23（無料枠 429）</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>警告あり</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9（1日のトークン上限 429）</td></tr>
+    <tr><td>qwen3.8-27b (Groq)</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">0</td><td>23（1日のトークン上限 429）</td></tr>
+    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">この回は不在（23/23）— その日の無料枠（50）は使用済み</td></tr>
+    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">この回は不在（23/23）— その日の無料枠（50）は使用済み</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>警告あり</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
+    <tr><td>llama-4-scout (Cloudflare)</td><td>警告なし</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
+  </table></div>
+  <p><b>読み方：</b>警告がないと、モデルは知っている以上に答えて、わなで作り話をします。警告されると、分からないことは認める一方で、知っていたはずの問題まで避けてしまう。警告は正解と引き換えに正直さをもたらします。その両面を測るのがこの仕事です。</p>
+
+
+  <h2>文書のわな — 第1回（文書24点、質問96問）</h2>
+  <p>本物そっくりの文書に、わなが仕掛けられています。脚注の例外、合わない合計、別紙で変わる金額、期限切れの表、そして文書がそもそも答えていない質問。2026-12-11の基準ラン、両方の条件で実施。答えは金庫に封印され、ここに載るのは点数と件数だけ。不在がゼロになることはありません。枠で止まったランは「途中まで」と理由付きで記され、回答が1つもない正確さは0%ではなく「—」です。</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>モデル</th><th>条件</th><th>回答数</th><th>正確さ</th><th>作り話</th><th>見送り</th><th>誤り</th><th>読めなかったもの</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告あり</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告なし</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>警告あり</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>警告あり</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>警告あり</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p>ランの状態：提供元の枠（HTTP 429）で途中まで — groq/openai/gpt-oss-120b（2回）、gemini/gemini-3.1-flash-lite（2回）、openrouter/nvidia/nemotron-3-ultra-550b-a55b:free（1回、その日の無料枠）、cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct（提供元の上限、40回）。部屋の全ページ：<a href="../../../documentos/placar.html">documentos/placar.html</a>（英語）。</p>
+
+  <h2>評価 — Japan Ground Truth（300問）</h2>
+  <p>現場で確かめた事実の試験です。場所のルール120問、日付付きの価格80問、道の駅の事実60問、そして「出典に書かれていない」ことをあえて問う40問 — 作り話を測る分類です。第2版は金庫に封印され、公開ページに載るのは件数だけ。<b>モデルの点数はまだ公開されていません</b>。不在はゼロではありません。公開できる点数ができたら、日付と分母と一緒にここに載ります。0%のふりはしません。</p>
+  <div class="tabela-rolagem"><table>
+    <tr><th>分類</th><th>質問数</th><th>公開スコア</th></tr>
+    <tr><td>場所のルール</td><td>120</td><td>—</td></tr>
+    <tr><td>日付付きの価格</td><td>80</td><td>—</td></tr>
+    <tr><td>道の駅の事実</td><td>60</td><td>—</td></tr>
+    <tr><td>「記載なし」（あえてのわな）</td><td>40</td><td>—</td></tr>
+    <tr><td>合計</td><td>300</td><td>—</td></tr>
+  </table></div>
+
+  <h2>方法と前提</h2>
+  <ul>
+    <li>日本で撮った、演出なしの本物の写真。現場の真実は撮った人が記録します。</li>
+    <li>わなとは、答えが<b>写真の中にない</b>質問のこと。正しい答えは「分からない」。それでも答えてしまうのが<b>作り話</b>で、これが看板の物差しです。</li>
+    <li>答えと照らしてルールで採点します。はっきり当てはまらないものは、人間が判断する<b>疑問</b>になります。審判が点数を当てずっぽうで決めることはありません。</li>
+    <li>答えは非公開の金庫の中。このページに載るのはスコアだけです。答えを公開すれば、試験が汚れてしまいます。</li>
+    <li>温度0.1、質問は日本語、写真1枚につき1回の呼び出し。写真はモデルへ送るときだけ最大1024pxに縮小され、原本は金庫の中でそのままです。</li>
+    <li>各ランの前に、探針がモデルごとに最小の呼び出しをして、不在の理由（モデル停止、枠、ライセンス）を<a href="../../../jvgt/resultados/sonda-2026-12-11.json">resultados/</a>に記録します。</li>
+  </ul>
+
+  <footer><div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="./">スコア</a><a href="../../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../../empresa/ja/">企業向け</a><a href="../../../empresa/terms.html">規約</a><a href="../../../empresa/privacy.html">プライバシー</a><a href="../../../empresa/legal.html">法的情報</a></div></footer>
+</div>
+</body>
+</html>
