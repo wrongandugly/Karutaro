@@ -22,7 +22,7 @@ NAV = {
         '<a href="../timer/"{cur_t}>Time It</a>'
         '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
         '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-        '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+        '<a href="../placar/">Scoreboard</a>'
         '<a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>'),
  "ja": ('<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><span class="linha1">'
         '<a class="agxlogo" href="../">AGAINDEX</a>'
@@ -33,7 +33,7 @@ NAV = {
         '<a href="../timer/"{cur_t}>TIME IT</a>'
         '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
         '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-        '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+        '<a href="../placar/">スコア</a>'
         '<a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
 }
 FOOT = {
@@ -42,7 +42,7 @@ FOOT = {
         '<a href="../timer/">Time It</a>'
         '<a href="../../../diretorio/en/michi-no-eki.html">Stations</a>'
         '<a href="../../../diretorio/en/banhos.html">Baths</a>'
-        '<a href="../../../jvgt/placar.html">Scoreboard · PT</a>'
+        '<a href="../placar/">Scoreboard</a>'
         '<a href="../../../empresa/">For companies</a>'
         '<a href="../../../empresa/terms.html">Terms</a>'
         '<a href="../../../empresa/privacy.html">Privacy</a>'
@@ -52,11 +52,11 @@ FOOT = {
         '<a href="../timer/">TIME IT</a>'
         '<a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a>'
         '<a href="../../../diretorio/ja/banhos.html">お風呂</a>'
-        '<a href="../../../jvgt/placar.html">スコア · PT</a>'
+        '<a href="../placar/">スコア</a>'
         '<a href="../../../empresa/ja/">企業向け</a>'
-        '<a href="../../../empresa/terms.html">規約</a>'
-        '<a href="../../../empresa/privacy.html">プライバシー</a>'
-        '<a href="../../../empresa/legal.html">法務</a></div>'),
+        '<a href="../../../empresa/ja/terms.html">規約</a>'
+        '<a href="../../../empresa/ja/privacy.html">プライバシー</a>'
+        '<a href="../../../empresa/ja/legal.html">法務</a></div>'),
 }
 
 # moldura nativa: (texto PT exato, EN, JP)
