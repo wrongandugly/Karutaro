@@ -4,7 +4,7 @@
    (offline), pra casa abrir mesmo sem internet. */
 'use strict';
 
-var VERSAO = 'againdex-v2-2026-12-12';
+var VERSAO = 'againdex-v2-2026-12-12-pet';
 var ESSENCIAL = [
   'casa/',
   'casa/instalar/',
@@ -18,6 +18,8 @@ var ESSENCIAL = [
   'casa/ja/contador/',
   'casa/en/timer/',
   'casa/ja/timer/',
+  'casa/ja/pet/',
+  'casa/en/pet/',
   'diretorio/en/michi-no-eki.html',
   'diretorio/ja/michi-no-eki.html',
   'diretorio/en/banhos.html',
