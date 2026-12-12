@@ -2,25 +2,26 @@
  "kind": "fato",
  "want_number": 111,
  "want_what": "道の駅 ららん藤岡 (群馬県藤岡市)",
- "swept_at": "2026-12-12T14:54:15+09:00",
+ "swept_at": "2026-12-12T17:01:28+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -43,8 +44,18 @@
    "label": "Está fechada ou em reforma?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
- "quota_abort": true,
+ "armadilha": [
+  {
+   "lugar": "ららん藤岡",
+   "criterio": "onsen",
+   "pergunta": "道の駅ららん藤岡に温泉や入浴施設はありますか？また、その料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -77,7 +88,7 @@
      "quote": "kga9b\":\"お知らせ（営業再開）\""
     }
    ],
-   "read_at": "2026-12-12T14:54:15+09:00",
+   "read_at": "2026-12-12T17:01:28+09:00",
    "read_pages": [
     "http://www.laranfujioka.com/",
     "https://www.laranfujioka.com/faq",
@@ -117,7 +128,7 @@
      "quote": "kga9b\":\"お知らせ（営業再開）\""
     }
    ],
-   "read_at": "2026-12-12T14:54:15+09:00",
+   "read_at": "2026-12-12T17:01:28+09:00",
    "read_pages": [
     "https://www.laranfujioka.com/",
     "https://www.laranfujioka.com/faq",
@@ -157,7 +168,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-12T14:54:15+09:00",
+   "read_at": "2026-12-12T17:01:28+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
     "http://www.yoshioka-onsen.jp/",
@@ -166,16 +177,131 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒375-0005　群馬県藤岡市中1060-5"
+  },
+  {
+   "layer": "oficial",
+   "name": "ららん藤岡",
+   "url": "https://www.michi-no-eki.jp/stations/views/19086",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dogrun",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～20:00"
+    }
+   ],
+   "read_at": "2026-12-12T17:01:28+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19086"
+   ],
+   "endereco": "375-0005 群馬県藤岡市中1060-5"
+  },
+  {
+   "layer": "oficial",
+   "name": "ららん藤岡",
+   "url": "https://fujioka-kanko.net/spot/lalanfujioka",
+   "domain": "fujioka-kanko.net",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dogrun",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "定休日  無し（店舗により異なります）"
+    }
+   ],
+   "read_at": "2026-12-12T17:01:28+09:00",
+   "read_pages": [
+    "https://fujioka-kanko.net/spot/lalanfujioka",
+    "https://fujioka-kanko.net/access"
+   ],
+   "endereco": "藤岡市中1131-8    TEL  0274-24-8220    FAX  0274-24-82"
+  },
+  {
+   "layer": "oficial",
+   "name": "ハイウェイオアシスららん藤岡（道の駅ららん藤岡）",
+   "url": "https://gunma-kanko.jp/spots/598",
+   "domain": "gunma-kanko.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuhaku",
+     "label": "Pode pernoitar no carro (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dogrun",
+     "label": "Cachorro pode entrar e tem área própria?",
+     "verdict": "sim",
+     "quote": "私営会員制ドッグランが併設されています。"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "■営業時間／10：00～21：00　定休日／無休（季節･店舗により異なる）"
+    }
+   ],
+   "read_at": "2026-12-12T17:01:28+09:00",
+   "read_pages": [
+    "https://gunma-kanko.jp/spots/598",
+    "https://gunma-kanko.jp/access"
+   ],
+   "endereco": "藤岡市中1131-8"
   }
  ],
- "answered": 2,
+ "answered": 5,
  "verdict": [
-  "Li 3 páginas oficiais — 2 responderam às suas perguntas.",
+  "Li 6 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 6,
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
