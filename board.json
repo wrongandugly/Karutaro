@@ -14,7 +14,7 @@
   "kind": "fato",
   "want_number": 214,
   "want_what": "道の駅 はやちね (岩手県花巻市)",
-  "swept_at": "2026-12-13T06:12:52+09:00",
+  "swept_at": "2026-12-13T07:59:56+09:00",
   "fits": [],
   "fits_total": 0,
   "near": [],
@@ -59,7 +59,9 @@
   "verdict": [
    "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
   ],
-  "eye_errors": {},
+  "eye_errors": {
+   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+  },
   "eye_calls": 0,
   "sinais_dificeis": {
    "fetch_falhas": 0,
@@ -5876,23 +5878,37 @@
  ],
  "changes": [
   {
-   "name": "道の駅てんのう",
-   "url": "https://akita-fun.jp/spots/93",
-   "at": "2026-12-13T05:47:11+09:00",
+   "name": "天王グリーンランド（道の駅てんのう）",
+   "url": "https://www.akita-tourism.com/member/content/184",
+   "at": "2026-12-13T07:29:58+09:00",
    "diffs": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "from": "nao_diz",
      "to": "sim",
-     "quote": "シンボルタワーの「天王スカイタワー」をはじめ、農産物直売所「食菜館くらら」や天然温泉を併設しております。利用料金 入場無料"
+     "quote": "貸切風呂 有料"
     },
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "from": "nao",
-     "to": "nao_diz",
-     "quote": ""
+     "from": "nao_diz",
+     "to": "nao",
+     "quote": "受付時間 9:00~17:00(土日祝日、年末年始除く)"
+    }
+   ]
+  },
+  {
+   "name": "道の駅岩城　アキタウミヨコ",
+   "url": "https://activityjapan.com/publish/feature/9231",
+   "at": "2026-12-13T07:29:58+09:00",
+   "diffs": [
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "from": "nao_diz",
+     "to": "nao",
+     "quote": "温泉館　9時～20時　冬期間　平日11時～19時　土日祝10時～19時 商店、直売所　9時～19時　冬期間9時～17時半　食堂　11時～19時　冬期間11時～17時半"
     }
    ]
   }
