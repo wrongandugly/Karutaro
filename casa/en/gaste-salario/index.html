@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#0d0b07"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+<title>SPEND YOUR SALARY · AGAINDEX</title>
+<meta name="description" content="A showcase of real things with price, source and date. Fill the make-believe cart and see how much of your salary — and of your life, in days and hours of work — is gone.">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #e5e5ea}
+.topin{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:8px 20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.topin::-webkit-scrollbar{display:none}
+.top nav a{padding:9px 2px;display:inline-block}
+@media(max-width:560px){.topin{gap:13px;padding:8px 14px;font-size:13px}.top nav{gap:13px}}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:#e60012}
+.top nav{display:flex;gap:16px;color:#424245}.top nav a:hover{color:#000}
+.top .on{color:#000;font-weight:700;border-bottom:2px solid #b8860b;padding-bottom:2px}
+.hero{background:radial-gradient(120% 160% at 80% -20%,#3a2c07 0%,#171204 46%,#0d0b07 100%);color:#fff;overflow:hidden;position:relative}
+.heroin{max-width:1180px;margin:auto;padding:46px 20px 36px;position:relative}
+.kicker{color:#ffd34d;font-weight:700;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.04;letter-spacing:-.02em;margin:10px 0}
+h1 .ouro{background:linear-gradient(100deg,#ffe9a3,#ffd34d 45%,#c9930a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d8d2c2;max-width:640px;line-height:1.55;font-size:16px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{border:1px solid #57491f;border-radius:999px;padding:7px 13px;font-size:13px;color:#efe6cc}
+.badge b{color:#ffd34d}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 150px}
+/* régua do salário — nunca fixa por cima: recolhe ao escolher */
+.regua{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px;box-shadow:0 10px 34px rgba(60,44,0,.07);position:relative}
+.regua-detalhe{overflow:hidden;max-height:640px;opacity:1;transition:max-height .45s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+.regua.recolhida .regua-detalhe{max-height:0;opacity:0;pointer-events:none}
+.regua.recolhida{padding:13px 18px}
+.regua-mini{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.regua.recolhida .regua-mini{display:flex}
+.regua.recolhida .linha1{display:none}
+.regua-mini b{font-size:15px}
+.regua-mini button{border:1.5px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.regua-fechar{border:none;background:#f0f0f2;width:34px;height:34px;border-radius:50%;font-size:16px;flex:none}
+.regua .linha1{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.regua h2{font-size:15px;letter-spacing:.02em}
+.regua .priv{font-size:12px;color:#6e6e73}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset{border:1.5px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;transition:transform .12s ease,background .15s ease}
+.preset:active{transform:scale(.96)}
+.preset.on{background:#171204;color:#ffd34d;border-color:#171204}
+.preset small{font-weight:400;opacity:.75}
+.exato{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.exato label{font-size:13px;color:#424245}
+.exato input{width:150px;border:1.5px solid #d2d2d7;border-radius:10px;padding:9px 12px;font-size:16px}
+.exato button{background:#171204;color:#ffd34d;border:none;border-radius:10px;padding:10px 16px;font-weight:700}
+.exato button:active{transform:scale(.96)}
+.premissa{font-size:12px;color:#6e6e73;margin-top:10px;line-height:1.55}
+.medidor{margin-top:16px}
+.medidor .nums{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#424245}
+.medidor .nums b{color:#1d1d1f;font-size:15px}
+.medidor .falta b{color:#1d7a3a}
+.medidor.estourou .falta b{color:#c81e1e}
+.trilho{height:14px;background:#ece7d8;border-radius:8px;overflow:hidden;margin-top:8px;position:relative}
+.trilho i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ffd34d,#e8a90c);transition:width .7s cubic-bezier(.32,.72,0,1)}
+.medidor.estourou .trilho i{background:linear-gradient(90deg,#ff8a5c,#e60012)}
+.tempo-total{font-size:13px;color:#6e6e73;margin-top:7px}
+.tempo-total b{color:#8a6408}
+/* vitrine */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px;align-items:center}
+.chip{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:8px 15px;font-size:14px}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.chips select{margin-left:auto;border:1px solid #d2d2d7;border-radius:10px;padding:9px;background:#fff;font-size:14px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 14px;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:22px;letter-spacing:-.01em}.sec span{color:#6e6e73;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.item{background:#fff;border:1px solid #e5e5ea;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.arte{aspect-ratio:4/3;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;overflow:hidden}
+.arte .glifo{font-size:52px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));align-self:center;margin:auto 0}
+.arte .cat{font-size:10.5px;font-weight:800;letter-spacing:.14em;opacity:.92}
+.arte .cod{font-size:11px;font-weight:700;opacity:.85;text-align:right}
+.arte::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.28) 50%,transparent 56%);transform:translateX(-75%);pointer-events:none}
+.item:hover .arte::after{transform:translateX(75%);transition:transform .9s ease}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nome{font-size:15px;font-weight:800;line-height:1.3}
+.jp{font-size:12px;color:#6e6e73}
+.preco{font-size:21px;font-weight:900;letter-spacing:-.01em;margin-top:2px}
+.preco small{font-size:12px;font-weight:600;color:#6e6e73}
+.tempo{font-size:13px;color:#8a6408;font-weight:700}
+.fonte{font-size:11.5px;color:#6e6e73;line-height:1.5;margin-top:auto;padding-top:8px;border-top:1px solid #f0f0f2}
+.fonte a{color:#0066cc;font-weight:600}
+.pr{display:inline-block;background:#fff4d6;border:1px solid #e8c95c;color:#7a5b00;font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:6px;padding:1px 6px;vertical-align:1px}
+.add{margin-top:10px;border:none;border-radius:12px;padding:12px;background:#171204;color:#ffd34d;font-weight:800;font-size:14.5px;transition:transform .12s ease}
+.add:active{transform:scale(.96)}
+.add:disabled{background:#e9e9ec;color:#8a8a8e;cursor:default}
+.naodiz{color:#8a8a8e}
+/* carrinho flutuante */
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;border:none;border-radius:999px;background:#171204;color:#fff;padding:15px 22px;font-weight:800;font-size:15px;box-shadow:0 14px 36px rgba(0,0,0,.32);display:flex;gap:10px;align-items:center}
+#fab:active{transform:scale(.96)}
+#fab .qtd{background:#ffd34d;color:#171204;border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;font-size:14px}
+#fab .qtd.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.voa{position:fixed;z-index:90;pointer-events:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+/* gaveta do carrinho */
+.veu{position:fixed;inset:0;background:rgba(10,8,2,.52);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.veu.aberto{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;z-index:85;background:#fff;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+@media(min-width:641px){.gaveta{top:0;right:0;height:100dvh;width:min(430px,94vw);transform:translateX(105%);border-radius:22px 0 0 22px}}
+@media(max-width:640px){.gaveta{left:0;right:0;bottom:0;max-height:88dvh;transform:translateY(105%);border-radius:22px 22px 0 0}}
+.gaveta.aberta{transform:none}
+.gaveta header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px}
+.gaveta h2{font-size:20px;letter-spacing:-.01em}
+.fechar{border:none;background:#f0f0f2;width:34px;height:34px;border-radius:50%;font-size:16px}
+.mentirinha{margin:6px 20px 0;background:#fff8e1;border:1px dashed #d9b23c;color:#6b5200;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.5}
+.lista{overflow-y:auto;padding:14px 20px;flex:1}
+.vazio{text-align:center;color:#6e6e73;padding:38px 10px;line-height:1.6}
+.linha-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f2;align-items:center}
+.mini-arte{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex:none}
+.linha-item .info{flex:1;min-width:0}
+.linha-item .n{font-weight:700;font-size:14px;line-height:1.3}
+.linha-item .t{font-size:12px;color:#8a6408;font-weight:600}
+.qtd-ctl{display:flex;align-items:center;gap:8px}
+.qtd-ctl button{width:30px;height:30px;border-radius:50%;border:1.5px solid #d2d2d7;background:#fff;font-weight:800}
+.qtd-ctl button:active{transform:scale(.92)}
+.linha-item .p{font-weight:800;font-size:14.5px;white-space:nowrap}
+.rodape-gaveta{padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid #e5e5ea;background:#fbfbfa}
+.soma{display:flex;justify-content:space-between;font-size:14px;color:#424245;margin-bottom:5px}
+.soma b{color:#1d1d1f}
+.soma.grande{font-size:18px;font-weight:900;color:#1d1d1f}
+#checkout{width:100%;margin-top:12px;border:none;border-radius:14px;padding:16px;background:linear-gradient(100deg,#ffd34d,#e8a90c);color:#171204;font-weight:900;font-size:16px}
+#checkout:active{transform:scale(.98)}
+#checkout:disabled{opacity:.45;cursor:default}
+.limpar{width:100%;margin-top:9px;border:none;background:none;color:#6e6e73;font-size:13px;text-decoration:underline}
+/* checkout + recibo */
+#palco{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 120% at 50% 0%,#2a2007 0%,#0d0b07 70%);color:#fff;display:none;overflow-y:auto}
+#palco.aberto{display:block}
+.palco-in{max-width:520px;margin:auto;padding:44px 20px 60px;text-align:center}
+.palco-in .kicker{color:#ffd34d}
+.passo-txt{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.01em;margin:14px 0 8px;min-height:1.3em}
+.passo-sub{color:#cbbf9d;font-size:14.5px;line-height:1.6;min-height:3em}
+.barra-check{height:10px;background:#33290f;border-radius:6px;overflow:hidden;margin:26px 0 8px}
+.barra-check i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#e8a90c);border-radius:6px;transition:width .6s cubic-bezier(.32,.72,0,1)}
+.recibo{background:#fffdf4;color:#1d1d1f;border-radius:6px 6px 0 0;padding:26px 24px 8px;text-align:left;margin-top:8px;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;transform:translateY(26px);opacity:0;transition:transform .8s cubic-bezier(.32,.72,0,1),opacity .8s ease}
+.recibo.saiu{transform:none;opacity:1}
+.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fffdf4 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,#fffdf4 0) 8px 0/16px 16px repeat-x}
+.recibo .cab{text-align:center;border-bottom:2px dashed #d8d2bd;padding-bottom:14px}
+.recibo .cab .marca{font-weight:900;letter-spacing:.14em;font-size:13px}
+.recibo .cab .marca b{color:#e60012}
+.recibo .cab h3{font-size:21px;letter-spacing:-.01em;margin-top:4px}
+.recibo .cab p{font-size:12px;color:#6e6e73;margin-top:3px}
+.recibo table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+.recibo td{padding:6px 0;vertical-align:top}
+.recibo td.v{text-align:right;font-weight:700;white-space:nowrap}
+.recibo td .rt{display:block;font-size:11.5px;color:#8a6408;font-weight:600}
+.recibo .tot{border-top:2px dashed #d8d2bd;padding-top:12px}
+.recibo .tot .soma{font-size:14px}
+.recibo .tot .grande{font-size:22px}
+.carimbo{display:inline-block;border:3px solid #1d7a3a;color:#1d7a3a;font-weight:900;letter-spacing:.1em;border-radius:8px;padding:5px 14px;transform:rotate(-4deg);margin:16px 0 4px;font-size:15px}
+.carimbo.estourou{border-color:#c81e1e;color:#c81e1e}
+.barras{height:44px;margin:16px 0 6px;background:repeating-linear-gradient(90deg,#1d1d1f 0 2px,transparent 2px 5px,#1d1d1f 5px 6px,transparent 6px 11px,#1d1d1f 11px 14px,transparent 14px 17px)}
+.recibo .pe{text-align:center;font-size:11.5px;color:#6e6e73;line-height:1.6;padding-bottom:16px}
+.acoes-recibo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.acoes-recibo button{border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;border:1.5px solid #57491f;background:transparent;color:#ffd34d}
+.acoes-recibo button:active{transform:scale(.96)}
+.acoes-recibo .principal{background:linear-gradient(100deg,#ffd34d,#e8a90c);color:#171204;border:none}
+.aviso{margin-top:34px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:18px;font-size:13.5px;line-height:1.65;color:#424245}
+.aviso b{color:#1d1d1f}
+footer{border-top:1px solid #e5e5ea;background:#fff}
+.footin{max-width:1180px;margin:auto;padding:26px 20px 150px;font-size:13px;color:#6e6e73;line-height:1.7}
+.footin a{color:#0066cc}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .item:hover{transform:none}
+  .recibo{transform:none}
+}
+.langsel{display:flex;gap:10px;font-size:13px;font-weight:800;white-space:nowrap;margin-left:auto}.langsel a{color:#777;text-decoration:none;padding-bottom:2px}.langsel a.on{color:#111;border-bottom:3px solid #b8860b}
+</style><meta name="agx-build" content="2026-12-12-dinheiro-gaste">
+</head><body>
+<header class="top"><div class="topin">
+<a class="logo" href="../">AGAINDEX<b>.</b></a>
+<nav aria-label="AGAINDEX navigation"><a href="../">Home</a><a href="../#salas">Rooms</a><a class="on" aria-current="page" href="./">Salary</a><a href="../cards/">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../../../jvgt/placar.html">Scoreboard · PT</a><a class="emp" href="../../../empresa/" title="For companies">Companies ↗</a></nav>
+<span class="langsel"><a href="../../gaste-salario/">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../../ja/gaste-salario/">日本語</a></span>
+</div></header>
+
+<section class="hero"><div class="heroin">
+<div class="kicker">SPEND YOUR SALARY</div>
+<h1>Fill the cart.<br>Watch your <span class="ouro">life</span> leave.</h1>
+<p>A showcase of real things — every price with <b style="color:#fff">source and date</b>. The shopping is make-believe, but the math is real: everything in <b style="color:#fff">¥ and in lifetime</b>, days and hours of work. Where the source doesn’t state a price, the showcase says <b style="color:#fff">NOT STATED</b>.</p>
+<div class="badges"><span class="badge">Price with <b>source + date</b></span><span class="badge">Checkout <b>make-believe</b></span><span class="badge">Salary stays <b>on your device</b></span><span class="badge">Affiliate always with <b>PR badge</b></span></div>
+</div></section>
+
+<main class="wrap">
+<section class="regua" id="regua" aria-label="Your salary">
+<div class="regua-mini"><span>💴 Salary: <b id="salMini">¥296,600</b></span><button id="salTrocar" type="button">change</button><span class="priv">🔒 only on this device</span></div>
+<div class="linha1"><h2>💴 Which salary will you spend?</h2><span class="priv">🔒 stays only on this device — nothing is sent</span><button class="regua-fechar" id="salFechar" type="button" aria-label="Close and use the current salary">✕</button></div>
+<div class="regua-detalhe" id="reguaDetalhe">
+<div class="presets" id="presets">
+<button class="preset" data-sal="296600">Japan median <small>¥296,600/month</small></button>
+<button class="preset" data-sal="340600">Japan average <small>¥340,600/month</small></button>
+<button class="preset" data-sal="188320">Minimum wage <small>≈¥188,320/month</small></button>
+</div>
+<div class="exato">
+<label for="salExato">Or your exact one:</label>
+<input id="salExato" type="number" inputmode="numeric" min="1" placeholder="¥ per month">
+<button id="salAplicar">Use this</button>
+</div>
+<p class="premissa">Median and average: contractual monthly salary of full-time workers, June 2025 — Japan’s Ministry of Labour (MHLW), <i>Basic Survey on Wage Structure 2025</i>, per the source consulted on 2026-12-11. Minimum: ¥1,177/hour (national average, Oct 2026) × 160 h — our math, labelled. <b>Lifetime</b> uses the declared premise of <b>20 days × 8 h per month</b>; change the premise, change the math.</p>
+</div>
+<div class="medidor" id="medidor">
+<div class="nums"><span>In the cart: <b id="mGasto">¥0</b> <span id="mPct">(0% of salary)</span></span><span class="falta">Left: <b id="mFalta">¥296,600</b></span></div>
+<div class="trilho"><i id="mBarra"></i></div>
+<div class="tempo-total" id="mTempo">Empty cart: <b>0 days</b> of your life committed. For now.</div>
+</div>
+</section>
+
+<div class="chips" id="filtros">
+<button class="chip on" data-cat="tudo">All</button>
+<button class="chip" data-cat="Cards">Cards</button>
+<button class="chip" data-cat="Baths">Baths</button>
+<button class="chip" data-cat="Basket">Basket of life</button>
+<select id="ord" aria-label="Sort the showcase">
+<option value="vitrine">Showcase order</option>
+<option value="menor">Lowest price</option>
+<option value="maior">Highest price</option>
+</select>
+</div>
+
+<div class="sec"><h2>Showcase</h2><span id="conta"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="aviso"><b>How the showcase is built.</b> Every item enters with a price read from a named source, with the reading date — a card from SNKRDUNK, a bath from the official page read by the fleet, rice from MAFF’s weekly series. An item with no checked price appears as <b>NOT STATED</b> and doesn’t go in the cart: the house doesn’t invent prices. Each item’s art is the house’s own placeholder — real photos come via someone who went and saw, or a partnership, never a copied official photo. <b>PR badge:</b> when a showcase link carries an affiliate commission, it is born with a visible <span class="pr">PR</span> badge — and the commission never picks the item; sourced data does. Today no link here pays commission.</div>
+</main>
+
+<footer><div class="footin">
+<b>SPEND YOUR SALARY</b> · a room of the AGAINDEX house · The shopping is a labelled simulation: no payment happens, no payment data is asked, no order is sent. Prices are those of the sources cited on each item, on the cited dates — markets move every day; check the source before deciding anything real. Salary and cart live only on this device (localStorage).<br>
+<a href="../">← Back home</a> · <a href="../cards/">COLLECT IT</a> · <a href="../contador/">COUNT IT</a> · <a href="../timer/">TIME IT</a>
+</div></footer>
+
+<button id="fab" aria-label="Open cart">🛒 Cart <span class="qtd" id="fabQtd">0</span> <span id="fabTotal">¥0</span></button>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Cart">
+<header><h2>🛒 Your cart</h2><button class="fechar" id="fecharGaveta" aria-label="Close cart">✕</button></header>
+<p class="mentirinha"><b>Make-believe</b> shopping: nothing is charged, nothing is sent. What’s real is the math — in ¥ and in lifetime.</p>
+<div class="lista" id="lista"></div>
+<div class="rodape-gaveta">
+<div class="soma"><span>Subtotal</span><b id="gSub">¥0</b></div>
+<div class="soma"><span>In lifetime</span><b id="gTempo">0 days</b></div>
+<div class="soma"><span>Of the salary</span><b id="gPct">0%</b></div>
+<div class="soma grande"><span>Left this month</span><span id="gFalta">¥296,600</span></div>
+<button id="checkout" disabled>Close the make-believe purchase →</button>
+<button class="limpar" id="limpar">Empty the cart</button>
+</div>
+</aside>
+
+<section id="palco" aria-label="Make-believe checkout">
+<div class="palco-in">
+<div class="kicker">CHECKOUT · MAKE-BELIEVE</div>
+<div class="passo-txt" id="passoTxt">Checking the cart…</div>
+<p class="passo-sub" id="passoSub">No card, no payment, no real order. Just the math, done calmly.</p>
+<div class="barra-check" id="barraCheck"><i id="barraCheckFill"></i></div>
+<div id="reciboBox"></div>
+<div class="acoes-recibo" id="acoesRecibo" hidden>
+<button class="principal" id="compartilhar">Share the receipt</button>
+<button id="copiar">Copy the text</button>
+<button id="deNovo">Spend again</button>
+<button id="voltarVitrine">Back to the showcase</button>
+</div>
+<p class="passo-sub" id="recadoRecibo" style="margin-top:16px"></p>
+</div>
+</section>
+
+<script>
+"use strict";
+/* ===== dado real do repo: cards SNKRDUNK (casa/cards/), banhos lidos pela frota, cesta MAFF ===== */
+const ITENS=[
+{id:"kaede",cat:"Baths",nome:"Bath at Kaede no Yu — Yudanaka, Nagano",jp:"楓の湯 · adult, day visit",preco:500,glifo:"♨️",cor:"#0e7490",fonte:"City’s official page, read by the fleet",data:"2026-11-19",link:"../../../diretorio/en/banhos.html",linkTxt:"see the baths file"},
+{id:"echigoya",cat:"Baths",nome:"Private bath at Echigoya — Kakuma Onsen",jp:"越後屋 · day visit, with reservation",preco:500,glifo:"🛁",cor:"#155e75",fonte:"Fleet reading — price to re-confirm at the source",data:"2026-11-19",link:"../../../diretorio/en/banhos.html",linkTxt:"see the baths file",rotulo:"TO RE-CONFIRM"},
+{id:"kosha",cat:"Baths",nome:"Bath at Kōsha no Yu — Kitashiga, Nagano",jp:"高社之湯 · adult, winter rate",preco:1000,glifo:"♨️",cor:"#0369a1",fonte:"Fleet reading at the house’s source",data:"2026-11-19",link:"../../../diretorio/en/banhos.html",linkTxt:"see the baths file"},
+{id:"franky",cat:"Cards",nome:"Franky L-P — One Piece",jp:"フランキー L-P · OP18 · condition A",preco:2000,glifo:"🃏",cor:"#0369a1",fonte:"SNKRDUNK —相場 general market",data:"2026-11-25",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"arroz",cat:"Basket",nome:"Rice 5 kg — supermarket average",jp:"basket of life · tax included",preco:2747,glifo:"🍚",cor:"#b45309",fonte:"MAFF — weekly supermarket POS series",data:"week of 2026-11-02–08"},
+{id:"marshadow",cat:"Cards",nome:"Marshadow AR — Pokémon",jp:"マーシャドー AR · M1L 069/063 · PSA 10",preco:13911,glifo:"🃏",cor:"#374151",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"gardevoir",cat:"Cards",nome:"Mega Gardevoir ex SR — Pokémon",jp:"メガサーナイトex SR · M1S 078/063 · PSA 10",preco:15000,glifo:"🃏",cor:"#be185d",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"gengar",cat:"Cards",nome:"Mega Gengar ex — Pokémon",jp:"メガゲンガーex · MBG 003/021 · PSA 10",preco:25400,glifo:"🃏",cor:"#4c1d95",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"greninja",cat:"Cards",nome:"Greninja ex SAR — Pokémon",jp:"ゲッコウガex SAR · SV5a 090/066 · PSA 10",preco:49662,glifo:"🃏",cor:"#155e75",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"loki",cat:"Cards",nome:"Loki SEC-P (Amano) — One Piece",jp:"ロキ SEC-P · OP18 · condition A",preco:53000,glifo:"🃏",cor:"#92400e",fonte:"SNKRDUNK —相場 general market",data:"2026-11-25",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"robin",cat:"Cards",nome:"Nico Robin SR-SP — One Piece",jp:"ニコ・ロビン SR-SP · OP18 · condition A",preco:95000,glifo:"🃏",cor:"#6d28d9",fonte:"SNKRDUNK —相場 general market",data:"2026-11-25",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"shamrock",cat:"Cards",nome:"Shamrock SEC-P (Amano, foil) — One Piece",jp:"シャムロック聖 SEC-P · OP18-119 · condition A",preco:110000,glifo:"🃏",cor:"#065f46",fonte:"SNKRDUNK —相場 general market",data:"2026-11-25",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"lillie",cat:"Cards",nome:"Lillie's Determination SAR — Pokémon",jp:"リーリエの決心 SAR · M1L 091/063 · PSA 10",preco:152730,glifo:"🃏",cor:"#0ea5e9",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"victini",cat:"Cards",nome:"Victini P (promo) — Pokémon",jp:"ビクティニ P · SV-P 288 · PSA 10",preco:170427,glifo:"🃏",cor:"#dc2626",fonte:"SNKRDUNK — PSA10 average Jan–Sep",data:"2026-09-30",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"charizard-r",cat:"Cards",nome:"Charizard R 1ED — Pokémon",jp:"リザードン R :1ED · CP6 011/087 · PSA 10",preco:179999,glifo:"🔥",cor:"#ea580c",fonte:"SNKRDUNK — last PSA10 sale",data:"2026-11-23",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"gunko",cat:"Cards",nome:"Gunko SR-SP — One Piece",jp:"軍子宮 SR-SP · OP18-065 · condition A",preco:360000,glifo:"🃏",cor:"#1e3a8a",fonte:"SNKRDUNK —相場 general market, ranking",data:"2026-11-25",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"charizard-ex",cat:"Cards",nome:"Charizard EX SR 1ED — Pokémon",jp:"リザードンEX SR :1ED · CP6 090/087 · PSA 10",preco:570000,glifo:"🔥",cor:"#991b1b",fonte:"SNKRDUNK — PSA10 sales",data:"2026-11-19",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"shanks",cat:"Cards",nome:"Shanks SEC-P (Serial, Akagami) — One Piece",jp:"シャンクス SEC-P · OP01-120 · PSA 10",preco:666000,glifo:"🃏",cor:"#b91c1c",fonte:"SNKRDUNK — recent PSA10 sales",data:"2026-12-04",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"dragonite",cat:"Cards",nome:"Dragonite V Alt Art — Pokémon",jp:"カイリューV SA · S7R 074/067 · PSA 10",preco:null,glifo:"🃏",cor:"#b45309",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"blueeyes",cat:"Cards",nome:"Blue-Eyes White Dragon (25th) — Yu-Gi-Oh!",jp:"青眼の白龍 · QCCP-JP001 · PSA 10",preco:null,glifo:"🐉",cor:"#1d4ed8",link:"../cards/",linkTxt:"see in COLLECT IT"},
+{id:"ohtani",cat:"Cards",nome:"Shohei Ohtani Rookie (Topps Chrome) — Sports",jp:"大谷翔平 RC · 2018 #150 · PSA 10",preco:null,glifo:"⚾",cor:"#065f46",link:"../cards/",linkTxt:"see in COLLECT IT"}
+];
+const DIAS_MES=20, HORAS_DIA=8;
+const $=id=>document.getElementById(id);
+const yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
+const reduzido=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let salario=296600, carrinho={}, filtro="tudo", ordem="vitrine", salarioSalvo=false;
+try{
+  const s=JSON.parse(localStorage.getItem("agx-salario")||"null");
+  if(s&&s.salario>0){salario=s.salario;salarioSalvo=true;}
+  if(s&&s.carrinho)carrinho=s.carrinho;
+}catch(e){}
+function recolherRegua(){$("regua").classList.add("recolhida");}
+function abrirRegua(){$("regua").classList.remove("recolhida");}
+function salvar(){try{localStorage.setItem("agx-salario",JSON.stringify({salario: salario,carrinho:carrinho}));}catch(e){}}
+function horasDe(v){return v/(salario/(DIAS_MES*HORAS_DIA));}
+function tempoTxt(v){
+  const h=horasDe(v);
+  if(h<1)return Math.max(1,Math.round(h*60))+" min of work";
+  if(h<HORAS_DIA)return (Math.round(h*10)/10).toLocaleString("en-US")+" h of work";
+  const d=h/HORAS_DIA;
+  return (Math.round(d*10)/10).toLocaleString("en-US")+(d<1.05?" day":" days")+" of work";
+}
+function total(){let t=0,q=0;for(const id in carrinho){const it=ITENS.find(i=>i.id===id);if(it&&it.preco!=null){t+=it.preco*carrinho[id];q+=carrinho[id];}}return{total:t,qtd:q};}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function renderVitrine(){
+  let lista=ITENS.filter(i=>filtro==="tudo"||i.cat===filtro);
+  if(ordem==="menor")lista=[...lista].sort((a,b)=>(a.preco??Infinity)-(b.preco??Infinity));
+  if(ordem==="maior")lista=[...lista].sort((a,b)=>(b.preco??-1)-(a.preco??-1));
+  $("conta").textContent=lista.length+" items · "+lista.filter(i=>i.preco!=null).length+" with price and source · "+lista.filter(i=>i.preco==null).length+" NOT STATED";
+  $("grid").innerHTML=lista.map(it=>{
+    const noCarrinho=carrinho[it.id]||0;
+    const precoHtml=it.preco!=null
+      ?`<div class="preco">${yen(it.preco)} <small>· ${tempoTxt(it.preco)}</small></div>
+        <div class="tempo">${(it.preco/salario*100).toLocaleString("en-US",{maximumFractionDigits:1})}% of salary</div>`
+      :`<div class="preco naodiz">NOT STATED</div><div class="tempo naodiz">no checked price at the source — doesn’t enter the cart</div>`;
+    const fonteHtml=it.preco!=null
+      ?`<div class="fonte"><b>Source:</b> ${esc(it.fonte)} · ${esc(it.data)}${it.rotulo?` · <span class="pr">${esc(it.rotulo)}</span>`:""}${it.link?`<br><a href="${it.link}">${esc(it.linkTxt)} →</a>`:""}</div>`
+      :`<div class="fonte">Price not yet read with source and date. When the fleet checks it, the price lands here.${it.link?`<br><a href="${it.link}">${esc(it.linkTxt)} →</a>`:""}</div>`;
+    const botao=it.preco!=null
+      ?`<button class="add" data-add="${it.id}">Throw in the cart${noCarrinho?` · ${noCarrinho} in cart`:""}</button>`
+      :`<button class="add" disabled title="No sourced price, no cart — house rule">No price, no cart</button>`;
+    return `<article class="item">
+      <div class="arte" style="background:linear-gradient(150deg,${it.cor},#14100a 130%)">
+        <span class="cat">${esc(it.cat.toUpperCase())}</span><span class="glifo" aria-hidden="true">${it.glifo}</span><span class="cod">house art</span>
+      </div>
+      <div class="corpo"><div class="nome">${esc(it.nome)}</div><div class="jp">${esc(it.jp)}</div>
+      ${precoHtml}${fonteHtml}${botao}</div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",ev=>adicionar(b.dataset.add,ev.currentTarget)));
+}
+
+function renderRegua(){
+  const {total:t,qtd}=total();
+  const falta=salario-t, pct=salario?t/salario*100:0;
+  $("mGasto").textContent=yen(t);
+  $("mPct").textContent="("+pct.toLocaleString("en-US",{maximumFractionDigits:1})+"% of salary)";
+  $("mFalta").textContent=(falta<0?"−":"")+yen(Math.abs(falta));
+  $("mBarra").style.width=Math.min(100,pct)+"%";
+  $("medidor").classList.toggle("estourou",falta<0);
+  $("mTempo").innerHTML=t===0
+    ?"Empty cart: <b>0 days</b> of your life committed. For now."
+    :falta<0
+      ?`You already spent <b>${tempoTxt(t)}</b> — and went past the salary by <b>${tempoTxt(-falta)}</b>. The month ended before the cart did.`
+      :`That’s <b>${tempoTxt(t)}</b> of your life. <b>${tempoTxt(falta)}</b> of salary left to live the rest of the month.`;
+  $("fabQtd").textContent=qtd;
+  $("fabTotal").textContent=yen(t);
+  $("salMini").textContent=yen(salario);
+  document.querySelectorAll(".preset").forEach(p=>p.classList.toggle("on",+p.dataset.sal===salario));
+}
+
+function renderCarrinho(){
+  const {total:t,qtd}=total();
+  const falta=salario-t;
+  const ids=Object.keys(carrinho).filter(id=>carrinho[id]>0);
+  $("lista").innerHTML=ids.length?ids.map(id=>{
+    const it=ITENS.find(i=>i.id===id),q=carrinho[id];
+    return `<div class="linha-item">
+      <div class="mini-arte" style="background:linear-gradient(150deg,${it.cor},#14100a 130%)">${it.glifo}</div>
+      <div class="info"><div class="n">${esc(it.nome)}</div><div class="t">${yen(it.preco)} each · ${tempoTxt(it.preco*q)}</div></div>
+      <div class="qtd-ctl"><button data-menos="${id}" aria-label="Remove one">−</button><b>${q}</b><button data-mais="${id}" aria-label="Add one">+</button></div>
+      <div class="p">${yen(it.preco*q)}</div></div>`;
+  }).join(""):`<div class="vazio">🛒<br><b>Empty cart.</b><br>Close this drawer and throw something from the showcase in here. Make-believe, no guilt — it’s the math that bites.</div>`;
+  $("gSub").textContent=yen(t);
+  $("gTempo").textContent=t?tempoTxt(t):"0 days";
+  $("gPct").textContent=(salario?t/salario*100:0).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+  $("gFalta").textContent=(falta<0?"−":"")+yen(Math.abs(falta));
+  $("gFalta").style.color=falta<0?"#c81e1e":"#1d7a3a";
+  $("checkout").disabled=qtd===0;
+  document.querySelectorAll("[data-mais]").forEach(b=>b.onclick=()=>{carrinho[b.dataset.mais]++;atualizar();});
+  document.querySelectorAll("[data-menos]").forEach(b=>b.onclick=()=>{const id=b.dataset.menos;carrinho[id]--;if(carrinho[id]<=0)delete carrinho[id];atualizar();});
+}
+function atualizar(){salvar();renderVitrine();renderRegua();renderCarrinho();}
+
+function voarParaCarrinho(origemEl,it){
+  const fab=$("fab");
+  if(reduzido||!origemEl){fab.animate([{transform:"scale(1)"},{transform:"scale(1.07)"},{transform:"scale(1)"}],{duration:280,easing:"ease-out"});return;}
+  const card=origemEl.closest(".item"), arte=card?card.querySelector(".arte"):origemEl;
+  const a=arte.getBoundingClientRect(), f=fab.getBoundingClientRect();
+  const clone=document.createElement("div");
+  clone.className="voa";clone.textContent=it.glifo;
+  clone.style.background=`linear-gradient(150deg,${it.cor},#14100a 130%)`;
+  const w=Math.min(a.width,120),h=w*0.75;
+  clone.style.width=w+"px";clone.style.height=h+"px";
+  clone.style.left=(a.left+a.width/2-w/2)+"px";clone.style.top=(a.top+a.height/2-h/2)+"px";
+  document.body.appendChild(clone);
+  const dx=(f.left+f.width/2)-(a.left+a.width/2), dy=(f.top+f.height/2)-(a.top+a.height/2);
+  const anim=clone.animate([
+    {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},
+    {transform:`translate(${dx*0.55}px,${dy*0.55-90}px) scale(.62) rotate(-7deg)`,opacity:1,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) scale(.14) rotate(4deg)`,opacity:.85}
+  ],{duration:640,easing:"cubic-bezier(.32,.72,0,1)"});
+  anim.onfinish=()=>{clone.remove();
+    const q=$("fabQtd");q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop");
+    fab.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"});
+  };
+}
+function adicionar(id,el){
+  const it=ITENS.find(i=>i.id===id);
+  if(!it||it.preco==null)return;
+  carrinho[id]=(carrinho[id]||0)+1;
+  voarParaCarrinho(el,it);
+  atualizar();
+}
+
+/* salário — escolher recolhe o bloco e libera a vitrine */
+document.querySelectorAll(".preset").forEach(p=>p.addEventListener("click",()=>{salario=+p.dataset.sal;$("salExato").value="";atualizar();recolherRegua();}));
+$("salAplicar").addEventListener("click",()=>{
+  const v=Math.floor(+$("salExato").value);
+  if(v>0){salario=v;atualizar();recolherRegua();}
+  else{$("salExato").focus();$("salExato").placeholder="Enter an amount in ¥";}
+});
+$("salExato").addEventListener("keydown",e=>{if(e.key==="Enter")$("salAplicar").click();});
+$("salFechar").addEventListener("click",()=>{atualizar();recolherRegua();});
+$("salTrocar").addEventListener("click",abrirRegua);
+if(salarioSalvo)recolherRegua();
+
+/* filtros */
+document.querySelectorAll("#filtros .chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll("#filtros .chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");filtro=c.dataset.cat;renderVitrine();
+}));
+$("ord").addEventListener("change",e=>{ordem=e.target.value;renderVitrine();});
+
+/* gaveta */
+function abrirGaveta(){$("veu").classList.add("aberto");$("gaveta").classList.add("aberta");}
+function fecharGaveta(){$("veu").classList.remove("aberto");$("gaveta").classList.remove("aberta");}
+$("fab").addEventListener("click",abrirGaveta);
+$("fecharGaveta").addEventListener("click",fecharGaveta);
+$("veu").addEventListener("click",fecharGaveta);
+$("limpar").addEventListener("click",()=>{carrinho={};atualizar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharGaveta();}});
+
+/* checkout de mentirinha + recibo */
+let reciboTexto="";
+$("checkout").addEventListener("click",()=>{
+  const {total:t,qtd}=total();
+  if(qtd===0)return;
+  fecharGaveta();
+  const palco=$("palco");palco.classList.add("aberto");palco.scrollTop=0;
+  document.body.style.overflow="hidden";
+  $("acoesRecibo").hidden=true;$("reciboBox").innerHTML="";$("recadoRecibo").textContent="";
+  const falta=salario-t;
+  const passos=[
+    ["Checking the cart…",qtd+(qtd===1?" item":" itens")+" · "+yen(t)+" · "+tempoTxt(t)+" of your life."],
+    ["Setting it aside on the make-believe shelf…","No real stock was touched. No seller was notified."],
+    ["Going through the till that doesn’t exist…","No card, no payment. The till only does the math — and the math is real."],
+    [falta<0?"The salary didn’t cover it.":"Make-believe purchase complete.",falta<0?yen(-falta)+" short — "+tempoTxt(-falta)+" beyond the month. The receipt tells the story.":yen(falta)+" left — "+tempoTxt(falta)+" of salary to live the rest of the month."]
+  ];
+  let i=0;
+  const mostrarPasso=()=>{
+    $("passoTxt").textContent=passos[i][0];
+    $("passoSub").textContent=passos[i][1];
+    $("barraCheckFill").style.width=((i+1)/passos.length*100)+"%";
+    i++;
+    if(i<passos.length)setTimeout(mostrarPasso,reduzido?350:950);
+    else setTimeout(()=>mostrarRecibo(t,qtd,falta),reduzido?200:700);
+  };
+  mostrarPasso();
+});
+function mostrarRecibo(t,qtd,falta){
+  const ids=Object.keys(carrinho).filter(id=>carrinho[id]>0);
+  const linhas=ids.map(id=>{
+    const it=ITENS.find(i=>i.id===id),q=carrinho[id];
+    return `<tr><td>${esc(it.nome)}${q>1?" × "+q:""}<span class="rt">${tempoTxt(it.preco*q)} · source: ${esc(it.fonte)}, ${esc(it.data)}</span></td><td class="v">${yen(it.preco*q)}</td></tr>`;
+  }).join("");
+  const pct=(t/salario*100).toLocaleString("en-US",{maximumFractionDigits:1});
+  const hoje=new Date().toLocaleDateString("en-US");
+  $("reciboBox").innerHTML=`<div class="recibo" id="recibo">
+    <div class="cab"><div class="marca">AGAINDEX<b>.</b></div><h3>🧾 Make-believe receipt</h3>
+    <p>SPEND YOUR SALARY · ${hoje} · no payment happened</p></div>
+    <table>${linhas}</table>
+    <div class="tot">
+      <div class="soma"><span>Monthly salary (chosen ruler)</span><b>${yen(salario)}</b></div>
+      <div class="soma grande"><span>Total spent</span><span>${yen(t)}</span></div>
+      <div class="soma"><span>In lifetime</span><b>${tempoTxt(t)} (${pct}% of salary)</b></div>
+      <div class="soma"><span>${falta<0?"Went past the salary by":"Left this month"}</span><b style="color:${falta<0?"#c81e1e":"#1d7a3a"}">${yen(Math.abs(falta))} · ${tempoTxt(Math.abs(falta))}</b></div>
+    </div>
+    <div style="text-align:center"><span class="carimbo${falta<0?" estourou":""}">${falta<0?"BLEW THE SALARY":"PAID MAKE-BELIEVE"}</span></div>
+    <div class="barras" aria-hidden="true"></div>
+    <p class="pe">Lifetime premise: 20 days × 8 h per month.<br>Prices with source and date, item by item, above.<br>Thanks for spending without spending. Come back anytime.</p>
+  </div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("recibo").classList.add("saiu")));
+  $("acoesRecibo").hidden=false;
+  reciboTexto=`🧾 I SPENT MY SALARY (make-believe) — AGAINDEX\n`+
+    ids.map(id=>{const it=ITENS.find(i=>i.id===id);return `• ${it.nome}${carrinho[id]>1?" × "+carrinho[id]:""} — ${yen(it.preco*carrinho[id])} (${tempoTxt(it.preco*carrinho[id])})`;}).join("\n")+
+    `\nTotal: ${yen(t)} = ${tempoTxt(t)} (${pct}% of the ${yen(salario)} salary)\n`+
+    (falta<0?`I went past the salary by ${yen(-falta)} (${tempoTxt(-falta)}).`:`${yen(falta)} left (${tempoTxt(falta)}) for the rest of the month.`)+
+    `\nMake-believe shopping, real math: https://wrongandugly.github.io/Karutaro/casa/en/gaste-salario/`;
+}
+function fecharPalco(){$("palco").classList.remove("aberto");document.body.style.overflow="";}
+$("voltarVitrine").addEventListener("click",fecharPalco);
+$("deNovo").addEventListener("click",()=>{carrinho={};atualizar();fecharPalco();window.scrollTo({top:0,behavior:reduzido?"auto":"smooth"});});
+$("copiar").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(reciboTexto);$("recadoRecibo").textContent="Receipt copied — paste it anywhere. 📋";}
+  catch(e){$("recadoRecibo").textContent=reciboTexto;}
+});
+$("compartilhar").addEventListener("click",async()=>{
+  if(navigator.share){try{await navigator.share({title:"I spent my salary (make-believe)",text:reciboTexto});}catch(e){}}
+  else $("copiar").click();
+});
+
+atualizar();
+</script>
+</body></html>
