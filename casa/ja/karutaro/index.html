@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARUTARO カルタロ — 頼めば、探しに行く。</title>
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#ffffff; --red:#BB141D; --grey:#6f6f6f;
+    --soft:#f4f4f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+    background:#e9e9e6; color:var(--ink)}
+  .phone{max-width:430px; margin:0 auto; background:var(--paper);
+    min-height:100vh; box-shadow:0 0 0 1px #ccc}
+  header{border-bottom:3px solid var(--ink); padding:18px 20px 14px;
+    display:flex; justify-content:space-between; align-items:flex-end}
+  .wordmark{font-size:34px; font-weight:900; letter-spacing:-1.5px; line-height:.95}
+  .wordmark .dot{color:var(--red)}
+  .tagline{font-size:11px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; margin-top:5px}
+  .hamb{font-size:22px; font-weight:900; line-height:1; padding-bottom:4px}
+  .subbar{display:flex; justify-content:space-between; gap:10px; padding:8px 20px;
+    border-bottom:1px solid var(--ink);
+    font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase}
+  .subbar .live{color:var(--red); text-align:right}
+  .kicker{font-size:11px; font-weight:900; letter-spacing:2.4px; text-transform:uppercase; color:var(--red)}
+  /* ---------- character ---------- */
+  .char{text-align:center; flex:none}
+  .char img{height:122px; width:auto; display:block; margin:0 auto; transform-origin:50% 90%}
+  .char .cap{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--grey); margin-top:4px; max-width:140px; line-height:1.35}
+  @keyframes kbob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
+  @keyframes khunt{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+  @keyframes kfound{0%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}55%{transform:translateY(0)}75%{transform:translateY(-5px)}}
+  @keyframes kwatch{0%,100%{transform:translateY(3px) rotate(1deg)}50%{transform:translateY(1px) rotate(.4deg)}}
+  .st-procurando{animation:kbob 3s ease-in-out infinite}
+  .st-cacando{animation:khunt .9s ease-in-out infinite}
+  .st-achou{animation:kfound 1.2s ease-in-out infinite}
+  .st-vigiando{animation:kwatch 4.5s ease-in-out infinite}
+  /* ---------- form ---------- */
+  .talk{margin:22px 20px 0; border:3px solid var(--ink); padding:18px 16px 16px}
+  .talk h2{font-size:21px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .talk p{font-size:13px; color:#333; line-height:1.45; margin:6px 0 12px}
+  .field{border:2px solid var(--ink); padding:9px 12px; margin-bottom:9px}
+  .field .lab{font-size:10px; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--grey)}
+  .field input{border:none; outline:none; width:100%; font-size:16px; font-weight:700;
+    margin-top:3px; font-family:inherit; background:transparent; color:var(--ink)}
+  .field input::placeholder{color:#a9a9a4; font-weight:400}
+  .field select{border:none; outline:none; width:100%; font-size:16px; font-weight:700;
+    margin-top:3px; font-family:inherit; background:transparent; color:var(--ink)}
+  /* ---------- fact delivery ---------- */
+  .fact{border-bottom:1px solid #d8d8d4; padding:14px 0}
+  .fact .fname{font-size:16px; font-weight:900; line-height:1.3}
+  .fact .fname a{color:var(--ink); text-decoration:none; border-bottom:2px solid var(--red)}
+  .fact .ans{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:9px}
+  .fact .flab{font-size:13.5px; font-weight:700}
+  .fchip{font-size:10.5px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase;
+    padding:5px 9px; border:2px solid var(--ink); white-space:nowrap}
+  .fchip.sim{background:var(--red); border-color:var(--red); color:#fff}
+  .fchip.nao{background:var(--ink); color:#fff}
+  .fchip.diz{color:var(--grey); border-color:#c9c9c4}
+  .fact .fquote{font-size:12.5px; color:#444; line-height:1.55; margin-top:5px; font-style:italic}
+  .fact .fm{font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:8px}
+  .postbtn{display:block; width:100%; text-align:center; background:var(--red); color:#fff;
+    border:none; cursor:pointer; font-size:15px; font-weight:900; letter-spacing:2px;
+    text-transform:uppercase; padding:15px 0; margin-top:4px; font-family:inherit}
+  .talk .fine{font-size:11px; color:var(--grey); text-align:center; margin-top:9px; line-height:1.5}
+  .talk .ok{font-size:13px; font-weight:900; color:var(--red); text-align:center; margin-top:9px; display:none}
+  /* ---------- poster ---------- */
+  .hunt{padding:22px 20px 6px}
+  .hunt h1{font-size:27px; font-weight:900; line-height:1.08; letter-spacing:-.5px; margin:8px 0 6px}
+  .hunt .spec{font-size:14px; color:#222; line-height:1.45}
+  .hunt .spec b{font-weight:900}
+  .statusrow{display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap}
+  .chip{border:2px solid var(--ink); padding:5px 10px; font-size:11px; font-weight:900;
+    letter-spacing:1px; text-transform:uppercase; background:var(--paper)}
+  .chip.red{background:var(--red); border-color:var(--red); color:#fff}
+  .chip.solid{background:var(--ink); color:#fff}
+  .ceiling{font-size:34px; font-weight:900; letter-spacing:-1px; color:var(--red); margin-top:6px}
+  .ceiling small{font-size:12px; font-weight:700; letter-spacing:.5px; color:var(--grey)}
+  /* ---------- delivery ---------- */
+  .delivery{padding:14px 20px 4px}
+  .delivery-head{display:flex; justify-content:space-between; align-items:baseline;
+    border-top:3px solid var(--ink); padding-top:14px; margin-bottom:4px}
+  .delivery-head h2{font-size:19px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .delivery-head .when{font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey)}
+  .counts{font-size:13px; line-height:1.55; color:#262626; padding:10px 0 2px}
+  .counts b{font-weight:900}
+  .fit{display:flex; gap:12px; border-bottom:1px solid #d8d8d4; padding:14px 0}
+  .fit img{width:74px; height:74px; object-fit:cover; flex:none; border:2px solid var(--ink); background:var(--soft)}
+  .fit .noimg{width:74px; height:74px; flex:none; border:2px solid var(--ink); background:var(--soft);
+    display:flex; align-items:center; justify-content:center; font-size:22px}
+  .fit .body{flex:1; min-width:0}
+  .fit .num{font-size:10px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .fit .t{font-size:14.5px; font-weight:900; line-height:1.3; margin:3px 0}
+  .fit .p{font-size:21px; font-weight:900; letter-spacing:-.5px}
+  .fit .m{font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:3px}
+  .fit .open{display:inline-block; margin-top:7px; background:var(--ink); color:#fff; text-decoration:none;
+    font-size:10.5px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; padding:7px 12px}
+  /* ---------- quase / discards ---------- */
+  .near-sec{margin-top:22px}
+  .near-head{font-size:15px; font-weight:900; letter-spacing:1px; text-transform:uppercase;
+    border-top:3px solid var(--ink); padding-top:14px}
+  .near-sub{font-size:12.5px; color:var(--grey); line-height:1.5; margin:6px 0 2px}
+  .fit .over{font-size:12px; font-weight:900; color:var(--red); letter-spacing:0; white-space:nowrap}
+  .fit .reason{font-size:12.5px; font-weight:700; color:var(--red); line-height:1.45; margin-top:5px}
+  .verdict{border:3px solid var(--ink); padding:14px 14px 10px; margin:14px 0 4px}
+  .verdict .v-head{font-size:11px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .verdict p{font-size:13.5px; line-height:1.55; color:#262626; margin-top:7px}
+  .verdict p.v-first{font-size:15px; font-weight:900; color:var(--ink); line-height:1.45}
+  .trap{border:2px solid var(--red); padding:14px 14px 12px; margin:14px 0}
+  .trap .num{font-size:11px; font-weight:900; letter-spacing:2px; color:var(--red); text-transform:uppercase}
+  .trap p{font-size:13.5px; line-height:1.55; color:#262626; margin-top:6px}
+  .empty{border:2px dashed #b9b9b3; padding:18px 14px; margin:14px 0; text-align:center}
+  .empty .big{font-size:17px; font-weight:900; line-height:1.35}
+  .empty .small{font-size:12.5px; color:var(--grey); margin-top:5px; line-height:1.5}
+  footer{margin-top:26px; border-top:3px solid var(--ink); padding:14px 20px 26px;
+    font-size:11px; line-height:1.6; color:var(--grey)}
+  footer .fm{font-weight:900; color:var(--ink); letter-spacing:1.5px; text-transform:uppercase; font-size:11px}
+  .clearbtn{background:none; border:none; color:var(--grey); font-size:11px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase; cursor:pointer; text-decoration:underline; padding:4px 0}
+  /* ---------- suas procuras ---------- */
+  .mine{padding:22px 20px 4px}
+  .mine-head{border-top:3px solid var(--ink); padding-top:14px; margin-bottom:4px}
+  .mine-head h2{font-size:19px; font-weight:900; letter-spacing:-.3px; text-transform:uppercase}
+  .mine-head .sub{font-size:12.5px; color:var(--grey); margin-top:4px; line-height:1.5}
+  .mycard{border:3px solid var(--ink); padding:14px; margin:14px 0}
+  .mycard .mq{font-size:19px; font-weight:900; line-height:1.2; letter-spacing:-.3px}
+  .mycard .mmeta{font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--grey); margin-top:4px}
+  .mystat{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .mycard .mdelivery{margin-top:6px}
+  .vitrine-tag{margin:22px 20px 0; font-size:11px; font-weight:900; letter-spacing:2px;
+    text-transform:uppercase; color:var(--grey); border-top:1px solid #d8d8d4; padding-top:14px}
+
+  .langsel{display:flex;gap:2px;flex:none}
+  .langsel a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+    padding:0 8px;font-size:12px;font-weight:700;color:var(--grey);text-decoration:none;border-radius:10px}
+  .langsel a[aria-current="true"]{background:var(--ink);color:#fff}
+  .subbar{flex-wrap:wrap;align-items:center}
+  @media (prefers-reduced-motion:reduce){
+    .st-procurando,.st-cacando,.st-achou,.st-vigiando{animation:none}
+  }
+</style>
+<meta name="agx-build" content="2026-12-12-karutaro">
+</head>
+<body>
+<div class="phone">
+
+  <header>
+    <div>
+      <div class="wordmark">KARUTARO<span class="dot">.</span></div>
+      <div class="tagline">カルタロ · 頼めば、探しに行く。</div>
+    </div>
+    <div class="char">
+      <img id="karu-img" class="st-procurando" src="../../../assets/pose-759144caa8.webp" alt="カルタロ">
+      <div class="cap" id="karu-cap">探す準備はできてる。</div>
+    </div>
+    <div class="hamb">≡</div>
+  </header>
+  <div class="subbar">
+    <span>探しものボード · 試作版</span>
+    <nav class="langsel" aria-label="言語 · Language · Língua"><a href="../../../" lang="pt">PT</a><a href="../../en/karutaro/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></nav>
+    <span class="live" id="robot-state">● カルタロ、起きてるところ…</span>
+  </div>
+
+  <!-- ============ TALK TO THE ROBOT ============ -->
+  <section class="talk">
+    <h2>カルタロに頼む</h2>
+    <p>欲しいものも、日本の場所についての事実も、あなたの言葉で一度書くだけ。カルタロが自分で検索を翻訳して、日本のフリマやオークションを探し回り、事実の探しものでは場所の公式ページを読みます。お届けはこのページの下、あなたの探しもののところに届きます。自分で探し続けなくて大丈夫。</p>
+    <form id="want-form">
+      <div class="field"><div class="lab">探してほしいもの</div>
+        <input id="f-what" type="text" placeholder="例：Nintendo Switch、225/65R17のホイール…" required></div>
+      <div class="field"><div class="lab">探しものの種類</div>
+        <select id="f-kind">
+          <option value="produto" selected>商品 — 買いたいもの</option>
+          <option value="fato">事実・場所 — 知りたいこと</option>
+        </select></div>
+      <div class="field"><div class="lab">上限（任意）</div>
+        <input id="f-ceiling" type="number" min="0" inputmode="numeric" placeholder="¥ — 出せる上限"></div>
+      <div class="field"><div class="lab">詳しい条件（任意）</div>
+        <input id="f-details" type="text" placeholder="型番、サイズ、色、決め手になる条件…"></div>
+      <div class="field"><div class="lab">いつまでに（任意）</div>
+        <input id="f-deadline" type="date"></div>
+      <button class="postbtn" type="submit">カルタロを探しに行かせる</button>
+    </form>
+    <div class="ok" id="form-ok">✔ 受け付けたよ！次の巡回でカルタロが拾って、お届けはここに届きます。</div>
+    <div class="fine">無料 · ここで買い物は起きません。ボードは見つけるだけ、交渉は売り手と直接どうぞ。お届けのメモは狩人自身の言葉（ポルトガル語）で届きます。</div>
+  </section>
+
+  <!-- ============ SUAS PROCURAS ============ -->
+  <section class="mine" id="mine" style="display:none">
+    <div class="mine-head">
+      <h2>あなたの探しもの</h2>
+      <div class="sub">この端末の中に保存されます。進み具合はカルタロが自分で更新するので、ページを開いたままにしておけばお届けがここに現れます。</div>
+    </div>
+    <div id="mine-list"></div>
+  </section>
+
+  <div class="vitrine-tag" id="vitrine-tag" style="display:none">見本 — カルタロの最新のお届け</div>
+
+  <!-- ============ CURRENT WANT POSTER ============ -->
+  <section class="hunt" id="poster" style="display:none">
+    <div class="kicker" id="poster-kicker">探しもの No. 001</div>
+    <h1 id="poster-what"></h1>
+    <p class="spec" id="poster-spec"></p>
+    <div class="ceiling" id="poster-ceiling"></div>
+    <div class="statusrow" id="poster-chips"></div>
+  </section>
+
+  <!-- ============ DELIVERY ============ -->
+  <section class="delivery" id="delivery" style="display:none">
+    <div class="delivery-head">
+      <h2>カルタロのお届け</h2>
+      <span class="when" id="delivery-when"></span>
+    </div>
+    <div id="delivery-body"></div>
+  </section>
+
+  <section class="delivery" id="virgin">
+    <div class="empty">
+      <div class="big">まだ探しものはありません。カルタロに頼んでみて。</div>
+      <div class="small">ボードはまだ真っ白。上の欄に欲しいものを書けば、カルタロがすぐ探しに出かけます。</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fm">KARUTARO. — 頼めば、探しに行く。</div>
+    カルタロのボード · Wrong and Ugly.<br>
+    読むのは公開ページだけ。買ったり、売り手に連絡したりはしません。<br>
+    探し回る場所： Yahoo! Auctions · Yahoo!フリマ · Mercari · Rakuten · Jimoty · Up Garage · Hard Off · Treasure Factory · eBay.
+  </footer>
+
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const yen = n => n === null || n === undefined ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
+const pad = n => String(n).padStart(3, "0");
+const POSES = {
+  procurando: "../../../assets/pose-759144caa8.webp",
+  cacando: "../../../assets/pose-70e2f0d6f3.webp",
+  achou: "../../../assets/pose-0611d5b213.webp",
+  vigiando: "../../../assets/pose-70d7e3d2b8.webp"
+};
+const CAPTIONS = {
+  procurando: "探す準備はできてる。",
+  cacando: "探してる…",
+  achou: "見つけた！お届けを見て 👇",
+  vigiando: "見張り中 — まだ新しいものはない。"
+};
+function setPose(state, cap){
+  const img = $("karu-img");
+  if(!img) return;
+  if(POSES[state]) img.src = POSES[state];
+  img.className = "st-" + state;
+  $("karu-cap").textContent = cap || CAPTIONS[state] || "";
+}
+const curto = w => { w = (w || "").trim(); return w.length > 46 ? w.slice(0, 46) + "…" : w; };
+function kindLabel(f){
+  if(f.kind !== "auction") return "";
+  return f.buyout ? " · オークション — 即決" : " · 現在の入札";
+}
+function fmtDate(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("ja-JP") + " · " + d.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+}
+async function loadState(){
+  let st;
+  try{
+    const r = await fetch("../../../board.json", {cache:"no-store"});
+    st = await r.json();
+  }catch(e){
+    $("robot-state").textContent = "● カルタロは今オフライン。1分ほどして、もう一度どうぞ";
+    setPose("procurando");
+    return;
+  }
+  render(st);
+}
+function render(st){
+  const want = st.want, res = st.results;
+  const has = want && want.active && want.what;
+  $("virgin").style.display = has ? "none" : "block";
+  $("vitrine-tag").style.display = has ? "block" : "none";
+  $("poster").style.display = has ? "block" : "none";
+  $("delivery").style.display = has ? "block" : "none";
+  if(!has){
+    $("robot-state").textContent = "● カルタロは探しものを待ってる";
+    setPose("procurando");
+    return;
+  }
+  $("robot-state").textContent = res && res.swept_at
+    ? "● 最後の巡回 " + fmtDate(res.swept_at)
+    : "● 探しものを受け付けた。最初の巡回はもうすぐ";
+  if(!res || !res.swept_at) setPose("cacando", "探してる：" + curto(want.what) + "…");
+  else if((res.fits && res.fits.length) || (res.kind === "fato" && res.answered > 0)) setPose("achou", "見つけた：" + curto(want.what) + " 👇");
+  else setPose("vigiando");
+  $("poster-kicker").textContent = "探しもの No. " + pad(want.number || 1);
+  $("poster-what").textContent = want.what;
+  let spec = "";
+  if(want.details) spec += want.details + " ";
+  if(want.deadline) spec += "· 期限 <b>" + want.deadline + "</b>";
+  $("poster-spec").innerHTML = spec;
+  $("poster-ceiling").innerHTML = want.ceiling
+    ? yen(want.ceiling) + " <small>上限 — これを超えたものは「あと少し」にだけ出ます</small>"
+    : "<small>上限なし</small>";
+  $("poster-chips").innerHTML =
+    '<span class="chip red">探してる</span>' +
+    '<span class="chip">1時間ごとに全巡回</span>' +
+    '<span class="chip solid">投稿 ' + fmtDate(want.posted_at) + '</span>';
+  // delivery
+  const body = $("delivery-body");
+  if(!res || !res.swept_at){
+    $("delivery-when").textContent = "";
+    body.innerHTML = '<div class="empty"><div class="big">カルタロはまだ巡回してない。</div>' +
+      '<div class="small">最初のお届けは次の巡回で現れます。頼めばすぐ出かけて、全巡回は1時間ごと。見張りは続いてる。</div></div>';
+    return;
+  }
+  $("delivery-when").textContent = "最後の巡回 " + fmtDate(res.swept_at);
+  body.innerHTML = deliveryHtml(res);
+}
+function deliveryHtml(res){
+  let h = '';
+  if(res.verdict && res.verdict.length){
+    h += '<div class="verdict"><div class="v-head">カルタロのまとめ</div>' +
+      res.verdict.map((line, i) => '<p class="' + (i === 0 ? 'v-first' : '') + '">' + escapeHtml(line) + '</p>').join("") +
+      '</div>';
+  }
+  if(res.kind === "fato"){
+    h += factHtml(res);
+    return h;
+  }
+  h += '<p class="counts">カルタロは<b>' + res.swept + '件</b>を見て、<b>' +
+    res.rejected + '件</b>を外し（上限超え・条件違い・重複）、<b>' +
+    res.fits_total + '件</b>を残しました。</p>';
+  if(res.fits && res.fits.length){
+    res.fits.forEach((f, i) => {
+      h += '<div class="fit">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">見つけたもの ' + pad(i+1) + '</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + '</div>' +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">出品ページを開く</a>' +
+        '</div></div>';
+    });
+  } else {
+    h += '<div class="empty"><div class="big">まだ何も見つかってない。見張りは続く。</div>' +
+      '<div class="small">今回の巡回では、上限と条件に合うものはありませんでした。探しものは生きてます。</div></div>';
+  }
+  const nearList = (res.near || []).concat(res.unconfirmed || []);
+  if(nearList.length){
+    h += '<div class="near-sec"><div class="near-head">あと少し — 上限超え、または未確認</div>' +
+      '<p class="near-sub">これは確定した「見つけたもの」ではありません。上限を超えたか、タイトルだけでは合うか確かめられなかったもの。理由と一緒にここに置くので、決めるのはあなたです。</p>';
+    nearList.forEach((f, i) => {
+      h += '<div class="fit near-item">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">あと少し ' + pad(i+1) + '</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + (f.over ? ' <span class="over">+' + yen(f.over) + ' 上限超え</span>' : '') + '</div>' +
+        (f.reason ? '<div class="reason">✕ 外した理由：' + escapeHtml(f.reason) + '</div>' : '') +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">出品ページを開く</a>' +
+        '</div></div>';
+    });
+    h += '</div>';
+  }
+  if(res.examples && res.examples.length){
+    h += '<div class="near-sec"><div class="near-head">ふるい分けの実例</div>' +
+      '<p class="near-sub">今回の巡回でカルタロが外した出品の例。基準がどう働くか見えます。</p>';
+    res.examples.forEach(f => {
+      h += '<div class="fit near-item">' +
+        (f.image ? '<img src="' + f.image + '" alt="" loading="lazy">'
+                 : '<div class="noimg">▣</div>') +
+        '<div class="body"><div class="num">外したもの</div>' +
+        '<div class="t">' + escapeHtml(f.title) + '</div>' +
+        '<div class="p">' + yen(f.price) + '</div>' +
+        (f.reason ? '<div class="reason">✕ ' + escapeHtml(f.reason) + '</div>' : '') +
+        '<div class="m">' + f.source + kindLabel(f) + '</div>' +
+        '<a class="open" href="' + f.url + '" target="_blank" rel="noopener">出品ページを開く</a>' +
+        '</div></div>';
+    });
+    h += '</div>';
+  }
+  if(res.notes && res.notes.length){
+    h += '<div class="trap"><div class="num">⚠ わなとカルタロのメモ</div>' +
+      res.notes.map(n => "<p>" + escapeHtml(n) + "</p>").join("") + '</div>';
+  }
+  if(res.sources && res.sources.length){
+    h += '<p class="counts">探した場所：' + res.sources.map(s =>
+      "<b>" + s.name + "</b> " + (s.status === "ok" ? "(" + s.found + "件)" : "(応答なし)")
+    ).join(" · ") + '</p>';
+  }
+  return h;
+}
+function factHtml(res){
+  let h = "";
+  if(res.eye === "off"){
+    h += '<div class="empty"><div class="big">目はまだ入ってない。</div>' +
+      '<div class="small">これは事実・場所の探しもので、目（Gemini）が必要です。鍵がGitHubの金庫に入れば、場所の公式ページを読み始めます。</div></div>';
+    return h;
+  }
+  const places = res.places || [];
+  h += '<p class="counts">カルタロは公式ページを<b>' + places.length + '件</b>読みました。そのうち<b>' +
+    (res.answered || 0) + '件</b>があなたの質問に答えていて、判定にはページ自身の言葉が付いています。</p>';
+  if(!places.length){
+    h += '<div class="empty"><div class="big">今回の巡回では公式ページが見つからなかった。</div>' +
+      '<div class="small">検索で場所のページが返ってきませんでした。見張りは続いてます。</div></div>';
+  }
+  places.forEach(p => {
+    h += '<div class="fact"><div class="fname"><a href="' + p.url + '" target="_blank" rel="noopener">' +
+      escapeHtml(p.name) + '</a></div>';
+    (p.answers || []).forEach(a => {
+      const chip = a.verdict === "sim" ? '<span class="fchip sim">できる</span>'
+        : a.verdict === "nao" ? '<span class="fchip nao">できない</span>'
+        : '<span class="fchip diz">記載なし</span>';
+      h += '<div class="ans"><span class="flab">' + escapeHtml(a.label) + '</span>' + chip + '</div>';
+      if(a.quote) h += '<div class="fquote">“' + escapeHtml(a.quote) + '”</div>';
+    });
+    h += '<div class="fm">出典：' + escapeHtml(p.domain) + ' · 読んだ日 ' + fmtDate(p.read_at) + '</div></div>';
+  });
+  if(res.notes && res.notes.length){
+    h += '<div class="trap"><div class="num">⚠ カルタロのメモ</div>' +
+      res.notes.map(n => "<p>" + escapeHtml(n) + "</p>").join("") + '</div>';
+  }
+  return h;
+}
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const SB_URL = "https://epfntdlcewejocymrmxh.supabase.co";
+const SB_KEY = "sb_publishable_6oOvw6JLJyIMYSumnvqAeA_OzWSLEWI";
+$("want-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const what = $("f-what").value.trim();
+  if(!what) return;
+  const btn = $("want-form").querySelector("button[type=submit]");
+  const kind = $("f-kind").value;
+  const teto = parseInt($("f-ceiling").value, 10);
+  const det = $("f-details").value.trim();
+  const prazo = $("f-deadline").value || "";
+  const fim = ok => {
+    $("form-ok").textContent = ok
+      ? "✔ 受け付けたよ！探しものはすぐ下で見られます。自分で更新されます。"
+      : "✔ あとひと押し：開いたGitHubの画面で探しものを確認して。お届けは数分でここに届きます。";
+    $("form-ok").style.display = "block";
+    $("want-form").reset();
+    setPose("cacando");
+    $("robot-state").textContent = "● 探しものを送った。カルタロはもう探しに出てる";
+    if(btn){ btn.disabled = false; btn.textContent = "カルタロを探しに行かせる"; }
+    if(ok){ const m = $("mine"); if(m) m.scrollIntoView({behavior: "smooth", block: "start"}); }
+  };
+  if(btn){ btn.disabled = true; btn.textContent = "受け付けてる…"; }
+  const pid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16); });
+  try{
+    const r = await fetch(SB_URL + "/rest/v1/pedidos", {
+      method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                "Content-Type": "application/json", "Prefer": "return=minimal"},
+      body: JSON.stringify({id: pid, o_que: what, tipo: kind,
+        teto_yen: isNaN(teto) ? null : teto,
+        detalhes: det || null, prazo: prazo || null, origem: "site"})
+    });
+    if(!r.ok) throw new Error("sb " + r.status);
+    saveMine({id: pid, what: what, kind: kind,
+      ceiling: isNaN(teto) ? null : teto, at: Date.now()});
+    fim(true);
+    // acorda o robo na hora (porteiro); se ele falhar, o turno de 1h pega
+    fetch(SB_URL + "/functions/v1/acorda-karutaro", {method: "POST",
+      headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY}
+    }).catch(() => {});
+  }catch(e){
+    const body = "探してほしいもの：" + what + "\n" +
+      "種類：" + kind + "\n" +
+      "上限（¥）：" + ($("f-ceiling").value || "") + "\n" +
+      "詳しい条件：" + det + "\n" +
+      "期限：" + prazo + "\n\n<!-- karutaro:quero -->";
+    const url = "https://github.com/wrongandugly/karutaro/issues/new?title=" +
+      encodeURIComponent("探してほしい：" + what) + "&body=" + encodeURIComponent(body);
+    window.open(url, "_blank");
+    fim(false);
+  }
+});
+
+/* ---------- suas procuras: guardadas neste aparelho, status ao vivo ---------- */
+const MINE_KEY = "karutaroMeusPedidos";
+const mineState = {}; // id -> {status, numero, delivery}
+function loadMine(){
+  try{ return JSON.parse(localStorage.getItem(MINE_KEY)) || []; }catch(e){ return []; }
+}
+function saveMineList(l){
+  try{ localStorage.setItem(MINE_KEY, JSON.stringify(l.slice(0, 10))); }catch(e){}
+}
+function saveMine(p){
+  const l = loadMine().filter(x => x.id !== p.id);
+  l.unshift(p);
+  saveMineList(l);
+  renderMine();
+  pollMine();
+}
+function forgetMine(id){
+  delete mineState[id];
+  saveMineList(loadMine().filter(x => x.id !== id));
+  renderMine();
+}
+async function fetchPedido(id){
+  const r = await fetch(SB_URL + "/rest/v1/rpc/pedido_status", {
+    method: "POST",
+    headers: {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+              "Content-Type": "application/json"},
+    body: JSON.stringify({p_id: id})
+  });
+  if(!r.ok) return null;
+  const rows = await r.json();
+  return rows && rows.length ? rows[0] : null;
+}
+async function fetchDelivery(numero){
+  try{
+    const r = await fetch("../../../results-" + numero + ".json", {cache: "no-store"});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+function mineStatusHtml(p, st){
+  const s = st ? st.status : "novo";
+  const num = st && st.numero ? st.numero : null;
+  const nchip = num ? '<span class="chip">探しもの No. ' + pad(num) + '</span>' : '';
+  if(s === "entregue") return '<span class="chip red">お届け済み</span>' + nchip;
+  if(s === "cacando") return '<span class="chip red">探してる</span>' + nchip +
+    '<span class="chip">自分で更新</span>';
+  if(s === "arquivado") return '<span class="chip solid">この探しものはもう出発してた</span>' + nchip;
+  return '<span class="chip">受け付けた。カルタロがすぐ拾います</span>';
+}
+function renderMine(){
+  const l = loadMine();
+  $("mine").style.display = l.length ? "block" : "none";
+  if(!l.length) return;
+  $("mine-list").innerHTML = l.map(p => {
+    const st = mineState[p.id];
+    const del = st && st.delivery;
+    let h = '<div class="mycard"><div class="mq">' + escapeHtml(p.what) + '</div>' +
+      '<div class="mmeta">' + (p.ceiling ? '上限 ' + yen(p.ceiling) + ' · ' : '') +
+      '頼んだ日 ' + fmtDate(new Date(p.at).toISOString()) + '</div>' +
+      '<div class="mystat">' + mineStatusHtml(p, st) + '</div>';
+    if(del) h += '<div class="mdelivery">' + deliveryHtml(del) + '</div>';
+    else if(st && st.status === "cacando")
+      h += '<p class="counts">カルタロは今お店を回ってます。お届けは自分でここに現れるので、ページを開いたままどうぞ。</p>';
+    h += '<button class="clearbtn" onclick="forgetMine(\'' + p.id + '\')">この探しものを忘れる</button></div>';
+    return h;
+  }).join("");
+}
+async function pollMine(){
+  const l = loadMine();
+  if(!l.length) return;
+  let changed = false;
+  for(const p of l){
+    let row = null;
+    try{ row = await fetchPedido(p.id); }catch(e){}
+    if(!row) continue;
+    const prev = mineState[p.id] || {};
+    const st = {status: row.status, numero: row.numero, delivery: prev.delivery};
+    if(row.numero && row.status !== "novo"){
+      const d = await fetchDelivery(row.numero);
+      if(d) st.delivery = d;
+    }
+    if(st.status !== prev.status || st.numero !== prev.numero ||
+       (st.delivery && (!prev.delivery || st.delivery.swept_at !== prev.delivery.swept_at)))
+      changed = true;
+    mineState[p.id] = st;
+  }
+  if(changed) renderMine();
+  // a pose do Karutaro reflete a procura mais recente DESTE aparelho
+  const first = l[0], fst = mineState[first.id];
+  if(fst){
+    if(fst.status === "entregue") setPose("achou", "見つけた：" + curto(first.what) + " 👇");
+    else if(fst.status === "cacando" || fst.status === "arquivado")
+      setPose("cacando", "探してる：" + curto(first.what) + "…");
+  }
+}
+
+loadState();
+setInterval(loadState, 60000);
+renderMine();
+pollMine();
+setInterval(pollMine, 30000);
+</script>
+</body>
+</html>
