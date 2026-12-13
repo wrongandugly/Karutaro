@@ -136,14 +136,12 @@ def main():
             board = json.loads(board_file.read_text(encoding="utf-8"))
         except Exception:
             board = {}
-        board["want"] = melhor[1]
-        board["results"] = melhor[2]
-        board["wants"] = wants
         try:
             import quadro
-            board["quadro"] = quadro.secoes(wants)
+            board = quadro.board_publico(melhor[1], melhor[2], wants,
+                                         board.get("changes"))
         except Exception:
-            pass
+            board = {"want": None, "results": melhor[2]}
         board_file.write_text(
             json.dumps(board, ensure_ascii=False, indent=1),
             encoding="utf-8")
