@@ -1,0 +1,102 @@
+{
+ "gerado_em": "2026-12-13",
+ "nota": "Fase 2 dos algoritmos que substituem olhos: promocao POR TEMPLATE x CAMPO, nunca do parser inteiro. enabled=true so pra fatia que passar no portao de teste_parser_tabela.py --sombra (oposta zero, concordancia >=98%, citacao 100%, economia medida). Reprovada fica em sombra com motivo.",
+ "templates": {
+  "estacao-hokkaido": {
+   "host": "www.hokkaido-michinoeki.jp",
+   "descricao": "Portal oficial das michi-no-eki de Hokkaido: tabela th/td da estacao (住所/TEL/休館日/開館時間/駐車場).",
+   "campos": {
+    "horario": {
+     "enabled": false,
+     "sombra_em": "2026-12-13",
+     "amostra": 128,
+     "concordancia_pct": 93.8,
+     "opostas": 0,
+     "parciais": 3,
+     "silencios": 5,
+     "erros": 0,
+     "citacao": "123/123",
+     "economia": "trechos 24541 de 6130236 bytes de pagina",
+     "motivo": "concordancia 93.8% < 98%",
+     "divergencias": [
+      {
+       "nome": "阿寒丹頂の里",
+       "url": "http://www.hokkaido-michinoeki.jp/michinoeki/810/",
+       "tipo": "parcial",
+       "gabarito": "9:00–18:00 (mai–set); 9:00–17:00 (out–abr); onsen do Akai Berē 10:00–22:00",
+       "parser": "道の駅 9:00~18:00(5月~9月) 9:00~17:00(10月~4月) レストラン 11:00~14:30 17:00~20:30(LO30分前)"
+      },
+      {
+       "nome": "風Ｗとままえ",
+       "url": "http://www.hokkaido-michinoeki.jp/michinoeki/2805/",
+       "tipo": "parcial",
+       "gabarito": "7:00–22:00 (banho de dia 10:30–22:00)",
+       "parser": "道の駅 7:00~22:00(通年) 売店(直売所) 8:00~18:00(冬期変更の場合あり) レストラン 11:30~15:00(LO14:30) 17:00~21:00(LO20:30)"
+      },
+      {
+       "nome": "夕張メロード",
+       "url": "http://www.hokkaido-michinoeki.jp/michinoeki/3083/",
+       "tipo": "parcial",
+       "gabarito": "Variável por mês: 9:00–18:30 (mai–ago); 10:00–17:30 (jan–fev); abertura entre 9:00–10:00 e fecho entre 18:00–18:30 nos demais meses",
+       "parser": "9:00~18:00(4月21日~4月29日) 9:00~18:30(5月1日~8月) 10:00~18:30(9月1日~9月30日) 10:00~18:00(10月~12月) 10:00~17:30(1月~2月) 10:00~18:00(3月~4月19日) ※変更の可能性あり"
+      }
+     ],
+     "leitura": "Oposta zero e citacao 123/123. Nao promove: 5 silencios legitimos (celula sem faixa ou sem linha 開館時間 na pagina) + 3 parciais em que o gabarito do olho mistura sub-facility (onsen/banho anexo) ou resumo em PT com faixas derivadas, fora da celula da estacao. Proximo passo: gabarito limpo so da celula, ou aceitar silencio como NAO DIZ correto na conta — decisao de portao, nao do parser."
+    }
+   }
+  },
+  "banho-ficha-oficial": {
+   "contexto": "banho",
+   "descricao": "Site oficial da casa de banho: linha rotulada de tabela/lista (営業時間/開館時間/入浴料/料金/定休日). Prosa nao entra.",
+   "campos": {
+    "horario": {
+     "enabled": false,
+     "sombra_em": "2026-12-13",
+     "amostra": 40,
+     "concordancia_pct": 22.5,
+     "opostas": 0,
+     "parciais": 0,
+     "silencios": 30,
+     "erros": 1,
+     "citacao": "9/9",
+     "economia": "trechos 1429 de 2242353 bytes de pagina",
+     "motivo": "concordancia 22.5% < 98%",
+     "divergencias": [
+      {
+       "nome": "ナステビュウ湯の山",
+       "url": "https://yunoyama.jp/",
+       "tipo": "erro:HTTPError"
+      }
+     ],
+     "leitura": "Oposta zero: quando le, le certo. Nao promove: pagina oficial de banho e PROSA (●営業時間：/【入浴料金】 no texto), nao tabela — parser cala na maioria (NAO DIZ preservado) e nao substitui o olho. Lista <li> rotulada foi examinada: ganho baixo e ruido de menu/noticia."
+    },
+    "preco_banho": {
+     "enabled": false,
+     "sombra_em": "2026-12-13",
+     "amostra": 32,
+     "concordancia_pct": 15.6,
+     "opostas": 0,
+     "parciais": 0,
+     "silencios": 25,
+     "erros": 2,
+     "citacao": "5/5",
+     "economia": "trechos 579 de 1788633 bytes de pagina",
+     "motivo": "concordancia 15.6% < 98%",
+     "divergencias": [
+      {
+       "nome": "辰口温泉総湯 里山の湯",
+       "url": "http://www.city.nomi.ishikawa.jp/toshi/satoyamanoyu.html",
+       "tipo": "erro:RemoteDisconnected"
+      },
+      {
+       "nome": "信州不動温泉 さぎり荘",
+       "url": "https://www.sagirisou.com/hotspa.html",
+       "tipo": "erro:RemoteDisconnected"
+      }
+     ],
+     "leitura": "Oposta zero: quando le, le certo. Nao promove: pagina oficial de banho e PROSA (●営業時間：/【入浴料金】 no texto), nao tabela — parser cala na maioria (NAO DIZ preservado) e nao substitui o olho. Lista <li> rotulada foi examinada: ganho baixo e ruido de menu/noticia."
+    }
+   }
+  }
+ }
+}
