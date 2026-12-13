@@ -198,6 +198,11 @@ except Exception:  # sem o modulo, sem estacionar: a cacada segue
     dificeis = None  # no modo de sempre (a pilha e aditiva, nunca vital)
 
 try:
+    import quadro
+except Exception:  # sem o modulo, sem limpeza: a cacada segue
+    quadro = None  # no modo de sempre (a regua e aditiva, nunca vital)
+
+try:
     from dados.nomes import nome_lixo as _nome_lixo
 except Exception:  # sem a guarda, os nomes passam como sempre
     _nome_lixo = None  # B5: a guarda e aditiva, nunca vital
@@ -6190,6 +6195,26 @@ def main():
         wants = json.loads(WANTS_FILE.read_text(encoding="utf-8"))
     elif WANT_FILE.exists():
         wants = [json.loads(WANT_FILE.read_text(encoding="utf-8"))]
+    # Limpeza do quadro (2026-12-14, aprovada pelo Fabricio):
+    # a regua de quadro.py roda no comeco de TODO turno — teste da
+    # frota arquivado com selo, produto de pessoa expira em 14
+    # dias pra aba Encerradas, duplicatas da fila consolidadas
+    # com contador, fila de estacoes no bastidor. Era a ausencia
+    # disto que mantinha o QUERO Nº 2 (teste de 24/11) cacando
+    # havia 19 dias: active nunca desligava e o eye_error da
+    # entrega estacionada o punha na frente da fila todo turno.
+    if quadro is not None:
+        try:
+            _mudancas = quadro.aplicar(wants)
+            for _m in _mudancas:
+                log(f"quadro: {_m}")
+            if _mudancas:
+                WANTS_FILE.write_text(
+                    json.dumps(wants, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+        except Exception as e:
+            log(f"quadro: limpeza falhou ({type(e).__name__}) "
+                "— a cacada segue no modo de sempre")
     _heartbeat()
     _ETAPA["nome"] = "revisita (memoria viva)"
     if os.environ.get("DIFICEIS_REFAZ"):
@@ -6354,7 +6379,11 @@ def main():
         # antigo) e enterrava a entrega nova de produto da mesma
         # rodada (bug visto 2026-11-30: a entrega do QUERO 115 nao
         # aparecia; o quadro ficou no 112 de 29/11).
-        if not results.get("eye_error"):
+        # Vitrine publica so mostra pedido de PESSOA (limpeza do
+        # quadro, 2026-12-14): entrega da fila de estacoes e do
+        # bastidor e nao toma a vitrine, por mais nova que seja.
+        _vitrine = quadro is None or quadro.eh_vitrine(want)
+        if _vitrine and not results.get("eye_error"):
             try:
                 sw = datetime.fromisoformat(results.get("swept_at", ""))
                 if sw >= run_start - timedelta(minutes=5) and (
@@ -6418,19 +6447,52 @@ def main():
             log(f"releitura por idade falhou: {type(e).__name__}")
     _ETAPA["nome"] = "quadro"
     if board_want is None:
-        # Nada novo nesta rodada: mantem o quadro anterior.
+        # Nada novo de pessoa nesta rodada: mantem a vitrine
+        # anterior SE ela ainda for pedido de pessoa ativo — a
+        # vitrine velha de estacao (bastidor) nao volta.
         try:
             _prev_board = json.loads(BOARD_FILE.read_text(encoding="utf-8"))
-            board_want = _prev_board.get("want")
-            board_results = _prev_board.get("results")
+            _prev_want = _prev_board.get("want") or {}
+            _atual = next((w for w in wants
+                           if w.get("number") == _prev_want.get("number")),
+                          None)
+            if _atual is not None and (quadro is None
+                                       or quadro.eh_vitrine(_atual)):
+                board_want = _atual
+                board_results = _prev_board.get("results")
         except Exception:
             pass
+    if board_want is None and quadro is not None:
+        # Vitrine vazia: a entrega de pessoa ativa mais recente
+        # que ja existe em results-N.json assume (sem inventar).
+        _melhor = None
+        for w in wants:
+            if not quadro.eh_vitrine(w):
+                continue
+            pf = BASE / f"results-{w.get('number')}.json"
+            if not pf.exists():
+                continue
+            try:
+                _res = json.loads(pf.read_text(encoding="utf-8"))
+                _sw = datetime.fromisoformat(_res.get("swept_at", ""))
+            except Exception:
+                continue
+            if _melhor is None or _sw >= _melhor[0]:
+                _melhor = (_sw, w, _res)
+        if _melhor is not None:
+            board_want, board_results = _melhor[1], _melhor[2]
     board = {"want": board_want, "results": board_results,
              "wants": wants, "changes": changes}
+    if quadro is not None:
+        try:
+            board["quadro"] = quadro.secoes(wants)
+        except Exception as e:
+            log(f"quadro: secoes falharam ({type(e).__name__})")
     _shout(shouts)
     BOARD_FILE.write_text(json.dumps(board, ensure_ascii=False, indent=1),
                           encoding="utf-8")
-    log(f"board updated for QUERO Nº {board_want.get('number')}")
+    log("board updated for QUERO Nº "
+        f"{(board_want or {}).get('number')} (vitrine: so pessoa)")
     # Alarme de doenca (armadilha preventiva 9): rodada em que
     # TODA entrega de fato veio vazia/com erro = turno falho.
     if fato_tent and fato_fal >= fato_tent:
