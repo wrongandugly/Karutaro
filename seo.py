@@ -59,7 +59,17 @@ GRUPOS = [
         "en": "What your used item is worth in Japan: a resale report with checked prices, source and date — and what the source doesn't say, said out loud.",
         "ja": "日本で中古はいくらの価値？出典と日付つきで確かめた価格の査定レポート。出典にないことは、ないと言います。"}),
     ("listas", {"pt": "casa/listas/index.html", "en": "casa/en/weekly-lists/index.html",
-                "ja": "casa/ja/weekly-lists/index.html"}, CAPA + "weekly-lists.webp", None),
+                "ja": "casa/ja/weekly-lists/index.html"}, CAPA + "weekly-lists.webp", {
+        "pt": "Cinco listas cortadas do banco provado da Againdex: Tóquio tem 1 michi-no-eki e Hokkaido 128; dormir no carro onde é oficial e onde é proibido por escrito; tatuagem no onsen; o leite 77% mais caro em Naha; a carta de ¥1,69 milhão que virou ¥663 mil. Cada número com fonte e data.",
+        "en": "Five lists cut from the Againdex proven bank: Tokyo has 1 michi-no-eki and Hokkaido 128; sleeping in the car where it is official and where it is banned in writing; tattoos at onsen; milk 77% pricier in Naha; the ¥1.69 million card that became ¥663k. Every number with source and date.",
+        "ja": "Againdexの確かめたデータから切り出した5つのリスト：東京の道の駅は1つ、北海道は128。車中泊が公式な場所と書面で禁止の場所。温泉のタトゥー。那覇の牛乳は77%高い。169万円のカードが66万3千円に。すべての数字に出典と日付つき。"}),
+    ("listas-arquivo", {"pt": "casa/listas/arquivo-banhos.html",
+                        "en": "casa/en/weekly-lists/bath-archive.html",
+                        "ja": "casa/ja/weekly-lists/bath-archive.html"},
+     CAPA + "weekly-lists.webp", {
+        "pt": "Arquivo declarado das cinco listas geradas das 132 fichas de banho da Againdex em 11/12/2026: banho privativo, tatuagem com adesivo, café com chuveiro grátis, banho até ¥650 e fora de hora. Cada item com trecho, fonte e data.",
+        "en": "Declared archive of the five lists generated from the Againdex 132 bath cards on Dec 11, 2026: private baths, tattoo stickers, free-shower cafés, baths up to ¥650 and off-hours baths. Every item with passage, source and date.",
+        "ja": "Againdexの132のお風呂カードから2026年12月11日に生成した5つのリストの宣言済みアーカイブ：貸切風呂、タトゥーとシール、シャワー無料カフェ、650円までのお風呂、時間外のお風呂。各項目に引用文・出典・日付つき。"}),
     ("ceu", {"pt": "casa/ceu-cenas.html", "en": "casa/en/the-sky-now/index.html",
              "ja": "casa/ja/the-sky-now/index.html"}, CAPA + "the-sky-now.webp", {
         "pt": "O céu agora: aviões sobre o Japão e o mundo, lidos de verdade a cada poucos minutos, com a idade da leitura escrita.",
