@@ -69,6 +69,7 @@ textarea.estourou{border-color:#bb141d;animation:treme .3s ease}
 .lim.ativo .selo{display:inline-block;margin-left:8px;background:#ffd34d;color:#111;font-size:10px;font-weight:900;letter-spacing:.12em;padding:2px 7px;border-radius:20px;vertical-align:2px}
 .lim .nome{font-size:14.5px;font-weight:800}
 .lim .nome small{display:block;font-size:12px;font-weight:600;color:#8a8a84;margin-top:1px}
+.lim .nome small.nota{font-size:11px;font-weight:500;opacity:.85}
 .lim .valor{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#5c5c58;align-self:center}
 .lim .valor.neg{color:#bb141d}
 .barra{grid-column:1/-1;height:7px;background:#eee;border-radius:5px;overflow:hidden}
@@ -196,19 +197,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 </section>
 
-<footer class="nota">Reading time assumes 200 words a minute. The limits are each platform’s public ones; emoji and accents count as one character here — some platforms count differently.</footer>
+<footer class="nota">Reading time assumes 200 words a minute; Japanese text, 400 characters a minute, with words split by your device’s segmenter. Every limit shows its condition and source; with a ruler picked, the big number counts the way that platform counts.</footer>
 </div>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../cards/">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a href="../../../empresa/">For companies</a><a href="../../../empresa/terms.html">Terms</a><a href="../../../empresa/privacy.html">Privacy</a><a href="../../../empresa/legal.html">Legal</a></div></div>
 <script>
 var LIMITES=[
- {nome:"Post on X / Twitter",sub:"the classic 280",max:280},
- {nome:"SMS",sub:"one text message",max:160},
- {nome:"Video title",sub:"YouTube",max:100},
- {nome:"Instagram bio",sub:"who you are, in 150",max:150},
- {nome:"Instagram caption",sub:"room for a short story",max:2200},
- {nome:"Threads post",sub:"half a thousand letters",max:500},
- {nome:"Discord message",sub:"without Nitro",max:2000},
- {nome:"Search description",sub:"the snippet Google shows",max:160}
+ {nome:"Post on X / Twitter",sub:"free account · Premium up to 25,000",nota:"Japanese and emoji count double; a link counts 23. Source: X, checked Dec 13, 2026.",max:280,modo:"x"},
+ {nome:"SMS",sub:"basic alphabet 160 · with emoji or Japanese, 70",nota:"GSM/UCS-2 standard, checked Dec 13, 2026. The ruler switches by itself.",max:160,modo:"sms"},
+ {nome:"Video title",sub:"YouTube",nota:"Source: Google’s official help, checked Dec 13, 2026.",max:100},
+ {nome:"Instagram bio",sub:"who you are, in 150",nota:"Source: Instagram’s official help, checked Dec 13, 2026.",max:150},
+ {nome:"Instagram caption",sub:"room for a short story",nota:"Source: Meta’s developer docs, checked Dec 13, 2026.",max:2200},
+ {nome:"Threads post",sub:"500 · text attachment up to 10,000",nota:"Emoji weigh more in their count. Source: Meta, checked Dec 13, 2026.",max:500,modo:"threads"},
+ {nome:"Discord message",sub:"without Nitro · with Nitro, 4,000",nota:"Source: Discord’s official support, checked Dec 13, 2026.",max:2000},
+ {nome:"Search description",sub:"custom ~160 — not an official limit",nota:"Google states there is no limit; it trims by screen. Checked Dec 13, 2026.",max:160}
 ];
 var regua=null, estourouAntes=false;
 var ta=document.getElementById("texto");
@@ -216,21 +217,59 @@ function fmt(n){return n.toLocaleString("en-US")}
 var segmentador=null;
 try{segmentador=new Intl.Segmenter("en-US",{granularity:"grapheme"})}catch(e){}
 function grafemas(s){if(segmentador){var n=0;for(var g of segmentador.segment(s))n++;return n}return [...s].length}
+var segPalavras=null;
+try{segPalavras=new Intl.Segmenter(document.documentElement.lang||"pt-BR",{granularity:"word"})}catch(e){}
+function listaPalavras(t){
+ if(segPalavras){
+  var out=[];
+  for(var s of segPalavras.segment(t)){if(s.isWordLike)out.push(s.segment)}
+  return out;
+ }
+ return t.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[];
+}
 function contar(t){
  var chars=grafemas(t);
  var semEspaco=grafemas(t.replace(/\s/g,""));
- var palavras=(t.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]);
- var frases=(t.match(/[^.!?…]+[.!?…]+/g)||[]).length;
+ var palavras=listaPalavras(t);
+ var frases=(t.match(/[^.!?…。！？]+[.!?…。！？]+/g)||[]).length;
  if(frases===0&&palavras.length>0)frases=1;
  var paragrafos=t.trim()?t.trim().split(/\n\s*\n|\n/).filter(function(p){return p.trim()}).length:0;
  var freq={},top=null,topN=0;
  palavras.forEach(function(p){var k=p.toLowerCase();freq[k]=(freq[k]||0)+1;if(freq[k]>topN){topN=freq[k];top=k}});
  return{chars:chars,semEspaco:semEspaco,palavras:palavras.length,frases:frases,paragrafos:paragrafos,top:top,topN:topN};
 }
+
+var PESO2=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Extended_Pictographic}]/u;
+var EMOJI=/\p{Extended_Pictographic}/u;
+var GSM_BASICO=/^[\x20-\x7E\n\r\xA3\xA5\xA7\xA1\xBF\xC4\xC5\xC6\xC7\xC9\xD1\xD6\xD8\xDC\xDF\xE0\xE4\xE5\xE6\xE8\xE9\xEC\xF1\xF2\xF6\xF8\xF9\xFC\u0394\u03A6\u0393\u039B\u03A9\u03A0\u03A8\u03A3\u0398\u039E]*$/;
+var GSM_DUPLO=/[\^{}\\[\]~|\u20AC]/g;
+function grafemasLista(s){if(segmentador)return [...segmentador.segment(s)].map(function(g){return g.segment});return [...s]}
+function contarPlataforma(t,L){
+ if(L.modo==="x"){
+  var links=(t.match(/https?:\/\/\S+/g)||[]).length;
+  var resto=t.replace(/https?:\/\/\S+/g,"");
+  var n=links*23;
+  grafemasLista(resto).forEach(function(g){n+=PESO2.test(g)?2:1});
+  return{n:n,max:L.max};
+ }
+ if(L.modo==="sms"){
+  if(GSM_BASICO.test(t.replace(GSM_DUPLO,""))){
+   return{n:grafemas(t)+(t.match(GSM_DUPLO)||[]).length,max:160};
+  }
+  return{n:t.length,max:70};
+ }
+ if(L.modo==="threads"){
+  var n=0;
+  grafemasLista(t).forEach(function(g){n+=EMOJI.test(g)?4:1});
+  return{n:n,max:L.max};
+ }
+ return{n:grafemas(t),max:L.max};
+}
+
 var lista=document.getElementById("listaLimites");
 LIMITES.forEach(function(L,i){
  var b=document.createElement("button");b.type="button";b.className="lim";b.dataset.i=i;
- b.innerHTML='<span class="nome">'+L.nome+'<span class="selo">RULER</span><small>'+L.sub+'</small></span><span class="valor"></span><span class="barra"><i></i></span>';
+ b.innerHTML='<span class="nome">'+L.nome+'<span class="selo">RULER</span><small>'+L.sub+'</small><small class="nota">'+(L.nota||"")+'</small></span><span class="valor"></span><span class="barra"><i></i></span>';
  b.setAttribute("aria-pressed","false");
  b.addEventListener("click",function(){regua=(regua===i?null:i);atualizar()});
  lista.appendChild(b);
@@ -252,37 +291,39 @@ function numeroGrande(alvo){
 }
 function atualizar(){
  var t=ta.value,c=contar(t);
- numeroGrande(c.chars);
  var restam=document.getElementById("restam"),rot=document.getElementById("rotGrande");
  var estourou=false;
  if(regua!==null){
-  var L=LIMITES[regua],resta=L.max-c.chars;
-  rot.textContent="OF "+fmt(L.max)+" · "+L.nome.toUpperCase();
+  var L=LIMITES[regua],cp=contarPlataforma(t,L),resta=cp.max-cp.n;
+  numeroGrande(cp.n);
+  rot.textContent="OF "+fmt(cp.max)+" · "+L.nome.toUpperCase();
   restam.innerHTML=resta>=0?"<b>"+fmt(resta)+"</b> left":"<b>"+fmt(-resta)+"</b> over the limit";
   restam.className="restam"+(resta<0?" neg":"");
   estourou=resta<0;
  }else{
+  numeroGrande(c.chars);
   rot.textContent="CHARACTERS";
-  if(c.chars>280){restam.innerHTML="past X’s <b>280</b> — tap a limit to use it as your ruler";restam.className="restam aviso"}
+  if(contarPlataforma(t,LIMITES[0]).n>280){restam.innerHTML="past X’s <b>280</b> — tap a limit to use it as your ruler";restam.className="restam aviso"}
   else{restam.innerHTML="";restam.className="restam"}
  }
- document.getElementById("numGrande").className=estourou?"estourou":(regua===null&&c.chars>280?"alerta":"");
+ document.getElementById("numGrande").className=estourou?"estourou":(regua===null&&contarPlataforma(t,LIMITES[0]).n>280?"alerta":"");
  if(estourou&&!estourouAntes){ta.classList.remove("estourou");void ta.offsetWidth;ta.classList.add("estourou");if(navigator.vibrate)navigator.vibrate(60)}
  estourouAntes=estourou;
  [...lista.children].forEach(function(b,i){
-  var L=LIMITES[i],resta=L.max-c.chars;
+  var L=LIMITES[i],cp=contarPlataforma(t,L),resta=cp.max-cp.n;
   b.classList.toggle("ativo",regua===i);b.setAttribute("aria-pressed",regua===i?"true":"false");
   var v=b.querySelector(".valor");
-  v.textContent=fmt(c.chars)+" / "+fmt(L.max)+(resta<0?" · +"+fmt(-resta):"");
+  v.textContent=fmt(cp.n)+" / "+fmt(cp.max)+(resta<0?" · +"+fmt(-resta):"");
   v.className="valor"+(resta<0?" neg":"");
-  var barra=b.querySelector(".barra i"),pct=Math.min(100,c.chars/L.max*100);
+  var barra=b.querySelector(".barra i"),pct=Math.min(100,cp.n/cp.max*100);
   barra.style.width=pct+"%";
   barra.className=resta<0?"estourou":(pct>=85?"perto":"");
  });
  document.getElementById("sPalavras").textContent=fmt(c.palavras);
  document.getElementById("sFrases").textContent=fmt(c.frases);
  document.getElementById("sParagrafos").textContent=fmt(c.paragrafos);
- var seg=Math.round(c.palavras/200*60);
+ var cjk=(t.match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length;
+ var seg=c.semEspaco&&cjk>c.semEspaco/2?Math.round(c.semEspaco/400*60):Math.round(c.palavras/200*60);
  document.getElementById("sLeitura").textContent=seg<60?seg+"s":Math.floor(seg/60)+"min "+(seg%60)+"s";
  document.getElementById("sSemEspaco").textContent=fmt(c.semEspaco);
  document.getElementById("sMedia").textContent=c.palavras?(c.semEspaco/c.palavras).toFixed(1):"0";
