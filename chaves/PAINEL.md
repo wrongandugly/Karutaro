@@ -1,12 +1,12 @@
 # Painel de chaves
 
-Gerado em 2026-12-14 02:16 JST. Valores de segredo nunca aparecem aqui.
+Gerado em 2026-12-14 02:17 JST. Valores de segredo nunca aparecem aqui.
 
 ## e-Stat API (governo do Japao)
 - Segredos (so nomes): ESTAT_APP_ID
 - Licenca: PDL1.0 / CC BY equivalente, uso comercial com credito
 - Ultimo uso: 2026-11-30 21:20 JST
-- Dado: CPI 1 linha(s); varejo sim; descoberta sombra sem chave neste ambiente
+- Dado: CPI 1 linha(s); varejo sim; descoberta sombra sombra
 - Destino: cesta, banco preco_datado, ferramentas de dinheiro, listas
 - Estado: ativo CPI e varejo; salario/emprego/preco por cidade em descoberta sombra ate tabela exata ser provada
 
@@ -21,7 +21,7 @@ Gerado em 2026-12-14 02:16 JST. Valores de segredo nunca aparecem aqui.
 ## Rakuten Ichiba API oficial
 - Segredos (so nomes): RAKUTEN_APP_ID
 - Licenca: termos Rakuten Web Service; preco/link com atribuicao, sem republicar catalogo como proprio
-- Ultimo uso: 2026-12-14 02:16 JST
+- Ultimo uso: 2026-12-14 02:17 JST
 - Dado: 0 item(ns) na camada declarada; estado sombra sem chave neste ambiente
 - Destino: cartas, carro, Karutaro (mercado sempre rotulado)
 - Estado: camada declarada em sombra ate primeira corrida real
@@ -29,7 +29,7 @@ Gerado em 2026-12-14 02:16 JST. Valores de segredo nunca aparecem aqui.
 ## eBay Browse API oficial
 - Segredos (so nomes): EBAY_CLIENT_ID, EBAY_CLIENT_SECRET
 - Licenca: termos eBay API; exibicao com atribuicao e link
-- Ultimo uso: 2026-12-14 02:16 JST
+- Ultimo uso: 2026-12-14 02:17 JST
 - Dado: 0 item(ns) na camada declarada; estado sombra sem chave neste ambiente
 - Destino: cartas, carro, Karutaro (mercado sempre rotulado)
 - Estado: camada declarada em sombra ate primeira corrida real
