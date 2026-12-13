@@ -1,0 +1,30 @@
+name: vale-karutaro
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  push:
+    paths: ["casa/vale-gatilho.json"]
+permissions:
+  contents: write
+jobs:
+  caca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catalogo e caca de comparaveis
+        run: |
+          python3 casa/vale_catalogo.py
+          python3 casa/vale_robo.py
+          python3 casa/vale_gerador.py
+          python3 seo.py aplicar
+          python3 casa/teste_vale.py
+      - name: Grava
+        run: |
+          git config user.name karutaro
+          git config user.email karutaro@wrongandugly.local
+          git add casa/vale-catalogo.json casa/vale-dados.json casa/vale-laudo2.html casa/en/vale-laudo2.html casa/ja/vale-laudo2.html
+          git diff --cached --quiet || git commit -m "vale: caca semanal de comparaveis"
+          git push
