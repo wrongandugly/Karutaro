@@ -6595,13 +6595,12 @@ def main():
                 _melhor = (_sw, w, _res)
         if _melhor is not None:
             board_want, board_results = _melhor[1], _melhor[2]
-    board = {"want": board_want, "results": board_results,
-             "wants": wants, "changes": changes}
     if quadro is not None:
-        try:
-            board["quadro"] = quadro.secoes(wants)
-        except Exception as e:
-            log(f"quadro: secoes falharam ({type(e).__name__})")
+        board = quadro.board_publico(board_want, board_results,
+                                     wants, changes)
+    else:
+        board = {"want": None, "results": board_results,
+                 "changes": changes}
     _shout(shouts)
     BOARD_FILE.write_text(json.dumps(board, ensure_ascii=False, indent=1),
                           encoding="utf-8")
