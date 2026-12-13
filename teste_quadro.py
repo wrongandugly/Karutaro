@@ -16,6 +16,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quadro
 
+# Exposição D: vitrine sem teto e sem data de visita
+_item_pub = quadro._item({
+    "number": 999, "what": "Warner", "kind": "fato",
+    "ceiling": 200000,
+    "details": "Vou visitar na semana de 1 a 7 de dezembro de "
+               "2026. Criterios: horarios e precos."})
+assert _item_pub["ceiling"] is None, _item_pub
+assert "visitar" not in _item_pub["details"], _item_pub
+assert "Criterios" in _item_pub["details"], _item_pub
+
 JST = timezone(timedelta(hours=9))
 AGORA = datetime(2026, 12, 14, 0, 35, tzinfo=JST)
 FALHAS = []
