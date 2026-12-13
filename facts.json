@@ -37493,7 +37493,7 @@
     "quote": "営業時間 9:00～19:00　≪冬期・営業時間短縮あり≫　＜休　1/1＞"
    }
   ],
-  "read_at": "2026-12-03T05:23:33+09:00",
+  "read_at": "2026-12-14T03:00:48+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -37574,7 +37574,7 @@
     "quote": "営業時間（定休日） \n 農産物直売·物販 9:00~18:00(11月~3月は9:00~17:00)\nレストラン 11:00~14:00 定休日：年末年始"
    }
   ],
-  "read_at": "2026-12-03T05:23:33+09:00",
+  "read_at": "2026-12-14T03:00:48+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -90853,7 +90853,7 @@
   "muni": "田辺市"
  },
  {
-  "name": "道の駅熊野川",
+  "name": "熊野川",
   "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/dorokyokaidoukumanogawa.html",
   "answers": [
    {
@@ -90878,10 +90878,10 @@
     "criterion": "closed",
     "label": "Estação está fechada?",
     "verdict": "nao",
-    "quote": "開設時間 \n                                 8:30～17:00\n休館日/なし"
+    "quote": "休館日/なし"
    }
   ],
-  "read_at": "2026-12-14T02:23:58+09:00",
+  "read_at": "2026-12-14T03:01:09+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -90952,8 +90952,9 @@
    {
     "criterion": "dog",
     "label": "Cachorro pode entrar?",
-    "verdict": "sim",
-    "quote": "ウォーキングや犬の散歩などゆっくり過ごす人も多く"
+    "verdict": "nao_diz",
+    "quote": "",
+    "armadilha": "rebaixado"
    },
    {
     "criterion": "closed",
@@ -90962,7 +90963,7 @@
     "quote": "開設時間 \n                                 物産品販売所\n8:30～17:00 \nレストラン\n10:00～16:00 \n情報提供施設\n8:30～17：00"
    }
   ],
-  "read_at": "2026-12-14T02:24:06+09:00",
+  "read_at": "2026-12-14T03:01:18+09:00",
   "layer": "oficial",
   "criteria": [
    {
@@ -91175,5 +91176,86 @@
   "want_number": 661,
   "passada": "leve",
   "muni": "岩出市"
+ },
+ {
+  "name": "奥熊野古道ほんぐう",
+  "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/okukumanokodouhonguu.html",
+  "answers": [
+   {
+    "criterion": "onsen",
+    "label": "Tem banho ou onsen?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "dog",
+    "label": "Cachorro pode entrar?",
+    "verdict": "nao_diz",
+    "quote": ""
+   },
+   {
+    "criterion": "closed",
+    "label": "Estação está fechada?",
+    "verdict": "nao",
+    "quote": "9:00～18:30（新型コロナウイルス感染症の影響により変更有）"
+   }
+  ],
+  "read_at": "2026-12-14T03:01:27+09:00",
+  "layer": "oficial",
+  "criteria": [
+   {
+    "id": "onsen",
+    "label": "Tem banho ou onsen?",
+    "ask_jp": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+    "keywords": [
+     "温泉",
+     "入浴",
+     "料金",
+     "施設"
+    ]
+   },
+   {
+    "id": "car_sleep",
+    "label": "Pode dormir no carro?",
+    "ask_jp": "車中泊は可能ですか？規則や制限はありますか？",
+    "keywords": [
+     "車中泊",
+     "規則",
+     "宿泊",
+     "駐車"
+    ]
+   },
+   {
+    "id": "dog",
+    "label": "Cachorro pode entrar?",
+    "ask_jp": "犬の入場は可能ですか？ドッグランはありますか？",
+    "keywords": [
+     "犬",
+     "入場",
+     "ドッグラン",
+     "ペット"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Estação está fechada?",
+    "ask_jp": "現在、この道の駅は営業していますか？リフォーム中ですか？",
+    "keywords": [
+     "営業",
+     "休業",
+     "リフォーム",
+     "閉鎖"
+    ]
+   }
+  ],
+  "want_number": 640,
+  "passada": "leve",
+  "muni": "田辺市"
  }
 ]
