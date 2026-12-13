@@ -4,7 +4,6 @@ on:
     types: [opened]
   push:
     paths:
-      - 'wants.json'
       - 'leve.json'
   workflow_dispatch:
   schedule:
@@ -26,6 +25,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-banco
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -49,13 +52,13 @@ jobs:
       - name: Disfarce leve (curl_cffi)
         continue-on-error: true
         run: pip install curl_cffi
-      - name: Intake (issue da pagina -> wants.json)
+      - name: Intake (issue da pagina ->)
         if: github.event_name == 'issues'
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: python3 intake.py
-      - name: Intake do banco (Supabase -> wants.json)
+      - name: Intake do banco (Supabase ->)
         env:
           SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
         run: python3 intake_sb.py
@@ -89,12 +92,16 @@ jobs:
           python3 licoes.py refletir
           python3 licoes.py portao
           python3 licoes.py canary
+      - name: Sobe o banco pro cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-banco
       - name: Grava o caderno
         if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "caca: entrega atualizada" wants.json board.json hunter.log facts.json rep.json changes.json heartbeat.json watch.json shout-log.json plans.json track.json leve.json profundos.json dificeis.json dificeis-resumo.json 'results-*.json' 'licoes/*.json' 'licoes/*.md'
+          python3 salva.py "caca: entrega atualizada" board.json hunter.log rep.json changes.json heartbeat.json watch.json shout-log.json plans.json track.json leve.json profundos.json dificeis.json dificeis-resumo.json 'results-*.json' 'licoes/*.json' 'licoes/*.md'
       - name: Avisa quem pediu (comentario na issue)
         if: github.event_name == 'issues'
         env:
