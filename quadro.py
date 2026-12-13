@@ -326,3 +326,14 @@ def secoes(wants, agora=None):
             "bastidor_ativas": bastidor["ativas"],
         },
     }
+
+
+def board_publico(want, results, wants, changes=None):
+    """board.json público: só vitrine. O caderno inteiro (wants,
+    com teto de preço) NÃO vai pro arquivo baixável — correção
+    2026-12-14: a tela já escondia o teto, o JSON não."""
+    want_pub = None
+    if want:
+        want_pub = _item(want)
+    return {"want": want_pub, "results": results,
+            "changes": changes or [], "quadro": secoes(wants)}
