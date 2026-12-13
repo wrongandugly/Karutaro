@@ -25091,5 +25091,236 @@
    "criterio": "closed",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=3&single_name=16"
   }
+ },
+ {
+  "id": "L-9eadf3",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A leitura interpretou a disponibilidade de estacionamento noturno como permissão para pernoite dentro do carro.",
+  "did": "Leu a restrição de horário do estacionamento e concluiu que o carro‑pouso era permitido.",
+  "result": "O veredito mudou de \"sim\" para \"nao_diz\".",
+  "lesson": "Confirme explicitamente a permissão para pernoite; não assuma que estacionamento disponível implica direito de dormir.",
+  "evidence": {
+   "quote": "夜間利用可能な駐車場は売店・トイレに近い第一駐車場と第三駐車場の一部に限定 されます（第二駐車場と第三駐車場の奥は17:00〜8:30利用不可）。",
+   "url": "https://kochi-gwtp.com/kusatsucarstay/"
+  },
+  "status": "rejeitada",
+  "passes": 0,
+  "historico": [],
+  "dedo": "9eadf312c942",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 109",
+   "criterio": "car_sleep",
+   "url": "https://kochi-gwtp.com/kusatsucarstay/"
+  },
+  "motivo": "lesson afirma veredito/conclusao (padrao: presuma|assuma\\s+que|mesmo\\s+sem\\s+cita) — licao e metodo, nao conclusao"
+ },
+ {
+  "id": "L-de62b4",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A leitura confundiu um foot‑bath gratuito com um onsen completo.",
+  "did": "Interpretou a presença de \"足湯\" como existência de onsen.",
+  "result": "O veredito mudou de \"nao\" para \"sim\".",
+  "lesson": "Distinga foot‑bath (ashiyu) de onsen; registre onsen somente se houver banho de imersão com água termal.",
+  "evidence": {
+   "quote": "無料でご利用いただける足湯",
+   "url": "https://kochi-gwtp.com/kusatsucarstay/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "de62b47f7536",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 109",
+   "criterio": "onsen",
+   "url": "https://kochi-gwtp.com/kusatsucarstay/"
+  }
+ },
+ {
+  "id": "L-bd28c0",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A leitura atribuiu a presença de onsen de uma estação ferroviária vizinha à própria estação de serviço.",
+  "did": "Considerou a descrição da estação vizinha como se fosse parte da estação de serviço.",
+  "result": "O veredito foi corrigido para \"sim\".",
+  "lesson": "Verifique se a instalação está dentro da própria estação; não transfira atributos de locais vizinhos.",
+  "evidence": {
+   "quote": "周辺にはわたらせ渓谷鐵道の水沼駅があり、ホームに温泉施設が併設されています。",
+   "url": "https://roadside-station.businesshub.trueone.co.jp/station-database/10/kurohone-yamabiko.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "bd28c09d6449",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 110",
+   "criterio": "onsen",
+   "url": "https://roadside-station.businesshub.trueone.co.jp/station-database/10/kurohone-yamabiko.html"
+  }
+ },
+ {
+  "id": "L-a56928",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã informou que o local possui onsen, embora a fonte oficial não mencione.",
+  "did": "Aceitou a descrição da camada irmã como prova de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"sim\" (irmã).",
+  "lesson": "Priorize a fonte oficial; registre onsen somente se a fonte oficial indicar explicitamente.",
+  "evidence": {
+   "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。",
+   "url": "https://mizunofurusato.com/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a56928f30a4d",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 107",
+   "criterio": "onsen",
+   "url": "https://mizunofurusato.com/"
+  }
+ },
+ {
+  "id": "L-bdbdba",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã informou que o local possui onsen, embora a fonte oficial não mencione.",
+  "did": "Aceitou a descrição da camada irmã como prova de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"sim\" (irmã).",
+  "lesson": "Priorize a fonte oficial; registre onsen somente se a fonte oficial indicar explicitamente.",
+  "evidence": {
+   "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。",
+   "url": "https://www.enjoy-minakami.jp/spot/8213/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "bdbdba2bd83d",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 107",
+   "criterio": "onsen",
+   "url": "https://www.enjoy-minakami.jp/spot/8213/"
+  }
+ },
+ {
+  "id": "L-e2d063",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã respondeu \"não\" usando descrição de instalações gerais, sem confirmação de onsen.",
+  "did": "Baseou‑se em menção a chuveiros e sanitários como indicativo de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"nao\" (irmã).",
+  "lesson": "Não inferir onsen a partir de instalações sanitárias; exija menção explícita ao banho termal.",
+  "evidence": {
+   "quote": "男女別のシャワー室や水洗トイレ･食堂などの施設も完備。",
+   "url": "https://visithachinohe.com/spot/michinoekishingou/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "e2d063e2d4df",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 177",
+   "criterio": "onsen",
+   "url": "https://visithachinohe.com/spot/michinoekishingou/"
+  }
+ },
+ {
+  "id": "L-2b92a7",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã respondeu \"não\" usando descrição de instalações gerais, sem confirmação de onsen.",
+  "did": "Baseou‑se em menção a chuveiros e sanitários como indicativo de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"nao\" (irmã).",
+  "lesson": "Não inferir onsen a partir de instalações sanitárias; exija menção explícita ao banho termal.",
+  "evidence": {
+   "quote": "男女別のシャワー室や水洗トイレ･食堂などの施設も完備。",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/aomori/350"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "2b92a77e02c3",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 177",
+   "criterio": "onsen",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/aomori/350"
+  }
+ },
+ {
+  "id": "L-f46924",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã respondeu \"não\" usando descrição de instalações gerais, sem confirmação de onsen.",
+  "did": "Baseou‑se em menção a chuveiros e sanitários como indicativo de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"nao\" (irmã).",
+  "lesson": "Não inferir onsen a partir de instalações sanitárias; exija menção explícita ao banho termal.",
+  "evidence": {
+   "quote": "男女別のシャワー室や水洗トイレ･食堂などの施設も完備。",
+   "url": "https://aomori-tourism.com/spot/detail_486.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "f46924abbf90",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 177",
+   "criterio": "onsen",
+   "url": "https://aomori-tourism.com/spot/detail_486.html"
+  }
+ },
+ {
+  "id": "L-d4070b",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã respondeu \"não\" usando descrição de instalações gerais, sem confirmação de onsen.",
+  "did": "Baseou‑se em menção a chuveiros e sanitários como indicativo de onsen.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"nao\" (irmã).",
+  "lesson": "Não inferir onsen a partir de instalações sanitárias; exija menção explícita ao banho termal.",
+  "evidence": {
+   "quote": "男女別のシャワー室や水洗トイレ･食堂などの施設も完備。",
+   "url": "https://www.michi-no-eki.jp/stations/views/18905"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d4070bea90f0",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 177",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18905"
+  }
+ },
+ {
+  "id": "L-0fdcc8",
+  "created_run": "49092666366",
+  "created_at": "2026-12-13T19:04:12+09:00",
+  "situation": "A camada irmã respondeu \"não\" citando apenas o nome do ponto sem mencionar onsen.",
+  "did": "Assumiu ausência de onsen a partir da falta de menção explícita na camada irmã.",
+  "result": "Conflito entre \"nao_diz\" (oficial) e \"nao\" (irmã).",
+  "lesson": "Baseie a conclusão apenas em fontes que afirmem ou neguem explicitamente onsen; a simples menção ao nome do ponto não basta.",
+  "evidence": {
+   "quote": "道の駅おのこ（農産物直売所・食堂）",
+   "url": "https://www.dan-b.com/michi_onoko/page1_1.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "0fdcc8724be9",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 104",
+   "criterio": "onsen",
+   "url": "https://www.dan-b.com/michi_onoko/page1_1.html"
+  }
  }
 ]
