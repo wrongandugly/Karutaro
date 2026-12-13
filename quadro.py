@@ -119,6 +119,29 @@ def aplicar(wants, agora=None):
     agora = agora or datetime.now(JST)
     mudancas = []
 
+    # Auto-cura: merge que dobrou o caderno (mesmo number duas
+    # vezes, um carimbado e um nao — caso real de 14/12/2026,
+    # 566 -> 1.097) volta a um registro por numero, ficando o
+    # mais completo (com estado/origem vence o pelado).
+    vistos = {}
+    unicos = []
+    for w in wants:
+        n = w.get("number")
+        if n is None or n not in vistos:
+            if n is not None:
+                vistos[n] = len(unicos)
+            unicos.append(w)
+            continue
+        atual = unicos[vistos[n]]
+        riqueza = lambda x: (bool(x.get("estado")), len(x))
+        if riqueza(w) > riqueza(atual):
+            unicos[vistos[n]] = w
+        mudancas.append(
+            f"QUERO Nº {n}: registro dobrado no caderno "
+            "consolidado em um só")
+    if len(unicos) != len(wants):
+        wants[:] = unicos
+
     for w in wants:
         origem = classificar(w)
         if w.get("origem") != origem:
