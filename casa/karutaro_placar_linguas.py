@@ -237,6 +237,23 @@ KARUTARO = [
  ('setPose("cacando", "Caçando: " + curto(first.what) + "…");',
   'setPose("cacando", "Hunting: " + curto(first.what) + "…");',
   'setPose("cacando", "探してる：" + curto(first.what) + "…");'),
+ # ---- quadro limpo (2026-12-14) ----
+ ('<h2>No quadro agora</h2>', '<h2>On the board now</h2>', '<h2>今ボードにあるもの</h2>'),
+ ('Só pedidos de pessoas. Produto encerra sozinho em 14 dias se ninguém reativar — nada fica caçando pra sempre.', 'Only people’s hunts. A product hunt closes by itself after 14 days unless someone reactivates it — nothing hunts forever.', '人の探しものだけ。商品の探しものは、誰も再開しなければ14日で自動的に終了します。永遠に探し続けるものはありません。'),
+ ('<h2>Encerradas</h2>', '<h2>Closed</h2>', '<h2>終了したもの</h2>'),
+ ('Procuras que terminaram o prazo de 14 dias. O histórico fica; reativar cria um pedido novo, igualzinho, e o Karutaro volta a caçar.', 'Hunts that finished their 14 days. The history stays; reactivating creates a fresh, identical hunt and Karutaro goes back out.', '14日の期限を終えた探しもの。履歴は残ります。再開すると同じ探しものが新しく作られ、カルタロがまた探しに出かけます。'),
+ ('<h2>Arquivo do quadro</h2>', '<h2>Board archive</h2>', '<h2>ボードのアーカイブ</h2>'),
+ ('Nada é apagado: testes internos da frota e cópias duplicadas consolidadas ficam aqui, com selo e motivo.', 'Nothing is deleted: the fleet’s internal tests and consolidated duplicate copies stay here, with their seal and reason.', '何も消しません。フリート内部のテストと、まとめた重複コピーは、印と理由付きでここに残ります。'),
+ ('<h2 id="q-bastidor-nome">Fila das estações — bastidor do Karutaro</h2>', '<h2 id="q-bastidor-nome">The station queue — Karutaro’s backstage</h2>', '<h2 id="q-bastidor-nome">道の駅の列 — カルタロの裏側</h2>'),
+ ('<div class="qw">Quero Nº \' + pad(i.number || 0)', '<div class="qw">Want No. \' + pad(i.number || 0)', '<div class="qw">探しもの No. \' + pad(i.number || 0)'),
+ ("bits.push(yen(i.ceiling) + ' de teto')", "bits.push(yen(i.ceiling) + ' ceiling')", "bits.push('上限 ' + yen(i.ceiling))"),
+ ("bits.push('postada ' + fmtDate(i.posted_at))", "bits.push('posted ' + fmtDate(i.posted_at))", "bits.push('投稿 ' + fmtDate(i.posted_at))"),
+ ("bits.push('encerra em ' + fmtDate(i.expira_em) + ' se ninguém reativar')", "bits.push('closes on ' + fmtDate(i.expira_em) + ' unless reactivated')", "bits.push('再開しなければ ' + fmtDate(i.expira_em) + ' に終了')"),
+ ("bits.push(i.copias_consolidadas + ' cópias consolidadas · ' +\n    i.registros_total + ' registros no total')", "bits.push(i.copias_consolidadas + ' duplicate copies consolidated · ' +\n    i.registros_total + ' records in total')", "bits.push('重複コピー ' + i.copias_consolidadas + '件を統合 · 記録は全部で ' +\n    i.registros_total + '件')"),
+ ('>Reativar esta procura</button>', '>Reactivate this hunt</button>', '>この探しものを再開する</button>'),
+ ('"A leitura das estações de estrada do Japão é trabalho interno da frota: " +\n      b.ativas + " estações na fila agora, fora da vitrine. " +', '"Reading Japan’s roadside stations is the fleet’s internal work: " +\n      b.ativas + " stations in the queue right now, off the showcase. " +', '"日本の道の駅を読むのはフリート内部の仕事です。今、列には " +\n      b.ativas + "件の道の駅がいて、見本には出ません。" +'),
+ ('b.copias_consolidadas + " cópias duplicadas foram consolidadas no arquivo acima. "', 'b.copias_consolidadas + " duplicate copies were consolidated into the archive above. "', '"重複コピー " + b.copias_consolidadas + "件は上のアーカイブに統合されました。"'),
+ ('"O que ele aprende lá alimenta o diretório de estações da Againdex."', '"What he learns there feeds Againdex’s station directory."', '"そこで学んだことはAgaindexの道の駅ディレクトリに入ります。"'),
 ]
 
 PLACAR = [
