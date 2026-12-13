@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Suíte WeatherFit PT/EN/JP: vigia, chuva com hora, sensação, umidade,
 lugar visível, abas sair/bicicleta/cachorro/pesca/correr/secar roupa
-com veredito+dica+números; sem banho, dormir, trânsito nem custo."""
+com veredito+dica+números; sem banho, dormir, trânsito nem custo.
+Sorte do dia por aba: talismã da atividade, semente data+aba,
+FICÇÃO ROTULADA separada do veredito."""
 import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -15,9 +17,9 @@ def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 paginas = {"pt": ler("casa/weatherfit.html"), "en": ler("casa/en/weatherfit.html"),
            "ja": ler("casa/ja/weatherfit.html")}
 marcadores = {
- "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca"],
- "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window"],
- "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯"],
+ "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "FICÇÃO ROTULADA", "Talismã {aba} de hoje", "data mais a aba", "um sino que canta", "a isca da sorte", "um prendedor extra"],
+ "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "LABELED FICTION", "talisman {aba}", "date plus the tab", "a bell that sings", "the lucky lure", "an extra clothespin"],
+ "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "ラベル付きフィクション", "日付にタブを足して", "よく鳴るベル", "幸運のルアー", "予備の洗濯ばさみ"],
 }
 for lang, html in paginas.items():
     for m in marcadores[lang]:
@@ -34,8 +36,13 @@ for lang, html in paginas.items():
     confere("visibilitychange" in html and "15 * 60 * 1000" in html,
             f"weatherfit/{lang} atualiza ao voltar e a cada 15 min")
     confere("geocoding-api.open-meteo.com" in html, f"weatherfit/{lang} busca manual de lugar")
-    confere("agx-build" in html and "2026-12-13-weatherfit-abas" in html,
+    confere("agx-build" in html and "2026-12-13-weatherfit-sorte-abas" in html,
             f"weatherfit/{lang} carimbo")
+    confere("itens_aba" in html and "mostraSorte" in html and "semente + ORDEM.indexOf(id)" in html,
+            f"weatherfit/{lang} sorte por aba, semente data+aba")
+    confere('"itens":' not in html, f"weatherfit/{lang} sem lista genérica de sorte")
+    for aba in ["sair", "bike", "cachorro", "pesca", "correr", "roupa"]:
+        confere(f'"{aba}": [' in html, f"weatherfit/{lang} talismãs da aba {aba}")
     for proibido in ["maré", "tide", "潮汐", "índice de peixe", "fish index", "♨️", "🚗", "BOLSO", "POCKET", "STREET", "財布", "dormir_pesado", "dirigir_vento"]:
         confere(proibido not in html.lower(), f"weatherfit/{lang} sem {proibido!r}")
 print("FALHAS:", falhas if falhas else "nenhuma")
