@@ -73,7 +73,12 @@ def _canon(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True)
 
 
-_CHAVES = ("numero", "id", "nome", "name", "url", "chave", "key")
+# "number" e a chave dos QUEROs (wants.json/board.wants): sem ela
+# a uniao caia na identidade canonica e um carimbo novo (origem/
+# estado da limpeza de 14/12/2026) fazia o mesmo QUERO parecer
+# dois registros — o caderno dobrou pra 1.097 pedidos num merge.
+_CHAVES = ("number", "numero", "id", "nome", "name", "url",
+           "chave", "key")
 _AUSENTE = object()
 
 
