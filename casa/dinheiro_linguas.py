@@ -719,7 +719,7 @@ GASTE = [
 ]
 
 SALAS = {
- "vale":  ("casa/vale-laudo2.html", "casa/{lang}/vale-laudo2.html", VALE),
+ # vale: gerador próprio trilíngue casa/vale_gerador.py (14/12/2026)
  "cesta": ("cesta/index.html", "cesta/{lang}/index.html", CESTA),
  "gaste": ("casa/gaste-salario/index.html", "casa/{lang}/gaste-salario/index.html", GASTE),
 }
@@ -795,7 +795,7 @@ if __name__ == "__main__":
             print("VERSÃO VELHA:", ", ".join(velhas),
                   "— rode casa/dinheiro_linguas.py e revise JP/EN")
             sys.exit(1)
-        print("dinheiro JP/EN em dia com as fontes PT (vale, cesta, gaste)")
+        print("dinheiro JP/EN em dia com as fontes PT (cesta, gaste)")
     else:
         for sala in SALAS:
             for lang in ("ja", "en"):  # japonês primeiro
