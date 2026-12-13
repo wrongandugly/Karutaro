@@ -40,6 +40,20 @@ def main():
                    f"{str(e)[:120]}) — sigo com o wants.json local")
 
     wants = json.loads((BASE / "wants.json").read_text(encoding="utf-8"))
+    # Limpeza do quadro (2026-12-14): mesma regua do turno completo
+    # — produto expirado/teste/duplicata nao caca nem na expressa.
+    try:
+        import quadro
+        _mudancas = quadro.aplicar(wants)
+        for _m in _mudancas:
+            hunter.log(f"quadro: {_m}")
+        if _mudancas:
+            (BASE / "wants.json").write_text(
+                json.dumps(wants, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+    except Exception as e:
+        hunter.log(f"quadro: limpeza falhou ({type(e).__name__}) "
+                   "— a corrida segue")
     alvos = []
     for w in wants:
         if not w.get("pedido_id") or not w.get("active", True):
@@ -125,6 +139,11 @@ def main():
         board["want"] = melhor[1]
         board["results"] = melhor[2]
         board["wants"] = wants
+        try:
+            import quadro
+            board["quadro"] = quadro.secoes(wants)
+        except Exception:
+            pass
         board_file.write_text(
             json.dumps(board, ensure_ascii=False, indent=1),
             encoding="utf-8")
