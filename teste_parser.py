@@ -48,6 +48,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gabarito_kanto
 import parser_icones
 
 BASE = Path(__file__).resolve().parent
@@ -154,92 +155,94 @@ def _novo_st(host):
 
 
 def mede():
-    am, anul = amostra()
-    por_portal = {}
-    for url in sorted(anul):
-        host = urlparse(url).netloc.lower()
-        st = por_portal.setdefault(host, _novo_st(host))
-        nome, temas_olho, fonte, _q = anul[url]
-        st["anulados"].append(
-            {"estacao": nome, "url": url, "fonte": fonte,
-             "olho": {t: v[0] for t, v in temas_olho.items()}})
-    for url in sorted(am):
-        nome, temas_olho, fonte, _q = am[url]
-        host = urlparse(url).netloc.lower()
-        st = por_portal.setdefault(host, _novo_st(host))
+    """Sombra fase 1 (2026-12-13): gabarito_kanto.coleta() fecha
+    a amostra com o olho que ja existe (ondas do diretorio +
+    entregas oficiais), com higiene e cheque de identidade.
+    So o LIMPO entra no denominador; desconhecido, contaminado,
+    olho-erro-legenda e identidade trocada sao listados fora."""
+    host = "www.kanto-michinoeki.jp"
+    st = _novo_st(host)
+    st.update({"limpos": 0, "desconhecidos": 0, "fora": [],
+               "identidade_falhas": [], "citacao_total": 0,
+               "citacao_ok": 0})
+    for row in gabarito_kanto.coleta():
+        nome, url = row["nome"], row["url"]
+        if row["classe"] != "limpo":
+            if row["classe"] == "desconhecido":
+                st["desconhecidos"] += 1
+            st["fora"].append({**row})
+            if row["classe"] == "olho_erro_legenda":
+                st["olho_erro_legenda"].append(
+                    {"estacao": nome, "url": url, "tema": "onsen",
+                     "olho_quote": row["quote"],
+                     "evidencia": row["motivo"]})
+            continue
         try:
             html = _fetch(url)
         except Exception as e:
             st["fetch_falhou"] += 1
             st["linhas"].append(
-                f"  ?? {nome}: fetch falhou ({type(e).__name__})")
+                "  ?? %s: fetch falhou (%s)"
+                % (nome, type(e).__name__))
             continue
-        resp = {}
-        for r in parser_icones.parse_pagina(url, html,
-                                            ignorar_portao=True):
-            resp[r["tema"]] = r
-        if not resp:
+        nome_pag = gabarito_kanto.nome_na_pagina(html)
+        if not gabarito_kanto.identidade_ok(nome, nome_pag):
+            st["identidade_falhas"].append(
+                {"estacao": nome, "url": url,
+                 "nome_na_pagina": nome_pag, "fonte": row["fonte"]})
             st["linhas"].append(
-                f"  -- {nome}: parser calado (sem legenda/marcas)")
+                "  -- %s: identidade trocada (pagina e %s), "
+                "fora da amostra" % (nome, nome_pag))
+            continue
+        resp = {r["tema"]: r for r in parser_icones.parse_pagina(
+            url, html, ignorar_portao=True)}
+        r = resp.get("onsen")
+        if r is None:
+            st["linhas"].append(
+                "  -- %s: parser calado (sem legenda/marcas)" % nome)
             continue
         st["testadas"] += 1
-        leg = _legenda_squash(html)
-        for tema in sorted(resp):
-            r = resp[tema]
-            olho_v, olho_q = temas_olho.get(tema, (None, ""))
-            pv = r["verdict"]
-            if pv == "sim":
-                st["presenca_total"] += 1
-                if olho_v == "sim":
-                    st["presenca_ok"] += 1
-                    st["linhas"].append(
-                        f"  OK {nome} [{tema}]: parser sim = olho sim")
-                else:
-                    st["presenca_falhas"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho": olho_v, "olho_quote": olho_q})
-                    st["linhas"].append(
-                        f"  XX {nome} [{tema}]: parser sim x olho "
-                        f"{olho_v} — PRESENÇA FALHOU")
-            elif olho_v == "sim":
-                # contradição: o olho afirmou e o ícone nega.
-                # A citação do olho é a legenda? Então é o erro
-                # conhecido do olho, com evidência registrada.
-                if olho_q and _squash(olho_q) and \
-                        _squash(olho_q) in leg:
-                    st["olho_erro_legenda"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho_quote": olho_q,
-                         "evidencia": "a citação do olho é texto "
-                                      "da legenda do portal, não "
-                                      "marca desta estação"})
-                    st["linhas"].append(
-                        f"  !! {nome} [{tema}]: parser nao x olho "
-                        f"sim — mas a citação do olho é a LEGENDA "
-                        f"(\"{olho_q}\"): erro do olho")
-                else:
-                    st["contradicoes"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho_quote": olho_q})
-                    st["linhas"].append(
-                        f"  XX {nome} [{tema}]: parser nao x olho "
-                        f"sim (\"{olho_q[:60]}\") — CONTRADIÇÃO REAL")
-            elif olho_v == "nao":
-                st["concorda_nao"] += 1
+        st["limpos"] += 1
+        partes = [x.strip() for x in r["quote"].split("／")
+                  if x.strip()]
+        st["citacao_total"] += 1
+        if partes and all(x in html for x in partes):
+            st["citacao_ok"] += 1
+        pv, olho_v = r["verdict"], row["verdict"]
+        if pv == "sim":
+            st["presenca_total"] += 1
+            if olho_v == "sim":
+                st["presenca_ok"] += 1
                 st["linhas"].append(
-                    f"  OK {nome} [{tema}]: parser nao = olho nao")
+                    "  OK %s [onsen]: parser sim = gabarito sim"
+                    % nome)
             else:
-                st["compativel"] += 1
+                st["presenca_falhas"].append(
+                    {"estacao": nome, "url": url, "tema": "onsen",
+                     "olho": olho_v, "olho_quote": row["quote"],
+                     "fonte": row["fonte"]})
                 st["linhas"].append(
-                    f"  ok {nome} [{tema}]: parser nao x olho "
-                    "nao_diz (compatível: olho não lê ícone)")
-    return por_portal
+                    "  XX %s [onsen]: parser sim x gabarito nao "
+                    "- PRESENCA FALHOU" % nome)
+        elif olho_v == "sim":
+            st["contradicoes"].append(
+                {"estacao": nome, "url": url, "tema": "onsen",
+                 "olho_quote": row["quote"], "fonte": row["fonte"]})
+            st["linhas"].append(
+                "  XX %s [onsen]: parser nao x gabarito sim "
+                "- CONTRADICAO REAL" % nome)
+        else:
+            st["concorda_nao"] += 1
+            st["linhas"].append(
+                "  OK %s [onsen]: parser nao = gabarito nao" % nome)
+    return {host: st}
 
 
 def veredito(st):
     return (st["testadas"] >= 20 and st["presenca_total"] >= 1
             and st["presenca_ok"] == st["presenca_total"]
-            and not st["contradicoes"])
+            and not st["contradicoes"]
+            and not st["presenca_falhas"])
 
 
 def main():
@@ -250,15 +253,20 @@ def main():
         print(f"== {host}")
         for ln in st["linhas"]:
             print(ln)
+        conc = (st["presenca_ok"] + st["concorda_nao"])
         resumo = (
-            f"amostra oficial: testadas {st['testadas']} · "
-            f"presenças {st['presenca_ok']}/{st['presenca_total']} · "
-            f"concorda-nao {st['concorda_nao']} · compatíveis "
-            f"{st['compativel']} · olho-erro-legenda "
-            f"{len(st['olho_erro_legenda'])} · contradições reais "
-            f"{len(st['contradicoes'])} · fetch falhou "
-            f"{st['fetch_falhou']} · registros anulados fora do "
-            f"portão: {len(st['anulados'])}")
+            "amostra limpa: testadas %d - presencas %d/%d - "
+            "concorda-nao %d - concordancia %d/%d - citacao "
+            "dupla %d/%d - divergencias opostas %d - fora da "
+            "conta: desconhecidos %d, olho-erro-legenda %d, "
+            "identidade trocada %d, fetch falhou %d"
+            % (st["testadas"], st["presenca_ok"],
+               st["presenca_total"], st["concorda_nao"], conc,
+               st["testadas"], st["citacao_ok"],
+               st["citacao_total"],
+               len(st["presenca_falhas"]) + len(st["contradicoes"]),
+               st["desconhecidos"], len(st["olho_erro_legenda"]),
+               len(st["identidade_falhas"]), st["fetch_falhou"]))
         print("  " + resumo)
         ok = veredito(st)
         print("  PORTÃO: " + ("PASSA — pode habilitar" if ok
@@ -281,7 +289,15 @@ def main():
             ficha["divergencias_teste"] = (
                 st["presenca_falhas"] + st["contradicoes"])
             ficha["olho_erro_legenda"] = st["olho_erro_legenda"]
-            ficha["amostra_anulados"] = st["anulados"]
+            ficha["amostra_fora_da_conta"] = st["fora"]
+            ficha["identidade_falhas"] = st["identidade_falhas"]
+            ficha["citacao_dupla"] = "%d/%d" % (
+                st["citacao_ok"], st["citacao_total"])
+            ficha["motivo_fechado"] = (
+                "" if st["passa"] else
+                "portao nao passou na sombra: divergencia "
+                "oposta real (icone ON inclui ashiyu; icone OFF "
+                "nao ve banho anexo) - fica desligado")
         path.write_text(json.dumps(data, ensure_ascii=False,
                                    indent=1), encoding="utf-8")
         print("parser_portais.json atualizado pelo portão.")
