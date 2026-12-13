@@ -1,0 +1,25 @@
+name: Teste do olho Z.AI (chave do repo)
+on:
+  push:
+    paths:
+      - 'visao/teste-zai-gatilho.json'
+      - '.github/workflows/zai-teste.yml'
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chama o Z.AI com a chave do repo
+        env:
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+        run: python3 visao/teste_zai.py
+      - name: Grava a evidência
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          git add visao/teste-zai.json
+          git commit -m "teste: evidencia do olho Z.AI (chave do repo)" || echo "sem mudanca"
+          git push
