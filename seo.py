@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEO da Againdex — registro único + aplicador idempotente (13/12/2026).
+"""SEO + GEO da Againdex — registro único + aplicador idempotente (13/12/2026).
 
 Uma obra só: canonical, hreflang PT/EN/JP + x-default, meta description
 nativa, Open Graph + Twitter card com a capa aprovada da sala, JSON-LD
@@ -209,6 +209,12 @@ def aplicar_html(html, path):
     html = re.sub(r'<meta[^>]+(?:name|property)=["\'](?:description|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>\n?',
                   "", html, flags=re.I)
     html = re.sub(r'<link[^>]+rel=["\'](?:canonical|alternate)["\'][^>]*>\n?', "", html, flags=re.I)
+    html = re.sub(r"<!-- GEO AGAINDEX.*?<!-- /GEO AGAINDEX -->\n?", "", html, flags=re.S)
+    geo_bloco = bloco_geo(path, desc)
+    if "</body>" in html:
+        html = html.replace("</body>", geo_bloco + "\n</body>", 1)
+    else:
+        html = html + "\n" + geo_bloco + "\n"
     novo = bloco(path, titulo, desc)
     if "</title>" in html:
         return html.replace("</title>", "</title>\n" + novo, 1)
@@ -266,6 +272,79 @@ def sitemap():
     return "\n".join(linhas) + "\n"
 
 
+# --- GEO: ser citado, nao treinar modelo de graca (13/12/2026) ---
+# Decisao do Fabricio: citação aberta, treino fechado. Nomes conferidos
+# na documentacao de cada operador em 13/12/2026.
+CITACAO_ABERTA = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
+                  "Claude-User", "PerplexityBot", "Perplexity-User",
+                  "Googlebot", "Bingbot", "Applebot", "meta-webindexer",
+                  "meta-externalfetcher", "facebookexternalhit",
+                  "Amzn-SearchBot", "Amzn-User"]
+TREINO_FECHADO = ["GPTBot", "ClaudeBot", "Google-Extended",
+                  "Applebot-Extended", "CCBot", "meta-externalagent",
+                  "Amazonbot", "Bytespider", "__usage_ai-training"]
+
+def robots():
+    linhas = ["# Againdex — citação aberta, treino fechado (decisão de 13/12/2026)",
+              "# Robô de busca/citação: bem-vindo, cite com link.",
+              "# Robô de treino: o dado verificado é o produto; sem licença, não treina.",
+              "# Nota: robots.txt só manda na raiz do domínio. Enquanto a casa",
+              "# mora em subcaminho do github.io, isto vale como declaração e",
+              "# passa a valer como regra no domínio próprio.", ""]
+    for bot in CITACAO_ABERTA:
+        linhas += [f"User-agent: {bot}", "Allow: /", ""]
+    for bot in TREINO_FECHADO:
+        linhas += [f"User-agent: {bot}", "Disallow: /", ""]
+    linhas += ["User-agent: *", "Allow: /", "",
+               f"Sitemap: {BASE}sitemap.xml", ""]
+    return "\n".join(linhas)
+
+def llms():
+    linhas = ["# AGAINDEX", "",
+              "> Casa de dado verificado sobre o Japão real, em português, inglês e japonês. Cada fato publicado carrega fonte e data; quando a fonte não diz, a página diz que não diz, em vez de chutar.",
+              "",
+              "Citação: bem-vinda, com link para a página citada. Treino de modelo com este conteúdo: não autorizado sem licença — ver robots.txt.",
+              ""]
+    for chave, langs, _img, descs in GRUPOS:
+        linhas.append(f"## {chave}")
+        for lang in ("pt", "en", "ja"):
+            if lang in langs:
+                desc = (descs or {}).get(lang) or chave
+                linhas.append(f"- [{chave} ({lang})]({url_de(langs[lang])}): {desc}")
+        linhas.append("")
+    return "\n".join(linhas)
+
+METODO = {
+    "pt": "Na Againdex, cada fato publicado carrega fonte e data; quando a fonte não diz, a página diz que não diz, em vez de chutar. Para citar, use o endereço desta página.",
+    "en": "At Againdex, every published fact carries its source and date; when the source doesn't say, the page says so instead of guessing. To cite, use this page's address.",
+    "ja": "Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。",
+}
+EXTRA = {
+    "estacoes": {
+        "pt": "São 1.234 michi-no-eki no Japão; cada ficha diz pode, não pode ou não consta para dormir no carro, banho e horário, com a fonte oficial ou nomeada e a data da leitura.",
+        "en": "Japan has 1,234 michi-no-eki; each card says can, can't or not stated for sleeping in the car, baths and hours, with the official or named source and the reading date.",
+        "ja": "日本の道の駅は1,234駅。各カードに、車中泊・お風呂・営業時間について「できる／できない／記載なし」を、公式または明記された出典と読み取り日つきで示します。",
+    },
+    "banhos": {
+        "pt": "Cada ficha de banho diz pode, não pode ou não consta para uso diurno, tatuagem, banho privativo e preço, separando a regra oficial da fonte nomeada, com data.",
+        "en": "Each bath card says can, can't or not stated for day use, tattoos, private baths and price, separating the official rule from the named source, with dates.",
+        "ja": "各温泉カードに、日帰り入浴・タトゥー・貸切風呂・料金について「できる／できない／記載なし」を、公式ルールと明記された出典を分けて日付つきで示します。",
+    },
+}
+
+def bloco_geo(path, desc):
+    chave, lang, _img, _d = PAGINAS[path]
+    texto = desc
+    if chave in EXTRA and lang in EXTRA[chave]:
+        texto += " " + EXTRA[chave][lang]
+    texto += " " + METODO[lang]
+    return ("<!-- GEO AGAINDEX (seo.py) -->\n"
+            '<section data-geo-resumo style="max-width:720px;margin:24px auto;'
+            'padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85">'
+            f"<p>{_esc(texto)}</p></section>\n"
+            "<!-- /GEO AGAINDEX -->")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "conferir"
     mudou = []
@@ -302,6 +381,12 @@ def main():
         mudou.append("sitemap.xml")
         if cmd in ("aplicar", "sitemap"):
             open(sm_path, "w", encoding="utf-8").write(sm)
+    for nome, conteudo in (("robots.txt", robots()), ("llms.txt", llms())):
+        alvo = os.path.join(RAIZ, nome)
+        if not os.path.exists(alvo) or open(alvo, encoding="utf-8").read() != conteudo:
+            mudou.append(nome)
+            if cmd == "aplicar":
+                open(alvo, "w", encoding="utf-8").write(conteudo)
     print(("aplicado: " if cmd == "aplicar" else "diverge: ") + f"{len(mudou)} arquivo(s)")
     for m in mudou:
         print(" ", m)
