@@ -12,13 +12,12 @@ manual interno do dono e auditorias internas. Vivem no bucket
 privado `dados-cofre`; a lista viva é `dados/cofre.py` (SENSIVEIS)
 e o `.gitignore` trava o retorno acidental.
 
-**Cadernos de trabalho da frota (ainda aqui, declarado):**
-`facts.json`, `wants.json` e os cadernos de leitura são o estado
-que os robôs leem e escrevem a cada turno. Migrá-los exige uma
-camada de sincronização com o cofre (baixar no início do turno,
-subir no fim, com trava de corrida) — obra separada, ainda não
-feita. Até lá, eles ficam públicos por necessidade operacional,
-não por descuido: esta página é o registro da decisão.
+**Banco bruto no cofre da empresa (2026-12-14):** `facts.json`
+e `wants.json` moram no bucket privado `cofre-empresa` do projeto
+Supabase Againdex-empresa. A frota baixa no início do turno e
+sobe no fim (`empresa/cofre_empresa.py`); o `.gitignore` trava o
+retorno. O `board.json` público carrega só a vitrine, sem teto
+de preço nem caderno inteiro.
 
 **Camada pessoal:** teto de preço e detalhe pessoal de pedido
 (data de visita, rotina) não aparecem na vitrine do quadro
