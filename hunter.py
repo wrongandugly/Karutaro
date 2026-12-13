@@ -1521,6 +1521,107 @@ def classify_generic(it, t, what_toks, phrase, ceiling,
     return "reject", None, 0
 
 
+
+# ---------------- veiculo inteiro (QUERO 664, 2026-12-14) ----------------
+# "Honda n-one" trouxe catalogo, Tomica e center cap como fit: a
+# classificacao generica so exigia o nome do modelo no titulo, e
+# peca/acessorio/miniatura cita o modelo justamente pra dizer em
+# qual carro encaixa. Pedido que e so marca+modelo (ou diz carro
+# inteiro) e procura de VEICULO: fit exige marcador de carro
+# inteiro (shaken, km, ano, preco do corpo) e nenhum marcador de
+# peca. Titulo com varios modelos listados e lista de encaixe de
+# peca, nunca um carro.
+
+_MARCAS_CARRO = ["honda", "toyota", "nissan", "mazda", "suzuki",
+                 "daihatsu", "subaru", "mitsubishi", "ホンダ",
+                 "トヨタ", "日産", "マツダ", "スズキ", "ダイハツ",
+                 "スバル", "三菱"]
+_MODELOS_CONHECIDOS = ["n-box", "n-one", "n-wgn", "n-van", "fit",
+                       "フリード", "ステップワゴン", "ヴェゼル",
+                       "シビック", "プリウス", "アクア", "ノート",
+                       "セレナ", "cx-5", "ワゴンr", "タント",
+                       "ムーヴ", "スペーシア", "ハスラー"]
+_MARCADORES_PECA = [
+    "カタログ", "トミカ", "ミニカー", "プラモデル", "模型",
+    "部品", "パーツ", "センターキャップ", "フィルター",
+    "バンパー", "キーケース", "タオル", "ブラケット",
+    "スイッチ", "コネクター", "シフトノブ", "マット",
+    "シートカバー", "ホイール", "タイヤ", "ヘッドライト",
+    "テールランプ", "ミラー", "マフラー", "ブレーキ",
+    "ラジエーター", "オルタネーター", "セルモーター",
+    "取扱説明書", "パンフレット", "ステッカー", "エンブレム",
+    "グリル", "フェンダー", "ボンネット", "ワイパー",
+    "バッテリー", "プラグ", "ベルト", "ホース", "ポンプ",
+    "センサー", "ハーネス", "配線", "ヒューズ", "リレー",
+    "ペーパークラフト", "ノベルティ", "カバー", "鍵",
+    "エンジン単体", "ミッション単体", "ドア単体",
+]
+_MARCADORES_CARRO_INTEIRO = [
+    "車両本体", "本体価格", "諸費用", "車検", "走行距離",
+    "走行", "年式", "自賠責", "リサイクル", "乗車定員",
+    "名義変更", "現車確認", "試乗", "車体番号", "型式",
+    "グレード", "中古車", "軽自動車", "at車", "mt車", "cvt",
+    "4wd", "ターボ", "ワンオーナー", "禁煙車", "修復歴",
+]
+_PALAVRAS_PECA_PEDIDO = ["rack", "peça", "peca", "acessório",
+                         "acessorio", "para o", "pro ", "pra "]
+
+
+def veiculo_inteiro_want(want):
+    """True quando a procura e o carro em si: so marca+modelo
+    (<=3 tokens) ou texto diz carro/veiculo inteiro. Pedido de
+    peca/acessorio pro carro nao entra."""
+    what = norm(want.get("what") or "")
+    texto = what + " " + norm(want.get("details") or "")
+    if any(w in texto for w in _PALAVRAS_PECA_PEDIDO):
+        return False
+    if any(w in texto for w in ("carro inteiro", "veículo inteiro",
+                                "veiculo inteiro", "o carro em si")):
+        return True
+    toks = tokens_of(want.get("what") or "")
+    return (len(toks) <= 3
+            and any(m in what for m in _MARCAS_CARRO)
+            and len(toks) >= 2)
+
+
+def classify_vehicle(it, t, ceiling):
+    """Tiers pra procura de veiculo inteiro. Fit = modelo no
+    titulo + marcador de carro inteiro + nenhum marcador de
+    peca + preco plausivel. Peca vira example com motivo."""
+    price = it["price"]
+    peca = next((m for m in _MARCADORES_PECA if m in t), None)
+    modelos = [m for m in _MODELOS_CONHECIDOS if m in t]
+    inteiro = [m for m in _MARCADORES_CARRO_INTEIRO if m in t]
+    if re.search(r"(19|20)\d{2}年", t):
+        inteiro.append("ano")
+    if re.search(r"[0-9,]+(\.[0-9]+)?\s*(万)?\s*(km|キロ)", t):
+        inteiro.append("km")
+    if peca or len(modelos) >= 3:
+        motivo = (f"parece peça/acessório ({peca}), não o carro "
+                  "inteiro" if peca else
+                  "título lista vários modelos — é lista de "
+                  "encaixe de peça, não um carro")
+        return "example", motivo, 0
+    forte = any(m in t for m in ("車両本体", "本体価格", "中古車"))
+    if forte or len(inteiro) >= 2:
+        if price is not None and price < 20000:
+            return ("unconfirmed",
+                    "marcador de carro inteiro, mas preço baixo "
+                    "demais pra veículo — conferir se é o carro "
+                    "ou só entrada/lance inicial", 0)
+        if ceiling is not None and price is not None \
+                and price > ceiling:
+            return "near", f"passou do teto em ¥{price-ceiling:,}", 0
+        return "fit", None, 0
+    if len(inteiro) == 1:
+        return ("unconfirmed",
+                "pode ser o carro, mas o título só traz um sinal "
+                "de veículo inteiro — conferir ano/km/shaken", 0)
+    return ("example",
+            "só cita o modelo, sem ano/km/shaken — não dá pra "
+            "afirmar que é o carro inteiro", 1)
+
+
 # ---------------- verdict (the resuminho) ----------------
 # A short human-style briefing built ONLY by rules over fields the robot
 # actually collected — no LLM, no invented numbers. A fact the robot
@@ -1732,6 +1833,9 @@ def _produto_fresco_anterior(want):
             prev["swept_at"])).total_seconds() / 3600
     except Exception:
         return None
+    if veiculo_inteiro_want(want) \
+            and not prev.get("regra_veiculo_inteiro"):
+        return None  # entrega antiga classificou peca como carro
     if age_h < 20 and not prev.get("eye_error") \
             and not prev.get("parcial") \
             and not prev.get("requer_reclassificacao") \
@@ -1758,6 +1862,13 @@ def hunt(want):
     # nao contra os tokens PT crus.
     term_groups = _term_groups(want, jp_queries)
     profile = fitment_profile_for(want)
+    veiculo = veiculo_inteiro_want(want) and not profile
+    if veiculo:
+        for q in (f"{what} 中古車", f"{what} 車両本体",
+                  f"{what} 車検 走行距離"):
+            if q not in queries:
+                queries.insert(0, q)
+        log("veiculo inteiro: buscas miram carro, nao peca")
     if profile:
         for q in profile["queries"]:
             if q not in queries:
@@ -1790,6 +1901,8 @@ def hunt(want):
         t = norm(it["title"])
         if profile:
             tier, reason, prio = classify_with_profile(it, t, profile, ceiling)
+        elif veiculo:
+            tier, reason, prio = classify_vehicle(it, t, ceiling)
         else:
             tier, reason, prio = classify_generic(
                 it, t, what_toks, phrase, ceiling,
@@ -1886,6 +1999,7 @@ def hunt(want):
         "notes": notes,
         "shout": track_shouts,
         "verdict": verdict,
+        "regra_veiculo_inteiro": bool(veiculo),
     }
     # B26: 0 fits por rejeicao de classificacao (token/termo
     # faltando) NAO e entrega definitiva — ganha o carimbo
