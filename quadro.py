@@ -229,6 +229,21 @@ def aplicar(wants, agora=None):
     return mudancas
 
 
+# Exposição D (2026-12-14, ordem do Fabricio): a camada PÚBLICA
+# do quadro não mostra teto de preço nem detalhe pessoal (data de
+# visita, rotina). O caderno (wants.json) guarda o que o caçador
+# precisa pra caçar; a vitrine mostra só o pedido.
+_RE_PESSOAL = re.compile(
+    r"[^.]*\b(vou visitar|visito|viagem|semana de \d|"
+    r"dia \d{1,2} de \w+|\d{1,2}/\d{1,2})\b[^.]*\.?\s*",
+    re.IGNORECASE)
+
+
+def _detalhe_publico(texto):
+    limpo = _RE_PESSOAL.sub("", texto or "").strip()
+    return limpo
+
+
 def _item(w):
     return {
         "number": w.get("number"),
@@ -240,8 +255,8 @@ def _item(w):
         "motivo_estado": w.get("motivo_estado"),
         "posted_at": w.get("posted_at"),
         "expira_em": w.get("expira_em"),
-        "ceiling": w.get("ceiling"),
-        "details": w.get("details") or "",
+        "ceiling": None,
+        "details": _detalhe_publico(w.get("details")),
         "copias_consolidadas": w.get("copias_consolidadas"),
         "registros_total": w.get("registros_total"),
         "consolidado_no": w.get("consolidado_no"),
