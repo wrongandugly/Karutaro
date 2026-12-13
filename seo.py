@@ -18,6 +18,8 @@ import os
 import re
 import sys
 
+import menu as _menu
+
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://wrongandugly.github.io/Karutaro/"
 ICONE = BASE + "icons/icon-512.png"
@@ -202,6 +204,7 @@ def _titulo_desc(html, path):
 
 def aplicar_html(html, path):
     """Troca qualquer SEO antigo pelo bloco do registro. Idempotente."""
+    html = _menu.aplicar_html(html, path)  # menu v3: topo limpo, Empresas destacado
     titulo, desc = _titulo_desc(html, path)
     if not desc:
         raise ValueError(f"{path}: sem descrição no registro nem na página")

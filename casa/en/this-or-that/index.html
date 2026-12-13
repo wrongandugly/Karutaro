@@ -163,10 +163,23 @@ section.on{display:block;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
 
 </style>
 <meta name="agx-build" content="2026-12-12">
+<style id="agx-menu-v3">
+/* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
+.agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
+.agxnav-v3 .agxlogo{font-weight:900;letter-spacing:.04em;text-decoration:none;color:inherit;font-size:19px;display:inline-flex;align-items:baseline;gap:8px;min-height:44px}
+.agxnav-v3 .agxlogo small{font-size:12px;font-weight:700;opacity:.55;letter-spacing:0}
+.agxnav-dir{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.agxemp-destaque{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#111;color:#fff!important;font-weight:800;text-decoration:none;font-size:14px;border:2px solid #9a9a9a}
+.agxemp-destaque:hover{background:#fff;color:#111!important}
+.agxnav-v3 .agxlang{display:inline-flex;gap:2px}
+.agxnav-v3 .agxlang a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;font-size:13px;opacity:.65}
+.agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
+@media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
-<nav class="agxnav" aria-label="AGAINDEX navigation"><span class="linha1"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang"><a href="../../this-or-that/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/this-or-that/">日本語</a></span></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="./" aria-current="page">This or That?</a><a href="../cards/">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>
+<nav class="agxnav agxnav-v3" aria-label="Againdex navigation"><a class="agxlogo" href="../">AGAINDEX <small>← house</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Business ↗</a><span class="agxlang"><a href="../../this-or-that/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/this-or-that/">日本語</a></span></span></nav>
 
 <header class="hero">
  <div class="kicker">Choice Room · 12 duels · 1 minute</div>

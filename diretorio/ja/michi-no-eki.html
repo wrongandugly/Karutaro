@@ -810,8 +810,21 @@ html{scroll-behavior:smooth}
  .mapbtn:hover{background:#111;color:#fff}
  @media (min-width:900px){.wrap{max-width:1120px;padding:26px 32px 64px}h1{font-size:40px}.cols{grid-template-columns:repeat(4,1fr);columns:auto}}
  @media (max-width:520px){.indice-pt{font-size:17px}}
-</style></head><body><div class="wrap">
-<nav class="agxnav" aria-label="Againdexナビゲーション"><a class="agxlogo" href="../../casa/ja/">AGAINDEX</a><span class="agxlinks"><a href="../../casa/ja/">ホーム</a><a href="../../casa/ja/#salas">部屋</a><a href="michi-no-eki.html" aria-current="page">道の駅</a><a href="banhos.html">お風呂</a><a href="../../jvgt/placar.html">スコア</a><a class="agxemp" href="../../empresa/ja/" title="企業向け">企業 ↗</a><span class="agxlang"><a href="../michi-no-eki.html" lang="pt">PT</a><a href="../en/michi-no-eki.html" lang="en">EN</a><a href="../ja/michi-no-eki.html" lang="ja" aria-current="true">日本語</a></span></span></nav>
+</style><style id="agx-menu-v3">
+/* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
+.agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
+.agxnav-v3 .agxlogo{font-weight:900;letter-spacing:.04em;text-decoration:none;color:inherit;font-size:19px;display:inline-flex;align-items:baseline;gap:8px;min-height:44px}
+.agxnav-v3 .agxlogo small{font-size:12px;font-weight:700;opacity:.55;letter-spacing:0}
+.agxnav-dir{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.agxemp-destaque{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#111;color:#fff!important;font-weight:800;text-decoration:none;font-size:14px;border:2px solid #9a9a9a}
+.agxemp-destaque:hover{background:#fff;color:#111!important}
+.agxnav-v3 .agxlang{display:inline-flex;gap:2px}
+.agxnav-v3 .agxlang a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;font-size:13px;opacity:.65}
+.agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
+@media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
+</style>
+</head><body><div class="wrap">
+<nav class="agxnav agxnav-v3" aria-label="Againdexナビゲーション"><a class="agxlogo" href="../../casa/ja/">AGAINDEX <small>← ホーム</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/ja/">企業向け ↗</a><span class="agxlang"><a href="../michi-no-eki.html" lang="pt">PT</a><a href="../en/michi-no-eki.html" lang="en">EN</a><a href="../ja/michi-no-eki.html" lang="ja" aria-current="true">日本語</a></span></span></nav>
 
 <div class="screen on" id="s-index">
  <h1>Michi-no-eki</h1>

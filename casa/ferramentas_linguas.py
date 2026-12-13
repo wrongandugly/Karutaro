@@ -7,6 +7,8 @@ Uso: python3 casa/ferramentas_linguas.py [--check]
 --check falha se a fonte PT mudou sem regenerar (vigia de versão velha).
 """
 import hashlib, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import menu as _menu
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESTADO = os.path.join(RAIZ, "casa", "ferramentas-linguas-estado.json")
@@ -206,6 +208,24 @@ TIMER = [
  ('{nome:"Alongar",detalhe:"mexa o corpo",seg:60}',
   '{nome:"Stretch",detalhe:"move your body",seg:60}',
   '{nome:"ストレッチ",detalhe:"体を動かす",seg:60}'),
+ ('{nome:"Escovar os dentes",detalhe:"dois minutos, como manda o dentista",seg:2*60}',
+  '{nome:"Brush your teeth",detalhe:"two minutes, dentist rules",seg:2*60}',
+  '{nome:"歯みがき",detalhe:"歯医者さんの言う2分",seg:2*60}'),
+ ('{nome:"Miojo",detalhe:"confira o pacote",seg:3*60}',
+  '{nome:"Instant noodles",detalhe:"check the packet",seg:3*60}',
+  '{nome:"カップ麺",detalhe:"袋を確認",seg:3*60}'),
+ ('{nome:"Café coado",detalhe:"água passando devagar",seg:4*60}',
+  '{nome:"Pour-over coffee",detalhe:"water passing slowly",seg:4*60}',
+  '{nome:"ドリップコーヒー",detalhe:"お湯をゆっくり注ぐ",seg:4*60}'),
+ ('{nome:"Banho rápido",detalhe:"entra, lava, sai",seg:5*60}',
+  '{nome:"Quick shower",detalhe:"in, wash, out",seg:5*60}',
+  '{nome:"さっとシャワー",detalhe:"入って、洗って、出る",seg:5*60}'),
+ ('{nome:"Meditar",detalhe:"só respirar",seg:10*60}',
+  '{nome:"Meditate",detalhe:"just breathe",seg:10*60}',
+  '{nome:"瞑想",detalhe:"呼吸だけ",seg:10*60}'),
+ ('{nome:"Volta da ISS",detalhe:"uma órbita da estação espacial, ~93 min",seg:93*60}',
+  '{nome:"One ISS orbit",detalhe:"the space station circles Earth, ~93 min",seg:93*60}',
+  '{nome:"ISS一周",detalhe:"宇宙ステーションが地球を一周、約93分",seg:93*60}'),
  ('estado.textContent="pronto — toque em Começar";',
   'estado.textContent="ready — tap Start";',
   'estado.textContent="準備OK — スタートをタップ";'),
@@ -342,6 +362,14 @@ if __name__ == "__main__":
     else:
         for sala in SALAS:
             for lang in ("en", "ja"):
-                print("gerado", gerar(sala, lang))
+                destino = gerar(sala, lang)
+                html = open(destino, encoding="utf-8").read()
+                open(destino, "w", encoding="utf-8").write(
+                    _menu.aplicar_html(html, os.path.relpath(destino, RAIZ)))
+                print("gerado", destino)
+            fonte = os.path.join(RAIZ, SALAS[sala])
+            html = open(fonte, encoding="utf-8").read()
+            open(fonte, "w", encoding="utf-8").write(
+                _menu.aplicar_html(html, SALAS[sala]))
         json.dump(hashes(), open(ESTADO, "w", encoding="utf-8"), indent=1)
         print("estado gravado", ESTADO)
