@@ -1,30 +1,15 @@
 # ARRUMADOR — relatório da corrida
 
-_Corrida de 2026-12-13T10:31:53+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
+_Corrida de 2026-12-13T13:45:38+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
 
-- Pendentes na fila ao abrir: **66** · processados: **25** · consertados: **1** · conferidos sem mudança: **12** · restantes: **53**
+- Pendentes na fila ao abrir: **53** · processados: **25** · consertados: **0** · conferidos sem mudança: **3** · restantes: **50**
 - Leituras de fonte: 24 · chamadas de olho: 0 (teto 0) · teto de itens: 25
-
-## Consertados
-
-- **むつ市役所** (impacto, https://www.city.mutsu.lg.jp/bunka/nihonichi/michinoeki_kawauchiko.html)
-  - antes: `flip de veredito gravado pelo vigia (むつ市役所): closed: nao → nao_diz`
-  - depois: `closed: fonte voltou a dizer 'sim' (marcador literal) — fato novo em correcoes.json`
 
 ## Conferidos sem mudança
 
-- **村田** (http://muratamachi.info/) — closed: releitura consistente com 'nao'
-- **道の駅村田** (http://muratamachi.info/) — closed: releitura consistente com 'nao'
-- **道の駅 村田（愛称：歴史と蔵とふれあいの里）** (http://www.town.murata.miyagi.jp/kanko/kankou_shisetsu/michinoeki/index.html) — closed: releitura consistente com 'nao_diz'
-- **虹の湖** (https://goodones.jp/station/niji-no-ko/) — closed: releitura consistente com 'sim'
-- **道の駅村田** (https://muratamachi.info/) — closed: releitura consistente com 'nao'
-- **新郷グリーンパーク** (https://shingo-go.com/facilities/) — onsen: releitura consistente com 'sim'
-- **道の駅村田 物産交流センター** (https://www.instagram.com/michinoekimurata/) — closed: releitura consistente com 'nao_diz'
-- **道の駅・さんさん南三陸** (https://www.michinoeki-tohoku.com/michinoeki/miyagi/226) — closed: releitura consistente com 'nao'
-- **道の駅つる** (https://1000nentsuru.com/) — car_sleep: releitura consistente com 'nao_diz'
-- **なみおか** (https://aomori-tourism.com/spot/detail_318.html) — closed: releitura consistente com 'nao_diz'
-- **道の駅なみおか「アップルヒル」** (https://aomori-tourism.com/spot/detail_318.html) — closed: releitura consistente com 'nao_diz'
-- **よこはま** (https://aomoritravelmap.com/jp/index.php?c=scenic&m=detail&scenic_id=105&column_id=28) — closed: releitura consistente com 'nao_diz'
+- **道の駅よこはま菜の花プラザ** (https://aomoritravelmap.com/jp/index.php?c=scenic&m=detail&scenic_id=105&column_id=28) — closed: releitura consistente com 'nao_diz'
+- **とうわ** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
+- **道の駅「とうわ」** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
 
 ## Os que ficam (com o motivo)
 
@@ -38,21 +23,18 @@ _Corrida de 2026-12-13T10:31:53+09:00 (JST) — o arrumador executa os consertos
 - **雪のふるさと　やすづか** (impacto, https://www.michi-no-eki.jp/stations/view/442) — onsen: divergência mole ('sim') — registrada, item fica
 - **大崎耕土** (impacto, https://www.michinoekiosaki.jp/) — closed: divergência mole ('nao') — registrada, item fica
 - **星野リゾート 奥入瀬渓流ホテル** (impacto, https://hoshinoresorts.com/ja/hotels/oirasekeiryu/) — onsen: divergência mole ('sim') — registrada, item fica; dog: releitura consistente com 'nao_diz'; closed: releitura consistente com 'nao_diz'
-- **トーサムグリーンパーク** (impacto, http://www.tosam.co.jp/) — fonte não respondeu na releitura: HTTP Error 503: Service Unavailable
+- **トーサムグリーンパーク** (impacto, http://www.tosam.co.jp/) — fonte não respondeu na releitura: <urlopen error timed out>
 - **花と緑と安らぎの湯　東和温泉** (impacto, http://www.towa-spa.co.jp/) — onsen: divergência mole ('sim') — registrada, item fica; closed: divergência mole ('nao') — registrada, item fica
-- **道の駅よこはま菜の花プラザ** (impacto, https://aomoritravelmap.com/jp/index.php?c=scenic&m=detail&scenic_id=105&column_id=28) — teto de itens da corrida — fica pra próxima
-- **yamase dofukan** (impacto, https://dofukan.com/) — teto de itens da corrida — fica pra próxima
-- **ふれあい宿舎　グリーンテージ** (impacto, https://greentage.com/?page_id=103) — teto de itens da corrida — fica pra próxima
-- **道の駅いかりがせき 関の庄(せきのしょう)温泉 御仮屋御殿(おかりやごてん)** (impacto, https://hirakawa-gurume.com/hirakawa-onsen/okariyagoten) — teto de itens da corrida — fica pra próxima
-- **道の駅いかりがせき　「津軽関の庄」** (impacto, https://hirakawa-kankou.com/2025/08/01/michinoeki-ikarigaseki/) — teto de itens da corrida — fica pra próxima
-- **とうわ** (impacto, https://iwatetabi.jp/spots/5906/) — teto de itens da corrida — fica pra próxima
-- **道の駅「とうわ」** (impacto, https://iwatetabi.jp/spots/5906/) — teto de itens da corrida — fica pra próxima
-- **のだ** (impacto, https://iwatetabi.jp/spots/5934/) — teto de itens da corrida — fica pra próxima
-- **道の駅「のだ」** (impacto, https://iwatetabi.jp/spots/5934/) — teto de itens da corrida — fica pra próxima
-- **道の駅「紫波」** (impacto, https://iwatetabi.jp/spots/5936/) — teto de itens da corrida — fica pra próxima
-- **道の駅たいらだて** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%9F%E3%81%84%E3%82%89%E3%81%A0%E3%81%A6) — teto de itens da corrida — fica pra próxima
-- **みんまや** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84) — teto de itens da corrida — fica pra próxima
-- **道の駅みんまや** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84) — teto de itens da corrida — fica pra próxima
+- **yamase dofukan** (impacto, https://dofukan.com/) — closed: divergência mole ('nao') — registrada, item fica
+- **ふれあい宿舎　グリーンテージ** (impacto, https://greentage.com/?page_id=103) — closed: divergência mole ('nao') — registrada, item fica
+- **道の駅いかりがせき 関の庄(せきのしょう)温泉 御仮屋御殿(おかりやごてん)** (impacto, https://hirakawa-gurume.com/hirakawa-onsen/okariyagoten) — onsen: divergência mole ('sim') — registrada, item fica; closed: divergência mole ('nao') — registrada, item fica
+- **道の駅いかりがせき　「津軽関の庄」** (impacto, https://hirakawa-kankou.com/2025/08/01/michinoeki-ikarigaseki/) — closed: releitura sem evidência pro veredito 'nao' — inconclusivo
+- **のだ** (impacto, https://iwatetabi.jp/spots/5934/) — car_sleep: releitura sem evidência pro veredito 'sim' — inconclusivo
+- **道の駅「のだ」** (impacto, https://iwatetabi.jp/spots/5934/) — car_sleep: releitura sem evidência pro veredito 'sim' — inconclusivo
+- **道の駅「紫波」** (impacto, https://iwatetabi.jp/spots/5936/) — closed: divergência mole ('nao') — registrada, item fica
+- **道の駅たいらだて** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%9F%E3%81%84%E3%82%89%E3%81%A0%E3%81%A6) — closed: releitura sem evidência pro veredito 'sim' — inconclusivo
+- **みんまや** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84) — closed: releitura sem evidência pro veredito 'nao' — inconclusivo
+- **道の駅みんまや** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%93%E3%81%BE%E3%82%84) — closed: releitura sem evidência pro veredito 'nao' — inconclusivo
 - **世界自然遺産「白神山地」十二湖（青森県・深浦町）十二湖駐車場** (impacto, https://maabou2020.blog.fc2.com/blog-entry-891.html) — teto de itens da corrida — fica pra próxima
 - **シートピアなあど** (impacto, https://oasis385.jp/) — teto de itens da corrida — fica pra próxima
 - **ろくのへ** (impacto, https://rokunohe.pensions-yoyaku.com/) — teto de itens da corrida — fica pra próxima
