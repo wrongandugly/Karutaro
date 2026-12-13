@@ -24991,5 +24991,51 @@
    "criterio": "closed",
    "url": "https://migumi.jp/workplace/mizukikoukan/"
   }
+ },
+ {
+  "id": "L-496845",
+  "created_run": "49070407527",
+  "created_at": "2026-12-13T14:50:07+09:00",
+  "situation": "Uma camada adicional respondeu 'sim' ao critério car_sleep citando texto sobre tarifa de carro",
+  "did": "Interpretou menção genérica de acesso de carro como prova de que é permitido dormir no carro",
+  "result": "Conclusão errada de que o critério car_sleep foi atendido",
+  "lesson": "Verifique se a fonte menciona explicitamente a possibilidade de dormir no carro, não apenas a presença ou tarifa de veículos",
+  "evidence": {
+   "quote": "車で乗り入れられるフリーサイト。車1台 2,000円〜＋お1人様 1,000円〜",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "4968457d5b6c",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 102",
+   "criterio": "car_sleep",
+   "url": "https://www.michi-no-eki.jp/stations/views/19077"
+  }
+ },
+ {
+  "id": "L-7078e4",
+  "created_run": "49070407527",
+  "created_at": "2026-12-13T14:50:07+09:00",
+  "situation": "O veredito foi alterado para 'nao_diz' citando uma fonte que não contém trecho relevante",
+  "did": "Aceitou a mudança sem confirmar que a citação traz informação sobre o status de fechamento",
+  "result": "Incerteza sobre se o local está fechado ou não",
+  "lesson": "Confirme que a citação inclui a informação específica sobre o status de aberto/fechado antes de mudar o veredito",
+  "evidence": {
+   "quote": "veredito mudou nao -> nao_diz citando: ",
+   "url": "https://www.michi-no-eki.jp/stations/views/19122"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7078e41cbd0c",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "庄和",
+   "criterio": "closed",
+   "url": "https://www.michi-no-eki.jp/stations/views/19122"
+  }
  }
 ]
