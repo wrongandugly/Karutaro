@@ -44,11 +44,11 @@ GRUPOS = [
                   "ja": "casa/ja/contador/index.html"}, CAPA + "count-it.webp", None),
     ("timer", {"pt": "casa/timer/index.html", "en": "casa/en/timer/index.html",
                "ja": "casa/ja/timer/index.html"}, CAPA + "time-it.webp", None),
-    ("gacha", {"pt": "casa/gacha/index.html", "en": "casa/en/gacha/index.html",
-               "ja": "casa/ja/gacha/index.html"}, CAPA + "gacha-no-illusion.webp", {
-        "pt": "Gacha sem ilusão: a probabilidade declarada vira número frio — chance em 10, 50 e 100 tentativas, custo esperado e mediano, garantia e o risco de gastar o dobro e sair vazio. Matemática no aparelho, sem IA.",
-        "en": "Gacha, no illusion: the declared probability becomes a cold number — chance in 10, 50 and 100 pulls, expected and median cost, pity, and the risk of spending double and walking away empty. Math on your device, no AI.",
-        "ja": "ガチャの現実：公表された確率を冷たい数字に。10回・50回・100回で当たる確率、期待値と中央値の費用、天井、倍払って空振りするリスク。計算は端末の中だけ、AIなし。"}),
+    ("garra", {"pt": "casa/garra/index.html", "en": "casa/en/garra/index.html",
+               "ja": "casa/ja/garra/index.html"}, CAPA + "claw-machine.webp", {
+        "pt": "Máquina de garra sem ilusão: quanto sai o bicho de verdade — chance em 5, 10 e 20 jogadas, custo esperado e mediano, teto escondido declarado como estimativa e o ponto de comprar na loja. Matemática no aparelho, sem IA.",
+        "en": "Claw machine, no illusion: what the plush really costs — chance in 5, 10 and 20 plays, expected and median cost, the hidden payout ceiling declared as an estimate, and when buying in a shop wins. Math on your device, no AI.",
+        "ja": "クレーンゲームの現実：ぬいぐるみは本当はいくら。5回・10回・20回で取れる確率、期待値と中央値、推定として明示する隠れた天井、お店で買う方が得な境目。計算は端末の中だけ、AIなし。"}),
     ("pet", {"pt": "casa/pet/index.html", "en": "casa/en/pet/index.html",
              "ja": "casa/ja/pet/index.html"}, CAPA + "can-my-dog-come.webp", None),
     ("gaste", {"pt": "casa/gaste-salario/index.html", "en": "casa/en/gaste-salario/index.html",
@@ -135,6 +135,9 @@ REDIRECIONA = {
     "casa/michi-no-eki.html": "diretorio/michi-no-eki.html",
     "casa/banho.html": "diretorio/banhos.html",
     "casa/lista-mock.html": "casa/listas/",
+    "casa/gacha/index.html": "casa/garra/",
+    "casa/en/gacha/index.html": "casa/en/garra/",
+    "casa/ja/gacha/index.html": "casa/ja/garra/",
 }
 # públicas mas fora do índice (ferramenta/mock), com noindex
 SEM_INDICE = {
