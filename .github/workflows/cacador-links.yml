@@ -32,6 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-banco
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
