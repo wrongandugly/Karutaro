@@ -212,6 +212,8 @@ def main():
             "kind": kind,
             "posted_at": datetime.now(JST).isoformat(timespec="seconds"),
             "active": True,
+            "origem": "pessoa",
+            "estado": "ativa",
             "via_issue": None,
             "pedido_id": p["id"],
             "via": "site",
