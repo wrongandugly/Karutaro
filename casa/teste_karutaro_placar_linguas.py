@@ -24,9 +24,11 @@ pag = {("karutaro", "en"): ler("casa/en/karutaro/index.html"),
 
 marcadores = {
  ("karutaro", "en"): ["You ask. He hunts.", "Talk to Karutaro",
-   "Send Karutaro hunting", "Your hunts", "Not stated", "in your own language"],
+   "Send Karutaro hunting", "Your hunts", "Not stated", "in your own language",
+   "On the board now", "Reactivate this hunt", "Board archive"],
  ("karutaro", "ja"): ["頼めば、探しに行く。", "カルタロに頼む",
-   "カルタロを探しに行かせる", "あなたの探しもの", "記載なし", "あなたの言葉"],
+   "カルタロを探しに行かせる", "あなたの探しもの", "記載なし", "あなたの言葉",
+   "今ボードにあるもの", "この探しものを再開する", "ボードのアーカイブ"],
  ("placar", "en"): ["Scoreboard", "warned", "unwarned", "Document traps",
    "No model score published yet", "Absence is not zero"],
  ("placar", "ja"): ["スコアボード", "警告あり", "警告なし", "文書のわな",
@@ -35,7 +37,8 @@ marcadores = {
 residuos = ["Você pede", "Falar com o Karutaro", "Suas procuras",
   "Mandar o Karutaro", "Não diz", "com aviso", "sem aviso",
   "Ausência não é zero", "Metodologia e premissas", "Documentos com armadilha",
-  "Nenhuma nota de modelo", "Abrir o anúncio", "esquecer esta procura"]
+  "Nenhuma nota de modelo", "Abrir o anúncio", "esquecer esta procura",
+  "No quadro agora", "Reativar esta procura", "Arquivo do quadro"]
 for (sala, lang), html in pag.items():
     confere(f'lang="{lang}"' in html, f"{sala}/{lang} lang certo")
     for m in marcadores[(sala, lang)]:
