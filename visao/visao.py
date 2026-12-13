@@ -471,7 +471,9 @@ def varrer(raiz, buscar_html=None, baixar=None, olhar=None,
         baixar = baixar_foto
     if olhar is None:
         from visao.olho import olhar as _olhar
-        olhar = _olhar
+        # foto de página pública: declara pro rodízio (Z.AI só
+        # entra assim); olho injetado em teste segue 3 args.
+        olhar = lambda b, m, pr: _olhar(b, m, pr, dado_publico=True)
     orcamento = orcamento or Orcamento()
 
     fila = carregar_fila(raiz)
