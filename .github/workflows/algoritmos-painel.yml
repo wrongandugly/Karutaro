@@ -1,0 +1,52 @@
+name: Painel semanal dos algoritmos - codigo puro x olho
+
+# Retrato semanal deterministico (zero LLM) das evidencias gravadas no
+# repo - sombras das fases 1-3, piloto do leitor, olho_usado da visao.
+# Fonte ausente ou denominador zero vira NAO DIZ no painel, nunca chute.
+# Roda segunda 06:00 JST (domingo 21:00 UTC) e grava painel.json,
+# PAINEL.md e o retrato datado em algoritmos/retratos/ se mudaram.
+
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: algoritmos-painel
+  cancel-in-progress: false
+
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Import-test do painel
+        run: python3 -c "import algoritmos.painel; print('import OK')"
+      - name: Testes do painel
+        run: python3 -m algoritmos.teste_painel
+      - name: Gera o retrato da semana
+        run: python3 -m algoritmos.painel
+      - name: Grava o retrato se mudou
+        run: |
+          git config user.name "algoritmos-bot"
+          git config user.email "algoritmos@againdex"
+          git add algoritmos/painel.json algoritmos/PAINEL.md algoritmos/retratos/
+          if git diff --cached --quiet; then
+            echo "retrato sem mudanca"
+            exit 0
+          fi
+          git commit -m "algoritmos: retrato semanal do painel codigo puro x olho"
+          for tentativa in 1 2; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          git push
