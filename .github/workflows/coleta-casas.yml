@@ -1,6 +1,8 @@
 name: karutaro-coleta-casas
 
 on:
+  schedule:
+    - cron: "10 1 28 * *"
   push:
     paths:
       - coleta-casas-request.json
