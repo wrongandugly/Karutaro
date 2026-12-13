@@ -1,0 +1,52 @@
+name: "Banhos preco em imagem OCR voto duplo (sombra fase 5)"
+
+# SOMBRA da fase 5: mede o OCR com voto duplo (RapidOCR +
+# Tesseract transcrevem, extrator deterministico decide) contra
+# o gabarito de preco em imagem. Nao escreve ficha, nao liga
+# nada na producao — grava so o retrato da sombra. Promocao
+# exige portao medido (oposta zero etc.) e a palavra do
+# Fabricio; este workflow nunca promove sozinho.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "banhos/preco_imagem_ocr.py"
+      - "banhos/teste_preco_imagem_ocr.py"
+      - "banhos/medir_preco_imagem_ocr.py"
+      - "banhos/gabarito_preco_imagem.json"
+      - ".github/workflows/banhos-preco-imagem-ocr-sombra.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos-preco-imagem-ocr-sombra
+  cancel-in-progress: false
+
+jobs:
+  sombra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: "Instala os dois motores (RapidOCR ja usado pelo ocr.py, Tesseract do sistema)"
+        run: |
+          pip install rapidocr onnxruntime
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-jpn
+          tesseract --version
+      - name: "Suite offline do voto duplo"
+        run: python3 -m banhos.teste_preco_imagem_ocr
+      - name: "Medicao OCR real contra o gabarito (sombra)"
+        run: python3 -m banhos.medir_preco_imagem_ocr
+      - name: "Grava o retrato da sombra (sempre, falha tambem se grava)"
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "ocr fase 5: sombra do voto duplo medida contra o gabarito" banhos/sombra_preco_imagem_ocr.json
