@@ -18,25 +18,91 @@
    "motivo": "Levantamento 2026-11-30: portal é um app JavaScript — o HTML cru da página da estação não traz marcas nem texto (o hunter lê via texto resgatado, sem HTML). Sem HTML estruturado, o parser não tem o que ler. Fora."
   },
   "www.kanto-michinoeki.jp": {
-   "agreement": "amostra oficial: testadas 7 · presenças 2/2 · concorda-nao 0 · compatíveis 4 · olho-erro-legenda 1 · contradições reais 0 · fetch falhou 0 · registros anulados fora do portão: 14",
+   "agreement": "amostra limpa: testadas 54 - presencas 10/12 - concorda-nao 41 - concordancia 51/54 - citacao dupla 54/54 - divergencias opostas 3 - fora da conta: desconhecidos 12, olho-erro-legenda 7, identidade trocada 3, fetch falhou 0",
    "criterios": {
     "onsen": "facility5 温泉施設 (presença apenas — preço nunca é do parser). 宿泊施設/キャンプ場等 NÃO viram 車中泊; não há pictograma de cachorro/dog run na legenda."
    },
-   "divergencias_teste": [],
+   "divergencias_teste": [
+    {
+     "estacao": "どまんなか　たぬま",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=8",
+     "tema": "onsen",
+     "olho": "nao",
+     "olho_quote": "特に評判なのが、無料で楽しめる“足湯”。",
+     "fonte": "diretorio/wave-tochigi.json"
+    },
+    {
+     "estacao": "八ッ場ふるさと館",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=26",
+     "tema": "onsen",
+     "olho": "nao",
+     "olho_quote": "足湯（天然温泉）",
+     "fonte": "diretorio/wave-gunma.json"
+    },
+    {
+     "estacao": "にらさき",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=6",
+     "tema": "onsen",
+     "olho_quote": "国道141号線を挟んである韮崎市健康ふれあいセンターには「ゆ～ぷるにらさき」が併設されており、温泉ジャクジー等の利用もできます。",
+     "fonte": "diretorio/wave-yamanashi.json"
+    }
+   ],
    "enabled": false,
    "legend_evidence": "Página real (map_single.php?id_name=2&single_name=12, lida em 2026-11-30): bloco 'ピクトグラムの説明' com os 18 pictogramas nomeados — facility0=ATM, facility1=ベビーベッド, facility2=レストラン, facility3=軽食・喫茶, facility4=宿泊施設, facility5=温泉施設, facility6=キャンプ場等, facility7=公園, facility8=展望台, facility9=美術館・博物館, facility10=ガソリンスタンド, facility11=EV充電施設, facility12=無線LAN, facility13=シャワー, facility14=体験施設, facility15=観光案内, facility16=身障者用トイレ, facility17=ショップ. Item verbatim da legenda: <li><img src=\"images2018/map/picto/facility5_on.jpg\" title=\"温泉施設\">温泉施設</li>",
    "olho_erro_legenda": [
     {
-     "estacao": "上野",
-     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+     "estacao": "しもにた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15",
      "tema": "onsen",
      "olho_quote": "温泉施設",
-     "evidencia": "a citação do olho é texto da legenda do portal, não marca desta estação"
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "甘楽",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "おおた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "くらぶち小栗の里",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "富楽里とみやま",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=13",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "ながら",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=16",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "estacao": "発酵の里こうざき",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=22",
+     "tema": "onsen",
+     "olho_quote": "温泉施設",
+     "evidencia": "citacao e so o termo da legenda, nao marca desta estacao"
     }
    ],
    "sistema": "Pictogramas facilityN_on.jpg (tem) / facilityN_off.jpg (não tem), com title=nome da facilidade, no bloco <!-- ピクト表示 --> da página da estação; a legenda <!-- ピクトグラムの説明 --> vem na MESMA página.",
-   "tested_n": 7,
-   "tested_em": "2026-11-30T13:52:40+09:00",
+   "tested_n": 54,
+   "tested_em": "2026-12-13T22:48:19+09:00",
    "verificacao_manual": [
     {
      "estacao": "赤城の恵 (前橋市)",
@@ -184,7 +250,202 @@
       "dog": "nao_diz"
      }
     }
-   ]
+   ],
+   "amostra_fora_da_conta": [
+    {
+     "nome": "湯西川",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=14",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "800円 → 1,000円 となります。",
+     "fonte": "diretorio/wave-tochigi.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=2",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-275.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    },
+    {
+     "nome": "道の駅ららん藤岡",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-111.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    },
+    {
+     "nome": "道の駅 こもち",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=11",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-112.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    },
+    {
+     "nome": "しもにた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=15",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-139.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    },
+    {
+     "nome": "六合",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "料金表（町内者） \n \n \n 対象\n料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、65歳以上\n200円 \n \n \n 一般町内者\n300円 \n \n \n \n \n 料金表（町外者）\n対象 \n 料金 \n \n \n \n \n 3歳未満の者\n無料 \n \n \n 小学生以下、障害者\n300円 \n \n \n 一般町外者\n500円",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "甘楽",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=21",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "あぐりーむ昭和",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "足湯",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "道の駅 オアシスなんもく",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=23",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-143.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    },
+    {
+     "nome": "おおた",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "くらぶち小栗の里",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=28",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "まえばし赤城",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "2階に温浴施設と会議室・調理室",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "草津運動茶屋公園",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "無料でご利用いただける足湯",
+     "fonte": "diretorio/wave-gunma.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "三芳村",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=1",
+     "verdict": "desconhecido_sem_tipo",
+     "quote": "南房総の里山風景を眺めながら、好きな人とこの足湯に入れば、恋が成熟するとかしないとか♥　入浴前に湯船の周りをぐるりと、1周するのがポイントらしいですよ。",
+     "fonte": "diretorio/wave-chiba.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'desconhecido_sem_tipo'"
+    },
+    {
+     "nome": "富楽里とみやま",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=13",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-chiba.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "ながら",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=16",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-chiba.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "発酵の里こうざき",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=22",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "fonte": "diretorio/wave-chiba.json",
+     "classe": "olho_erro_legenda",
+     "motivo": "citacao e so o termo da legenda, nao marca desta estacao"
+    },
+    {
+     "nome": "道の駅 清川",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=2",
+     "verdict": "nao_diz",
+     "quote": "",
+     "fonte": "results-346.json",
+     "classe": "desconhecido",
+     "motivo": "olho disse 'nao_diz'"
+    }
+   ],
+   "identidade_falhas": [
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=19",
+     "nome_na_pagina": "湧水の郷しおや（ゆうすいのさと　しおや）",
+     "fonte": "results-292.json"
+    },
+    {
+     "estacao": "たかねざわ　元気あっぷむら",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=1&single_name=24",
+     "nome_na_pagina": "",
+     "fonte": "diretorio/wave-tochigi.json"
+    },
+    {
+     "estacao": "道の駅よしおか温泉",
+     "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=7&single_name=9",
+     "nome_na_pagina": "花かげの郷まきおか（はなかげのさと　まきおか）",
+     "fonte": "results-359.json"
+    }
+   ],
+   "citacao_dupla": "54/54",
+   "motivo_fechado": "portao nao passou na sombra: divergencia oposta real (icone ON inclui ashiyu; icone OFF nao ve banho anexo) - fica desligado"
   },
   "www.kkr.mlit.go.jp": {
    "enabled": false,
