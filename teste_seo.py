@@ -59,6 +59,7 @@ def main():
                         and seo.url_de(outro) in head,
                         f"{path}: hreflang {lg} faltando")
             confere('hreflang="x-default"' in head, f"{path}: sem x-default")
+        confere("data-geo-resumo" in html, f"{path}: sem resumo citável GEO")
         confere(not re.search(r"sem anúncios|no ads|広告なし|広告は一切",
                               head, re.I),
                 f"{path}: afirma ausência de anúncios (regra da casa)")
@@ -75,6 +76,19 @@ def main():
                 f"sitemap sem {path}")
     robots = open(os.path.join(RAIZ, "robots.txt"), encoding="utf-8").read()
     confere("sitemap.xml" in robots, "robots.txt não aponta o sitemap")
+    confere(robots == seo.robots(), "robots.txt diverge do registro seo.py")
+    for bot in seo.TREINO_FECHADO:
+        confere(f"User-agent: {bot}\nDisallow: /" in robots,
+                f"robots.txt: treino {bot} não está fechado")
+    for bot in seo.CITACAO_ABERTA:
+        confere(f"User-agent: {bot}\nAllow: /" in robots,
+                f"robots.txt: citação {bot} não está aberta")
+    llms_path = os.path.join(RAIZ, "llms.txt")
+    confere(os.path.exists(llms_path), "llms.txt não existe")
+    if os.path.exists(llms_path):
+        llms_txt = open(llms_path, encoding="utf-8").read()
+        confere(llms_txt == seo.llms(), "llms.txt diverge do registro seo.py")
+        confere(seo.BASE in llms_txt, "llms.txt sem endereços da casa")
 
     if FALHAS:
         print("FALHA vigia SEO:")
