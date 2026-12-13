@@ -1,0 +1,42 @@
+name: Cofre da empresa — prova da chave e migracao do banco bruto
+on:
+  push:
+    paths:
+      - 'empresa/rodar.json'
+      - '.github/workflows/empresa-cofre.yml'
+permissions:
+  contents: write
+concurrency:
+  group: empresa-cofre
+  cancel-in-progress: false
+jobs:
+  migrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prova a chave e cria o balde privado
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --provar
+      - name: Sobe o banco bruto pro cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-banco
+      - name: Confere descida identica antes de apagar o publico
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: |
+          sha256sum facts.json wants.json > /tmp/antes.txt
+          python3 empresa/cofre_empresa.py --baixar-banco
+          sha256sum -c /tmp/antes.txt
+      - name: Apaga o banco bruto do repo publico
+        run: git rm --quiet --ignore-unmatch facts.json wants.json
+      - name: Grava a migracao
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "empresa: banco bruto no cofre privado Againdex-empresa; board publico sem teto" empresa/resultado-teste.json empresa/resultado-migracao.json board.json EXPOSICAO.md
