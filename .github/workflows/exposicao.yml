@@ -1,0 +1,83 @@
+name: Exposicao D+A — estrategia/manual/auditorias pro cofre privado
+
+# Ordem do Fabricio (2026-12-14): fechar a exposicao do repo
+# publico sem reescrever historico e sem dividir o repo.
+# Sobe biblioteca/pesquisas, MANUAL.md e as auditorias pro
+# bucket privado dados-cofre (categoria interno/) e SO DEPOIS
+# apaga as copias publicas. Se a subida falhar, nada e apagado.
+# Tambem limpa a data de visita dos pedidos (camada pessoal).
+# Disparo: push em exposicao/rodar.json.
+
+on:
+  push:
+    paths:
+      - 'exposicao/rodar.json'
+      - '.github/workflows/exposicao.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exposicao
+  cancel-in-progress: false
+
+jobs:
+  fechar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite do cofre
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m dados.teste_cofre
+      - name: Sobe os sensiveis pro cofre privado
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
+        run: python3 -m dados.cofre --subir
+      - name: Apaga as copias publicas e limpa o pessoal
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          # evidência: o que subiu (contagem, sem conteúdo)
+          pesquisas = sorted(Path('biblioteca/pesquisas').glob('*.md'))
+          resultado = {
+              'pesquisas_arquivadas': len(pesquisas),
+              'manual_arquivado': Path('MANUAL.md').exists(),
+              'auditorias_arquivadas': [
+                  p for p in ('dados/JULGAMENTO-AUDITORIA.md',
+                              'dados/AUDITORIA-QUALIDADE.md')
+                  if Path(p).exists()],
+              'destino': 'dados-cofre/interno/',
+          }
+          Path('exposicao/resultado.json').write_text(
+              json.dumps(resultado, ensure_ascii=False, indent=1),
+              encoding='utf-8')
+          # camada pessoal: data de visita fora dos pedidos
+          padrao = re.compile(
+              r'[^.]*\b(vou visitar|semana de \d)[^.]*\.\s*',
+              re.IGNORECASE)
+          for nome in ('wants.json', 'board.json'):
+              caminho = Path(nome)
+              if not caminho.exists():
+                  continue
+              texto = caminho.read_text(encoding='utf-8')
+              novo = padrao.sub('', texto)
+              if novo != texto:
+                  json.loads(novo)  # nunca grava JSON quebrado
+                  caminho.write_text(novo, encoding='utf-8')
+                  print(f'{nome}: detalhe pessoal removido')
+          PY
+          git rm -r --quiet --ignore-unmatch biblioteca/pesquisas MANUAL.md dados/JULGAMENTO-AUDITORIA.md dados/AUDITORIA-QUALIDADE.md
+      - name: Grava o fechamento
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "exposicao D+A: estrategia, manual e auditorias no cofre privado; pessoal fora do quadro" exposicao/resultado.json wants.json board.json
