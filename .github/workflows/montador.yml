@@ -3,9 +3,9 @@ name: Karutaro montador de ondas
 # O montador de ondas: mantem a fila de QUEROs de fato (wants.json)
 # alimentada sem o Jarbas. A cada 6 horas olha a profundidade da
 # fila; se caiu abaixo de 40 nao-entregues, monta a proxima
-# provincia da ordem geografica (montador.py) e grava o wants.json.
-# O push no wants.json dispara o turno de caca (hunt.yml) sozinho —
-# esse e o ponto. SEM gatilho de push no wants.json aqui: o proprio
+# provincia da ordem geografica (montador.py) e grava o.
+# O push no dispara o turno de caca (hunt.yml) sozinho —
+# esse e o ponto. SEM gatilho de push no aqui: o proprio
 # commit do montador nao pode acorda-lo de novo em loop. O push em
 # montador.py/cadastro-michi.json roda uma vez (prova e manutencao).
 
@@ -31,13 +31,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-banco
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Monta a proxima onda se a fila estiver baixa
         run: python3 montador.py
-      - name: Grava o wants.json se mudou
+      - name: Sobe o banco pro cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-banco
+      - name: Grava o se mudou
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "montador de ondas - nova provincia enfileirada" wants.json leve.json profundos.json
+          python3 salva.py "montador de ondas - nova provincia enfileirada" leve.json profundos.json
