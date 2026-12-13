@@ -1,6 +1,6 @@
 {
  "robo": "visao",
- "gerado_em": "2026-12-13T21:51:39+09:00",
+ "gerado_em": "2026-12-13T22:37:35+09:00",
  "recorte": "fila pet NAO DIZ do diretório (wave-*.json em ordem alfabética, estação na ordem do arquivo); corrida incremental: as primeiras 30 ainda não processadas",
  "config": {
   "rotulos": [
@@ -21,61 +21,55 @@
   "limite_hamming_dhash": 5
  },
  "corrida": {
-  "fila_total_nao_diz": 384,
-  "ja_processadas_antes": 145,
+  "fila_total_nao_diz": 383,
+  "ja_processadas_antes": 175,
   "estacoes_tentadas": 30,
-  "estacoes_com_fotos": 26,
-  "fotos_colhidas": 288,
-  "fotos_duplicadas_descartadas": 17,
+  "estacoes_com_fotos": 30,
+  "fotos_colhidas": 307,
+  "fotos_duplicadas_descartadas": 3,
   "descartes_por_motivo": {
-   "quase_duplicata": 14,
-   "duplicata_exata": 3
+   "quase_duplicata": 2,
+   "duplicata_exata": 1
   },
-  "chamadas_olho": 137,
-  "ilegiveis": 10,
-  "fotos_nenhum_desses": 47,
+  "chamadas_olho": 180,
+  "ilegiveis": 41,
+  "fotos_nenhum_desses": 9,
   "por_rotulo": {
    "dog_run": {
     "claras": 0,
-    "ambiguas": 0
+    "ambiguas": 1
    },
    "estacionamento": {
-    "claras": 17,
-    "ambiguas": 1
+    "claras": 39,
+    "ambiguas": 4
    },
    "banheiro": {
-    "claras": 1,
-    "ambiguas": 1
+    "claras": 47,
+    "ambiguas": 2
    },
    "area_piquenique": {
-    "claras": 7,
+    "claras": 2,
     "ambiguas": 5
    },
    "loja": {
-    "claras": 24,
-    "ambiguas": 10
+    "claras": 5,
+    "ambiguas": 9
    },
    "restaurante": {
-    "claras": 18,
-    "ambiguas": 15
+    "claras": 24,
+    "ambiguas": 6
    }
   },
-  "erros": {
-   "akita:おおゆ": "erro_pagina: URLError",
-   "chiba:あずの里いちはら": "erro_pagina: URLError",
-   "chiba:おおつの里": "erro_pagina: HTTPError",
-   "chiba:いちかわ": "erro_pagina: HTTPError"
-  },
+  "erros": {},
   "erros_olho_amostra": [
-   "resposta_ilegivel: sem_rotulos",
-   "resposta_ilegivel: nao_e_json"
+   "resposta_ilegivel: sem_rotulos"
   ],
-  "motivo_parada": null,
-  "evidencias_novas": 99
+  "motivo_parada": "teto_global_de_olho",
+  "evidencias_novas": 144
  },
  "acumulado": {
-  "estacoes_processadas": 181,
-  "evidencias_registradas": 471
+  "estacoes_processadas": 211,
+  "evidencias_registradas": 615
  },
  "regra": "A foto MOSTRA, não sentencia: evidência de foto nunca é veredito de critério. Virar veredito exige o passo de ativação com QA do Jarbas — fora desta v1.",
  "ativacao": "Nada aqui altera ficha nem alimenta o montador. Evidência virar veredito é o passo de ativação, com QA do Jarbas."
