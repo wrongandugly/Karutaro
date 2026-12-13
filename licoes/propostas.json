@@ -26196,5 +26196,120 @@
    "criterio": "shachuhaku",
    "url": "https://tabitomari.jp/spot/michi-95"
   }
+ },
+ {
+  "id": "L-cc6a75",
+  "created_run": "49128805070",
+  "created_at": "2026-12-14T01:40:54+09:00",
+  "situation": "A pergunta pede se há onsen e preço; a citação descreve o onsen mas não menciona preço.",
+  "did": "Leitura concluiu \"sim\" por mencionar onsen sem preço.",
+  "result": "Veredito corrigido para \"nao_diz\" por falta de informação de preço.",
+  "lesson": "Responda \"sim\" somente se a citação incluir preço explícito; caso contrário use \"nao_diz\".",
+  "evidence": {
+   "quote": "しみず温泉健康館では、槙づくりの湯船から、有田川の清流を眼下に眺め、せせらぎの音や野鳥のさえずりを聞きながら天然温泉を心ゆくまで味わって頂けます。",
+   "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/shimizu.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "cc6a7587f3dc",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 628",
+   "criterio": "onsen",
+   "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/shimizu.html"
+  }
+ },
+ {
+  "id": "L-44ca65",
+  "created_run": "49128805070",
+  "created_at": "2026-12-14T01:40:54+09:00",
+  "situation": "A pergunta pede se há onsen e preço; a citação menciona apenas o nome do banho público.",
+  "did": "Leitura concluiu \"sim\" por mencionar \"公衆浴場\" sem preço.",
+  "result": "Veredito corrigido para \"nao_diz\" por ausência de preço.",
+  "lesson": "Só aceite \"sim\" se a citação trouxer preço; caso contrário responda \"nao_diz\".",
+  "evidence": {
+   "quote": "公衆浴場「椿はなの湯」",
+   "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/tsubaki.html"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "44ca65cf1f97",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 648",
+   "criterio": "onsen",
+   "url": "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/tsubaki.html"
+  }
+ },
+ {
+  "id": "L-6dfde6",
+  "created_run": "49128805070",
+  "created_at": "2026-12-14T01:40:54+09:00",
+  "situation": "Critério \"closed\"; a citação apresenta horário de funcionamento (11:00~16:00) mas não declara fechamento.",
+  "did": "Leitura inferiu que o local estava fechado.",
+  "result": "Veredito ajustado para \"nao_diz\" porque não há declaração de fechamento.",
+  "lesson": "Para \"closed\", procure declaração explícita de fechamento; horário de funcionamento não basta.",
+  "evidence": {
+   "quote": "営業時間 11:00~16:00",
+   "url": "https://www.thr.mlit.go.jp/noshiro/douro/mitinoeki/minehama/minehama.htm"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "6dfde6cc545e",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "観光施設　道の駅みねはま・おらほの館",
+   "criterio": "closed",
+   "url": "https://www.town.happo.lg.jp/archive/contents-1070"
+  }
+ },
+ {
+  "id": "L-50ac41",
+  "created_run": "49128805070",
+  "created_at": "2026-12-14T01:40:54+09:00",
+  "situation": "Critério \"dog\"; a citação contém \"ペット同伴\" indicando que animais são permitidos.",
+  "did": "Leitura mudou veredito de \"nao\" para \"sim\" ao reconhecer a frase.",
+  "result": "Veredito correto, mas método deve ser padronizado.",
+  "lesson": "Para \"dog\", aceite qualquer menção explícita como \"ペット同伴\" ou \"犬可\" como evidência de permissão.",
+  "evidence": {
+   "quote": "ペット同伴",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "50ac4184980d",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅さんない　ウッディらんど",
+   "criterio": "dog",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  }
+ },
+ {
+  "id": "L-a57517",
+  "created_run": "49128805070",
+  "created_at": "2026-12-14T01:40:54+09:00",
+  "situation": "Critério \"closed\"; a citação mostra horário de recepção (9:00~17:00) sem indicar fechamento.",
+  "did": "Leitura concluiu erroneamente que o local estava fechado.",
+  "result": "Veredito corrigido para \"nao_diz\" por falta de declaração de fechamento.",
+  "lesson": "Para \"closed\", exija frase como \"営業終了\" ou \"閉鎖中\"; horário não indica fechamento.",
+  "evidence": {
+   "quote": "受付時間 9:00~17:00(土日祝日、年末年始除く)",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a57517aa8b94",
+  "alvo": {
+   "tipo": "memoria_viva",
+   "caso": "道の駅さんない　ウッディらんど",
+   "criterio": "closed",
+   "url": "https://www.akita-tourism.com/member/content/138"
+  }
  }
 ]
