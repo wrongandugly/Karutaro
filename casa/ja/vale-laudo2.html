@@ -112,6 +112,20 @@
 .langsel{display:flex;gap:10px;font-size:13px;font-weight:800;white-space:nowrap;margin-left:auto}.langsel a{color:#777;text-decoration:none;padding-bottom:2px}.langsel a.on{color:#111;border-bottom:3px solid #b8860b}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* ---------- SELETOR (escolha de verdade) ---------- */
+  .sel-grade { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:14px; }
+  .sel-campo label { display:block; font-size:10.5px; letter-spacing:2px; color:#888; font-weight:700; margin-bottom:5px; }
+  .sel-campo select { width:100%; font:inherit; font-size:15px; font-weight:600; padding:11px 8px; border:1.5px solid #141414; background:#fff; color:#141414; border-radius:0; min-height:48px; }
+  .sel-laudo { margin-top:16px; border:1.5px solid #141414; padding:18px; }
+  .sel-laudo .k { font-size:11px; letter-spacing:2px; color:#555; font-weight:800; }
+  .sel-laudo .faixa-grande { font-family:Georgia,"Hiragino Mincho ProN",serif; font-size:34px; margin-top:6px; line-height:1.15; }
+  .sel-laudo .linha { font-size:13px; color:#444; line-height:1.65; margin-top:8px; }
+  .sel-laudo .linha b { color:#141414; }
+  .sel-barra { position:relative; height:8px; background:#e0e0e0; margin:14px 0 6px; }
+  .sel-barra i { position:absolute; top:0; height:8px; background:#141414; }
+  .sel-extremos { display:flex; justify-content:space-between; font-size:11.5px; color:#777; }
+  @media (max-width:560px){ .sel-grade{grid-template-columns:1fr;} .sel-laudo .faixa-grande{font-size:27px;} }
 </style>
 
 <style id="agx-premium">/* polimento premium (frente C): contencao, sem blur, foco visivel */
@@ -209,29 +223,94 @@ section{margin-top:44px}
   <h1>あなたの「中古」、いくらの価値？</h1>
   <p class="sub">モノを見せると、ロボットが実際の売買と出品と比べて、このレポートを返します。層は二つ：<b>希望価格</b>と<b>実際の買取価格</b>。当てずっぽうなし、数字にはすべて出典と日付つき。参考資料であって、買取の申し出ではありません。毎週の買い物かごとは別物 — そちらは<a href="../../cesta/ja/">今いくら？</a>にあります。</p>
 
-  <!-- ENTRADA -->
-  <section>
-    <div class="rotulo"><span>あなたのモノ</span><span>近日公開</span></div>
-    <div class="entrada">
-      <div class="foto-box">
-        <svg width="34" height="27" viewBox="0 0 34 27" fill="none" stroke="#141414" stroke-width="1.8">
-          <rect x="1.5" y="5" width="31" height="20" rx="2"/>
-          <circle cx="17" cy="15" r="5.2"/>
-          <path d="M11 5l2.2-3.2h7.6L23 5"/>
-        </svg>
-        <div class="t1">あなたのモノの写真 — 近日公開</div>
-        <div class="t2">任意です。写真がなければ、同じモデル・同じ世代の<b>参考写真</b>を自動で使います — 参考であることは必ず明記します。</div>
-      </div>
-      <div class="campos">
-        <div class="campo"><div class="k">モデル</div><div class="v">Mazda CX-5 2.2 XD</div></div>
-        <div class="campo"><div class="k">年式</div><div class="v fraco">車検証に書いてあります</div></div>
-        <div class="campo"><div class="k">走行距離</div><div class="v">91,167 km</div></div>
-        <div class="campo"><div class="k">色</div><div class="v fraco">写真で分かります</div></div>
-      </div>
-      <div class="botao em-breve" aria-disabled="true">あなたのを査定 — 近日公開</div>
-      <p class="miudo">下の例は実在の車で記入済みです。持ち主が写真を上げなかったので、参考写真でレポートが出ました — ラベルに注目してください。</p>
+
+  <!-- SELETOR -->
+  <section id="seletor">
+    <div class="rotulo"><span data-sel="titulo"></span><span data-sel="selo"></span></div>
+    <p class="miudo" data-sel="intro"></p>
+    <div class="sel-grade">
+      <div class="sel-campo"><label for="sel-modelo" data-sel="lmodelo"></label><select id="sel-modelo"></select></div>
+      <div class="sel-campo"><label for="sel-ano" data-sel="lano"></label><select id="sel-ano"></select></div>
+      <div class="sel-campo"><label for="sel-km" data-sel="lkm"></label><select id="sel-km"></select></div>
     </div>
+    <div class="sel-laudo" aria-live="polite">
+      <div class="k" data-sel="kfaixa"></div>
+      <div class="faixa-grande" id="sel-faixa"></div>
+      <div class="sel-barra"><i id="sel-barra-ano"></i></div>
+      <div class="sel-extremos"><span id="sel-min"></span><span id="sel-max"></span></div>
+      <p class="linha" id="sel-km-linha"></p>
+      <p class="linha" data-sel="largura"></p>
+      <p class="linha" id="sel-fonte"></p>
+      <p class="linha" data-sel="mexe"></p>
+    </div>
+    <p class="miudo" data-sel="metodo"></p>
   </section>
+<script>
+(function(){
+var DADOS = [{"id":"cx5","nome":"Mazda CX-5","url":"https://autoc-one.jp/ullo/biddedCarList/ma37/mo1887/","total":31127,"anos":{"2026":[1500000,4340000],"2025":[1000000,3400000],"2024":[1157000,3800000],"2023":[555000,4210000],"2022":[300000,3950000],"2021":[470000,3300000],"2020":[159000,2515000],"2019":[220000,2365000],"2018":[150000,2050000],"2017":[130000,1850000],"2016":[100000,1890000],"2015":[100000,1210000],"2014":[100000,1150000],"2013":[100000,920000],"2012":[100000,821000]},"km":{"10000":[529000,3560000],"20000":[500000,3660000],"30000":[180000,4000000],"40000":[115000,3500000],"50000":[181000,3600000],"60000":[135000,3000000],"70000":[150000,2730000],"80000":[150000,2630000],"90000":[100000,2250000],"100000":[100000,2379000]}},{"id":"nbox","nome":"Honda N-BOX","url":"https://autoc-one.jp/ullo/biddedCarList/ma36/mo2255/","total":75556,"anos":{"2026":[120000,2150000],"2025":[100000,2150000],"2024":[105000,2050000],"2023":[100000,1990000],"2022":[109000,2245000],"2021":[109000,1650000],"2020":[100000,1550000],"2019":[100000,1450000],"2018":[100000,1350000],"2017":[100000,1400000],"2016":[100000,989000],"2015":[100000,899000],"2014":[100000,888000],"2013":[100000,845000],"2012":[100000,1280000],"2011":[100000,785000]},"km":{"10000":[150000,2050000],"20000":[121000,2099000],"30000":[109000,1990000],"40000":[100000,1850000],"50000":[100000,1750000],"60000":[100000,1528000],"70000":[100000,1450000],"80000":[100000,1340000],"90000":[100000,1290000],"100000":[100000,1280000]}},{"id":"prius","nome":"Toyota Prius","url":"https://autoc-one.jp/ullo/biddedCarList/ma34/mo1791/","total":86788,"anos":{"2026":[341000,4200000],"2025":[152000,4000000],"2024":[500000,4000000],"2023":[270000,3800000],"2022":[100000,3300000],"2021":[670000,2849000],"2020":[131000,2440000],"2019":[155000,2312000],"2018":[150000,2000000],"2017":[100000,1930000],"2016":[100000,2000000],"2015":[100000,1750000],"2014":[100000,1123000],"2013":[100000,1120000],"2012":[100000,1250000],"2011":[100000,789000]},"km":{"10000":[155000,4000000],"20000":[129000,3950000],"30000":[115000,3700000],"40000":[115000,3700000],"50000":[100000,3300000],"60000":[100000,3060000],"70000":[100000,2900000],"80000":[100000,2850000],"90000":[100000,2550000],"100000":[100000,2410000]}},{"id":"aqua","nome":"Toyota Aqua","url":"https://autoc-one.jp/ullo/biddedCarList/ma34/mo1359/","total":40801,"anos":{"2026":[150000,3169000],"2025":[300000,3000000],"2024":[350000,2550000],"2023":[209000,2500000],"2022":[251000,2250000],"2021":[200000,2050000],"2020":[101000,1650000],"2019":[121000,1659000],"2018":[101000,1610000],"2017":[100000,1600000],"2016":[100000,1210000],"2015":[100000,1053000],"2014":[100000,1180000],"2013":[100000,1000000],"2012":[100000,652000],"2011":[100000,690000]},"km":{"10000":[150000,2850000],"20000":[111000,2900000],"30000":[151000,2530000],"40000":[110000,2380000],"50000":[100000,2230000],"60000":[100000,2030000],"70000":[100000,1950000],"80000":[100000,1664000],"90000":[100000,1800000],"100000":[100000,1278000]}},{"id":"fit","nome":"Honda Fit","url":"https://autoc-one.jp/ullo/biddedCarList/ma36/mo1068/","total":36102,"anos":{"2026":[880000,2400000],"2025":[418000,2305000],"2024":[451000,2300000],"2023":[540000,2315000],"2022":[300000,2320000],"2021":[200000,2150000],"2020":[133000,1700000],"2019":[100000,2000000],"2018":[106000,1550000],"2017":[100000,1510000],"2016":[100000,1034000],"2015":[100000,1150000],"2014":[100000,1200000],"2013":[100000,1000000],"2012":[100000,650000],"2011":[100000,800000]},"km":{"10000":[120000,2350000],"20000":[100000,2340000],"30000":[109000,2200000],"40000":[100000,2200000],"50000":[100000,2000000],"60000":[100000,1789000],"70000":[100000,1750000],"80000":[100000,1660000],"90000":[100000,1289000],"100000":[100000,1584000]}},{"id":"note","nome":"Nissan Note","url":"https://autoc-one.jp/ullo/biddedCarList/ma35/mo390/","total":30452,"anos":{"2026":[709000,2188000],"2025":[313000,2100000],"2024":[540000,2450000],"2023":[470000,2300000],"2022":[129000,2028000],"2021":[150000,1920000],"2020":[100000,1500000],"2019":[109000,1720000],"2018":[100000,1520000],"2017":[100000,1380000],"2016":[100000,1354000],"2015":[100000,1280000],"2014":[100000,1033000],"2013":[100000,555000],"2012":[100000,801000],"2011":[100000,319000]},"km":{"10000":[147000,2450000],"20000":[100000,2180000],"30000":[100000,2100000],"40000":[100000,1920000],"50000":[101000,1830000],"60000":[100000,1750000],"70000":[100000,1520000],"80000":[100000,1400000],"90000":[100000,1300000],"100000":[100000,1074000]}},{"id":"serena","nome":"Nissan Serena","url":"https://autoc-one.jp/ullo/biddedCarList/ma35/mo1635/","total":58804,"anos":{"2026":[950000,4350000],"2025":[700000,3900000],"2024":[159000,3820000],"2023":[1000000,3684000],"2022":[200000,2800000],"2021":[199000,2788000],"2020":[158000,2590000],"2019":[109000,2479000],"2018":[100000,2300000],"2017":[100000,1880000],"2016":[100000,1946000],"2015":[100000,1109000],"2014":[100000,1001000],"2013":[100000,1790000],"2012":[100000,1100000],"2011":[100000,550000]},"km":{"10000":[159000,3888000],"20000":[110000,3832000],"30000":[149000,3700000],"40000":[100000,3569000],"50000":[100000,3250000],"60000":[100000,3020000],"70000":[100000,3750000],"80000":[100000,2809000],"90000":[100000,2400000],"100000":[100000,2489000]}}];
+var TXT = {
+ "pt-BR":{titulo:"ESCOLHA O MODELO",selo:"AGORA DE VERDADE",lmodelo:"MODELO",lano:"ANO",lkm:"KM RODADO",
+  intro:"Sete modelos populares no Japão, com a faixa de compra que a fonte publicou. Troque modelo, ano e km: o laudo muda na hora. Abaixo continua o laudo de exemplo completo, com o CX-5 real.",
+  kfaixa:"FAIXA DE COMPRA REGISTRADA — PELO ANO", naodiz:"NÃO DIZ — a fonte não publica esse ano para esse modelo",
+  ate:function(k){return "até "+k+" km";}, mais100:"mais de 100.000 km",
+  kmlinha:function(faixa){return "Pelo km, a mesma fonte publica <b>"+faixa+"</b> para essa faixa de rodagem.";},
+  kmnaodiz:"Pelo km: <b>NÃO DIZ</b> — a tabela da fonte para em 100.000 km, e acima disso a gente não inventa.",
+  largura:"A faixa é larga porque mistura versões e estados do mesmo modelo. Ano e km são tabelas separadas da fonte; o cruzamento dos dois ela <b>não publica</b> — então aqui também não.",
+  fonte:function(n,total,url){return "Fonte: <a href=\""+url+"\" rel=\"noopener\">MOTA, tabela de "+n+"</a> atualizada em dezembro de 2026, base de avaliações de junho a novembro de 2026; "+total+" avaliações no histórico do modelo. Leitura manual da Againdex em 13 de dezembro de 2026.";},
+  mexe:"O que mexe no valor dentro da faixa: versão, estado, shaken restante, histórico de reparo, região e época do ano.",
+  metodo:"Método declarado: não existe fonte legal e gratuita de preço de carro usado pra coleta automática no Japão, então a leitura é manual, modelo a modelo, com fonte e data — nunca raspagem proibida. Faixa sem dado vira NÃO DIZ, nunca chute. Isto é referência de mercado, não oferta de compra."},
+ "en":{titulo:"PICK THE MODEL",selo:"FOR REAL NOW",lmodelo:"MODEL",lano:"YEAR",lkm:"MILEAGE",
+  intro:"Seven popular models in Japan, with the purchase range the source published. Change model, year and mileage: the report updates on the spot. Below stays the full sample report, with the real CX-5.",
+  kfaixa:"RECORDED PURCHASE RANGE — BY YEAR", naodiz:"NOT STATED — the source does not publish that year for this model",
+  ate:function(k){return "up to "+k+" km";}, mais100:"over 100,000 km",
+  kmlinha:function(faixa){return "By mileage, the same source publishes <b>"+faixa+"</b> for that bracket.";},
+  kmnaodiz:"By mileage: <b>NOT STATED</b> — the source table stops at 100,000 km, and above that we don't invent.",
+  largura:"The range is wide because it mixes trims and conditions of the same model. Year and mileage are separate tables at the source; their crossing is <b>not published</b> — so it isn't here either.",
+  fonte:function(n,total,url){return "Source: <a href=\""+url+"\" rel=\"noopener\">MOTA, "+n+" table</a> updated December 2026, appraisal base June to November 2026; "+total+" appraisals in the model's history. Read manually by Againdex on 13 December 2026.";},
+  mexe:"What moves the value inside the range: trim, condition, remaining shaken, repair history, region and time of year.",
+  metodo:"Declared method: there is no legal free source of used-car prices for automatic collection in Japan, so the reading is manual, model by model, with source and date — never prohibited scraping. A bracket with no data becomes NOT STATED, never a guess. This is a market reference, not a buy offer."},
+ "ja":{titulo:"モデルを選ぶ",selo:"今度は本物",lmodelo:"モデル",lano:"年式",lkm:"走行距離",
+  intro:"日本で人気の7車種を、出典が公表した買取相場の幅で。モデル・年式・走行距離を変えると、レポートはその場で変わります。下には実物のCX-5による見本レポートがそのままあります。",
+  kfaixa:"記録された買取相場 — 年式別", naodiz:"記載なし — 出典はこの車種のその年式を公表していません",
+  ate:function(k){return k+" kmまで";}, mais100:"100,000 km超",
+  kmlinha:function(faixa){return "走行距離別では、同じ出典がこの区分に <b>"+faixa+"</b> を公表しています。";},
+  kmnaodiz:"走行距離別：<b>記載なし</b> — 出典の表は100,000 kmで終わるので、それ以上は作りません。",
+  largura:"幅が広いのは、同じ車種のグレードと状態が混ざっているからです。年式と走行距離は出典では別々の表で、その掛け合わせは<b>公表されていません</b> — ここでも出しません。",
+  fonte:function(n,total,url){return "出典：<a href=\""+url+"\" rel=\"noopener\">MOTA "+n+" の表</a>、2026年12月更新、査定実績は2026年6月〜11月。この車種の査定実績は累計 "+total+" 件。Againdexが2026年12月13日に手で読み取りました。";},
+  mexe:"幅の中で価値を動かすもの：グレード、状態、車検の残り、修復歴、地域、時期。",
+  metodo:"方法の宣言：日本には中古車価格を自動収集できる合法で無料の出典がないため、読み取りは車種ごとに手作業で、出典と日付つきです — 禁止されたスクレイピングはしません。データのない区分は「記載なし」になり、当てずっぽうにはなりません。これは市場の相場の参考で、買取の申し出ではありません。"}
+};
+var lang = document.documentElement.lang || "pt-BR";
+var T = TXT[lang] || TXT["pt-BR"];
+var loc = lang === "en" ? "en-US" : (lang === "ja" ? "ja-JP" : "pt-BR");
+function yen(v){ return "¥" + v.toLocaleString(loc); }
+function faixa(f){ return yen(f[0]) + " – " + yen(f[1]); }
+document.querySelectorAll("[data-sel]").forEach(function(el){ el.innerHTML = T[el.getAttribute("data-sel")] || ""; });
+var selM = document.getElementById("sel-modelo"), selA = document.getElementById("sel-ano"), selK = document.getElementById("sel-km");
+DADOS.forEach(function(m){ var o=document.createElement("option"); o.value=m.id; o.textContent=m.nome; selM.appendChild(o); });
+for (var a=2026; a>=2011; a--){ var o=document.createElement("option"); o.value=a; o.textContent=a; selA.appendChild(o); }
+[10000,20000,30000,40000,50000,60000,70000,80000,90000,100000].forEach(function(k){
+  var o=document.createElement("option"); o.value=k; o.textContent=T.ate(k.toLocaleString(loc)); selK.appendChild(o); });
+var oMais=document.createElement("option"); oMais.value="mais"; oMais.textContent=T.mais100; selK.appendChild(oMais);
+selA.value = "2015"; selK.value = "100000";
+function atualiza(){
+  var m = DADOS.filter(function(x){return x.id===selM.value;})[0];
+  var f = m.anos[selA.value];
+  document.getElementById("sel-faixa").textContent = f ? faixa(f) : T.naodiz;
+  var teto = Math.max.apply(null, Object.keys(m.anos).map(function(y){return m.anos[y][1];}));
+  var barra = document.getElementById("sel-barra-ano");
+  if (f){ barra.style.left = (f[0]/teto*100)+"%"; barra.style.width = Math.max(2,(f[1]-f[0])/teto*100)+"%"; }
+  document.getElementById("sel-min").textContent = f ? yen(f[0]) : "";
+  document.getElementById("sel-max").textContent = f ? yen(f[1]) : "";
+  var kmEl = document.getElementById("sel-km-linha");
+  if (selK.value === "mais" || !m.km[selK.value]) { kmEl.innerHTML = T.kmnaodiz; }
+  else { kmEl.innerHTML = T.kmlinha(faixa(m.km[selK.value])); }
+  document.getElementById("sel-fonte").innerHTML = T.fonte(m.nome, m.total.toLocaleString(loc), m.url);
+}
+[selM,selA,selK].forEach(function(s){ s.addEventListener("change", atualiza); });
+atualiza();
+})();
+</script>
 
   <!-- LAUDO 1 -->
   <section>
