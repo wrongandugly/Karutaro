@@ -1,0 +1,83 @@
+{
+ "algoritmo": "banhos/preco_imagem_ocr.py — OCR voto duplo (RapidOCR + Tesseract transcrevem, extrator determinístico decide)",
+ "estado": "SOMBRA — não ligado à produção, nenhuma ficha escrita",
+ "fonte": "fixtures_gabarito",
+ "medido_em": "2026-12-13T23:48:25+09:00",
+ "motores_no_ambiente": {
+  "rapidocr": false,
+  "tesseract": false
+ },
+ "gabarito": "banhos/gabarito_preco_imagem.json",
+ "resultados": [
+  {
+   "loja": "kaikatsu-nagano-showa-dori",
+   "esperado": 650,
+   "obtido": 650,
+   "votos": {
+    "rapidocr": 650,
+    "tesseract": 650
+   },
+   "duvidas": []
+  },
+  {
+   "loja": "kaikatsu-ueda-sangyo-doro",
+   "esperado": 590,
+   "obtido": 590,
+   "votos": {
+    "rapidocr": 590,
+    "tesseract": 590
+   },
+   "duvidas": []
+  },
+  {
+   "loja": "kaikatsu-suwa-akanuma",
+   "esperado": 590,
+   "obtido": 590,
+   "votos": {
+    "rapidocr": 590,
+    "tesseract": 590
+   },
+   "duvidas": []
+  },
+  {
+   "loja": "kaikatsu-shibata",
+   "esperado": null,
+   "obtido": null,
+   "votos": {
+    "rapidocr": null,
+    "tesseract": null
+   },
+   "duvidas": [
+    "tabela em imagem com preços sem imposto (+税/税別) — fora do padrão da ficha, não entra"
+   ]
+  },
+  {
+   "loja": "kaikatsu-nagaoka-kawasaki",
+   "esperado": null,
+   "obtido": null,
+   "votos": {
+    "rapidocr": null,
+    "tesseract": null
+   },
+   "duvidas": []
+  }
+ ],
+ "metricas": {
+  "casos": 5,
+  "positivos": 3,
+  "acertos": 3,
+  "recusas_corretas": 2,
+  "recusas_esperadas": 2,
+  "opostas": 0,
+  "nao_diz_em_positivo": 0,
+  "cobertura": 1.0
+ },
+ "portao": {
+  "passa": false,
+  "motivos": [
+   "fonte 'fixtures_gabarito' não é medição OCR real dos dois motores — fixture não promove"
+  ],
+  "regra": "oposta zero, cobertura >= 2/3 dos positivos, recusas respeitadas, fonte OCR real dos dois motores; passar não promove — promoção é decisão do Fabricio"
+ },
+ "promovido": false
+}
