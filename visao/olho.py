@@ -21,7 +21,16 @@ segredo no código:
                endpoint OpenAI-compatível da conta, modelo
                @cf/meta/llama-4-scout (o aprovado da frota).
 
-Ordem do rodízio: Groq → Gemini → OpenRouter → Cloudflare.
+  Z.AI ....... ZAI_API_KEY — glm-4.6v-flash (visão, grátis),
+               endpoint OpenAI-compatível api.z.ai. TRAVA DA
+               CASA (2026-12-13): os termos da API dizem não
+               treinar, EXCETO pra segurança/abuso — fresta que
+               conteúdo selado não aceita. Z.AI só entra quando
+               o chamador declara dado_publico=True; o padrão
+               é FORA. Nunca em JVGT/gabarito/cofre.
+
+Ordem do rodízio: Groq → Gemini → OpenRouter → Cloudflare →
+Z.AI (este só em dado público declarado).
 Provedor sem chave simplesmente não entra. Modelo que responde
 404/indisponível sai da cadeia pelo resto da corrida; qualquer
 erro faz cair pro próximo modelo/provedor. DISJUNTOR (o padrão
@@ -82,6 +91,21 @@ CF_MODELS = [m.strip() for m in os.environ.get(
     "VISAO_CF_MODELS",
     "@cf/meta/llama-4-scout-17b-16e-instruct"
     ).split(",") if m.strip()]
+
+
+def _zai_livre(modelo):
+    """Trava de gratuidade do Z.AI: só modelo Flash entra
+    (glm-*-flash é o grátis da tabela oficial, 2026-12-13)."""
+    return isinstance(modelo, str) and modelo.endswith("-flash")
+
+
+ZAI_MODELS = [m for m in (x.strip() for x in os.environ.get(
+    "VISAO_ZAI_MODELS", "glm-4.6v-flash").split(","))
+    if _zai_livre(m)]
+
+# Provedores que só leem dado PÚBLICO declarado (fresta de
+# treino nos termos). Fora do rodízio por padrão.
+SO_PUBLICO = {"zai"}
 
 _mortos = set()   # (provedor, modelo) mortos nesta corrida
 _falhas = {}      # provedor -> falhas seguidas (disjuntor)
@@ -178,15 +202,31 @@ def _cloudflare(modelo, prompt, b64, mime):
     return _texto_openai(data)
 
 
+def _zai(modelo, prompt, b64, mime):
+    # max_tokens generoso: o GLM gasta token raciocinando antes
+    # de responder (provado 2026-12-13: 300 tokens = resposta
+    # vazia, 296 de raciocínio). Teto baixo aqui = olho cego.
+    data = _post(
+        "https://api.z.ai/api/paas/v4/chat/completions",
+        {"model": modelo, "temperature": 0.1, "max_tokens": 2000,
+         "messages": [{"role": "user", "content": [
+             {"type": "text", "text": prompt},
+             {"type": "image_url", "image_url": {
+                 "url": f"data:{mime};base64,{b64}"}}]}]},
+        {"Authorization": "Bearer " + os.environ["ZAI_API_KEY"]})
+    return _texto_openai(data)
+
+
 _PROVEDORES = [
     ("groq", "GROQ_API_KEY", GROQ_MODELS, _groq),
     ("gemini", "GEMINI_API_KEY", GEMINI_MODELS, _gemini),
     ("openrouter", "OPENROUTER_API_KEY", OR_MODELS, _openrouter),
     ("cloudflare", "CLOUDFLARE_API_TOKEN", CF_MODELS, _cloudflare),
+    ("zai", "ZAI_API_KEY", ZAI_MODELS, _zai),
 ]
 
 
-def provedores_ativos():
+def provedores_ativos(dado_publico=False):
     """[(nome, [modelos])] com chave presente no ambiente —
     provedor sem chave não entra no rodízio, em silêncio.
     Provedor descansando (disjuntor) fica de fora, A MENOS que
@@ -194,6 +234,8 @@ def provedores_ativos():
     rodízio nunca fica vazio enquanto houver chave."""
     com_chave = []
     for nome, env, modelos, _fn in _PROVEDORES:
+        if nome in SO_PUBLICO and not dado_publico:
+            continue  # trava: selado nunca vai pra este olho
         if not os.environ.get(env):
             continue
         if nome == "cloudflare" and not os.environ.get(
@@ -207,15 +249,17 @@ def provedores_ativos():
     return acordados or com_chave
 
 
-def olhar(img_bytes, mime, prompt):
+def olhar(img_bytes, mime, prompt, dado_publico=False):
     """Uma chamada de olho sobre a imagem, pelo rodízio.
     Devolve (texto_cru, provedor, modelo). Levanta RuntimeError
-    se nenhum provedor/modelo responder."""
+    se nenhum provedor/modelo responder. dado_publico=True só
+    pra imagem de página pública (pictograma, preço de banho);
+    o padrão False mantém o Z.AI fora — selado não entra."""
     b64 = base64.b64encode(img_bytes).decode()
     fnmap = {nome: fn for nome, _e, _m, fn in _PROVEDORES}
     _contador["n"] += 1
     ultimo = None
-    for nome, modelos in provedores_ativos():
+    for nome, modelos in provedores_ativos(dado_publico):
         for modelo in modelos:
             try:
                 texto = _tentar(
