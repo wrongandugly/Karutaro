@@ -44,6 +44,11 @@ GRUPOS = [
                   "ja": "casa/ja/contador/index.html"}, CAPA + "count-it.webp", None),
     ("timer", {"pt": "casa/timer/index.html", "en": "casa/en/timer/index.html",
                "ja": "casa/ja/timer/index.html"}, CAPA + "time-it.webp", None),
+    ("gacha", {"pt": "casa/gacha/index.html", "en": "casa/en/gacha/index.html",
+               "ja": "casa/ja/gacha/index.html"}, CAPA + "gacha-no-illusion.webp", {
+        "pt": "Gacha sem ilusão: a probabilidade declarada vira número frio — chance em 10, 50 e 100 tentativas, custo esperado e mediano, garantia e o risco de gastar o dobro e sair vazio. Matemática no aparelho, sem IA.",
+        "en": "Gacha, no illusion: the declared probability becomes a cold number — chance in 10, 50 and 100 pulls, expected and median cost, pity, and the risk of spending double and walking away empty. Math on your device, no AI.",
+        "ja": "ガチャの現実：公表された確率を冷たい数字に。10回・50回・100回で当たる確率、期待値と中央値の費用、天井、倍払って空振りするリスク。計算は端末の中だけ、AIなし。"}),
     ("pet", {"pt": "casa/pet/index.html", "en": "casa/en/pet/index.html",
              "ja": "casa/ja/pet/index.html"}, CAPA + "can-my-dog-come.webp", None),
     ("gaste", {"pt": "casa/gaste-salario/index.html", "en": "casa/en/gaste-salario/index.html",
