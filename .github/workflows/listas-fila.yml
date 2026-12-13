@@ -1,0 +1,34 @@
+name: listas-fila
+# Robô da fila de listas: 1 coleta por semana (rotação B-C-D-E; A aguarda
+# cadastro do Fabricio). Escreve listas-fila/estado.json; nunca publica
+# número na página sozinho.
+on:
+  schedule:
+    - cron: "17 1 * * 1"
+  push:
+    paths:
+      - "listas-fila/coletor.py"
+      - ".github/workflows/listas-fila.yml"
+permissions:
+  contents: write
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: import-test e testes do coletor
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'listas-fila'); import coletor; print('import ok')"
+          python3 listas-fila/teste_coletor.py
+      - name: coletar item da semana
+        run: python3 listas-fila/coletor.py
+      - name: commitar estado se mudou
+        run: |
+          git config user.name "karutaro-listas-fila"
+          git config user.email "listas-fila@againdex.local"
+          git add listas-fila/estado.json
+          git diff --cached --quiet || git commit -m "listas: estado da fila atualizado pelo robô"
+          git push
