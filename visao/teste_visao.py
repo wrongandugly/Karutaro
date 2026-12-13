@@ -356,6 +356,21 @@ def main():
             else:
                 os.environ[k] = v
 
+    # ---------- olho.py: trava Z.AI só dado público ----------
+    ok(all(m.endswith("-flash") for m in olho_mod.ZAI_MODELS),
+       "olho: Z.AI só carrega modelo Flash grátis (trava)")
+    os.environ["ZAI_API_KEY"] = "x"
+    try:
+        nomes_padrao = [n for n, _ in olho_mod.provedores_ativos()]
+        nomes_publico = [n for n, _ in
+                         olho_mod.provedores_ativos(dado_publico=True)]
+        ok("zai" not in nomes_padrao,
+           "olho: Z.AI FORA do rodízio padrão (selado protegido)")
+        ok("zai" in nomes_publico,
+           "olho: Z.AI entra só com dado_publico=True declarado")
+    finally:
+        os.environ.pop("ZAI_API_KEY", None)
+
     # ---------- olho.py: id da Cloudflare com espaço ----------
     capturado = {}
 
