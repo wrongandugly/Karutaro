@@ -52,6 +52,12 @@ SENSIVEIS = [
     "treino/contraste-temporal-v1.jsonl",
     "treino/genealogia-treino.json",
     "gabarito.json",
+    # Exposição D+A (2026-12-14, ordem do Fabricio): estratégia,
+    # manual interno e auditorias saem do repo público pro cofre.
+    "biblioteca/pesquisas/*.md",
+    "MANUAL.md",
+    "dados/JULGAMENTO-AUDITORIA.md",
+    "dados/AUDITORIA-QUALIDADE.md",
 ]
 
 # Caminho local (repo) -> caminho no cofre (bucket), por categoria.
@@ -67,9 +73,16 @@ MAPA_COFRE = {
         "treino/contraste-temporal-v1.jsonl",
     "treino/genealogia-treino.json": "treino/genealogia-treino.json",
     "gabarito.json": "gabaritos/gabarito-estacoes-selftest.json",
+    "MANUAL.md": "interno/MANUAL.md",
+    "dados/JULGAMENTO-AUDITORIA.md":
+        "interno/JULGAMENTO-AUDITORIA.md",
+    "dados/AUDITORIA-QUALIDADE.md":
+        "interno/AUDITORIA-QUALIDADE.md",
 }
 PREFIXO_RETRATOS_LOCAL = "dados/memoria/retratos/"
 PREFIXO_RETRATOS_COFRE = "retratos-banco/"
+PREFIXO_PESQUISAS_LOCAL = "biblioteca/pesquisas/"
+PREFIXO_PESQUISAS_COFRE = "interno/pesquisas/"
 
 
 def caminho_cofre(rel):
@@ -78,6 +91,8 @@ def caminho_cofre(rel):
         return MAPA_COFRE[rel]
     if rel.startswith(PREFIXO_RETRATOS_LOCAL):
         return PREFIXO_RETRATOS_COFRE + rel[len(PREFIXO_RETRATOS_LOCAL):]
+    if rel.startswith(PREFIXO_PESQUISAS_LOCAL):
+        return PREFIXO_PESQUISAS_COFRE + rel[len(PREFIXO_PESQUISAS_LOCAL):]
     return rel
 
 
