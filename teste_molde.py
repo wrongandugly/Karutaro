@@ -68,6 +68,7 @@ from unittest import mock
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gabarito_kanto
 import molde_kanto
 
 BASE = Path(__file__).resolve().parent
@@ -169,98 +170,101 @@ def _novo_st(tema):
 
 
 def mede():
-    am, anul = amostra()
+    """Sombra fase 1 (2026-12-13): mesmo gabarito do parser
+    (gabarito_kanto), por criterio. onsen mede contra o
+    gabarito limpo; shachuhaku segue sem campo RV no portal
+    (molde calado, criterio nao habilita)."""
     sts = {"onsen": _novo_st("onsen"),
            "shachuhaku": _novo_st("shachuhaku")}
     fetch_falhou = 0
     estacoes_testadas = 0
-    poupadas_criterio = 0      # leituras de critério poupadas
-    poupadas_chamadas = 0      # chamadas inteiras do olho poupadas
-    for url in sorted(am):
-        nome, temas_olho, fonte, _q = am[url]
+    fora = []
+    identidade_falhas = []
+    citacao_total = citacao_ok = 0
+    for row in gabarito_kanto.coleta():
+        nome, url = row["nome"], row["url"]
+        if row["classe"] != "limpo":
+            fora.append({**row})
+            if row["classe"] == "olho_erro_legenda":
+                sts["onsen"]["olho_erro_legenda"].append(
+                    {"estacao": nome, "url": url, "tema": "onsen",
+                     "olho_quote": row["quote"],
+                     "evidencia": row["motivo"]})
+            continue
         try:
             html = _fetch(url)
         except Exception as e:
             fetch_falhou += 1
-            print(f"  ?? {nome}: fetch falhou ({type(e).__name__})")
+            print("  ?? %s: fetch falhou (%s)"
+                  % (nome, type(e).__name__))
+            continue
+        nome_pag = gabarito_kanto.nome_na_pagina(html)
+        if not gabarito_kanto.identidade_ok(nome, nome_pag):
+            identidade_falhas.append(
+                {"estacao": nome, "url": url,
+                 "nome_na_pagina": nome_pag, "fonte": row["fonte"]})
             continue
         ficha = molde_kanto.extrair_ficha(url, html)
         if ficha is None:
-            print(f"  -- {nome}: molde sem ficha (sem legenda/"
-                  "marcas íntegras)")
+            print("  -- %s: molde sem ficha" % nome)
             continue
         estacoes_testadas += 1
         resp = {r["tema"]: r for r in molde_kanto.respostas(
             url, html, ignorar_portao=True)}
-        poupadas_criterio += len(resp)
-        if temas_olho and all(t in resp for t in temas_olho):
-            poupadas_chamadas += 1
-        leg = _legenda_squash(html)
-        for tema in sorted(sts):
-            st = sts[tema]
-            olho_v, olho_q = temas_olho.get(tema, (None, ""))
-            r = resp.get(tema)
-            if r is None:
-                st["linhas"].append(
-                    f"  -- {nome} [{tema}]: molde calado "
-                    f"(olho: {olho_v})")
-                continue
+        st = sts["onsen"]
+        r = resp.get("onsen")
+        if r is not None:
             st["testadas"] += 1
-            pv = r["verdict"]
+            partes = [x.strip() for x in r["quote"].split("／")
+                      if x.strip()]
+            citacao_total += 1
+            if partes and all(x in html for x in partes):
+                citacao_ok += 1
+            pv, olho_v = r["verdict"], row["verdict"]
             if pv == "sim":
                 st["presenca_total"] += 1
                 if olho_v == "sim":
                     st["presenca_ok"] += 1
                     st["linhas"].append(
-                        f"  OK {nome} [{tema}]: molde sim = olho sim")
+                        "  OK %s [onsen]: molde sim = gabarito sim"
+                        % nome)
                 else:
                     st["presenca_falhas"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho": olho_v, "olho_quote": olho_q,
-                         "molde_quote": r["quote"]})
+                        {"estacao": nome, "url": url,
+                         "tema": "onsen", "olho": olho_v,
+                         "olho_quote": row["quote"],
+                         "molde_quote": r["quote"],
+                         "fonte": row["fonte"]})
                     st["linhas"].append(
-                        f"  XX {nome} [{tema}]: molde sim x olho "
-                        f"{olho_v} — PRESENÇA FALHOU")
+                        "  XX %s [onsen]: molde sim x gabarito "
+                        "nao - PRESENCA FALHOU" % nome)
             elif olho_v == "sim":
-                if olho_q and _squash(olho_q) and \
-                        _squash(olho_q) in leg:
-                    st["olho_erro_legenda"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho_quote": olho_q,
-                         "evidencia": "a citação do olho é texto "
-                                      "da legenda do portal, não "
-                                      "marca desta estação"})
-                    st["linhas"].append(
-                        f"  !! {nome} [{tema}]: molde nao x olho "
-                        f"sim — mas a citação do olho é a LEGENDA "
-                        f"(\"{olho_q}\"): erro do olho")
-                else:
-                    st["contradicoes"].append(
-                        {"estacao": nome, "url": url, "tema": tema,
-                         "olho_quote": olho_q,
-                         "molde_quote": r["quote"]})
-                    st["linhas"].append(
-                        f"  XX {nome} [{tema}]: molde nao x olho "
-                        f"sim (\"{olho_q[:60]}\") — CONTRADIÇÃO REAL")
-            elif olho_v == "nao":
+                st["contradicoes"].append(
+                    {"estacao": nome, "url": url, "tema": "onsen",
+                     "olho_quote": row["quote"],
+                     "molde_quote": r["quote"],
+                     "fonte": row["fonte"]})
+                st["linhas"].append(
+                    "  XX %s [onsen]: molde nao x gabarito sim "
+                    "- CONTRADICAO REAL" % nome)
+            else:
                 st["concorda_nao"] += 1
                 st["linhas"].append(
-                    f"  OK {nome} [{tema}]: molde nao = olho nao")
-            else:
-                st["compativel"] += 1
-                st["linhas"].append(
-                    f"  ok {nome} [{tema}]: molde nao x olho "
-                    "nao_diz (compatível: olho não lê pictograma)")
-    return {"por_tema": sts, "amostra_oficial": len(am),
-            "anulados": len(anul), "fetch_falhou": fetch_falhou,
+                    "  OK %s [onsen]: molde nao = gabarito nao"
+                    % nome)
+        if "shachuhaku" not in resp:
+            sts["shachuhaku"]["linhas"].append(
+                "  -- %s [shachuhaku]: molde calado (sem campo "
+                "RV explicito)" % nome)
+    return {"por_tema": sts, "amostra_oficial": estacoes_testadas,
+            "anulados": len(fora), "fetch_falhou": fetch_falhou,
             "estacoes_testadas": estacoes_testadas,
-            "poupadas_criterio": poupadas_criterio,
-            "poupadas_chamadas": poupadas_chamadas,
-            "anulados_lista": [
-                {"estacao": anul[u][0], "url": u,
-                 "fonte": anul[u][2],
-                 "olho": {t: v[0] for t, v in anul[u][1].items()}}
-                for u in sorted(anul)]}
+            "poupadas_criterio": sts["onsen"]["testadas"],
+            "poupadas_chamadas": 0,
+            "citacao_total": citacao_total,
+            "citacao_ok": citacao_ok,
+            "identidade_falhas": identidade_falhas,
+            "anulados_lista": fora}
 
 
 def veredito_tema(st, amostra_n):
@@ -268,7 +272,8 @@ def veredito_tema(st, amostra_n):
     zero contradições reais."""
     return (amostra_n >= 20 and st["presenca_total"] >= 1
             and st["presenca_ok"] == st["presenca_total"]
-            and not st["contradicoes"])
+            and not st["contradicoes"]
+            and not st["presenca_falhas"])
 
 
 # ----------------------------------------------------------------
@@ -454,15 +459,17 @@ def main():
         st = sts[tema]
         for ln in st["linhas"]:
             print(ln)
+        conc = (st["presenca_ok"] + st["concorda_nao"])
         resumo = (
-            f"amostra oficial: {res['amostra_oficial']} estações · "
-            f"molde respondeu em {st['testadas']} · presenças "
-            f"{st['presenca_ok']}/{st['presenca_total']} · "
-            f"concorda-nao {st['concorda_nao']} · compatíveis "
-            f"{st['compativel']} · olho-erro-legenda "
-            f"{len(st['olho_erro_legenda'])} · contradições reais "
-            f"{len(st['contradicoes'])} · presenças falhas "
-            f"{len(st['presenca_falhas'])}")
+            "amostra limpa: %d estacoes - molde respondeu em %d "
+            "- presencas %d/%d - concorda-nao %d - concordancia "
+            "%d/%d - divergencias opostas %d - olho-erro-legenda "
+            "%d"
+            % (res["amostra_oficial"], st["testadas"],
+               st["presenca_ok"], st["presenca_total"],
+               st["concorda_nao"], conc, st["testadas"],
+               len(st["presenca_falhas"]) + len(st["contradicoes"]),
+               len(st["olho_erro_legenda"])))
         print(f"  [{tema}] " + resumo)
         ok_gate = veredito_tema(st, res["amostra_oficial"])
         print(f"  [{tema}] PORTÃO: " + (
@@ -490,7 +497,15 @@ def main():
             ficha["tested_n"] = res["amostra_oficial"]
             ficha["tested_em"] = datetime.now(JST).isoformat(
                 timespec="seconds")
-            ficha["amostra_anulados"] = res["anulados_lista"]
+            ficha["amostra_fora_da_conta"] = res["anulados_lista"]
+            ficha["identidade_falhas"] = res["identidade_falhas"]
+            ficha["citacao_dupla"] = "%d/%d" % (
+                res["citacao_ok"], res["citacao_total"])
+            ficha["motivo_fechado"] = (
+                "portao nao passou na sombra: divergencia "
+                "oposta real (icone ON inclui ashiyu; icone OFF "
+                "nao ve banho anexo; sem campo RV pro pernoite) "
+                "- criterios ficam desligados")
             ficha["medicao_amostra"] = {
                 "rotulo": "medido na amostra",
                 "estacoes": n,
