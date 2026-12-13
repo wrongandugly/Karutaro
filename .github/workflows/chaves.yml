@@ -1,0 +1,52 @@
+name: karutaro-chaves
+
+on:
+  schedule:
+    - cron: "40 21 * * 0"
+    - cron: "20 1 28 * *"
+  push:
+    paths:
+      - chaves-request.json
+      - "chaves/**"
+      - .github/workflows/chaves.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karutaro-chaves
+  cancel-in-progress: false
+
+jobs:
+  chaves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Suite e import-test
+        run: |
+          python3 -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('chaves').glob('*.py')]"
+          python3 chaves/teste_chaves.py
+      - name: e-Stat descoberta sombra e precos declarados
+        env:
+          ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: |
+          python3 chaves/estat_sombra.py
+          python3 chaves/precos.py
+      - name: Destinos MLIT e painel
+        run: |
+          python3 chaves/destinos_mlit.py
+          python3 chaves/painel.py
+      - name: Grava cadernos
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.github.io"
+          python3 salva.py "chaves: painel, sombra e-Stat, destinos MLIT e precos declarados" chaves/painel.json chaves/PAINEL.md chaves/estat-sombra.json chaves/mlit-destinos.json chaves/precos-declarados.json
