@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 2,
  "want_what": "Onsen em Nagano",
- "swept_at": "2026-12-13T08:45:37+09:00",
+ "swept_at": "2026-12-13T10:02:37+09:00",
  "fits": [],
  "fits_total": 0,
  "near": [],
@@ -10,7 +10,7 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 6,
  "rejected": 0,
  "notes": [
   "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
@@ -20,7 +20,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -35,12 +35,16 @@
    "label": "Pode tatuagem?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198080, Requested 3518. Please",
- "quota_abort": true,
+ "estacionada": {
+  "motivo": "TEMPO",
+  "nota": "orcamento de 12 chamadas de olho estourou sem completar a leitura"
+ },
+ "parcial": true,
+ "eye_error": "estacionada: orcamento de olho",
  "places": [
   {
    "layer": "oficial",
-   "name": "美ヶ原温泉旅館協同組合・白糸の湯",
+   "name": "美ヶ原温泉旅館組合・白糸の湯",
    "url": "https://utsukushigahara-onsen.com/",
    "domain": "utsukushigahara-onsen.com",
    "answers": [
@@ -57,7 +61,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-13T08:45:37+09:00",
+   "read_at": "2026-12-13T10:02:37+09:00",
    "read_pages": [
     "https://utsukushigahara-onsen.com/"
    ]
@@ -81,7 +85,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-13T08:45:37+09:00",
+   "read_at": "2026-12-13T10:02:37+09:00",
    "read_pages": [
     "https://www.shirahone.org/",
     "https://shirahone.org/story",
@@ -109,7 +113,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-13T08:45:37+09:00",
+   "read_at": "2026-12-13T10:02:37+09:00",
    "read_pages": [
     "https://hirugamionsen.jp/",
     "https://hirugamionsen.jp/access/",
@@ -135,20 +139,73 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-13T08:45:37+09:00",
+   "read_at": "2026-12-13T10:02:37+09:00",
    "read_pages": [
     "https://www.takamine.co.jp/",
     "https://www.takamine.co.jp/faq/",
     "https://www.takamine.co.jp/access/"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "信州不動温泉 さぎり荘",
+   "url": "https://www.city.nagano.nagano.jp/n150800/kanko/p002580.html",
+   "domain": "www.city.nagano.nagano.jp",
+   "answers": [
+    {
+     "criterion": "crianca",
+     "label": "Pode crianças?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "tattoo",
+     "label": "Pode tatuagem?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-13T10:02:37+09:00",
+   "read_pages": [
+    "https://www.city.nagano.nagano.jp/n150800/kanko/p002580.html",
+    "http://www.matusirosou.com/",
+    "https://ocrew7825.wixsite.com/oookaonsen",
+    "https://ringonoyu.co.jp/",
+    "http://www.sagirisou.com/"
+   ]
+  },
+  {
+   "layer": "oficial",
+   "name": "野沢温泉村",
+   "url": "https://www.vill.nozawaonsen.nagano.jp/",
+   "domain": "www.vill.nozawaonsen.nagano.jp",
+   "answers": [
+    {
+     "criterion": "crianca",
+     "label": "Pode crianças?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "tattoo",
+     "label": "Pode tatuagem?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-13T10:02:37+09:00",
+   "read_pages": [
+    "https://www.vill.nozawaonsen.nagano.jp/",
+    "https://www.vill.nozawaonsen.nagano.jp/www/genre/1000000000055/index.html"
+   ]
   }
  ],
  "answered": 0,
  "verdict": [
-  "Li 4 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "Li 6 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
  "eye_errors": {},
- "eye_calls": 11,
+ "eye_calls": 12,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
