@@ -252,7 +252,7 @@ def _olho_padrao(img_bytes, mime):
     tardio e defensivo — sem o pacote visao ou sem chave no
     ambiente, levanta e o caminho desliga em silêncio."""
     from visao.olho import olhar
-    return olhar(img_bytes, mime, PROMPT)
+    return olhar(img_bytes, mime, PROMPT, dado_publico=True)  # imagem de página pública
 
 
 # ------------------------------------------------------------------
