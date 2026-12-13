@@ -14,6 +14,8 @@ versão velha; nunca traduz sozinho — quem revisa é gente).
 """
 import hashlib, json, os, sys
 from string import Template
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import seo as _seo
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)  # raiz do repo (este arquivo mora em casa/)
@@ -427,7 +429,7 @@ PAGINA = Template("""<!DOCTYPE html>
 <meta name="agx-build" content="2026-12-13-weatherfit-sorte-abas">
 <link rel="manifest" href="${prefixo}manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="${prefixo}icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
 <title>$titulo</title>
-<meta name="description" content="$desc">
+$seo
 <style>$css</style>
 </head>
 <body>
@@ -745,6 +747,7 @@ def pagina(lang):
         cartoes += (f'<div class="cartao {cid}"><span class="nome">{nome}</span>{selo}'
                     f'<div class="linha" id="c-{cid}">{corpo}</div></div>')
     return PAGINA.substitute(
+        seo=_seo.bloco(SAIDAS[lang], c["titulo"], c["desc"]),
         css=CSS, navlinks=navlinks, langlinks=langlinks, footlinks=footlinks,
         cartoes=cartoes, js_textos=json.dumps(JS[lang], ensure_ascii=False),
         **{k: v for k, v in c.items() if isinstance(v, str)})

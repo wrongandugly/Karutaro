@@ -1,0 +1,40 @@
+name: seo-againdex
+on:
+  push:
+    paths:
+      - 'casa/**'
+      - 'diretorio/**'
+      - 'empresa/**'
+      - 'cesta/**'
+      - 'bem-vindo/**'
+      - 'jvgt/placar.html'
+      - 'documentos/**'
+      - 'index.html'
+      - 'seo.py'
+  schedule:
+    - cron: '40 20 * * *'
+permissions:
+  contents: write
+concurrency: seo-againdex
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Aplica o bloco SEO e regenera o sitemap
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 seo.py aplicar
+      - name: Vigia de SEO
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 teste_seo.py
+      - name: Grava se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "seo: bloco canonico/hreflang/og e sitemap em dia" casa diretorio empresa cesta bem-vindo jvgt documentos index.html sitemap.xml

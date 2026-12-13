@@ -12,7 +12,7 @@ nunca traduz sozinho — quem revisa é gente).
 import hashlib, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTE = os.path.join(RAIZ, "casa", "lista-mock.html")
+FONTE = os.path.join(RAIZ, "casa", "listas", "index.html")
 ESTADO = os.path.join(RAIZ, "casa", "listas-linguas-estado.json")
 
 # moldura nativa: (texto PT exato, EN, JP) — frases longas primeiro
@@ -25,9 +25,9 @@ TEXTOS = [
   'content="Lists cut from Againdex proven files: onsen with private baths, tattoos with a cover sticker, free-shower cafes, baths up to ¥650 and off-hours baths. Every item with source and date."',
   'content="AGAINDEXの証明済みカードから切り取ったリスト：貸切風呂のある温泉、シールで隠せるタトゥー、無料シャワーのカフェ、650円以下の入浴、早朝・深夜の風呂。すべての項目に出典と日付つき。"'),
  # nav + seletor
- ('<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./lista-mock.html" aria-current="true" lang="pt">PT</a><a href="en/weekly-lists/" lang="en">EN</a><a href="ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/" title="Para empresas">Empresas ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../lista-mock.html" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
-  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../lista-mock.html" lang="pt">PT</a><a href="../../en/weekly-lists/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../placar/">スコア</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
+ ('<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/weekly-lists/" lang="en">EN</a><a href="../ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/" title="Para empresas">Empresas ↗</a></span></nav>',
+  '<nav class="agxnav" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="Language"><a href="../../listas/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="../placar/">Scoreboard</a><a class="agxemp" href="../../../empresa/" title="For companies">Companies ↗</a></span></nav>',
+  '<nav class="agxnav" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX</a><span class="agxlang" aria-label="言語"><a href="../../listas/" lang="pt">PT</a><a href="../en/weekly-lists/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxlinks"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="../placar/">スコア</a><a class="agxemp" href="../../../empresa/ja/" title="企業向け">企業向け ↗</a></span></nav>'),
  # hero
  ('SALA DAS LISTAS · WEEKLY LISTS', 'THE LISTS ROOM · WEEKLY LISTS', 'リストの部屋 · WEEKLY LISTS'),
  ('<h1>Listas que nascem do banco provado</h1>',
@@ -157,12 +157,12 @@ def gerar(lang):
     html = datas_nativas(html, lang)
     # valor igual, separador da língua: ¥1.100 -> ¥1,100
     html = re.sub(r"¥(\d)\.(\d{3})", r"¥\1,\2", html)
-    # caminhos: casa/lista-mock.html -> casa/<lang>/weekly-lists/ (um nível a mais)
-    html = html.replace('href="../manifest.webmanifest"', 'href="../../../manifest.webmanifest"')
-    html = html.replace('href="../icons/', 'href="../../../icons/')
-    html = html.replace("register('../sw.js'", "register('../../../sw.js'")
-    html = html.replace('src="capas/', 'src="../../capas/')
-    html = html.replace('href="../diretorio/banhos.html#',
+    # caminhos: casa/listas/ -> casa/<lang>/weekly-lists/ (mesmo nível)
+    html = html.replace('href="../../manifest.webmanifest"', 'href="../../../manifest.webmanifest"')
+    html = html.replace('href="../../icons/', 'href="../../../icons/')
+    html = html.replace("register('../../sw.js'", "register('../../../sw.js'")
+    html = html.replace('src="../capas/', 'src="../../capas/')
+    html = html.replace('href="../../diretorio/banhos.html#',
                         f'href="../../../diretorio/{lang}/banhos.html#')
     # rodapé nativo
     if lang == "en":

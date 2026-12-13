@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""SEO da Againdex — registro único + aplicador idempotente (13/12/2026).
+
+Uma obra só: canonical, hreflang PT/EN/JP + x-default, meta description
+nativa, Open Graph + Twitter card com a capa aprovada da sala, JSON-LD
+básico e sitemap gerado. Quem regenera página (gerador de língua,
+montador, robô) não reverte: o workflow seo.yml reaplica em push e
+diariamente, e teste_seo.py (vigia) falha se página pública nascer
+sem SEO ou fora deste registro.
+
+Uso: python3 seo.py aplicar   # reescreve o bloco SEO de cada página
+     python3 seo.py sitemap   # regenera sitemap.xml
+     python3 seo.py conferir  # só relata divergência, não escreve
+"""
+import html as _html
+import json
+import os
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+BASE = "https://wrongandugly.github.io/Karutaro/"
+ICONE = BASE + "icons/icon-512.png"
+CAPA = BASE + "casa/capas/"
+
+# grupo: (chave, {língua: caminho}, imagem OG, {língua: descrição} ou None
+# p/ manter a descrição nativa que a página já tem)
+GRUPOS = [
+    ("casa", {"pt": "casa/index.html", "en": "casa/en/index.html",
+              "ja": "casa/ja/index.html"}, CAPA + "can-cant.webp", {
+        "pt": "A casa da Againdex: salas de dado verificado sobre o Japão real — pode ou não pode, quanto custa, o céu agora — em português, inglês e japonês.",
+        "en": "The Againdex house: rooms of verified data about the real Japan — can or can't, how much, the sky now — in Portuguese, English and Japanese.",
+        "ja": "Againdexの家：本物の日本を確かめたデータの部屋。できる・できない、いくら、いまの空。ポルトガル語・英語・日本語で。"}),
+    ("weatherfit", {"pt": "casa/weatherfit.html", "en": "casa/en/weatherfit.html",
+                    "ja": "casa/ja/weatherfit.html"}, CAPA + "weatherfit.webp", {
+        "pt": "O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada.",
+        "en": "The house's good morning: rain with an hour on it, feels-like up front, dog, fishing and the rest of the day — real data sealed, fiction labeled.",
+        "ja": "家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。"}),
+    ("cards", {"pt": "casa/cards/index.html", "en": "casa/en/cards/index.html",
+               "ja": "casa/ja/cards/index.html"}, CAPA + "collect-it.webp", None),
+    ("contador", {"pt": "casa/contador/index.html", "en": "casa/en/contador/index.html",
+                  "ja": "casa/ja/contador/index.html"}, CAPA + "count-it.webp", None),
+    ("timer", {"pt": "casa/timer/index.html", "en": "casa/en/timer/index.html",
+               "ja": "casa/ja/timer/index.html"}, CAPA + "time-it.webp", None),
+    ("pet", {"pt": "casa/pet/index.html", "en": "casa/en/pet/index.html",
+             "ja": "casa/ja/pet/index.html"}, CAPA + "can-my-dog-come.webp", None),
+    ("gaste", {"pt": "casa/gaste-salario/index.html", "en": "casa/en/gaste-salario/index.html",
+               "ja": "casa/ja/gaste-salario/index.html"}, CAPA + "spend-your-salary.webp", None),
+    ("cesta", {"pt": "cesta/index.html", "en": "cesta/en/index.html",
+               "ja": "cesta/ja/index.html"}, CAPA + "how-much.webp", {
+        "pt": "Quanto tá a cesta da vida no Japão hoje: preços reais com fonte e data, item por item, sem chute.",
+        "en": "How much the basket of life costs in Japan today: real prices with source and date, item by item, no guessing.",
+        "ja": "今、日本の暮らしの買い物かごはいくら？出典と日付つきの本物の価格を、品目ごとに。推測なし。"}),
+    ("vale", {"pt": "casa/vale-laudo2.html", "en": "casa/en/vale-laudo2.html",
+              "ja": "casa/ja/vale-laudo2.html"}, CAPA + "how-much.webp", {
+        "pt": "Quanto vale o seu usado no Japão: laudo de revenda com preços conferidos, fonte e data — e o que a fonte não diz, dito.",
+        "en": "What your used item is worth in Japan: a resale report with checked prices, source and date — and what the source doesn't say, said out loud.",
+        "ja": "日本で中古はいくらの価値？出典と日付つきで確かめた価格の査定レポート。出典にないことは、ないと言います。"}),
+    ("listas", {"pt": "casa/listas/index.html", "en": "casa/en/weekly-lists/index.html",
+                "ja": "casa/ja/weekly-lists/index.html"}, CAPA + "weekly-lists.webp", None),
+    ("ceu", {"pt": "casa/ceu-cenas.html", "en": "casa/en/the-sky-now/index.html",
+             "ja": "casa/ja/the-sky-now/index.html"}, CAPA + "the-sky-now.webp", {
+        "pt": "O céu agora: aviões sobre o Japão e o mundo, lidos de verdade a cada poucos minutos, com a idade da leitura escrita.",
+        "en": "The sky now: planes over Japan and the world, really read every few minutes, with the age of the reading written on the page.",
+        "ja": "いまの空：日本と世界の上を飛ぶ飛行機を数分ごとに本当に読み取り、読み取り時刻も明記。"}),
+    ("banhos", {"pt": "diretorio/banhos.html", "en": "diretorio/en/banhos.html",
+                "ja": "diretorio/ja/banhos.html"}, CAPA + "can-cant.webp", {
+        "pt": "Banhos no Japão com veredito: onsen de uso diurno, tatuagem pode ou não pode, banho privativo e preço — cada fato com fonte e data.",
+        "en": "Baths in Japan with a verdict: day-use onsen, tattoo can or can't, private baths and prices — every fact with source and date.",
+        "ja": "日本の温泉に判定つき：日帰り入浴、タトゥー可否、貸切風呂、料金。すべての事実に出典と日付。"}),
+    ("estacoes", {"pt": "diretorio/michi-no-eki.html", "en": "diretorio/en/michi-no-eki.html",
+                  "ja": "diretorio/ja/michi-no-eki.html"}, CAPA + "can-cant.webp", {
+        "pt": "As 1.234 michi-no-eki do Japão com veredito: pode dormir no carro, tem banho, abre até que horas — fonte e data em cada ficha.",
+        "en": "Japan's 1,234 michi-no-eki roadside stations with a verdict: can you sleep in the car, is there a bath, how late it opens — source and date on every card.",
+        "ja": "全国1,234の道の駅に判定つき：車中泊できるか、お風呂はあるか、何時まで開いているか。各カードに出典と日付。"}),
+    ("duelo", {"pt": "casa/duelo.html", "en": "casa/en/duelo/index.html",
+               "ja": "casa/ja/duelo/index.html"}, ICONE, {
+        "pt": "Duelo de escolhas rápidas: dois lados, um toque, e o seu perfil aparece no fim. Jogo da casa Againdex.",
+        "en": "A quick-choice duel: two sides, one tap, and your profile shows at the end. A game from the Againdex house.",
+        "ja": "素早い二択の対決：両側から一つをタップ、最後にあなたの傾向が出ます。Againdexの家のゲーム。"}),
+    ("this-or-that", {"pt": "casa/this-or-that/index.html",
+                      "en": "casa/en/this-or-that/index.html",
+                      "ja": "casa/ja/this-or-that/index.html"}, ICONE, None),
+    ("survive", {"pt": "casa/survive-tokyo/index.html",
+                 "en": "casa/en/survive-tokyo/index.html",
+                 "ja": "casa/ja/survive-tokyo/index.html"}, ICONE, None),
+    ("sofar", {"pt": "casa/sofar.html", "en": "casa/en/so-far/index.html",
+               "ja": "casa/ja/so-far/index.html"}, ICONE, None),
+    ("carta", {"pt": "casa/carta/index.html", "en": "casa/en/sunday-letter/index.html",
+               "ja": "casa/ja/sunday-letter/index.html"}, ICONE, None),
+    ("karutaro", {"pt": "index.html", "en": "casa/en/karutaro/index.html",
+                  "ja": "casa/ja/karutaro/index.html"}, ICONE, {
+        "pt": "O Karutaro caça o que você procura nas lojas de usados do Japão: você pede uma vez, ele continua olhando e ranqueia o que cabe.",
+        "en": "Karutaro hunts what you're looking for in Japanese used shops: you ask once, he keeps looking and ranks what fits.",
+        "ja": "カルタロは日本の古物店で探し物を狩ります：一度頼めば、探し続けて合うものを順位づけ。"}),
+    ("placar", {"pt": "jvgt/placar.html", "en": "casa/en/placar/index.html",
+                "ja": "casa/ja/placar/index.html"}, ICONE, None),
+    ("instalar", {"pt": "casa/instalar/index.html", "en": "casa/instalar/en/index.html",
+                  "ja": "casa/instalar/ja/index.html"}, ICONE, None),
+    ("empresa", {"en": "empresa/index.html", "ja": "empresa/ja/index.html"}, ICONE, None),
+    ("empresa-terms", {"en": "empresa/terms.html", "ja": "empresa/ja/terms.html"}, ICONE, None),
+    ("empresa-privacy", {"en": "empresa/privacy.html", "ja": "empresa/ja/privacy.html"}, ICONE, None),
+    ("empresa-legal", {"en": "empresa/legal.html", "ja": "empresa/ja/legal.html"}, ICONE, None),
+    ("bem-vindo", {"pt": "bem-vindo/index.html"}, ICONE, None),
+    ("documentos", {"en": "documentos/index.html"}, ICONE, None),
+    ("documentos-placar", {"en": "documentos/placar.html"}, ICONE, {
+        "en": "Scoreboard of the document-traps exam: how models handle planted contradictions, expired dates and information the document never gave."}),
+    ("exemplo-relatorio", {"en": "empresa/exemplo-relatorio.html"}, ICONE, {
+        "en": "A real example of an Againdex exam report: invention measured against field-verified facts, errors shown without leaking the answer key."}),
+    ("baby-map", {"ja": "casa/baby-map.html"}, ICONE, {
+        "ja": "生まれる日本、亡くなる日本：自治体ごとの出生と死亡を、公式統計の出典つきで地図に。"}),
+    ("ski", {"pt": "casa/ski.html"}, ICONE, {
+        "pt": "Estações de esqui do Japão na casa Againdex: o que se sabe de cada uma, com fonte e data."}),
+]
+
+# páginas aposentadas: viram redirecionamento, fora do sitemap
+REDIRECIONA = {
+    "casa/michi-no-eki.html": "diretorio/michi-no-eki.html",
+    "casa/banho.html": "diretorio/banhos.html",
+    "casa/lista-mock.html": "casa/listas/",
+}
+# públicas mas fora do índice (ferramenta/mock), com noindex
+SEM_INDICE = {
+    "empresa/chave.html": "Deposit page for a client's API key during an Againdex exam run. The key is used only for the run and deleted after.",
+    "casa/vale-mapa.html": "Formato mapa do QUANTO VALE? em teste, com dados reais. A sala oficial é o laudo de revenda.",
+}
+
+PAGINAS = {}   # caminho -> (grupo, língua, imagem, descrição do registro|None)
+for _chave, _langs, _img, _descs in GRUPOS:
+    for _lang, _path in _langs.items():
+        PAGINAS[_path] = (_chave, _lang, _img, (_descs or {}).get(_lang))
+GRUPO_DE = {c: langs for c, langs, _i, _d in GRUPOS}
+LOCALE = {"pt": "pt_BR", "en": "en_US", "ja": "ja_JP"}
+HREFLANG = {"pt": "pt-BR", "en": "en", "ja": "ja"}
+
+
+def url_de(path):
+    if path == "index.html":
+        return BASE
+    if path.endswith("/index.html"):
+        return BASE + path[: -len("index.html")]
+    return BASE + path
+
+
+def _esc(s):
+    return _html.escape(s, quote=True)
+
+
+def bloco(path, titulo, desc):
+    """Bloco SEO completo da página (sem a meta description duplicada)."""
+    chave, lang, img, _ = PAGINAS[path]
+    url = url_de(path)
+    langs = GRUPO_DE[chave]
+    linhas = ["<!-- SEO AGAINDEX (seo.py) -->",
+              f'<meta name="description" content="{_esc(desc)}">',
+              f'<link rel="canonical" href="{url}">']
+    if len(langs) > 1:
+        for lg in ("pt", "en", "ja"):
+            if lg in langs:
+                linhas.append(f'<link rel="alternate" hreflang="{HREFLANG[lg]}" '
+                              f'href="{url_de(langs[lg])}">')
+        padrao = langs.get("en") or langs.get("pt") or next(iter(langs.values()))
+        linhas.append(f'<link rel="alternate" hreflang="x-default" '
+                      f'href="{url_de(padrao)}">')
+    linhas += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="AGAINDEX">',
+        f'<meta property="og:title" content="{_esc(titulo)}">',
+        f'<meta property="og:description" content="{_esc(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{img}">',
+        f'<meta property="og:locale" content="{LOCALE[lang]}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{_esc(titulo)}">',
+        f'<meta name="twitter:description" content="{_esc(desc)}">',
+        f'<meta name="twitter:image" content="{img}">',
+    ]
+    if chave in ("casa", "empresa"):
+        dados = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebSite", "name": "AGAINDEX", "url": url_de("casa/index.html"),
+             "inLanguage": ["pt-BR", "en", "ja"]},
+            {"@type": "Organization", "name": "Againdex",
+             "url": url_de("empresa/index.html"), "logo": ICONE}]}
+        linhas.append('<script type="application/ld+json">'
+                      + json.dumps(dados, ensure_ascii=False) + "</script>")
+    linhas.append("<!-- /SEO AGAINDEX -->")
+    return "\n".join(linhas)
+
+
+def _titulo_desc(html, path):
+    m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+    titulo = re.sub(r"\s+", " ", _html.unescape(m.group(1))).strip() if m else "AGAINDEX"
+    desc = PAGINAS[path][3]
+    if not desc:
+        m = (re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',
+                       html, re.S | re.I)
+             or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',
+                          html, re.S | re.I))
+        desc = re.sub(r"\s+", " ", _html.unescape(m.group(1))).strip() if m else None
+    return titulo, desc
+
+
+def aplicar_html(html, path):
+    """Troca qualquer SEO antigo pelo bloco do registro. Idempotente."""
+    titulo, desc = _titulo_desc(html, path)
+    if not desc:
+        raise ValueError(f"{path}: sem descrição no registro nem na página")
+    html = re.sub(r"<!-- SEO AGAINDEX.*?<!-- /SEO AGAINDEX -->\n?", "", html, flags=re.S)
+    html = re.sub(r'<meta[^>]+(?:name|property)=["\'](?:description|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>\n?',
+                  "", html, flags=re.I)
+    html = re.sub(r'<link[^>]+rel=["\'](?:canonical|alternate)["\'][^>]*>\n?', "", html, flags=re.I)
+    novo = bloco(path, titulo, desc)
+    if "</title>" in html:
+        return html.replace("</title>", "</title>\n" + novo, 1)
+    return html.replace("</head>", novo + "\n</head>", 1)
+
+
+def pagina_redireciona(destino_rel):
+    url = BASE + destino_rel
+    return ("<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n"
+            f"<title>AGAINDEX — mudou de endereço</title>\n"
+            f"<link rel=\"canonical\" href=\"{url}\">\n"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={url}\">\n"
+            "<meta name=\"robots\" content=\"noindex\">\n</head>\n<body>\n"
+            f"<p>Esta sala mudou de endereço: <a href=\"{url}\">{url}</a></p>\n"
+            "</body>\n</html>\n")
+
+
+def pagina_sem_indice(html, path):
+    titulo, _ = _titulo_desc(html, path) if path in PAGINAS else (
+        (re.search(r"<title>(.*?)</title>", html, re.S | re.I) or [None, "AGAINDEX"])[1], None)
+    titulo = re.sub(r"\s+", " ", _html.unescape(str(titulo))).strip()
+    desc = SEM_INDICE[path]
+    html = re.sub(r"<!-- SEO AGAINDEX.*?<!-- /SEO AGAINDEX -->\n?", "", html, flags=re.S)
+    html = re.sub(r'<meta[^>]+(?:name|property)=["\'](?:description|robots|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>\n?',
+                  "", html, flags=re.I)
+    html = re.sub(r'<link[^>]+rel=["\'](?:canonical|alternate)["\'][^>]*>\n?', "", html, flags=re.I)
+    bloco_si = ("<!-- SEO AGAINDEX (seo.py) -->\n"
+                f'<meta name="description" content="{_esc(desc)}">\n'
+                '<meta name="robots" content="noindex">\n'
+                f'<link rel="canonical" href="{url_de(path)}">\n'
+                "<!-- /SEO AGAINDEX -->")
+    return html.replace("</title>", "</title>\n" + bloco_si, 1)
+
+
+def sitemap():
+    linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+              'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for chave, langs, _img, _d in GRUPOS:
+        for lang in ("pt", "en", "ja"):
+            if lang not in langs:
+                continue
+            linhas.append("<url>")
+            linhas.append(f"<loc>{url_de(langs[lang])}</loc>")
+            if len(langs) > 1:
+                for lg in ("pt", "en", "ja"):
+                    if lg in langs:
+                        linhas.append(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[lg]}" '
+                                      f'href="{url_de(langs[lg])}"/>')
+                padrao = langs.get("en") or langs.get("pt")
+                linhas.append(f'<xhtml:link rel="alternate" hreflang="x-default" '
+                              f'href="{url_de(padrao)}"/>')
+            linhas.append("</url>")
+    linhas.append("</urlset>")
+    return "\n".join(linhas) + "\n"
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "conferir"
+    mudou = []
+    for path in sorted(PAGINAS):
+        full = os.path.join(RAIZ, path)
+        if not os.path.exists(full):
+            print("FALTA página do registro:", path)
+            continue
+        atual = open(full, encoding="utf-8").read()
+        novo = aplicar_html(atual, path)
+        if novo != atual:
+            mudou.append(path)
+            if cmd == "aplicar":
+                open(full, "w", encoding="utf-8").write(novo)
+    for path, destino in REDIRECIONA.items():
+        full = os.path.join(RAIZ, path)
+        novo = pagina_redireciona(destino)
+        atual = open(full, encoding="utf-8").read() if os.path.exists(full) else ""
+        if novo != atual:
+            mudou.append(path + " (redireciona)")
+            if cmd == "aplicar":
+                open(full, "w", encoding="utf-8").write(novo)
+    for path in SEM_INDICE:
+        full = os.path.join(RAIZ, path)
+        atual = open(full, encoding="utf-8").read()
+        novo = pagina_sem_indice(atual, path)
+        if novo != atual:
+            mudou.append(path + " (noindex)")
+            if cmd == "aplicar":
+                open(full, "w", encoding="utf-8").write(novo)
+    sm = sitemap()
+    sm_path = os.path.join(RAIZ, "sitemap.xml")
+    if not os.path.exists(sm_path) or open(sm_path, encoding="utf-8").read() != sm:
+        mudou.append("sitemap.xml")
+        if cmd in ("aplicar", "sitemap"):
+            open(sm_path, "w", encoding="utf-8").write(sm)
+    print(("aplicado: " if cmd == "aplicar" else "diverge: ") + f"{len(mudou)} arquivo(s)")
+    for m in mudou:
+        print(" ", m)
+    if cmd == "conferir" and mudou:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

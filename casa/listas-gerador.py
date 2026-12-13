@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SALA DAS LISTAS (WEEKLY LISTS) — gera casa/lista-mock.html a partir das
+"""SALA DAS LISTAS (WEEKLY LISTS) — gera casa/listas/index.html a partir das
 fichas provadas em banhos/fichas/*.json (banco público da casa).
 
 Regra da sala: item só entra se o campo da ficha sustenta (veredito PODE /
@@ -17,7 +17,7 @@ import re
 from datetime import date
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAIDA = os.path.join(RAIZ, "casa", "lista-mock.html")
+SAIDA = os.path.join(RAIZ, "casa", "listas", "index.html")
 
 PREF_PT = {"長野県": "Nagano", "新潟県": "Niigata", "福島県": "Fukushima",
            "山形県": "Yamagata", "石川県": "Ishikawa", "富山県": "Toyama"}
@@ -111,7 +111,7 @@ def item_html(f, campo_nome, fato, excluir_extras=()):
   <p class="fato">{fato}</p>
   {trecho_html}
   <div class="meta">{extras_html}<span class="provado">{esc(camada_pt(v.get('camada')))} · lido em {esc(data_pt(v.get('data')))}</span></div>
-  <p class="links"><a href="../diretorio/banhos.html#{esc(f['id'])}">ver a ficha no diretório de banhos →</a> {fonte_html}</p>
+  <p class="links"><a href="../../diretorio/banhos.html#{esc(f['id'])}">ver a ficha no diretório de banhos →</a> {fonte_html}</p>
 </article>"""
 
 
@@ -417,7 +417,7 @@ h2{{letter-spacing:-.02em}}
 </head>
 <body>
 <div class="wrap">
-<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./lista-mock.html" aria-current="true" lang="pt">PT</a><a href="en/weekly-lists/" lang="en">EN</a><a href="ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/" title="Para empresas">Empresas ↗</a></span></nav>
+<nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX</a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/weekly-lists/" lang="en">EN</a><a href="../ja/weekly-lists/" lang="ja">日本語</a></span><span class="agxlinks"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a class="agxemp" href="../../empresa/" title="Para empresas">Empresas ↗</a></span></nav>
 
 <header class="hero">
   <div>
@@ -439,7 +439,7 @@ h2{{letter-spacing:-.02em}}
       <a href="#fora-de-hora">05 · Fora de hora ({n_fora})</a>
     </nav>
   </div>
-  <img src="capas/weekly-lists.webp" alt="Capa da sala WEEKLY LISTS" width="520" loading="lazy">
+  <img src="../capas/weekly-lists.webp" alt="Capa da sala WEEKLY LISTS" width="520" loading="lazy">
 </header>
 
 {secoes}
@@ -448,9 +448,9 @@ h2{{letter-spacing:-.02em}}
 fonte e data. O que a fonte não diz, a gente escreve NÃO DIZ — ausência de prova não
 vira “não tem”, e preço só entra quando o trecho prova que é preço de banho. As fichas
 completas, com todos os campos PODE / NÃO PODE / NÃO DIZ, moram no
-<a href="../diretorio/banhos.html">diretório de banhos</a>.</p>
+<a href="../../diretorio/banhos.html">diretório de banhos</a>.</p>
 
-<div class="agxfoot"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a href="../dados/amostra-50.jsonl">Amostra grátis</a><a href="../empresa/">Para empresas</a><a href="../empresa/terms.html">Termos</a><a href="../empresa/privacy.html">Privacidade</a><a href="../empresa/legal.html">Legal</a></div>
+<div class="agxfoot"><a href="../../casa/">Casa</a><a href="../../casa/#salas">Salas</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a href="../../jvgt/placar.html">Placar</a><a href="../../dados/amostra-50.jsonl">Amostra grátis</a><a href="../../empresa/">Para empresas</a><a href="../../empresa/terms.html">Termos</a><a href="../../empresa/privacy.html">Privacidade</a><a href="../../empresa/legal.html">Legal</a></div>
 </div>
 </body>
 </html>
