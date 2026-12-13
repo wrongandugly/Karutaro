@@ -1,0 +1,16 @@
+{
+ "tema": "limpeza do quadro do Karutaro",
+ "data": "2026-12-14",
+ "veredito": "Quadro limpo sem apagar histórico: vitrine só com pedido de pessoa (4 ativos às 00:35 JST, 2 após as 02:15), fila de estações no bastidor com nome próprio (522 registros, 496 ativos), QUERO Nº 2 e Nº 90 arquivados com selo teste da frota, produtos expirando em 14 dias pra aba Encerradas com reativar, 26 cópias duplicadas consolidadas no QUERO Nº 600 (27 registros no total). Regra em quadro.py, aplicada pelo hunter a cada turno, travada por teste_quadro.py.",
+ "investigacao_quero2": {
+  "por_que_ativo_19_dias": "Nada expirava: active nunca desligava. A entrega estacionada carrega eye_error, e _fila_key trata eye_error como nunca-lido (prioridade 0), então o teste voltava pra frente da fila todo turno; a guarda de frescor de 20h também não segura entrega com eye_error.",
+  "cacador_ainda_rodava": "Sim: última varredura 2026-12-13T23:10:19+09:00 (results-2.json), 6 páginas lidas, 0 respostas, estacionada por orçamento de olho.",
+  "custo": "12 chamadas de olho na última varredura (o teto por estação). results-2.json foi reescrito 10-19 vezes por dia entre 06 e 13/12/2026 (commits no GitHub) — da ordem de 120-200 chamadas de olho por dia só no teste, se o teto era o típico (estimativa rotulada; o provado é 12 na última e a frequência de reescrita)."
+ },
+ "defeito_duplicatas": "cadastro-michi.json traz loc igual à prefeitura pra クロスウェイなかまち (奈良県); variantes_muni devolvia vazio e muni_bate lia vazio como contradiz, então a estação nunca era coberta e o montador enfileirava cópia nova a cada execução (QUEROs 600-627, 07-13/12). Conserto: sem evidência de município = None (ambígua=coberta) + guarda de dedup na entrada do montador.",
+ "fontes": [
+  "wants.json e board.json do repo wrongandugly/Karutaro lidos em 2026-12-14 (530 pedidos, 528 ativos)",
+  "results-2.json (swept_at, eye_calls, estacionada) e histórico de commits de results-2.json via API do GitHub",
+  "hunter.py (_fila_da_caca, _fila_key, guarda de frescor), montador.py (muni_bate, cobertura), intake.py/intake_sb.py (dedup de pessoa já existia)"
+ ]
+}
