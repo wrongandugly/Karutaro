@@ -60,7 +60,8 @@ pessoa precisa para cuidar do Karutaro.**
 - `index.html` — a página inteira (formulário + quadro de entregas).
 - `hunter.py` — o robô: fontes, classificação, vereditos, o olho e a trava da citação.
 - `intake.py` — transforma a issue do formulário em pedido no caderno.
-- `wants.json` — os pedidos ativos. `board.json` — a entrega mais recente (é o que a página lê).
+- `wants.json` — todos os pedidos, com origem e estado carimbados (nada é apagado). `board.json` — a vitrine (só pedido de pessoa) + as seções do quadro: encerradas, arquivo e bastidor (é o que a página lê).
+- `quadro.py` — a régua do quadro (limpeza de 14/12/2026): vitrine só com pedido de pessoa; fila de estações no bastidor com nome próprio; teste da frota arquivado com selo; produto expira em 14 dias pra aba Encerradas (reativar cria pedido novo); duplicatas consolidadas com contador. O hunter aplica a cada turno; `teste_quadro.py` trava a regra.
 - `results-N.json` — a entrega de cada pedido. `facts.json` — a biblioteca de fatos (lugar, veredito, trecho, data).
 - `.github/workflows/hunt.yml` — a vigia (gatilhos: pedido novo, mudança no caderno, relógio de 6h).
 - `hunter.log` — o diário do robô, útil para qualquer pessoa diagnosticar uma falha.
