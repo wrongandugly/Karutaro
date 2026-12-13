@@ -115,5 +115,14 @@ quadro.aplicar([reativado], AGORA)
 check("reativado não expira pelo posted_at velho",
       reativado["active"] is True)
 
+# caderno dobrado por merge (566 -> 1.097 em 14/12/2026):
+# mesmo number pelado + carimbado volta a um registro só
+dobrado = [produto(91, "2026-11-28T21:03:05+09:00"),
+           dict(produto(91, "2026-11-28T21:03:05+09:00"),
+                origem="pessoa", estado="encerrada")]
+quadro.aplicar(dobrado, AGORA)
+check("caderno dobrado consolida por número",
+      len(dobrado) == 1 and dobrado[0]["estado"] == "encerrada")
+
 print(f"\n{len(FALHAS)} falha(s)" if FALHAS else "\ntudo ok")
 sys.exit(1 if FALHAS else 0)
