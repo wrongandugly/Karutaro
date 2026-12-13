@@ -5,6 +5,9 @@ Opção C (13/12/2026) + abas refeitas (palavra do Fabricio, 13/12):
 saem banho, dormir, trânsito e custo; entram bicicleta e umidade.
 Abas: sair, bicicleta, cachorro, pesca, correr, secar roupa — cada
 uma com veredito, dica do dia e os números que sustentam.
+Sorte do dia por aba (palavra do Fabricio, 13/12): talismã coerente
+com a atividade, semente = data + aba, sempre FICÇÃO ROTULADA e
+separada do veredito real.
 Uso: python3 casa/weatherfit_linguas.py [--check]
 --check falha se as páginas geradas divergem do gerador (vigia de
 versão velha; nunca traduz sozinho — quem revisa é gente).
@@ -154,8 +157,15 @@ JS = {
  "temporadas":["inverno fundo: onsen e neve mandam no fim de semana","fim do inverno: ameixa florescendo, frio cedendo","começo da primavera: sakura no radar","sakura e começo do ano fiscal","verde novo, Golden Week no começo do mês","tsuyu: guarda-chuva vira equipamento","verão: calor e umidade no talo","verão no auge: festival e kakigori","fim do verão: tufões no radar","outono: koyo descendo do norte","koyo e frio chegando","inverno chegando: iluminação e onsen"],
  "temp":'{mes} no Japão — {t}.',
  "cores":["azul","vermelho","verde","amarelo","roxo","rosa","branco","preto"],
- "itens":["uma moeda no bolso","o guarda-chuva pequeno","um lenço","a garrafa cheia","um caderno","fones de ouvido","uma bala"],
- "sorte":'Talismã de hoje: cor {cor} e {item}. É jogo, não dado — a regra é a data virando número, publicada aqui mesmo.',
+ "itens_aba":{"sair":["uma moeda no bolso","o guarda-chuva pequeno","um lenço","a garrafa cheia","um caderno","fones de ouvido","uma bala"],
+  "bike":["um sino que canta","a corrente lubrificada","um remendo no bolso","a garrafa cheia","luvas sem dedo","uma moeda pra máquina de bebida","o cadeado leve"],
+  "cachorro":["um saquinho extra","a guia sem nó","um petisco no bolso","a garrafa do cachorro","uma toalhinha pras patas","o brinquedo favorito","um biscoito extra"],
+  "pesca":["a isca da sorte","um anzol reserva","a caixa de iscas arrumada","uma garrafa térmica","o chapéu de aba","um pano seco pras mãos","a cadeirinha dobrável"],
+  "correr":["o cadarço bem amarrado","uma meia sem furo","a garrafa pequena","um boné leve","o relógio carregado","uma banana pra depois","fones que não caem"],
+  "roupa":["um prendedor extra","o varal bem esticado","uma toalha no meio","cabides sem ferrugem","o amaciante no ponto","uma cesta vazia esperando","prendedores da mesma cor"]},
+ "sorte_titulo":"SORTE DO DIA",
+ "sorte_abas":{"sair":"pra sair","bike":"da bicicleta","cachorro":"do passeio com o cachorro","pesca":"da pesca","correr":"da corrida","roupa":"do varal"},
+ "sorte":'Talismã {aba} de hoje: cor {cor} e {item}. É jogo, não dado — a regra é a data mais a aba virando número, publicada aqui mesmo.',
  "abas":{"sair":"🚶 Sair","bike":"🚲 Bicicleta","cachorro":"🐕 Cachorro","pesca":"🎣 Pesca","correr":"🏃 Correr","roupa":"👕 Secar roupa"},
  "sem_prev":'Sem previsão lida ainda — a casa não chuta veredito.',
  "regra_casa":' Regra da casa sobre a previsão de hoje.',
@@ -236,8 +246,15 @@ JS = {
  "temporadas":["deep winter: onsen and snow rule the weekend","late winter: plum blossom, cold easing","early spring: sakura on the radar","sakura and the new fiscal year","fresh green, Golden Week at the month's start","tsuyu: the umbrella becomes equipment","summer: heat and humidity at full blast","high summer: festivals and kakigori","late summer: typhoons on the radar","autumn: koyo coming down from the north","koyo and cold arriving","winter arriving: illuminations and onsen"],
  "temp":'{mes} in Japan — {t}.',
  "cores":["blue","red","green","yellow","purple","pink","white","black"],
- "itens":["a coin in your pocket","the small umbrella","a handkerchief","a full bottle","a notebook","earphones","a candy"],
- "sorte":'Today\'s talisman: the color {cor} and {item}. It\'s a game, not data — the rule is the date turned into a number, published right here.',
+ "itens_aba":{"sair":["a coin in your pocket","the small umbrella","a handkerchief","a full bottle","a notebook","earphones","a candy"],
+  "bike":["a bell that sings","a lubed chain","a patch kit in your pocket","a full bottle","fingerless gloves","a coin for the vending machine","a light lock"],
+  "cachorro":["an extra bag","a tangle-free leash","a treat in your pocket","the dog's water bottle","a small towel for paws","the favorite toy","an extra biscuit"],
+  "pesca":["the lucky lure","a spare hook","a tidy tackle box","a thermos","a wide-brim hat","a dry cloth for your hands","the folding stool"],
+  "correr":["well-tied laces","socks with no holes","a small bottle","a light cap","a charged watch","a banana for after","earphones that stay put"],
+  "roupa":["an extra clothespin","a taut clothesline","a towel in the middle","rust-free hangers","just the right softener","an empty basket waiting","matching clothespins"]},
+ "sorte_titulo":"LUCK OF THE DAY",
+ "sorte_abas":{"sair":"for going out","bike":"for the bike","cachorro":"for the dog walk","pesca":"for fishing","correr":"for the run","roupa":"for the clothesline"},
+ "sorte":'Today\'s talisman {aba}: the color {cor} and {item}. It\'s a game, not data — the rule is the date plus the tab turned into a number, published right here.',
  "abas":{"sair":"🚶 Go out","bike":"🚲 Bike","cachorro":"🐕 Dog","pesca":"🎣 Fishing","correr":"🏃 Run","roupa":"👕 Drying laundry"},
  "sem_prev":'No forecast read yet — the house doesn\'t guess a verdict.',
  "regra_casa":' House rule over today\'s forecast.',
@@ -318,8 +335,15 @@ JS = {
  "temporadas":["冬本番：週末は温泉と雪が主役","冬の終わり：梅が咲き、寒さが緩む","春の始まり：桜が視野に","桜と新年度","新緑、月初めはゴールデンウィーク","梅雨：傘が装備になる","夏：暑さと湿気が全開","夏本番：祭りとかき氷","夏の終わり：台風が視野に","秋：紅葉が北から降りてくる","紅葉と寒さの到来","冬の到来：イルミネーションと温泉"],
  "temp":'日本の{mes} — {t}。',
  "cores":["青","赤","緑","黄","紫","ピンク","白","黒"],
- "itens":["ポケットのコイン","小さい傘","ハンカチ","満タンのボトル","ノート","イヤホン","飴"],
- "sorte":'今日のお守り：色は{cor}、持ち物は{item}。データではなく遊びです。ルールは日付を数字に変えるだけ、ここに公開しています。',
+ "itens_aba":{"sair":["ポケットのコイン","小さい傘","ハンカチ","満タンのボトル","ノート","イヤホン","飴"],
+  "bike":["よく鳴るベル","油のさしたチェーン","ポケットのパンク修理キット","満タンのボトル","指なし手袋","自販機用のコイン","軽い鍵"],
+  "cachorro":["予備の袋","絡まないリード","ポケットのおやつ","犬用の水筒","足ふき用の小さいタオル","お気に入りのおもちゃ","予備のビスケット"],
+  "pesca":["幸運のルアー","予備の針","整った仕掛け箱","水筒","つばの広い帽子","手を拭く乾いた布","折りたたみ椅子"],
+  "correr":["しっかり結んだ靴ひも","穴のない靴下","小さいボトル","軽いキャップ","充電した時計","走ったあとのバナナ","落ちないイヤホン"],
+  "roupa":["予備の洗濯ばさみ","ぴんと張った物干しロープ","真ん中のタオル","さびのないハンガー","ちょうどいい柔軟剤","待っている空のかご","そろった洗濯ばさみ"]},
+ "sorte_titulo":"今日の運",
+ "sorte_abas":{"sair":"外出の","bike":"自転車の","cachorro":"犬の散歩の","pesca":"釣りの","correr":"ランニングの","roupa":"物干しの"},
+ "sorte":'今日の{aba}お守り：色は{cor}、持ち物は{item}。データではなく遊びです。ルールは日付にタブを足して数字に変えるだけ、ここに公開しています。',
  "abas":{"sair":"🚶 外出","bike":"🚲 自転車","cachorro":"🐕 犬","pesca":"🎣 釣り","correr":"🏃 ランニング","roupa":"👕 洗濯物を干す"},
  "sem_prev":'まだ予報を読んでいません。この家は判定を当てずっぽうで出しません。',
  "regra_casa":' 今日の予報に対する家のルールです。',
@@ -400,7 +424,7 @@ PAGINA = Template("""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-13-weatherfit-abas">
+<meta name="agx-build" content="2026-12-13-weatherfit-sorte-abas">
 <link rel="manifest" href="${prefixo}manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="${prefixo}icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
 <title>$titulo</title>
 <meta name="description" content="$desc">
@@ -432,7 +456,7 @@ PAGINA = Template("""<!DOCTYPE html>
   <div class="cartao" id="atividade" style="margin-bottom:16px"></div>
   <div class="grade">$cartoes</div>
   <div class="ficcao-box">
-    <span class="nome" style="font-weight:900;letter-spacing:.14em;font-size:13px">$sorte</span><span class="selo ficcao">$ficcao</span>
+    <span class="nome" id="sorte-nome" style="font-weight:900;letter-spacing:.14em;font-size:13px">$sorte</span><span class="selo ficcao">$ficcao</span>
     <div class="linha" id="c-sorte" style="font-size:13.5px;color:#444;line-height:1.55;margin-top:5px"></div>
   </div>
   <footer>$fonte_rodape<br>$voltar</footer>
@@ -450,7 +474,6 @@ var GEO_LANG = "$geo";
     (FERIADOS[chave] ? fmt(T.feriado, {nome:FERIADOS[chave]}) : T.comum);
   el("c-temp").textContent = fmt(T.temp, {mes:T.meses[hoje.getMonth()], t:T.temporadas[hoje.getMonth()]});
   var semente = hoje.getFullYear()*372 + (hoje.getMonth()+1)*31 + hoje.getDate();
-  el("c-sorte").textContent = fmt(T.sorte, {cor:T.cores[semente % T.cores.length], item:T.itens[semente % T.itens.length]});
 
   var PADRAO = { lat:36.139, lon:139.455, nome:"$padrao" };
   var lugar = PADRAO, tempo = null, abaAtual = "sair", lidoEm = null;
@@ -508,9 +531,17 @@ var GEO_LANG = "$geo";
     b.textContent = T.abas[id]; b.dataset.aba = id;
     b.onclick = function(){ abaAtual = id;
       nav.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on"); });
-      b.classList.add("on"); mostraAtividade(); };
+      b.classList.add("on"); mostraAtividade(); mostraSorte(id); };
     nav.appendChild(b);
   });
+  function mostraSorte(id){
+    var sem = semente + ORDEM.indexOf(id);
+    var itens = T.itens_aba[id];
+    el("sorte-nome").textContent = T.sorte_titulo + " · " + T.abas[id];
+    el("c-sorte").textContent = fmt(T.sorte, {aba:T.sorte_abas[id],
+      cor:T.cores[sem % T.cores.length], item:itens[sem % itens.length]});
+  }
+  mostraSorte(abaAtual);
   function hh(iso){ return iso.slice(11,16); }
   function janelaSeca(horas){
     var melhor = null, ini = null;
