@@ -1,12 +1,12 @@
 # DIAGNÓSTICO — relatório da rodada
 
-Rodada de **2026-12-14** sobre a ronda do vigia gerada em 2026-12-14 01:15 JST (commit `0f82ce79df`). O diagnóstico é o robô que lê os vermelhos do vigia: forma conhecida segue a árvore codificada; forma desconhecida vira dúvida com evidência — **ele só edita a constante do teste no remédio P1**; quem julga as dúvidas é o Jarbas.
+Rodada de **2026-12-14** sobre a ronda do vigia gerada em 2026-12-14 05:48 JST (commit `bfea950c32`). O diagnóstico é o robô que lê os vermelhos do vigia: forma conhecida segue a árvore codificada; forma desconhecida vira dúvida com evidência — **ele só edita a constante do teste no remédio P1**; quem julga as dúvidas é o Jarbas.
 
 ## A rodada
 
 - Famílias vermelhas na ronda do vigia: **4** (avaliacao, casa, guardiao, raiz)
 - Remédios aplicados: **0**
-- Dúvidas novas: **16**
+- Dúvidas novas: **17**
 - Chamadas de olho: 0 (teto 0)
 
 ## Dúvidas novas (sobem pro Jarbas)
@@ -25,5 +25,6 @@ Rodada de **2026-12-14** sobre a ronda do vigia gerada em 2026-12-14 01:15 JST (
 - ❓ `78984d482b6bf71d` [forma_desconhecida] casa: casa/teste_this_or_that_linguas.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
 - ❓ `ff826d72de26dd22` [forma_desconhecida] casa: casa/teste_weatherfit_linguas.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
 - ❓ `4ef99fd82b0f5a8a` [forma_desconhecida] guardiao: guardiao/teste_guardiao.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
+- ❓ `1502002a323911b5` [forma_desconhecida] raiz: test_recaca_exclusao.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
 - ❓ `f05038513dac00c4` [forma_desconhecida] raiz: teste_menu.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
 - ❓ `9536ce300a041438` [forma_desconhecida] raiz: teste_seo.py — suíte vermelha fora da biblioteca de padrões; o Jarbas decide
