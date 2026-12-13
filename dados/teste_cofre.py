@@ -43,10 +43,10 @@ def main():
     # por categoria, nada mora solto na raiz do bucket
     for padrao in SENSIVEIS:
         if "*" in padrao:
-            destino = caminho_cofre(
-                "dados/memoria/retratos/retrato-2026-12-11-abc.json")
-            assert destino == ("retratos-banco/"
-                               "retrato-2026-12-11-abc.json"), destino
+            exemplo = padrao.replace("*", "exemplo")
+            destino = caminho_cofre(exemplo)
+            assert "/" in destino, f"{destino} solto na raiz do cofre"
+            assert not destino.startswith("biblioteca/"), destino
         else:
             assert padrao in MAPA_COFRE, f"{padrao} sem destino no cofre"
             destino = caminho_cofre(padrao)
@@ -55,6 +55,10 @@ def main():
         "provas-texto/benchmark-v2.jsonl"
     assert caminho_cofre("gabarito.json") == \
         "gabaritos/gabarito-estacoes-selftest.json"
+    assert caminho_cofre(
+        "biblioteca/pesquisas/2026-12-02-scale-ai.md") == \
+        "interno/pesquisas/2026-12-02-scale-ai.md"
+    assert caminho_cofre("MANUAL.md") == "interno/MANUAL.md"
 
     print("TODOS OS TESTES DO COFRE PASSARAM")
     return 0
