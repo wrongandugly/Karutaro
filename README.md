@@ -43,7 +43,7 @@ it on schedules; file names are mostly Portuguese. The map:
 | [`avaliacao/`](avaliacao/) | The text-benchmark evaluator: deterministic grader, hallucination rate on the "doesn't say" traps, absence is never scored as zero. |
 | [`banhos/`](banhos/), [`procedimentos/`](procedimentos/), [`analise/`](analise/) | Reading fleets and their evidence: baths, public procedures and city rules, place analyses. |
 | [`biblioteca/`](biblioteca/) | The research library: every study done for the project, filed as verdict + verbatim quote + source + date. |
-| Root `*.py` / `*.json` | Karutaro, the original hunting robot (marketplaces, fact hunts) and its notebooks. Owner's operating manual: [`MANUAL.md`](MANUAL.md). |
+| Root `*.py` / `*.json` | Karutaro, the original hunting robot (marketplaces, fact hunts) and its notebooks. |
 | [`PECAS-E-LICENCAS.md`](PECAS-E-LICENCAS.md) | Inventory of third-party components and their licenses (due-diligence map; not legal advice). |
 | [`empresa/`](empresa/) | The company-facing pages (EN/JP, terms, privacy, legal, key deposit). |
 | [`bem-vindo/`](bem-vindo/) | Welcome pre-page: boot, Hello in the house languages, language choice. |
@@ -125,4 +125,4 @@ O gabarito — benchmark completo, dataset completo e verdade das fotos
 do JVGT — mora em cofre privado: gabarito publicado contamina a
 prova. Sem arquivo de licença aberta: ver e dar fork no GitHub, sim;
 reusar código, texto ou dado além disso, só com permissão do dono
-(abra uma issue). Manual de operação do Karutaro: [`MANUAL.md`](MANUAL.md).
+(abra uma issue).
