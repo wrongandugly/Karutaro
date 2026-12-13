@@ -15566,17 +15566,17 @@
  },
  {
   "id": "L-f5d1ff",
-  "created_run": "48017229064",
-  "created_at": "2026-12-08T17:48:52+09:00",
-  "situation": "A citação afirma que, a partir de 2026, o car sleep será proibido em áreas barulhentas, mas não especifica se há áreas permitidas ou se a proibição é total.",
-  "did": "A leitura interpretou a menção a uma proibição parcial (ou futura) como confirmação de que o car sleep é permitido (ou vice-versa, dependendo da interpretação da 'outra camada' que disse 'sim' possivelmente por erro de leitura da negação ou por achar que a menção confirma a existência do serviço).",
-  "result": "Divergência: uma camada disse 'sim', a oficial 'nao_diz'.",
-  "lesson": "Ao encontrar menções a proibições ou restrições de car sleep (shachuhaku), verifique se a página confirma a existência de áreas PERMITIDAS. Se a citação apenas menciona uma proibição futura ou parcial sem indicar onde é permitido, a resposta é 'nao_diz'. Não assuma que a menção ao tema confirma a disponibilidade.",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou que a página oficial não menciona carro‑acampamento ao responder sobre shachuhaku.",
+  "did": "Baseou‑se na ausência de menção para confirmar \"não diz\".",
+  "result": "Resultado correto (veredito \"nao_diz\").",
+  "lesson": "Quando a fonte declara explicitamente a falta de informação sobre o critério, mantenha \"não diz\".",
   "evidence": {
-   "quote": "残念ながら2026年から、国道沿いのうるさい駐車場以外は【車中泊禁止⛔️】になってしまった。",
+   "quote": "公式の案内に、車中泊についての記載はありません",
    "url": "https://horokanaisoba.com/"
   },
-  "status": "rejeitada",
+  "status": "provisoria",
   "passes": 0,
   "historico": [],
   "dedo": "f5d1ffd49731",
@@ -25758,6 +25758,213 @@
    "caso": "QUERO 212",
    "criterio": "onsen",
    "url": "https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811"
+  }
+ },
+ {
+  "id": "L-d5e096",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A leitura encontrou um registro sem citação e mudou o veredito para \"nao\" apesar de não haver informação sobre onsen ou preço.",
+  "did": "Assumiu que a ausência de citação implicava inexistência do onsen.",
+  "result": "Resultado incorreto/duvidoso (veredito \"nao\").",
+  "lesson": "Exija citação explícita que mencione o onsen e o preço; se não houver, responda \"não diz\".",
+  "evidence": {
+   "quote": "{\"lugar\": \"道の駅 ☆ロマン街道しょさんべつ\", \"criterio\": \"onsen\", \"pergunta\": \"道の駅に温泉施設はありますか？また、入浴料金はいくらですか？\", \"veredito_antigo\": \"nao\", \"veredito_novo\": \"nao_diz\", \"citacao\": \"\", \"tipo\": \"fragmento\", \"acao\": \"rebaixado\"}",
+   "url": "https://tabitomari.jp/spot/michi-95"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "d5e096758b94",
+  "alvo": {
+   "tipo": "contradicao",
+   "caso": "QUERO 132",
+   "criterio": "onsen",
+   "url": "https://tabitomari.jp/spot/michi-95"
+  }
+ },
+ {
+  "id": "L-7ed2a4",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou texto sobre dias de fechamento da estação ao responder sobre onsen.",
+  "did": "Usou informação irrelevante para concluir sobre a existência de onsen.",
+  "result": "Resultado duvidoso (veredito \"nao_diz\").",
+  "lesson": "Verifique se a citação responde diretamente ao critério solicitado; caso contrário, mantenha \"não diz\".",
+  "evidence": {
+   "quote": "休館日 年末年始（12月31日～1月4日）",
+   "url": "https://www.michi-no-eki.jp/stations/views/18831"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "7ed2a49ec9c2",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 128",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18831"
+  }
+ },
+ {
+  "id": "L-a01be4",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou a abertura de um banho termal em 1994 ao responder sobre onsen.",
+  "did": "Interpretou a menção ao banho termal como prova de onsen no local perguntado.",
+  "result": "Resultado duvidoso (veredito \"nao_diz\").",
+  "lesson": "Confirme que a citação se refere ao mesmo local da pergunta antes de afirmar a presença do critério.",
+  "evidence": {
+   "quote": "1994年に新たに源泉を掘り出し、天塩山系三頭山のいで湯である「三頭の湯」の温泉施設としてオープンいたしました。",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2038/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "a01be4fce38f",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 129",
+   "criterio": "onsen",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2038/"
+  }
+ },
+ {
+  "id": "L-938e88",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou que a página oficial não menciona carro‑acampamento ao responder sobre shachuhaku.",
+  "did": "Usou a ausência de menção para confirmar \"não diz\".",
+  "result": "Resultado correto (veredito \"nao_diz\").",
+  "lesson": "Quando a fonte declara explicitamente a falta de informação sobre o critério, mantenha \"não diz\".",
+  "evidence": {
+   "quote": "公式の案内に、車中泊についての記載はありません",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2038/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "938e88ea6cec",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 129",
+   "criterio": "shachuhaku",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2038/"
+  }
+ },
+ {
+  "id": "L-514c01",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou a abertura de um banho termal em 1994 ao responder sobre onsen.",
+  "did": "Assumiu que a menção ao banho termal confirmava onsen no ponto de interesse.",
+  "result": "Resultado duvidoso (veredito \"nao_diz\").",
+  "lesson": "Cheque se a referência ao banho termal está vinculada ao local da consulta; caso contrário, não conclua presença.",
+  "evidence": {
+   "quote": "1994年に新たに源泉を掘り出し、天塩山系三頭山のいで湯である「三頭の湯」の温泉施設としてオープンいたしました。",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/55/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "514c014eac13",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 129",
+   "criterio": "onsen",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/55/"
+  }
+ },
+ {
+  "id": "L-b9e524",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou que a página oficial não menciona carro‑acampamento ao responder sobre shachuhaku.",
+  "did": "Baseou‑se na falta de menção para responder \"não diz\".",
+  "result": "Resultado correto (veredito \"nao_diz\").",
+  "lesson": "Quando a fonte declara explicitamente a falta de informação sobre o critério, mantenha \"não diz\".",
+  "evidence": {
+   "quote": "公式の案内に、車中泊についての記載はありません",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/55/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "b9e5243f56d4",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 129",
+   "criterio": "shachuhaku",
+   "url": "https://hokkaidodo.jp/michi-no-eki/s/55/"
+  }
+ },
+ {
+  "id": "L-135a76",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou que a página oficial não menciona carro‑acampamento, mas ainda assim deu veredito \"sim\".",
+  "did": "Interpretou erroneamente a ausência de menção como presença do critério.",
+  "result": "Resultado incorreto (veredito \"nao_diz\").",
+  "lesson": "Alinhe o veredito à informação da citação; ausência de menção não pode gerar resposta afirmativa.",
+  "evidence": {
+   "quote": "公式の案内に、車中泊についての記載はありません（2026年11月12日確認）",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2217/"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "135a76704600",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 130",
+   "criterio": "shachuhaku",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/2217/"
+  }
+ },
+ {
+  "id": "L-45216b",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou detalhes de banheiros e lojas ao responder sobre onsen.",
+  "did": "Usou informações sobre infraestrutura geral como evidência de onsen.",
+  "result": "Resultado duvidoso (veredito \"nao_diz\").",
+  "lesson": "Só aceite citações que mencionem explicitamente o critério solicitado; infraestrutura genérica não basta.",
+  "evidence": {
+   "quote": "24時間利用できるトイレや駐車場が整備されています。ただし、売店やレストランは営業時間外には利用できないため注意しましょう。",
+   "url": "https://www.michi-no-eki.jp/stations/views/18848"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "45216b2e06f4",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 130",
+   "criterio": "onsen",
+   "url": "https://www.michi-no-eki.jp/stations/views/18848"
+  }
+ },
+ {
+  "id": "L-014494",
+  "created_run": "49108558040",
+  "created_at": "2026-12-13T21:58:07+09:00",
+  "situation": "A camada irmã citou que a página oficial não menciona carro‑acampamento, porém deu veredito \"sim\".",
+  "did": "Contradiu a citação ao afirmar presença do critério.",
+  "result": "Resultado incorreto (veredito \"nao_diz\").",
+  "lesson": "Não declare presença de um critério quando a fonte afirma que não há menção sobre ele.",
+  "evidence": {
+   "quote": "公式の案内に、車中泊についての記載はありません（2026年11月12日確認）",
+   "url": "https://www.michi-no-eki.jp/stations/views/18848"
+  },
+  "status": "provisoria",
+  "passes": 0,
+  "historico": [],
+  "dedo": "014494b914ca",
+  "alvo": {
+   "tipo": "nao_diz_com_irmao",
+   "caso": "QUERO 130",
+   "criterio": "shachuhaku",
+   "url": "https://www.michi-no-eki.jp/stations/views/18848"
   }
  }
 ]
