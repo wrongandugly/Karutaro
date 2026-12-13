@@ -69,6 +69,8 @@ want = {
     "kind": kind,
     "posted_at": datetime.now(JST).isoformat(timespec="seconds"),
     "active": True,
+    "origem": "pessoa",
+    "estado": "ativa",
     "via_issue": int(issue_no) if issue_no.isdigit() else None,
 }
 wants.append(want)
