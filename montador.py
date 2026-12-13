@@ -82,6 +82,16 @@ def muni_bate(loc_cadastro, muni_registro):
         return None
     a = variantes_muni(loc_cadastro)
     b = variantes_muni(muni_registro)
+    # Limpeza do quadro (2026-12-14): cadastro com loc = a propria
+    # prefeitura (ex.: クロスウェイなかまち, loc "奈良県") nao tem
+    # municipio pra comparar — variantes_muni devolve vazio e o
+    # vazio virava "contradiz" (False), entao a estacao nunca era
+    # coberta e o montador enfileirava uma copia nova a cada
+    # execucao (27 copias, QUEROs 600-627). Sem evidencia = None:
+    # nome batendo trata como coberta (ambigua), como manda a
+    # regra estrita do topo — duplicar leitura e pior que pular.
+    if not a or not b:
+        return None
     for x in a:
         for y in b:
             if x == y or x in y or y in x:
@@ -358,25 +368,43 @@ def montar(base, dry_run=False, limite=LIMITE_FILA):
             break
     if proxima:
         numero = max((w.get("number") or 0 for w in wants), default=0)
+        # Dedup na entrada (limpeza do quadro, 2026-12-14): mesmo
+        # que a cobertura falhe de novo, um QUERO com o mesmo texto
+        # ja no caderno (ativo ou nao) barra a copia nova. A
+        # cobertura decide o que falta ler; esta guarda decide o
+        # que nunca nasce duplicado.
+        ja_no_caderno = {norm_nome(w.get("what")) for w in wants}
         novos = []
         for st in faltam:
+            what = f"道の駅 {st['name']} ({st['pref']}{st['loc']})"
+            if norm_nome(what) in ja_no_caderno:
+                print(f"[montador] dedup: {what} ja esta no "
+                      "caderno — copia nao nasce")
+                continue
+            ja_no_caderno.add(norm_nome(what))
             numero += 1
             novos.append(
                 {
                     "number": numero,
-                    "what": f"道の駅 {st['name']} ({st['pref']}{st['loc']})",
+                    "what": what,
                     "ceiling": None,
                     "details": ROTEIRO.replace("{url}", st["url"]),
                     "deadline": None,
                     "posted_at": agora_jst(),
                     "active": True,
                     "kind": "fato",
+                    "origem": "fila-estacoes",
+                    "estado": "ativa",
                     "note": f"onda-robo-auto · montador · {proxima} · passada leve (Pacote B)",
                 }
             )
         resumo["provincia"] = proxima
         resumo["adicionados"] = len(novos)
         resumo["modo"] = "leve"
+        if not novos:
+            print(f"[montador] {proxima}: tudo que faltava ja "
+                  "estava no caderno (dedup) — nada a montar.")
+            return resumo
         print(f"[montador] provincia escolhida (passada LEVE): "
               f"{proxima} — {len(novos)} QUEROs novos "
               f"({novos[0]['number']} a {novos[-1]['number']})")
