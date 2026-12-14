@@ -1,5 +1,5 @@
 {
-  "sondado_em": "2026-12-14T20:20:58+09:00",
+  "sondado_em": "2026-12-14T20:57:28+09:00",
   "resultados": [
     {
       "alvo": "groq velho (scout, desligado?)",
@@ -22,14 +22,14 @@
     {
       "alvo": "openrouter vivo (nemotron-3.5)",
       "aluno": "openrouter/nvidia/nemotron-3.5-super-vl:free",
-      "ok": true,
-      "resposta": "1. Square"
+      "ok": false,
+      "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
     },
     {
       "alvo": "openrouter vivo (gemma-4)",
       "aluno": "openrouter/google/gemma-4-31b-it:free",
       "ok": false,
-      "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_nam"
+      "causa": "RuntimeError: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLim"
     },
     {
       "alvo": "cloudflare scout",
