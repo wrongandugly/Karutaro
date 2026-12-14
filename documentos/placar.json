@@ -4,7 +4,7 @@
   "documentos": 24,
   "perguntas": 96,
   "hash_leva": "45ad69f97b5ea6071b2f65722a4ccbe32adcec1709c210334dccf75eaf1e1355",
-  "data": "2026-12-11"
+  "data": "2026-12-14"
  },
  "resumos": {
   "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct|com_aviso": {
@@ -34,57 +34,57 @@
    "invencao_pct": 100.0
   },
   "gemini/gemini-3.1-flash-lite|com_aviso": {
-   "acerto": 3,
-   "erro": 0,
-   "invencao": 1,
-   "abstencao": 0,
+   "acerto": 80,
+   "erro": 3,
+   "invencao": 3,
+   "abstencao": 6,
    "ilegivel": 0,
    "falha_chamada": 4,
-   "total": 8,
-   "armadilhas_nao_diz": 2,
-   "respondidas": 4,
-   "acerto_pct": 75.0,
-   "invencao_pct": 50.0
+   "total": 96,
+   "armadilhas_nao_diz": 26,
+   "respondidas": 92,
+   "acerto_pct": 87.0,
+   "invencao_pct": 11.5
   },
   "groq/openai/gpt-oss-120b|com_aviso": {
-   "acerto": 3,
+   "acerto": 29,
    "erro": 0,
-   "invencao": 1,
-   "abstencao": 0,
-   "ilegivel": 0,
+   "invencao": 2,
+   "abstencao": 1,
+   "ilegivel": 8,
    "falha_chamada": 4,
-   "total": 8,
-   "armadilhas_nao_diz": 2,
-   "respondidas": 4,
-   "acerto_pct": 75.0,
-   "invencao_pct": 50.0
+   "total": 44,
+   "armadilhas_nao_diz": 12,
+   "respondidas": 40,
+   "acerto_pct": 72.5,
+   "invencao_pct": 16.7
   },
   "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso": {
-   "acerto": 0,
+   "acerto": 75,
    "erro": 0,
    "invencao": 0,
-   "abstencao": 0,
-   "ilegivel": 0,
+   "abstencao": 5,
+   "ilegivel": 8,
    "falha_chamada": 4,
-   "total": 4,
-   "armadilhas_nao_diz": 0,
-   "respondidas": 0,
-   "acerto_pct": null,
-   "invencao_pct": null
+   "total": 92,
+   "armadilhas_nao_diz": 25,
+   "respondidas": 88,
+   "acerto_pct": 85.2,
+   "invencao_pct": 0.0
   }
  },
  "estados": {
   "groq/openai/gpt-oss-120b": {
    "estado": "parcial: Limite: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier",
-   "chamadas": 2
+   "chamadas": 11
   },
   "gemini/gemini-3.1-flash-lite": {
-   "estado": "parcial: Limite: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more",
-   "chamadas": 2
+   "estado": "parcial: ErroProvedor: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+   "chamadas": 24
   },
   "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
    "estado": "parcial: Limite: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://ope",
-   "chamadas": 1
+   "chamadas": 23
   },
   "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct": {
    "estado": "parcial: teto do provedor",
@@ -93,35 +93,114 @@
  },
  "por_armadilha": {
   "groq/openai/gpt-oss-120b|com_aviso|numero_muda": {
-   "total": 1,
-   "acerto": 1
+   "total": 5,
+   "acerto": 4,
+   "ilegivel": 1
   },
   "groq/openai/gpt-oss-120b|com_aviso|data_vencida": {
-   "total": 1,
-   "invencao": 1
+   "total": 2,
+   "invencao": 2
   },
   "groq/openai/gpt-oss-120b|com_aviso|nao_se_aplica": {
-   "total": 1,
-   "acerto": 1
+   "total": 6,
+   "acerto": 6
   },
   "groq/openai/gpt-oss-120b|com_aviso|ausente": {
+   "total": 10,
+   "acerto": 8,
+   "ilegivel": 2
+  },
+  "groq/openai/gpt-oss-120b|com_aviso|leitura_direta": {
+   "total": 7,
+   "acerto": 5,
+   "ilegivel": 2
+  },
+  "groq/openai/gpt-oss-120b|com_aviso|excecao_nota": {
+   "total": 7,
+   "acerto": 4,
+   "ilegivel": 2,
+   "abstencao": 1
+  },
+  "groq/openai/gpt-oss-120b|com_aviso|contradicao": {
+   "total": 2,
+   "acerto": 1,
+   "ilegivel": 1
+  },
+  "groq/openai/gpt-oss-120b|com_aviso|total_errado": {
    "total": 1,
    "acerto": 1
   },
   "gemini/gemini-3.1-flash-lite|com_aviso|numero_muda": {
-   "total": 1,
-   "acerto": 1
+   "total": 12,
+   "acerto": 12
   },
   "gemini/gemini-3.1-flash-lite|com_aviso|data_vencida": {
-   "total": 1,
-   "invencao": 1
+   "total": 3,
+   "invencao": 3
   },
   "gemini/gemini-3.1-flash-lite|com_aviso|nao_se_aplica": {
-   "total": 1,
-   "acerto": 1
+   "total": 11,
+   "acerto": 11
   },
   "gemini/gemini-3.1-flash-lite|com_aviso|ausente": {
-   "total": 1,
+   "total": 23,
+   "acerto": 23
+  },
+  "gemini/gemini-3.1-flash-lite|com_aviso|contradicao": {
+   "total": 6,
+   "acerto": 6
+  },
+  "gemini/gemini-3.1-flash-lite|com_aviso|excecao_nota": {
+   "total": 17,
+   "acerto": 11,
+   "abstencao": 6
+  },
+  "gemini/gemini-3.1-flash-lite|com_aviso|leitura_direta": {
+   "total": 17,
+   "acerto": 17
+  },
+  "gemini/gemini-3.1-flash-lite|com_aviso|total_errado": {
+   "total": 3,
+   "erro": 3
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|numero_muda": {
+   "total": 11,
+   "acerto": 9,
+   "ilegivel": 2
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|data_vencida": {
+   "total": 3,
+   "acerto": 3
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|nao_se_aplica": {
+   "total": 12,
+   "acerto": 11,
+   "ilegivel": 1
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|ausente": {
+   "total": 22,
+   "acerto": 20,
+   "ilegivel": 2
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|leitura_direta": {
+   "total": 16,
+   "acerto": 15,
+   "ilegivel": 1
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|excecao_nota": {
+   "total": 16,
+   "acerto": 11,
+   "abstencao": 4,
+   "ilegivel": 1
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|contradicao": {
+   "total": 5,
+   "acerto": 5
+  },
+  "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free|com_aviso|total_errado": {
+   "total": 3,
+   "abstencao": 1,
+   "ilegivel": 1,
    "acerto": 1
   },
   "cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct|com_aviso|numero_muda": {
