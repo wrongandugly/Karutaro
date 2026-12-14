@@ -932,6 +932,7 @@ def _pagina(estacoes, records, prov, relatos, lang='pt'):
  <h1>Michi-no-eki</h1>
  <div class="meta" style="font-size:16px;color:#333;max-width:62ch">O painel das estações de estrada do Japão: onde fica, site oficial, pode dormir no carro? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</div>
  <div class="pulse">hoje · <b>1.234 fichas</b> · <b>__N_SITES__ com site oficial</b> · <b>__N_LIDAS__ lidas a fundo pelo Karutaro</b> · registro oficial do ministério (set/2026) · camada verificada crescendo estação a estação</div>
+ <div class="legenda-evidencia" style="margin:14px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.55"><b>Como ler os selos:</b> <b>OFICIAL</b> — informação na página oficial do estabelecimento ou órgão. <b>SEGUNDO A FONTE</b> — fonte pública nomeada, não a página oficial principal. <b>NÃO DIZ</b> — a fonte foi lida, mas não informa o campo; não é “não pode”. <b>NÃO LIDO</b> — ficha ainda não analisada. <b>FONTE INACESSÍVEL</b> — o robô não conseguiu consultar a fonte. <b>DIVERGÊNCIA</b> — fontes ou registros conflitantes. Revisão recomendada após 90 dias da leitura.</div>
  <div class="meta" style="margin:10px 0">Preço da vida: <a href="../cesta/">QUANTO TÁ? — a cesta (arroz, gasolina, diesel, lampião) e quanto o povo diz que pagou →</a></div>
  <input id="busca" type="text" placeholder="Buscar estação, cidade ou província… (ex.: Nagano, めぬま)" oninput="buscar(this.value)">
  <div id="resultados"></div>
