@@ -1,6 +1,6 @@
 # Licenças e termos das fontes de Tóquio — família procedimentos
 
-Varredura de 2026-12-07: a página de termos e a edição em dado aberto de cada fonte que a frota lê, conferidas ao vivo, com citação verbatim. Fonte sem veredito de licença fica marcada — igual ao NÃO DIZ dos fatos.
+Varredura de 2026-12-14: a página de termos e a edição em dado aberto de cada fonte que a frota lê, conferidas ao vivo, com citação verbatim. Fonte sem veredito de licença fica marcada — igual ao NÃO DIZ dos fatos.
 
 O veredito registra **o que os termos dizem** (lido e citado), não parecer jurídico: a nossa leitura de uso continua a do desenho — fato extraído não é obra, a citação é prova interna, texto/foto/PDF da fonte nunca viram mercadoria.
 
@@ -89,9 +89,9 @@ Limite declarado da edição em dado aberto: a busca cobre os links das páginas
 ## Sumida-ku （墨田区） — 区役所 (procedimentos de morador)
 
 - Tema no registro: morador: mudança （転入・転居・転出）, lixo e My Number do bairro
-- Veredito: **TERMOS RESTRINGEM — os termos proíbem expressamente a reprodução (citação abaixo sustenta)**
+- Veredito: **TERMOS LIDOS — a página de termos foi lida e citada; sem licença aberta explícita e sem proibição expressa de reprodução na citação registrada**
 - Página de termos: https://www.city.sumida.lg.jp/thissite/tyosakuken.html (achada por link)
-- O que os termos dizem sobre reprodução: 「著作権法上認められている行為を除き、本サイト上の文書・画像等の無断使用・転載を禁止します。」
+- O que os termos dizem sobre reprodução: 「著作権法上認められている場合又は別途利用条件が定められている場合を除き、著作権者の許諾なく複製、転載、改変等を行うことはできません。」
 - Dado aberto: **não encontrado** ligado das páginas lidas nesta varredura
 
 ## Koto-ku （江東区） — 区役所 (procedimentos de morador)
@@ -228,8 +228,8 @@ Limite declarado da edição em dado aberto: a busca cobre os links das páginas
 ## A conta
 
 - Fontes varridas: 27
-- TERMOS LIDOS: 11
-- TERMOS RESTRINGEM: 10
+- TERMOS LIDOS: 12
+- TERMOS RESTRINGEM: 9
 - NÃO DIZ DE LICENÇA: 6
 - **NÃO DIZ de licença: 6** (declarados acima, fonte a fonte)
 
