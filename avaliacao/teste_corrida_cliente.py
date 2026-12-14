@@ -81,8 +81,20 @@ meta = {"modelo": "teste/modelo-x", "leva": "v2", "hash_leva": "a" * 64,
         "data": "2026-12-11", "estado": "completa", "motivo": None}
 html_rel = cc.relatorio_html(meta, res, r["registros"],
                              referencia="referência pública de teste")
-ok("Invenções" in html_rel and "2743" not in html_rel
+ok("Inventions" in html_rel and "2743" not in html_rel
    and "2,743" not in html_rel, "relatório sem gabarito")
+ok("likely range" in html_rel, "relatório com faixa provável")
+
+# prova repetida: média de 3, variação declarada
+rr = cc.rodar_repetido(ROWS, transporte_ok, repeticoes=3,
+                       log=lambda *a: None)
+ok(rr["repeticoes"] == 3 and rr["chamadas"] == 24,
+   "repetido 3x chama 24")
+ok(rr["resumo"]["com_aviso"]["repeticoes"] == 3
+   and rr["resumo"]["com_aviso"]["variacao_acerto_pct"] is not None,
+   "média com variação entre rodadas")
+ok(all(x["repeticao"] in (1, 2, 3) for x in rr["registros"]),
+   "registro carrega a repetição")
 ok("VEREDITO: PODE" in html_rel, "relatório lista resposta do modelo")
 
 print("FALHAS:", FALHAS or "nenhuma")
