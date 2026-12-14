@@ -64,9 +64,10 @@ jobs:
           rows = [json.loads(l) for l in bruto.decode().splitlines() if l.strip()]
           inicio = time.time()
           try:
-              res = corrida_cliente.rodar(
+              res = corrida_cliente.rodar_repetido(
                   rows,
                   lambda cond, prompt: provedores.texto(provedor, modelo, prompt),
+                  repeticoes=3,
                   pausa=4.2, checkpoint="corrida-checkpoint.json")
           finally:
               st = chave_cliente.apagar(os.environ["TOKEN_HASH"])
@@ -75,8 +76,9 @@ jobs:
                   "hash_leva": hashlib.sha256(bruto).hexdigest(),
                   "data": corrida_cliente.agora(), "estado": res["estado"],
                   "motivo": res["motivo"], "chamadas": res["chamadas"],
+                  "repeticoes": res["repeticoes"],
                   "duracao_s": round(time.time() - inicio, 1)}
-          resumos = corrida_cliente.resumo(res["registros"])
+          resumos = res["resumo"]
           Path("corrida-cliente.json").write_text(json.dumps(
               {"meta": meta, "resumo": resumos, "registros": res["registros"]},
               ensure_ascii=False, indent=1), "utf-8")
