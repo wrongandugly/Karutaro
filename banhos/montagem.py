@@ -676,6 +676,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None, lang='pt'):
 <h1>Banhos — onsen de uso diurno</h1>
 <p class="lede">O painel dos onsen de excursão （日帰り温泉） de {nomes_prefs}: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</p>
 <div class="pulse">{pulse}</div>
+<div class="legenda-evidencia" style="margin:14px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.55"><b>Como ler os selos:</b> <b>OFICIAL</b> — informação na página oficial do estabelecimento ou órgão. <b>SEGUNDO A FONTE</b> — fonte pública nomeada, não a página oficial principal. <b>NÃO DIZ</b> — a fonte foi lida, mas não informa o campo; não é “não pode”. <b>NÃO LIDO</b> — ficha ainda não analisada. <b>FONTE INACESSÍVEL</b> — o robô não conseguiu consultar a fonte. <b>DIVERGÊNCIA</b> — fontes ou registros conflitantes. Revisão recomendada após 90 dias da leitura.</div>
 <div class="meta">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
 </header>
 
