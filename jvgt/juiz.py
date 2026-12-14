@@ -540,6 +540,17 @@ def main():
         placar_md(registro, resumo), encoding="utf-8")
     try:
         resumo_inv = atualizar_fichas(prova, registro)
+        # trava: resumo vazio/menor que o publicado nao sobrescreve
+        # o inventario (ficha ilegivel nao apaga contagem provada)
+        try:
+            atual = json.loads((BASE / "inventario.json").read_text(
+                encoding="utf-8"))
+        except Exception:
+            atual = {}
+        if resumo_inv.get("fotos", 0) < atual.get("fotos", 0):
+            log("inventario preservado: resumo novo menor que o "
+                "publicado (fichas nao lidas nao zeram contagem)")
+            raise RuntimeError("resumo de fichas menor que o inventario")
         (BASE / "inventario.json").write_text(
             json.dumps(resumo_inv, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8")
