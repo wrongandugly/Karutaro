@@ -8,6 +8,8 @@ on:
   push:
     paths:
       - 'avaliacao/**'
+      - 'jvgt/placar_pagina.py'
+      - 'jvgt/teste_placar_pagina.py'
 permissions:
   contents: write
 concurrency:
@@ -27,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Testes offline do avaliador
-        run: python3 avaliacao/teste_avaliacao.py
+        run: python3 avaliacao/teste_avaliacao.py && python3 jvgt/teste_placar_pagina.py
       - name: Decide se roda a prova
         id: decide
         run: |
@@ -64,9 +66,14 @@ jobs:
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --subir-limpeza
+      - name: Regenera o placar publico nas tres linguas
+        if: always() && steps.decide.outputs.roda == '1'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 jvgt/placar_pagina.py && python3 jvgt/teste_placar_pagina.py
       - name: Grava os resultados (sempre que a prova rodou)
         if: always() && steps.decide.outputs.roda == '1'
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "avaliacao: resultados da corrida" avaliacao/resultados avaliacao/LEADERBOARD.md
+          python3 salva.py "avaliacao: resultados da corrida" avaliacao/resultados avaliacao/LEADERBOARD.md jvgt/placar.html casa/en/placar/index.html casa/ja/placar/index.html

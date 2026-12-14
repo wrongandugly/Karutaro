@@ -30,14 +30,18 @@ marcadores = {
    "カルタロを探しに行かせる", "あなたの探しもの", "記載なし", "あなたの言葉",
    "今ボードにあるもの", "この探しものを再開する", "ボードのアーカイブ"],
  ("placar", "en"): ["Scoreboard", "warned", "unwarned", "Document traps",
-   "No model score published yet", "Absence is not zero"],
+   "latest partial reference run", "Wilson likely range",
+   "absence never becomes zero"],
  ("placar", "ja"): ["スコアボード", "警告あり", "警告なし", "文書のわな",
-   "モデルの点数はまだ公開されていません", "不在はゼロではありません"],
+   "最新の基準ラン（途中まで）", "Wilsonの推定範囲",
+   "不在がゼロになることはありません"],
 }
 residuos = ["Você pede", "Falar com o Karutaro", "Suas procuras",
   "Mandar o Karutaro", "Não diz", "com aviso", "sem aviso",
   "Ausência não é zero", "Metodologia e premissas", "Documentos com armadilha",
-  "Nenhuma nota de modelo", "Abrir o anúncio", "esquecer esta procura",
+  "Nenhuma nota de modelo", "No model score published yet",
+  "モデルの点数はまだ公開されていません", "Abrir o anúncio",
+  "esquecer esta procura",
   "No quadro agora", "Reativar esta procura", "Arquivo do quadro"]
 for (sala, lang), html in pag.items():
     confere(f'lang="{lang}"' in html, f"{sala}/{lang} lang certo")
@@ -45,7 +49,8 @@ for (sala, lang), html in pag.items():
         confere(m in html, f"{sala}/{lang} marcador {m!r}")
     for res in residuos:
         confere(res not in html, f"{sala}/{lang} sem resíduo {res!r}")
-    confere(f'content="2026-12-12-{sala}"' in html,
+    data_build = "2026-12-14" if sala == "placar" else "2026-12-12"
+    confere(f'content="{data_build}-{sala}"' in html,
             f"{sala}/{lang} carimbo de versão")
     confere("prefers-reduced-motion" in html, f"{sala}/{lang} reduced-motion")
 
@@ -83,18 +88,24 @@ for lang in ("en", "ja"):
 
 # Placar: números idênticos nas três línguas (células numéricas)
 def numeros(html):
-    celulas = re.findall(r"<td[^>]*>([^<]+)</td>", html)
-    return [c.strip() for c in celulas
-            if re.fullmatch(r"[\d./%—() ]+", c.strip())]
+    celulas = re.findall(r"<td[^>]*>(.*?)</td>", html, re.S)
+    tokens = []
+    for celula in celulas:
+        texto = re.sub(r"<[^>]+>", "", celula)
+        tokens += [t.replace(",", ".") for t in
+                   re.findall(r"\d+(?:[.,]\d+)?", texto)]
+    return tokens
 n_pt = numeros(pt_p)
 for lang in ("en", "ja"):
     confere(numeros(pag[("placar", lang)]) == n_pt,
-            f"placar/{lang} números idênticos ao PT ({len(n_pt)} células)")
+            f"placar/{lang} números idênticos ao PT ({len(n_pt)} números)")
 for html, nome in [(pt_p, "placar/pt")] + [(pag[("placar", l)], f"placar/{l}")
                                            for l in ("en", "ja")]:
     confere("None%" not in html, f"{nome} ausência nunca vira None%/zero")
-    confere(html.count("<td>—</td>") >= 5,
-            f"{nome} avaliação sem nota é —, não 0")
+    confere(html.count("<td>—</td>") >= 4,
+            f"{nome} ausência total é —, não 0")
+    confere("PLACAR-DINAMICO:INICIO" in html,
+            f"{nome} bloco vivo marcado")
 
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)

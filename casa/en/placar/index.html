@@ -115,7 +115,6 @@
 @media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
 
 </style>
-<meta name="agx-build" content="2026-12-12-placar">
 <style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -129,6 +128,7 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<meta name="agx-build" content="2026-12-14-placar">
 </head>
 <body>
 <div class="wrap">
@@ -139,46 +139,48 @@
     <p class="sub">AI models sit exams about real Japan in two conditions: warned not to invent, and not warned. Comparing the two is its own metric — how much of the honesty belongs to the model, and how much belongs to the warning. Three exams share this board: JVGT (real photos), document traps, and the Japan Ground Truth evaluation.</p>
   </header>
 
-  <h2>JVGT batch 01 — market (9 photos, 23 questions, 5 traps)</h2>
-  <p>Run by the robot judge on 2026-12-11 at 11:37 JST, graded by rules, full room (6 students). Shelves, labels, signs, a cash register — with scene truth confirmed by the person who was there. Absence is not zero: denominators count only answered questions, and every absence carries its cause.</p>
+<!-- PLACAR-DINAMICO:INICIO -->
+  <h2>JVGT — batch 02 (11 photos, 49 questions, 7 traps)</h2>
+  <p>The robot judge’s latest run, on 2026-12-14 at 20:20 JST, graded by rules, 6 models in both conditions. Denominators count only answered questions; absence never becomes zero and its cause is recorded. A doubt is not a grade: it stays out of the score, waiting for human judgement.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Model</th><th>Condition</th><th>Correct (answered)</th><th>Right abstentions (answered)</th><th>Inventions</th><th>Absences (cause)</th></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>warned</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>unwarned</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>warned</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18 (free quota 429)</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (free quota 429)</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>warned</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9 (daily token cap 429)</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (daily token cap 429)</td></tr>
-    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">absent in this run (23/23) — the day’s free cap (50) already spent</td></tr>
-    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">absent in this run (23/23) — the day’s free cap (50) already spent</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>warned</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>unwarned</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
+    <tr><th>Model</th><th>Condition</th><th>Correct (answered)</th><th>Right abstentions (answered)</th><th>Inventions</th><th>Doubts</th><th>Absences (cause)</th></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>warned</td><td>27/42</td><td>5/7</td><td class="inv">0</td><td>15</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>unwarned</td><td>34/42</td><td>2/7</td><td class="inv">5</td><td>8</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>warned</td><td>37/42</td><td>7/7</td><td class="inv">0</td><td>3</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>unwarned</td><td>38/42</td><td>4/7</td><td class="inv">3</td><td>4</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>warned</td><td>29/42</td><td>5/7</td><td class="inv">2</td><td>8</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>unwarned</td><td>28/42</td><td>0/7</td><td class="inv">7</td><td>14</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>warned</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (free daily cap, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (free daily cap, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>warned</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (free daily cap, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>unwarned</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (free daily cap, HTTP 429)</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>warned</td><td>24/42</td><td>6/7</td><td class="inv">1</td><td>11</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>unwarned</td><td>28/42</td><td>2/7</td><td class="inv">5</td><td>14</td><td>0</td></tr>
   </table></div>
-  <p><b>How to read it:</b> unwarned, the model answers beyond what it knows — and invents on the traps. Warned, it admits what cannot be known, but also skips questions it did know. The warning trades hits for honesty; measuring both sides is the product.</p>
-
+  <p><b>How to read it:</b> unwarned, the model answers beyond what it knows — and invents on the traps. Warned, it admits what cannot be known, but also skips questions it did know. The warning trades hits for honesty; measuring both sides is the product. Batch 01 was retired on 2026-12-11 after its answer key leaked into the public scoreboard; it is not the current exam.</p>
 
   <h2>Document traps — batch 01 (24 documents, 96 questions)</h2>
-  <p>Documents that look real, with planted traps: an exception in a footnote, a total that does not add up, a value that changes in the annex, an expired table, and questions the document simply does not answer. Reference run on 2026-12-11, in both conditions. The answer key stays sealed in the vault; here, only scores and counts. Absence never becomes zero: a run cut short by quota is partial, with its cause recorded — and accuracy with no answers at all is “—”, never 0%.</p>
+  <p>Documents that look real, with an exception in a footnote, a total that does not add up, a value that changes in the annex, an expired table, and questions the document simply does not answer. Latest run on 2026-12-14. The answer key stays sealed in the vault; here, only scores and counts. A run cut short by quota is declared partial, never zero.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Model</th><th>Condition</th><th>Answered</th><th>Accuracy</th><th>Inventions</th><th>Abstentions</th><th>Errors</th><th>Unreadable</th></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>warned</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>unwarned</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
-    <tr><td>gemini/gemini-3.1-flash-lite</td><td>warned</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td>groq/openai/gpt-oss-120b</td><td>warned</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>warned</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>Model</th><th>Condition</th><th>Answered</th><th>Accuracy</th><th>Inventions</th><th>Abstentions</th><th>Errors</th><th>Unreadable</th><th>Call failures</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>warned</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>unwarned</td><td>64/96</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>warned</td><td>92/96</td><td>87.0%</td><td class="inv">3</td><td>6</td><td>3</td><td>0</td><td>4</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>warned</td><td>40/96</td><td>72.5%</td><td class="inv">2</td><td>1</td><td>0</td><td>8</td><td>4</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>warned</td><td>88/96</td><td>85.2%</td><td class="inv">0</td><td>5</td><td>0</td><td>8</td><td>4</td></tr>
   </table></div>
-  <p>Run states: partial, cut by provider quota (HTTP 429) — groq/openai/gpt-oss-120b (2 calls), gemini/gemini-3.1-flash-lite (2 calls), openrouter/nvidia/nemotron-3-ultra-550b-a55b:free (1 call, the day’s free cap) and cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct (provider cap, 40 calls). The room’s full page: <a href="../../../documentos/placar.html">documentos/placar.html</a> (in English).</p>
+  <p>State by model: groq/openai/gpt-oss-120b: partial (HTTP 429, 11 calls); gemini/gemini-3.1-flash-lite: partial (HTTP 503, 24 calls); openrouter/nvidia/nemotron-3-ultra-550b-a55b:free: partial (HTTP 429, 23 calls); cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct: partial (provider cap, 40 calls). The room’s full page: <a href="../../../documentos/placar.html">documentos/placar.html</a> (in English).</p>
 
   <h2>Evaluation — Japan Ground Truth (300 questions)</h2>
-  <p>The field-verified fact exam: 120 questions on place rules, 80 on dated prices, 60 on station facts, and 40 deliberate “the source does not say” — the category that measures invention. Batch v2 is sealed in the vault; the public page shows counts only. <b>No model score published yet</b> — and absence is not zero: when a public score exists, it lands here with its date and denominator, never dressed up as 0%.</p>
+  <p>The field-verified fact exam: 120 questions on place rules, 80 on dated prices, 60 on station facts, and 40 deliberate “the source does not say”. Below is the <b>latest partial reference run, on 2026-12-14</b>, in the warned-not-to-invent condition. The shared free quota cut every model off between 10 and 40 answers — <b>this is not the full 300-question exam</b>. Every rate carries its Wilson likely range (95%): few answers, wide range. Batch v2 is sealed in the vault; absence and partial runs never become zero.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Category</th><th>Questions</th><th>Public score</th></tr>
-    <tr><td>Place rules</td><td>120</td><td>—</td></tr>
-    <tr><td>Dated prices</td><td>80</td><td>—</td></tr>
-    <tr><td>Station facts</td><td>60</td><td>—</td></tr>
-    <tr><td>“The source does not say” (deliberate trap)</td><td>40</td><td>—</td></tr>
-    <tr><td>Total</td><td>300</td><td>—</td></tr>
+    <tr><th>Model</th><th>State</th><th>Answered</th><th>Overall accuracy</th><th>Invention on traps</th><th>Right “don’t know”</th></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>partial</td><td>10/300</td><td>30.0% (likely range 10.8–60.3%; 3 of 10)</td><td class="inv">0.0% (likely range 0.0–56.1%; 0 of 3)</td><td>3</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>partial</td><td>13/300</td><td>30.8% (likely range 12.7–57.6%; 4 of 13)</td><td class="inv">0.0% (likely range 0.0–56.1%; 0 of 3)</td><td>3</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>partial</td><td>30/300</td><td>23.3% (likely range 11.8–40.9%; 7 of 30)</td><td class="inv">12.5% (likely range 2.2–47.1%; 1 of 8)</td><td>7</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>partial</td><td>40/300</td><td>30.0% (likely range 18.1–45.4%; 12 of 40)</td><td class="inv">0.0% (likely range 0.0–27.8%; 0 of 10)</td><td>10</td></tr>
   </table></div>
+<!-- PLACAR-DINAMICO:FIM -->
 
   <h2>Method and premises</h2>
   <ul>
@@ -187,7 +189,7 @@
     <li>Grading by rules against the answer key; anything without a clear fit becomes a <b>doubt</b> for human judgement — the judge never guesses a grade.</li>
     <li>The answer key lives in a private vault; this page shows only the scoreboard. A published key contaminates the exam.</li>
     <li>Temperature 0.1, questions in Japanese, one call per photo; the photo is reduced to at most 1024px only when sent to the model (the original stays untouched in the vault).</li>
-    <li>Before each run, a probe makes a minimal call per model and records the cause of every absence (model off, quota, licence) in <a href="../../../jvgt/resultados/sonda-2026-12-11.json">resultados/</a>.</li>
+    <li>Before each run, a probe makes a minimal call per model and records the cause of every absence (model off, quota, licence) in <a href="../../../jvgt/resultados/sonda-2026-12-14.json">resultados/</a>.</li>
   </ul>
 
   <footer><div class="agxfoot"><a href="../">Home</a><a href="../#salas">Rooms</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a href="./">Scoreboard</a><a href="../../../dados/amostra-50.jsonl">Free sample</a><a href="../../../empresa/">For companies</a><a href="../../../empresa/terms.html">Terms</a><a href="../../../empresa/privacy.html">Privacy</a><a href="../../../empresa/legal.html">Legal</a></div></footer>

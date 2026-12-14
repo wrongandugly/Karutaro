@@ -8,6 +8,10 @@ on:
       - 'cesta/**'
       - 'bem-vindo/**'
       - 'jvgt/placar.html'
+      - 'jvgt/placar_pagina.py'
+      - 'jvgt/teste_placar_pagina.py'
+      - 'jvgt/resultados/**'
+      - 'avaliacao/LEADERBOARD.md'
       - 'documentos/**'
       - 'index.html'
       - 'seo.py'
@@ -29,6 +33,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Regenera o placar vivo antes do SEO
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 jvgt/placar_pagina.py
       - name: Aplica o bloco SEO e regenera o sitemap
         env:
           PYTHONDONTWRITEBYTECODE: "1"
@@ -36,7 +44,7 @@ jobs:
       - name: Vigia de SEO
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 teste_seo.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py
+        run: python3 teste_seo.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py && python3 jvgt/teste_placar_pagina.py && python3 casa/teste_karutaro_placar_linguas.py
       - name: Grava se mudou
         run: |
           git config user.name "karutaro"

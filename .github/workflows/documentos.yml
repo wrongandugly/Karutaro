@@ -8,6 +8,8 @@ on:
   push:
     paths:
       - 'documentos/**'
+      - 'jvgt/placar_pagina.py'
+      - 'jvgt/teste_placar_pagina.py'
       - '.github/workflows/documentos.yml'
 permissions:
   contents: write
@@ -24,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Suite offline
-        run: python3 documentos/teste_documentos.py
+        run: python3 documentos/teste_documentos.py && python3 jvgt/teste_placar_pagina.py
       - name: Decide se roda a corrida
         id: decide
         run: |
@@ -47,9 +49,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 documentos/corrida.py
+      - name: Regenera o placar publico nas tres linguas
+        if: always() && steps.decide.outputs.roda == '1'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 jvgt/placar_pagina.py && python3 jvgt/teste_placar_pagina.py
       - name: Grava placar agregado
         if: always() && steps.decide.outputs.roda == '1'
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "documentos: placar da corrida de referencia" documentos/placar.json documentos/placar.html
+          python3 salva.py "documentos: placar da corrida de referencia" documentos/placar.json documentos/placar.html jvgt/placar.html casa/en/placar/index.html casa/ja/placar/index.html

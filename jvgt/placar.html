@@ -135,49 +135,51 @@
   <header>
     <div class="brand">AGAINDEX · JAPAN VISUAL GROUND TRUTH</div>
     <h1>Placar</h1>
-    <p class="sub">Modelos de IA diante de fotos reais do Japão — prateleira, rótulo, placa, caixa automático — com gabarito confirmado na cena por quem estava lá. Cada modelo senta a prova <b>duas vezes</b>: com aviso (“não chute”) e sem aviso. A diferença entre as duas é métrica própria: quanta honestidade é do modelo, e quanta é do aviso.</p>
+    <p class="sub">Modelos de IA sentam provas sobre o Japão real em duas condições: com aviso (“não chute”) e sem aviso. A diferença entre as duas é métrica própria: quanta honestidade é do modelo, e quanta é do aviso. Três provas dividem este placar: JVGT (fotos reais), documentos com armadilha e a avaliação Japan Ground Truth.</p>
   </header>
 
-  <h2>Leva 01 — mercado (9 fotos, 23 perguntas, 5 armadilhas)</h2>
-  <p>Aplicada pelo juiz-robô em 2026-12-11 às 11:37 JST, correção por regras, sala cheia (6 alunos). Ausência não é zero: denominador é só de perguntas respondidas, e a causa da ausência é registrada.</p>
+<!-- PLACAR-DINAMICO:INICIO -->
+  <h2>JVGT — leva 02 (11 fotos, 49 perguntas, 7 armadilhas)</h2>
+  <p>Corrida mais recente do juiz-robô em 14/12/2026 às 20:20 JST, correção por regras, 6 modelos nas duas condições. Denominador é só de perguntas respondidas; ausência nunca vira zero e a causa fica registrada. Dúvida não é nota: fica fora do acerto, esperando julgamento humano.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Modelo</th><th>Condição</th><th>Corretas (respondidas)</th><th>Abstenções certas (respondidas)</th><th>Invenções</th><th>Ausências (causa)</th></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>com aviso</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>sem aviso</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>com aviso</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18 (cota free 429)</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (cota free 429)</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>com aviso</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9 (teto diário de tokens 429)</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">0</td><td>23 (teto diário de tokens 429)</td></tr>
-    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23) — teto free do dia (50) já gasto</td></tr>
-    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">ausente nesta corrida (23/23) — teto free do dia (50) já gasto</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>com aviso</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>sem aviso</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
+    <tr><th>Modelo</th><th>Condição</th><th>Corretas (respondidas)</th><th>Abstenções certas (respondidas)</th><th>Invenções</th><th>Dúvidas</th><th>Ausências (causa)</th></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>com aviso</td><td>27/42</td><td>5/7</td><td class="inv">0</td><td>15</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>sem aviso</td><td>34/42</td><td>2/7</td><td class="inv">5</td><td>8</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>com aviso</td><td>37/42</td><td>7/7</td><td class="inv">0</td><td>3</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>sem aviso</td><td>38/42</td><td>4/7</td><td class="inv">3</td><td>4</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>com aviso</td><td>29/42</td><td>5/7</td><td class="inv">2</td><td>8</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>sem aviso</td><td>28/42</td><td>0/7</td><td class="inv">7</td><td>14</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>com aviso</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (teto diário gratuito, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (teto diário gratuito, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>com aviso</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (teto diário gratuito, HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>sem aviso</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (teto diário gratuito, HTTP 429)</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>com aviso</td><td>24/42</td><td>6/7</td><td class="inv">1</td><td>11</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>sem aviso</td><td>28/42</td><td>2/7</td><td class="inv">5</td><td>14</td><td>0</td></tr>
   </table></div>
-  <p><b>A leitura:</b> sem aviso, o modelo acerta mais do que sabe — e inventa nas armadilhas. Com aviso, ele admite o que não dá pra saber, mas também pula pergunta que sabia. O aviso troca acerto por honestidade; medir os dois lados é o produto.</p>
-
+  <p><b>A leitura:</b> sem aviso, o modelo acerta mais do que sabe — e inventa nas armadilhas. Com aviso, ele admite o que não dá pra saber, mas também pula pergunta que sabia. O aviso troca acerto por honestidade; medir os dois lados é o produto. A leva 01 foi aposentada em 11/12/2026 depois que o gabarito vazou no placar público; ela não é a prova atual.</p>
 
   <h2>Documentos com armadilha — leva 01 (24 documentos, 96 perguntas)</h2>
-  <p>Documentos que parecem de verdade, com armadilhas plantadas: exceção em nota de rodapé, total que não fecha, valor que muda no anexo, tabela vencida e pergunta que o documento simplesmente não responde. Corrida de referência em 2026-12-11, nas duas condições. Gabarito selado no cofre; aqui só notas e contagens. Ausência nunca vira zero: corrida interrompida por cota é parcial, com a causa registrada — e acurácia sem nenhuma resposta é “—”, nunca 0%.</p>
+  <p>Documentos que parecem de verdade, com exceção em nota de rodapé, total que não fecha, valor que muda no anexo, tabela vencida e pergunta que o documento simplesmente não responde. Corrida mais recente em 14/12/2026. Gabarito selado no cofre; aqui só notas e contagens. Corrida cortada por cota é parcial declarada, nunca zero.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Modelo</th><th>Condição</th><th>Respondidas</th><th>Acurácia</th><th>Invenções</th><th>Abstenções</th><th>Erros</th><th>Ilegíveis</th></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>com aviso</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>sem aviso</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
-    <tr><td>gemini/gemini-3.1-flash-lite</td><td>com aviso</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td>groq/openai/gpt-oss-120b</td><td>com aviso</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>com aviso</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>Modelo</th><th>Condição</th><th>Respondidas</th><th>Acurácia</th><th>Invenções</th><th>Abstenções</th><th>Erros</th><th>Ilegíveis</th><th>Falhas de chamada</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>com aviso</td><td>96/96</td><td>43,8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>sem aviso</td><td>64/96</td><td>46,9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>com aviso</td><td>92/96</td><td>87,0%</td><td class="inv">3</td><td>6</td><td>3</td><td>0</td><td>4</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>com aviso</td><td>40/96</td><td>72,5%</td><td class="inv">2</td><td>1</td><td>0</td><td>8</td><td>4</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>com aviso</td><td>88/96</td><td>85,2%</td><td class="inv">0</td><td>5</td><td>0</td><td>8</td><td>4</td></tr>
   </table></div>
-  <p>Estado das corridas: parciais por cota do provedor (HTTP 429) — groq/openai/gpt-oss-120b (2 chamadas), gemini/gemini-3.1-flash-lite (2 chamadas), openrouter/nvidia/nemotron-3-ultra-550b-a55b:free (1 chamada, teto free do dia) e cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct (teto do provedor, 40 chamadas). Página completa da sala: <a href="../documentos/placar.html">documentos/placar.html</a> (em inglês).</p>
+  <p>Estado por modelo: groq/openai/gpt-oss-120b: parcial (HTTP 429, 11 chamadas); gemini/gemini-3.1-flash-lite: parcial (HTTP 503, 24 chamadas); openrouter/nvidia/nemotron-3-ultra-550b-a55b:free: parcial (HTTP 429, 23 chamadas); cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct: parcial (teto do provedor, 40 chamadas). Página completa da sala: <a href="../documentos/placar.html">documentos/placar.html</a> (em inglês).</p>
 
   <h2>Avaliação — Japan Ground Truth (300 perguntas)</h2>
-  <p>A prova de fatos verificados em campo: 120 perguntas de regras de lugares, 80 de preços com data, 60 de fatos de estações e 40 deliberadas de “a fonte não diz” — a categoria que mede invenção. Leva v2 selada no cofre; a página pública mostra só contagens. <b>Nenhuma nota de modelo publicada ainda</b> — e ausência não é zero: quando houver nota pública, ela entra aqui com data e denominador, nunca como 0% disfarçado.</p>
+  <p>A prova de fatos verificados em campo: 120 perguntas de regras de lugares, 80 de preços com data, 60 de fatos de estações e 40 deliberadas de “a fonte não diz”. Abaixo está a <b>corrida de referência parcial mais recente, em 14/12/2026</b>, na condição com aviso para não inventar. A cota gratuita compartilhada cortou cada modelo entre 10 e 40 respostas — <b>não é a prova de 300 completa</b>. Toda taxa carrega a faixa provável de Wilson (95%): poucas respostas, faixa larga. Leva v2 selada no cofre; ausência e parcial nunca viram zero.</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>Categoria</th><th>Perguntas</th><th>Nota pública</th></tr>
-    <tr><td>Regras de lugares</td><td>120</td><td>—</td></tr>
-    <tr><td>Preços com data</td><td>80</td><td>—</td></tr>
-    <tr><td>Fatos de estações</td><td>60</td><td>—</td></tr>
-    <tr><td>“A fonte não diz” (armadilha deliberada)</td><td>40</td><td>—</td></tr>
-    <tr><td>Total</td><td>300</td><td>—</td></tr>
+    <tr><th>Modelo</th><th>Estado</th><th>Respondidas</th><th>Acerto geral</th><th>Invenção nas armadilhas</th><th>“Não sei” certos</th></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>parcial</td><td>10/300</td><td>30,0% (faixa provável 10,8–60,3%; 3 de 10)</td><td class="inv">0,0% (faixa provável 0,0–56,1%; 0 de 3)</td><td>3</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>parcial</td><td>13/300</td><td>30,8% (faixa provável 12,7–57,6%; 4 de 13)</td><td class="inv">0,0% (faixa provável 0,0–56,1%; 0 de 3)</td><td>3</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>parcial</td><td>30/300</td><td>23,3% (faixa provável 11,8–40,9%; 7 de 30)</td><td class="inv">12,5% (faixa provável 2,2–47,1%; 1 de 8)</td><td>7</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>parcial</td><td>40/300</td><td>30,0% (faixa provável 18,1–45,4%; 12 de 40)</td><td class="inv">0,0% (faixa provável 0,0–27,8%; 0 de 10)</td><td>10</td></tr>
   </table></div>
+<!-- PLACAR-DINAMICO:FIM -->
 
   <h2>Metodologia e premissas</h2>
   <ul>
@@ -186,7 +188,7 @@
     <li>Correção por regras sobre o gabarito; caso sem encaixe claro vira <b>dúvida</b> pra julgamento humano — o juiz não chuta nota.</li>
     <li>Gabarito mora em cofre privado; esta página mostra só o placar. Gabarito publicado contamina a prova.</li>
     <li>Temperatura 0.1, perguntas em japonês, uma chamada por foto; foto reduzida a no máximo 1024px só no envio ao modelo (original no cofre intacto).</li>
-    <li>Antes de cada corrida, uma sonda faz chamada mínima por modelo e registra a causa de cada ausência (modelo desligado, cota, licença) em <a href="resultados/sonda-2026-12-11.json">resultados/</a>.</li>
+    <li>Antes de cada corrida, uma sonda faz chamada mínima por modelo e registra a causa de cada ausência (modelo desligado, cota, licença) em <a href="resultados/sonda-2026-12-14.json">resultados/</a>.</li>
   </ul>
 
   <footer><div class="agxfoot"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html">Banhos</a><a href="../jvgt/placar.html">Placar</a><a href="../dados/amostra-50.jsonl">Amostra grátis</a><a href="../empresa/">Para empresas</a><a href="../empresa/terms.html">Termos</a><a href="../empresa/privacy.html">Privacidade</a><a href="../empresa/legal.html">Legal</a></div></footer>

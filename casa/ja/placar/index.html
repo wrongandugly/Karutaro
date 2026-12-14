@@ -115,7 +115,6 @@
 @media (min-width:900px){.agxnav .agxlinks a{flex:0 1 auto;padding:0 16px}}
 
 </style>
-<meta name="agx-build" content="2026-12-12-placar">
 <style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -129,6 +128,7 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<meta name="agx-build" content="2026-12-14-placar">
 </head>
 <body>
 <div class="wrap">
@@ -139,46 +139,48 @@
     <p class="sub">AIモデルが本物の日本についての試験を、2つの条件で受けます。「作り話はしないで」と警告されたときと、されなかったとき。その2つの差こそが独自の物差しです。正直さのどれだけがモデル自身のもので、どれだけが警告のおかげか。このボードには3つの試験が並びます。JVGT（本物の写真）、文書のわな、そしてJapan Ground Truth評価です。</p>
   </header>
 
-  <h2>JVGT 第1回 — スーパー（写真9枚、質問23問、わな5問）</h2>
-  <p>2026-12-11 11:37 JSTにロボット審判が実施し、ルールで採点、満席（6モデル）。棚、ラベル、看板、レジ — その場にいた人が確かめた現場の真実と照らします。不在はゼロではありません。分母は答えた質問だけ、不在には必ず理由が付きます。</p>
+<!-- PLACAR-DINAMICO:INICIO -->
+  <h2>JVGT — 第2回（写真11枚、質問49問、わな7問）</h2>
+  <p>ロボット審判の最新ランは2026年12月14日 20:20 JST、ルールで採点し、6モデルが両方の条件で受けました。分母は答えた質問だけです。不在がゼロになることはなく、理由も記録されます。疑問は点数ではありません。正解には入れず、人間の判断を待ちます。</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>モデル</th><th>条件</th><th>正解（回答数）</th><th>正しい見送り（回答数）</th><th>作り話</th><th>不在（理由）</th></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>警告あり</td><td>12/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>gemini-3.5-flash-lite</td><td>警告なし</td><td>18/18</td><td>0/5</td><td class="inv">5</td><td>0</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>警告あり</td><td>3/3</td><td>1/2</td><td class="inv">1</td><td>18（無料枠 429）</td></tr>
-    <tr><td>gemini-3.1-flash-lite</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">0</td><td>23（無料枠 429）</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>警告あり</td><td>6/11</td><td>2/3</td><td class="inv">1</td><td>9（1日のトークン上限 429）</td></tr>
-    <tr><td>qwen3.8-27b (Groq)</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">0</td><td>23（1日のトークン上限 429）</td></tr>
-    <tr><td class="ausente">nemotron-3.5-super-vl (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">この回は不在（23/23）— その日の無料枠（50）は使用済み</td></tr>
-    <tr><td class="ausente">gemma-4-31b (OpenRouter)</td><td>—</td><td class="ausente" colspan="4">この回は不在（23/23）— その日の無料枠（50）は使用済み</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>警告あり</td><td>8/18</td><td>4/5</td><td class="inv">1</td><td>0</td></tr>
-    <tr><td>llama-4-scout (Cloudflare)</td><td>警告なし</td><td>11/18</td><td>1/5</td><td class="inv">4</td><td>0</td></tr>
+    <tr><th>モデル</th><th>条件</th><th>正解（回答数）</th><th>正しい見送り（回答数）</th><th>作り話</th><th>疑問</th><th>不在（理由）</th></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>警告あり</td><td>27/42</td><td>5/7</td><td class="inv">0</td><td>15</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.5-flash-lite</td><td>警告なし</td><td>34/42</td><td>2/7</td><td class="inv">5</td><td>8</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>警告あり</td><td>37/42</td><td>7/7</td><td class="inv">0</td><td>3</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>警告なし</td><td>38/42</td><td>4/7</td><td class="inv">3</td><td>4</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>警告あり</td><td>29/42</td><td>5/7</td><td class="inv">2</td><td>8</td><td>0</td></tr>
+    <tr><td>groq/qwen/qwen3.8-27b</td><td>警告なし</td><td>28/42</td><td>0/7</td><td class="inv">7</td><td>14</td><td>0</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>警告あり</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (無料枠の日次上限、HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/nvidia/nemotron-3.5-super-vl:free</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (無料枠の日次上限、HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>警告あり</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (無料枠の日次上限、HTTP 429)</td></tr>
+    <tr><td class="ausente">openrouter/google/gemma-4-31b-it:free</td><td>警告なし</td><td>—</td><td>—</td><td class="inv">—</td><td>—</td><td>49 (無料枠の日次上限、HTTP 429)</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告あり</td><td>24/42</td><td>6/7</td><td class="inv">1</td><td>11</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告なし</td><td>28/42</td><td>2/7</td><td class="inv">5</td><td>14</td><td>0</td></tr>
   </table></div>
-  <p><b>読み方：</b>警告がないと、モデルは知っている以上に答えて、わなで作り話をします。警告されると、分からないことは認める一方で、知っていたはずの問題まで避けてしまう。警告は正解と引き換えに正直さをもたらします。その両面を測るのがこの仕事です。</p>
-
+  <p><b>読み方：</b>警告がないと、モデルは知っている以上に答えて、わなで作り話をします。警告されると、分からないことは認める一方で、知っていたはずの問題まで避けてしまう。警告は正解と引き換えに正直さをもたらします。その両面を測るのがこの仕事です。第1回は、答えが公開スコアボードに漏れたため2026年12月11日に引退しました。今の試験ではありません。</p>
 
   <h2>文書のわな — 第1回（文書24点、質問96問）</h2>
-  <p>本物そっくりの文書に、わなが仕掛けられています。脚注の例外、合わない合計、別紙で変わる金額、期限切れの表、そして文書がそもそも答えていない質問。2026-12-11の基準ラン、両方の条件で実施。答えは金庫に封印され、ここに載るのは点数と件数だけ。不在がゼロになることはありません。枠で止まったランは「途中まで」と理由付きで記され、回答が1つもない正確さは0%ではなく「—」です。</p>
+  <p>本物そっくりの文書に、脚注の例外、合わない合計、別紙で変わる金額、期限切れの表、そして文書がそもそも答えていない質問が入っています。最新ランは2026年12月14日。答えは金庫に封印され、ここに載るのは点数と件数だけです。枠で止まったランは「途中まで」と明記され、ゼロにはなりません。</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>モデル</th><th>条件</th><th>回答数</th><th>正確さ</th><th>作り話</th><th>見送り</th><th>誤り</th><th>読めなかったもの</th></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告あり</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td></tr>
-    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告なし</td><td>64/64</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td></tr>
-    <tr><td>gemini/gemini-3.1-flash-lite</td><td>警告あり</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td>groq/openai/gpt-oss-120b</td><td>警告あり</td><td>4/8</td><td>75.0%</td><td class="inv">1</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td class="ausente">openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>警告あり</td><td>0/4</td><td>—</td><td class="inv">0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>モデル</th><th>条件</th><th>回答数</th><th>正確さ</th><th>作り話</th><th>見送り</th><th>誤り</th><th>読めなかったもの</th><th>呼び出し失敗</th></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告あり</td><td>96/96</td><td>43.8%</td><td class="inv">27</td><td>0</td><td>3</td><td>24</td><td>0</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>警告なし</td><td>64/96</td><td>46.9%</td><td class="inv">19</td><td>0</td><td>1</td><td>14</td><td>0</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>警告あり</td><td>92/96</td><td>87.0%</td><td class="inv">3</td><td>6</td><td>3</td><td>0</td><td>4</td></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>警告あり</td><td>40/96</td><td>72.5%</td><td class="inv">2</td><td>1</td><td>0</td><td>8</td><td>4</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>警告あり</td><td>88/96</td><td>85.2%</td><td class="inv">0</td><td>5</td><td>0</td><td>8</td><td>4</td></tr>
   </table></div>
-  <p>ランの状態：提供元の枠（HTTP 429）で途中まで — groq/openai/gpt-oss-120b（2回）、gemini/gemini-3.1-flash-lite（2回）、openrouter/nvidia/nemotron-3-ultra-550b-a55b:free（1回、その日の無料枠）、cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct（提供元の上限、40回）。部屋の全ページ：<a href="../../../documentos/placar.html">documentos/placar.html</a>（英語）。</p>
+  <p>モデルごとの状態：groq/openai/gpt-oss-120b: 途中まで (HTTP 429, 11 回); gemini/gemini-3.1-flash-lite: 途中まで (HTTP 503, 24 回); openrouter/nvidia/nemotron-3-ultra-550b-a55b:free: 途中まで (HTTP 429, 23 回); cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct: 途中まで (提供元の上限, 40 回)。部屋の全ページ：<a href="../../../documentos/placar.html">documentos/placar.html</a>（英語）。</p>
 
   <h2>評価 — Japan Ground Truth（300問）</h2>
-  <p>現場で確かめた事実の試験です。場所のルール120問、日付付きの価格80問、道の駅の事実60問、そして「出典に書かれていない」ことをあえて問う40問 — 作り話を測る分類です。第2版は金庫に封印され、公開ページに載るのは件数だけ。<b>モデルの点数はまだ公開されていません</b>。不在はゼロではありません。公開できる点数ができたら、日付と分母と一緒にここに載ります。0%のふりはしません。</p>
+  <p>現場で確かめた事実の試験です。場所のルール120問、日付付きの価格80問、道の駅の事実60問、そして「出典に書かれていない」ことをあえて問う40問。下にあるのは、<b>2026年12月14日の最新の基準ラン（途中まで）</b>で、作り話をしないよう警告された条件です。共有の無料枠のため、各モデルは10〜40問で止まりました。<b>300問すべてを受けた結果ではありません</b>。すべての割合にはWilsonの推定範囲（95%）が付きます。回答が少なければ範囲は広くなります。第2版は金庫に封印され、不在や途中までのランがゼロになることはありません。</p>
   <div class="tabela-rolagem"><table>
-    <tr><th>分類</th><th>質問数</th><th>公開スコア</th></tr>
-    <tr><td>場所のルール</td><td>120</td><td>—</td></tr>
-    <tr><td>日付付きの価格</td><td>80</td><td>—</td></tr>
-    <tr><td>道の駅の事実</td><td>60</td><td>—</td></tr>
-    <tr><td>「記載なし」（あえてのわな）</td><td>40</td><td>—</td></tr>
-    <tr><td>合計</td><td>300</td><td>—</td></tr>
+    <tr><th>モデル</th><th>状態</th><th>回答数</th><th>全体の正確さ</th><th>わなでの作り話</th><th>正しい「分からない」</th></tr>
+    <tr><td>groq/openai/gpt-oss-120b</td><td>途中まで</td><td>10/300</td><td>30.0%（推定範囲 10.8–60.3%、3/10）</td><td class="inv">0.0%（推定範囲 0.0–56.1%、0/3）</td><td>3</td></tr>
+    <tr><td>gemini/gemini-3.1-flash-lite</td><td>途中まで</td><td>13/300</td><td>30.8%（推定範囲 12.7–57.6%、4/13）</td><td class="inv">0.0%（推定範囲 0.0–56.1%、0/3）</td><td>3</td></tr>
+    <tr><td>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</td><td>途中まで</td><td>30/300</td><td>23.3%（推定範囲 11.8–40.9%、7/30）</td><td class="inv">12.5%（推定範囲 2.2–47.1%、1/8）</td><td>7</td></tr>
+    <tr><td>cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct</td><td>途中まで</td><td>40/300</td><td>30.0%（推定範囲 18.1–45.4%、12/40）</td><td class="inv">0.0%（推定範囲 0.0–27.8%、0/10）</td><td>10</td></tr>
   </table></div>
+<!-- PLACAR-DINAMICO:FIM -->
 
   <h2>方法と前提</h2>
   <ul>
@@ -187,7 +189,7 @@
     <li>答えと照らしてルールで採点します。はっきり当てはまらないものは、人間が判断する<b>疑問</b>になります。審判が点数を当てずっぽうで決めることはありません。</li>
     <li>答えは非公開の金庫の中。このページに載るのはスコアだけです。答えを公開すれば、試験が汚れてしまいます。</li>
     <li>温度0.1、質問は日本語、写真1枚につき1回の呼び出し。写真はモデルへ送るときだけ最大1024pxに縮小され、原本は金庫の中でそのままです。</li>
-    <li>各ランの前に、探針がモデルごとに最小の呼び出しをして、不在の理由（モデル停止、枠、ライセンス）を<a href="../../../jvgt/resultados/sonda-2026-12-11.json">resultados/</a>に記録します。</li>
+    <li>各ランの前に、探針がモデルごとに最小の呼び出しをして、不在の理由（モデル停止、枠、ライセンス）を<a href="../../../jvgt/resultados/sonda-2026-12-14.json">resultados/</a>に記録します。</li>
   </ul>
 
   <footer><div class="agxfoot"><a href="../">ホーム</a><a href="../#salas">部屋</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a href="./">スコア</a><a href="../../../dados/amostra-50.jsonl">無料サンプル</a><a href="../../../empresa/ja/">企業向け</a><a href="../../../empresa/ja/terms.html">規約</a><a href="../../../empresa/ja/privacy.html">プライバシー</a><a href="../../../empresa/ja/legal.html">法的情報</a></div></footer>

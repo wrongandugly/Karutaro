@@ -16,6 +16,8 @@ on:
       - 'jvgt/ficha.py'
       - 'jvgt/sonda.py'
       - 'jvgt/teste_juiz.py'
+      - 'jvgt/placar_pagina.py'
+      - 'jvgt/teste_placar_pagina.py'
       - 'jvgt/rodar-juiz.json'
       - '.github/workflows/jvgt-juiz.yml'
   schedule:
@@ -43,7 +45,7 @@ jobs:
       - name: Suíte do juiz (portão)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 jvgt/teste_juiz.py
+        run: python3 jvgt/teste_juiz.py && python3 jvgt/teste_placar_pagina.py
       - name: Sonda de alunos (causa de cada ausência)
         continue-on-error: true
         env:
@@ -64,9 +66,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 jvgt/juiz.py
+      - name: Regenera o placar publico nas tres linguas
+        if: always()
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 jvgt/placar_pagina.py && python3 jvgt/teste_placar_pagina.py
       - name: Grava o placar
         if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "jvgt: placar do juiz" jvgt/resultados jvgt/inventario.json
+          python3 salva.py "jvgt: placar do juiz" jvgt/resultados jvgt/inventario.json jvgt/placar.html casa/en/placar/index.html casa/ja/placar/index.html

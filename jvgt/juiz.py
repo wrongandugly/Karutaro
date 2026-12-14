@@ -320,10 +320,16 @@ def corrigir(pergunta, resposta):
 
 def aplicar(prova, baixar_foto_fn, perguntar_fn):
     """Roda a prova inteira. Funções injetáveis pra suíte simular."""
+    perguntas = [p for foto in prova["fotos"]
+                 for p in foto["perguntas"]]
     registro = {
         "leva": prova["leva"],
         "aplicado_em": datetime.now(JST).isoformat(timespec="seconds"),
         "imagem_envio": ENVIO,
+        "fotos": len(prova["fotos"]),
+        "perguntas": len(perguntas),
+        "armadilhas": sum(1 for p in perguntas
+                          if p.get("tipo") == "armadilha"),
         "alunos": {},
     }
     for modelo in ALUNOS:
@@ -433,6 +439,9 @@ def registro_publico(registro, resumo):
         "leva": registro["leva"],
         "aplicado_em": registro["aplicado_em"],
         "imagem_envio": registro["imagem_envio"],
+        "fotos": registro.get("fotos"),
+        "perguntas": registro.get("perguntas"),
+        "armadilhas": registro.get("armadilhas"),
         "resumo": resumo,
         "ausencias_por_aluno": {
             m: {c: d["ausencias"] for c, d in conds.items()}
