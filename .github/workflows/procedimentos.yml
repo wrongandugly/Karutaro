@@ -25,6 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco menor do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-limpeza
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,11 +51,16 @@ jobs:
       # saídas são reaplicadas sobre a árvore mais nova e a
       # união de fatos.json (arquivo escrito pelas duas frentes)
       # é refeita antes de gravar.
+      - name: Sobe o banco menor pro cofre da empresa
+        if: always()
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-limpeza
       - name: Grava os resultados se mudaram
         run: |
           git config user.name "procedimentos-bot"
           git config user.email "procedimentos@againdex"
-          ARQUIVOS="procedimentos/fatos.json procedimentos/estacionados.json procedimentos/fatos-nacionais.json procedimentos/estacionados-nacionais.json procedimentos/fontes.json procedimentos/licencas.md"
+          ARQUIVOS="procedimentos/licencas.md"
           git add $ARQUIVOS
           git diff --cached --quiet || git commit -m "procedimentos: coleta + varredura de licenças atualizadas"
           if git push; then echo "push direto ok"; exit 0; fi
