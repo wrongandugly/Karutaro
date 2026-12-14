@@ -174,6 +174,25 @@ def baixar_limpeza(arquivo=False):
     _gravar_baixado(mapa)
     return itens
 
+def baixar_resultados():
+    """So as entregas results-*.json do manifesto (sem a fixture
+    pesada). Quem monta diretorio/fila a partir das entregas
+    precisa delas: sem results, o portao de entrega da montagem
+    reprova tudo e o diretorio encolhe em silencio (regressao
+    2026-12-14: 797 -> 386 fichas)."""
+    remoto = _manifesto_remoto()
+    if not remoto:
+        print("cofre-empresa: manifesto de limpeza ainda nao existe")
+        return []
+    alvos = [rel for rel in sorted(remoto)
+             if rel.startswith("results-") and rel.endswith(".json")]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        itens = list(ex.map(baixar, alvos))
+    mapa = _ler_baixado()
+    mapa.update({i["arquivo"]: i["sha256"] for i in itens})
+    _gravar_baixado(mapa)
+    return itens
+
 def subir_limpeza(forcar=False):
     """Sobe so o que mudou desde a descida (sem manifesto local,
     sobe tudo: e a migracao). Manifesto remoto e mesclado, nunca
@@ -226,6 +245,7 @@ def main():
     ap.add_argument("--baixar-banco", action="store_true")
     ap.add_argument("--subir-limpeza", action="store_true")
     ap.add_argument("--baixar-limpeza", action="store_true")
+    ap.add_argument("--baixar-resultados", action="store_true")
     a = ap.parse_args()
     if a.provar:
         r = provar()
@@ -245,6 +265,9 @@ def main():
     elif a.baixar_limpeza:
         itens = baixar_limpeza(arquivo=True)
         print("cofre-empresa: limpeza baixou", len(itens), "arquivos")
+    elif a.baixar_resultados:
+        itens = baixar_resultados()
+        print("cofre-empresa: entregas baixaram", len(itens), "arquivos")
     elif a.subir_banco:
         garantir_bucket()
         itens = [subir(c) for c in CADERNOS]
