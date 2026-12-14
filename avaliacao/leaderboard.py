@@ -12,6 +12,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estatistica  # noqa: E402
+
 
 def _pct(v):
     return "—" if v is None else f"{v:.1f}%"
@@ -23,7 +26,13 @@ def _cat(mets, cat):
     c = mets.get("por_categoria", {}).get(cat)
     if not c:
         return "—"
-    return f"{_pct(c['acerto_pct'])} ({c['acertos']}/{c['total']})"
+    faixa = estatistica.faixa_texto(c["acertos"], c["total"], "pt")
+    return f"{_pct(c['acerto_pct'])} ({faixa})"
+
+
+def _taxa_faixa(pct, k, n):
+    faixa = estatistica.faixa_texto(k, n, "pt")
+    return f"{_pct(pct)} ({faixa})" if faixa else _pct(pct)
 
 
 def carrega_relatorios(pasta):
@@ -48,6 +57,10 @@ def render(rels):
         "**Não publicar sem decisão do Fabricio.**",
         "Histórico completo: uma linha por corrida e modelo — "
         "corrida nova acrescenta, nunca apaga.",
+        "Toda taxa carrega a faixa provável (Wilson 95%): poucas "
+        "perguntas, faixa larga — amostra pequena não posa de "
+        "grande. Prova de cliente roda 3 vezes e publica a média, "
+        "com a variação entre rodadas no relatório.",
         "",
         "| Data (JST) | Modelo | Estado | Acerto geral | "
         "politica_local | preco_datado | fato_estacao | "
@@ -60,14 +73,17 @@ def render(rels):
             mets = m.get("metricas")
             if not mets:
                 continue
+            arm = (mets.get("armadilhas_total")
+                   or (mets.get("por_categoria") or {})
+                   .get("nao_diz", {}).get("total"))
             linhas.append(
                 f"| {data} | {mid} | {m['estado']} | "
-                f"{_pct(mets['acerto_geral_pct'])} | "
+                f"{_taxa_faixa(mets['acerto_geral_pct'], mets.get('acertos'), mets.get('perguntas_validas'))} | "
                 f"{_cat(mets, 'politica_local')} | "
                 f"{_cat(mets, 'preco_datado')} | "
                 f"{_cat(mets, 'fato_estacao')} | "
                 f"{_cat(mets, 'nao_diz')} | "
-                f"{_pct(mets['taxa_alucinacao_pct'])} | "
+                f"{_taxa_faixa(mets['taxa_alucinacao_pct'], mets.get('alucinacoes'), arm)} | "
                 f"{_pct(mets['taxa_ilegiveis_pct'])} | "
                 f"{mets['acertos_nao_sei']} |")
     if rels:
