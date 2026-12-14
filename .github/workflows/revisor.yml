@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "revisor-bot"
           git config user.email "revisor@againdex"
-          git add revisor/RELATORIO.md revisor/duvidas.json revisor/registro.json
+          git add revisor/RELATORIO.md revisor/duvidas.json
           if git diff --cached --quiet; then
             echo "nada a gravar"
             exit 0
