@@ -13,6 +13,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco menor do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-limpeza
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,8 +27,13 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 licoes.py auto-teste --sempre
+      - name: Sobe o banco menor pro cofre da empresa
+        if: always()
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-limpeza
       - name: Grava o resultado
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "auto-teste: resultado da semana" selftest.json heartbeat.json rep.json shout-log.json changes.json 'licoes/*.json' 'licoes/*.md'
+          python3 salva.py "auto-teste: resultado da semana" selftest.json heartbeat.json rep.json shout-log.json changes.json 'licoes/*.md'
