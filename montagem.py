@@ -663,6 +663,17 @@ def montar():
         prov[i] = {'lido_em': novo.get('lido_em'),
                    'origem': f'facts.json (QUERO {wn})'}
 
+    # Trava anti-regressao (2026-12-14): sem NENHUM results-*.json
+    # no disco e QUEROs michi esperando entrega, a entrada faltou
+    # (arquivo pesado do cofre nao baixou) — montar assim publica
+    # diretorio encolhido em silencio (797 -> 386). Aborta.
+    if resumo['sem_entrega'] and not glob.glob(
+            str(BASE / 'results-*.json')):
+        raise RuntimeError(
+            f"{resumo['sem_entrega']} QUEROs sem entrega e nenhum "
+            'results-*.json no disco: entregas nao baixaram do '
+            'cofre, montagem abortada sem publicar')
+
     # ---- 2c) a pilha das difíceis (estaciona-e-segue) ----
     # Estação estacionada = LEITURA PENDENTE no diretório: com
     # ficha real, a ficha ganha a marca 'pendente' (a leitura nova
@@ -992,6 +1003,16 @@ def main():
     if dry:
         print('dry-run: nada gravado')
         return 0
+    # Trava anti-encolhimento: diretorio nao perde ficha em
+    # silencio. Se a montagem nova tem menos fichas que o resumo
+    # publicado, a entrada esta incompleta — aborta sem gravar.
+    anterior = _load(BASE / 'diretorio/resumo.json', {})
+    montadas_antes = anterior.get('montadas') or 0
+    if resumo['montadas'] < montadas_antes:
+        raise RuntimeError(
+            f"montagem com {resumo['montadas']} fichas < "
+            f'{montadas_antes} publicadas: entrada incompleta, '
+            'abortada sem publicar')
     OUT_DIR.mkdir(exist_ok=True)
     mudaram = 0
     for rel, conteudo in sorted(arquivos.items()):
