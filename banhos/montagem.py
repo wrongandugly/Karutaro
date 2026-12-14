@@ -45,6 +45,9 @@ import sys
 from pathlib import Path
 from urllib.parse import quote as _quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from banhos import confianca  # noqa: E402
+
 BASE = Path(__file__).resolve().parent          # banhos/
 RAIZ = BASE.parent
 FICHAS_DIR = BASE / "fichas"
@@ -147,14 +150,24 @@ def _render_cafes(lugares_c, fichas_c):
         return "", ""
 
 
+def _camada(fato):
+    return confianca.camada_do_fato(fato)
+
+
 def _secundaria(fato):
-    return bool(fato) and fato.get("camada") == "SEGUNDO_A_FONTE"
+    return _camada(fato) == "SEGUNDO_A_FONTE"
+
+
+def _agregador(fato):
+    return _camada(fato) == "AGREGADOR"
 
 
 def _quem(fato):
     """Quem declarou o fato, em linguagem da página: a página
     oficial da casa, ou a fonte pública nomeada (camada
     SEGUNDO A FONTE — nunca disfarçada de oficial)."""
+    if _agregador(fato):
+        return f"o agregador {fato.get('fonte') or 'nomeado'}"
     if _secundaria(fato):
         return f"a fonte pública {fato.get('fonte') or 'nomeada'}"
     return "a página oficial"
@@ -169,15 +182,20 @@ def _evidencia(fato):
     [OFICIAL] ou [SEGUNDO A FONTE] + nome da fonte + link +
     data + citação verbatim. Fato NAO_DIZ não tem evidência
     — devolve ''."""
-    if not fato or fato.get("veredito") in (None, "NAO_DIZ"):
+    if not fato or fato.get("veredito") is None:
+        return ""
+    if fato.get("veredito") == "NAO_DIZ" and not fato.get("trecho"):
         return ""
     sec = _secundaria(fato)
-    rotulo = "SEGUNDO A FONTE" if sec else "OFICIAL"
+    agr = _agregador(fato)
+    rotulo = "AGREGADOR" if agr else \
+        "SEGUNDO A FONTE" if sec else "OFICIAL"
     partes = [f"[{rotulo}]"]
     if fato.get("fonte"):
         partes.append(_esc(fato["fonte"]))
     if _url_ok(fato.get("url")):
-        link_txt = "página da fonte" if sec else "página oficial"
+        link_txt = "página do agregador" if agr else \
+            "página da fonte" if sec else "página oficial"
         partes.append(
             f'<a href="{_esc(fato["url"])}" target="_blank" '
             f'rel="noopener">{link_txt}</a>')
@@ -222,9 +240,24 @@ def _resp_horario(fato, consultou=False):
             "publica o horário do day-use de forma conclusiva.")
 
 
+_ROTULO_CONTEXTO = {
+    "taxa_noturna": "taxa noturna",
+    "ingresso_esqui": "ingresso de esqui",
+    "outro_servico": "outro serviço/membro",
+}
+
+
 def _resp_preco(fato, consultou=False):
     fato = fato or {}
     valor = fato.get("valor")
+    contextos = fato.get("precos_contexto") or {}
+    extra = ""
+    for nome_ctx in ("taxa_noturna", "ingresso_esqui",
+                     "outro_servico"):
+        item = contextos.get(nome_ctx) or {}
+        if item.get("valor"):
+            extra += (f" Preço à parte ({_ROTULO_CONTEXTO[nome_ctx]}): "
+                      f"¥{int(item['valor']):,} (não é a entrada).")
     if fato.get("veredito") == "PODE" \
             and isinstance(valor, int) and not isinstance(valor, bool) \
             and valor > 0:
@@ -235,12 +268,12 @@ def _resp_preco(fato, consultou=False):
             r += (f" — {_quem(fato)} publica também preço "
                   "noturno/de desconto: "
                   + ", ".join(f"¥{x:,}" for x in alt) + ".")
-        return r
+        return r + extra
     if consultou:
         return ("<b>NÃO DIZ</b> — o preço do adulto não ficou "
-                "conclusivo em nenhuma das camadas lidas.")
+                "conclusivo em nenhuma das camadas lidas." + extra)
     return ("<b>NÃO DIZ</b> — a página oficial foi lida, mas o "
-            "preço do adulto não ficou conclusivo nela.")
+            "preço do adulto não ficou conclusivo nela." + extra)
 
 
 def _resp_tatuagem(fato, consultou=False):
@@ -426,7 +459,10 @@ def _bloco_casa(ficha, lugar):
     h.append(f'<div class="selos">{_selos_casa(f)}</div>')
     lido = _fmt_data(ficha.get("gerado_em"))
     campos_sec = [c for c in CAMPOS if _secundaria(f.get(c))]
-    camada = ('<span class="camada camada-sec">SEGUNDO A FONTE</span>'
+    campos_agr = [c for c in CAMPOS if _agregador(f.get(c))]
+    camada = ('<span class="camada camada-agr">AGREGADOR</span>'
+              if campos_agr else
+              '<span class="camada camada-sec">SEGUNDO A FONTE</span>'
               if campos_sec else
               '<span class="camada">OFICIAL</span>')
     h.append(f'<div class="ficha-fonte">{camada} lido em {lido}</div>')
@@ -469,16 +505,25 @@ def _bloco_casa(ficha, lugar):
            "não diz, continua NÃO DIZ.")
     secs = [f_.get("nome") for f_ in ficha.get("fontes_secundarias")
             or []]
-    if campos_sec:
+    if campos_sec or campos_agr:
         txt += (" <b>Camada rotulada:</b> os campos marcados "
                 "[SEGUNDO A FONTE] vieram da fonte pública "
                 + ", ".join(_esc(s) for s in secs if s)
                 + " — a página oficial da casa não os declara; "
                 "quando a leitura oficial os alcançar, ela "
-                "confirma ou corrige.")
+                "confirma ou corrige. Campos [AGREGADOR] vieram "
+                "de portal que lista muitas casas, não da página "
+                "da casa.")
     if ficha.get("duvidas"):
-        txt += (" <b>Há divergência registrada nesta ficha</b> — "
-                "os campos afetados ficam NÃO DIZ até a decisão "
+        campos_div = []
+        for d in ficha["duvidas"]:
+            nome_campo = confianca.NOMES_CAMPO.get(
+                d.get("campo"), d.get("campo") or "")
+            if nome_campo and nome_campo not in campos_div:
+                campos_div.append(nome_campo)
+        txt += (" <b>Há divergência registrada nesta ficha no "
+                "campo " + ", ".join(_esc(c) for c in campos_div)
+                + "</b> — esse campo fica NÃO DIZ até a decisão "
                 "do Jarbas.")
     h.append(f'<div class="comment"><div class="who">KARUTARO, '
              f'O CAÇADOR</div>{txt}</div>')
@@ -656,10 +701,11 @@ def montar(lugares, fichas, cafes=None, estacionados=None, lang='pt'):
         "associações de onsen). Onde a página oficial não diz, a "
         "ficha diz NÃO DIZ — a gente não inventa. "
         "<b>Camadas:</b> fato [OFICIAL] veio da página oficial "
-        "da casa; fato [SEGUNDO A FONTE] veio da fonte pública "
-        "nomeada na evidência (a oficial não declara aquele "
-        "campo) — a leitura oficial, quando chega, confirma ou "
-        "corrige a camada secundária. Fonte que proíbe coleta "
+        "da casa ou de órgão público; fato [SEGUNDO A FONTE] "
+        "veio da fonte pública nomeada na evidência; fato "
+        "[AGREGADOR] veio de portal que lista muitas casas — "
+        "a leitura oficial, quando chega, confirma ou corrige "
+        "as outras camadas. Fonte que proíbe coleta "
         "automatizada nos termos fica fora da leitura."
         + (f" Página atualizada em {montado_em}."
            if montado_em else ""))
@@ -676,7 +722,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None, lang='pt'):
 <h1>Banhos — onsen de uso diurno</h1>
 <p class="lede">O painel dos onsen de excursão （日帰り温泉） de {nomes_prefs}: recebe sem pernoite? quanto custa? tatuagem pode? tem banho privativo? — cada ficha responde com fonte e data, no modelo PODE / NÃO PODE / NÃO DIZ.</p>
 <div class="pulse">{pulse}</div>
-<div class="legenda-evidencia" style="margin:14px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.55"><b>Como ler os selos:</b> <b>OFICIAL</b> — informação na página oficial do estabelecimento ou órgão. <b>SEGUNDO A FONTE</b> — fonte pública nomeada, não a página oficial principal. <b>NÃO DIZ</b> — a fonte foi lida, mas não informa o campo; não é “não pode”. <b>NÃO LIDO</b> — ficha ainda não analisada. <b>FONTE INACESSÍVEL</b> — o robô não conseguiu consultar a fonte. <b>DIVERGÊNCIA</b> — fontes ou registros conflitantes. Revisão recomendada após 90 dias da leitura.</div>
+<div class="legenda-evidencia" style="margin:14px 0;padding:12px 14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.55"><b>Como ler os selos:</b> <b>OFICIAL</b> — informação na página oficial do estabelecimento ou órgão. <b>SEGUNDO A FONTE</b> — fonte pública nomeada, não a página oficial principal. <b>AGREGADOR</b> — portal que lista muitas casas (turismo, guia, associação de área); não é a página da casa. <b>NÃO DIZ</b> — a fonte foi lida, mas não informa o campo; não é “não pode”. <b>NÃO LIDO</b> — ficha ainda não analisada. <b>FONTE INACESSÍVEL</b> — o robô não conseguiu consultar a fonte. <b>DIVERGÊNCIA</b> — fontes ou registros conflitantes. Revisão recomendada após 90 dias da leitura.</div>
 <div class="meta">Estações de estrada: <a href="michi-no-eki.html">Michi-no-eki — o diretório das 1.234 estações →</a></div>
 </header>
 
@@ -857,6 +903,7 @@ CSS = """
  .ficha-fonte{font-size:12.5px;color:var(--cinza);margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
  .camada{font-size:10.5px;font-weight:800;letter-spacing:.8px;border:1.5px solid var(--tinta);padding:2px 7px;color:var(--tinta)}
  .camada-sec{border-color:var(--cond);color:var(--cond)}
+ .camada-agr{border-color:#6b4fa1;color:#6b4fa1}
  .evid{margin-top:10px;border-top:1px solid var(--linha);padding-top:10px}
  .evid summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--acento)}
  .qa{margin:8px 0}

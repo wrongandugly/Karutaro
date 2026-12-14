@@ -73,6 +73,7 @@ sys.path.insert(0, str(RAIZ))
 from analise.motor import busca                 # noqa: E402
 from analise.motor.processa import HOJE         # noqa: E402
 from analise.escritores.escritor import _gravar_json, _ler_json  # noqa: E402
+from banhos import confianca                    # noqa: E402
 from banhos import preco_imagem                 # noqa: E402
 
 FILA = BASE / "fila.json"
@@ -255,6 +256,15 @@ def _fato(valor, veredito, url, trecho, casamento, ctx=None):
     """Um fato com a camada rotulada: ctx=None é a camada
     OFICIAL (página oficial da casa); ctx={'nome': ...} é a
     camada SEGUNDO A FONTE, com o nome da fonte pública."""
+    nome_agr = confianca.nome_agregador(url)
+    if nome_agr:
+        # portal agregador nunca nasce OFICIAL nem SEGUNDO A
+        # FONTE (regra de confiança, 2026-12-14)
+        return {"valor": valor, "veredito": veredito,
+                "fonte": nome_agr, "url": url,
+                "trecho": trecho, "casamento": casamento,
+                "data": HOJE, "fonte_unica": True,
+                "camada": confianca.CAMADA_AGREGADOR}
     if ctx:
         return {"valor": valor, "veredito": veredito,
                 "fonte": ctx["nome"], "url": url,
@@ -283,7 +293,7 @@ def _extrai_preco(paginas, ctx=None):
     サービス/夕方' no contexto manda o preço pro alternativo
     (a tabela da casa lista o base primeiro; desconto vem depois
     com o marcador escrito)."""
-    base, noturno = {}, {}
+    base, noturno, contextos = {}, {}, {}
     for url, frags in paginas:
         for i, fr in enumerate(frags):
             if "円" not in fr:
@@ -302,11 +312,27 @@ def _extrai_preco(paginas, ctx=None):
                 contexto = fr[fim_ant:m.start()]
                 fim_ant = m.end()
                 valor = int(m.group(1).replace(",", ""))
+                # preço por contexto (2026-12-14): taxa noturna,
+                # ingresso de esqui e outro serviço/membro têm
+                # campo próprio, nunca viram entrada de adulto
+                ctx_preco = confianca.contexto_preco(fr, valor)
+                if ctx_preco != "entrada":
+                    contextos.setdefault(ctx_preco, {
+                        "valor": valor, "trecho": fr,
+                        "casamento": m.group(0), "url": url,
+                        "fonte": None, "data": HOJE,
+                        "camada": confianca.camada_do_fato(
+                            {"url": url, "camada": CAMADA_OFICIAL})})
+                    continue
                 destino = noturno if any(
                     k in contexto for k in
                     ("夜間", "割引", "サービス", "夕方")) else base
                 destino.setdefault(valor, (fr, m.group(0), url))
     duvidas = []
+    if contextos and not base:
+        fato = _nao_diz()
+        fato["precos_contexto"] = contextos
+        return fato, duvidas
     if len(base) > 1:
         duvidas.append({
             "campo": "preco_adulto",
@@ -320,6 +346,8 @@ def _extrai_preco(paginas, ctx=None):
     fato = _fato(valor, "PODE", url, fr, cas, ctx)
     if noturno:
         fato["preco_alternativo"] = sorted(noturno)
+    if contextos:
+        fato["precos_contexto"] = contextos
     return fato, duvidas
 
 
@@ -488,9 +516,10 @@ def _extrai_day_use(paginas, ctx=None):
                 return _fato(False, "NAO_PODE", url, fr, fr, ctx), []
     for url, frags in paginas:
         for fr in frags:
-            if any(k in fr for k in
-                   ("日帰り入浴", "日帰り温泉", "立ち寄り湯",
-                    "日帰り利用", "日帰りプラン")):
+            # só trecho que AFIRMA day-use (frase/horário/tarifa);
+            # título de página e rótulo solto não contam
+            # (regra de confiança, 2026-12-14)
+            if confianca.day_use_substantivo(fr):
                 return _fato(True, "PODE", url, fr, fr, ctx), []
     return _nao_diz(), []
 

@@ -22,6 +22,8 @@ on:
       - 'banhos/repescagem.py'
       - 'banhos/teste_repescagem.py'
       - 'banhos/leitor.py'
+      - 'banhos/confianca.py'
+      - 'banhos/teste_confianca.py'
       - 'banhos/cafes.py'
       - 'banhos/preco_imagem.py'
       - '.github/workflows/banhos-repescagem.yml'
@@ -53,6 +55,7 @@ jobs:
           python3 -m banhos.teste_cafes
           python3 -m banhos.teste_preco_imagem
           python3 -m banhos.teste_repescagem
+          python3 -m banhos.teste_confianca
       - name: Repescagem roda (onsen e cafés estacionados)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
