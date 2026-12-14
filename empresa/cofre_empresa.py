@@ -10,7 +10,7 @@ Chave: SUPABASE_EMPRESA_SECRET (segredo do repo, nunca no codigo).
 Sem chave, --baixar/--subir FALHAM: melhor o turno quebrar do
 que o banco voltar pro publico em silencio.
 """
-import argparse, hashlib, json, os, sys, urllib.request, urllib.error
+import argparse, hashlib, json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -87,11 +87,18 @@ def _req(method, path, data=None, ctype="application/octet-stream"):
     if data is not None:
         req.add_header("Content-Type", ctype)
         req.add_header("x-upsert", "true")
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return r.status, r.read()
-    except urllib.error.HTTPError as e:
-        return e.code, e.read()
+    for tentativa in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            corpo = e.read()
+            if e.code not in (429, 500, 502, 503) or tentativa == 4:
+                return e.code, corpo
+        except urllib.error.URLError:
+            if tentativa == 4:
+                raise
+        time.sleep(2 * (tentativa + 1))
 
 def garantir_bucket():
     st, body = _req("POST", "/storage/v1/bucket",
@@ -160,7 +167,7 @@ def baixar_limpeza(arquivo=False):
         return []
     alvos = [rel for rel in sorted(remoto)
              if arquivo or not rel.startswith(ARQUIVO)]
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         itens = list(ex.map(baixar, alvos))
     mapa = _ler_baixado()
     mapa.update({i["arquivo"]: i["sha256"] for i in itens})
@@ -174,11 +181,16 @@ def subir_limpeza(forcar=False):
     garantir_bucket()
     baixado = _ler_baixado()
     locais = _expandir(LIMPEZA)
+    remoto_antes = _manifesto_remoto()
+    # Retomada: o que ja esta no cofre com o mesmo hash nao sobe
+    # de novo (migracao interrompida continua de onde parou).
+    locais = [rel for rel in locais
+              if remoto_antes.get(rel, {}).get("sha256") != _hash(rel)]
     if forcar or not baixado:
         alvos = locais
     else:
         alvos = [rel for rel in locais if baixado.get(rel) != _hash(rel)]
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         itens = list(ex.map(subir, alvos))
     remoto = _manifesto_remoto()
     remoto.update({i["arquivo"]: i for i in itens})
