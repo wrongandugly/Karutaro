@@ -29,6 +29,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Baixa o banco menor do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-limpeza
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,9 +49,14 @@ jobs:
           python3 licoes.py refletir
           python3 licoes.py auto-teste
           python3 licoes.py canary
+      - name: Sobe o banco menor pro cofre da empresa
+        if: always()
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --subir-limpeza
       - name: Grava o caderno das licoes
         if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "licoes: ciclo do portao" 'licoes/*.json' 'licoes/*.md' selftest.json heartbeat.json
+          python3 salva.py "licoes: ciclo do portao" 'licoes/*.md' selftest.json heartbeat.json
