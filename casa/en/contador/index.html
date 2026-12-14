@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <meta name="agx-build" content="2026-12-12">
 </head>
 <body>
-<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav agxnav-v3" aria-label="Againdex navigation"><a class="agxlogo" href="../../casa/">AGAINDEX <small>← house</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/">Business ↗</a></span></nav></div>
+<div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav agxnav-v3" aria-label="Againdex navigation"><a class="agxlogo" href="../">AGAINDEX <small>← house</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Business ↗</a><span class="agxlang"><a href="../../contador/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/contador/">日本語</a></span></span></nav></div>
 <div class="wrap">
 <header>
 <div class="brand">AGAINDEX · TOOL</div>
@@ -218,7 +218,7 @@ var segmentador=null;
 try{segmentador=new Intl.Segmenter("en-US",{granularity:"grapheme"})}catch(e){}
 function grafemas(s){if(segmentador){var n=0;for(var g of segmentador.segment(s))n++;return n}return [...s].length}
 var segPalavras=null;
-try{segPalavras=new Intl.Segmenter(document.documentElement.lang||"pt-BR",{granularity:"word"})}catch(e){}
+try{segPalavras=new Intl.Segmenter(document.documentElement.lang||"en-US",{granularity:"word"})}catch(e){}
 function listaPalavras(t){
  if(segPalavras){
   var out=[];
