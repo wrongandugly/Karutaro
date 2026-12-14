@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corretor  # noqa: E402
+import estatistica  # noqa: E402
 import relatorio  # noqa: E402
 import provedores  # noqa: E402
 from executor import ordem_intercalada  # noqa: E402
@@ -180,6 +181,34 @@ def resumo(registros, condicoes=CONDICOES):
     return saida
 
 
+def rodar_repetido(rows, transporte, repeticoes=3, cap=10000,
+                   pausa=0.0, checkpoint=None, log=print):
+    """Prova repetida 2–3 vezes (temperatura zero no provedor):
+    número publicado é a média, variação entre rodadas declarada.
+    Checkpoint por repetição; parcial numa rodada declara o todo."""
+    repeticoes = max(1, min(int(repeticoes), 3))
+    registros, resumos_reps, chamadas = [], [], 0
+    estado, motivo = "completa", None
+    for rep in range(1, repeticoes + 1):
+        ck = (f"{checkpoint}.rep{rep}" if checkpoint else None)
+        res = rodar(rows, transporte, cap=cap, pausa=pausa,
+                    checkpoint=ck, log=log)
+        chamadas += res["chamadas"]
+        for r in res["registros"]:
+            registros.append({**r, "repeticao": rep})
+        resumos_reps.append(resumo(res["registros"]))
+        if res["estado"] != "completa":
+            estado = "parcial"
+            motivo = (f"repetição {rep}/{repeticoes}: "
+                      f"{res['motivo']}")
+            break
+    return {"estado": estado, "motivo": motivo,
+            "chamadas": chamadas, "registros": registros,
+            "repeticoes": len(resumos_reps),
+            "resumos_repeticoes": resumos_reps,
+            "resumo": estatistica.media_repeticoes(resumos_reps)}
+
+
 def _pct(x):
     return "—" if x is None else f"{100 * x:.1f}%"
 
@@ -208,6 +237,8 @@ def main():
     ap.add_argument("--relatorio", default="relatorio-cliente.html")
     ap.add_argument("--checkpoint", default="corrida-checkpoint.json")
     ap.add_argument("--leva", default="v2")
+    ap.add_argument("--repeticoes", type=int, default=3,
+                    help="prova repetida 1–3 vezes; publica a média")
     args = ap.parse_args()
     inicio = time.time()
     bruto = Path(args.benchmark).read_bytes()
@@ -215,16 +246,19 @@ def main():
             if l.strip()]
     def transporte(condicao, prompt):
         return provedores.texto(args.provedor, args.modelo, prompt)
-    resultado = rodar(rows, transporte, cap=args.cap, pausa=args.pausa,
-                      checkpoint=args.checkpoint)
+    resultado = rodar_repetido(rows, transporte,
+                               repeticoes=args.repeticoes,
+                               cap=args.cap, pausa=args.pausa,
+                               checkpoint=args.checkpoint)
     meta = {"modelo": f"{args.provedor}/{args.modelo}",
             "leva": args.leva,
             "hash_leva": hashlib.sha256(bruto).hexdigest(),
             "data": agora(), "estado": resultado["estado"],
             "motivo": resultado["motivo"],
             "chamadas": resultado["chamadas"],
+            "repeticoes": resultado["repeticoes"],
             "duracao_s": round(time.time() - inicio, 1)}
-    resumos = resumo(resultado["registros"])
+    resumos = resultado["resumo"]
     Path(args.saida).write_text(json.dumps(
         {"meta": meta, "resumo": resumos,
          "registros": resultado["registros"]},
