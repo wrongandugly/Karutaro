@@ -29,6 +29,10 @@ jobs:
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --baixar-banco
+      - name: Baixa o banco menor do cofre da empresa
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: python3 empresa/cofre_empresa.py --baixar-limpeza
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
