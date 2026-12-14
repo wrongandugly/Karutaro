@@ -27,7 +27,12 @@ Julgamentos possíveis por pergunta:
 
 import hashlib
 import re
+import sys
 import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estatistica  # noqa: E402
 
 VEREDITOS = ("PODE", "NAO_PODE", "NAO_DIZ")
 
@@ -227,6 +232,7 @@ def metricas(registros):
         por_cat[cat] = {
             "total": len(sub), "acertos": ac,
             "acerto_pct": round(100.0 * ac / len(sub), 1) if sub else None,
+            "faixa_provavel_pct": estatistica.faixa_provavel(ac, len(sub)),
         }
     return {
         "perguntas_validas": total,
@@ -235,12 +241,17 @@ def metricas(registros):
         "ilegiveis": ilegiveis,
         "nao_sei_indevidos": nao_sei,
         "acertos_nao_sei": arm_acertos,
+        "armadilhas_total": len(arm),
         "falhas_chamada": falhas,
         "sem_gabarito": sem_gab,
         "acerto_geral_pct": (round(100.0 * acertos / total, 1)
                              if total else None),
+        "acerto_faixa_provavel_pct":
+            estatistica.faixa_provavel(acertos, total),
         "taxa_alucinacao_pct": (round(100.0 * aluc / len(arm), 1)
                                 if arm else None),
+        "alucinacao_faixa_provavel_pct":
+            estatistica.faixa_provavel(aluc, len(arm)),
         "taxa_ilegiveis_pct": (round(100.0 * ilegiveis / total, 1)
                                if total else None),
         "por_categoria": por_cat,
