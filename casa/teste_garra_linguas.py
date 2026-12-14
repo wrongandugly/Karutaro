@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suíte GACHA SEM ILUSÃO: geração em dia, línguas nativas sem resíduo,
+"""Suíte GARRA SEM ILUSÃO: geração em dia, línguas nativas sem resíduo,
 matemática do JS conferida contra valores conhecidos (Node)."""
 import os
 import re
@@ -35,7 +35,22 @@ def main():
     for residuo in ("SEM ILUSÃO", "em 5 jogadas", "Compartilhar resultado"):
         confere(residuo not in paginas["en"], f"EN com resíduo PT: {residuo}")
         confere(residuo not in paginas["ja"], f"JA com resíduo PT: {residuo}")
+    # linguagem de leigo na cara: 3 perguntas, frase, dicas, conta escondida
+    confere("Que máquina é?" in paginas["pt"], "PT sem pergunta 1")
+    confere("costuma sair depois de uns" in paginas["pt"], "PT sem frase-resultado")
+    confere("Engancha a etiqueta" in paginas["pt"], "PT sem dica etiqueta")
+    confere("Ver a conta" in paginas["pt"], "PT sem conta escondida")
+    confere("Which machine is it?" in paginas["en"], "EN sem pergunta 1")
+    confere("usually drops after about" in paginas["en"], "EN sem frase-resultado")
+    confere("どんな台ですか" in paginas["ja"], "JA sem pergunta 1")
+    confere("入れた頃に取れます" in paginas["ja"], "JA sem frase-resultado")
     for lang, html in paginas.items():
+        confere("payout" not in html.lower(), f"{lang} com jargão payout na cara")
+        confere('data-tipo="2"' in html and 'data-tipo="3"' in html,
+                f"{lang} sem opções de máquina")
+        confere('data-premio="capsula"' in html, f"{lang} sem opções de prêmio")
+        confere("<details" in html, f"{lang} conta não está escondida")
+        confere("≤5" in html and "≤20" in html, f"{lang} legenda da simulação errada")
         confere("claw-machine.webp" in html, f"{lang} sem capa")
         confere("agxnav-v3" in html, f"{lang} sem menu v3")
         confere("agxlang" in html, f"{lang} sem troca de língua")
@@ -70,6 +85,9 @@ perto(chance(12,cc),1-Math.pow(1-0.0833,12),1e-12,"capsula 1 em 12");
 var c0={p:0,preco:300,pity:0,soft:0,softinc:0};
 perto(chance(100,c0),0,1e-12,"p zero");
 if(esperado(c0)!==Infinity){console.error("FALHA esperado infinito");process.exit(1);}
+if(FAIXAS.mini[0]!==1500||FAIXAS.mini[1]!==3000){console.error("FALHA faixa mini");process.exit(1);}
+if(FAIXAS.grande[0]!==3500||FAIXAS.grande[1]!==6000){console.error("FALHA faixa grande");process.exit(1);}
+if(FAIXAS.capsula[0]!==8000||FAIXAS.capsula[1]!==20000){console.error("FALHA faixa capsula");process.exit(1);}
 console.log("matematica ok");
 """
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
@@ -86,11 +104,11 @@ console.log("matematica ok");
         os.unlink(nome)
 
     if FALHAS:
-        print("GACHA FALHOU:")
+        print("GARRA FALHOU:")
         for f in FALHAS:
             print(" -", f)
         sys.exit(1)
-    print("gacha ok: 3 línguas, matemática conferida")
+    print("garra ok: 3 línguas, matemática conferida")
 
 
 if __name__ == "__main__":
