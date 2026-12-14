@@ -5,6 +5,8 @@ Opção C (13/12/2026) + abas refeitas (palavra do Fabricio, 13/12):
 saem banho, dormir, trânsito e custo; entram bicicleta e umidade.
 Abas: sair, bicicleta, cachorro, pesca, correr, secar roupa — cada
 uma com veredito, dica do dia e os números que sustentam.
+Data no topo (palavra do Fabricio, 14/12): dia da semana, data e
+hora da leitura na cara, nas três línguas nativas.
 Sorte do dia por aba (palavra do Fabricio, 13/12): talismã coerente
 com a atividade, semente = data + aba, sempre FICÇÃO ROTULADA e
 separada do veredito real.
@@ -31,6 +33,7 @@ CSS = """
   .brand { font-size:11px; font-weight:700; letter-spacing:.22em; color:#8a8a84; }
   h1 { font-size:34px; font-weight:900; letter-spacing:-.03em; line-height:1.05; margin-top:6px; }
   .sub { font-size:14px; color:#5c5c58; margin-top:4px; line-height:1.5; max-width:68ch; }
+  .data-hoje { font-size:16px; font-weight:900; margin-top:14px; letter-spacing:-.01em; }
   .lugar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0 0; }
   .lugar .onde { font-size:15px; font-weight:800; }
   .lugar button, .busca button { border:1px solid #d9d9d3; background:#fff; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer; min-height:40px; }
@@ -154,6 +157,8 @@ L = {
 JS = {
 "pt": {
  "dias":["domingo","segunda","terça","quarta","quinta","sexta","sábado"],
+ "dias_longos":["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],
+ "data_topo":'{dia}, {d} de {mes} de {ano}', 
  "meses":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
  "cal":'Hoje é {dia}, {d} de {mes} de {ano}','feriado':' — feriado no Japão ({nome}).','comum':'. Dia comum no calendário japonês.',
  "temporadas":["inverno fundo: onsen e neve mandam no fim de semana","fim do inverno: ameixa florescendo, frio cedendo","começo da primavera: sakura no radar","sakura e começo do ano fiscal","verde novo, Golden Week no começo do mês","tsuyu: guarda-chuva vira equipamento","verão: calor e umidade no talo","verão no auge: festival e kakigori","fim do verão: tufões no radar","outono: koyo descendo do norte","koyo e frio chegando","inverno chegando: iluminação e onsen"],
@@ -176,7 +181,7 @@ JS = {
  "agora":'agora','sensacao':'sensação','max':'máxima','min':'mínima','vento_ate':'vento até',
  "chuva_agora":'chuva agora ou já já',"seco_ate":'seco até {h}',"chuva_depois":'chuva sobe pra {p}% às {h}',
  "sem_chuva":'sem chuva prevista nas próximas 12 horas',"janela_seca":'janela seca: {a}–{b}',
- "leitura":'Leitura das {h} ({idade}). Fonte: Open-Meteo.',"ha_min":'há {n} min',"agora_mesmo":'agora mesmo',
+ "leitura":'Leitura de {dia}, {d} de {mes} de {ano}, às {h} ({idade}). Fonte: Open-Meteo.',"ha_min":'há {n} min',"agora_mesmo":'agora mesmo',
  "v_chuva":'Chuva a caminho. Guarda-chuva na mão.',"v_seco_chuva":'Seco por enquanto — chuva só mais tarde.',
  "v_calor":'Hoje esquenta. Água e sombra.',"v_frio":'Hoje gela. Casaco de verdade.',"v_bom":'Hoje o dia está a seu favor.',
  "ceu":'Sol nasce às {nasce} e se põe às {poe} (hora local).',
@@ -243,6 +248,8 @@ JS = {
 },
 "en": {
  "dias":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+ "dias_longos":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+ "data_topo":'{dia}, {mes} {d}, {ano}', 
  "meses":["January","February","March","April","May","June","July","August","September","October","November","December"],
  "cal":'Today is {dia}, {mes} {d}, {ano}','feriado':' — a holiday in Japan ({nome}).','comum':'. An ordinary day on the Japanese calendar.',
  "temporadas":["deep winter: onsen and snow rule the weekend","late winter: plum blossom, cold easing","early spring: sakura on the radar","sakura and the new fiscal year","fresh green, Golden Week at the month's start","tsuyu: the umbrella becomes equipment","summer: heat and humidity at full blast","high summer: festivals and kakigori","late summer: typhoons on the radar","autumn: koyo coming down from the north","koyo and cold arriving","winter arriving: illuminations and onsen"],
@@ -265,7 +272,7 @@ JS = {
  "agora":'now','sensacao':'feels like','max':'high','min':'low','vento_ate':'wind up to',
  "chuva_agora":'rain now or very soon',"seco_ate":'dry until {h}',"chuva_depois":'rain rises to {p}% at {h}',
  "sem_chuva":'no rain forecast in the next 12 hours',"janela_seca":'dry window: {a}–{b}',
- "leitura":'Reading from {h} ({idade}). Source: Open-Meteo.',"ha_min":'{n} min ago',"agora_mesmo":'just now',
+ "leitura":'Reading from {dia}, {mes} {d}, {ano}, at {h} ({idade}). Source: Open-Meteo.',"ha_min":'{n} min ago',"agora_mesmo":'just now',
  "v_chuva":'Rain on the way. Umbrella in hand.',"v_seco_chuva":'Dry for now — rain only later.',
  "v_calor":'Hot today. Water and shade.',"v_frio":'Freezing today. A real coat.',"v_bom":'Today is on your side.',
  "ceu":'Sunrise {nasce}, sunset {poe} (local time).',
@@ -332,6 +339,8 @@ JS = {
 },
 "ja": {
  "dias":["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"],
+ "dias_longos":["日","月","火","水","木","金","土"],
+ "data_topo":'{ano}年{mes}{d}日（{dia}）', 
  "meses":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
  "cal":'今日は{ano}年{mes}{d}日、{dia}','feriado':' — 日本の祝日（{nome}）。','comum':'。日本の暦では普通の日です。',
  "temporadas":["冬本番：週末は温泉と雪が主役","冬の終わり：梅が咲き、寒さが緩む","春の始まり：桜が視野に","桜と新年度","新緑、月初めはゴールデンウィーク","梅雨：傘が装備になる","夏：暑さと湿気が全開","夏本番：祭りとかき氷","夏の終わり：台風が視野に","秋：紅葉が北から降りてくる","紅葉と寒さの到来","冬の到来：イルミネーションと温泉"],
@@ -354,7 +363,7 @@ JS = {
  "agora":'いま','sensacao':'体感','max':'最高','min':'最低','vento_ate':'風は最大',
  "chuva_agora":'雨はいま、またはすぐ',"seco_ate":'{h}まで乾いています',"chuva_depois":'雨は{h}に{p}%まで上がります',
  "sem_chuva":'今後12時間、雨の予報なし',"janela_seca":'乾いた時間帯：{a}–{b}',
- "leitura":'{h}の読み取り（{idade}）。出典：Open-Meteo。',"ha_min":'{n}分前',"agora_mesmo":'たったいま',
+ "leitura":'{ano}年{mes}{d}日（{dia}）{h}の読み取り（{idade}）。出典：Open-Meteo。',"ha_min":'{n}分前',"agora_mesmo":'たったいま',
  "v_chuva":'雨が近づいています。傘を手に。',"v_seco_chuva":'いまは乾いています。雨は後から。',
  "v_calor":'今日は暑くなります。水と日陰を。',"v_frio":'今日は凍えます。本物のコートを。',"v_bom":'今日は味方です。',
  "ceu":'日の出 {nasce}、日の入り {poe}（現地時刻）。',
@@ -426,7 +435,7 @@ PAGINA = Template("""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-13-weatherfit-sorte-abas">
+<meta name="agx-build" content="2026-12-14-weatherfit-data">
 <link rel="manifest" href="${prefixo}manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="${prefixo}icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
 <title>$titulo</title>
 $seo
@@ -439,6 +448,7 @@ $seo
     <div class="brand">$brand</div>
     <h1>WeatherFit</h1>
     <div class="sub">$sub</div>
+    <div class="data-hoje" id="data-hoje"></div>
     <div class="lugar"><span class="onde" id="onde">📍 $padrao</span><button type="button" id="btn-trocar">$trocar</button></div>
     <div class="busca" id="busca">
       <div class="linha-busca"><input id="busca-input" type="search" placeholder="$buscar_ph" aria-label="$buscar_ph"><button type="button" id="btn-buscar">$buscar</button><button type="button" id="btn-posicao">$minha_pos</button></div>
@@ -472,6 +482,7 @@ var GEO_LANG = "$geo";
   var hoje = new Date();
   var FERIADOS = {"2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日","2026-12-31":"大晦日","2027-01-01":"元日"};
   var chave = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  el("data-hoje").textContent = fmt(T.data_topo, {dia:T.dias_longos[hoje.getDay()], d:hoje.getDate(), mes:T.meses[hoje.getMonth()], ano:hoje.getFullYear()});
   el("c-cal").textContent = fmt(T.cal, {dia:T.dias[hoje.getDay()], d:hoje.getDate(), mes:T.meses[hoje.getMonth()], ano:hoje.getFullYear()}) +
     (FERIADOS[chave] ? fmt(T.feriado, {nome:FERIADOS[chave]}) : T.comum);
   el("c-temp").textContent = fmt(T.temp, {mes:T.meses[hoje.getMonth()], t:T.temporadas[hoje.getMonth()]});
@@ -643,7 +654,7 @@ var GEO_LANG = "$geo";
     var min = Math.floor((Date.now() - lidoEm) / 60000);
     var h = new Date(lidoEm);
     var hhmm = String(h.getHours()).padStart(2,"0") + ":" + String(h.getMinutes()).padStart(2,"0");
-    el("v-idade").textContent = fmt(T.leitura, {h:hhmm, idade: min < 1 ? T.agora_mesmo : fmt(T.ha_min, {n:min})});
+    el("v-idade").textContent = fmt(T.leitura, {dia:T.dias_longos[h.getDay()], d:h.getDate(), mes:T.meses[h.getMonth()], ano:h.getFullYear(), h:hhmm, idade: min < 1 ? T.agora_mesmo : fmt(T.ha_min, {n:min})});
   }
   function falhou(){
     if (tempo) return;  // leitura velha declarada vale mais que apagar
@@ -753,7 +764,9 @@ def pagina(lang):
         **{k: v for k, v in c.items() if isinstance(v, str)})
 
 def gerar():
-    return {lang: pagina(lang) for lang in SAIDAS}
+    # a página publicada é gerador + camada SEO/menu (seo.aplicar_html);
+    # o vigia compara contra isso, senão nasce vermelho sem defeito real
+    return {lang: _seo.aplicar_html(pagina(lang), SAIDAS[lang]) for lang in SAIDAS}
 
 def main():
     paginas = gerar()
