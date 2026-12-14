@@ -22,21 +22,51 @@ jobs:
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --provar
-      - name: Sobe o banco bruto pro cofre da empresa
+      - name: Sobe a limpeza (banco bruto menor) pro cofre
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
-        run: python3 empresa/cofre_empresa.py --subir-banco
+        run: python3 empresa/cofre_empresa.py --subir-limpeza
       - name: Confere descida identica antes de apagar o publico
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: |
-          sha256sum facts.json wants.json > /tmp/antes.txt
-          python3 empresa/cofre_empresa.py --baixar-banco
-          sha256sum -c /tmp/antes.txt
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          man = json.loads(Path('empresa/resultado-limpeza.json').read_text())
+          antes = {}
+          for i in man['itens']:
+              p = Path(i['arquivo'])
+              if p.exists():
+                  antes[i['arquivo']] = hashlib.sha256(p.read_bytes()).hexdigest()
+          Path('/tmp/antes-limpeza.json').write_text(json.dumps(antes))
+          print(len(antes), 'arquivos conferidos antes')
+          PY
+          python3 empresa/cofre_empresa.py --baixar-limpeza
+          python3 - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          antes = json.loads(Path('/tmp/antes-limpeza.json').read_text())
+          ruins = [rel for rel, h in antes.items()
+                   if hashlib.sha256(Path(rel).read_bytes()).hexdigest() != h]
+          if ruins:
+              print('DESCIDA DIFERE:', ruins[:10]); sys.exit(1)
+          print('descida identica:', len(antes), 'arquivos')
+          PY
       - name: Apaga o banco bruto do repo publico
-        run: git rm --quiet --ignore-unmatch facts.json wants.json
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          man = json.loads(Path('empresa/resultado-limpeza.json').read_text())
+          alvos = [i['arquivo'] for i in man['itens'] if Path(i['arquivo']).exists()]
+          for i in range(0, len(alvos), 100):
+              subprocess.run(['git', 'rm', '--quiet', '--ignore-unmatch', '--'] + alvos[i:i+100], check=True)
+          print(len(alvos), 'arquivos removidos do publico')
+          PY
+          git rm --quiet --ignore-unmatch facts.json wants.json
       - name: Grava a migracao
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "empresa: banco bruto no cofre privado Againdex-empresa; board publico sem teto" empresa/resultado-teste.json empresa/resultado-migracao.json board.json EXPOSICAO.md
+          python3 salva.py "empresa: limpeza do banco bruto menor no cofre privado Againdex-empresa" empresa/resultado-teste.json empresa/resultado-limpeza.json EXPOSICAO.md .gitignore
