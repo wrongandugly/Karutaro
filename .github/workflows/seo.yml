@@ -12,6 +12,7 @@ on:
       - 'index.html'
       - 'seo.py'
       - 'menu.py'
+      - 'teste_links_internos.py'
       - 'robots.txt'
       - 'llms.txt'
   schedule:
@@ -35,7 +36,7 @@ jobs:
       - name: Vigia de SEO
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 teste_seo.py && python3 teste_menu.py && python3 casa/teste_garra_linguas.py
+        run: python3 teste_seo.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py
       - name: Grava se mudou
         run: |
           git config user.name "karutaro"
