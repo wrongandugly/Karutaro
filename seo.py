@@ -46,9 +46,9 @@ GRUPOS = [
                "ja": "casa/ja/timer/index.html"}, CAPA + "time-it.webp", None),
     ("garra", {"pt": "casa/garra/index.html", "en": "casa/en/garra/index.html",
                "ja": "casa/ja/garra/index.html"}, CAPA + "claw-machine.webp", {
-        "pt": "Máquina de garra sem ilusão: quanto sai o bicho de verdade — chance em 5, 10 e 20 jogadas, custo esperado e mediano, teto escondido declarado como estimativa e o ponto de comprar na loja. Matemática no aparelho, sem IA.",
-        "en": "Claw machine, no illusion: what the plush really costs — chance in 5, 10 and 20 plays, expected and median cost, the hidden payout ceiling declared as an estimate, and when buying in a shop wins. Math on your device, no AI.",
-        "ja": "クレーンゲームの現実：ぬいぐるみは本当はいくら。5回・10回・20回で取れる確率、期待値と中央値、推定として明示する隠れた天井、お店で買う方が得な境目。計算は端末の中だけ、AIなし。"}),
+        "pt": "Máquina de garra sem ilusão: responde 3 perguntas e descobre depois de quanto o prêmio costuma sair — mini ¥1.500–3.000, pelúcia grande ¥3.500–6.000, cápsula cara ¥8.000–20.000 em jogadas, faixa típica de operadores e fabricantes, estimativa declarada — com dicas pra aumentar a chance. Matemática no aparelho, sem IA.",
+        "en": "Claw machine, no illusion: answer 3 questions and see how much usually goes in before the prize drops — minis ¥1,500–3,000, big plushies ¥3,500–6,000, pricey capsules ¥8,000–20,000 in plays, typical ranges from operators and makers, declared as estimates — plus tips that raise your chance. Math on your device, no AI.",
+        "ja": "クレーンゲームの現実：3つの質問に答えると、景品がだいたいいくら入れた頃に取れるかが分かります。ミニ¥1,500〜¥3,000、大きいぬいぐるみ¥3,500〜¥6,000、高いカプセル¥8,000〜¥20,000。運営者やメーカーの目安で、推定として明示。確率を上げるコツつき。計算は端末の中だけ、AIなし。"}),
     ("pet", {"pt": "casa/pet/index.html", "en": "casa/en/pet/index.html",
              "ja": "casa/ja/pet/index.html"}, CAPA + "can-my-dog-come.webp", None),
     ("gaste", {"pt": "casa/gaste-salario/index.html", "en": "casa/en/gaste-salario/index.html",
