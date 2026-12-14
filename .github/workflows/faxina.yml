@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "faxina-bot"
           git config user.email "faxina@againdex"
-          git add faxina/RELATORIO.md faxina/fila-releitura.json faxina/quarentena.json faxina/registro.json
+          git add faxina/RELATORIO.md faxina/quarentena.json faxina/registro.json
           git diff --cached --quiet || git commit -m "faxina: relatório da ronda"
           git push
       - name: Sobe o banco pro cofre da empresa
