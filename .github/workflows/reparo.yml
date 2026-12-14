@@ -1,0 +1,44 @@
+name: reparo-padrao
+# Vigia regressao publicada e repara o conhecido sozinho.
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  push:
+    paths:
+      - 'reparo/**'
+      - '.github/workflows/reparo.yml'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: reparo
+  cancel-in-progress: false
+jobs:
+  reparo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite com simulacao de regressao
+        run: python3 reparo/teste_reparo.py
+      - name: Ronda de reparo
+        id: ronda
+        run: python3 -m reparo.reparo || echo "humano=1" >> "$GITHUB_OUTPUT"
+      - name: Issue se defeito novo
+        if: steps.ronda.outputs.humano == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NUM=$(gh issue list --search '[reparo] in:title' --state open --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then gh issue edit "$NUM" --body-file reparo/relatorio.md;
+          else gh issue create --title '[reparo] defeito novo precisa de humano' --body-file reparo/relatorio.md; fi
+      - name: Grava reparo e estado
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "reparo: ronda padrao" reparo/estado.json reparo/relatorio.md reparo/relatorio.json diretorio/ casa/ board.json
