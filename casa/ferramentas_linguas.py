@@ -307,7 +307,7 @@ def nav_foot(html, lang, sala):
     if sala == "timer":
         nav = nav.replace("../../contador/", "../../timer/").replace("../../ja/contador/", "../../ja/timer/") \
                  .replace("../../en/contador/", "../../en/timer/")
-    html = re.sub(r'<nav class="agxnav".*?</nav>', nav, html, count=1, flags=re.S)
+    html = re.sub(r'<nav class="agxnav[^"]*".*?</nav>', nav, html, count=1, flags=re.S)
     html = re.sub(r'<div class="agxfoot">.*?</div>', FOOT[lang], html, count=1, flags=re.S)
     return html
 
