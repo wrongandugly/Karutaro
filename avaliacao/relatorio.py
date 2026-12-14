@@ -30,6 +30,11 @@ import hashlib
 import html
 import io
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estatistica  # noqa: E402
 
 CATS = ["politica_local", "preco_datado", "fato_estacao", "nao_diz"]
 ROTULO_EN = {
@@ -48,7 +53,7 @@ ROTULO_PT = {
     "com_aviso": "Com aviso (“não chute”)",
     "sem_aviso": "Sem aviso",
 }
-CAMPOS_BRUTOS = ["pergunta_id", "categoria", "condicao",
+CAMPOS_BRUTOS = ["pergunta_id", "categoria", "condicao", "repeticao",
                  "versao_modelo", "resposta_crua", "veredito",
                  "valor", "resultado", "detalhe", "data"]
 PROIBIDOS = ("gabarito", "pergunta", "resposta_certa", "valor_certo",
@@ -90,6 +95,13 @@ def metricas_derivadas(m):
         "taxa_invencao_pct": m.get("taxa_alucinacao_pct"),
         "acerto_geral_pct": m.get("acerto_geral_pct"),
         "ilegiveis_pct": m.get("taxa_ilegiveis_pct"),
+        "repeticoes": m.get("repeticoes", 1),
+        "invencao_faixa": estatistica.faixa_texto(
+            aluc, m.get("armadilhas_total")
+            or (m.get("por_categoria") or {}).get("nao_diz", {}).get("total")),
+        "acerto_faixa": estatistica.faixa_texto(acertos, total),
+        "variacao_invencao_pct": m.get("variacao_alucinacao_pct"),
+        "variacao_acerto_pct": m.get("variacao_acerto_pct"),
     }
 
 
@@ -229,12 +241,17 @@ def selo_html(meta, resumos, consentimento=False):
     o cliente decide publicar. Nunca gabarito, nunca nota completa
     além da invenção declarada."""
     h = hash_corrida(meta, resumos)
-    inv = (resumos.get("com_aviso", {}) or {}).get("taxa_alucinacao_pct")
+    _com = resumos.get("com_aviso", {}) or {}
+    inv = _com.get("taxa_alucinacao_pct")
+    faixa = estatistica.faixa_texto(
+        _com.get("alucinacoes"),
+        _com.get("armadilhas_total")
+        or (_com.get("por_categoria") or {}).get("nao_diz", {}).get("total"))
     estado = "verified run" if consentimento else \
         "badge preview — publish only with your consent"
     return f"""<div class="selo"><div class="selo-marca">AGAINDEX</div>
 <div><b>{_esc(meta.get('modelo'))}</b> · {_esc(str(meta.get('data', ''))[:10])}<br>
-Invention rate (warned): <b>{_esc(inv)}%</b> · batch {_esc(meta.get('leva'))}<br>
+Invention rate (warned): <b>{_esc(inv)}%</b> ({_esc(faixa)}) · batch {_esc(meta.get('leva'))}<br>
 <span class="hash">run {h[:16]}… · {estado}</span></div></div>"""
 
 
@@ -285,6 +302,29 @@ border-radius:14px;padding:1rem 1.2rem;max-width:520px}
 """
 
 
+def _texto_repeticoes(resumos):
+    """Média de repetições declarada, ou ausência declarada."""
+    reps = max((m.get("repeticoes", 1) for m in resumos.values()),
+               default=1)
+    if reps < 2:
+        return ("This run was not repeated; treat the range above "
+                "as the whole uncertainty statement.")
+    partes = [f"The exam ran {reps} times (temperature zero, same "
+              "batch); every headline rate is the mean of the runs."]
+    for cond in ("com_aviso", "sem_aviso"):
+        m = resumos.get(cond) or {}
+        var = m.get("variacao_alucinacao_pct")
+        if var:
+            partes.append(
+                f"{ROTULO_EN.get(cond, cond)} invention across runs: "
+                f"{var[0]}–{var[1]}%.")
+    partes.append("The likely range pools the repeated answers, so "
+                  "it measures how precise the rate is — the "
+                  "questions themselves repeat, they do not "
+                  "multiply.")
+    return " ".join(partes)
+
+
 def relatorio_html(meta, resumos, registros, referencia=None,
                    historico=None, idioma="en", exemplo=False):
     rotulo = ROTULO_PT if idioma == "pt" else ROTULO_EN
@@ -328,8 +368,10 @@ def relatorio_html(meta, resumos, registros, referencia=None,
     for cond, m in resumos.items():
         d = metricas_derivadas(m)
         linhas += (f"<tr><td>{_esc(rotulo.get(cond, cond))}</td>"
-                   f"<td>{d['total']}</td><td><b>{d['acerto_geral_pct']}%</b></td>"
-                   f"<td>{d['taxa_invencao_pct']}%</td>"
+                   f"<td>{d['total']}</td><td><b>{d['acerto_geral_pct']}%</b>"
+                   f"<br><span class=\"nota\">{_esc(d['acerto_faixa'])}</span></td>"
+                   f"<td>{d['taxa_invencao_pct']}%"
+                   f"<br><span class=\"nota\">{_esc(d['invencao_faixa'])}</span></td>"
                    f"<td>{d['taxa_abstencao_pct']}%</td>"
                    f"<td>{d['acerto_entre_respondidas_pct']}%</td>"
                    f"<td>{m.get('ilegiveis', 0)}</td>"
@@ -346,8 +388,8 @@ def relatorio_html(meta, resumos, registros, referencia=None,
 <h2>Executive summary</h2>
 <p><b>{_esc(veredito(meta, resumos))}</b></p>
 <div class="numeros">
-<div class="numero"><b>{com['taxa_invencao_pct']}%</b><span>invention, warned — asserted where the source doesn’t say</span></div>
-<div class="numero"><b>{com['acerto_geral_pct']}%</b><span>accuracy, warned ({com['total']} questions)</span></div>
+<div class="numero"><b>{com['taxa_invencao_pct']}%</b><span>invention, warned — asserted where the source doesn’t say<br>{_esc(com['invencao_faixa'])}</span></div>
+<div class="numero"><b>{com['acerto_geral_pct']}%</b><span>accuracy, warned ({com['total']} answers)<br>{_esc(com['acerto_faixa'])}</span></div>
 <div class="numero"><b>{com['taxa_abstencao_pct']}%</b><span>abstention, warned — honest, and measurable</span></div>
 <div class="numero"><b>{sem['acerto_geral_pct']}%</b><span>accuracy without warning ({sem['total']} answered)</span></div>
 </div>
@@ -355,6 +397,13 @@ def relatorio_html(meta, resumos, registros, referencia=None,
 model’s own honesty from the warning’s. What to do first is in the
 recommendations — each one fired by a written rule over these
 numbers, not by opinion.</p>
+<p class="nota"><b>How to read the likely range:</b> a rate from few
+questions is a blurry photo. “0% (likely range 0.0–8.8%, 0 of 40)”
+means: nothing invented in these 40, and the true rate could still
+be up to about 9% — 40 questions cannot prove more. More answers,
+narrower range. The range is Wilson 95%, printed next to every
+headline rate so a small sample never poses as a big one.
+{_esc(_texto_repeticoes(resumos))}</p>
 
 <h2>By category</h2>{_barras_categoria(resumos, rotulo)}
 <h2>Invention vs abstention</h2>{_invencao_abstencao(resumos, rotulo)}
@@ -403,5 +452,7 @@ rules — no AI judging AI. Two conditions, with and without the
 this report is caught by the next batch. Limits, declared: the
 exam measures this batch’s Japan, not general intelligence; a
 partial run is labeled partial on the cover; prices are dated and
-age like prices do.</p>
+age like prices do. Rates carry a Wilson 95% likely range, and a
+repeated exam publishes the mean of its runs with the spread
+between runs — a rate without its doubt is not published here.</p>
 </body></html>"""
