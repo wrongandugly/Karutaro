@@ -4,15 +4,39 @@ Rodada de **2026-12-15** (corte de produção: 2026-12-15). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **0**
-- Amostra revisada: **0** (alto risco: 0 · teto da rodada: 24)
-- Leituras de fonte: 0 · chamadas de olho: 0 (teto 0)
-- **Concordância: —** (0 concordam · 0 viraram dúvida · 0 sem conferência)
+- Candidatos na produção desde o corte: **280**
+- Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
+- Leituras de fonte: 20 · chamadas de olho: 0 (teto 0)
+- **Concordância: 84.6%** (11 concordam · 2 viraram dúvida · 11 sem conferência)
 
 ## A amostra, item a item
 
+- · sem conferência — ficha — 道の駅 笠岡ベイファーム (岡山県笠岡市) (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅 上州おにし (Permite pernoitar no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — Warner Bros. Studio Tour Tokyo – The Making of Harry Potter Official Website (Qual a estação de trem mais perto e como chegar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Estação está fechada ou em reforma?) (citação não confere verbatim na fonte relida)
+- ✓ concorda — ficha — 草津運動茶屋公園 (Está fechado ou em reforma?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — レストハウス まきば (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — Warner Bros. Studio Tour Tokyo – The Making of Harry Potter Official Website (Quais são as regras de entrada (criança, carrinho, bolsas)?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 宙畑 (Cachorro pode entrar? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 中野市立中野公園 (Estação fechada ou em reforma?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — は～とぽ～と大内 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 六合 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅 上州おにし (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — Warner Bros. Japan LLC (Preço dos ingressos (adulto e criança)) (campo sem marcador determinístico nesta v1)
+- · sem conferência — ficha — 道の駅 あわくらんど (岡山県英田郡西粟倉村) (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅六合（くに） (É permitido dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 道の駅 六合 (Tem banho ou onsen? Quanto custa?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 六合 (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ⚠ DÚVIDA — ficha — ハリー・ポッター ショップ オンライン ジャパン (Qual a estação de trem mais perto e como chegar?) (citação não confere verbatim na fonte relida)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅マップ 編集部 (Pode pernoitar no carro (車中泊)?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — THE FIVE RIVERS FINE GLAMPING SHIRASAWA (Cachorro pode entrar e tem área para cães?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 
-## Dúvidas abertas (20)
+## Dúvidas abertas (22)
 
 ### 1. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
 
@@ -152,6 +176,24 @@ RVパークには給電設備がついており、エンジンを切っても車
 10:00～21:00 ＜レストラン「和」＞ 11:00～20:00
 - **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
 
+### 21. [citacao_nao_confere] ficha — 道の駅よしおか温泉 (Estação está fechada ou em reforma?)
+
+- Aberta em 2026-12-15 · campo: status · fonte: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=4
+- **No banco:** veredito `nao` · citação: 営業時間 
+
+10:00～21:00 ＜レストラン「和」＞ 11:00～20:00
+12月31日（木） 営業時間10:00～18:00 レストラン11:00～15:00 ラストオーダー14:00
+1月1日（金） 営業時間10:00～18:00 レストラン営業時間 11:00～15:00 ラストオーダー14:00 1月14日（木）レストランは営業致します 11:00～15:00 ラストオーダー14:00
+12月の休館日  9日（水） 
+ 1月の休館日  １３日（水）１４日（木）
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
+### 22. [citacao_nao_confere] ficha — ハリー・ポッター ショップ オンライン ジャパン (Qual a estação de trem mais perto e como chegar?)
+
+- Aberta em 2026-12-15 · campo: estacao · fonte: https://harrypottershop.jp/?srsltid=AY6E962PtkYpx-mdJnh1uYf0AAGDxXzzezfWUdF3L8OHA5v3eoD41TZY
+- **No banco:** veredito `sim` · citação: キングズクロス駅にショップをオープンした後、旗艦店としてニューヨーク市フラットアイアン地区の中心部にハリー・ポッターニューヨークがオープンしました。9と3/4番線のフォト撮影スポットは、キングスクロス駅構内の当ショップのすぐ横です。
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
 ## Histórico de rodadas
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
@@ -176,6 +218,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-14 | 24 | 11 | 2 | 11 | 84.6% |
 | 2026-12-15 | 24 | 11 | 2 | 11 | 84.6% |
 | 2026-12-15 | 0 | 0 | 0 | 0 | — |
+| 2026-12-15 | 24 | 11 | 2 | 11 | 84.6% |
 
 ## Limites declarados
 
