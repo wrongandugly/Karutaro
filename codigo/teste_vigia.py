@@ -68,6 +68,15 @@ def montar_fixture(raiz):
     _escreve(raiz, ".github/workflows/bom.yml",
              "name: bom\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n")
+    _escreve(raiz, ".github/workflows/sem-ferramenta.yml",
+             "name: sem-ferramenta\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: python3 -m procedimentos.teste_procedimentos\n")
+    _escreve(raiz, ".github/workflows/com-ferramenta.yml",
+             "name: com-ferramenta\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: sudo apt-get install -y poppler-utils\n"
+             "      - run: python3 -m procedimentos.teste_procedimentos\n")
     _escreve(raiz, ".github/workflows/quebrado.yml",
              "name: quebrado\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n"
@@ -89,12 +98,23 @@ def main():
         placar = vigia.executar_ronda(raiz)
 
         # Portão YAML: 1 válido, 1 inválido — e o inválido é o do incidente.
-        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 2,
+        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 4,
                  str(placar["resumo"]))
         verifica("YAML: inválido detectado",
                  len(placar["yaml_falhas"]) == 1
                  and placar["yaml_falhas"][0]["arquivo"].endswith("quebrado.yml"),
                  str(placar["yaml_falhas"]))
+
+        # Portão ferramenta no runner: suíte de papel sem poppler reprova,
+        # com poppler passa (classe da fábrica de sondas, 2026-12-16).
+        verifica("ferramenta: workflow sem poppler detectado",
+                 len(placar["ferramentas_falhas"]) == 1
+                 and placar["ferramentas_falhas"][0]["arquivo"].endswith(
+                     "sem-ferramenta.yml"),
+                 str(placar["ferramentas_falhas"]))
+        verifica("ferramenta: resumo conta a falha",
+                 placar["resumo"]["ferramentas_falhas"] == 1,
+                 str(placar["resumo"]))
 
         boa = placar["familias"]["boa"]
         ruim = placar["familias"]["ruim"]

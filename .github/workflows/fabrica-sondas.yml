@@ -27,6 +27,13 @@ name: Fábrica de sondas — perguntas por molde a cada onda
 # portão de premissa, não defeito.
 
 on:
+  # Push neste arquivo roda a fábrica na hora — conserto no
+  # workflow se prova na mesma publicação, sem esperar a
+  # próxima onda (lição 2026-12-16: a fábrica nasceu sem
+  # poppler-utils e falhou 6/6 sem ninguém ver verde).
+  push:
+    paths:
+      - ".github/workflows/fabrica-sondas.yml"
   workflow_run:
     workflows:
       - "Procedimentos — leitor de procedimentos públicos (Piloto Chegar e Morar)"
@@ -53,6 +60,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Instala as ferramentas do olho de papel (poppler + tesseract jpn)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-jpn
       - name: Testes da família procedimentos
         run: |
           python3 -m procedimentos.teste_procedimentos

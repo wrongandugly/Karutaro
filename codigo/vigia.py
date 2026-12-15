@@ -18,7 +18,14 @@ Jarbas. 100% determinístico (zero LLM, zero olho). O vigia:
   4. vigia o padrão do incidente salva.py (UnicodeDecodeError ao
      ler .pyc binário como texto): leitura/escrita de TEXTO sem
      codificação declarada — open()/io.open() em modo texto sem
-     encoding=, Path.read_text()/write_text() sem encoding=.
+     encoding=, Path.read_text()/write_text() sem encoding=;
+  5. vigia a classe "ferramenta faltando no runner": workflow que
+     roda suíte da família procedimentos/papel (exige pdftotext)
+     sem instalar poppler-utils antes — a fábrica de sondas
+     nasceu sem a linha e falhou 6/6 desde 2026-12-04 sem nunca
+     fabricar (mesma classe do Pillow nos ícones, 2026-12-16:
+     teste passa na máquina de quem escreveu, reprova no runner
+     limpo onde ninguém instalou).
 
 Regras de ouro:
   - o vigia NUNCA conserta código alheio (v1): aponta o vermelho
@@ -227,6 +234,43 @@ def verificar_yamls(raiz):
     return len(arquivos), falhas
 
 
+# ------------------------------------------------- portão ferramenta no runner
+
+# Suítes que exigem pdftotext (poppler-utils) no ambiente: a família
+# procedimentos/papel lê PDF pelo olho de papel. Workflow que roda
+# qualquer uma sem instalar o pacote reprova no runner limpo.
+_SUITES_PAPEL = ("procedimentos.teste_procedimentos",
+                 "procedimentos.teste_fabrica",
+                 "procedimentos.teste_toquio",
+                 "papel.teste_papel")
+
+
+def verificar_ferramentas_workflows(raiz):
+    """Workflow com suíte de papel sem poppler-utils instalado antes.
+
+    Devolve lista de falhas [{arquivo, motivo}] com a prova: a suíte
+    nomeada no workflow e a ausência da linha de instalação.
+    """
+    pasta = raiz / ".github" / "workflows"
+    arquivos = sorted(list(pasta.glob("*.yml")) + list(pasta.glob("*.yaml"))) \
+        if pasta.exists() else []
+    falhas = []
+    for caminho in arquivos:
+        try:
+            texto = caminho.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        suites = [s for s in _SUITES_PAPEL if s in texto]
+        if suites and "poppler-utils" not in texto:
+            falhas.append({
+                "arquivo": str(caminho.relative_to(raiz)),
+                "motivo": ("roda " + ", ".join(suites) +
+                           " (exige pdftotext) sem instalar poppler-utils "
+                           "antes — reprova no runner limpo"),
+            })
+    return falhas
+
+
 # ---------------------------------------------------------------- portão import
 
 _PROBE_CARREGADOR = (
@@ -344,11 +388,12 @@ def verificar_codificacao(raiz, familias):
 # ---------------------------------------------------------------- a ronda
 
 def executar_ronda(raiz):
-    """Roda os quatro portões e devolve o placar estruturado."""
+    """Roda os cinco portões e devolve o placar estruturado."""
     familias = descobrir_familias(raiz)
     entrada = scripts_de_entrada(raiz, familias)
 
     total_yaml, falhas_yaml = verificar_yamls(raiz)
+    falhas_ferramentas = verificar_ferramentas_workflows(raiz)
     achados_cod = verificar_codificacao(raiz, familias)
 
     placar_familias = {}
@@ -414,8 +459,10 @@ def executar_ronda(raiz):
             "suites_ok": tot_suites_ok,
             "suites_total": tot_suites,
             "achados_codificacao": sum(len(v) for v in achados_cod.values()),
+            "ferramentas_falhas": len(falhas_ferramentas),
         },
         "yaml_falhas": falhas_yaml,
+        "ferramentas_falhas": falhas_ferramentas,
         "familias": placar_familias,
     }
 
@@ -443,6 +490,8 @@ def gerar_relatorio(placar):
         f"- **Suítes: {r['suites_ok']}/{r['suites_total']} verdes**",
         f"- **Achados do padrão salva.py (texto sem encoding): "
         f"{r['achados_codificacao']}**",
+        f"- **Workflows sem ferramenta do runner (poppler-utils): "
+        f"{r.get('ferramentas_falhas', 0)}**",
         "",
         "Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há "
         "achado de codificação ou a família não tem suíte · 🔴 import ou "
@@ -452,6 +501,10 @@ def gerar_relatorio(placar):
     if placar["yaml_falhas"]:
         linhas += ["", "## 🔴 YAMLs inválidos", ""]
         for falha in placar["yaml_falhas"]:
+            linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
+    if placar.get("ferramentas_falhas"):
+        linhas += ["", "## 🔴 Workflow sem ferramenta no runner", ""]
+        for falha in placar["ferramentas_falhas"]:
             linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
     linhas += ["", "## Por família", ""]
     for nome in sorted(placar["familias"]):
@@ -479,7 +532,7 @@ def gerar_relatorio(placar):
         linhas.append("")
     linhas += [
         "---",
-        "Método: os quatro portões do vigia — YAML com parser de verdade,",
+        "Método: os cinco portões do vigia — YAML com parser de verdade,",
         "import-test real (não só compilação), suítes de todas as famílias",
         "e o padrão dos incidentes nomeados (ver codigo/README.md).",
         "O vigia nunca apaga nada e só escreve codigo/RELATORIO.md e",
