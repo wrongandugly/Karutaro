@@ -713,7 +713,7 @@ def montar(lugares, fichas, cafes=None, estacionados=None, lang='pt'):
     pagina = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../pwa/banhos-pt.webmanifest"><meta name="theme-color" content="#17616b"><link rel="apple-touch-icon" href="../icons/salas/banhos-apple.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Banhos"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){{}});</script>
+<link rel="manifest" href="../pwa/banhos-pt.webmanifest?v=v2"><meta name="theme-color" content="#17616b"><link rel="apple-touch-icon" href="../icons/salas/banhos-apple-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Banhos"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){{}});</script>
 <title>AGAINDEX — Banhos: onsen de uso diurno ({nomes_prefs})</title>
 <style>{CSS}</style></head><body><div class="wrap">
 <nav class="agxnav" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX</a><span class="agxlinks"><a href="../casa/">Casa</a><a href="../casa/#salas">Salas</a><a href="../diretorio/michi-no-eki.html">Estações</a><a href="../diretorio/banhos.html" aria-current="page">Banhos</a><a href="../jvgt/placar.html">Placar</a><a class="agxemp" href="../empresa/" title="Para empresas">Empresas ↗</a></span></nav>

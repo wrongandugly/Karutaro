@@ -276,7 +276,7 @@ def gerar(lang):
         raise SystemExit(f"carta/{lang}: frases PT não encontradas: {faltando}")
     # caminhos: casa/carta/ -> casa/<lang>/sunday-letter/ (um nível a mais)
     for velho, novo in [
-        ('href="../../pwa/carta-pt.webmanifest"', f'href="../../../pwa/carta-{lang}.webmanifest"'),
+        ('href="../../pwa/carta-pt.webmanifest?v=v2"', f'href="../../../pwa/carta-{lang}.webmanifest?v=v2"'),
         ('href="../../icons/', 'href="../../../icons/'),
         ("register('../../sw.js',", "register('../../../sw.js',"),
         ('"../../dados/metricas.json"', '"../../../dados/metricas.json"'),

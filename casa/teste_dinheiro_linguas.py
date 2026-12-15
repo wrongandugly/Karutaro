@@ -100,7 +100,7 @@ for sala, (fonte, tpl) in SALAS.items():
         quebrados = []
         for href in re.findall(r'href="([^"#]+)"', html):
             if href.startswith(("http", "mailto:", "data:", "${", "'")): continue
-            alvo = os.path.normpath(os.path.join(base, href.split("#")[0]))
+            alvo = os.path.normpath(os.path.join(base, href.split("#")[0].split("?")[0]))
             if href.endswith("/"):
                 alvo = os.path.join(alvo, "index.html")
             if not os.path.exists(alvo):

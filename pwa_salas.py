@@ -29,6 +29,10 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://wrongandugly.github.io/Karutaro/"
 LINGUAS = ("pt", "en", "ja")
 LANG_MANIFESTO = {"pt": "pt-BR", "en": "en", "ja": "ja"}
+# Nome de arquivo do ícone carrega versão: trocar o desenho sem trocar
+# o endereço faz Android/Chrome reaproveitar o ícone velho do cache na
+# reinstalação (provado 16/12, WeatherFit). Desenho novo = versão nova.
+VERSAO_ICONE = "v2"
 
 
 def _sala(chave, paginas, nomes, capa=None, rotulo=None, cor="#111111",
@@ -359,11 +363,11 @@ def manifesto(sala, lang):
         ]
     else:
         icones = [
-            {"src": f"../icons/salas/{icone}-192.png", "sizes": "192x192",
+            {"src": f"../icons/salas/{icone}-192-{VERSAO_ICONE}.png", "sizes": "192x192",
              "type": "image/png", "purpose": "any"},
-            {"src": f"../icons/salas/{icone}-512.png", "sizes": "512x512",
+            {"src": f"../icons/salas/{icone}-512-{VERSAO_ICONE}.png", "sizes": "512x512",
              "type": "image/png", "purpose": "any"},
-            {"src": f"../icons/salas/{icone}-maskable-512.png",
+            {"src": f"../icons/salas/{icone}-maskable-512-{VERSAO_ICONE}.png",
              "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]
     return {
@@ -471,12 +475,12 @@ def _limpar_pwa_antigo(html):
 
 def bloco_html(pagina, sala, lang, tipo):
     manifesto_href = _href_relativo(
-        pagina, caminho_manifesto(sala["chave"], lang))
+        pagina, caminho_manifesto(sala["chave"], lang)) + "?v=" + VERSAO_ICONE
     if sala["icone"] == "casa":
         apple = _href_relativo(pagina, "icons/apple-touch-icon.png")
     else:
         apple = _href_relativo(
-            pagina, f"icons/salas/{sala['icone']}-apple.png")
+            pagina, f"icons/salas/{sala['icone']}-apple-{VERSAO_ICONE}.png")
     sw = _href_relativo(pagina, "sw.js")
     curto = sala["nomes"][lang][1]
     rotulo = "SALA" if tipo == "sala" else "CASA"
@@ -934,11 +938,11 @@ def gerar_icones():
     for sala in SALAS:
         destino = os.path.join(RAIZ, "icons", "salas")
         arquivos = {
-            f"{sala['icone']}-512.png": _icone_sala(sala, 512),
-            f"{sala['icone']}-192.png": _icone_sala(sala, 192),
-            f"{sala['icone']}-maskable-512.png": _icone_sala(
+            f"{sala['icone']}-512-{VERSAO_ICONE}.png": _icone_sala(sala, 512),
+            f"{sala['icone']}-192-{VERSAO_ICONE}.png": _icone_sala(sala, 192),
+            f"{sala['icone']}-maskable-512-{VERSAO_ICONE}.png": _icone_sala(
                 sala, 512, maskable=True),
-            f"{sala['icone']}-apple.png": _icone_sala(sala, 180),
+            f"{sala['icone']}-apple-{VERSAO_ICONE}.png": _icone_sala(sala, 180),
         }
         for nome, im in arquivos.items():
             caminho = os.path.join(destino, nome)

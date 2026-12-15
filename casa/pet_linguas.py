@@ -620,8 +620,8 @@ def gerar(lang):
     html = html.replace(".replace('.', ',')", "")
     # caminhos: casa/pet/ -> casa/<lang>/pet/ (um nível a mais)
     html = html.replace('src="../capas/', 'src="../../capas/')
-    html = html.replace("../../pwa/pet-pt.webmanifest",
-                        f"../../../pwa/pet-{lang}.webmanifest")
+    html = html.replace("../../pwa/pet-pt.webmanifest?v=v2",
+                        f"../../../pwa/pet-{lang}.webmanifest?v=v2")
     html = html.replace("../../icons/", "../../../icons/")
     html = html.replace("register('../../sw.js')",
                         "register('../../../sw.js')")

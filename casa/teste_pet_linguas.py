@@ -35,7 +35,7 @@ for lang, html in paginas.items():
     confere("agx-build" in html and "2026-12-12-pet" in html, f"pet/{lang} carimbo de versão")
     confere('href="../../pet/">PT</a>' in html, f"pet/{lang} seletor volta ao PT")
     confere("../../capas/can-my-dog-come.webp" in html, f"pet/{lang} capa no caminho certo")
-    confere(f"../../../pwa/pet-{lang}.webmanifest" in html, f"pet/{lang} manifest da sala no caminho certo")
+    confere(f"../../../pwa/pet-{lang}.webmanifest?v=v2" in html, f"pet/{lang} manifest da sala no caminho certo")
 
 confere('href="../en/pet/">EN</a>' in pt and 'href="../ja/pet/">日本語</a>' in pt,
         "pet PT seletor EN/日本語")

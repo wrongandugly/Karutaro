@@ -723,7 +723,7 @@ MODELO = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="%%raiz%%pwa/garra-%%pwa_lang%%.webmanifest"><meta name="theme-color" content="#7b2d8b"><link rel="apple-touch-icon" href="%%raiz%%icons/salas/garra-apple.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="%%pwa_titulo%%"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('%%raiz%%sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+<link rel="manifest" href="%%raiz%%pwa/garra-%%pwa_lang%%.webmanifest?v=v2"><meta name="theme-color" content="#7b2d8b"><link rel="apple-touch-icon" href="%%raiz%%icons/salas/garra-apple-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="%%pwa_titulo%%"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('%%raiz%%sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
 <title>%%titulo%%</title>
 <meta name="description" content="%%desc%%">
 <style>%%CSS%%</style>
