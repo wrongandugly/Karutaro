@@ -36,8 +36,10 @@ def chave(texto):
 
 
 def textos_da_pagina():
-    """Notas (b.nota), especialidades (e) e curiosidades (cur)
-    únicas da página PT."""
+    """Notas (b.nota), especialidades (e), curiosidades (cur)
+    e horários (h) únicos da página PT. Horário entrou em
+    2026-12-16: o campo h escapava em português nas páginas
+    EN/JP (mesma classe das notas)."""
     html = PAGINA_PT.read_text(encoding="utf-8")
     m = re.search(r"const DATA = (.*?);\nconst COORDS", html, re.S)
     if not m:
@@ -52,6 +54,8 @@ def textos_da_pagina():
                 textos.add(b["nota"])
             if v.get("e"):
                 textos.add(v["e"])
+            if v.get("h"):
+                textos.add(v["h"])
             for curiosidade in s.get("cur") or []:
                 textos.add(curiosidade)
     return textos
@@ -92,10 +96,13 @@ def _chamar(modelo, prompt, api_key):
 def traduzir_lote(lote, api_key):
     items = [{"id": i, "pt": t} for i, t in enumerate(lote)]
     prompt = (
-        "Translate each Portuguese note about a Japanese michi-no-eki "
+        "Translate each Portuguese text (note, specialty, curiosity or "
+        "opening-hours line) about a Japanese michi-no-eki "
         "roadside station into natural English (en) and natural Japanese "
-        "(ja). Rules: keep every proper name, number, price, URL and "
-        "Japanese term exactly as in the original; do not add or drop "
+        "(ja). Rules: keep every proper name, number, time, price, URL and "
+        "Japanese term exactly as in the original; month abbreviations "
+        "(jan fev mar abr mai jun jul ago set out nov dez) become the "
+        "month name/abbreviation of each language; do not add or drop "
         "facts; keep seals like NÃO DIZ / PODE / NÃO PODE as NOT STATED / "
         "CAN / CAN'T in English and 記載なし / できる / できない in "
         "Japanese; no Portuguese words left in either translation (proper "

@@ -692,10 +692,12 @@ def _localizar_valor_dado(valor, lang, chave=None):
         return CENARIO_DADO[valor][idx]
     if chave == "tipo" and valor in TIPO_BANHO_DADO:
         return TIPO_BANHO_DADO[valor][idx]
-    if chave in ("nota", "e", "cur"):
-        # nota, especialidade e curiosidade: tradução guardada pelo
-        # robô (chave = hash do texto PT). Sem tradução, o texto
-        # PT segue e o vigia reprova a publicação.
+    if chave in ("nota", "e", "cur", "h"):
+        # nota, especialidade, curiosidade e horário: tradução
+        # guardada pelo robô (chave = hash do texto PT). Sem
+        # tradução, o texto PT segue e o vigia reprova a
+        # publicação. (Horário entrou em 2026-12-16: "loja
+        # direta 8:30–17:00 (fim de abr–out)" escapava em EN/JP.)
         chave_hash = hashlib.sha256(
             valor.encode("utf-8")).hexdigest()[:16]
         traducao = _traducoes_notas().get(chave_hash)

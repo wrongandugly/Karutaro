@@ -15,6 +15,9 @@ Regras provadas aqui, sobre as páginas PUBLICADAS:
   toda nota/especialidade PT tem tradução guardada em
   diretorio/notas-traducoes.json e a página EN/JP embute a
   tradução, nunca o texto PT;
+- horário (campo h) traduzido em EN/JP, estação a estação
+  (resíduo da mesma classe, achado em 2026-12-16: "loja
+  direta 8:30–17:00 (fim de abr–out)" em EN/JP);
 - cenário do dado nativo em EN/JP;
 - PT = EN = JP em estações, fichas montadas e identidade;
 - contagens das três páginas == diretorio/resumo.json;
@@ -67,6 +70,7 @@ def _contas(dado):
                            if s.get("v") and s["v"].get("e")],
         "curiosidades": [c for s in stations
                          for c in s.get("cur") or []],
+        "horarios": [(s.get("v") or {}).get("h") for s in stations],
         "cenarios": sorted({s["v"]["c"] for s in stations
                             if s.get("v") and s["v"].get("c")}),
     }
@@ -104,7 +108,8 @@ import hashlib as _hashlib
 _trad = linguas._traducoes_notas()
 _textos_pt = (set(contas["pt"]["notas"])
               | set(contas["pt"]["especialidades"])
-              | set(contas["pt"]["curiosidades"]))
+              | set(contas["pt"]["curiosidades"])
+              | {h for h in contas["pt"]["horarios"] if h})
 _sem = [t for t in _textos_pt
         if _hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
         not in _trad]
@@ -130,6 +135,24 @@ for lang in ("en", "ja"):
     ok("note in Portuguese" not in htmls[lang]
        and "メモはポルトガル語" not in htmls[lang],
        f"{lang.upper()}: sem rótulo de nota em português")
+    # horário estação a estação == tradução guardada do PT
+    _h_ruins = 0
+    for _h_pt, _h_lang in zip(contas["pt"]["horarios"],
+                              contas[lang]["horarios"]):
+        if not _h_pt:
+            if _h_lang:
+                _h_ruins += 1
+            continue
+        _tr = _trad.get(
+            _hashlib.sha256(_h_pt.encode("utf-8")).hexdigest()[:16],
+            {})
+        if _h_lang != _tr.get(lang):
+            _h_ruins += 1
+    _h_total = sum(1 for h in contas["pt"]["horarios"] if h)
+    ok(_h_ruins == 0,
+       f"{lang.upper()}: horário traduzido estação a estação "
+       f"({_h_total} horários, {_h_ruins} resíduo(s) — robô "
+       f"diretorio/traduzir_notas.py traduz)")
 ok(not set(contas["en"]["cenarios"]) & set(linguas.CENARIO_DADO),
    f"EN: cenário do dado nativo ({contas['en']['cenarios']})")
 ok(not set(contas["ja"]["cenarios"]) & set(linguas.CENARIO_DADO),
