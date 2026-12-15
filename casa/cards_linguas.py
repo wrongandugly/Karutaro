@@ -526,6 +526,8 @@ def gerar(lang):
         raise SystemExit(f"cards/{lang}: frases PT não encontradas: {faltando}")
     # caminhos relativos: casa/cards/ -> casa/<lang>/cards/ (um nível a mais)
     html = html.replace("../../manifest.webmanifest", "../../../manifest.webmanifest")
+    html = html.replace('href="../../empresa/"', 'href="../../../empresa/"')
+    html = html.replace('href="../../casa/"', 'href="../../../casa/"')
     html = html.replace("../../icons/", "../../../icons/")
     html = html.replace("register('../../sw.js')", "register('../../../sw.js')")
     html = html.replace("</head>", '<meta name="agx-build" content="2026-12-12">\n</head>', 1)

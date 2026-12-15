@@ -12,7 +12,7 @@ confere(r.returncode == 0, "vigia: JP/EN em dia com a fonte PT")
 def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 pt = ler("casa/listas/index.html")
 paginas = {"ja": ler("casa/ja/weekly-lists/index.html"), "en": ler("casa/en/weekly-lists/index.html")}
-marcadores = {'ja': ['証明済みバンクから生まれるリスト', '貸切風呂のある温泉', '記載なし', '無料シャワーのカフェ', '2026年12月10日'], 'en': ['Lists born from the proven bank', 'Onsen with a private bath', 'NOT STATED', 'Free-shower cafes', 'Dec 10, 2026']}
+marcadores = {'ja': ['確かめたデータから生まれた6つのリスト', '記載なし'], 'en': ['Six lists born from the proven bank', 'NOT STATED']}
 residuos = ['Listas que nascem', 'Tem banho privativo', 'ver a ficha', 'lido em', 'aceita visita de um dia', 'NÃO DIZ']
 for lang, html in paginas.items():
     confere(f'lang="{lang}"' in html, f"listas/{lang} lang certo")
@@ -20,7 +20,7 @@ for lang, html in paginas.items():
         confere(m in html, f"listas/{lang} marcador {m!r}")
     for res in residuos:
         confere(res not in html, f"listas/{lang} sem resíduo {res!r}")
-    confere("agx-build" in html and "2026-12-12-listas" in html, f"listas/{lang} carimbo")
+    confere("agx-build" in html and "2026-12-15-listas" in html, f"listas/{lang} carimbo")
     confere('href="../../listas/"' in html,
             f"listas/{lang} seletor volta ao PT")
 confere('href="en/weekly-lists/"' in pt and 'href="ja/weekly-lists/"' in pt or

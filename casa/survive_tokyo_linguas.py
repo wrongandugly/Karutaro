@@ -384,7 +384,7 @@ def gerar(lang):
         "var BEST=" + json.dumps(BEST[lang], ensure_ascii=False) + ";\nfunction pintaMelhor(){", 1)
     html = html.replace('"+m.modo+"', '"+(BEST[m.modo]||m.modo)+"')
     html = html.replace('"+m.estilo+"', '"+(BEST[m.estilo]||m.estilo)+"')
-    html = re.sub(r'<nav class="agxnav".*?</nav>', nav(lang), html, count=1, flags=re.S)
+    html = re.sub(r'<nav class="agxnav[^"]*"[^>]*>.*?</nav>', nav(lang), html, count=1, flags=re.S)
     html = re.sub(r'<div class="agxfoot">.*?</div>', FOOT[lang], html, count=1, flags=re.S)
     html = html.replace("</head>", '<meta name="agx-build" content="2026-12-12">\n</head>', 1)
     destino = os.path.join(RAIZ, "casa", lang, "survive-tokyo", "index.html")
