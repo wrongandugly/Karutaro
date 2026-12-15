@@ -35,9 +35,9 @@ GRUPOS = [
         "ja": "Againdexの家：本物の日本を確かめたデータの部屋。できる・できない、いくら、いまの空。ポルトガル語・英語・日本語で。"}),
     ("weatherfit", {"pt": "casa/weatherfit.html", "en": "casa/en/weatherfit.html",
                     "ja": "casa/ja/weatherfit.html"}, CAPA + "weatherfit.webp", {
-        "pt": "O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada.",
-        "en": "The house's good morning: rain with an hour on it, feels-like up front, dog, fishing and the rest of the day — real data sealed, fiction labeled.",
-        "ja": "家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。"}),
+        "pt": "O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte.",
+        "en": "The house's good morning: rain with an hour on it, feels-like up front, dog, fishing and the rest of the day — a useful tip read from the weather right now, sealed and sourced.",
+        "ja": "家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。"}),
     ("cards", {"pt": "casa/cards/index.html", "en": "casa/en/cards/index.html",
                "ja": "casa/ja/cards/index.html"}, CAPA + "collect-it.webp", None),
     ("contador", {"pt": "casa/contador/index.html", "en": "casa/en/contador/index.html",
