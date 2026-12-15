@@ -133,6 +133,34 @@ def aplicar(html, lingua, v, hoje):
     return html
 
 
+MESES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def aplicar_empresa(html, lingua, v, hoje):
+    """Número de fatos da vitrine Empresas (EN/JP) a partir de
+    dados/metricas.json. Nasceu em 2026-12-16: métricas subiram
+    pra 6.787 e a vitrine seguia 6.545 — linguas-regenera
+    vermelha pela suíte da carta. Número da venda nunca velho."""
+    f = fmt(v["fatos"], ",")
+    if lingua == "en":
+        padrao = (r"<b>[\d.,]+</b><span>verified facts in the bank "
+                  r"\([^)]*\)</span>")
+        novo = (f"<b>{f}</b><span>verified facts in the bank "
+                f"({MESES_EN[hoje.month - 1]} {hoje.day}, "
+                f"{hoje.year})</span>")
+    else:
+        padrao = (r"<b>[\d.,]+</b><span>件の検証済み事実"
+                  r"（[^）]*）</span>")
+        novo = (f"<b>{f}</b><span>件の検証済み事実"
+                f"（{hoje.year}年{hoje.month}月{hoje.day}日時点）"
+                "</span>")
+    html, n = re.subn(padrao, novo, html, count=1)
+    if n != 1:
+        raise ValueError(f"empresa/{lingua}: trecho nao achado")
+    return html
+
+
 def main():
     valores = ler_fontes()
     faltando = [k for k, v in valores.items() if v is None]
@@ -147,6 +175,10 @@ def main():
     for rel, lingua in alvos:  # primeiro calcula tudo; so depois escreve
         html = (RAIZ / rel).read_text(encoding="utf-8")
         novos[rel] = aplicar(html, lingua, valores, hoje)
+    for rel, lingua in [("empresa/index.html", "en"),
+                        ("empresa/ja/index.html", "ja")]:
+        html = (RAIZ / rel).read_text(encoding="utf-8")
+        novos[rel] = aplicar_empresa(html, lingua, valores, hoje)
     for rel, html in novos.items():
         (RAIZ / rel).write_text(html, encoding="utf-8")
     print("letreiro:", valores, "conferido em", hoje.isoformat())
