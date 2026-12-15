@@ -10,7 +10,9 @@ entra a dica da aba aberta lida do tempo na hora, com hora e dado
 que a geraram — talismã/sorte/ficção não voltam.
 Dias clicáveis + veredito hora em hora (15/12): hoje/amanhã/depois
 trocam a página inteira; veredito do topo resume as viradas por
-hora e cada hora carrega veredito curto — genérico do dia não volta."""
+hora e cada hora carrega veredito curto — genérico do dia não volta.
+Faixa atravessa a meia-noite (15/12): hoje mostra as próximas 12
+horas entrando na madrugada — cortar às 23h não volta."""
 import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -48,8 +50,11 @@ for lang, html in paginas.items():
     confere("visibilitychange" in html and "15 * 60 * 1000" in html,
             f"weatherfit/{lang} atualiza ao voltar e a cada 15 min")
     confere("geocoding-api.open-meteo.com" in html, f"weatherfit/{lang} busca manual de lugar")
-    confere("agx-build" in html and "2026-12-15-weatherfit-dias-hora" in html,
+    confere("agx-build" in html and "2026-12-15-weatherfit-meia-noite" in html,
             f"weatherfit/{lang} carimbo")
+    confere("geral.slice(refGeral, refGeral + 12)" in html
+            and "atravessando a meia-noite" in html,
+            f"weatherfit/{lang} faixa de hoje atravessa a meia-noite, sem cortar às 23h")
     confere('id="data-hoje"' in html and "data_topo" in html and "dias_longos" in html,
             f"weatherfit/{lang} data no topo")
     confere("forecast_days=6" in html and "listaDias" in html and 'id="dias"' in html,
