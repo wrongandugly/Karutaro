@@ -9,10 +9,13 @@ módulo guarda essa moldura: frases escritas em inglês e em
 japonês (rascunho dos olhos gratuitos da frota, revisão de tom
 e verdade do Jarbas) aplicadas sobre a página PT gerada, sem
 tocar em número, citação japonesa nem veredito. Dentro do
-bloco DATA, a nota detalhada ainda nasce em português e é
-rotulada como tal na moldura; os SELOS dentro dela, porém,
-são sempre nativos — selo em português em página EN/JP é
-resíduo e a suíte diretorio/teste_estacoes_vigia.py reprova.
+bloco DATA, a nota detalhada e a especialidade nascem em
+português e saem traduzidas de diretorio/notas-traducoes.json
+(robô diretorio/traduzir_notas.py; 2026-12-16, cobrança do
+Fabricio: língua pela metade não vale). Nota sem tradução
+guardada fica em português SEM rótulo de desculpa e a suíte
+diretorio/teste_estacoes_vigia.py reprova — a montagem não
+publica até o robô traduzir.
 
 Selos: EN CAN / CAN’T / NOT STATED · JP できる / できない /
 記載なし — o NÃO DIZ preservado sem inventar veredito.
@@ -200,11 +203,8 @@ FRASES = [
     ("<b>NÃO DIZ</b> — o registro oficial não informa. Está na fila de leitura do Karutaro.",
      "<b>NOT STATED</b> — the official registry doesn’t say. It’s in Karutaro’s reading queue.",
      "<b>記載なし</b> — 公式登録に情報がありません。Karutaroの確認待ちの列に入っています。"),
-    ("(b.nota? '<br><span class=\"note\">'+esc(b.nota)",
-     "(b.nota? '<br><span class=\"note\">(note in Portuguese) '+esc(b.nota)",
-     "(b.nota? '<br><span class=\"note\">（メモはポルトガル語）'+esc(b.nota)"),
-    ("Especialidade local?", "Local specialty? (note in Portuguese)",
-     "地元の特産品は？（メモはポルトガル語）"),
+    ("Especialidade local?", "Local specialty?",
+     "地元の特産品は？"),
     ("<b>NÃO DIZ</b> — a leitura atual desta estação (banho · pernoite · pet · fechamento) não cobre a especialidade.",
      "<b>NOT STATED</b> — this station’s current reading (bath · overnight · pets · closure) doesn’t cover specialties.",
      "<b>記載なし</b> — 現在の確認（お風呂・車中泊・ペット・休業）では特産品を扱っていません。"),
@@ -638,8 +638,7 @@ PREF_ROMAJI = ["Hokkaido", "Aomori", "Iwate", "Miyagi", "Akita",
 
 
 # Selos que podem aparecer DENTRO do dado embutido (nota do
-# banho etc.). A nota detalhada segue em português rotulado,
-# mas o selo é vocabulário da casa e sai sempre nativo.
+# banho etc.): vocabulário da casa, sempre nativo.
 SELOS_DADO = [
     ("SEGUNDO A FONTE", "PER THE NAMED SOURCE", "出典によると"),
     ("PODE, COM CONDIÇÃO", "CAN, WITH A CONDITION", "条件つきでできる"),
@@ -667,6 +666,19 @@ TIPO_BANHO_DADO = {
 }
 
 
+_TRADUCOES_NOTAS = None
+
+
+def _traducoes_notas():
+    global _TRADUCOES_NOTAS
+    if _TRADUCOES_NOTAS is None:
+        arquivo = (Path(__file__).resolve().parent
+                   / "notas-traducoes.json")
+        _TRADUCOES_NOTAS = (json.loads(arquivo.read_text(
+            encoding="utf-8")) if arquivo.exists() else {})
+    return _TRADUCOES_NOTAS
+
+
 def _localizar_valor_dado(valor, lang, chave=None):
     idx = 0 if lang == "en" else 1
     if isinstance(valor, dict):
@@ -680,6 +692,15 @@ def _localizar_valor_dado(valor, lang, chave=None):
         return CENARIO_DADO[valor][idx]
     if chave == "tipo" and valor in TIPO_BANHO_DADO:
         return TIPO_BANHO_DADO[valor][idx]
+    if chave in ("nota", "e", "cur"):
+        # nota, especialidade e curiosidade: tradução guardada pelo
+        # robô (chave = hash do texto PT). Sem tradução, o texto
+        # PT segue e o vigia reprova a publicação.
+        chave_hash = hashlib.sha256(
+            valor.encode("utf-8")).hexdigest()[:16]
+        traducao = _traducoes_notas().get(chave_hash)
+        if traducao and traducao.get(lang):
+            return traducao[lang]
     texto = valor
     for pt, en, ja in SELOS_DADO:
         texto = texto.replace(pt, en if lang == "en" else ja)
@@ -712,8 +733,8 @@ def transformar(html, lang, pagina):
     if lang not in ("en", "ja"):
         return html
     idx = 1 if lang == "en" else 2
-    # o bloco DATA das estações é DADO (notas em PT rotuladas na
-    # moldura): a moldura não entra nele, senão corrompe a nota.
+    # o bloco DATA das estações é DADO: a moldura não entra nele,
+    # senão corrompe a nota.
     # Exceção estrutural: os selos dentro do dado são localizados
     # por localizar_dado_estacoes (JSON parseado, nunca troca
     # cega de texto na página inteira).

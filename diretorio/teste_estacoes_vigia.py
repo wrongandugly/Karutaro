@@ -10,6 +10,11 @@ silêncio.
 
 Regras provadas aqui, sobre as páginas PUBLICADAS:
 - EN/JP sem selo em português em lugar nenhum (moldura e dado);
+- nota detalhada e especialidade traduzidas em EN/JP (nada de
+  português rotulado — cobrança do Fabricio em 2026-12-16):
+  toda nota/especialidade PT tem tradução guardada em
+  diretorio/notas-traducoes.json e a página EN/JP embute a
+  tradução, nunca o texto PT;
 - cenário do dado nativo em EN/JP;
 - PT = EN = JP em estações, fichas montadas e identidade;
 - contagens das três páginas == diretorio/resumo.json;
@@ -58,6 +63,10 @@ def _contas(dado):
         "notas": [s["v"]["b"]["nota"] for s in stations
                   if s.get("v") and isinstance(s["v"].get("b"), dict)
                   and s["v"]["b"].get("nota")],
+        "especialidades": [s["v"]["e"] for s in stations
+                           if s.get("v") and s["v"].get("e")],
+        "curiosidades": [c for s in stations
+                         for c in s.get("cur") or []],
         "cenarios": sorted({s["v"]["c"] for s in stations
                             if s.get("v") and s["v"].get("c")}),
     }
@@ -90,6 +99,37 @@ for lang in ("en", "ja"):
     ok(len(contas[lang]["notas"]) > 0,
        f"{lang.upper()}: notas do dado presentes "
        f"({len(contas[lang]['notas'])}) — parser não vazio")
+# ---- nota e especialidade traduzidas (2026-12-16) ----
+import hashlib as _hashlib
+_trad = linguas._traducoes_notas()
+_textos_pt = (set(contas["pt"]["notas"])
+              | set(contas["pt"]["especialidades"])
+              | set(contas["pt"]["curiosidades"]))
+_sem = [t for t in _textos_pt
+        if _hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
+        not in _trad]
+ok(not _sem,
+   f"NOTAS: toda nota/especialidade PT tem tradução guardada "
+   f"({len(_textos_pt)} textos, {len(_sem)} sem tradução — "
+   f"robô diretorio/traduzir_notas.py traduz)")
+for lang in ("en", "ja"):
+    _iguais = [t for t in contas[lang]["notas"]
+               + contas[lang]["especialidades"]
+               + contas[lang]["curiosidades"] if t in _textos_pt]
+    ok(not _iguais,
+       f"{lang.upper()}: nenhuma nota/especialidade em português "
+       f"embutida ({len(_iguais)} resíduo(s))")
+    ok(len(contas[lang]["notas"]) == len(contas["pt"]["notas"])
+       and len(contas[lang]["especialidades"])
+       == len(contas["pt"]["especialidades"])
+       and len(contas[lang]["curiosidades"])
+       == len(contas["pt"]["curiosidades"]),
+       f"{lang.upper()}: notas {len(contas[lang]['notas'])} e "
+       f"especialidades {len(contas[lang]['especialidades'])} "
+       f"== PT")
+    ok("note in Portuguese" not in htmls[lang]
+       and "メモはポルトガル語" not in htmls[lang],
+       f"{lang.upper()}: sem rótulo de nota em português")
 ok(not set(contas["en"]["cenarios"]) & set(linguas.CENARIO_DADO),
    f"EN: cenário do dado nativo ({contas['en']['cenarios']})")
 ok(not set(contas["ja"]["cenarios"]) & set(linguas.CENARIO_DADO),

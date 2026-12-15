@@ -24,6 +24,8 @@ on:
       - 'diretorio/teste_linguas.py'
       - 'diretorio/teste_estacoes_vigia.py'
       - 'diretorio/piso-cobertura.json'
+      - 'diretorio/notas-traducoes.json'
+      - 'diretorio/traduzir_notas.py'
       - '.github/workflows/montagem.yml'
       - 'facts.json'
       - 'results-*.json'
@@ -55,6 +57,10 @@ jobs:
           python-version: '3.12'
       - name: Suite das linguas do diretorio (vigia EN/JP)
         run: python3 -m diretorio.teste_linguas
+      - name: Traduz nota nova das estacoes (olho gratuito, dado publico)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -m diretorio.traduzir_notas
       - name: Monta o diretorio a partir do banco
         run: python3 montagem.py
       - name: Menu v3 e SEO nas paginas regeneradas
