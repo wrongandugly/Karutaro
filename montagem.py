@@ -744,6 +744,32 @@ def montar():
     resumo['montadas'] = len(records)
     resumo['sem_par'] = len(sem_par)
 
+    # Piso de cobertura (2026-12-16): montadas nunca diminui
+    # entre publicações. Abaixo do piso, a entrada está
+    # incompleta e a montagem aborta sem publicar; acima, o
+    # piso sobe junto na mesma gravação. O vigia
+    # diretorio/teste_estacoes_vigia.py prova o publicado.
+    piso = _load(BASE / 'diretorio/piso-cobertura.json', {})
+    piso_montadas = piso.get('montadas_minimas') or 0
+    piso_registro = piso.get('registro') or 0
+    if resumo['montadas'] < piso_montadas:
+        raise RuntimeError(
+            f"montagem com {resumo['montadas']} fichas < piso de "
+            f'cobertura {piso_montadas}: entrada incompleta, '
+            'abortada sem publicar')
+    if resumo['registro'] < piso_registro:
+        raise RuntimeError(
+            f"registro com {resumo['registro']} estações < piso "
+            f'{piso_registro}: entrada incompleta, abortada sem '
+            'publicar')
+    arquivos['diretorio/piso-cobertura.json'] = json.dumps(
+        {'montadas_minimas': max(piso_montadas, resumo['montadas']),
+         'registro': resumo['registro'],
+         'regra': piso.get('regra') or
+         'montadas nunca diminui entre publicações; a montagem '
+         'sobe o piso quando a cobertura cresce e aborta abaixo dele'},
+        ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+
     arquivos['diretorio/sem-par.json'] = json.dumps(
         {'gerado_em': max([prov[i]['lido_em'] for i in prov
                            if prov[i]['lido_em']], default=None),

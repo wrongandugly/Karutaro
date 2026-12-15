@@ -8,7 +8,11 @@ só a moldura escrita ao redor é nativa em cada língua. Este
 módulo guarda essa moldura: frases escritas em inglês e em
 japonês (rascunho dos olhos gratuitos da frota, revisão de tom
 e verdade do Jarbas) aplicadas sobre a página PT gerada, sem
-tocar em número, citação japonesa nem veredito.
+tocar em número, citação japonesa nem veredito. Dentro do
+bloco DATA, a nota detalhada ainda nasce em português e é
+rotulada como tal na moldura; os SELOS dentro dela, porém,
+são sempre nativos — selo em português em página EN/JP é
+resíduo e a suíte diretorio/teste_estacoes_vigia.py reprova.
 
 Selos: EN CAN / CAN’T / NOT STATED · JP できる / できない /
 記載なし — o NÃO DIZ preservado sem inventar veredito.
@@ -210,7 +214,7 @@ FRASES = [
     ("<b>NÃO DIZ</b> — idem: o registro não diz, e a gente não inventa.",
      "<b>NOT STATED</b> — same here: the registry doesn’t say, and we don’t invent.",
      "<b>記載なし</b> — 同じく、登録に書かれていないことは作りません。"),
-    ("Cenário?", "Scenery? (note in Portuguese)", "景色は？（メモはポルトガル語）"),
+    ("Cenário?", "Scenery?", "景色は？"),
     (" — afirmado na página oficial.", " — as stated on the official page.",
      " — 公式ページの案内どおり。"),
     ("Horários?", "Hours?", "営業時間は？"),
@@ -633,6 +637,72 @@ PREF_ROMAJI = ["Hokkaido", "Aomori", "Iwate", "Miyagi", "Akita",
                "Okinawa"]
 
 
+# Selos que podem aparecer DENTRO do dado embutido (nota do
+# banho etc.). A nota detalhada segue em português rotulado,
+# mas o selo é vocabulário da casa e sai sempre nativo.
+SELOS_DADO = [
+    ("SEGUNDO A FONTE", "PER THE NAMED SOURCE", "出典によると"),
+    ("PODE, COM CONDIÇÃO", "CAN, WITH A CONDITION", "条件つきでできる"),
+    ("COM CONDIÇÃO", "WITH CONDITION", "条件つき"),
+    ("NÃO PODE", "CAN’T", "できない"),
+    ("NÃO DIZ", "NOT STATED", "記載なし"),
+    ("NÃO TEM", "DOESN’T HAVE ONE", "なし"),
+    ("NÃO LIDA", "NOT READ YET", "未読"),
+    ("NÃO LIDO", "NOT READ YET", "未読"),
+    ("OFICIAL", "OFFICIAL", "公式"),
+    ("PODE", "CAN", "できる"),
+]
+
+# Valores fechados do dado que já têm forma nativa fechada.
+CENARIO_DADO = {
+    "montanha": ("Mountain", "山"),
+    "rio": ("River", "川"),
+    "mar": ("Sea", "海"),
+    "lago": ("Lake", "湖"),
+    "jardim": ("Garden", "庭園"),
+}
+TIPO_BANHO_DADO = {
+    "chuveiro": ("a shower", "シャワー"),
+    "banho termal (温浴)": ("a thermal bath (温浴)", "温浴施設"),
+}
+
+
+def _localizar_valor_dado(valor, lang, chave=None):
+    idx = 0 if lang == "en" else 1
+    if isinstance(valor, dict):
+        return {k: _localizar_valor_dado(v, lang, k)
+                for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [_localizar_valor_dado(v, lang, chave) for v in valor]
+    if not isinstance(valor, str):
+        return valor
+    if chave == "c" and valor in CENARIO_DADO:
+        return CENARIO_DADO[valor][idx]
+    if chave == "tipo" and valor in TIPO_BANHO_DADO:
+        return TIPO_BANHO_DADO[valor][idx]
+    texto = valor
+    for pt, en, ja in SELOS_DADO:
+        texto = texto.replace(pt, en if lang == "en" else ja)
+    if lang == "en":
+        texto = texto.replace("Tóquio", "Tokyo")
+    return texto
+
+
+def localizar_dado_estacoes(bloco, lang):
+    """Localiza os selos do bloco `const DATA = ...;\\nconst
+    COORDS` sem tocar em número, nome, fonte nem veredito.
+    DATA ilegível levanta erro: publicar resíduo em silêncio
+    é pior que a montagem parar."""
+    m = re.match(r"const DATA = (.*);\nconst COORDS", bloco, re.S)
+    if not m:
+        raise ValueError("bloco DATA das estações não reconhecido")
+    dado = json.loads(m.group(1).replace("<\\/", "</"))
+    dado = _localizar_valor_dado(dado, lang)
+    return ("const DATA = "
+            + json.dumps(dado, ensure_ascii=False).replace("</", "<\\/")
+            + ";\nconst COORDS")
+
+
 def transformar(html, lang, pagina):
     """Aplica a moldura nativa sobre a página PT gerada.
     lang: 'en'|'ja'; pagina: 'michi-no-eki.html'|'banhos.html'.
@@ -643,7 +713,10 @@ def transformar(html, lang, pagina):
         return html
     idx = 1 if lang == "en" else 2
     # o bloco DATA das estações é DADO (notas em PT rotuladas na
-    # moldura): a moldura não entra nele, senão corrompe a nota
+    # moldura): a moldura não entra nele, senão corrompe a nota.
+    # Exceção estrutural: os selos dentro do dado são localizados
+    # por localizar_dado_estacoes (JSON parseado, nunca troca
+    # cega de texto na página inteira).
     protegidos = []
 
     def _proteger(m):
@@ -657,9 +730,7 @@ def transformar(html, lang, pagina):
                   r"</script>", _proteger, html, flags=re.S)
     m = re.search(r"const DATA = .*?;\nconst COORDS", html, re.S)
     if m:
-        dado = m.group(0)
-        if lang == "en":
-            dado = dado.replace("Tóquio", "Tokyo")
+        dado = localizar_dado_estacoes(m.group(0), lang)
         protegidos.append(dado)
         html = (html[:m.start()]
                 + f"\x00{len(protegidos) - 1}\x00" + html[m.end():])

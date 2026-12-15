@@ -52,7 +52,7 @@ jobs:
       - name: Vigia de SEO
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 teste_seo.py && python3 teste_pwa_salas.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py && python3 jvgt/teste_placar_pagina.py && python3 casa/teste_karutaro_placar_linguas.py
+        run: python3 teste_seo.py && python3 teste_pwa_salas.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py && python3 jvgt/teste_placar_pagina.py && python3 casa/teste_karutaro_placar_linguas.py && python3 -m diretorio.teste_estacoes_vigia
       - name: Grava se mudou
         run: |
           git config user.name "karutaro"

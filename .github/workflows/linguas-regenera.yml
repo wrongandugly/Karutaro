@@ -21,6 +21,10 @@ on:
       - 'casa/ceu-cenas.html'
       - 'casa/listas/index.html'
       - 'casa/carta/index.html'
+      - 'diretorio/linguas.py'
+      - 'diretorio/teste_linguas.py'
+      - 'diretorio/teste_estacoes_vigia.py'
+      - 'diretorio/piso-cobertura.json'
       - '.github/workflows/linguas-regenera.yml'
 permissions:
   contents: write
@@ -61,6 +65,8 @@ jobs:
             python3 "casa/teste_${s}_linguas.py"
           done
           python3 casa/teste_carta_promessa.py
+          python3 -m diretorio.teste_linguas
+          python3 -m diretorio.teste_estacoes_vigia
           python3 teste_menu.py
           python3 teste_seo.py
           python3 teste_pwa_salas.py

@@ -22,6 +22,8 @@ on:
       - 'montagem.py'
       - 'diretorio/linguas.py'
       - 'diretorio/teste_linguas.py'
+      - 'diretorio/teste_estacoes_vigia.py'
+      - 'diretorio/piso-cobertura.json'
       - '.github/workflows/montagem.yml'
       - 'facts.json'
       - 'results-*.json'
@@ -60,6 +62,8 @@ jobs:
           python3 menu.py aplicar
           python3 seo.py aplicar
           python3 teste_menu.py
+      - name: Vigia das estacoes (residuo de lingua no dado e piso de cobertura)
+        run: python3 -m diretorio.teste_estacoes_vigia
       - name: Sobe o banco pro cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}

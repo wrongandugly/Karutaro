@@ -29,13 +29,17 @@ PT = """<html lang="pt-BR"><body>
 <nav class="agxnav"><span class="agxlinks"><a href="../casa/">Casa</a>
 <a href="../diretorio/banhos.html">Banhos</a></span></nav>
 <p>PODE / NÃO PODE / NÃO DIZ · Tem banho?</p>
-<script>const DATA = {"nota": "banho e NÃO DIZ no dado"};
+<script>const DATA = {"nota": "banho e NÃO DIZ no dado", "c": "montanha", "tipo": "chuveiro"};
 const COORDS = {};</script></body></html>"""
 
 en = linguas.transformar(PT, "en", "banhos.html")
 ok("CAN / CAN’T / NOT STATED" in en, "EN: selos CAN/CAN’T/NOT STATED")
 ok("Is there a bath?" in en, "EN: pergunta nativa")
-ok('"banho e NÃO DIZ no dado"' in en, "EN: dado protegido intacto")
+ok('"banho e NOT STATED no dado"' in en
+   and "NÃO DIZ" not in en,
+   "EN: selo dentro do dado nativo, nota PT rotulada intacta")
+ok('"c": "Mountain"' in en and '"tipo": "a shower"' in en,
+   "EN: cenário e tipo de banho do dado nativos")
 ok('href="../../casa/en/"' in en, "EN: casa na língua certa")
 ok('href="banhos.html"' in en, "EN: diretório irmão na mesma língua")
 ok('lang="en"' in en and "PT</a>" in en, "EN: lang + seletor")
@@ -44,6 +48,10 @@ ja = linguas.transformar(PT, "ja", "banhos.html")
 ok("できる / できない / 記載なし" in ja, "JP: selos できる/できない/記載なし")
 ok("お風呂はありますか？" in ja, "JP: pergunta nativa")
 ok('href="../../casa/ja/"' in ja, "JP: casa na língua certa")
+ok('"banho e 記載なし no dado"' in ja and "NÃO DIZ" not in ja,
+   "JP: selo dentro do dado nativo, nota PT rotulada intacta")
+ok('"c": "山"' in ja and '"tipo": "シャワー"' in ja,
+   "JP: cenário e tipo de banho do dado nativos")
 
 # legenda das estações (variante montagem.py, sem AGREGADOR):
 # string inteira por língua, nunca substring — resíduo PT é falha
