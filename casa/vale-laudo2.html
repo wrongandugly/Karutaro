@@ -23,6 +23,7 @@
 <meta name="twitter:description" content="Quanto vale o seu usado no Japão: laudo de revenda com preços conferidos, fonte e data — e o que a fonte não diz, dito.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/how-much.webp">
 <!-- /SEO AGAINDEX -->
+<meta name="agx-build" content="2026-12-15-dinheiro-vale">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fbfbfa;color:#111}
 main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:2rem;margin:.4em 0}
 label{display:block;font-weight:700;margin:18px 0 6px}input,select{width:100%;padding:14px;font-size:1.1rem;border:2px solid #111;border-radius:12px;background:#fff}
@@ -31,6 +32,7 @@ label{display:block;font-weight:700;margin:18px 0 6px}input,select{width:100%;pa
 #sug li b{color:#b8860b}.cartao{border:2.5px solid #111;border-radius:16px;padding:20px;margin-top:24px;background:#fff;box-shadow:6px 6px 0 #111}
 .selo{font-size:.8rem;letter-spacing:.15em;font-weight:800}.valor{font-size:2.6rem;font-weight:900;margin:6px 0}
 table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px 6px;border-bottom:1px solid #ddd;text-align:left}
+.chip{padding:10px 14px;border:1.5px solid #111;border-radius:999px;background:#fff;cursor:pointer;font-size:1rem;margin:0 6px 8px 0}
 .miudo{color:#555;font-size:.92rem;line-height:1.5}a{color:#111}</style>
 <style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
@@ -55,6 +57,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px 6px;
 <label for="busca">Marca e modelo</label>
 <input id="busca" type="text" placeholder="Ex.: CX, Prius, N-BOX…" autocomplete="off">
 <ul id="sug"></ul>
+<div id="populares"></div>
 <div class="linha">
 <div><label for="ano">Ano</label><select id="ano"><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option selected>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option></select></div>
 <div><label for="km">Km rodados</label><input id="km" type="number" value="80000" min="0" step="5000"></div>
@@ -63,27 +66,60 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px 6px;
 <p class="miudo">Como a conta funciona: cada comparável real é ajustado pela idade e pelo km até o seu carro; a estimativa é a mediana desses ajustes, e a faixa mostra a dispersão. Leilão e classificado tendem a ficar abaixo do preço de loja, e a página declara isso. Estimativa de referência, não oferta de compra nem avaliação oficial.</p>
 <footer class="miudo"><p>Resumo citável: QUANTO VALE? estima o valor de um carro usado no Japão a partir de comparáveis reais caçados em leilão e classificados, com fonte e data; sem base suficiente, diz NÃO DIZ em vez de chutar. Método Againdex: fato com fonte e data, nunca palpite.</p></footer>
 </main>
-<script>var BASE="",KARUTARO="../",TXT={"est": "ESTIMATIVA", "faixa": "faixa honesta", "base": "base", "comps": "comparáveis caçados", "mota": "avaliações reais registradas (MOTA)", "lido": "lido em", "naodiz": "NÃO DIZ", "naodiztxt": "Ainda não há base suficiente deste modelo pra estimar sem chutar. O robô caça modelos novos toda semana; volte depois ou peça no quadro do Karutaro.", "tabela": "COMPARÁVEIS REAIS", "th": ["Ano", "Km", "Preço", "Fonte", "Lido em"], "semkm": "não diz", "pedir": "Pedir caça no Karutaro"};
+<script>var BASE="",KARUTARO="../",TXT={"est": "ESTIMATIVA", "faixa": "faixa honesta", "base": "base", "comps": "comparáveis caçados", "mota": "avaliações reais registradas (MOTA)", "lido": "lido em", "naodiz": "NÃO DIZ", "naodiztxt": "Ainda não há base suficiente deste modelo pra estimar sem chutar. O robô caça modelos novos toda semana; volte depois ou peça no quadro do Karutaro.", "tabela": "COMPARÁVEIS REAIS", "th": ["Ano", "Km", "Preço", "Fonte", "Lido em"], "semkm": "não diz", "pedir": "Pedir caça no Karutaro", "comBase": "com base — estima hoje", "semBase": "ainda sem base", "populares": "Modelos com base hoje (toque):", "cobertura": "{n} de {total} modelos do catálogo estimam hoje; o resto diz NÃO DIZ."};
 var CAT=[],DADOS={modelos:{}},sel=null;
 var $=function(id){return document.getElementById(id)};
 function yen(v){return '¥'+Math.round(v/1000)*1000 .toLocaleString('en-US').replace(/,/g,'.')}
 function mediana(a){a=a.slice().sort(function(x,y){return x-y});return a.length?a[Math.floor(a.length/2)]:null}
 function quartil(a,q){a=a.slice().sort(function(x,y){return x-y});return a[Math.min(a.length-1,Math.floor(q*a.length))]}
-fetch(BASE+'vale-catalogo.json').then(function(r){return r.json()}).then(function(d){CAT=d.itens});
-fetch(BASE+'vale-dados.json').then(function(r){return r.json()}).then(function(d){DADOS=d;calcula()});
+/* Nome do catalogo x nome da base: caixa e geracao nao podem esconder base. */
+function chave(nome){return nome.replace(/\s*\(.*\)$/,'').toLowerCase()}
+function entradaDe(nome){
+  var k=chave(nome);
+  for(var n in DADOS.modelos){if(chave(n)===k)return {nome:n,e:DADOS.modelos[n]}}
+  return null;
+}
+function temBase(nome){
+  var r=entradaDe(nome);if(!r)return false;
+  return (r.e.comparaveis&&r.e.comparaveis.length>=5)||!!r.e.mota;
+}
+function modelosComBase(){
+  return Object.keys(DADOS.modelos).filter(function(n){return temBase(n)});
+}
+fetch(BASE+'vale-catalogo.json').then(function(r){return r.json()}).then(function(d){CAT=d.itens;populares()});
+fetch(BASE+'vale-dados.json').then(function(r){return r.json()}).then(function(d){DADOS=d;populares();calcula()});
+/* Sala nunca vazia: chips dos modelos que estimam hoje + cobertura declarada. */
+function populares(){
+  var box=$('populares');if(!box||!CAT.length)return;
+  var comBase=modelosComBase();
+  if(!comBase.length){box.innerHTML='';return}
+  box.innerHTML='<p class=miudo><b>'+TXT.populares+'</b></p>'+
+    comBase.map(function(n){
+      return '<button type=button class=chip data-modelo="'+n+'">'+n+'</button>'}).join(' ')+
+    '<p class=miudo>'+TXT.cobertura.replace('{n}',comBase.length)
+      .replace('{total}',CAT.length.toLocaleString('en-US'))+'</p>';
+  Array.prototype.forEach.call(box.querySelectorAll('.chip'),function(b){
+    b.onclick=function(){sel=b.getAttribute('data-modelo');
+      $('busca').value=sel;$('sug').innerHTML='';calcula()};
+  });
+}
 $('busca').addEventListener('input',function(){
   sel=null;var q=this.value.trim().toLowerCase(),ul=$('sug');ul.innerHTML='';
   if(q.length<2){calcula();return}
-  var achados=CAT.filter(function(i){return (i[0]+' '+i[1]+' '+i[2]).toLowerCase().indexOf(q)>=0}).slice(0,8);
+  var achados=CAT.filter(function(i){return (i[0]+' '+i[1]+' '+i[2]).toLowerCase().indexOf(q)>=0})
+    .sort(function(a,b){return (temBase(b[0]+' '+b[1])?1:0)-(temBase(a[0]+' '+a[1])?1:0)})
+    .slice(0,8);
   achados.forEach(function(i){var li=document.createElement('li');
-    li.innerHTML='<b>'+i[0]+'</b> '+i[1]+(i[2]?' <span class=miudo>'+i[2]+'</span>':'');
+    var base=temBase(i[0]+' '+i[1]);
+    li.innerHTML='<b>'+i[0]+'</b> '+i[1]+(i[2]?' <span class=miudo>'+i[2]+'</span>':'')+
+      ' <span class=miudo>'+(base?'● '+TXT.comBase:'○ '+TXT.semBase)+'</span>';
     li.onclick=function(){sel=i[0]+' '+i[1];$('busca').value=sel;ul.innerHTML='';calcula()};
     ul.appendChild(li)});
   calcula();
 });
 ['ano','km'].forEach(function(id){$(id).addEventListener('input',calcula)});
 function estima(modelo,ano,km){
-  var e=DADOS.modelos[modelo]||DADOS.modelos[modelo.replace(/\s*\(.*\)$/,'')];if(!e)return null;
+  var r=entradaDe(modelo);if(!r)return null;var e=r.e;
   var centros=[];
   if(e.mota&&e.mota.anos[ano]){
     var a=e.mota.anos[ano],centroAno=Math.sqrt(a[0]*a[1]);
@@ -99,7 +135,10 @@ function estima(modelo,ano,km){
     centros.push(mediana(ajustados));
     var q1=quartil(ajustados,.25),q3=quartil(ajustados,.75);
     var centro=Math.exp(centros.reduce(function(s,c){return s+Math.log(c)},0)/centros.length);
-    return {centro:centro,min:centro*.72,max:centro*1.35,e:e};
+    var medA=mediana(ajustados);
+    var min=centro*Math.max(.55,Math.min(.9,q1/medA));
+    var max=centro*Math.min(1.8,Math.max(1.12,q3/medA));
+    return {centro:centro,min:min,max:max,e:e};
   }
   if(centros.length)return {centro:centros[0],min:centros[0]*.72,max:centros[0]*1.35,e:e};
   return {naodiz:true,e:e};
