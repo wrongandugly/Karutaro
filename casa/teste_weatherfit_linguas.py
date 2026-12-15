@@ -12,7 +12,10 @@ Dias clicáveis + veredito hora em hora (15/12): hoje/amanhã/depois
 trocam a página inteira; veredito do topo resume as viradas por
 hora e cada hora carrega veredito curto — genérico do dia não volta.
 Faixa atravessa a meia-noite (15/12): hoje mostra as próximas 12
-horas entrando na madrugada — cortar às 23h não volta."""
+horas entrando na madrugada — cortar às 23h não volta.
+Céu em todas as abas (15/12): veredito por hora combina sensação
+e céu (gelado e ensolarado), chuva manda sem enfeite; cada aba lê
+o céu e secar roupa lê sol, umidade, vento e hora de recolher."""
 import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -26,9 +29,9 @@ def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 paginas = {"pt": ler("casa/weatherfit.html"), "en": ler("casa/en/weatherfit.html"),
            "ja": ler("casa/ja/weatherfit.html")}
 marcadores = {
- "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "DICA DE AGORA", "Vai de blusa e casaco fechado, heim", "Lido às {h}", "muda quando o tempo muda", "Esfria depois: sensação cai pra {s}°C às {h}", "Escurece às {h}.", "segunda-feira", "HOJE E PRÓXIMOS 5 DIAS", "toque num dia pra ver a página dele", "amanhã", "VEREDITO DE {dia}", "DICA DESSE DIA", "gelado", "ameno", "talvez chuva", "Guarda-chuva na mão.", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
- "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "TIP FOR RIGHT NOW", "Read at {h}", "it changes when the weather changes", "It cools down later: feels-like drops to {s}°C at {h}", "Dark at {h}.", "TODAY AND NEXT 5 DAYS", "tap a day to see its page", "tomorrow", "VERDICT FOR {dia}", "TIP FOR THAT DAY", "freezing", "mild", "maybe rain", "Umbrella in hand.", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
- "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "今のヒント", "天気が変われば変わります", "あとで冷えます。{h}には体感{s}°Cまで下がります", "{h}に暗くなります。", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今日と今後5日間", "日をタップするとその日のページに", "明日", "{dia}の判定", "その日のヒント", "凍える", "穏やか", "雨かも", "傘を手に。"],
+ "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "DICA DE AGORA", "Vai de blusa e casaco fechado, heim", "Lido às {h}", "muda quando o tempo muda", "Esfria depois: sensação cai pra {s}°C às {h}", "Escurece às {h}.", "segunda-feira", "HOJE E PRÓXIMOS 5 DIAS", "toque num dia pra ver a página dele", "amanhã", "VEREDITO DE {dia}", "DICA DESSE DIA", "gelado", "ameno", "ensolarado", "sol entre nuvens", "nublado", "céu limpo", "Gelado, mas ensolarado", "Sol bom em {n} das próximas horas", "céu: {ceu}", "talvez chuva", "Guarda-chuva na mão.", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
+ "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "TIP FOR RIGHT NOW", "Read at {h}", "it changes when the weather changes", "It cools down later: feels-like drops to {s}°C at {h}", "Dark at {h}.", "TODAY AND NEXT 5 DAYS", "tap a day to see its page", "tomorrow", "VERDICT FOR {dia}", "TIP FOR THAT DAY", "freezing", "mild", "sunny", "sun between clouds", "cloudy", "clear sky", "Freezing but sunny", "Good sun in {n} of the next hours", "sky: {ceu}", "maybe rain", "Umbrella in hand.", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
+ "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "今のヒント", "天気が変われば変わります", "あとで冷えます。{h}には体感{s}°Cまで下がります", "{h}に暗くなります。", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今日と今後5日間", "日をタップするとその日のページに", "明日", "{dia}の判定", "その日のヒント", "凍える", "穏やか", "晴れ", "晴れ時々曇り", "曇り", "快晴", "凍えるけど晴れ", "今後{n}時間はいい日差し", "空：{ceu}", "雨かも", "傘を手に。"],
 }
 for lang, html in paginas.items():
     for m in marcadores[lang]:
@@ -50,7 +53,7 @@ for lang, html in paginas.items():
     confere("visibilitychange" in html and "15 * 60 * 1000" in html,
             f"weatherfit/{lang} atualiza ao voltar e a cada 15 min")
     confere("geocoding-api.open-meteo.com" in html, f"weatherfit/{lang} busca manual de lugar")
-    confere("agx-build" in html and "2026-12-15-weatherfit-meia-noite" in html,
+    confere("agx-build" in html and "2026-12-15-weatherfit-ceu" in html,
             f"weatherfit/{lang} carimbo")
     confere("geral.slice(refGeral, refGeral + 12)" in html
             and "atravessando a meia-noite" in html,
@@ -62,6 +65,12 @@ for lang, html in paginas.items():
     confere("diaSel" in html and "renderiza" in html and 'b.className = "dia"' in html
             and "aria-pressed" in html,
             f"weatherfit/{lang} dias clicáveis trocam a página")
+    confere("ceuHora" in html and "cloud_cover" in html and "is_day" in html
+            and "solHoras" in html and "ceu_sair_sol_frio" in html
+            and "ceu_bike_sol" in html and "ceu_dog_nublado" in html
+            and "ceu_pesca_nublado" in html and "ceu_correr_sol" in html
+            and "roupa_sol_horas" in html and "roupa_vento" in html,
+            f"weatherfit/{lang} céu no veredito e em todas as abas, roupa lê sol/umidade/vento")
     confere("vereditoHora" in html and "resumoHoras" in html and 'class="hv"' in html,
             f"weatherfit/{lang} veredito hora em hora, não genérico do dia")
     confere("dica_base_dia" in html and "cal_dia" in html and "rot_dia" in html,
