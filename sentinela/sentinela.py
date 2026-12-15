@@ -32,6 +32,9 @@ FAMILIAS = {
     "carteiro JVGT": (["jvgt/indice-caixa.json"], 2),
     "coleta da cesta": (["precos-varejo.json", "indice-vida.json"], 9),
     "faxina": (["faxina/"], 5),
+    # reparo agenda 30 em 30 min; >2h sem sinal = silêncio nomeado
+    # (2026-12-16: ficou ~12h mudo e ninguém avisou)
+    "reparo": (["reparo/estado.json"], 2 / 24),
 }
 
 PAGINAS = [

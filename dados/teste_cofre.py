@@ -4,6 +4,7 @@
 Sem rede: garante que todo arquivo sensível está ignorado pelo git
 e que nenhum deles entra na lista de commit do dados.yml.
 """
+import pathlib
 import sys
 from pathlib import Path
 
@@ -59,6 +60,12 @@ def main():
         "biblioteca/pesquisas/2026-12-02-scale-ai.md") == \
         "interno/pesquisas/2026-12-02-scale-ai.md"
     assert caminho_cofre("MANUAL.md") == "interno/MANUAL.md"
+
+    # idempotente (2026-12-16): nada a subir = verde, nao vermelho
+    import tempfile
+    from dados.cofre import subir
+    with tempfile.TemporaryDirectory() as td:
+        assert subir(raiz=pathlib.Path(td)) == 0
 
     print("TODOS OS TESTES DO COFRE PASSARAM")
     return 0

@@ -16,6 +16,7 @@ on:
   push:
     paths:
       - 'banhos/radar_osm.py'
+      - 'banhos/teste_radar_osm.py'
       - '.github/workflows/radar-osm.yml'
   schedule:
     - cron: '0 19 * * 0'
@@ -37,6 +38,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Suite do radar (fonte fora do ar nao derruba)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_radar_osm
       - name: Radar varre o OpenStreetMap
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -46,4 +51,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "radar-osm: candidatos de banhos (descoberta OSM)" banhos/fila-radar-osm-nagano.json banhos/fila-radar-osm-niigata.json banhos/fila-radar-osm-yamagata.json banhos/fila-radar-osm-fukushima.json
+          python3 salva.py "radar-osm: candidatos de banhos (descoberta OSM)" banhos/fila-radar-osm-nagano.json banhos/fila-radar-osm-niigata.json banhos/fila-radar-osm-yamagata.json banhos/fila-radar-osm-fukushima.json banhos/radar-osm-estado.json

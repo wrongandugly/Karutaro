@@ -1,0 +1,39 @@
+name: Faxina de issues — novidade velha da caça
+
+# 2026-12-16: 228 issues de novidade acumuladas escondiam alerta
+# real. Fecha as de titulo exato da novidade mantendo so a mais
+# nova; titulo diferente nunca e tocado. Diario + push no codigo.
+
+on:
+  schedule:
+    - cron: '30 23 * * *'  # 08:30 JST, depois do sentinela
+  push:
+    paths:
+      - 'faxina/issues_caca.py'
+      - 'faxina/teste_issues_caca.py'
+      - '.github/workflows/faxina-issues.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: faxina-issues
+  cancel-in-progress: false
+
+jobs:
+  faxina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite da faxina de issues
+        run: python3 -m faxina.teste_issues_caca
+      - name: Fecha novidade velha da caca
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m faxina.issues_caca

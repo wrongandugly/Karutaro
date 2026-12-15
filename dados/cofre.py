@@ -121,13 +121,17 @@ def arquivos_sensiveis(raiz=RAIZ):
 
 
 def subir(raiz=RAIZ):
+    arquivos = arquivos_sensiveis(raiz)
+    if not arquivos:
+        # Idempotente (conserto 2026-12-16): obra unica ja cumprida,
+        # segundo disparo acha nada a subir = trabalho feito, verde.
+        # Vermelho aqui era resíduo sem baixa formal.
+        log("nenhum arquivo sensível encontrado — nada a subir "
+            "(ja esta no cofre; idempotente)")
+        return 0
     if not SECRET:
         log("SUPABASE_AGAINDEX_SECRET ausente — NÃO subo e NÃO deixo "
             "publicar: corrida abortada de propósito")
-        return 1
-    arquivos = arquivos_sensiveis(raiz)
-    if not arquivos:
-        log("nenhum arquivo sensível encontrado — nada a subir")
         return 1
     for rel in arquivos:
         dados = (raiz / rel).read_bytes()

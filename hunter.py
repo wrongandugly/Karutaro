@@ -4649,6 +4649,41 @@ def _shout(items):
     token = os.environ.get("GH_TOKEN", "")
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     if token and repo:
+        # Fecha a novidade anterior antes de abrir a nova
+        # (2026-12-16: 228 acumuladas escondiam alerta real).
+        # Titulo exato apenas; alerta de outra familia nunca tocado.
+        try:
+            pagina = 1
+            while True:
+                req_lista = urllib.request.Request(
+                    f"https://api.github.com/repos/{repo}/issues"
+                    f"?state=open&per_page=100&page={pagina}",
+                    headers={"User-Agent": UA,
+                             "Authorization": "Bearer " + token,
+                             "Accept": "application/vnd.github+json"})
+                with urllib.request.urlopen(req_lista, timeout=30) as r:
+                    lote = json.loads(r.read().decode("utf-8"))
+                if not lote:
+                    break
+                for antiga in lote:
+                    if antiga.get("title") != "🐾 Karutaro: novidade na caça":
+                        continue
+                    req_fecha = urllib.request.Request(
+                        f"https://api.github.com/repos/{repo}/issues/"
+                        f"{antiga['number']}",
+                        data=json.dumps({"state": "closed",
+                                         "state_reason": "not_planned"}
+                                        ).encode("utf-8"),
+                        method="PATCH",
+                        headers={"Content-Type": "application/json",
+                                 "User-Agent": UA,
+                                 "Authorization": "Bearer " + token,
+                                 "Accept": "application/vnd.github+json"})
+                    with urllib.request.urlopen(req_fecha, timeout=30):
+                        pass
+                pagina += 1
+        except Exception as e:
+            log(f"shout: fechar anterior falhou ({type(e).__name__})")
         body = ("O Karutaro achou algo que merece seus olhos:\n\n"
                 + "\n".join(f"- {i}" for i in items)
                 + "\n\nQuadro: https://wrongandugly.github.io/Karutaro/")

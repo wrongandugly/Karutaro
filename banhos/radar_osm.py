@@ -88,10 +88,54 @@ def montar(resp, pref_ja):
     return lugares, sem
 
 
-def rodar(slugs):
+ESTADO = RAIZ / "banhos" / "radar-osm-estado.json"
+
+
+def _estado_anterior():
+    try:
+        return json.loads(ESTADO.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def rodar(slugs, consultar_fn=None, dormir=time.sleep):
+    """Fonte externa fora do ar NAO vira vermelho eterno (conserto
+    2026-12-16: Overpass 502 em todas as instancias derrubou o
+    radar 2/2 na vida). Cada prefeitura: 2 tentativas com espera;
+    falhou, a fila anterior fica intacta e o estado grava
+    'indisponivel' com data e falhas seguidas. Alarme (exit 1) so
+    se TODAS falharem pela 2a corrida seguida — fonte morta de
+    verdade, nao soluco de uma semana."""
+    consultar_fn = consultar_fn or consultar
+    anterior = _estado_anterior()
+    estado = {"atualizado_em": date.today().isoformat(), "prefs": {}}
+    falhas = 0
     for slug in slugs:
         pref_ja, iso = PREFS[slug]
-        resp = consultar(iso)
+        resp, erro = None, None
+        for tentativa in (1, 2):
+            try:
+                resp = consultar_fn(iso)
+                break
+            except Exception as e:
+                erro = e
+                if tentativa == 1:
+                    dormir(30)
+        if resp is None:
+            falhas += 1
+            seguidas = ((anterior.get("prefs") or {}).get(slug) or {}
+                        ).get("falhas_seguidas", 0) + 1
+            estado["prefs"][slug] = {
+                "status": "indisponivel",
+                "em": date.today().isoformat(),
+                "falhas_seguidas": seguidas,
+                "erro": str(erro)[:200],
+                "nota": "fila anterior preservada; proxima corrida "
+                        "tenta de novo",
+            }
+            print(f"{slug}: Overpass indisponivel ({erro}); fila "
+                  f"anterior preservada, {seguidas} falha(s) seguida(s)")
+            continue
         lugares, sem = montar(resp, pref_ja)
         doc = {
             "expandido_em": date.today().isoformat(),
@@ -103,10 +147,22 @@ def rodar(slugs):
         destino = RAIZ / "banhos" / f"fila-radar-osm-{slug}.json"
         destino.write_text(
             json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        estado["prefs"][slug] = {
+            "status": "ok", "em": date.today().isoformat(),
+            "falhas_seguidas": 0,
+            "com_site": len(lugares), "sem_site": len(sem)}
         print(f"{slug}: {len(lugares)} com site, {len(sem)} sem site")
-        time.sleep(5)  # polidez com o Overpass
+        dormir(5)  # polidez com o Overpass
+    ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1),
+                      encoding="utf-8")
+    if falhas == len(slugs) and all(
+            estado["prefs"][s]["falhas_seguidas"] >= 2 for s in slugs):
+        print("ALARME: Overpass fora do ar em 2 corridas seguidas "
+              "em todas as prefeituras")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a in PREFS]
-    rodar(args or list(PREFS))
+    sys.exit(rodar(args or list(PREFS)))

@@ -79,4 +79,8 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "visao: evidencias, relatorio e camada de pictogramas" visao/evidencias.json visao/relatorio.json visao/pictogramas.json visao/amostra-pictogramas.json diretorio
+          # Caminhos estreitos (2026-12-16): 'diretorio' inteiro fazia o
+          # salva brigar com todo robo que publicou no diretorio durante
+          # a varredura de ~26 min e a entrega morria no rebase/resgate.
+          # A ativacao so grava wave-*.json; e so isso que entra.
+          python3 salva.py "visao: evidencias, relatorio e camada de pictogramas" visao/evidencias.json visao/relatorio.json visao/pictogramas.json visao/amostra-pictogramas.json 'diretorio/wave-*.json'
