@@ -493,8 +493,6 @@ MOLDURA = [
   '<title>THIS OR THAT? — {title_suffix} · AGAINDEX</title>'),
  ('content="Doze duelos rápidos, um gesto só: toque no que é mais você. No fim, um perfil postável com a sua cara. Tudo no seu aparelho, sem login."',
   'content="{meta_desc}"'),
- ('content="Doze duelos rápidos, um gesto só: toque no que é mais você. No fim, um perfil postável com a sua cara. Tudo no seu aparelho, sem login."',
-  'content="{og_desc}"'),
  ('<div class="kicker">Sala de escolhas · 12 duelos · 1 minuto</div>',
   '<div class="kicker">{kicker}</div>'),
  ('<p class="sub">Dois lados, um gesto: <b>toque no que é mais você</b> — sem pensar muito, o primeiro impulso é o certo. No fim, seu perfil se forma e vira um card pra postar.</p>',
