@@ -1,15 +1,16 @@
-# Sentinela — 2026-12-16 01:23 JST
+# Sentinela — 2026-12-16 03:10 JST
 
-**Tudo verde.**
+**1 problema(s).**
 
 ## Famílias (silêncio)
-- 🟢 caçada (hunt): último sinal há 0.4 dias
-- 🟢 banhos: último sinal há 0.1 dias
-- 🟢 diretório estações: último sinal há 0.1 dias
-- 🟢 braço de dados: último sinal há 1.6 dias
-- 🟢 carteiro JVGT: último sinal há 0.5 dias
+- 🟢 caçada (hunt): último sinal há 0.5 dias
+- 🟢 banhos: último sinal há 0.0 dias
+- 🟢 diretório estações: último sinal há 0.0 dias
+- 🟢 braço de dados: último sinal há 1.7 dias
+- 🟢 carteiro JVGT: último sinal há 0.6 dias
 - 🟢 coleta da cesta: último sinal há 1.6 dias
-- 🟢 faxina: último sinal há 0.6 dias
+- 🟢 faxina: último sinal há 0.0 dias
+- 🔴 reparo: 0.5 dias de silêncio (limite 0.08333333333333333)
 
 ## Fachada (páginas no ar)
 - 🟢 casa: 200 com marcador
