@@ -1,0 +1,39 @@
+# Vigia da promessa da Carta de Domingo.
+# Nasceu do atraso da nº 2 (13/12/2026 9h JST prometida, 15/12 publicada).
+# Roda todo dia às 12:30 JST (03:30 UTC) — depois do horário da carta (9h)
+# + tolerância de 3h do teste. Se a promessa venceu sem edição nova, o job
+# falha e abre/atualiza uma issue: promessa vencida nunca fica no ar em silêncio.
+# Destino no repo: .github/workflows/carta-vigia.yml
+name: carta-vigia
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  push:
+    paths:
+      - "casa/carta/index.html"
+      - "casa/teste_carta_promessa.py"
+      - ".github/workflows/carta-vigia.yml"
+permissions:
+  contents: read
+  issues: write
+jobs:
+  promessa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir a promessa da carta
+        id: vigia
+        run: python3 casa/teste_carta_promessa.py
+      - name: Abrir issue se a promessa venceu
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Carta de Domingo: promessa vencida no ar"
+          corpo="O vigia diário (casa/teste_carta_promessa.py) acusou promessa vencida. Publicar a edição declarando o atraso ou corrigir a promessa pública hoje. Ver a execução: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existente=$(gh issue list --state open --search "$titulo in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existente" ]; then
+            gh issue comment "$existente" --body "$corpo"
+          else
+            gh issue create --title "$titulo" --body "$corpo"
+          fi

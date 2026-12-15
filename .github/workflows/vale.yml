@@ -19,12 +19,13 @@ jobs:
           python3 casa/vale_catalogo.py
           python3 casa/vale_robo.py
           python3 casa/vale_gerador.py
+          python3 menu.py aplicar
           python3 seo.py aplicar
           python3 casa/teste_vale.py
       - name: Grava
         run: |
           git config user.name karutaro
           git config user.email karutaro@wrongandugly.local
-          git add casa/vale-catalogo.json casa/vale-dados.json casa/vale-laudo2.html casa/en/vale-laudo2.html casa/ja/vale-laudo2.html
+          git add casa/vale-catalogo.json casa/vale-dados.json casa/vale-laudo2.html casa/en casa/ja casa/cesta.html casa/gaste.html sitemap.xml robots.txt llms.txt
           git diff --cached --quiet || git commit -m "vale: caca semanal de comparaveis"
           git push

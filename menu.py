@@ -63,7 +63,7 @@ def aplicar_html(html, path=""):
         nav = m.group(0)
         logo = _href(r'class="agxlogo" href="([^"]+)"', nav) or "./"
         emp = _href(r'class="agxemp[^"]*" href="([^"]+)"', nav)
-        langsel = re.search(r'<span class="agxlang">.*?</span>', nav, re.S)
+        langsel = re.search(r'<span class="agxlang"[^>]*>.*?</span>', nav, re.S)
         langsel = langsel.group(0) if langsel else ""
         emp_html = (f'<a class="agxemp-destaque" href="{emp}">{empresas}</a>'
                     if emp else "")

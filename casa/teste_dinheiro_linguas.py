@@ -22,8 +22,8 @@ SALAS = {
  "gaste": ("casa/gaste-salario/index.html", "casa/{lang}/gaste-salario/index.html"),
 }
 marcadores = {
- ("vale", "en"): ["WHAT’S IT WORTH?", "asking", "real purchase", "¥400,000", "REFERENCE PHOTO"],
- ("vale", "ja"): ["いくらの価値？", "希望価格", "実買取", "40万円", "参考写真"],
+ ("vale", "en"): ["WHAT'S IT WORTH?", "What's your car worth?", "Models with data today", "NOT STATED"],
+ ("vale", "ja"): ["いくらの価値？", "あなたの車、いくらの価値？", "今日データのある車種", "記載なし"],
  ("cesta", "en"): ["HOW MUCH", "BASKET INDEX", "OUR COLLECTION", "OFFICIAL STAMP",
                    "PEOPLE WHO PAID SAY", "MY BASKET", "leitura_en"],
  ("cesta", "ja"): ["今", "いくら？", "かご指数", "私たちの収集", "公式スタンプ",
@@ -35,7 +35,8 @@ marcadores = {
 }
 residuos = ["NÃO DIZ", "QUANTO TÁ", "GASTE SEU SALÁRIO", "Carrinho vazio",
             "da sua vida", "semana coletada", "quem pagou diz", "foto de referência",
-            "preço pedido", "Compra de mentirinha", "Seu carrinho", "Minha cesta"]
+            "preço pedido", "Compra de mentirinha", "Seu carrinho", "Minha cesta",
+            "Quanto vale o seu carro", "Modelos com base hoje", "com base — estima hoje"]
 
 for sala, (fonte, tpl) in SALAS.items():
     pt = ler(fonte)
@@ -48,7 +49,8 @@ for sala, (fonte, tpl) in SALAS.items():
             confere(m in html, f"{sala}/{lang} marcador {m!r}")
         for res in residuos:
             confere(res not in html, f"{sala}/{lang} sem resíduo {res!r}")
-        confere(f'2026-12-12-dinheiro-{sala}' in html, f"{sala}/{lang} carimbo de versão")
+        carimbo = "2026-12-15-dinheiro-vale" if sala == "vale" else f"2026-12-12-dinheiro-{sala}"
+        confere(carimbo in html, f"{sala}/{lang} carimbo de versão")
         confere('class="langsel"' in html and ">PT</a>" in html,
                 f"{sala}/{lang} seletor volta ao PT")
         confere("prefers-reduced-motion" in html or sala in ("vale", "cesta"),
@@ -97,7 +99,7 @@ for sala, (fonte, tpl) in SALAS.items():
         base = os.path.dirname(os.path.join(RAIZ, rel))
         quebrados = []
         for href in re.findall(r'href="([^"#]+)"', html):
-            if href.startswith(("http", "mailto:", "data:", "${")): continue
+            if href.startswith(("http", "mailto:", "data:", "${", "'")): continue
             alvo = os.path.normpath(os.path.join(base, href.split("#")[0]))
             if href.endswith("/"):
                 alvo = os.path.join(alvo, "index.html")

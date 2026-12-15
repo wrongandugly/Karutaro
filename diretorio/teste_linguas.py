@@ -45,6 +45,27 @@ ok("できる / できない / 記載なし" in ja, "JP: selos できる/でき�
 ok("お風呂はありますか？" in ja, "JP: pergunta nativa")
 ok('href="../../casa/ja/"' in ja, "JP: casa na língua certa")
 
+# legenda das estações (variante montagem.py, sem AGREGADOR):
+# string inteira por língua, nunca substring — resíduo PT é falha
+_LEG = ('<div class="legenda-evidencia" style="margin:14px 0;padding:12px 14px;'
+        'border:1px solid rgba(127,127,127,.35);border-radius:12px;'
+        'font-size:14px;line-height:1.55"><b>Como ler os selos:</b> '
+        '<b>OFICIAL</b> — informação na página oficial do estabelecimento '
+        'ou órgão. <b>SEGUNDO A FONTE</b> — fonte pública nomeada, não a '
+        'página oficial principal. <b>NÃO DIZ</b> — a fonte foi lida, mas '
+        'não informa o campo; não é “não pode”. <b>NÃO LIDO</b> — ficha '
+        'ainda não analisada. <b>FONTE INACESSÍVEL</b> — o robô não '
+        'conseguiu consultar a fonte. <b>DIVERGÊNCIA</b> — fontes ou '
+        'registros conflitantes. Revisão recomendada após 90 dias da '
+        'leitura.</div>')
+_en_leg = linguas.transformar(_LEG, "en", "michi-no-eki.html")
+ok("How to read the seals" in _en_leg, "EN: legenda das estações inteira")
+ok("Como ler" not in _en_leg and "informação" not in _en_leg
+   and "NÃO DIZ" not in _en_leg, "EN: legenda sem resíduo PT")
+_ja_leg = linguas.transformar(_LEG, "ja", "michi-no-eki.html")
+ok("印の読み方" in _ja_leg and "Como ler" not in _ja_leg,
+   "JP: legenda das estações inteira, sem resíduo PT")
+
 atual, registrado, velha = linguas.estado()
 ok(not velha,
    "VIGIA: moldura PT em dia com EN/JP "

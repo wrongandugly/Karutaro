@@ -55,6 +55,11 @@ jobs:
         run: python3 -m diretorio.teste_linguas
       - name: Monta o diretorio a partir do banco
         run: python3 montagem.py
+      - name: Menu v3 e SEO nas paginas regeneradas
+        run: |
+          python3 menu.py aplicar
+          python3 seo.py aplicar
+          python3 teste_menu.py
       - name: Sobe o banco pro cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
@@ -63,4 +68,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "montagem automatica do diretorio michi-no-eki" diretorio prioridades-povo.json
+          python3 salva.py "montagem automatica do diretorio michi-no-eki" diretorio prioridades-povo.json casa sitemap.xml robots.txt llms.txt index.html

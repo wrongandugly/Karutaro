@@ -21,7 +21,7 @@ for lang, html in paginas.items():
     for res in residuos:
         confere(res not in html, f"ceu/{lang} sem resíduo {res!r}")
     confere("agx-build" in html and "2026-12-12-ceu" in html, f"ceu/{lang} carimbo")
-    confere('href="../../ceu-cenas.html"' in html or 'href="../../carta/"' in html,
+    confere('href="../../ceu-cenas.html"' in html,
             f"ceu/{lang} seletor volta ao PT")
 confere('href="en/the-sky-now/"' in pt and 'href="ja/the-sky-now/"' in pt or
         'href="../en/the-sky-now/"' in pt and 'href="../ja/the-sky-now/"' in pt,

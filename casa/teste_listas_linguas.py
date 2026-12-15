@@ -21,7 +21,7 @@ for lang, html in paginas.items():
     for res in residuos:
         confere(res not in html, f"listas/{lang} sem resíduo {res!r}")
     confere("agx-build" in html and "2026-12-12-listas" in html, f"listas/{lang} carimbo")
-    confere('href="../../listas/"' in html or 'href="../../carta/"' in html,
+    confere('href="../../listas/"' in html,
             f"listas/{lang} seletor volta ao PT")
 confere('href="en/weekly-lists/"' in pt and 'href="ja/weekly-lists/"' in pt or
         'href="../en/weekly-lists/"' in pt and 'href="../ja/weekly-lists/"' in pt,

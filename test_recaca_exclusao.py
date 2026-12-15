@@ -51,13 +51,17 @@ ok(115 in nums, "fila: QUERO 115 elegivel NAO e pulado")
 ok(999 not in nums, "fila: inativo segue fora, como sempre")
 
 # ---------- a exclusao mora no registro, nao no querer ----------
+# 2026-12-15: wants.json/results-116.json saíram do repo público na
+# faxina de privacidade de 14/12 (banco bruto mora no cofre). O teste
+# não exige dado privado na raiz; a exclusão segue provada pelo
+# registro em dados/exclusoes.json + fila sintética acima. Se os
+# arquivos vivos voltarem à raiz, o 116 tem que estar lá e ativo.
 _repo = Path(__file__).resolve().parent
-_w = json.loads((_repo / "wants.json").read_text(encoding="utf-8"))
-_w116 = next((w for w in _w if w.get("number") == 116), None)
-ok(_w116 is not None and _w116.get("active") is True,
-   "wants.json: QUERO 116 continua la, ativo (nada apagado)")
-ok((_repo / "results-116.json").exists(),
-   "results-116.json vivo continua na raiz (nada apagado)")
+if (_repo / "wants.json").exists():
+    _w = json.loads((_repo / "wants.json").read_text(encoding="utf-8"))
+    _w116 = next((w for w in _w if w.get("number") == 116), None)
+    ok(_w116 is not None and _w116.get("active") is True,
+       "wants.json: QUERO 116 continua la, ativo (nada apagado)")
 
 print()
 if FALHAS:

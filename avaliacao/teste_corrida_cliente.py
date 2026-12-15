@@ -81,8 +81,13 @@ meta = {"modelo": "teste/modelo-x", "leva": "v2", "hash_leva": "a" * 64,
         "data": "2026-12-11", "estado": "completa", "motivo": None}
 html_rel = cc.relatorio_html(meta, res, r["registros"],
                              referencia="referência pública de teste")
-ok("Inventions" in html_rel and "2743" not in html_rel
-   and "2,743" not in html_rel, "relatório sem gabarito")
+import re as _re
+# hash da corrida/pergunta_id é hexadecimal e pode conter "2743" por
+# acaso — hash não é gabarito; a busca do preço roda no texto legível
+_html_legivel = _re.sub(r"q_[0-9a-f]{10}|[0-9a-f]{16,}", "", html_rel)
+ok("Inventions" in html_rel, "relatório lista invenções")
+ok("2743" not in _html_legivel and "2,743" not in _html_legivel,
+   "relatório sem gabarito")
 ok("likely range" in html_rel, "relatório com faixa provável")
 
 # prova repetida: média de 3, variação declarada

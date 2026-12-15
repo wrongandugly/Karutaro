@@ -1,0 +1,62 @@
+name: linguas-regenera
+# Regenera EN/JP das salas a partir das fontes PT (geradores
+# casa/*_linguas.py) e prova com as suites de linguas. Nasceu nos
+# ajustes de 2026-12-15: PT mudava, EN/JP ficavam velhas e 12 suites
+# vermelhas. Push via GITHUB_TOKEN nao dispara outro workflow, por
+# isso a regeneracao mora aqui e nos robos que geram pagina PT
+# (vale, montagem, banhos). Residuo PT = completar dicionario,
+# nunca afrouxar teste.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'casa/*_linguas.py'
+      - 'casa/this-or-that-linguas.py'
+      - 'casa/teste_*_linguas.py'
+      - 'casa/ceu-cenas.html'
+      - 'casa/listas/index.html'
+      - 'casa/carta/index.html'
+      - '.github/workflows/linguas-regenera.yml'
+permissions:
+  contents: write
+concurrency:
+  group: linguas-regenera
+  cancel-in-progress: false
+jobs:
+  regenera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenera EN/JP sala a sala
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -e
+          for g in cards carta ceu dinheiro duelo karutaro_placar listas pet sofar survive_tokyo weatherfit ferramentas garra; do
+            echo "== $g"
+            python3 "casa/${g}_linguas.py"
+          done
+          python3 casa/this-or-that-linguas.py
+          python3 menu.py aplicar
+          python3 seo.py aplicar
+      - name: Suites de linguas (prova)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          for s in cards carta ceu dinheiro duelo karutaro_placar listas pet sofar survive_tokyo this_or_that weatherfit ferramentas garra; do
+            echo "== teste $s"
+            python3 "casa/teste_${s}_linguas.py"
+          done
+          python3 casa/teste_carta_promessa.py
+          python3 teste_menu.py
+          python3 teste_seo.py
+      - name: Grava EN/JP regenerados se mudou
+        if: always()
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "linguas: EN/JP regenerados das fontes PT" casa diretorio sitemap.xml robots.txt llms.txt index.html
