@@ -5,8 +5,9 @@ com veredito+dica+números; sem banho, dormir, trânsito nem custo.
 Data no topo: dia da semana, data e hora da leitura (14/12).
 Próximos 5 dias: máxima, mínima, chuva com hora do pico e
 veredito curto por dia (14/12).
-Sorte do dia por aba: talismã da atividade, semente data+aba,
-FICÇÃO ROTULADA separada do veredito."""
+Dica útil viva (15/12): sai o talismã; embaixo das abas de escolha
+entra a dica da aba aberta lida do tempo na hora, com hora e dado
+que a geraram — talismã/sorte/ficção não voltam."""
 import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -20,9 +21,9 @@ def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 paginas = {"pt": ler("casa/weatherfit.html"), "en": ler("casa/en/weatherfit.html"),
            "ja": ler("casa/ja/weatherfit.html")}
 marcadores = {
- "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "FICÇÃO ROTULADA", "Talismã {aba} de hoje", "data mais a aba", "um sino que canta", "a isca da sorte", "um prendedor extra", "segunda-feira", "PRÓXIMOS 5 DIAS", "amanhã", "Guarda-chuva na mão.", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
- "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "LABELED FICTION", "talisman {aba}", "date plus the tab", "a bell that sings", "the lucky lure", "an extra clothespin", "NEXT 5 DAYS", "tomorrow", "Umbrella in hand.", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
- "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "ラベル付きフィクション", "日付にタブを足して", "よく鳴るベル", "幸運のルアー", "予備の洗濯ばさみ", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今後5日間", "明日", "傘を手に。"],
+ "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "DICA DE AGORA", "Vai de blusa e casaco fechado, heim", "Lido às {h}", "muda quando o tempo muda", "Esfria depois: sensação cai pra {s}°C às {h}", "Escurece às {h}.", "segunda-feira", "PRÓXIMOS 5 DIAS", "amanhã", "Guarda-chuva na mão.", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
+ "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "TIP FOR RIGHT NOW", "Read at {h}", "it changes when the weather changes", "It cools down later: feels-like drops to {s}°C at {h}", "Dark at {h}.", "NEXT 5 DAYS", "tomorrow", "Umbrella in hand.", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
+ "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "今のヒント", "天気が変われば変わります", "あとで冷えます。{h}には体感{s}°Cまで下がります", "{h}に暗くなります。", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今後5日間", "明日", "傘を手に。"],
 }
 for lang, html in paginas.items():
     for m in marcadores[lang]:
@@ -31,7 +32,12 @@ for lang, html in paginas.items():
     confere("relative_humidity_2m" in html, f"weatherfit/{lang} pede umidade à fonte")
     confere('ORDEM = ["sair","bike","cachorro","pesca","correr","roupa"]' in html,
             f"weatherfit/{lang} ordem das abas")
-    confere('class="dica"' in html, f"weatherfit/{lang} dica do dia na aba")
+    confere('class="dica-texto"' in html and 'id="dica-viva"' in html,
+            f"weatherfit/{lang} dica viva embaixo das abas")
+    confere(html.index('id="abas"') < html.index('id="dica-viva"') < html.index('id="atividade"'),
+            f"weatherfit/{lang} sequência números, abas, dica, detalhe")
+    confere("clausulaViva" in html and "dica_base" in html and "mostraDica" in html,
+            f"weatherfit/{lang} dica nasce da hora com base declarada")
     confere("precipitation_probability" in html and "hourly=" in html,
             f"weatherfit/{lang} dado hora a hora")
     confere("precipitation_probability_max" not in html,
@@ -39,17 +45,16 @@ for lang, html in paginas.items():
     confere("visibilitychange" in html and "15 * 60 * 1000" in html,
             f"weatherfit/{lang} atualiza ao voltar e a cada 15 min")
     confere("geocoding-api.open-meteo.com" in html, f"weatherfit/{lang} busca manual de lugar")
-    confere("agx-build" in html and "2026-12-14-weatherfit-5dias" in html,
+    confere("agx-build" in html and "2026-12-15-weatherfit-dica-viva" in html,
             f"weatherfit/{lang} carimbo")
     confere('id="data-hoje"' in html and "data_topo" in html and "dias_longos" in html,
             f"weatherfit/{lang} data no topo")
     confere("forecast_days=6" in html and "proximosDias" in html and 'id="dias"' in html,
             f"weatherfit/{lang} próximos 5 dias da mesma fonte")
-    confere("itens_aba" in html and "mostraSorte" in html and "semente + ORDEM.indexOf(id)" in html,
-            f"weatherfit/{lang} sorte por aba, semente data+aba")
-    confere('"itens":' not in html, f"weatherfit/{lang} sem lista genérica de sorte")
-    for aba in ["sair", "bike", "cachorro", "pesca", "correr", "roupa"]:
-        confere(f'"{aba}": [' in html, f"weatherfit/{lang} talismãs da aba {aba}")
+    for fora in ["talismã", "talisman", "お守り", "itens_aba", "mostraSorte",
+                 "ficção rotulada", "labeled fiction", "ラベル付きフィクション",
+                 "sorte do dia", "luck of the day", "今日の運"]:
+        confere(fora not in html.lower(), f"weatherfit/{lang} sem {fora!r} (talismã saiu 15/12)")
     for proibido in ["maré", "tide", "潮汐", "índice de peixe", "fish index", "♨️", "🚗", "BOLSO", "POCKET", "STREET", "財布", "dormir_pesado", "dirigir_vento"]:
         confere(proibido not in html.lower(), f"weatherfit/{lang} sem {proibido!r}")
 print("FALHAS:", falhas if falhas else "nenhuma")
