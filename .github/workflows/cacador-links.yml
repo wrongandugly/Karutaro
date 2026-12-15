@@ -58,6 +58,6 @@ jobs:
         run: |
           git config user.name "cacador-bot"
           git config user.email "cacador@againdex"
-          git add cacador-links/RELATORIO.md cacador-links/achados.json
-          git diff --cached --quiet || git commit -m "cacador: relatorio da varredura semanal"
-          git push
+          # salva.py padrao da frota (2026-12-16): o push direto
+          # morria em corrida quando outro robo publicava no meio.
+          python3 salva.py "cacador: relatorio da varredura semanal" cacador-links/RELATORIO.md cacador-links/achados.json
