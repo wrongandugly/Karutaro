@@ -35,12 +35,13 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          set -e
+          falhas=""
           for g in cards carta ceu dinheiro duelo karutaro_placar listas pet sofar survive_tokyo weatherfit ferramentas garra; do
             echo "== $g"
-            python3 "casa/${g}_linguas.py"
+            python3 "casa/${g}_linguas.py" || falhas="$falhas $g"
           done
-          python3 casa/this-or-that-linguas.py
+          python3 casa/this-or-that-linguas.py || falhas="$falhas this-or-that"
+          if [ -n "$falhas" ]; then echo "GERADORES QUE FALHARAM:$falhas"; exit 1; fi
           python3 menu.py aplicar
           python3 seo.py aplicar
       - name: Suites de linguas (prova)

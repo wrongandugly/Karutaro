@@ -28,9 +28,9 @@ T = [
   'content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED."',
   'content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。"'),
  # navegação + seletor de língua
- ('<span class="langsel" aria-label="Língua / Language / 言語"><a href="./" aria-current="true">PT</a><a href="../en/cards/">EN</a><a href="../ja/cards/">日本語</a></span><nav><a href="../">Casa</a><a href="../../diretorio/michi-no-eki.html">Estações</a><a href="../../diretorio/banhos.html">Banhos</a><a class="on" href="./">Cards</a><a href="../contador/">Contador</a><a href="../timer/">Timer</a><a href="../../empresa/">Para empresas</a></nav>',
-  '<span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/cards/">日本語</a></span><nav><a href="../">Home</a><a href="../../../diretorio/en/michi-no-eki.html">Stations</a><a href="../../../diretorio/en/banhos.html">Baths</a><a class="on" href="./">Cards</a><a href="../contador/">Count It</a><a href="../timer/">Time It</a><a href="../../../empresa/">For companies</a></nav>',
-  '<span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span><nav><a href="../">ホーム</a><a href="../../../diretorio/ja/michi-no-eki.html">道の駅</a><a href="../../../diretorio/ja/banhos.html">お風呂</a><a class="on" href="./">カード</a><a href="../contador/">COUNT IT</a><a href="../timer/">TIME IT</a><a href="../../../empresa/ja/">企業向け</a></nav>'),
+ ('<span class="langsel" aria-label="Língua / Language / 言語"><a href="./" aria-current="true">PT</a><a href="../en/cards/">EN</a><a href="../ja/cards/">日本語</a></span>',
+  '<span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/cards/">日本語</a></span>',
+  '<span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span>'),
  # hero
  ('COLLECT IT · MERCADO DE CARDS', 'COLLECT IT · CARD MARKET', 'COLLECT IT · カード相場'),
  ('Card de verdade.<br>Preço de verdade.', 'Real cards.<br>Real prices.', '本物のカードに、<br>本物の相場を。'),
