@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#0d0b07"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+
 <title>SPEND YOUR SALARY · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="A showcase of real things with price, source and date. Fill the make-believe cart and see how much of your salary — and of your life, in days and hours of work — is gone.">
@@ -206,6 +206,15 @@ footer{border-top:1px solid #e5e5ea;background:#fff}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
 <meta name="agx-build" content="2026-12-12-dinheiro-gaste">
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/gaste-en.webmanifest">
+<meta name="theme-color" content="#8a5a00">
+<link rel="apple-touch-icon" href="../../../icons/salas/gaste-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spend Salary">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← home</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Companies ↗</a><span class="agxlang"><span class="langsel"><a href="../../gaste-salario/">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../../ja/gaste-salario/">日本語</a></span></span></span></div></header>
 

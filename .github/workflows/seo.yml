@@ -16,6 +16,12 @@ on:
       - 'index.html'
       - 'seo.py'
       - 'menu.py'
+      - 'pwa_salas.py'
+      - 'teste_pwa_salas.py'
+      - 'pwa/**'
+      - 'icons/salas/**'
+      - 'manifest.webmanifest'
+      - 'sw.js'
       - 'teste_links_internos.py'
       - 'robots.txt'
       - 'llms.txt'
@@ -44,9 +50,9 @@ jobs:
       - name: Vigia de SEO
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 teste_seo.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py && python3 jvgt/teste_placar_pagina.py && python3 casa/teste_karutaro_placar_linguas.py
+        run: python3 teste_seo.py && python3 teste_pwa_salas.py && python3 teste_menu.py && python3 teste_links_internos.py && python3 casa/teste_garra_linguas.py && python3 jvgt/teste_placar_pagina.py && python3 casa/teste_karutaro_placar_linguas.py
       - name: Grava se mudou
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "seo+geo: bloco canonico/hreflang/og, resumo citavel, robots/llms e sitemap em dia" casa diretorio empresa cesta bem-vindo jvgt documentos index.html sitemap.xml robots.txt llms.txt
+          python3 salva.py "seo+geo: bloco canonico/hreflang/og, resumo citavel, robots/llms e sitemap em dia" casa diretorio empresa cesta bem-vindo jvgt documentos index.html sitemap.xml robots.txt llms.txt pwa icons manifest.webmanifest sw.js

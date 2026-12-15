@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="agx-build" content="2026-12-15-weatherfit-ceu">
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+
 <title>WeatherFit — o veredito de hoje · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte.">
@@ -130,6 +130,15 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../pwa/weatherfit-pt.webmanifest">
+<meta name="theme-color" content="#1d6f8e">
+<link rel="apple-touch-icon" href="../icons/salas/weatherfit-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WeatherFit">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav agxnav-v3" aria-label="Navegação Againdex"><a class="agxlogo" href="../casa/">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../empresa/">Empresas ↗</a><span class="agxlang"><a href="weatherfit.html" aria-current="true" lang="pt">PT</a><a href="en/weatherfit.html" lang="en">EN</a><a href="ja/weatherfit.html" lang="ja">日本語</a></span></span></nav></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="agx-build" content="2026-12-15-weatherfit-ceu">
-<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
+
 <title>WeatherFit — 今日の判定 · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。">
@@ -130,6 +130,15 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../pwa/weatherfit-ja.webmanifest">
+<meta name="theme-color" content="#1d6f8e">
+<link rel="apple-touch-icon" href="../../icons/salas/weatherfit-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WeatherFit">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav agxnav-v3" aria-label="Againdexナビゲーション"><a class="agxlogo" href="./">AGAINDEX <small>← ホーム</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/ja/">企業向け ↗</a><span class="agxlang"><a href="../weatherfit.html" lang="pt">PT</a><a href="../en/weatherfit.html" lang="en">EN</a><a href="weatherfit.html" aria-current="true" lang="ja">日本語</a></span></span></nav></div>

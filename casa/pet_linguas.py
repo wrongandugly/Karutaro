@@ -620,8 +620,15 @@ def gerar(lang):
     html = html.replace(".replace('.', ',')", "")
     # caminhos: casa/pet/ -> casa/<lang>/pet/ (um nível a mais)
     html = html.replace('src="../capas/', 'src="../../capas/')
-    html = html.replace("../../manifest.webmanifest", "../../../manifest.webmanifest")
+    html = html.replace("../../pwa/pet-pt.webmanifest",
+                        f"../../../pwa/pet-{lang}.webmanifest")
     html = html.replace("../../icons/", "../../../icons/")
+    html = html.replace("register('../../sw.js')",
+                        "register('../../../sw.js')")
+    html = html.replace('apple-mobile-web-app-title" content="Vai Comigo?"',
+                        'apple-mobile-web-app-title" content="'
+                        + ("Can My Dog?" if lang == "en" else "一緒に行ける？")
+                        + '"')
     # topo e rodapé nativos com seletor PT/EN/日本語
     html, n = re.subn(r'<header class="top">.*?</header>', header(lang), html, count=1, flags=re.S)
     assert n == 1

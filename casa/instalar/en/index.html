@@ -23,13 +23,6 @@
 <meta name="twitter:description" content="How to put the Againdex house on your phone or computer home screen in under a minute. No store, no account, no cost.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/icons/icon-512.png">
 <!-- /SEO AGAINDEX -->
-<link rel="manifest" href="../../../manifest.webmanifest">
-<meta name="theme-color" content="#fbfbfa">
-<link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="AGAINDEX">
 <style>
   :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
     --line:rgba(17,17,17,.1);--red:#bb141d}
@@ -145,6 +138,15 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA CASA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/casa-en.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA CASA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">
@@ -181,7 +183,22 @@
       <div class="passo"><span class="num">2</span><p>Click the install icon at the end of the address bar. If it is not there, open the menu <span class="botao">⋮</span> and look for <b>“Install Againdex…”</b>.</p></div>
       <div class="passo"><span class="num">3</span><p>Click <b>Install</b>. The house gets its own window and a shortcut on your desktop and app menu.</p></div>
     </div></section>
-  <section id="depois"><h2><span class="onde">After installing</span>What changes — and what does not</h2>
+  <!-- PWA SALAS AGAINDEX (pwa_salas.py) -->
+<section id="salas">
+<h2><span class="onde">One room, one icon</span>Install just the room you use</h2>
+<p class="nota">Each room also installs on its own: open the room you
+want — <a href="../../en/weatherfit.html">WeatherFit</a>, for example — and
+use your device's same install path from there. The icon is born with
+the room's name and face, and opens straight into it. Installing from
+the house, as on this page, opens the house. You can keep the house
+and several rooms side by side.</p>
+<p class="nota">Honest limit: some browsers group rooms from the same
+site, or show only one install option. If that happens on your
+device, the shortcut still opens the page you installed from — and
+the room keeps working in the browser, with nothing installed.</p>
+</section>
+<!-- /PWA SALAS AGAINDEX -->
+<section id="depois"><h2><span class="onde">After installing</span>What changes — and what does not</h2>
     <div class="grade">
       <div class="cartao"><h3>Opens like an app</h3><p>One tap on the icon and the house opens full screen, no address bar, no tabs. Same house, same rooms.</p></div>
       <div class="cartao"><h3>Always the newest version</h3><p>With internet, the house fetches the latest version on every open. <b>You never get stuck on an old version</b> — nothing to update by hand.</p></div>
@@ -200,10 +217,6 @@
 <script>
 (function () {
   'use strict';
-  /* registra o service worker (cache honesto: rede primeiro) */
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('../../../sw.js').catch(function () {});
-  }
   /* já está instalada? */
   var instalada = window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;

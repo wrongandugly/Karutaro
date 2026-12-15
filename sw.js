@@ -4,7 +4,7 @@
    (offline), pra casa abrir mesmo sem internet. */
 'use strict';
 
-var VERSAO = 'againdex-v2-2026-12-12-pet';
+var VERSAO = 'againdex-v3-2026-12-15-salas';
 var ESSENCIAL = [
   'casa/',
   'casa/instalar/',
@@ -25,6 +25,21 @@ var ESSENCIAL = [
   'diretorio/en/banhos.html',
   'diretorio/ja/banhos.html',
   'manifest.webmanifest',
+  'pwa/casa-pt.webmanifest',
+  'pwa/casa-en.webmanifest',
+  'pwa/casa-ja.webmanifest',
+  'pwa/weatherfit-pt.webmanifest',
+  'pwa/weatherfit-en.webmanifest',
+  'pwa/weatherfit-ja.webmanifest',
+  'pwa/cards-pt.webmanifest',
+  'pwa/cards-en.webmanifest',
+  'pwa/cards-ja.webmanifest',
+  'pwa/contador-pt.webmanifest',
+  'pwa/contador-en.webmanifest',
+  'pwa/contador-ja.webmanifest',
+  'pwa/timer-pt.webmanifest',
+  'pwa/timer-en.webmanifest',
+  'pwa/timer-ja.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',

@@ -23,13 +23,6 @@
 <meta name="twitter:description" content="Como colocar a casa Againdex na tela inicial do celular ou do computador, em menos de um minuto. Sem loja, sem conta, sem custo.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/icons/icon-512.png">
 <!-- /SEO AGAINDEX -->
-<link rel="manifest" href="../../manifest.webmanifest">
-<meta name="theme-color" content="#fbfbfa">
-<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="AGAINDEX">
 <style>
   :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
     --line:rgba(17,17,17,.1);--red:#bb141d}
@@ -145,6 +138,15 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA CASA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../pwa/casa-pt.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA CASA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">
@@ -221,7 +223,22 @@
     </div>
   </section>
 
-  <section id="depois">
+  <!-- PWA SALAS AGAINDEX (pwa_salas.py) -->
+<section id="salas">
+<h2><span class="onde">Uma sala, um ícone</span>Instalar só a sala que você usa</h2>
+<p class="nota">Cada sala também instala sozinha: abra a sala que você
+quer — por exemplo o <a href="../weatherfit.html">WeatherFit</a> — e
+use o mesmo caminho de instalação do seu aparelho a partir dela. O
+ícone nasce com o nome e a cara da sala e abre direto nela. Instalar a
+partir da casa, como nesta página, abre a casa. Dá pra ter a casa e
+várias salas lado a lado.</p>
+<p class="nota">Limite honesto: alguns navegadores agrupam salas do
+mesmo site ou mostram só uma opção de instalar. Se acontecer no seu
+aparelho, o atalho continua abrindo a página de onde você instalou —
+e a sala segue funcionando no navegador, sem instalar nada.</p>
+</section>
+<!-- /PWA SALAS AGAINDEX -->
+<section id="depois">
     <h2><span class="onde">Depois de instalar</span>O que muda — e o que não muda</h2>
     <div class="grade">
       <div class="cartao"><h3>Abre como aplicativo</h3>
@@ -281,10 +298,6 @@
 <script>
 (function () {
   'use strict';
-  /* registra o service worker (cache honesto: rede primeiro) */
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('../../sw.js').catch(function () {});
-  }
   /* já está instalada? */
   var instalada = window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;

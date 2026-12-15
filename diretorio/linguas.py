@@ -674,8 +674,12 @@ def transformar(html, lang, pagina):
     html = html.replace('src="../', 'src="../../')
     html = html.replace("register('../sw.js')",
                         "register('../../sw.js')")
-    html = html.replace('href="../manifest.webmanifest"',
-                        'href="../../manifest.webmanifest"')
+    # manifesto da sala na língua da página (pwa_salas.py)
+    html = html.replace('-pt.webmanifest', f'-{lang}.webmanifest')
+    titulo_pwa = {'michi-no-eki.html': {'en': 'Stations', 'ja': '道の駅'},
+                  'banhos.html': {'en': 'Baths', 'ja': 'お風呂'}}[pagina][lang]
+    html = re.sub(r'(apple-mobile-web-app-title" content=")[^"]+(")',
+                  r'\g<1>' + titulo_pwa + r'\g<2>', html)
     # casa na língua certa; diretório irmão na mesma língua;
     # placar/empresa conforme a língua
     casa = "../../casa/en/" if lang == "en" else "../../casa/ja/"

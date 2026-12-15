@@ -276,9 +276,9 @@ def gerar(lang):
         raise SystemExit(f"carta/{lang}: frases PT não encontradas: {faltando}")
     # caminhos: casa/carta/ -> casa/<lang>/sunday-letter/ (um nível a mais)
     for velho, novo in [
-        ('href="../../manifest.webmanifest"', 'href="../../../manifest.webmanifest"'),
+        ('href="../../pwa/carta-pt.webmanifest"', f'href="../../../pwa/carta-{lang}.webmanifest"'),
         ('href="../../icons/', 'href="../../../icons/'),
-        ("register('../../sw.js')", "register('../../../sw.js')"),
+        ("register('../../sw.js',", "register('../../../sw.js',"),
         ('"../../dados/metricas.json"', '"../../../dados/metricas.json"'),
         ('"../../diretorio/resumo.json"', '"../../../diretorio/resumo.json"'),
         ('"../../indice-vida.json"', '"../../../indice-vida.json"'),
@@ -286,6 +286,10 @@ def gerar(lang):
     ]:
         assert velho in html, velho
         html = html.replace(velho, novo)
+    html = html.replace(
+        'apple-mobile-web-app-title" content="Carta"',
+        'apple-mobile-web-app-title" content="'
+        + ("Sunday Letter" if lang == "en" else "日曜の手紙") + '"')
     # nota honesta da edição original, antes da carta
     html = html.replace('<article id="carta"', NOTA[lang] + '\n<article id="carta"', 1)
     if lang == "en":

@@ -23,13 +23,6 @@
 <meta name="twitter:description" content="Againdex の家をスマホやパソコンのホーム画面に入れる方法。1分以内、ストアなし、アカウントなし、無料。">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/icons/icon-512.png">
 <!-- /SEO AGAINDEX -->
-<link rel="manifest" href="../../../manifest.webmanifest">
-<meta name="theme-color" content="#fbfbfa">
-<link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="AGAINDEX">
 <style>
   :root{--ink:#111;--paper:#fbfbfa;--mut:#5c5c60;--faint:#8a8a8e;
     --line:rgba(17,17,17,.1);--red:#bb141d}
@@ -145,6 +138,15 @@
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA CASA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/casa-ja.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA CASA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">
@@ -181,7 +183,21 @@
       <div class="passo"><span class="num">2</span><p>アドレスバーの右端にあるインストールのアイコンをクリックします。見当たらない場合はメニュー <span class="botao">⋮</span> から<b>「Againdex をインストール…」</b>を探します。</p></div>
       <div class="passo"><span class="num">3</span><p><b>インストール</b>をクリックします。家専用のウィンドウと、デスクトップやアプリメニューへのショートカットができます。</p></div>
     </div></section>
-  <section id="depois"><h2><span class="onde">入れたあと</span>変わること、変わらないこと</h2>
+  <!-- PWA SALAS AGAINDEX (pwa_salas.py) -->
+<section id="salas">
+<h2><span class="onde">部屋ごとにアイコン</span>使う部屋だけ入れる</h2>
+<p class="nota">各部屋は単独でも入れられます。入れたい部屋 —
+たとえば<a href="../../ja/weatherfit.html">WeatherFit</a> — を開いて、
+そのページから端末の同じ手順で入れてください。アイコンは部屋の
+名前と顔で生まれ、その部屋を直接開きます。このページのように家から
+入れると、家が開きます。家と複数の部屋を並べて置けます。</p>
+<p class="nota">正直な限界：ブラウザによっては、同じサイトの部屋を
+まとめたり、入れる選択肢を一つだけ表示したりします。その場合でも、
+ショートカットは入れたページを開きます。部屋は入れなくても
+ブラウザでそのまま使えます。</p>
+</section>
+<!-- /PWA SALAS AGAINDEX -->
+<section id="depois"><h2><span class="onde">入れたあと</span>変わること、変わらないこと</h2>
     <div class="grade">
       <div class="cartao"><h3>アプリのように開く</h3><p>アイコンをワンタップで全画面表示。アドレスバーもタブもありません。家も部屋も同じです。</p></div>
       <div class="cartao"><h3>いつも最新版</h3><p>インターネットがあれば、開くたびに最新版を取りに行きます。<b>古いバージョンに取り残されることはありません。</b>手動の更新も不要です。</p></div>
@@ -200,10 +216,6 @@
 <script>
 (function () {
   'use strict';
-  /* registra o service worker (cache honesto: rede primeiro) */
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('../../../sw.js').catch(function () {});
-  }
   /* já está instalada? */
   var instalada = window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;

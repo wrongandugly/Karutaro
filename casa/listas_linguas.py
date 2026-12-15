@@ -35,15 +35,18 @@ TEXTOS = [
  ('<meta property="og:locale" content="pt_BR">',
   '<meta property="og:locale" content="en_US">',
   '<meta property="og:locale" content="ja_JP">'),
- ('href="../../manifest.webmanifest"',
-  'href="../../../manifest.webmanifest"',
-  'href="../../../manifest.webmanifest"'),
- ('href="../../icons/apple-touch-icon.png"',
-  'href="../../../icons/apple-touch-icon.png"',
-  'href="../../../icons/apple-touch-icon.png"'),
- ("register('../sw.js')",
-  "register('../../sw.js')",
-  "register('../../sw.js')"),
+ ('href="../../pwa/listas-pt.webmanifest"',
+  'href="../../../pwa/listas-en.webmanifest"',
+  'href="../../../pwa/listas-ja.webmanifest"'),
+ ('href="../../icons/salas/listas-apple.png"',
+  'href="../../../icons/salas/listas-apple.png"',
+  'href="../../../icons/salas/listas-apple.png"'),
+ ("register('../../sw.js',",
+  "register('../../../sw.js',",
+  "register('../../../sw.js',"),
+ ('apple-mobile-web-app-title" content="Listas"',
+  'apple-mobile-web-app-title" content="Weekly Lists"',
+  'apple-mobile-web-app-title" content="今週のリスト"'),
  ('<nav class="agxnav agxnav-v3" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/">Empresas ↗</a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/weekly-lists/" lang="en">EN</a><a href="../ja/weekly-lists/" lang="ja">日本語</a></span></span></nav>',
   '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX <small>← home</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Companies ↗</a><span class="agxlang" aria-label="Language"><a href="../../listas/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/weekly-lists/" lang="ja">日本語</a></span></span></nav>',
   '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX <small>← ホーム</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/ja/">企業向け ↗</a><span class="agxlang" aria-label="言語"><a href="../../listas/" lang="pt">PT</a><a href="../../en/weekly-lists/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span></span></nav>'),
@@ -433,9 +436,7 @@ def gerar(lang):
     # valor igual, separador da língua: ¥1.100 -> ¥1,100
     html = re.sub(r"¥(\d)\.(\d{3})", r"¥\1,\2", html)
     # caminhos: casa/listas/ -> casa/<lang>/weekly-lists/ (mesmo nível)
-    html = html.replace('href="../../manifest.webmanifest"', 'href="../../../manifest.webmanifest"')
     html = html.replace('href="../../icons/', 'href="../../../icons/')
-    html = html.replace("register('../../sw.js'", "register('../../../sw.js'")
     html = html.replace('src="../capas/', 'src="../../capas/')
     html = html.replace('href="../../diretorio/banhos.html#',
                         f'href="../../../diretorio/{lang}/banhos.html#')

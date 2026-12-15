@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#f7f3ea"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+
 <title>THIS OR THAT? — どっち派？ · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="直感で選ぶ二択12問。タップするだけで、あなたのタイプがカードになります。ログイン不要、端末の中だけで完結。">
@@ -176,6 +176,15 @@ section.on{display:block;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
 <meta name="agx-build" content="2026-12-12">
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/this-or-that-ja.webmanifest">
+<meta name="theme-color" content="#6d597a">
+<link rel="apple-touch-icon" href="../../../icons/salas/this-or-that-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="This or That">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">

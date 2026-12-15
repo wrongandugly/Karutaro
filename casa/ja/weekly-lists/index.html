@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../../sw.js').catch(function(){});</script>
+
 <title>WEEKLY LISTS — 確かめたデータからの6つのリスト | AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="Againdexの確かめたデータから切り出した5つのリスト：東京の道の駅は1つ、北海道は128。車中泊が公式な場所と書面で禁止の場所。温泉のタトゥー。那覇の牛乳は77%高い。169万円のカードが66万3千円に。すべての数字に出典と日付つき。">
@@ -189,6 +189,15 @@ html.agx-js .lista .item.visivel,html.agx-js .lista-head.visivel{opacity:1;trans
 @media(prefers-reduced-motion:reduce){html.agx-js .lista .item,html.agx-js .lista-head{opacity:1;transform:none;transition:none}.lista .item:hover{transform:none}}
 </style>
 <meta name="agx-build" content="2026-12-15-listas">
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/listas-ja.webmanifest">
+<meta name="theme-color" content="#b3541e">
+<link rel="apple-touch-icon" href="../../../icons/salas/listas-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="今週のリスト">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">

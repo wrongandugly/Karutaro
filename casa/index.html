@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+
 <title>AGAINDEX — a casa</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="A casa da Againdex: salas de dado verificado sobre o Japão real — pode ou não pode, quanto custa, o céu agora — em português, inglês e japonês.">
@@ -250,6 +250,15 @@ header img{width:52px;height:52px;border-radius:14px;flex:0 0 auto}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA CASA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../pwa/casa-pt.webmanifest">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGAINDEX">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA CASA AGAINDEX -->
 </head>
 <body>
 <div class="wrap">

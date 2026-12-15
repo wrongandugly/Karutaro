@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#f7f2e7"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
+
 <title>Carta de Domingo — SUNDAY LETTER · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="O ritual de domingo da casa Againdex: o mundo em três notícias de tecnologia e negócios com fonte e data, um número curioso e os números reais da casa. A nº 2 saiu atrasada, declarando o atraso.">
@@ -183,6 +183,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../pwa/carta-pt.webmanifest">
+<meta name="theme-color" content="#9a6b2f">
+<link rel="apple-touch-icon" href="../../icons/salas/carta-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carta">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div id="progresso" aria-hidden="true"></div>

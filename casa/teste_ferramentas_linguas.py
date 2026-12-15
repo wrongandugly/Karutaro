@@ -35,7 +35,7 @@ for lang in ("en", "ja"):
 
 sw = open(os.path.join(RAIZ, "sw.js"), encoding="utf-8").read()
 confere("cache: 'no-cache'" in sw, "sw: navegação nunca aceita cache HTTP velho")
-confere("againdex-v2" in sw, "sw: versão nova carimbada")
+confere("againdex-v3-2026-12-15-salas" in sw, "sw: versão nova carimbada")
 
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)

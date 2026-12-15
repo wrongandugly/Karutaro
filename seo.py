@@ -19,6 +19,7 @@ import re
 import sys
 
 import menu as _menu
+import pwa_salas as _pwa
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://wrongandugly.github.io/Karutaro/"
@@ -223,6 +224,7 @@ def _titulo_desc(html, path):
 def aplicar_html(html, path):
     """Troca qualquer SEO antigo pelo bloco do registro. Idempotente."""
     html = _menu.aplicar_html(html, path)  # menu v3: topo limpo, Empresas destacado
+    html = _pwa.aplicar_html(html, path)  # manifesto da sala (casa separada)
     titulo, desc = _titulo_desc(html, path)
     if not desc:
         raise ValueError(f"{path}: sem descrição no registro nem na página")
@@ -369,6 +371,11 @@ def bloco_geo(path, desc):
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "conferir"
     mudou = []
+    if cmd == "aplicar":
+        mudou += _pwa.garantir_manifestos()
+    else:
+        mudou += [m for m in _pwa.divergencias()
+                  if m.endswith(".webmanifest")]
     for path in sorted(PAGINAS):
         full = os.path.join(RAIZ, path)
         if not os.path.exists(full):

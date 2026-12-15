@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+
 <title>文字数カウンター — COUNT IT · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="文字数・単語数・読了時間をその場でカウント。有名な上限と比べられます。すべて端末の中で完結します。">
@@ -152,6 +152,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
 <meta name="agx-build" content="2026-12-12">
+<!-- PWA SALA AGAINDEX (pwa_salas.py) -->
+<link rel="manifest" href="../../../pwa/contador-ja.webmanifest">
+<meta name="theme-color" content="#31572c">
+<link rel="apple-touch-icon" href="../../../icons/salas/contador-apple.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Count It">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<!-- /PWA SALA AGAINDEX -->
 </head>
 <body>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px"><nav class="agxnav agxnav-v3" aria-label="Againdexナビゲーション"><a class="agxlogo" href="../">AGAINDEX <small>← ホーム</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/ja/">企業向け ↗</a><span class="agxlang"><a href="../../contador/">PT</a><a href="../../en/contador/">EN</a><a href="./" aria-current="true">日本語</a></span></span></nav></div>
