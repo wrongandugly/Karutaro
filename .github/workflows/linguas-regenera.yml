@@ -42,6 +42,7 @@ jobs:
           done
           python3 casa/this-or-that-linguas.py || falhas="$falhas this-or-that"
           if [ -n "$falhas" ]; then echo "GERADORES QUE FALHARAM:$falhas"; exit 1; fi
+          python3 casa/vale_gerador.py
           python3 menu.py aplicar
           python3 seo.py aplicar
       - name: Suites de linguas (prova)
