@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-14-weatherfit-5dias">
+<meta name="agx-build" content="2026-12-15-weatherfit-dica-viva">
 <link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
 <title>WeatherFit — 今日の判定 · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
-<meta name="description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。">
+<meta name="description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。">
 <link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/ja/weatherfit.html">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/weatherfit.html">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/weatherfit.html">
@@ -16,13 +16,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
 <meta property="og:title" content="WeatherFit — 今日の判定 · AGAINDEX">
-<meta property="og:description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。">
+<meta property="og:description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。">
 <meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/ja/weatherfit.html">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/weatherfit.webp">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WeatherFit — 今日の判定 · AGAINDEX">
-<meta name="twitter:description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。">
+<meta name="twitter:description" content="家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/weatherfit.webp">
 <!-- /SEO AGAINDEX -->
 <style>
@@ -51,7 +51,6 @@
   .veredito .linha { font-size:13.5px; color:#b9b9b4; margin-top:8px; line-height:1.55; }
   .selo { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:20px; vertical-align:2px; margin-left:7px; }
   .selo.real { background:#1d7a3a; color:#fff; }
-  .selo.ficcao { background:#eee; color:#666; border:1.5px dashed #999; }
   .selo.naodiz { background:#fff; color:#111; border:1.5px solid #111; }
   .horas { display:flex; gap:8px; overflow-x:auto; padding:14px 2px 6px; scrollbar-width:none; }
   .horas::-webkit-scrollbar { display:none; }
@@ -85,7 +84,10 @@
   .cartao.tempo .nome { color:#2f6fd0; } .cartao.ceu .nome { color:#5b4bc4; }
   .cartao.cal .nome { color:#d03a2f; } .cartao.temp .nome { color:#c2437e; }
   .cartao.bolso .nome { color:#97760f; } .cartao.rua .nome { color:#2e8b57; }
-  .ficcao-box { margin-top:16px; border:1px dashed #c6c6be; border-radius:18px; padding:19px 20px; background:#fff; }
+  .dica-viva { background:#fff; border:1px solid #cfe0f5; border-left:6px solid #2f6fd0; border-radius:18px; padding:19px 20px; margin:0 0 14px; box-shadow:0 1px 2px rgba(17,17,17,.04); }
+  .dica-viva .nome { font-size:13px; font-weight:900; letter-spacing:.14em; color:#2f6fd0; }
+  .dica-viva .dica-texto { font-size:17px; font-weight:700; color:#111; line-height:1.5; margin-top:9px; }
+  .dica-viva .dica-base { font-size:12.5px; color:#6a6a66; line-height:1.55; margin-top:8px; }
   footer { margin-top:26px; font-size:12.5px; color:#8a8a84; line-height:1.6; text-align:center; }
   footer a { color:#111; font-weight:700; }
   a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid #111; outline-offset:3px; }
@@ -129,7 +131,7 @@
   <header>
     <div class="brand">AGAINDEX · 毎日</div>
     <h1>WeatherFit</h1>
-    <div class="sub">今日の判定を1分で。雨は何時からか、体感温度、予定を立てるための今後5日間は正面に。下には、今日のヒント付きタブ：外出、自転車、犬、釣り、ランニング、洗濯物を干す。実データには印、フィクションにはラベル。</div>
+    <div class="sub">今日の判定を1分で。雨は何時からか、体感温度、予定を立てるための今後5日間は正面に。下には、いまの天気から読んだ役立つヒント付きタブ：外出、自転車、犬、釣り、ランニング、洗濯物を干す。実データには印、データがなければ「記載なし」。</div>
     <div class="data-hoje" id="data-hoje"></div>
     <div class="lugar"><span class="onde" id="onde">📍 行田・埼玉（家の初期値）</span><button type="button" id="btn-trocar">変更</button></div>
     <div class="busca" id="busca">
@@ -148,16 +150,13 @@
   <div class="horas" id="horas" aria-label="hora a hora"></div>
   <section class="prox" aria-label="今後5日間"><span class="prox-titulo">今後5日間</span><span class="selo real">実データ</span><div class="dias" id="dias"></div></section>
   <nav class="abas" id="abas" aria-label="atividades"></nav>
+  <div class="dica-viva" id="dica-viva" aria-live="polite"></div>
   <div class="cartao" id="atividade" style="margin-bottom:16px"></div>
   <div class="grade"><div class="cartao tempo"><span class="nome">天気</span><span class="selo real">実データ</span><div class="linha" id="c-tempo">—</div></div><div class="cartao ceu"><span class="nome">空</span><span class="selo real">実データ</span><div class="linha" id="c-ceu">—</div></div><div class="cartao cal"><span class="nome">カレンダー</span><span class="selo real">実データ</span><div class="linha" id="c-cal">—</div></div><div class="cartao temp"><span class="nome">季節</span><span class="selo real">実データ</span><div class="linha" id="c-temp">—</div></div></div>
-  <div class="ficcao-box">
-    <span class="nome" id="sorte-nome" style="font-weight:900;letter-spacing:.14em;font-size:13px">今日の運</span><span class="selo ficcao">ラベル付きフィクション</span>
-    <div class="linha" id="c-sorte" style="font-size:13.5px;color:#444;line-height:1.55;margin-top:5px"></div>
-  </div>
   <footer>天気と空：Open-Meteo、この端末で取得。15分ごとと、タブに戻ったときに取り直します。<br><a href="./">← 家に戻る</a> · AGAINDEX</footer>
 </div>
 <script>
-var T = {"dias": ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"], "dias_longos": ["日", "月", "火", "水", "木", "金", "土"], "data_topo": "{ano}年{mes}{d}日（{dia}）", "meses": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], "cal": "今日は{ano}年{mes}{d}日、{dia}", "feriado": " — 日本の祝日（{nome}）。", "comum": "。日本の暦では普通の日です。", "temporadas": ["冬本番：週末は温泉と雪が主役", "冬の終わり：梅が咲き、寒さが緩む", "春の始まり：桜が視野に", "桜と新年度", "新緑、月初めはゴールデンウィーク", "梅雨：傘が装備になる", "夏：暑さと湿気が全開", "夏本番：祭りとかき氷", "夏の終わり：台風が視野に", "秋：紅葉が北から降りてくる", "紅葉と寒さの到来", "冬の到来：イルミネーションと温泉"], "temp": "日本の{mes} — {t}。", "cores": ["青", "赤", "緑", "黄", "紫", "ピンク", "白", "黒"], "itens_aba": {"sair": ["ポケットのコイン", "小さい傘", "ハンカチ", "満タンのボトル", "ノート", "イヤホン", "飴"], "bike": ["よく鳴るベル", "油のさしたチェーン", "ポケットのパンク修理キット", "満タンのボトル", "指なし手袋", "自販機用のコイン", "軽い鍵"], "cachorro": ["予備の袋", "絡まないリード", "ポケットのおやつ", "犬用の水筒", "足ふき用の小さいタオル", "お気に入りのおもちゃ", "予備のビスケット"], "pesca": ["幸運のルアー", "予備の針", "整った仕掛け箱", "水筒", "つばの広い帽子", "手を拭く乾いた布", "折りたたみ椅子"], "correr": ["しっかり結んだ靴ひも", "穴のない靴下", "小さいボトル", "軽いキャップ", "充電した時計", "走ったあとのバナナ", "落ちないイヤホン"], "roupa": ["予備の洗濯ばさみ", "ぴんと張った物干しロープ", "真ん中のタオル", "さびのないハンガー", "ちょうどいい柔軟剤", "待っている空のかご", "そろった洗濯ばさみ"]}, "sorte_titulo": "今日の運", "sorte_abas": {"sair": "外出の", "bike": "自転車の", "cachorro": "犬の散歩の", "pesca": "釣りの", "correr": "ランニングの", "roupa": "物干しの"}, "sorte": "今日の{aba}お守り：色は{cor}、持ち物は{item}。データではなく遊びです。ルールは日付にタブを足して数字に変えるだけ、ここに公開しています。", "abas": {"sair": "🚶 外出", "bike": "🚲 自転車", "cachorro": "🐕 犬", "pesca": "🎣 釣り", "correr": "🏃 ランニング", "roupa": "👕 洗濯物を干す"}, "sem_prev": "まだ予報を読んでいません。この家は判定を当てずっぽうで出しません。", "regra_casa": " 今日の予報に対する家のルールです。", "falhou_g": "今日、この家は「記載なし」と言います。", "falhou_l": "予報が応答しませんでした。出典がなければ判定もありません。少し待って再試行してください。", "falhou_t": "記載なし — 天気の出典がいま止まっています。", "falhou_c": "記載なし — いま空の読み取りがありません。", "agora": "いま", "sensacao": "体感", "max": "最高", "min": "最低", "vento_ate": "風は最大", "chuva_agora": "雨はいま、またはすぐ", "seco_ate": "{h}まで乾いています", "chuva_depois": "雨は{h}に{p}%まで上がります", "sem_chuva": "今後12時間、雨の予報なし", "janela_seca": "乾いた時間帯：{a}–{b}", "leitura": "{ano}年{mes}{d}日（{dia}）{h}の読み取り（{idade}）。出典：Open-Meteo。", "ha_min": "{n}分前", "agora_mesmo": "たったいま", "v_chuva": "雨が近づいています。傘を手に。", "v_seco_chuva": "いまは乾いています。雨は後から。", "v_calor": "今日は暑くなります。水と日陰を。", "v_frio": "今日は凍えます。本物のコートを。", "v_bom": "今日は味方です。", "ceu": "日の出 {nasce}、日の入り {poe}（現地時刻）。", "sua_pos": "現在地", "buscando_lugar": "検索中…", "sem_resultado": "その名前の場所が見つかりませんでした。", "umidade": "湿度", "v_abafado": "今日は蒸し暑い。暑さと湿気。水と日陰を。", "sair_chuva": "傘を持って", "sair_seco": "傘なしで大丈夫", "sair_dica_frio": "本物のコートと帽子を。決めるのは気温ではなく体感です。", "sair_dica_casaco": "コートを閉めれば十分。半袖は後悔します。", "sair_dica_manga": "長袖か薄い上着を。日陰は冷えます。", "sair_dica_leve": "軽い服装で、コートなし。", "sair_dica_calor": "軽い服装、水筒の水、途中の日陰を。", "sair_dica_abafado": "湿度が高い：汗が乾きません。通気のいい服と水を。", "bike_forte": "今日は自転車をやめて", "bike_cuidado": "注意：風が強い", "bike_vento": "風はうるさいが、行けます", "bike_ok": "自転車日和", "bike_chuva": "途中で濡れます", "bike_dica_rajada": "突風は横から押します。両手でハンドルを、特に橋と開けた角で。", "bike_dica_chuva": "{h}まで乾いています。その後雨が上がります。それ前に戻るか、雨具を。", "bike_dica_frio": "走ると、顔の風で体感は3–5°ほど下がります（宣言した推定）。手袋と防風の上着を。", "bike_dica_ok": "風は弱く、途中に雨なし。のんびり走れる日です。", "detalhe_bike": "いまの風{v} km/h、突風は最大{r} km/h。{chuva} 体感{s}°C、湿度{u}%。", "dog_titulo": "犬の散歩", "dog_melhor": "一番いい乾いた時間帯：{a}–{b}", "dog_sem_janela": "今後数時間、はっきりした乾いた時間帯なし", "dog_asfalto": "直射日光のアスファルト：推定{a}–{b}°C（宣言したルール：気温{t}°Cは、風のないアスファルトで約{c}°Cになるという街路の測定。日陰ははるかに低い）。現地で確認：地面に手を7秒。耐えられなければ、肉球もだめ。", "dog_frio": "体感は本物の寒さ：散歩は短めに、帰ったら足を乾かして。", "dog_molhado": "道は濡れています：帰ったら足を乾かして。", "dog_ok": "体感{s}°C、風{v} km/h、湿度{u}%。", "pesca_titulo": "川と湖の釣り", "pesca_boa": "釣りにいい条件", "pesca_vento": "風が糸を邪魔します", "pesca_chuva": "釣りの途中に雨", "pesca_dica_cai": "気圧が下がると、前線の前に魚が動くことがあります。条件であって、約束ではありません。", "pesca_dica_sobe": "気圧上昇：空は晴れてきます。前線の直後は魚が渋くなることが多い。", "pesca_dica_estavel": "気圧は安定：読みやすい条件。乾いた時間帯を選んで。", "pesca_pressao": "気圧{p} hPa、今後3時間で{tend}", "pressao_sobe": "上昇", "pressao_cai": "下降", "pressao_estavel": "安定", "pesca_horas": "今後数時間（風/突風 · 雨）", "pesca_nota": "このタブは条件を判定します。魚は約束しません。作った指数もありません。", "correr_cedo": "早朝か夜に走って", "correr_ok": "走れます", "correr_frio": "着込んで走って", "correr_chuva": "雨の合間に走って", "correr_dica_manga": "体感が低い：長袖と薄い手袋を。最初の1キロで温まります。", "correr_dica_agua": "体感は暑い：前後に水を、ペースは軽めに。", "correr_dica_janela": "一番いい乾いた時間帯：{a}–{b}。", "roupa_dentro": "室内干しで", "roupa_fora": "外に干して", "roupa_devagar": "外ではゆっくり乾きます", "roupa_dica_recolher": "いま干して、雨が上がる{h}前に取り込んで。", "roupa_dica_umidade": "一日中湿度が高い：外では乾きません。室内で、扇風機かエアコンを。", "roupa_dica_virar": "風が味方：厚いものは昼に裏返して、均一に乾かして。", "detalhe_sair_chuva": "{h}の雨の確率は{p}%。", "detalhe_sair_seco": "{h}まで乾いています。その後、確率は{p}%まで上がります。", "detalhe_sair_sem": "今後12時間、雨の予報なし。", "detalhe_sair": "{chuva} 体感{s}°C、湿度{u}%。", "detalhe_correr": "体感の最高{s}°C（気温{t}°C）、風は最大{v} km/h、湿度{u}%。", "detalhe_roupa": "いまの湿度{u}%、今後6時間の平均{um}%。{txt} 風は最大{v} km/h。", "amanha": "明日", "chuva_pico": "💧 {h}に最大{p}%", "chuva_baixa": "💧 最大{p}%", "d_chuva": "傘を手に。", "d_talvez": "降るかも：小さい傘を。", "d_calor": "暑い：水と日陰を。", "d_frio": "凍える：本物のコートを。", "d_vento": "風が強い：帽子を押さえて。", "d_bom": "味方の日です。", "prox_falhou": "記載なし — 今後数日の予報がいまありません。"};
+var T = {"dias": ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"], "dias_longos": ["日", "月", "火", "水", "木", "金", "土"], "data_topo": "{ano}年{mes}{d}日（{dia}）", "meses": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], "cal": "今日は{ano}年{mes}{d}日、{dia}", "feriado": " — 日本の祝日（{nome}）。", "comum": "。日本の暦では普通の日です。", "temporadas": ["冬本番：週末は温泉と雪が主役", "冬の終わり：梅が咲き、寒さが緩む", "春の始まり：桜が視野に", "桜と新年度", "新緑、月初めはゴールデンウィーク", "梅雨：傘が装備になる", "夏：暑さと湿気が全開", "夏本番：祭りとかき氷", "夏の終わり：台風が視野に", "秋：紅葉が北から降りてくる", "紅葉と寒さの到来", "冬の到来：イルミネーションと温泉"], "temp": "日本の{mes} — {t}。", "abas": {"sair": "🚶 外出", "bike": "🚲 自転車", "cachorro": "🐕 犬", "pesca": "🎣 釣り", "correr": "🏃 ランニング", "roupa": "👕 洗濯物を干す"}, "dica_titulo": "今のヒント", "dica_sem": "予報をまだ読んでいません。データがなければヒントもありません。当てずっぽうは言いません。", "dica_base": "{h}の読み取り・体感{s}°C・湿度{u}%・風{v}km/h・次の1時間の雨{p}%。予報に対する家のルールで、天気が変われば変わります。", "dica_esfria": "あとで冷えます。{h}には体感{s}°Cまで下がります。一枚余分に持って。", "dica_esquenta": "あとで暖かくなります。{h}には体感{s}°Cまで上がります。脱げる上着を。", "dica_rajada_hora": "{h}に突風{r}km/hまで。", "dica_escurece": "{h}に暗くなります。", "dica_sol_ate": "日差しは{h}まで。", "dica_umidade_media": "今後6時間の平均湿度は{um}%です。", "sem_prev": "まだ予報を読んでいません。この家は判定を当てずっぽうで出しません。", "regra_casa": " 今日の予報に対する家のルールです。", "falhou_g": "今日、この家は「記載なし」と言います。", "falhou_l": "予報が応答しませんでした。出典がなければ判定もありません。少し待って再試行してください。", "falhou_t": "記載なし — 天気の出典がいま止まっています。", "falhou_c": "記載なし — いま空の読み取りがありません。", "agora": "いま", "sensacao": "体感", "max": "最高", "min": "最低", "vento_ate": "風は最大", "chuva_agora": "雨はいま、またはすぐ", "seco_ate": "{h}まで乾いています", "chuva_depois": "雨は{h}に{p}%まで上がります", "sem_chuva": "今後12時間、雨の予報なし", "janela_seca": "乾いた時間帯：{a}–{b}", "leitura": "{ano}年{mes}{d}日（{dia}）{h}の読み取り（{idade}）。出典：Open-Meteo。", "ha_min": "{n}分前", "agora_mesmo": "たったいま", "v_chuva": "雨が近づいています。傘を手に。", "v_seco_chuva": "いまは乾いています。雨は後から。", "v_calor": "今日は暑くなります。水と日陰を。", "v_frio": "今日は凍えます。本物のコートを。", "v_bom": "今日は味方です。", "ceu": "日の出 {nasce}、日の入り {poe}（現地時刻）。", "sua_pos": "現在地", "buscando_lugar": "検索中…", "sem_resultado": "その名前の場所が見つかりませんでした。", "umidade": "湿度", "v_abafado": "今日は蒸し暑い。暑さと湿気。水と日陰を。", "sair_chuva": "傘を持って", "sair_seco": "傘なしで大丈夫", "sair_dica_frio": "本物のコートと帽子を。決めるのは気温ではなく体感です。", "sair_dica_casaco": "コートを閉めれば十分。半袖は後悔します。", "sair_dica_manga": "長袖か薄い上着を。日陰は冷えます。", "sair_dica_leve": "軽い服装で、コートなし。", "sair_dica_calor": "軽い服装、水筒の水、途中の日陰を。", "sair_dica_abafado": "湿度が高い：汗が乾きません。通気のいい服と水を。", "bike_forte": "今日は自転車をやめて", "bike_cuidado": "注意：風が強い", "bike_vento": "風はうるさいが、行けます", "bike_ok": "自転車日和", "bike_chuva": "途中で濡れます", "bike_dica_rajada": "突風は横から押します。両手でハンドルを、特に橋と開けた角で。", "bike_dica_chuva": "{h}まで乾いています。その後雨が上がります。それ前に戻るか、雨具を。", "bike_dica_frio": "走ると、顔の風で体感は3–5°ほど下がります（宣言した推定）。手袋と防風の上着を。", "bike_dica_ok": "風は弱く、途中に雨なし。のんびり走れる日です。", "detalhe_bike": "いまの風{v} km/h、突風は最大{r} km/h。{chuva} 体感{s}°C、湿度{u}%。", "dog_titulo": "犬の散歩", "dog_melhor": "一番いい乾いた時間帯：{a}–{b}。", "dog_sem_janela": "今後数時間、はっきりした乾いた時間帯なし。", "dog_asfalto": "直射日光のアスファルト：推定{a}–{b}°C（宣言したルール：気温{t}°Cは、風のないアスファルトで約{c}°Cになるという街路の測定。日陰ははるかに低い）。現地で確認：地面に手を7秒。耐えられなければ、肉球もだめ。", "dog_frio": "体感は本物の寒さ：散歩は短めに、帰ったら足を乾かして。", "dog_molhado": "道は濡れています：帰ったら足を乾かして。", "dog_ok": "体感{s}°C、風{v} km/h、湿度{u}%。", "pesca_titulo": "川と湖の釣り", "pesca_boa": "釣りにいい条件", "pesca_vento": "風が糸を邪魔します", "pesca_chuva": "釣りの途中に雨", "pesca_dica_cai": "気圧が下がると、前線の前に魚が動くことがあります。条件であって、約束ではありません。", "pesca_dica_sobe": "気圧上昇：空は晴れてきます。前線の直後は魚が渋くなることが多い。", "pesca_dica_estavel": "気圧は安定：読みやすい条件。乾いた時間帯を選んで。", "pesca_pressao": "気圧{p} hPa、今後3時間で{tend}", "pressao_sobe": "上昇", "pressao_cai": "下降", "pressao_estavel": "安定", "pesca_horas": "今後数時間（風/突風 · 雨）", "pesca_nota": "このタブは条件を判定します。魚は約束しません。作った指数もありません。", "correr_cedo": "早朝か夜に走って", "correr_ok": "走れます", "correr_frio": "着込んで走って", "correr_chuva": "雨の合間に走って", "correr_dica_manga": "体感が低い：長袖と薄い手袋を。最初の1キロで温まります。", "correr_dica_agua": "体感は暑い：前後に水を、ペースは軽めに。", "correr_dica_janela": "一番いい乾いた時間帯：{a}–{b}。", "roupa_dentro": "室内干しで", "roupa_fora": "外に干して", "roupa_devagar": "外ではゆっくり乾きます", "roupa_dica_recolher": "いま干して、雨が上がる{h}前に取り込んで。", "roupa_dica_umidade": "一日中湿度が高い：外では乾きません。室内で、扇風機かエアコンを。", "roupa_dica_virar": "風が味方：厚いものは昼に裏返して、均一に乾かして。", "detalhe_sair_chuva": "{h}の雨の確率は{p}%。", "detalhe_sair_seco": "{h}まで乾いています。その後、確率は{p}%まで上がります。", "detalhe_sair_sem": "今後12時間、雨の予報なし。", "detalhe_sair": "{chuva} 体感{s}°C、湿度{u}%。", "detalhe_correr": "体感の最高{s}°C（気温{t}°C）、風は最大{v} km/h、湿度{u}%。", "detalhe_roupa": "いまの湿度{u}%、今後6時間の平均{um}%。{txt} 風は最大{v} km/h。", "amanha": "明日", "chuva_pico": "💧 {h}に最大{p}%", "chuva_baixa": "💧 最大{p}%", "d_chuva": "傘を手に。", "d_talvez": "降るかも：小さい傘を。", "d_calor": "暑い：水と日陰を。", "d_frio": "凍える：本物のコートを。", "d_vento": "風が強い：帽子を押さえて。", "d_bom": "味方の日です。", "prox_falhou": "記載なし — 今後数日の予報がいまありません。"};
 var GEO_LANG = "ja";
 (function () {
   function fmt(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k]; }); }
@@ -169,7 +168,6 @@ var GEO_LANG = "ja";
   el("c-cal").textContent = fmt(T.cal, {dia:T.dias[hoje.getDay()], d:hoje.getDate(), mes:T.meses[hoje.getMonth()], ano:hoje.getFullYear()}) +
     (FERIADOS[chave] ? fmt(T.feriado, {nome:FERIADOS[chave]}) : T.comum);
   el("c-temp").textContent = fmt(T.temp, {mes:T.meses[hoje.getMonth()], t:T.temporadas[hoje.getMonth()]});
-  var semente = hoje.getFullYear()*372 + (hoje.getMonth()+1)*31 + hoje.getDate();
 
   var PADRAO = { lat:36.139, lon:139.455, nome:"行田・埼玉（家の初期値）" };
   var lugar = PADRAO, tempo = null, abaAtual = "sair", lidoEm = null;
@@ -227,17 +225,9 @@ var GEO_LANG = "ja";
     b.textContent = T.abas[id]; b.dataset.aba = id;
     b.onclick = function(){ abaAtual = id;
       nav.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on"); });
-      b.classList.add("on"); mostraAtividade(); mostraSorte(id); };
+      b.classList.add("on"); mostraAtividade(); };
     nav.appendChild(b);
   });
-  function mostraSorte(id){
-    var sem = semente + ORDEM.indexOf(id);
-    var itens = T.itens_aba[id];
-    el("sorte-nome").textContent = T.sorte_titulo + " · " + T.abas[id];
-    el("c-sorte").textContent = fmt(T.sorte, {aba:T.sorte_abas[id],
-      cor:T.cores[sem % T.cores.length], item:itens[sem % itens.length]});
-  }
-  mostraSorte(abaAtual);
   function hh(iso){ return iso.slice(11,16); }
   function janelaSeca(horas){
     var melhor = null, ini = null;
@@ -257,6 +247,33 @@ var GEO_LANG = "ja";
     if (w.chuvaLogo) return fmt(T.detalhe_sair_chuva, {p:w.chuvaLogo.p, h:hh(w.chuvaLogo.hora)});
     if (w.chuvaDepois) return fmt(T.detalhe_sair_seco, {h:hh(w.chuvaDepois.hora), p:w.chuvaDepois.p});
     return T.detalhe_sair_sem;
+  }
+  function clausulaViva(id, w){
+    // a parte da dica que nasce da hora: muda quando o tempo muda
+    var partes = [];
+    var daqui3 = w.horas.length > 3 ? w.horas[3] : null;
+    if ((id === "sair" || id === "correr") && daqui3) {
+      if (daqui3.s <= w.sensacao - 3) partes.push(fmt(T.dica_esfria, {s:daqui3.s, h:hh(daqui3.hora)}));
+      else if (daqui3.s >= w.sensacao + 3) partes.push(fmt(T.dica_esquenta, {s:daqui3.s, h:hh(daqui3.hora)}));
+    }
+    if (id === "bike" || id === "pesca") {
+      var pior = null;
+      w.horas.slice(0, 6).forEach(function(h){ if (!pior || h.rajada > pior.rajada) pior = h; });
+      if (pior && pior.rajada >= 25) partes.push(fmt(T.dica_rajada_hora, {r:pior.rajada, h:hh(pior.hora)}));
+    }
+    if (id === "cachorro" && w.solAcima) partes.push(fmt(T.dica_escurece, {h:w.poe}));
+    if (id === "roupa") {
+      partes.push(fmt(T.dica_umidade_media, {um:w.umidadeMedia}));
+      if (w.solAcima && !w.chuvaLogo) partes.push(fmt(T.dica_sol_ate, {h:w.poe}));
+    }
+    if (!partes.length) partes.push(textoChuva(w));
+    return partes.join(" ");
+  }
+  function mostraDica(texto, base, selo){
+    el("dica-viva").innerHTML = '<span class="nome">' + T.dica_titulo + " · " + T.abas[abaAtual] +
+      '</span><span class="selo ' + (selo ? "real" : "naodiz") + '">' + (selo ? "実データ" : "記載なし") + '</span>' +
+      '<div class="dica-texto">' + texto + '</div>' +
+      (base ? '<div class="dica-base">' + base + '</div>' : "");
   }
   function regra(id, w){
     var js = janelaSeca(w.horas);
@@ -308,8 +325,8 @@ var GEO_LANG = "ja";
         fmt(T.detalhe_correr, {s:w.smax, t:w.tmax, v:w.vento, u:w.umidade})];
     }
     if (id === "roupa") {
-      var naoSeca = w.chuvaLogo || (w.chuvaDepois && w.chuvaDepois.p >= 60) || w.umidadeMedia >= 85;
-      var devagar = !naoSeca && w.umidadeMedia >= 70;
+      var naoSeca = w.chuvaLogo || w.umidadeMedia >= 85;
+      var devagar = !naoSeca && (w.umidadeMedia >= 70 || (w.chuvaDepois && w.chuvaDepois.p >= 60));
       var dicaRoupa = w.umidadeMedia >= 85 ? T.roupa_dica_umidade :
         w.chuvaDepois ? fmt(T.roupa_dica_recolher, {h:hh(w.chuvaDepois.hora)}) : T.roupa_dica_virar;
       var txt = w.chuvaDepois ? fmt(T.chuva_depois, {p:w.chuvaDepois.p, h:hh(w.chuvaDepois.hora)}) :
@@ -322,13 +339,18 @@ var GEO_LANG = "ja";
   function mostraAtividade(){
     var caixa = el("atividade");
     if (!tempo) {
+      mostraDica(T.dica_sem, "", false);
       caixa.innerHTML = '<span class="nome">' + T.abas[abaAtual] + '</span><span class="selo naodiz">記載なし</span>' +
         '<div class="linha">' + T.sem_prev + '</div>';
       return;
     }
     var r = regra(abaAtual, tempo);
+    var lido = lidoEm ? new Date(lidoEm) : null;
+    var horaLeitura = lido ? String(lido.getHours()).padStart(2,"0") + ":" + String(lido.getMinutes()).padStart(2,"0") : hh(tempo.horas[0].hora);
+    var proxHora = tempo.horas.length > 1 ? tempo.horas[1] : tempo.horas[0];
+    mostraDica(r[1] + " " + clausulaViva(abaAtual, tempo),
+      fmt(T.dica_base, {h:horaLeitura, s:tempo.sensacao, u:tempo.umidade, v:tempo.ventoNow, p:proxHora.chuva}), true);
     caixa.innerHTML = '<span class="nome">' + T.abas[abaAtual] + ": " + r[0] + '</span><span class="selo real">実データ</span>' +
-      '<div class="dica">' + r[1] + '</div>' +
       '<div class="linha">' + r[2] + T.regra_casa + '</div>';
   }
   mostraAtividade();
@@ -456,7 +478,7 @@ var GEO_LANG = "ja";
 </script>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="./">ホーム</a> <a href="./#salas">部屋</a> <a href="../../diretorio/ja/michi-no-eki.html">道の駅</a> <a href="../../diretorio/ja/banhos.html">お風呂</a> <a href="placar/">スコア</a> <a href="../../dados/amostra-50.jsonl">無料サンプル</a> <a href="../../empresa/ja/">企業向け</a> <a href="../../empresa/terms.html">規約</a> <a href="../../empresa/privacy.html">プライバシー</a> <a href="../../empresa/legal.html">法的表示</a> <a href="weekly-lists/">リスト</a> <a href="karutaro/">カルタロ</a></div></div>
 <!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。実データには印、フィクションにはラベル。 Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>家の「おはよう」：何時に雨か、体感温度、犬の散歩、釣り、そして今日の残り。いまの天気から読んだ役立つヒントに、印と出典付き。 Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。</p></section>
 <!-- /GEO AGAINDEX -->
 </body>
 </html>
