@@ -22,7 +22,7 @@ Uso: python3 casa/teste_carta_promessa.py
 Teste do próprio vigia: CARTA_AGORA=2026-12-20T13:00:00+09:00 \
   python3 casa/teste_carta_promessa.py   # deve FALHAR (promessa vencida)
 """
-import os, re, sys
+import json, os, re, sys
 from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
@@ -60,6 +60,39 @@ def main():
             f"PROMESSA VENCIDA: carta nº {prox_ed} era para {prox} (JST) e "
             f"agora é {n.isoformat()} — publicar a edição (declarando o "
             f"atraso) ou corrigir a promessa pública hoje; não deixar no ar")
+    # Vitrine: home PT/EN/JP anuncia a edição atual e a próxima data;
+    # promessa velha na home é o defeito de 15/12 (carta saiu, home não).
+    homes = {
+        "casa/index.html": [f"Carta nº {atual} já saiu",
+                            f"nº {prox_ed} chega domingo, "
+                            f"{proxima:%d/%m}, às 9h"],
+        "casa/en/index.html": [f"Letter No. {atual} is out",
+                               f"No. {prox_ed} arrives Sunday, "
+                               f"{proxima:%b} {proxima.day}, at 9am"],
+        "casa/ja/index.html": [f"第{atual}号が出ました",
+                               f"第{prox_ed}号は{proxima.month}月"
+                               f"{proxima.day}日（日）9時"],
+    }
+    for rel, trechos in homes.items():
+        texto = open(os.path.join(RAIZ, rel), encoding="utf-8").read()
+        for trecho in trechos:
+            if trecho not in texto:
+                falhas.append(f"vitrine {rel}: falta anunciar {trecho!r} "
+                              "(home atrasada em relação à carta)")
+    # Empresa: número de fatos = dados/metricas.json, sem selo de rascunho.
+    metricas = json.load(open(os.path.join(RAIZ, "dados/metricas.json"),
+                              encoding="utf-8"))
+    fatos = f"{metricas['total_fatos']:,}"
+    for rel in ("empresa/index.html", "empresa/ja/index.html"):
+        texto = open(os.path.join(RAIZ, rel), encoding="utf-8").read()
+        if f"<b>{fatos}</b>" not in texto:
+            falhas.append(f"vitrine {rel}: fatos != {fatos} de "
+                          "dados/metricas.json (número velho na venda)")
+        for selo in ("awaiting founder approval", "承認待ちドラフト",
+                     "創業者の承認待ち"):
+            if selo in texto:
+                falhas.append(f"vitrine {rel}: selo de rascunho {selo!r} "
+                              "ainda no ar")
     for f in falhas:
         print("FALHA carta:", f)
     if not falhas:
