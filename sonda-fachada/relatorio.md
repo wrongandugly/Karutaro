@@ -1,9 +1,6 @@
-# Sonda da fachada — 2026-12-14 09:43 JST
+# Sonda da fachada — 2026-12-15 13:13 JST
 
-**2 problema(s).**
-
-- estações lidas: letreiro da casa × diretório de estações: DIVERGE 772 × 797
-- fatos verificados: letreiro × dados/metricas.json: DIVERGE 6261 × 6488
+**Tudo verde.**
 
 ## Páginas no ar (200 + marcador)
 - 🟢 casa: 200 com marcador
@@ -15,8 +12,8 @@
 - 🟢 karutaro (raiz): 200 com marcador
 
 ## Números cruzados (letreiro × fonte)
-- 🔴 estações lidas: letreiro da casa × diretório de estações: 772 × 797 DIVERGE
+- 🟢 estações lidas: letreiro da casa × diretório de estações: 809 = 809
 - 🟢 total de estações: letreiro × diretório: 1234 = 1234
 - 🟢 banhos lidos: letreiro × diretório de banhos: 118 = 118
-- 🔴 fatos verificados: letreiro × dados/metricas.json: 6261 × 6488 DIVERGE
-- 🟢 letreiro conferido em 2026-12-11
+- 🟢 fatos verificados: letreiro × dados/metricas.json: 6545 = 6545
+- 🟢 letreiro conferido em 2026-12-15
