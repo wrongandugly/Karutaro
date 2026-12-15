@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-14-weatherfit-5dias">
+<meta name="agx-build" content="2026-12-15-weatherfit-dica-viva">
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
 <title>WeatherFit — o veredito de hoje · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
-<meta name="description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada.">
+<meta name="description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte.">
 <link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/weatherfit.html">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/weatherfit.html">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/weatherfit.html">
@@ -16,13 +16,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
 <meta property="og:title" content="WeatherFit — o veredito de hoje · AGAINDEX">
-<meta property="og:description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada.">
+<meta property="og:description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte.">
 <meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/weatherfit.html">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/weatherfit.webp">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WeatherFit — o veredito de hoje · AGAINDEX">
-<meta name="twitter:description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada.">
+<meta name="twitter:description" content="O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/weatherfit.webp">
 <!-- /SEO AGAINDEX -->
 <style>
@@ -51,7 +51,6 @@
   .veredito .linha { font-size:13.5px; color:#b9b9b4; margin-top:8px; line-height:1.55; }
   .selo { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:20px; vertical-align:2px; margin-left:7px; }
   .selo.real { background:#1d7a3a; color:#fff; }
-  .selo.ficcao { background:#eee; color:#666; border:1.5px dashed #999; }
   .selo.naodiz { background:#fff; color:#111; border:1.5px solid #111; }
   .horas { display:flex; gap:8px; overflow-x:auto; padding:14px 2px 6px; scrollbar-width:none; }
   .horas::-webkit-scrollbar { display:none; }
@@ -85,7 +84,10 @@
   .cartao.tempo .nome { color:#2f6fd0; } .cartao.ceu .nome { color:#5b4bc4; }
   .cartao.cal .nome { color:#d03a2f; } .cartao.temp .nome { color:#c2437e; }
   .cartao.bolso .nome { color:#97760f; } .cartao.rua .nome { color:#2e8b57; }
-  .ficcao-box { margin-top:16px; border:1px dashed #c6c6be; border-radius:18px; padding:19px 20px; background:#fff; }
+  .dica-viva { background:#fff; border:1px solid #cfe0f5; border-left:6px solid #2f6fd0; border-radius:18px; padding:19px 20px; margin:0 0 14px; box-shadow:0 1px 2px rgba(17,17,17,.04); }
+  .dica-viva .nome { font-size:13px; font-weight:900; letter-spacing:.14em; color:#2f6fd0; }
+  .dica-viva .dica-texto { font-size:17px; font-weight:700; color:#111; line-height:1.5; margin-top:9px; }
+  .dica-viva .dica-base { font-size:12.5px; color:#6a6a66; line-height:1.55; margin-top:8px; }
   footer { margin-top:26px; font-size:12.5px; color:#8a8a84; line-height:1.6; text-align:center; }
   footer a { color:#111; font-weight:700; }
   a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid #111; outline-offset:3px; }
@@ -129,7 +131,7 @@
   <header>
     <div class="brand">AGAINDEX · TODO DIA</div>
     <h1>WeatherFit</h1>
-    <div class="sub">O veredito de hoje em um minuto — chuva com hora, sensação térmica, os próximos 5 dias pra se programar e, embaixo, abas com dica do dia: sair, bicicleta, cachorro, pesca, correr e secar roupa. O real leva selo; a ficção, rótulo.</div>
+    <div class="sub">O veredito de hoje em um minuto — chuva com hora, sensação térmica, os próximos 5 dias pra se programar e, embaixo, abas com dica útil lida do tempo na hora: sair, bicicleta, cachorro, pesca, correr e secar roupa. O real leva selo; sem dado, NÃO DIZ.</div>
     <div class="data-hoje" id="data-hoje"></div>
     <div class="lugar"><span class="onde" id="onde">📍 Gyoda, Saitama (padrão da casa)</span><button type="button" id="btn-trocar">trocar</button></div>
     <div class="busca" id="busca">
@@ -148,16 +150,13 @@
   <div class="horas" id="horas" aria-label="hora a hora"></div>
   <section class="prox" aria-label="PRÓXIMOS 5 DIAS"><span class="prox-titulo">PRÓXIMOS 5 DIAS</span><span class="selo real">REAL</span><div class="dias" id="dias"></div></section>
   <nav class="abas" id="abas" aria-label="atividades"></nav>
+  <div class="dica-viva" id="dica-viva" aria-live="polite"></div>
   <div class="cartao" id="atividade" style="margin-bottom:16px"></div>
   <div class="grade"><div class="cartao tempo"><span class="nome">TEMPO</span><span class="selo real">REAL</span><div class="linha" id="c-tempo">—</div></div><div class="cartao ceu"><span class="nome">CÉU</span><span class="selo real">REAL</span><div class="linha" id="c-ceu">—</div></div><div class="cartao cal"><span class="nome">CALENDÁRIO</span><span class="selo real">REAL</span><div class="linha" id="c-cal">—</div></div><div class="cartao temp"><span class="nome">TEMPORADA</span><span class="selo real">REAL</span><div class="linha" id="c-temp">—</div></div></div>
-  <div class="ficcao-box">
-    <span class="nome" id="sorte-nome" style="font-weight:900;letter-spacing:.14em;font-size:13px">SORTE DO DIA</span><span class="selo ficcao">FICÇÃO ROTULADA</span>
-    <div class="linha" id="c-sorte" style="font-size:13.5px;color:#444;line-height:1.55;margin-top:5px"></div>
-  </div>
   <footer>Tempo e céu: Open-Meteo, buscados no seu aparelho. A página busca de novo a cada 15 minutos e ao voltar pra aba.<br><a href="index.html">← voltar pra casa</a> · AGAINDEX</footer>
 </div>
 <script>
-var T = {"dias": ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], "dias_longos": ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"], "data_topo": "{dia}, {d} de {mes} de {ano}", "meses": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], "cal": "Hoje é {dia}, {d} de {mes} de {ano}", "feriado": " — feriado no Japão ({nome}).", "comum": ". Dia comum no calendário japonês.", "temporadas": ["inverno fundo: onsen e neve mandam no fim de semana", "fim do inverno: ameixa florescendo, frio cedendo", "começo da primavera: sakura no radar", "sakura e começo do ano fiscal", "verde novo, Golden Week no começo do mês", "tsuyu: guarda-chuva vira equipamento", "verão: calor e umidade no talo", "verão no auge: festival e kakigori", "fim do verão: tufões no radar", "outono: koyo descendo do norte", "koyo e frio chegando", "inverno chegando: iluminação e onsen"], "temp": "{mes} no Japão — {t}.", "cores": ["azul", "vermelho", "verde", "amarelo", "roxo", "rosa", "branco", "preto"], "itens_aba": {"sair": ["uma moeda no bolso", "o guarda-chuva pequeno", "um lenço", "a garrafa cheia", "um caderno", "fones de ouvido", "uma bala"], "bike": ["um sino que canta", "a corrente lubrificada", "um remendo no bolso", "a garrafa cheia", "luvas sem dedo", "uma moeda pra máquina de bebida", "o cadeado leve"], "cachorro": ["um saquinho extra", "a guia sem nó", "um petisco no bolso", "a garrafa do cachorro", "uma toalhinha pras patas", "o brinquedo favorito", "um biscoito extra"], "pesca": ["a isca da sorte", "um anzol reserva", "a caixa de iscas arrumada", "uma garrafa térmica", "o chapéu de aba", "um pano seco pras mãos", "a cadeirinha dobrável"], "correr": ["o cadarço bem amarrado", "uma meia sem furo", "a garrafa pequena", "um boné leve", "o relógio carregado", "uma banana pra depois", "fones que não caem"], "roupa": ["um prendedor extra", "o varal bem esticado", "uma toalha no meio", "cabides sem ferrugem", "o amaciante no ponto", "uma cesta vazia esperando", "prendedores da mesma cor"]}, "sorte_titulo": "SORTE DO DIA", "sorte_abas": {"sair": "pra sair", "bike": "da bicicleta", "cachorro": "do passeio com o cachorro", "pesca": "da pesca", "correr": "da corrida", "roupa": "do varal"}, "sorte": "Talismã {aba} de hoje: cor {cor} e {item}. É jogo, não dado — a regra é a data mais a aba virando número, publicada aqui mesmo.", "abas": {"sair": "🚶 Sair", "bike": "🚲 Bicicleta", "cachorro": "🐕 Cachorro", "pesca": "🎣 Pesca", "correr": "🏃 Correr", "roupa": "👕 Secar roupa"}, "sem_prev": "Sem previsão lida ainda — a casa não chuta veredito.", "regra_casa": " Regra da casa sobre a previsão de hoje.", "falhou_g": "Hoje a casa diz: NÃO DIZ.", "falhou_l": "A previsão não respondeu. Sem fonte, sem veredito — tente de novo daqui a pouco.", "falhou_t": "NÃO DIZ — fonte do tempo fora do ar agora.", "falhou_c": "NÃO DIZ — sem leitura do céu agora.", "agora": "agora", "sensacao": "sensação", "max": "máxima", "min": "mínima", "vento_ate": "vento até", "chuva_agora": "chuva agora ou já já", "seco_ate": "seco até {h}", "chuva_depois": "chuva sobe pra {p}% às {h}", "sem_chuva": "sem chuva prevista nas próximas 12 horas", "janela_seca": "janela seca: {a}–{b}", "leitura": "Leitura de {dia}, {d} de {mes} de {ano}, às {h} ({idade}). Fonte: Open-Meteo.", "ha_min": "há {n} min", "agora_mesmo": "agora mesmo", "v_chuva": "Chuva a caminho. Guarda-chuva na mão.", "v_seco_chuva": "Seco por enquanto — chuva só mais tarde.", "v_calor": "Hoje esquenta. Água e sombra.", "v_frio": "Hoje gela. Casaco de verdade.", "v_bom": "Hoje o dia está a seu favor.", "ceu": "Sol nasce às {nasce} e se põe às {poe} (hora local).", "sua_pos": "Sua posição", "buscando_lugar": "buscando…", "sem_resultado": "Nenhum lugar encontrado com esse nome.", "umidade": "umidade", "v_abafado": "Hoje abafa. Calor com umidade — água e sombra.", "sair_chuva": "Leva guarda-chuva", "sair_seco": "Sai sem guarda-chuva", "sair_dica_frio": "Casaco de verdade e gorro: a sensação manda, não o termômetro.", "sair_dica_casaco": "Casaco fechado resolve; manga curta vai arrepender.", "sair_dica_manga": "Manga longa ou casaco leve — na sombra esfria.", "sair_dica_leve": "Roupa leve, sem casaco.", "sair_dica_calor": "Roupa leve, água na garrafa e sombra no caminho.", "sair_dica_abafado": "Umidade alta: o suor não seca. Roupa que respira e água.", "bike_forte": "Hoje não vai de bike", "bike_cuidado": "Cuidado: está ventando", "bike_vento": "Vento chato, mas vai", "bike_ok": "Bike tranquila", "bike_chuva": "Vai molhar no caminho", "bike_dica_rajada": "Rajada empurra de lado: segura o guidão com as duas mãos, principalmente em ponte e esquina aberta.", "bike_dica_chuva": "Seco até {h}; depois a chuva sobe. Volta antes ou leva capa.", "bike_dica_frio": "Pedalando, o vento no rosto derruba a sensação uns 3–5° (estimativa declarada): luva e casaco que corta vento.", "bike_dica_ok": "Vento fraco e sem chuva no caminho: dia de pedalar sem pressa.", "detalhe_bike": "Vento agora {v} km/h, rajadas até {r} km/h. {chuva} Sensação {s}°C, umidade {u}%.", "dog_titulo": "Passeio com o cachorro", "dog_melhor": "melhor janela seca: {a}–{b}", "dog_sem_janela": "sem janela seca clara nas próximas horas", "dog_asfalto": "Asfalto em sol direto: faixa estimada de {a}–{b}°C (regra declarada: ar {t}°C medido em estudos de rua vira ~{c}°C no asfalto sem vento; sombra é bem menos). Conferência no local: mão no chão por 7 segundos — não aguentou, não pisa.", "dog_frio": "Frio de verdade na sensação: passeio mais curto e pata seca na volta.", "dog_molhado": "Chão molhado no caminho: seca as patas na volta.", "dog_ok": "Sensação {s}°C, vento {v} km/h, umidade {u}%.", "pesca_titulo": "Pesca de rio e lago", "pesca_boa": "Condição boa pra pescar", "pesca_vento": "Vento atrapalha a linha", "pesca_chuva": "Chuva no caminho da pesca", "pesca_dica_cai": "Pressão caindo costuma mexer com o peixe antes da frente chegar — condição, não promessa.", "pesca_dica_sobe": "Pressão subindo: céu limpando; peixe costuma ficar manhoso logo depois da frente.", "pesca_dica_estavel": "Pressão estável: condição previsível; escolhe a janela sem chuva.", "pesca_pressao": "pressão {p} hPa, {tend} nas próximas 3 horas", "pressao_sobe": "subindo", "pressao_cai": "caindo", "pressao_estavel": "estável", "pesca_horas": "próximas horas (vento/rajada · chuva)", "pesca_nota": "A aba julga condição, não promete peixe. Sem índice inventado.", "correr_cedo": "Corre cedo ou à noite", "correr_ok": "Dá pra correr", "correr_frio": "Corre agasalhado", "correr_chuva": "Corre entre as chuvas", "correr_dica_manga": "Sensação baixa: manga longa e luva leve; esquenta depois do primeiro quilômetro.", "correr_dica_agua": "Calor na sensação: água antes e depois, ritmo mais leve.", "correr_dica_janela": "Melhor janela seca: {a}–{b}.", "roupa_dentro": "Seca dentro de casa", "roupa_fora": "Estende fora", "roupa_devagar": "Fora seca devagar", "roupa_dica_recolher": "Estende agora e recolhe antes das {h}, quando a chuva sobe.", "roupa_dica_umidade": "Umidade alta o dia todo: fora, a roupa não seca — dentro, com ventilador ou ar.", "roupa_dica_virar": "Vento ajuda: vira a peça grossa no meio do dia pra secar por igual.", "detalhe_sair_chuva": "Chance de chuva de {p}% às {h}.", "detalhe_sair_seco": "Seco até {h}; depois a chance sobe pra {p}%.", "detalhe_sair_sem": "Sem chuva prevista nas próximas 12 horas.", "detalhe_sair": "{chuva} Sensação {s}°C, umidade {u}%.", "detalhe_correr": "Sensação máxima de {s}°C (termômetro {t}°C), vento até {v} km/h, umidade {u}%.", "detalhe_roupa": "Umidade agora {u}%, média de {um}% nas próximas 6 horas. {txt} Vento até {v} km/h.", "amanha": "amanhã", "chuva_pico": "💧 até {p}% às {h}", "chuva_baixa": "💧 até {p}%", "d_chuva": "Guarda-chuva na mão.", "d_talvez": "Talvez chova: leva o pequeno.", "d_calor": "Esquenta: água e sombra.", "d_frio": "Gela: casaco de verdade.", "d_vento": "Ventando: segura o chapéu.", "d_bom": "Dia a seu favor.", "prox_falhou": "NÃO DIZ — sem previsão dos próximos dias agora."};
+var T = {"dias": ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], "dias_longos": ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"], "data_topo": "{dia}, {d} de {mes} de {ano}", "meses": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], "cal": "Hoje é {dia}, {d} de {mes} de {ano}", "feriado": " — feriado no Japão ({nome}).", "comum": ". Dia comum no calendário japonês.", "temporadas": ["inverno fundo: onsen e neve mandam no fim de semana", "fim do inverno: ameixa florescendo, frio cedendo", "começo da primavera: sakura no radar", "sakura e começo do ano fiscal", "verde novo, Golden Week no começo do mês", "tsuyu: guarda-chuva vira equipamento", "verão: calor e umidade no talo", "verão no auge: festival e kakigori", "fim do verão: tufões no radar", "outono: koyo descendo do norte", "koyo e frio chegando", "inverno chegando: iluminação e onsen"], "temp": "{mes} no Japão — {t}.", "abas": {"sair": "🚶 Sair", "bike": "🚲 Bicicleta", "cachorro": "🐕 Cachorro", "pesca": "🎣 Pesca", "correr": "🏃 Correr", "roupa": "👕 Secar roupa"}, "dica_titulo": "DICA DE AGORA", "dica_sem": "Sem previsão lida ainda — sem dado, sem dica. A casa não chuta.", "dica_base": "Lido às {h} · sensação {s}°C · umidade {u}% · vento {v} km/h · chuva {p}% na próxima hora. Regra da casa sobre a previsão — muda quando o tempo muda.", "dica_esfria": "Esfria depois: sensação cai pra {s}°C às {h} — leva uma camada extra.", "dica_esquenta": "Esquenta depois: sensação sobe pra {s}°C às {h} — casaco que dá pra tirar.", "dica_rajada_hora": "Rajadas até {r} km/h às {h}.", "dica_escurece": "Escurece às {h}.", "dica_sol_ate": "Sol até às {h}.", "dica_umidade_media": "Umidade média de {um}% nas próximas 6 horas.", "sem_prev": "Sem previsão lida ainda — a casa não chuta veredito.", "regra_casa": " Regra da casa sobre a previsão de hoje.", "falhou_g": "Hoje a casa diz: NÃO DIZ.", "falhou_l": "A previsão não respondeu. Sem fonte, sem veredito — tente de novo daqui a pouco.", "falhou_t": "NÃO DIZ — fonte do tempo fora do ar agora.", "falhou_c": "NÃO DIZ — sem leitura do céu agora.", "agora": "agora", "sensacao": "sensação", "max": "máxima", "min": "mínima", "vento_ate": "vento até", "chuva_agora": "chuva agora ou já já", "seco_ate": "seco até {h}", "chuva_depois": "chuva sobe pra {p}% às {h}", "sem_chuva": "sem chuva prevista nas próximas 12 horas", "janela_seca": "janela seca: {a}–{b}", "leitura": "Leitura de {dia}, {d} de {mes} de {ano}, às {h} ({idade}). Fonte: Open-Meteo.", "ha_min": "há {n} min", "agora_mesmo": "agora mesmo", "v_chuva": "Chuva a caminho. Guarda-chuva na mão.", "v_seco_chuva": "Seco por enquanto — chuva só mais tarde.", "v_calor": "Hoje esquenta. Água e sombra.", "v_frio": "Hoje gela. Casaco de verdade.", "v_bom": "Hoje o dia está a seu favor.", "ceu": "Sol nasce às {nasce} e se põe às {poe} (hora local).", "sua_pos": "Sua posição", "buscando_lugar": "buscando…", "sem_resultado": "Nenhum lugar encontrado com esse nome.", "umidade": "umidade", "v_abafado": "Hoje abafa. Calor com umidade — água e sombra.", "sair_chuva": "Leva guarda-chuva", "sair_seco": "Sai sem guarda-chuva", "sair_dica_frio": "Casaco de verdade e gorro: a sensação manda, não o termômetro.", "sair_dica_casaco": "Vai de blusa e casaco fechado, heim — manga curta vai arrepender.", "sair_dica_manga": "Vai de manga longa ou casaco leve, heim — na sombra esfria.", "sair_dica_leve": "Roupa leve, sem casaco.", "sair_dica_calor": "Roupa leve, água na garrafa e sombra no caminho.", "sair_dica_abafado": "Umidade alta: o suor não seca. Roupa que respira e água.", "bike_forte": "Hoje não vai de bike", "bike_cuidado": "Cuidado: está ventando", "bike_vento": "Vento chato, mas vai", "bike_ok": "Bike tranquila", "bike_chuva": "Vai molhar no caminho", "bike_dica_rajada": "Rajada empurra de lado: segura o guidão com as duas mãos, principalmente em ponte e esquina aberta.", "bike_dica_chuva": "Seco até {h}; depois a chuva sobe. Volta antes ou leva capa.", "bike_dica_frio": "Pedalando, o vento no rosto derruba a sensação uns 3–5° (estimativa declarada): luva e casaco que corta vento.", "bike_dica_ok": "Vento fraco e sem chuva no caminho: dia de pedalar sem pressa.", "detalhe_bike": "Vento agora {v} km/h, rajadas até {r} km/h. {chuva} Sensação {s}°C, umidade {u}%.", "dog_titulo": "Passeio com o cachorro", "dog_melhor": "melhor janela seca: {a}–{b}.", "dog_sem_janela": "sem janela seca clara nas próximas horas.", "dog_asfalto": "Asfalto em sol direto: faixa estimada de {a}–{b}°C (regra declarada: ar {t}°C medido em estudos de rua vira ~{c}°C no asfalto sem vento; sombra é bem menos). Conferência no local: mão no chão por 7 segundos — não aguentou, não pisa.", "dog_frio": "Frio de verdade na sensação: passeio mais curto e pata seca na volta.", "dog_molhado": "Chão molhado no caminho: seca as patas na volta.", "dog_ok": "Sensação {s}°C, vento {v} km/h, umidade {u}%.", "pesca_titulo": "Pesca de rio e lago", "pesca_boa": "Condição boa pra pescar", "pesca_vento": "Vento atrapalha a linha", "pesca_chuva": "Chuva no caminho da pesca", "pesca_dica_cai": "Pressão caindo costuma mexer com o peixe antes da frente chegar — condição, não promessa.", "pesca_dica_sobe": "Pressão subindo: céu limpando; peixe costuma ficar manhoso logo depois da frente.", "pesca_dica_estavel": "Pressão estável: condição previsível; escolhe a janela sem chuva.", "pesca_pressao": "pressão {p} hPa, {tend} nas próximas 3 horas", "pressao_sobe": "subindo", "pressao_cai": "caindo", "pressao_estavel": "estável", "pesca_horas": "próximas horas (vento/rajada · chuva)", "pesca_nota": "A aba julga condição, não promete peixe. Sem índice inventado.", "correr_cedo": "Corre cedo ou à noite", "correr_ok": "Dá pra correr", "correr_frio": "Corre agasalhado", "correr_chuva": "Corre entre as chuvas", "correr_dica_manga": "Sensação baixa: manga longa e luva leve; esquenta depois do primeiro quilômetro.", "correr_dica_agua": "Calor na sensação: água antes e depois, ritmo mais leve.", "correr_dica_janela": "Melhor janela seca: {a}–{b}.", "roupa_dentro": "Seca dentro de casa", "roupa_fora": "Estende fora", "roupa_devagar": "Fora seca devagar", "roupa_dica_recolher": "Estende agora e recolhe antes das {h}, quando a chuva sobe.", "roupa_dica_umidade": "Umidade alta o dia todo: fora, a roupa não seca — dentro, com ventilador ou ar.", "roupa_dica_virar": "Vento ajuda: vira a peça grossa no meio do dia pra secar por igual.", "detalhe_sair_chuva": "Chance de chuva de {p}% às {h}.", "detalhe_sair_seco": "Seco até {h}; depois a chance sobe pra {p}%.", "detalhe_sair_sem": "Sem chuva prevista nas próximas 12 horas.", "detalhe_sair": "{chuva} Sensação {s}°C, umidade {u}%.", "detalhe_correr": "Sensação máxima de {s}°C (termômetro {t}°C), vento até {v} km/h, umidade {u}%.", "detalhe_roupa": "Umidade agora {u}%, média de {um}% nas próximas 6 horas. {txt} Vento até {v} km/h.", "amanha": "amanhã", "chuva_pico": "💧 até {p}% às {h}", "chuva_baixa": "💧 até {p}%", "d_chuva": "Guarda-chuva na mão.", "d_talvez": "Talvez chova: leva o pequeno.", "d_calor": "Esquenta: água e sombra.", "d_frio": "Gela: casaco de verdade.", "d_vento": "Ventando: segura o chapéu.", "d_bom": "Dia a seu favor.", "prox_falhou": "NÃO DIZ — sem previsão dos próximos dias agora."};
 var GEO_LANG = "pt";
 (function () {
   function fmt(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k]; }); }
@@ -169,7 +168,6 @@ var GEO_LANG = "pt";
   el("c-cal").textContent = fmt(T.cal, {dia:T.dias[hoje.getDay()], d:hoje.getDate(), mes:T.meses[hoje.getMonth()], ano:hoje.getFullYear()}) +
     (FERIADOS[chave] ? fmt(T.feriado, {nome:FERIADOS[chave]}) : T.comum);
   el("c-temp").textContent = fmt(T.temp, {mes:T.meses[hoje.getMonth()], t:T.temporadas[hoje.getMonth()]});
-  var semente = hoje.getFullYear()*372 + (hoje.getMonth()+1)*31 + hoje.getDate();
 
   var PADRAO = { lat:36.139, lon:139.455, nome:"Gyoda, Saitama (padrão da casa)" };
   var lugar = PADRAO, tempo = null, abaAtual = "sair", lidoEm = null;
@@ -227,17 +225,9 @@ var GEO_LANG = "pt";
     b.textContent = T.abas[id]; b.dataset.aba = id;
     b.onclick = function(){ abaAtual = id;
       nav.querySelectorAll(".aba").forEach(function(x){ x.classList.remove("on"); });
-      b.classList.add("on"); mostraAtividade(); mostraSorte(id); };
+      b.classList.add("on"); mostraAtividade(); };
     nav.appendChild(b);
   });
-  function mostraSorte(id){
-    var sem = semente + ORDEM.indexOf(id);
-    var itens = T.itens_aba[id];
-    el("sorte-nome").textContent = T.sorte_titulo + " · " + T.abas[id];
-    el("c-sorte").textContent = fmt(T.sorte, {aba:T.sorte_abas[id],
-      cor:T.cores[sem % T.cores.length], item:itens[sem % itens.length]});
-  }
-  mostraSorte(abaAtual);
   function hh(iso){ return iso.slice(11,16); }
   function janelaSeca(horas){
     var melhor = null, ini = null;
@@ -257,6 +247,33 @@ var GEO_LANG = "pt";
     if (w.chuvaLogo) return fmt(T.detalhe_sair_chuva, {p:w.chuvaLogo.p, h:hh(w.chuvaLogo.hora)});
     if (w.chuvaDepois) return fmt(T.detalhe_sair_seco, {h:hh(w.chuvaDepois.hora), p:w.chuvaDepois.p});
     return T.detalhe_sair_sem;
+  }
+  function clausulaViva(id, w){
+    // a parte da dica que nasce da hora: muda quando o tempo muda
+    var partes = [];
+    var daqui3 = w.horas.length > 3 ? w.horas[3] : null;
+    if ((id === "sair" || id === "correr") && daqui3) {
+      if (daqui3.s <= w.sensacao - 3) partes.push(fmt(T.dica_esfria, {s:daqui3.s, h:hh(daqui3.hora)}));
+      else if (daqui3.s >= w.sensacao + 3) partes.push(fmt(T.dica_esquenta, {s:daqui3.s, h:hh(daqui3.hora)}));
+    }
+    if (id === "bike" || id === "pesca") {
+      var pior = null;
+      w.horas.slice(0, 6).forEach(function(h){ if (!pior || h.rajada > pior.rajada) pior = h; });
+      if (pior && pior.rajada >= 25) partes.push(fmt(T.dica_rajada_hora, {r:pior.rajada, h:hh(pior.hora)}));
+    }
+    if (id === "cachorro" && w.solAcima) partes.push(fmt(T.dica_escurece, {h:w.poe}));
+    if (id === "roupa") {
+      partes.push(fmt(T.dica_umidade_media, {um:w.umidadeMedia}));
+      if (w.solAcima && !w.chuvaLogo) partes.push(fmt(T.dica_sol_ate, {h:w.poe}));
+    }
+    if (!partes.length) partes.push(textoChuva(w));
+    return partes.join(" ");
+  }
+  function mostraDica(texto, base, selo){
+    el("dica-viva").innerHTML = '<span class="nome">' + T.dica_titulo + " · " + T.abas[abaAtual] +
+      '</span><span class="selo ' + (selo ? "real" : "naodiz") + '">' + (selo ? "REAL" : "NÃO DIZ") + '</span>' +
+      '<div class="dica-texto">' + texto + '</div>' +
+      (base ? '<div class="dica-base">' + base + '</div>' : "");
   }
   function regra(id, w){
     var js = janelaSeca(w.horas);
@@ -308,8 +325,8 @@ var GEO_LANG = "pt";
         fmt(T.detalhe_correr, {s:w.smax, t:w.tmax, v:w.vento, u:w.umidade})];
     }
     if (id === "roupa") {
-      var naoSeca = w.chuvaLogo || (w.chuvaDepois && w.chuvaDepois.p >= 60) || w.umidadeMedia >= 85;
-      var devagar = !naoSeca && w.umidadeMedia >= 70;
+      var naoSeca = w.chuvaLogo || w.umidadeMedia >= 85;
+      var devagar = !naoSeca && (w.umidadeMedia >= 70 || (w.chuvaDepois && w.chuvaDepois.p >= 60));
       var dicaRoupa = w.umidadeMedia >= 85 ? T.roupa_dica_umidade :
         w.chuvaDepois ? fmt(T.roupa_dica_recolher, {h:hh(w.chuvaDepois.hora)}) : T.roupa_dica_virar;
       var txt = w.chuvaDepois ? fmt(T.chuva_depois, {p:w.chuvaDepois.p, h:hh(w.chuvaDepois.hora)}) :
@@ -322,13 +339,18 @@ var GEO_LANG = "pt";
   function mostraAtividade(){
     var caixa = el("atividade");
     if (!tempo) {
+      mostraDica(T.dica_sem, "", false);
       caixa.innerHTML = '<span class="nome">' + T.abas[abaAtual] + '</span><span class="selo naodiz">NÃO DIZ</span>' +
         '<div class="linha">' + T.sem_prev + '</div>';
       return;
     }
     var r = regra(abaAtual, tempo);
+    var lido = lidoEm ? new Date(lidoEm) : null;
+    var horaLeitura = lido ? String(lido.getHours()).padStart(2,"0") + ":" + String(lido.getMinutes()).padStart(2,"0") : hh(tempo.horas[0].hora);
+    var proxHora = tempo.horas.length > 1 ? tempo.horas[1] : tempo.horas[0];
+    mostraDica(r[1] + " " + clausulaViva(abaAtual, tempo),
+      fmt(T.dica_base, {h:horaLeitura, s:tempo.sensacao, u:tempo.umidade, v:tempo.ventoNow, p:proxHora.chuva}), true);
     caixa.innerHTML = '<span class="nome">' + T.abas[abaAtual] + ": " + r[0] + '</span><span class="selo real">REAL</span>' +
-      '<div class="dica">' + r[1] + '</div>' +
       '<div class="linha">' + r[2] + T.regra_casa + '</div>';
   }
   mostraAtividade();
@@ -456,7 +478,7 @@ var GEO_LANG = "pt";
 </script>
 <div style="max-width:1120px;margin:0 auto;padding:0 14px 30px"><div class="agxfoot"><a href="../casa/">Casa</a> <a href="../casa/#salas">Salas</a> <a href="../diretorio/michi-no-eki.html">Estações</a> <a href="../diretorio/banhos.html">Banhos</a> <a href="../jvgt/placar.html">Placar</a> <a href="../dados/amostra-50.jsonl">Amostra grátis</a> <a href="../empresa/">Para empresas</a> <a href="../empresa/terms.html">Termos</a> <a href="../empresa/privacy.html">Privacidade</a> <a href="../empresa/legal.html">Legal</a></div></div>
 <!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — o real com selo, a ficção rotulada. Na Againdex, cada fato publicado carrega fonte e data; quando a fonte não diz, a página diz que não diz, em vez de chutar. Para citar, use o endereço desta página.</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>O bom-dia da casa: tempo com hora, sensação térmica, cachorro, pesca e o resto do dia — dica útil lida do tempo na hora, com selo e fonte. Na Againdex, cada fato publicado carrega fonte e data; quando a fonte não diz, a página diz que não diz, em vez de chutar. Para citar, use o endereço desta página.</p></section>
 <!-- /GEO AGAINDEX -->
 </body>
 </html>
