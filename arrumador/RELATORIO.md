@@ -1,16 +1,14 @@
 # ARRUMADOR — relatório da corrida
 
-_Corrida de 2026-12-15T13:32:21+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
+_Corrida de 2026-12-16T03:12:02+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
 
-- Pendentes na fila ao abrir: **62** · processados: **25** · consertados: **0** · conferidos sem mudança: **4** · restantes: **58**
+- Pendentes na fila ao abrir: **58** · processados: **25** · consertados: **0** · conferidos sem mudança: **2** · restantes: **56**
 - Leituras de fonte: 24 · chamadas de olho: 0 (teto 0) · teto de itens: 25
 
 ## Conferidos sem mudança
 
-- **六戸町** (https://www.town.rokunohe.aomori.jp/) — closed: releitura consistente com 'nao_diz'
-- **道の駅岩城　アキタウミヨコ** (https://activityjapan.com/publish/feature/9231) — closed: releitura consistente com 'nao'
-- **かみこあに** (https://akita-fun.jp/spots/274) — closed: releitura consistente com 'nao'
-- **かみこあに観光物産株式会社** (https://akita-fun.jp/spots/274) — closed: releitura consistente com 'nao'
+- **ことおか** (https://akita-fun.jp/spots/457) — closed: releitura consistente com 'nao'
+- **道の駅ことおか　土笛の里** (https://akita-fun.jp/spots/457) — closed: releitura consistente com 'nao'
 
 ## Os que ficam (com o motivo)
 
@@ -35,10 +33,8 @@ _Corrida de 2026-12-15T13:32:21+09:00 (JST) — o arrumador executa os consertos
 - **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — onsen: divergência mole ('sim') — registrada, item fica
 - **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — onsen: divergência mole ('sim') — registrada, item fica
 - **道の駅 美郷** (impacto, http://akita-misato.com/gantaro/) — closed: divergência mole ('nao') — registrada, item fica
-- **アキタファン** (impacto, https://akita-fun.jp/spots/455) — teto de itens da corrida — fica pra próxima
-- **ことおか** (impacto, https://akita-fun.jp/spots/457) — teto de itens da corrida — fica pra próxima
-- **道の駅ことおか　土笛の里** (impacto, https://akita-fun.jp/spots/457) — teto de itens da corrida — fica pra próxima
-- **道の駅象潟　ねむの丘** (impacto, https://akita-fun.jp/spots/92) — teto de itens da corrida — fica pra próxima
+- **アキタファン** (impacto, https://akita-fun.jp/spots/455) — onsen: divergência mole ('sim') — registrada, item fica
+- **道の駅象潟　ねむの丘** (impacto, https://akita-fun.jp/spots/92) — onsen: divergência mole ('sim') — registrada, item fica
 - **道の駅てんのう** (impacto, https://akita-fun.jp/spots/93) — teto de itens da corrida — fica pra próxima
 - **https://harrypottershop.jp/en/pages/studio-tour-tokyo** (impacto, https://harrypottershop.jp/en/pages/studio-tour-tokyo) — teto de itens da corrida — fica pra próxima
 - **東由利** (impacto, https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E6%9D%B1%E7%94%B1%E5%88%A9) — teto de itens da corrida — fica pra próxima
