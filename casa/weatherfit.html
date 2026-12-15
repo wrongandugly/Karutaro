@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-15-weatherfit-dias-hora">
+<meta name="agx-build" content="2026-12-15-weatherfit-meia-noite">
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fbfbfa"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AGAINDEX"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
 <title>WeatherFit — o veredito de hoje · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
@@ -429,14 +429,15 @@ var GEO_LANG = "pt";
     var d = dadosBrutos; if (!d) return;
     var dia = d.daily, cur = d.current, k = Math.min(diaSel, dia.time.length - 1);
     var dataIso = dia.time[k], dtDia = new Date(dataIso + "T12:00:00");
-    var todas = [];
+    var todas = [], geral = [];
     for (var i = 0; i < d.hourly.time.length; i++) {
-      if (d.hourly.time[i].slice(0,10) !== dataIso) continue;
-      todas.push({ hora:d.hourly.time[i], t:Math.round(d.hourly.temperature_2m[i]),
+      var entrada = { hora:d.hourly.time[i], t:Math.round(d.hourly.temperature_2m[i]),
         s:Math.round(d.hourly.apparent_temperature[i]),
         chuva:d.hourly.precipitation_probability[i] || 0,
         vento:Math.round(d.hourly.wind_speed_10m[i]), rajada:Math.round(d.hourly.wind_gusts_10m[i]),
-        umidade:d.hourly.relative_humidity_2m[i], pressao:d.hourly.surface_pressure[i] });
+        umidade:d.hourly.relative_humidity_2m[i], pressao:d.hourly.surface_pressure[i] };
+      geral.push(entrada);
+      if (d.hourly.time[i].slice(0,10) === dataIso) todas.push(entrada);
     }
     var refIdx = 0;
     if (k === 0) {
@@ -444,7 +445,12 @@ var GEO_LANG = "pt";
     } else {
       refIdx = Math.min(12, todas.length - 1);  // dia futuro: referência meio-dia, declarada na dica
     }
-    var ref = todas[refIdx], horas = todas.slice(refIdx, refIdx + 12);
+    var ref = todas[refIdx];
+    // hoje: próximas 12 horas atravessando a meia-noite (madrugada do
+    // dia seguinte entra); dia futuro: 12 horas a partir do meio-dia dele
+    var refGeral = geral.indexOf(ref);
+    var horas = k === 0 ? geral.slice(refGeral, refGeral + 12)
+                        : todas.slice(refIdx, refIdx + 12);
     var chuvaLogo = null, chuvaDepois = null;
     horas.forEach(function(h, idx){
       if (h.chuva >= 50) {
