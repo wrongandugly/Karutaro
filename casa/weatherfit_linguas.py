@@ -46,6 +46,7 @@ import hashlib, json, os, sys
 from string import Template
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import seo as _seo
+import pwa_salas  # versão do ícone mora lá (VERSAO_ICONE)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)  # raiz do repo (este arquivo mora em casa/)
@@ -584,7 +585,7 @@ PAGINA = Template("""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="agx-build" content="2026-12-16-weatherfit-pro">
-<link rel="manifest" href="${prefixo}pwa/weatherfit-${geo}.webmanifest?v=v2"><meta name="theme-color" content="#1d6f8e"><link rel="apple-touch-icon" href="${prefixo}icons/salas/weatherfit-apple-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WeatherFit"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
+<link rel="manifest" href="${prefixo}pwa/weatherfit-${geo}.webmanifest?v=$versao_icone"><meta name="theme-color" content="#1d6f8e"><link rel="apple-touch-icon" href="${prefixo}icons/salas/weatherfit-apple-$versao_icone.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WeatherFit"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
 <title>$titulo</title>
 $seo
 <style>$css</style>
@@ -1078,6 +1079,7 @@ def pagina(lang):
         cartoes += (f'<div class="cartao {cid}"><span class="nome">{nome}</span>{selo}'
                     f'<div class="linha" id="c-{cid}">{corpo}</div></div>')
     return PAGINA.substitute(
+        versao_icone=pwa_salas.VERSAO_ICONE,
         seo=_seo.bloco(SAIDAS[lang], c["titulo"], c["desc"]),
         css=CSS, navlinks=navlinks, langlinks=langlinks, footlinks=footlinks,
         cartoes=cartoes, js_textos=json.dumps(JS[lang], ensure_ascii=False),

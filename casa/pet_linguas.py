@@ -11,6 +11,8 @@ Uso: python3 casa/pet_linguas.py [--check]
 import hashlib, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+import pwa_salas  # noqa: E402  versão do ícone mora lá (VERSAO_ICONE)
 ESTADO = os.path.join(RAIZ, "casa", "pet-linguas-estado.json")
 FONTE = "casa/pet/index.html"
 
@@ -620,8 +622,10 @@ def gerar(lang):
     html = html.replace(".replace('.', ',')", "")
     # caminhos: casa/pet/ -> casa/<lang>/pet/ (um nível a mais)
     html = html.replace('src="../capas/', 'src="../../capas/')
-    html = html.replace("../../pwa/pet-pt.webmanifest?v=v2",
-                        f"../../../pwa/pet-{lang}.webmanifest?v=v2")
+    _v = pwa_salas.VERSAO_ICONE
+    assert f"../../pwa/pet-pt.webmanifest?v={_v}" in html
+    html = html.replace(f"../../pwa/pet-pt.webmanifest?v={_v}",
+                        f"../../../pwa/pet-{lang}.webmanifest?v={_v}")
     html = html.replace("../../icons/", "../../../icons/")
     html = html.replace("register('../../sw.js')",
                         "register('../../../sw.js')")

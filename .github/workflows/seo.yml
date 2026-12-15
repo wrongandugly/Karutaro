@@ -39,6 +39,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pillow (teste_pwa_salas lê pixel do ícone)
+        run: pip install --quiet pillow
       - name: Regenera o placar vivo antes do SEO
         env:
           PYTHONDONTWRITEBYTECODE: "1"

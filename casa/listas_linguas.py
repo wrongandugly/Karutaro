@@ -12,6 +12,8 @@ nunca traduz sozinho — quem revisa é gente).
 import hashlib, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+import pwa_salas  # noqa: E402  versão do ícone mora lá (VERSAO_ICONE)
 FONTE = os.path.join(RAIZ, "casa", "listas", "index.html")
 ESTADO = os.path.join(RAIZ, "casa", "listas-linguas-estado.json")
 
@@ -35,12 +37,12 @@ TEXTOS = [
  ('<meta property="og:locale" content="pt_BR">',
   '<meta property="og:locale" content="en_US">',
   '<meta property="og:locale" content="ja_JP">'),
- ('href="../../pwa/listas-pt.webmanifest?v=v2"',
-  'href="../../../pwa/listas-en.webmanifest?v=v2"',
-  'href="../../../pwa/listas-ja.webmanifest?v=v2"'),
- ('href="../../icons/salas/listas-apple-v2.png"',
-  'href="../../../icons/salas/listas-apple-v2.png"',
-  'href="../../../icons/salas/listas-apple-v2.png"'),
+ (f'href="../../pwa/listas-pt.webmanifest?v={pwa_salas.VERSAO_ICONE}"',
+  f'href="../../../pwa/listas-en.webmanifest?v={pwa_salas.VERSAO_ICONE}"',
+  f'href="../../../pwa/listas-ja.webmanifest?v={pwa_salas.VERSAO_ICONE}"'),
+ (f'href="../../icons/salas/listas-apple-{pwa_salas.VERSAO_ICONE}.png"',
+  f'href="../../../icons/salas/listas-apple-{pwa_salas.VERSAO_ICONE}.png"',
+  f'href="../../../icons/salas/listas-apple-{pwa_salas.VERSAO_ICONE}.png"'),
  ("register('../../sw.js',",
   "register('../../../sw.js',",
   "register('../../../sw.js',"),

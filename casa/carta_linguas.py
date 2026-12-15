@@ -14,6 +14,8 @@ nunca traduz sozinho — quem revisa é gente).
 import hashlib, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+import pwa_salas  # noqa: E402  versão do ícone mora lá (VERSAO_ICONE)
 FONTE = os.path.join(RAIZ, "casa", "carta", "index.html")
 ESTADO = os.path.join(RAIZ, "casa", "carta-linguas-estado.json")
 
@@ -276,7 +278,7 @@ def gerar(lang):
         raise SystemExit(f"carta/{lang}: frases PT não encontradas: {faltando}")
     # caminhos: casa/carta/ -> casa/<lang>/sunday-letter/ (um nível a mais)
     for velho, novo in [
-        ('href="../../pwa/carta-pt.webmanifest?v=v2"', f'href="../../../pwa/carta-{lang}.webmanifest?v=v2"'),
+        (f'href="../../pwa/carta-pt.webmanifest?v={pwa_salas.VERSAO_ICONE}"', f'href="../../../pwa/carta-{lang}.webmanifest?v={pwa_salas.VERSAO_ICONE}"'),
         ('href="../../icons/', 'href="../../../icons/'),
         ("register('../../sw.js',", "register('../../../sw.js',"),
         ('"../../dados/metricas.json"', '"../../../dados/metricas.json"'),

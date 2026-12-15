@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pillow (teste_pwa_salas lê pixel do ícone)
+        run: pip install --quiet pillow
       - name: Regenera EN/JP sala a sala
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -62,8 +64,11 @@ jobs:
           python3 teste_menu.py
           python3 teste_seo.py
           python3 teste_pwa_salas.py
+      # Só grava com geradores e suítes verdes. Com if always, a
+      # rodada dos ícones v3 (16/12) publicou EN/JP pela metade,
+      # com manifesto PT e caminho errado, porque carta/listas
+      # quebraram antes do menu/SEO consertarem o bloco PWA.
       - name: Grava EN/JP regenerados se mudou
-        if: always()
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"

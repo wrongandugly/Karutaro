@@ -62,6 +62,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import pwa_salas  # versão do ícone mora lá (VERSAO_ICONE)
+
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "diretorio"
 
@@ -922,7 +924,7 @@ def _pagina(estacoes, records, prov, relatos, lang='pt'):
     page = """<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="../pwa/estacoes-pt.webmanifest?v=v2"><meta name="theme-color" content="#31572c"><link rel="apple-touch-icon" href="../icons/salas/estacoes-apple-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estações"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+<link rel="manifest" href="../pwa/estacoes-pt.webmanifest?v=__VERSAO_ICONE__"><meta name="theme-color" content="#31572c"><link rel="apple-touch-icon" href="../icons/salas/estacoes-apple-__VERSAO_ICONE__.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estações"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
 <title>AGAINDEX — Michi-no-eki: as 1.234 estações de estrada do Japão</title>
 <style>__LEAFLET_CSS__</style>
 <style>__CSS__</style></head><body><div class="wrap">
@@ -965,6 +967,7 @@ const COORDS = __COORDS__;
 __JS__
 </script>
 </body></html>"""
+    page = page.replace('__VERSAO_ICONE__', pwa_salas.VERSAO_ICONE)
     page = page.replace('__LEAFLET_CSS__', leaflet_css)
     page = page.replace('__CSS__', CSS)
     page = page.replace('__N_SITES__', str(n_sites))

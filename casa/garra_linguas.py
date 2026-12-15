@@ -24,6 +24,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 import seo as _seo  # noqa: E402
+import pwa_salas  # noqa: E402  versão do ícone mora lá (VERSAO_ICONE)
 
 CAMINHOS = {
     "pt": "casa/garra/index.html",
@@ -723,7 +724,7 @@ MODELO = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="%%raiz%%pwa/garra-%%pwa_lang%%.webmanifest?v=v2"><meta name="theme-color" content="#7b2d8b"><link rel="apple-touch-icon" href="%%raiz%%icons/salas/garra-apple-v2.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="%%pwa_titulo%%"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('%%raiz%%sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
+<link rel="manifest" href="%%raiz%%pwa/garra-%%pwa_lang%%.webmanifest?v=%%versao_icone%%"><meta name="theme-color" content="#7b2d8b"><link rel="apple-touch-icon" href="%%raiz%%icons/salas/garra-apple-%%versao_icone%%.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="%%pwa_titulo%%"><script>if(navigator.serviceWorker){navigator.serviceWorker.register('%%raiz%%sw.js',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});var agxRecarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(agxRecarregou||sessionStorage.getItem('agx-sw-v2'))return;agxRecarregou=true;sessionStorage.setItem('agx-sw-v2','1');location.reload();});}</script>
 <title>%%titulo%%</title>
 <meta name="description" content="%%desc%%">
 <style>%%CSS%%</style>
@@ -850,7 +851,7 @@ MODELO = """<!DOCTYPE html>
 <script>%%JS%%</script>
 </body>
 </html>
-"""
+""".replace("%%versao_icone%%", pwa_salas.VERSAO_ICONE)
 
 
 def nav(lang):
