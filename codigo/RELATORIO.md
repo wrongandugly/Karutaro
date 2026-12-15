@@ -1,6 +1,6 @@
 # Vigia de código — ronda de saúde do código da frota
 
-Gerado em 2026-12-16 02:25 JST · commit `8da26d0b8d` · determinístico, zero LLM/olho.
+Gerado em 2026-12-16 02:40 JST · commit `c0a7e3e1da` · determinístico, zero LLM/olho.
 
 ## Placar da frota
 
@@ -28,13 +28,13 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 arrumador
 
 - Import-test: 2/2 módulos
-- Suíte `arrumador/teste_arrumador.py`: ✅ (0.09s)
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.08s)
 
 ### 🟡 avaliacao
 
 - Import-test: 9/9 módulos
 - Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.05s)
-- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.05s)
+- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.06s)
 - Suíte `avaliacao/teste_corrida_cliente.py`: ✅ (0.06s)
 - Suíte `avaliacao/teste_estatistica.py`: ✅ (0.03s)
 - Suíte `avaliacao/teste_relatorio.py`: ✅ (0.03s)
@@ -81,10 +81,10 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 - Suíte `casa/teste_dinheiro_linguas.py`: ✅ (0.05s)
 - Suíte `casa/teste_duelo_linguas.py`: ✅ (0.04s)
 - Suíte `casa/teste_ferramentas_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_garra_linguas.py`: ✅ (2.68s)
+- Suíte `casa/teste_garra_linguas.py`: ✅ (0.24s)
 - Suíte `casa/teste_karutaro_placar_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_listas_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_pet_linguas.py`: ✅ (0.09s)
+- Suíte `casa/teste_listas_linguas.py`: ✅ (0.06s)
+- Suíte `casa/teste_pet_linguas.py`: ✅ (0.1s)
 - Suíte `casa/teste_sofar_linguas.py`: ✅ (0.04s)
 - Suíte `casa/teste_survive_tokyo_linguas.py`: ✅ (0.04s)
 - Suíte `casa/teste_this_or_that_linguas.py`: ✅ (0.04s)
@@ -94,7 +94,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 chaves
 
 - Import-test: 4/4 módulos
-- Suíte `chaves/teste_chaves.py`: ✅ (0.05s)
+- Suíte `chaves/teste_chaves.py`: ✅ (0.04s)
 
 ### 🟢 codigo
 
@@ -104,17 +104,17 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 construtor
 
 - Import-test: 3/3 módulos
-- Suíte `construtor/teste_construtor.py`: ✅ (0.21s)
+- Suíte `construtor/teste_construtor.py`: ✅ (0.27s)
 
 ### 🟢 dados
 
 - Import-test: 16/16 módulos
 - Suíte `dados/teste_cofre.py`: ✅ (0.04s)
 - Suíte `dados/teste_dados.py`: ✅ (0.04s)
-- Suíte `dados/teste_genealogia.py`: ✅ (0.04s)
+- Suíte `dados/teste_genealogia.py`: ✅ (0.05s)
 - Suíte `dados/teste_grafo.py`: ✅ (0.05s)
 - Suíte `dados/teste_guarda_mencao.py`: ✅ (0.02s)
-- Suíte `dados/teste_memoria.py`: ✅ (0.04s)
+- Suíte `dados/teste_memoria.py`: ✅ (0.05s)
 - Suíte `dados/teste_qualidade.py`: ✅ (0.03s)
 - Suíte `dados/teste_torre.py`: ✅ (0.05s)
 - Suíte `dados/teste_treino.py`: ✅ (0.05s)
@@ -123,7 +123,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 diagnostico
 
 - Import-test: 2/2 módulos
-- Suíte `diagnostico/teste_diagnostico.py`: ✅ (0.06s)
+- Suíte `diagnostico/teste_diagnostico.py`: ✅ (0.07s)
 
 ### 🔴 diretorio
 
@@ -148,19 +148,19 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 faxina
 
 - Import-test: 2/2 módulos
-- Suíte `faxina/teste_faxina.py`: ✅ (0.04s)
+- Suíte `faxina/teste_faxina.py`: ✅ (0.05s)
 
 ### 🟡 guardiao
 
 - Import-test: 2/2 módulos
-- Suíte `guardiao/teste_guardiao.py`: ✅ (0.11s)
+- Suíte `guardiao/teste_guardiao.py`: ✅ (0.06s)
 - 🟡 padrão salva.py: `guardiao/teste_guardiao.py:31` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `guardiao/teste_guardiao.py:81` — write_text() de texto sem encoding declarado
 
 ### 🟡 jornal
 
 - Import-test: 2/2 módulos
-- Suíte `jornal/teste_jornal.py`: ✅ (0.29s)
+- Suíte `jornal/teste_jornal.py`: ✅ (0.19s)
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:234` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:287` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `jornal/teste_jornal.py:185` — read_text() de texto sem encoding declarado
@@ -178,7 +178,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 leitor
 
 - Import-test: 7/7 módulos
-- Suíte `leitor/teste_leitor.py`: ✅ (0.05s)
+- Suíte `leitor/teste_leitor.py`: ✅ (0.06s)
 - Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.05s)
 
 ### 🟢 listas-fila
@@ -189,40 +189,40 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 papel
 
 - Import-test: 2/2 módulos
-- Suíte `papel/teste_papel.py`: ✅ (0.62s)
+- Suíte `papel/teste_papel.py`: ✅ (0.77s)
 
 ### 🟢 procedimentos
 
 - Import-test: 8/8 módulos
 - Suíte `procedimentos/teste_fabrica.py`: ✅ (0.03s)
-- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.43s)
+- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.38s)
 - Suíte `procedimentos/teste_sondas.py`: ✅ (0.06s)
 - Suíte `procedimentos/teste_toquio.py`: ✅ (0.06s)
 
 ### 🟢 raiz
 
 - Import-test: 34/34 módulos
-- Suíte `test_armadilhas.py`: ✅ (3.83s)
+- Suíte `test_armadilhas.py`: ✅ (3.81s)
 - Suíte `test_dificeis.py`: ✅ (0.11s)
 - Suíte `test_licoes.py`: ✅ (0.04s)
 - Suíte `test_montagem.py`: ✅ (0.04s)
 - Suíte `test_pacote_b.py`: ✅ (3.72s)
 - Suíte `test_recaca_exclusao.py`: ✅ (0.1s)
 - Suíte `test_vigia_reparos.py`: ✅ (2.58s)
-- Suíte `teste_classificador_anuncio.py`: ✅ (0.11s)
+- Suíte `teste_classificador_anuncio.py`: ✅ (0.1s)
 - Suíte `teste_coletores.py`: ✅ (0.11s)
 - Suíte `teste_gramatica_veredito.py`: ✅ (0.03s)
 - Suíte `teste_leitura_texto.py`: ✅ (0.05s)
-- Suíte `teste_links_internos.py`: ✅ (0.12s)
-- Suíte `teste_menu.py`: ✅ (0.07s)
-- Suíte `teste_molde.py`: ✅ (0.21s)
+- Suíte `teste_links_internos.py`: ✅ (0.13s)
+- Suíte `teste_menu.py`: ✅ (0.08s)
+- Suíte `teste_molde.py`: ✅ (0.2s)
 - Suíte `teste_parser.py`: ✅ (0.05s)
-- Suíte `teste_parser_tabela.py`: ✅ (0.05s)
-- Suíte `teste_pwa_salas.py`: ✅ (0.27s)
+- Suíte `teste_parser_tabela.py`: ✅ (0.04s)
+- Suíte `teste_pwa_salas.py`: ✅ (0.26s)
 - Suíte `teste_quadro.py`: ✅ (0.02s)
-- Suíte `teste_salva.py`: ✅ (0.14s)
-- Suíte `teste_seo.py`: ✅ (0.12s)
-- Suíte `teste_veiculo_inteiro.py`: ✅ (0.1s)
+- Suíte `teste_salva.py`: ✅ (0.19s)
+- Suíte `teste_seo.py`: ✅ (0.11s)
+- Suíte `teste_veiculo_inteiro.py`: ✅ (0.09s)
 - Script de entrada (fora do portão de importação, por desenho): `intake.py`
 
 ### 🟢 releitor
