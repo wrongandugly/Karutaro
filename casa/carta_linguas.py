@@ -25,9 +25,9 @@ TEXTOS = [
  ('content="O ritual de domingo da casa Againdex: o mundo em três notícias de tecnologia e negócios com fonte e data, um número curioso e os números reais da casa. A nº 2 saiu atrasada, declarando o atraso."',
   'content="The Sunday ritual of house AGAINDEX: the world in three technology and business news items with source and date, one curious number and the house’s real numbers. No. 2 came out late, declaring the delay."',
   'content="AGAINDEXの日曜の儀式。テクノロジーとビジネスの世界のニュース3つ（出典と日付つき）、気になる数字1つ、そして家の本当の数字。第2号は遅れて出て、遅れたと宣言しています。"'),
- ('<nav class="agxnav agxnav-v3" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX <small>← casa</small></a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/sunday-letter/" lang="en">EN</a><a href="../ja/sunday-letter/" lang="ja">日本語</a></span><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/">Empresas ↗</a></span></nav>',
-  '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX <small>← home</small></a><span class="agxlang" aria-label="Language"><a href="../../carta/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/sunday-letter/" lang="ja">日本語</a></span><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Companies ↗</a></span></nav>',
-  '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX <small>← ホーム</small></a><span class="agxlang" aria-label="言語"><a href="../../carta/" lang="pt">PT</a><a href="../../en/sunday-letter/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/ja/">企業向け ↗</a></span></nav>'),
+ ('<nav class="agxnav agxnav-v3" aria-label="Navegação Againdex"><a class="agxlogo" href="../../casa/">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../empresa/">Empresas ↗</a><span class="agxlang" aria-label="Língua"><a href="./" aria-current="true" lang="pt">PT</a><a href="../en/sunday-letter/" lang="en">EN</a><a href="../ja/sunday-letter/" lang="ja">日本語</a></span></span></nav>',
+  '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX navigation"><a class="agxlogo" href="../">AGAINDEX <small>← home</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Companies ↗</a><span class="agxlang" aria-label="Language"><a href="../../carta/" lang="pt">PT</a><a href="./" aria-current="true" lang="en">EN</a><a href="../../ja/sunday-letter/" lang="ja">日本語</a></span></span></nav>',
+  '<nav class="agxnav agxnav-v3" aria-label="AGAINDEX ナビゲーション"><a class="agxlogo" href="../">AGAINDEX <small>← ホーム</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/ja/">企業向け ↗</a><span class="agxlang" aria-label="言語"><a href="../../carta/" lang="pt">PT</a><a href="../../en/sunday-letter/" lang="en">EN</a><a href="./" aria-current="true" lang="ja">日本語</a></span></span></nav>'),
  ('AGAINDEX · RITUAL DE DOMINGO', 'AGAINDEX · THE SUNDAY RITUAL', 'AGAINDEX · 日曜の儀式'),
  ('Uma carta por semana, sem pressa: os números reais da casa, o que mudou e o que a fonte ainda não diz. Nada inventado — cada número carrega fonte e data.',
   'One letter a week, in no hurry: the house’s real numbers, what changed and what the source still does not say. Nothing invented — every number carries its source and date.',
@@ -250,9 +250,6 @@ TEXTOS = [
  ('— a casa Againdex,<br>escrita com fontes e datas, conferidas uma a uma.',
   '— house AGAINDEX,<br>written with sources and dates, checked one by one.',
   '— AGAINDEXの家より。<br>出典と日付つきで、一つずつ確かめて書きました。'),
- ('Uma carta por semana, sem pressa: os números reais da casa, o que mudou e o que a fonte ainda não diz. Nada inventado — cada número carrega fonte e data.',
-  'One letter a week, in no hurry: the world in three news items, one curious number and the house’s real numbers. Nothing invented — every item carries its source and date.',
-  '週に1通、急がずに。世界のニュース3つ、気になる数字1つ、家の本当の数字。作り話はなし。すべてに出典と日付がついています。'),
 ]
 
 NOTA = {

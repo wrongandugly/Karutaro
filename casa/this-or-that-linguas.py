@@ -493,7 +493,7 @@ MOLDURA = [
   '<title>THIS OR THAT? — {title_suffix} · AGAINDEX</title>'),
  ('content="Doze duelos rápidos, um gesto só: toque no que é mais você. No fim, um perfil postável com a sua cara. Tudo no seu aparelho, sem login."',
   'content="{meta_desc}"'),
- ('content="12 duelos rápidos, um gesto só — e um perfil postável no fim."',
+ ('content="Doze duelos rápidos, um gesto só: toque no que é mais você. No fim, um perfil postável com a sua cara. Tudo no seu aparelho, sem login."',
   'content="{og_desc}"'),
  ('<div class="kicker">Sala de escolhas · 12 duelos · 1 minuto</div>',
   '<div class="kicker">{kicker}</div>'),
@@ -675,7 +675,7 @@ def gerar(lang):
     html = html.replace("../../manifest.webmanifest", "../../../manifest.webmanifest")
     html = html.replace("../../icons/", "../../../icons/")
     html = html.replace("register('../../sw.js')", "register('../../../sw.js')")
-    html, n = re.subn(r'<nav class="agxnav".*?</nav>', NAV[lang], html, count=1, flags=re.S)
+    html, n = re.subn(r'<nav class="agxnav[^"]*"[^>]*>.*?</nav>', NAV[lang], html, count=1, flags=re.S)
     if n != 1:
         faltando.append("nav")
     html, n = re.subn(r'<footer class="agxfoot">.*?</footer>',
