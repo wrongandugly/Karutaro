@@ -33,8 +33,13 @@ def main():
         assert lei["concordancia_codigo_x_olho_pct"] is None, \
             "concordância vácua (0 denominador) não pode virar número"
     vis = p1["visao_olho_usado"]
-    assert vis["chamadas_de_olho"] is None, "evidência não é chamada"
-    assert sum(vis["evidencias_por_olho_usado"].values()) == vis["evidencias_gravadas"]
+    # evidencias.json mora no cofre desde 14/12: ausente = NÃO DIZ
+    # declarado, nunca número inventado
+    assert vis.get("chamadas_de_olho") is None, "evidência não é chamada"
+    if "evidencias_gravadas" in vis:
+        assert sum(vis["evidencias_por_olho_usado"].values()) == vis["evidencias_gravadas"]
+    else:
+        assert vis.get("estado"), "fonte ausente tem de declarar NÃO DIZ"
 
     md = painel.markdown(p1)
     assert "NÃO DIZ" in md and "2026-12-13" in md

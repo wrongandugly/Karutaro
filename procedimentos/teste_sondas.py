@@ -297,6 +297,13 @@ def teste_retomada():
 
 
 def main():
+    # sondas (gabarito) moram no cofre desde 14/12: sem elas no repo
+    # publico, NAO DIZ declarado em vez de vermelho mudo
+    import aplicar_sondas as _ap
+    if any(not Path(c).exists() for _, c in _ap.SONDAS):
+        print("NÃO DIZ: sondas no cofre, fora do repo público — "
+              "suíte roda onde o cofre é baixado")
+        return 0
     teste_prompt_sem_gabarito()
     teste_chaves()
     teste_corretor()

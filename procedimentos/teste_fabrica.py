@@ -186,6 +186,12 @@ def teste_armada_idempotente():
 
 
 def main():
+    # fatos.json/sonda-gyoda.json moram no cofre desde 14/12
+    # (banco bruto fora do repo publico): sem eles, NAO DIZ declarado
+    if not (AQUI / "fatos.json").exists() or not (AQUI / "sonda-gyoda.json").exists():
+        print("NÃO DIZ: fatos/sonda no cofre, fora do repo público — "
+              "suíte roda onde o cofre é baixado")
+        return 0
     teste_parser()
     teste_geracao_real()
     teste_portoes()
