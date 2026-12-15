@@ -15,7 +15,7 @@ sala para o manifesto da casa. O vigia é `teste_pwa_salas.py`.
 Uso:
   python3 pwa_salas.py aplicar       # manifestos + páginas
   python3 pwa_salas.py conferir      # só relata divergência
-  python3 pwa_salas.py gerar-icones  # ícones a partir das capas
+  python3 pwa_salas.py gerar-icones  # ícones desenhados por sala
   python3 pwa_salas.py gerar         # ícones + manifestos + páginas
 """
 import html as _html
@@ -652,46 +652,299 @@ def _salvar_png(im, caminho):
         caminho, "PNG", optimize=True)
 
 
+# --- ícones desenhados (16/12/2026, palavra do Fabricio) -------------
+# Ícone de instalação não é capa encolhida: fundo na cor da sala,
+# símbolo grande e central com margem segura, sem texto pequeno, e o
+# olhão canônico num selo no canto. Legível no tamanho do celular.
+
+def _rgb(hexa):
+    return tuple(int(hexa[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _mistura(a, b, t):
+    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def _olhao(d, cx, cy, r, tinta=(17, 17, 17)):
+    """Mascote canônico em miniatura: olhão oval alto de rabiscos
+    sobrepostos com centro branco vazio, olhinho igual menor, sorriso
+    fino ondulado com a ponta direita subindo e dentes brancos
+    pendurados abaixo do lado direito do sorriso, sob o olhinho."""
+    import math
+    for k in range(5):
+        dx = (k - 2) * r * 0.055
+        d.ellipse([cx - r * 0.34 + dx, cy - r * 0.62 + abs(k - 2) * r * 0.02,
+                   cx + r * 0.34 + dx, cy + r * 0.30],
+                  outline=tinta, width=max(3, int(r * 0.075)))
+    ex, ey, er = cx + r * 0.52, cy - r * 0.34, r * 0.30
+    for k in range(4):
+        dx = (k - 1.5) * er * 0.09
+        d.ellipse([ex - er * 0.52 + dx, ey - er * 0.95,
+                   ex + er * 0.52 + dx, ey + er * 0.55],
+                  outline=tinta, width=max(3, int(r * 0.07)))
+    pts = []
+    for i in range(41):
+        t = i / 40
+        x = cx - r * 0.52 + t * r * 1.22
+        y = cy + r * 0.52 + math.sin(t * math.pi * 1.6) * r * 0.055 \
+            - (t ** 3) * r * 0.20
+        pts.append((x, y))
+    d.line(pts, fill=tinta, width=max(3, int(r * 0.07)), joint="curve")
+    # dentes: retângulos brancos pendurados sob o lado direito
+    for i, t in enumerate((0.62, 0.76, 0.90)):
+        x = cx - r * 0.52 + t * r * 1.22
+        y = cy + r * 0.52 + math.sin(t * math.pi * 1.6) * r * 0.055 \
+            - (t ** 3) * r * 0.20
+        larg, alt = r * 0.13, r * (0.20 - i * 0.03)
+        d.rectangle([x, y, x + larg, y + alt], fill=(255, 255, 255),
+                    outline=tinta, width=max(2, int(r * 0.045)))
+
+
+def _simbolo(d, chave, cx, cy, r, cor, claro):
+    """Símbolo grande da sala, traço grosso, sem texto pequeno."""
+    import math
+    w = max(10, int(r * 0.17))
+
+    def linha(pts, fill=claro, width=w):
+        d.line(pts, fill=fill, width=width, joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            d.ellipse([x - width / 2, y - width / 2,
+                       x + width / 2, y + width / 2], fill=fill)
+
+    def circulo(x, y, rr, fill=None, outline=claro, width=w):
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=fill,
+                  outline=outline, width=width)
+
+    def sol(x, y, rr):
+        circulo(x, y, rr * 0.52, fill=(255, 211, 77), outline=None)
+        for a in range(0, 360, 45):
+            rad = math.radians(a)
+            linha([(x + math.cos(rad) * rr * 0.72,
+                    y + math.sin(rad) * rr * 0.72),
+                   (x + math.cos(rad) * rr, y + math.sin(rad) * rr)],
+                  fill=(255, 211, 77), width=int(w * 0.8))
+
+    def nuvem(x, y, rr, fill=claro):
+        d.ellipse([x - rr, y - rr * 0.45, x + rr * 0.1, y + rr * 0.55],
+                  fill=fill)
+        d.ellipse([x - rr * 0.35, y - rr * 0.85, x + rr * 0.75,
+                   y + rr * 0.55], fill=fill)
+        d.rectangle([x - rr, y, x + rr, y + rr * 0.55], fill=fill)
+        d.ellipse([x + rr * 0.25, y - rr * 0.35, x + rr, y + rr * 0.55],
+                  fill=fill)
+
+    if chave == "weatherfit":
+        sol(cx - r * 0.38, cy - r * 0.42, r * 0.55)
+        nuvem(cx + r * 0.08, cy + r * 0.28, r * 0.78)
+    elif chave == "cards":
+        d.rounded_rectangle([cx - r * 0.58, cy - r * 0.82,
+                             cx + r * 0.58, cy + r * 0.82], r * 0.16,
+                            fill=claro)
+        pts = []
+        for i in range(10):
+            ang = -math.pi / 2 + i * math.pi / 5
+            rr = r * 0.42 if i % 2 == 0 else r * 0.18
+            pts.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
+        d.polygon(pts, fill=cor)
+    elif chave == "contador":
+        for i, yy in enumerate((-0.55, 0.0, 0.55)):
+            linha([(cx - r * 0.8, cy + yy * r), (cx + r * 0.8, cy + yy * r)],
+                  width=int(w * 0.75))
+            for j, xx in enumerate((-0.45, 0.0, 0.45)):
+                if (i + j) % 2 == 0:
+                    circulo(cx + xx * r, cy + yy * r, r * 0.17,
+                            fill=(255, 211, 77), outline=None)
+    elif chave == "timer":
+        circulo(cx, cy + r * 0.08, r * 0.78)
+        linha([(cx, cy + r * 0.08), (cx, cy - r * 0.42)])
+        linha([(cx, cy + r * 0.08), (cx + r * 0.4, cy + r * 0.3)])
+        linha([(cx - r * 0.3, cy - r * 0.95), (cx + r * 0.3, cy - r * 0.95)])
+    elif chave == "garra":
+        linha([(cx, cy - r), (cx, cy - r * 0.35)])
+        for sgn in (-1, 0, 1):
+            linha([(cx, cy - r * 0.35), (cx + sgn * r * 0.62, cy + r * 0.05),
+                   (cx + sgn * r * 0.48, cy + r * 0.52)])
+        circulo(cx, cy + r * 0.62, r * 0.34, fill=(255, 211, 77),
+                outline=None)
+    elif chave == "pet":
+        d.ellipse([cx - r * 0.5, cy - r * 0.05, cx + r * 0.5, cy + r * 0.85],
+                  fill=claro)
+        for dx, dy in ((-0.72, -0.35), (-0.28, -0.68), (0.28, -0.68),
+                       (0.72, -0.35)):
+            d.ellipse([cx + dx * r - r * 0.2, cy + dy * r - r * 0.26,
+                       cx + dx * r + r * 0.2, cy + dy * r + r * 0.26],
+                      fill=claro)
+    elif chave == "gaste":
+        circulo(cx, cy, r * 0.85, fill=(255, 211, 77), outline=None)
+        fonte = _fonte(int(r * 1.25))
+        d.text((cx, cy), "¥", font=fonte, fill=(17, 17, 17), anchor="mm")
+    elif chave == "cesta":
+        linha([(cx - r * 0.55, cy - r * 0.15), (cx - r * 0.3, cy - r * 0.8),
+               (cx + r * 0.3, cy - r * 0.8), (cx + r * 0.55, cy - r * 0.15)])
+        d.polygon([(cx - r * 0.85, cy - r * 0.1), (cx + r * 0.85, cy - r * 0.1),
+                   (cx + r * 0.62, cy + r * 0.85), (cx - r * 0.62, cy + r * 0.85)],
+                  fill=claro)
+        for xx in (-0.4, 0.0, 0.4):
+            linha([(cx + xx * r, cy + r * 0.08), (cx + xx * r * 0.8,
+                   cy + r * 0.68)], fill=cor, width=int(w * 0.6))
+    elif chave == "vale":
+        d.polygon([(cx - r * 0.85, cy - r * 0.3), (cx - r * 0.1, cy - r * 0.85),
+                   (cx + r * 0.85, cy + r * 0.1), (cx + r * 0.3, cy + r * 0.85),
+                   (cx - r * 0.3, cy + r * 0.3)], fill=claro)
+        circulo(cx - r * 0.42, cy - r * 0.42, r * 0.16, fill=cor,
+                outline=None)
+    elif chave in ("listas", "listas-arquivo"):
+        if chave == "listas-arquivo":
+            d.rounded_rectangle([cx - r * 0.85, cy - r * 0.55,
+                                 cx + r * 0.85, cy + r * 0.8], r * 0.12,
+                                outline=claro, width=w)
+            linha([(cx - r * 0.85, cy - r * 0.15), (cx + r * 0.85,
+                   cy - r * 0.15)], width=int(w * 0.7))
+            linha([(cx - r * 0.3, cy + r * 0.32), (cx + r * 0.3,
+                   cy + r * 0.32)], width=int(w * 0.7))
+        else:
+            for yy in (-0.55, 0.0, 0.55):
+                linha([(cx - r * 0.85, cy + yy * r),
+                       (cx - r * 0.6, cy + yy * r + r * 0.22),
+                       (cx - r * 0.32, cy + yy * r - r * 0.25)],
+                      fill=(255, 211, 77), width=int(w * 0.8))
+                linha([(cx - r * 0.05, cy + yy * r), (cx + r * 0.85,
+                       cy + yy * r)], width=int(w * 0.75))
+    elif chave == "ceu":
+        d.ellipse([cx - r * 0.75, cy - r * 0.85, cx + r * 0.55, cy + r * 0.85],
+                  fill=(255, 211, 77))
+        d.ellipse([cx - r * 0.25, cy - r * 0.85, cx + r * 0.85, cy + r * 0.7],
+                  fill=cor)
+        for dx, dy in ((0.55, -0.55), (0.8, 0.15), (0.45, 0.55)):
+            linha([(cx + dx * r - r * 0.16, cy + dy * r),
+                   (cx + dx * r + r * 0.16, cy + dy * r)],
+                  width=int(w * 0.55))
+            linha([(cx + dx * r, cy + dy * r - r * 0.16),
+                   (cx + dx * r, cy + dy * r + r * 0.16)],
+                  width=int(w * 0.55))
+    elif chave == "banhos":
+        for yy in (-0.15, 0.35):
+            pts = [(cx - r * 0.85 + i * r * 0.085,
+                    cy + yy * r + math.sin(i / 20 * math.pi * 2) * r * 0.14)
+                   for i in range(21)]
+            linha(pts)
+        for dx in (-0.4, 0.05, 0.5):
+            pts = [(cx + dx * r + math.sin(i / 10 * math.pi) * r * 0.12,
+                    cy - r * 0.35 - i * r * 0.055) for i in range(11)]
+            linha(pts, width=int(w * 0.7))
+    elif chave == "estacoes":
+        linha([(cx, cy - r * 0.2), (cx, cy + r * 0.9)])
+        d.polygon([(cx - r * 0.9, cy - r * 0.25), (cx, cy - r * 0.9),
+                   (cx + r * 0.9, cy - r * 0.25)], fill=claro)
+        d.rounded_rectangle([cx - r * 0.55, cy + r * 0.05, cx + r * 0.55,
+                             cy + r * 0.55], r * 0.1, fill=claro)
+        circulo(cx, cy + r * 0.3, r * 0.16, fill=cor, outline=None)
+    elif chave == "duelo":
+        linha([(cx - r * 0.8, cy + r * 0.85), (cx + r * 0.65, cy - r * 0.6)])
+        linha([(cx + r * 0.8, cy + r * 0.85), (cx - r * 0.65, cy - r * 0.6)])
+        d.polygon([(cx + r * 0.65, cy - r * 0.95), (cx + r * 0.42, cy - r * 0.45),
+                   (cx + r * 0.88, cy - r * 0.45)], fill=(255, 211, 77))
+        d.polygon([(cx - r * 0.65, cy - r * 0.95), (cx - r * 0.88, cy - r * 0.45),
+                   (cx - r * 0.42, cy - r * 0.45)], fill=(255, 211, 77))
+    elif chave == "this-or-that":
+        d.pieslice([cx - r * 0.85, cy - r * 0.85, cx + r * 0.85,
+                    cy + r * 0.85], 90, 270, fill=claro)
+        d.pieslice([cx - r * 0.85, cy - r * 0.85, cx + r * 0.85,
+                    cy + r * 0.85], 270, 90, outline=claro, width=w)
+    elif chave == "survive":
+        linha([(cx - r * 0.7, cy + r * 0.9), (cx, cy - r * 0.55),
+               (cx + r * 0.7, cy + r * 0.9)])
+        linha([(cx - r * 0.45, cy + r * 0.25), (cx + r * 0.45, cy + r * 0.25)],
+              width=int(w * 0.7))
+        linha([(cx, cy - r * 0.55), (cx, cy - r * 0.95)],
+              fill=(255, 211, 77), width=int(w * 0.7))
+        circulo(cx, cy - r * 0.95, r * 0.11, fill=(255, 211, 77),
+                outline=None)
+    elif chave == "sofar":
+        pts = [(cx - r * 0.85 + i * r * 0.17,
+                cy + r * 0.6 - i * r * 0.11 + math.sin(i) * r * 0.1)
+               for i in range(11)]
+        linha(pts)
+        linha([(cx + r * 0.55, cy - r * 0.45), (cx + r * 0.55, cy - r * 0.95)],
+              width=int(w * 0.7))
+        d.polygon([(cx + r * 0.55, cy - r * 0.95), (cx + r * 0.95, cy - r * 0.78),
+                   (cx + r * 0.55, cy - r * 0.6)], fill=(255, 211, 77))
+    elif chave == "carta":
+        d.rounded_rectangle([cx - r * 0.9, cy - r * 0.62, cx + r * 0.9,
+                             cy + r * 0.62], r * 0.12, fill=claro)
+        linha([(cx - r * 0.82, cy - r * 0.5), (cx, cy + r * 0.18),
+               (cx + r * 0.82, cy - r * 0.5)], fill=cor, width=int(w * 0.75))
+    elif chave == "karutaro":
+        circulo(cx - r * 0.18, cy - r * 0.18, r * 0.62)
+        linha([(cx + r * 0.28, cy + r * 0.28), (cx + r * 0.85, cy + r * 0.85)])
+        _olhao(d, cx - r * 0.22, cy - r * 0.22, r * 0.42, tinta=claro)
+    elif chave == "placar":
+        for i, alt in enumerate((0.45, 0.85, 1.25)):
+            x = cx - r * 0.75 + i * r * 0.55
+            d.rounded_rectangle([x, cy + r * 0.85 - alt * r, x + r * 0.38,
+                                 cy + r * 0.85], r * 0.08,
+                                fill=(255, 211, 77) if i == 2 else claro)
+    elif chave == "baby-map":
+        d.pieslice([cx - r * 0.62, cy - r * 0.95, cx + r * 0.62,
+                    cy + r * 0.3], 180, 360, fill=claro)
+        d.polygon([(cx - r * 0.62, cy - r * 0.32), (cx + r * 0.62, cy - r * 0.32),
+                   (cx, cy + r * 0.95)], fill=claro)
+        circulo(cx, cy - r * 0.35, r * 0.3, fill=cor, outline=None)
+    elif chave == "ski":
+        sol(cx + r * 0.5, cy - r * 0.55, r * 0.4)
+        d.polygon([(cx - r * 0.95, cy + r * 0.8), (cx - r * 0.25, cy - r * 0.35),
+                   (cx + r * 0.25, cy + r * 0.25), (cx + r * 0.55, cy - r * 0.1),
+                   (cx + r * 0.95, cy + r * 0.8)], fill=claro)
+    else:
+        circulo(cx, cy, r * 0.8)
+
+
+def _icone_sala(sala, tamanho=512, maskable=False):
+    from PIL import Image, ImageDraw
+    S = 1024
+    cor = _rgb(sala["cor"]) if sala["cor"] != "#fbfbfa" else (29, 111, 142)
+    fundo = _rgb(sala["fundo"])
+    escuro = _mistura(cor, (0, 0, 0), 0.38)
+    im = Image.new("RGB", (S, S), escuro)
+    d = ImageDraw.Draw(im, "RGBA")
+    for y in range(S):
+        d.line([(0, y), (S, y)], fill=_mistura(escuro, cor, y / S))
+    # brilho suave no alto, sem competir com o símbolo
+    d.ellipse([-S * 0.25, -S * 0.55, S * 0.75, S * 0.35],
+              fill=(255, 255, 255, 26))
+    claro = (255, 255, 255)
+    _simbolo(d, sala["chave"], S * 0.47, S * 0.46, S * 0.30, cor, claro)
+    # selo do mascote no canto inferior direito
+    bx, by, br = S * 0.79, S * 0.79, S * 0.165
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=(255, 255, 255),
+              outline=(17, 17, 17), width=10)
+    _olhao(d, bx - br * 0.12, by - br * 0.08, br * 0.72)
+    if maskable:
+        tela = Image.new("RGB", (S, S), fundo)
+        miolo = im.resize((int(S * 0.78), int(S * 0.78)), Image.LANCZOS)
+        tela.paste(miolo, (int(S * 0.11), int(S * 0.11)))
+        im = tela
+    return im.resize((tamanho, tamanho), Image.LANCZOS)
+
+
 def gerar_icones():
-    """Ícones 192/512/maskable/apple de cada sala, da capa dela.
-    Sala sem capa usa o mascote da casa com faixa do nome."""
-    from PIL import Image
+    """Ícones 192/512/maskable/apple de cada sala, desenhados:
+    símbolo grande da sala + olhão, sem capa encolhida nem texto."""
     feitos = []
     for sala in SALAS:
-        if sala["capa"]:
-            fonte = Image.open(os.path.join(RAIZ, sala["capa"])).convert("RGB")
-        else:
-            fonte = Image.open(os.path.join(
-                RAIZ, "icons/icon-512.png")).convert("RGB")
-        base = _quadrado(fonte, sala["foco"]).resize((512, 512), Image.LANCZOS)
-        if not sala["capa"]:
-            # moldura na cor da sala pra separar do ícone da casa
-            from PIL import ImageDraw
-            d = ImageDraw.Draw(base)
-            d.rectangle([0, 0, 511, 511], outline=sala["cor"], width=26)
-        qualquer = _rotular(base.copy(), sala["rotulo"], sala["cor"])
-
-        fundo = tuple(int(sala["fundo"][i:i + 2], 16) for i in (1, 3, 5))
-        maskable = Image.new("RGB", (512, 512), fundo)
-        miolo = base.resize((400, 400), Image.LANCZOS)
-        maskable.paste(miolo, (56, 56))
-        maskable = _rotular(maskable, sala["rotulo"], sala["cor"])
-
         destino = os.path.join(RAIZ, "icons", "salas")
         arquivos = {
-            f"{sala['icone']}-512.png": qualquer,
-            f"{sala['icone']}-192.png": qualquer.resize((192, 192),
-                                                         Image.LANCZOS),
-            f"{sala['icone']}-maskable-512.png": maskable,
-            f"{sala['icone']}-apple.png": qualquer.resize((180, 180),
-                                                           Image.LANCZOS),
+            f"{sala['icone']}-512.png": _icone_sala(sala, 512),
+            f"{sala['icone']}-192.png": _icone_sala(sala, 192),
+            f"{sala['icone']}-maskable-512.png": _icone_sala(
+                sala, 512, maskable=True),
+            f"{sala['icone']}-apple.png": _icone_sala(sala, 180),
         }
         for nome, im in arquivos.items():
             caminho = os.path.join(destino, nome)
             _salvar_png(im, caminho)
             feitos.append(os.path.relpath(caminho, RAIZ))
     return feitos
-
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "conferir"

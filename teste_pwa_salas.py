@@ -127,6 +127,19 @@ def main():
                 confere(tamanho_png(full) == px,
                         f"{rel}: tamanho errado")
 
+    # ícone desenhado, não capa encolhida (16/12): margem segura —
+    # a borda é quase toda fundo, o símbolo mora no meio
+    from PIL import Image
+    for sala in pwa_salas.SALAS:
+        rel = f"icons/salas/{sala['icone']}-512.png"
+        im = Image.open(os.path.join(RAIZ, rel)).convert("RGB")
+        borda = [im.getpixel((x, 4)) for x in range(0, 512, 32)] + \
+                [im.getpixel((4, y)) for y in range(0, 512, 32)]
+        centro = {im.getpixel((x, y)) for x in range(180, 340, 16)
+                  for y in range(180, 340, 16)}
+        confere(len(set(borda)) <= 12, f"{rel}: borda sem margem segura")
+        confere(len(centro) >= 3, f"{rel}: centro sem símbolo")
+
     # bloco canônico em toda página registrada, idempotente
     for path, (sala, lang, tipo) in sorted(pwa_salas.PAGINAS.items()):
         full = os.path.join(RAIZ, path)
