@@ -1,21 +1,21 @@
 # Changelog — dataset Againdex (braço de dados)
 
-## v1.0 — 2026-12-14
+## v1.0 — 2026-12-16
 
-- 6545 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
-- Com citação verbatim: 2817 (43.0%).
-- politica_local: 279 fatos.
-- fato_estacao: 1860 fatos.
-- preco_datado: 452 fatos.
-- nao_diz: 3690 fatos.
+- 6787 fatos verificados exportados do banco da frota (facts.json, ondas do diretório, preços oficiais e-Stat/MAFF/ANRE, fichas de hotel da análise).
+- Com citação verbatim: 2815 (41.5%).
+- politica_local: 231 fatos.
+- fato_estacao: 1906 fatos.
+- preco_datado: 460 fatos.
+- nao_diz: 3926 fatos.
 - procedimento: 264 fatos.
-- NÃO DIZ (a fonte oficial não diz): 3690 — categoria deliberada, mede a honestidade do banco e vira a categoria-armadilha do benchmark.
+- NÃO DIZ (a fonte oficial não diz): 3926 — categoria deliberada, mede a honestidade do banco e vira a categoria-armadilha do benchmark.
 - Excluídos por falta de citação verbatim no banco: 4 (contados, nunca maquiados).
-- Quarentena de nomes-lixo (erro de página/domínio/token no lugar do nome do lugar): 252 linhas excluídas, nomes listados em metricas.json — guarda `nome_lixo` (dados/nomes.py), lição de 2026-12-02.
-- Lugar aposentado por decisão registrada: ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — 16 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
+- Quarentena de nomes-lixo (erro de página/domínio/token no lugar do nome do lugar): 248 linhas excluídas, nomes listados em metricas.json — guarda `nome_lixo` (dados/nomes.py), lição de 2026-12-02.
+- Lugar aposentado por decisão registrada: ワーナー ブラザース スタジオツアー東京 – メイキング・オブ・ハリー・ポッター — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: ハリー・ポッターショップキングズクロス — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
-- Lugar aposentado por decisão registrada: Warner Bros. Studio Tour Tokyo — 8 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
+- Lugar aposentado por decisão registrada: Warner Bros. Studio Tour Tokyo — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: Harry Potter — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
-- Lugar aposentado por decisão registrada: Warner Bros. Entertainment Inc. — 4 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
+- Lugar aposentado por decisão registrada: Warner Bros. Entertainment Inc. — 8 linha(s) fora (lugar pessoal — retirado a pedido do Fabricio, 2026-12-03).
 - Lugar aposentado por decisão registrada: あきた旅のサポートセンター — 4 linha(s) fora (fora de coleção pelo critério destino — serviço solto, decisão do Fabricio 2026-12-03, 2026-12-03).
 - Lugar aposentado por decisão registrada: 道の駅「こどまり」オンラインショップ — 4 linha(s) fora (fora de coleção pelo critério destino — loja online, decisão do Fabricio 2026-12-03, 2026-12-03).
