@@ -4,7 +4,7 @@
    (offline), pra casa abrir mesmo sem internet. */
 'use strict';
 
-var VERSAO = 'againdex-v5-2026-12-16-salas-icones-v2';
+var VERSAO = 'againdex-v6-2026-12-16-salas-icones-v3';
 var ESSENCIAL = [
   'casa/',
   'casa/instalar/',

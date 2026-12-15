@@ -32,7 +32,7 @@ LANG_MANIFESTO = {"pt": "pt-BR", "en": "en", "ja": "ja"}
 # Nome de arquivo do ícone carrega versão: trocar o desenho sem trocar
 # o endereço faz Android/Chrome reaproveitar o ícone velho do cache na
 # reinstalação (provado 16/12, WeatherFit). Desenho novo = versão nova.
-VERSAO_ICONE = "v2"
+VERSAO_ICONE = "v3"
 
 
 def _sala(chave, paginas, nomes, capa=None, rotulo=None, cor="#111111",
@@ -657,9 +657,10 @@ def _salvar_png(im, caminho):
 
 
 # --- ícones desenhados (16/12/2026, palavra do Fabricio) -------------
-# Ícone de instalação não é capa encolhida: fundo na cor da sala,
-# símbolo grande e central com margem segura, sem texto pequeno, e o
-# olhão canônico num selo no canto. Legível no tamanho do celular.
+# Ícone de instalação não é capa encolhida nem desenho genérico:
+# fundo da capa da própria sala (cor e textura, desfocado), símbolo
+# grande e central na zona segura, sem mascote no canto e sem texto.
+# Legível e bonito no tamanho do celular, com a máscara arredondada.
 
 def _rgb(hexa):
     return tuple(int(hexa[i:i + 2], 16) for i in (1, 3, 5))
@@ -903,37 +904,65 @@ def _simbolo(d, chave, cx, cy, r, cor, claro):
         circulo(cx, cy, r * 0.8)
 
 
-def _icone_sala(sala, tamanho=512, maskable=False):
-    from PIL import Image, ImageDraw
-    S = 1024
+def _fundo_sala(sala, S=1024):
+    """Fundo do ícone: a capa da própria sala, desfocada até virar
+    cor e textura (sem título legível nem mascote cortado), sangrando
+    até as bordas. Sala sem capa: gradiente rico na cor dela com
+    círculos suaves — mesma família, sem fundo genérico chapado."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+    capa = sala.get("capa")
+    if capa and os.path.exists(os.path.join(RAIZ, capa)):
+        im = Image.open(os.path.join(RAIZ, capa)).convert("RGB")
+        im = _quadrado(im, sala.get("foco", 0.5)).resize((S, S), Image.LANCZOS)
+        im = im.filter(ImageFilter.GaussianBlur(S * 0.028))
+        im = ImageEnhance.Color(im).enhance(1.18)
+        im = ImageEnhance.Brightness(im).enhance(0.94)
+        return im
     cor = _rgb(sala["cor"]) if sala["cor"] != "#fbfbfa" else (29, 111, 142)
-    fundo = _rgb(sala["fundo"])
-    escuro = _mistura(cor, (0, 0, 0), 0.38)
+    escuro = _mistura(cor, (0, 0, 0), 0.45)
+    claro_cor = _mistura(cor, (255, 255, 255), 0.22)
     im = Image.new("RGB", (S, S), escuro)
     d = ImageDraw.Draw(im, "RGBA")
     for y in range(S):
         d.line([(0, y), (S, y)], fill=_mistura(escuro, cor, y / S))
-    # brilho suave no alto, sem competir com o símbolo
+    # círculos suaves determinísticos por sala: textura, não enfeite solto
+    semente = sum(ord(c) * (i + 7) for i, c in enumerate(sala["chave"]))
+    for k in range(7):
+        cx = ((semente * (k + 3) * 37) % 100) / 100 * S
+        cy = ((semente * (k + 5) * 53) % 100) / 100 * S
+        r = S * (0.16 + ((semente + k * 29) % 20) / 100)
+        tom = claro_cor if k % 2 else escuro
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tom + (52,))
     d.ellipse([-S * 0.25, -S * 0.55, S * 0.75, S * 0.35],
-              fill=(255, 255, 255, 26))
-    claro = (255, 255, 255)
-    _simbolo(d, sala["chave"], S * 0.47, S * 0.46, S * 0.30, cor, claro)
-    # selo do mascote no canto inferior direito
-    bx, by, br = S * 0.79, S * 0.79, S * 0.165
-    d.ellipse([bx - br, by - br, bx + br, by + br], fill=(255, 255, 255),
-              outline=(17, 17, 17), width=10)
-    _olhao(d, bx - br * 0.12, by - br * 0.08, br * 0.72)
-    if maskable:
-        tela = Image.new("RGB", (S, S), fundo)
-        miolo = im.resize((int(S * 0.78), int(S * 0.78)), Image.LANCZOS)
-        tela.paste(miolo, (int(S * 0.11), int(S * 0.11)))
-        im = tela
-    return im.resize((tamanho, tamanho), Image.LANCZOS)
+              fill=(255, 255, 255, 30))
+    return im.filter(ImageFilter.GaussianBlur(S * 0.012))
+
+
+def _icone_sala(sala, tamanho=512, maskable=False):
+    """Ícone profissional da sala (16/12, palavra do Fabricio):
+    fundo da capa da sala sangrando até a borda, símbolo grande e
+    central dentro da zona segura (longe dos cantos que o Android
+    arredonda e corta), sem mascote no canto e sem texto. O disco
+    escuro translúcido atrás do símbolo garante leitura sobre
+    qualquer fundo."""
+    from PIL import Image, ImageDraw
+    S = 1024
+    cor = _rgb(sala["cor"]) if sala["cor"] != "#fbfbfa" else (29, 111, 142)
+    im = _fundo_sala(sala, S).convert("RGBA")
+    d = ImageDraw.Draw(im, "RGBA")
+    escala = 0.88 if maskable else 1.0
+    cx = cy = S * 0.5
+    rd = S * 0.335 * escala
+    d.ellipse([cx - rd, cy - rd, cx + rd, cy + rd],
+              fill=(8, 18, 28, 118), outline=(255, 255, 255, 86), width=7)
+    _simbolo(d, sala["chave"], cx, cy, S * 0.265 * escala, cor,
+             (255, 255, 255))
+    return im.convert("RGB").resize((tamanho, tamanho), Image.LANCZOS)
 
 
 def gerar_icones():
-    """Ícones 192/512/maskable/apple de cada sala, desenhados:
-    símbolo grande da sala + olhão, sem capa encolhida nem texto."""
+    """Ícones 192/512/maskable/apple de cada sala: fundo da capa,
+    símbolo grande na zona segura, sem mascote nem texto."""
     feitos = []
     for sala in SALAS:
         destino = os.path.join(RAIZ, "icons", "salas")

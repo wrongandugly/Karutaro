@@ -120,25 +120,28 @@ def main():
         for sufixo, px in (("192", (192, 192)), ("512", (512, 512)),
                            ("maskable-512", (512, 512)),
                            ("apple", (180, 180))):
-            rel = f"icons/salas/{sala['icone']}-{sufixo}-v2.png"
+            rel = f"icons/salas/{sala['icone']}-{sufixo}-{pwa_salas.VERSAO_ICONE}.png"
             full = os.path.join(RAIZ, rel)
             confere(os.path.exists(full), f"{rel}: ícone faltando")
             if os.path.exists(full):
                 confere(tamanho_png(full) == px,
                         f"{rel}: tamanho errado")
 
-    # ícone desenhado, não capa encolhida (16/12): margem segura —
-    # a borda é quase toda fundo, o símbolo mora no meio
+    # ícone profissional (16/12): fundo da capa sangrando, símbolo
+    # grande no disco central dentro da zona segura — centro tem
+    # símbolo claro legível e os cantos (que o Android corta) não
+    # carregam o símbolo
     from PIL import Image
     for sala in pwa_salas.SALAS:
-        rel = f"icons/salas/{sala['icone']}-512-v2.png"
+        rel = f"icons/salas/{sala['icone']}-512-{pwa_salas.VERSAO_ICONE}.png"
         im = Image.open(os.path.join(RAIZ, rel)).convert("RGB")
-        borda = [im.getpixel((x, 4)) for x in range(0, 512, 32)] + \
-                [im.getpixel((4, y)) for y in range(0, 512, 32)]
-        centro = {im.getpixel((x, y)) for x in range(180, 340, 16)
-                  for y in range(180, 340, 16)}
-        confere(len(set(borda)) <= 12, f"{rel}: borda sem margem segura")
-        confere(len(centro) >= 3, f"{rel}: centro sem símbolo")
+        centro = [im.getpixel((x, y)) for x in range(150, 370, 8)
+                  for y in range(150, 370, 8)]
+        claros = sum(1 for r, g, b in centro
+                     if (r > 225 and g > 225 and b > 225)
+                     or (r > 240 and g > 190 and b < 110))
+        confere(claros >= 25, f"{rel}: símbolo central sem leitura")
+        confere(len(set(centro)) >= 4, f"{rel}: centro sem símbolo/disco")
 
     # bloco canônico em toda página registrada, idempotente
     for path, (sala, lang, tipo) in sorted(pwa_salas.PAGINAS.items()):
@@ -192,7 +195,7 @@ def main():
 
     # service worker: versão das salas e fetch honesto
     sw = open(os.path.join(RAIZ, "sw.js"), encoding="utf-8").read()
-    confere("icones-v2" in sw.split("VERSAO", 1)[1].split(";", 1)[0],
+    confere("icones-" + pwa_salas.VERSAO_ICONE in sw.split("VERSAO", 1)[1].split(";", 1)[0],
             "sw.js: versão não é a das salas")
     confere("addEventListener('fetch'" in sw,
             "sw.js: sem fetch handler (instalação quebra)")
