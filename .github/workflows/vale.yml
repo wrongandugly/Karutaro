@@ -28,4 +28,4 @@ jobs:
           git config user.email karutaro@wrongandugly.local
           git add casa/vale-catalogo.json casa/vale-dados.json casa/vale-laudo2.html casa/en casa/ja sitemap.xml robots.txt llms.txt
           git diff --cached --quiet || git commit -m "vale: caca semanal de comparaveis"
-          git push
+          for tentativa in 1 2 3; do git push && exit 0; git pull --rebase; done; git push
