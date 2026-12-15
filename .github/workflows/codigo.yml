@@ -71,6 +71,7 @@ jobs:
             if git push; then
               exit 0
             fi
+            git checkout -- .
             git pull --rebase
           done
           git push
