@@ -360,6 +360,18 @@ jurídico: fica FORA até prova, registrada como pendente.
   Niigata (Hokkaido, Sendai, Saitama, Tóquio, Kanagawa,
   Osaka, Gunma) — fora da v1 por escopo também.
 
+- **コミック・バスター (Comic Buster) — APROVADA (2026-12-16,
+  varredura de Yamagata).** Termos do site lidos ao vivo
+  (privacypolicy/ご利用規約）: nenhuma proibição de coleta
+  automatizada; Art. 2º veda転載 de texto/imagem — fato
+  reescrito com citação, nunca cópia. robots.txt ausente
+  (404). Yamagata: 1 loja （酒田店, 男女別シャワー付）.
+  快活CLUB em Yamagata: 4 lojas, 2 com chuveiro （鶴岡有料・
+  山形高堂無料） entraram; 天童・米沢 sem selo de chuveiro
+  ficaram fora. 自遊空間 segue pendente de termos e sem
+  loja atual em Yamagata; マンボー/ポパイ/DiCE sem loja na
+  província.
+
 Outras redes （マンボー, ポパイ etc.) só entram depois de
 passar pelo mesmo portão, uma a uma.
 
