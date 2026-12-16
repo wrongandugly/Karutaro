@@ -714,6 +714,46 @@ def montar():
             records[i] = _registro_pendente(estacoes[i], item)
             prov[i] = {'lido_em': None, 'origem': 'dificeis.json'}
 
+    # ---- 2c2) ficha pendente publicada nao some em silencio ----
+    # Defeito 2026-12-16: 5 estacionadas sairam da pilha com
+    # entrega sem lugar oficial (a montagem so monta camada
+    # oficial), a ficha minima pendente sumiu e o piso abortou
+    # 807 < 812 em toda rodada. Regra: ficha pendente ja
+    # publicada so sai quando leitura oficial entra no lugar;
+    # sem substituta, ela fica, marcada LEITURA PENDENTE.
+    resumo['pendentes_preservadas'] = 0
+    preservadas = []
+    try:
+        _html = (BASE / 'diretorio/michi-no-eki.html').read_text(
+            encoding='utf-8')
+        _m = re.search(r'const DATA = (\{.*?\});\n', _html, re.S)
+        _data = json.loads(_m.group(1)) if _m else {}
+    except Exception:
+        _data = {}
+    for _pref in _data.get('prefs') or []:
+        for _s in _pref.get('stations') or []:
+            _pend = (_s.get('v') or {}).get('pend')
+            if not _pend:
+                continue
+            i = _casa(_pref.get('jp'), _s.get('m'), _s.get('n'))
+            if i is None or i in records:
+                continue
+            records[i] = _registro_pendente(estacoes[i], {
+                'motivo': _pend.get('motivo') or 'OUTRO',
+                'estacionada_em': _pend.get('desde') or '',
+                'tentativas': _pend.get('tentativas') or 1,
+                'want_number': None})
+            prov[i] = {'lido_em': None,
+                       'origem': 'ficha pendente publicada '
+                                 'preservada'}
+            resumo['pendentes'] += 1
+            resumo['pendentes_preservadas'] += 1
+            preservadas.append(_s.get('n'))
+    if preservadas:
+        print('montagem: fichas pendentes preservadas (sairam '
+              'da pilha sem leitura oficial): '
+              + ', '.join(str(p) for p in preservadas))
+
     # ---- 2d) camada de pictogramas (visto em foto, sem veredito)
     resumo['pictogramas'] = _sobrepor_pictogramas(
         records, estacoes, idx)
