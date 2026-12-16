@@ -27,8 +27,8 @@ jobs:
         run: python3 listas-fila/coletor.py
       - name: commitar estado se mudou
         run: |
+          # salva.py padrão da frota (2026-12-16): push cru perde
+          # corrida quando outro robô publica durante a coleta.
           git config user.name "karutaro-listas-fila"
           git config user.email "listas-fila@againdex.local"
-          git add listas-fila/estado.json
-          git diff --cached --quiet || git commit -m "listas: estado da fila atualizado pelo robô"
-          git push
+          python3 salva.py "listas: estado da fila atualizado pelo robô" listas-fila/estado.json

@@ -18,8 +18,8 @@ jobs:
         run: python3 visao/teste_zai.py
       - name: Grava a evidência
         run: |
+          # salva.py padrão da frota (2026-12-16): push cru perde
+          # corrida quando outro robô publica durante o teste.
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          git add visao/teste-zai.json
-          git commit -m "teste: evidencia do olho Z.AI (chave do repo)" || echo "sem mudanca"
-          git push
+          python3 salva.py "teste: evidencia do olho Z.AI (chave do repo)" visao/teste-zai.json
