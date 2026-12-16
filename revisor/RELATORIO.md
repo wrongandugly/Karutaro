@@ -4,13 +4,14 @@ Rodada de **2026-12-16** (corte de produção: 2026-12-16). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **0**
-- Amostra revisada: **0** (alto risco: 0 · teto da rodada: 24)
-- Leituras de fonte: 0 · chamadas de olho: 0 (teto 0)
-- **Concordância: —** (0 concordam · 0 viraram dúvida · 0 sem conferência)
+- Candidatos na produção desde o corte: **1**
+- Amostra revisada: **1** (alto risco: 1 · teto da rodada: 24)
+- Leituras de fonte: 1 · chamadas de olho: 0 (teto 0)
+- **Concordância: 100.0%** (1 concordam · 0 viraram dúvida · 0 sem conferência)
 
 ## A amostra, item a item
 
+- ✓ concorda — correção impacto — シートピアなあど (citação verbatim na fonte relida; veredito consistente com a evidência)
 
 ## Dúvidas abertas (24)
 
@@ -213,6 +214,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-15 | 24 | 11 | 2 | 11 | 84.6% |
 | 2026-12-16 | 24 | 5 | 2 | 17 | 71.4% |
 | 2026-12-16 | 0 | 0 | 0 | 0 | — |
+| 2026-12-16 | 1 | 1 | 0 | 0 | 100.0% |
 
 ## Limites declarados
 
