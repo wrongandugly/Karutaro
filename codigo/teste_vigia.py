@@ -77,6 +77,18 @@ def montar_fixture(raiz):
              "    runs-on: ubuntu-latest\n    steps:\n"
              "      - run: sudo apt-get install -y poppler-utils\n"
              "      - run: python3 -m procedimentos.teste_procedimentos\n")
+    _escreve(raiz, ".github/workflows/push-cru.yml",
+             "name: push-cru\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: git push\n")
+    _escreve(raiz, ".github/workflows/com-salva.yml",
+             "name: com-salva\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: python3 salva.py \"msg\" saida.json\n")
+    _escreve(raiz, ".github/workflows/com-retry.yml",
+             "name: com-retry\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: git pull --rebase && git push\n")
     _escreve(raiz, ".github/workflows/quebrado.yml",
              "name: quebrado\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n"
@@ -98,7 +110,7 @@ def main():
         placar = vigia.executar_ronda(raiz)
 
         # Portão YAML: 1 válido, 1 inválido — e o inválido é o do incidente.
-        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 4,
+        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 7,
                  str(placar["resumo"]))
         verifica("YAML: inválido detectado",
                  len(placar["yaml_falhas"]) == 1
@@ -114,6 +126,18 @@ def main():
                  str(placar["ferramentas_falhas"]))
         verifica("ferramenta: resumo conta a falha",
                  placar["resumo"]["ferramentas_falhas"] == 1,
+                 str(placar["resumo"]))
+
+        # Portão gravação crua: push cru reprova; salva.py e laço
+        # próprio de nova tentativa passam (classe da Faxina,
+        # 2026-12-16).
+        verifica("gravação: workflow com push cru detectado",
+                 len(placar["gravacao_falhas"]) == 1
+                 and placar["gravacao_falhas"][0]["arquivo"].endswith(
+                     "push-cru.yml"),
+                 str(placar["gravacao_falhas"]))
+        verifica("gravação: resumo conta a falha",
+                 placar["resumo"]["gravacao_falhas"] == 1,
                  str(placar["resumo"]))
 
         boa = placar["familias"]["boa"]

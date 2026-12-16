@@ -48,11 +48,11 @@ jobs:
         run: python3 -m faxina.faxina
       - name: Grava os resultados se mudaram
         run: |
-          git config user.name "faxina-bot"
-          git config user.email "faxina@againdex"
-          git add faxina/RELATORIO.md faxina/quarentena.json faxina/registro.json
-          git diff --cached --quiet || git commit -m "faxina: relatório da ronda"
-          git push
+          # salva.py padrão da frota (2026-12-16): o push cru morreu
+          # em corrida — três robôs publicaram durante a ronda de
+          # 03:10 JST e o GitHub recusou a gravação (fetch first).
+          # O salva busca o main novo, reaplica e tenta de novo.
+          python3 salva.py "faxina: relatório da ronda" faxina/RELATORIO.md faxina/quarentena.json faxina/registro.json
       - name: Sobe o banco pro cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}

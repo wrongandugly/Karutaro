@@ -25,7 +25,14 @@ Jarbas. 100% determinístico (zero LLM, zero olho). O vigia:
      nasceu sem a linha e falhou 6/6 desde 2026-12-04 sem nunca
      fabricar (mesma classe do Pillow nos ícones, 2026-12-16:
      teste passa na máquina de quem escreveu, reprova no runner
-     limpo onde ninguém instalou).
+     limpo onde ninguém instalou);
+  6. vigia a classe "gravação crua": workflow que grava com
+     `git push` cru, sem o padrão da frota (salva.py: busca o
+     main novo, reaplica e tenta de novo) e sem laço de nova
+     tentativa próprio (pull --rebase / git fetch) — a Faxina
+     gravava assim e morreu em corrida em 2026-12-16 03:10 JST,
+     atropelada por três robôs que publicaram durante a ronda
+     (mesma classe do robô de visão e do caçador).
 
 Regras de ouro:
   - o vigia NUNCA conserta código alheio (v1): aponta o vermelho
@@ -271,6 +278,44 @@ def verificar_ferramentas_workflows(raiz):
     return falhas
 
 
+# ------------------------------------------------- portão gravação crua
+
+def verificar_gravacao_workflows(raiz):
+    """Workflow que grava com push cru, sem padrão da frota nem retry.
+
+    Push cru = linha de comando (fora de comentário) com `git push`
+    num workflow que não usa salva.py e não tem laço próprio de nova
+    tentativa (`pull --rebase` ou `git fetch` + reaplicar). Quem
+    grava assim perde a corrida quando outro robô publica no meio:
+    o GitHub recusa (fetch first) e a entrega morre. Devolve lista
+    de falhas [{arquivo, motivo}] nomeando o workflow.
+    """
+    pasta = raiz / ".github" / "workflows"
+    arquivos = sorted(list(pasta.glob("*.yml")) + list(pasta.glob("*.yaml"))) \
+        if pasta.exists() else []
+    falhas = []
+    for caminho in arquivos:
+        try:
+            texto = caminho.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        comandos = "\n".join(
+            ln for ln in texto.splitlines()
+            if not ln.lstrip().startswith("#"))
+        if "git push" not in comandos:
+            continue
+        if ("salva.py" in comandos or "pull --rebase" in comandos
+                or "git fetch" in comandos):
+            continue
+        falhas.append({
+            "arquivo": str(caminho.relative_to(raiz)),
+            "motivo": ("grava com git push cru, sem salva.py (padrão "
+                       "da frota) e sem nova tentativa — perde a "
+                       "corrida quando outro robô publica no meio"),
+        })
+    return falhas
+
+
 # ---------------------------------------------------------------- portão import
 
 _PROBE_CARREGADOR = (
@@ -388,12 +433,13 @@ def verificar_codificacao(raiz, familias):
 # ---------------------------------------------------------------- a ronda
 
 def executar_ronda(raiz):
-    """Roda os cinco portões e devolve o placar estruturado."""
+    """Roda os seis portões e devolve o placar estruturado."""
     familias = descobrir_familias(raiz)
     entrada = scripts_de_entrada(raiz, familias)
 
     total_yaml, falhas_yaml = verificar_yamls(raiz)
     falhas_ferramentas = verificar_ferramentas_workflows(raiz)
+    falhas_gravacao = verificar_gravacao_workflows(raiz)
     achados_cod = verificar_codificacao(raiz, familias)
 
     placar_familias = {}
@@ -460,9 +506,11 @@ def executar_ronda(raiz):
             "suites_total": tot_suites,
             "achados_codificacao": sum(len(v) for v in achados_cod.values()),
             "ferramentas_falhas": len(falhas_ferramentas),
+            "gravacao_falhas": len(falhas_gravacao),
         },
         "yaml_falhas": falhas_yaml,
         "ferramentas_falhas": falhas_ferramentas,
+        "gravacao_falhas": falhas_gravacao,
         "familias": placar_familias,
     }
 
@@ -492,6 +540,8 @@ def gerar_relatorio(placar):
         f"{r['achados_codificacao']}**",
         f"- **Workflows sem ferramenta do runner (poppler-utils): "
         f"{r.get('ferramentas_falhas', 0)}**",
+        f"- **Workflows com gravação crua (push sem salva.py/retry): "
+        f"{r.get('gravacao_falhas', 0)}**",
         "",
         "Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há "
         "achado de codificação ou a família não tem suíte · 🔴 import ou "
@@ -505,6 +555,10 @@ def gerar_relatorio(placar):
     if placar.get("ferramentas_falhas"):
         linhas += ["", "## 🔴 Workflow sem ferramenta no runner", ""]
         for falha in placar["ferramentas_falhas"]:
+            linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
+    if placar.get("gravacao_falhas"):
+        linhas += ["", "## 🔴 Workflow com gravação crua", ""]
+        for falha in placar["gravacao_falhas"]:
             linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
     linhas += ["", "## Por família", ""]
     for nome in sorted(placar["familias"]):
@@ -532,7 +586,7 @@ def gerar_relatorio(placar):
         linhas.append("")
     linhas += [
         "---",
-        "Método: os cinco portões do vigia — YAML com parser de verdade,",
+        "Método: os seis portões do vigia — YAML com parser de verdade,",
         "import-test real (não só compilação), suítes de todas as famílias",
         "e o padrão dos incidentes nomeados (ver codigo/README.md).",
         "O vigia nunca apaga nada e só escreve codigo/RELATORIO.md e",
