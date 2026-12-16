@@ -551,6 +551,7 @@ def montar():
               'classicas': 0, 'novas': 0, 'mescladas': 0,
               'sem_entrega': 0, 'por_pref': {}}
     sem_par = []
+    sem_entrega_lista = []  # diagnostico: QUERO + motivo do portao
     records = {}    # idx registro → ficha (formato onda)
     prov = {}       # idx registro → {'lido_em':..., 'origem':...}
 
@@ -622,6 +623,12 @@ def montar():
                 or res.get('parcial') or res.get('eye') != 'on'
                 or not res.get('places')):
             resumo['sem_entrega'] += 1
+            motivo = ('sem results' if not isinstance(res, dict)
+                      else 'kind' if res.get('kind') != 'fato'
+                      else 'parcial' if res.get('parcial')
+                      else 'eye' if res.get('eye') != 'on'
+                      else 'sem places')
+            sem_entrega_lista.append(f'{wn}:{motivo}')
             continue
         nome_w, parens = m.group(1), m.group(2)
         pref = next((jp for jp, _ in PREFS if parens.startswith(jp)), None)
@@ -749,6 +756,16 @@ def montar():
     # incompleta e a montagem aborta sem publicar; acima, o
     # piso sobe junto na mesma gravação. O vigia
     # diretorio/teste_estacoes_vigia.py prova o publicado.
+    # Diagnostico sempre no log (defeito 2026-12-16: 807 < piso
+    # 812 sem dizer qual balde caiu): contagens por balde e os
+    # QUEROs barrados no portao de entrega, com motivo.
+    print(f"montagem baldes: classicas {resumo['classicas']} · "
+          f"novas {resumo['novas']} · mescladas "
+          f"{resumo['mescladas']} · pendentes "
+          f"{resumo.get('pendentes', 0)} · sem_par "
+          f"{resumo['sem_par']} · sem_entrega "
+          f"{resumo['sem_entrega']} "
+          f"[{', '.join(sem_entrega_lista)}]")
     piso = _load(BASE / 'diretorio/piso-cobertura.json', {})
     piso_montadas = piso.get('montadas_minimas') or 0
     piso_registro = piso.get('registro') or 0
