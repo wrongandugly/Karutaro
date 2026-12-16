@@ -223,7 +223,14 @@ def entrega_completa(results):
     (leve/profundos): entrega de fato, com lugares lidos, sem
     eye_error e não parcial. Uma entrega completa cujas respostas
     são TODAS 'nao_diz' é uma leitura concluída com veredito NÃO
-    DIZ — completa do mesmo jeito, e NUNCA estacionável."""
+    DIZ — completa do mesmo jeito, e NUNCA estacionável.
+
+    Exige lugar da camada OFICIAL (defeito 2026-12-16): entrega
+    so com lugares nao-oficiais desestacionava a estacao, mas a
+    montagem so monta camada oficial — a ficha pendente sumia
+    sem substituta e o piso de cobertura abortava toda rodada
+    (807 < 812). Sem leitura oficial, a leitura nao completou:
+    a estacao FICA na pilha."""
     if not isinstance(results, dict):
         return False
     if results.get("kind") != "fato":
@@ -232,7 +239,8 @@ def entrega_completa(results):
         return False
     if results.get("estacionada"):
         return False
-    return bool(results.get("places"))
+    return any(isinstance(p, dict) and p.get("layer") == "oficial"
+               for p in results.get("places") or [])
 
 
 def classificar(sinais):
