@@ -1,10 +1,10 @@
 # FAXINA — relatório da ronda
 
-_Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
+_Rodada de 2026-12-16 09:06 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
 
 ## 1 · Texto quebrado (mojibake)
 
-- Citações varridas: **3195** em 32 arquivo(s).
+- Citações varridas: **3189** em 33 arquivo(s).
 - Citações quebradas achadas nesta ronda: **4** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
@@ -15,7 +15,7 @@ _Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineir
 ## 2 · Órfãos (torre de controle)
 
 - Órfãos atuais: **1** (idade medida pelo histórico do faxineiro):
-  - `dados/relatorio-impacto.json` (produtor: impacto) — 12 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
+  - `dados/relatorio-impacto.json` (produtor: impacto) — 13 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
 
 ## 3 · Impacto com leitor
 
@@ -23,24 +23,24 @@ _Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineir
 
 ## 4 · Conferência de contas (diretório)
 
-- Montadas recalculadas das fichas: **809**.
+- Montadas recalculadas das fichas: **812**.
 - O resumo do montador confere com a recalculagem independente, campo a campo.
 
 ## 5 · Pilha velha e duplicatas
 
-- Estacionados das estações: 31; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
+- Estacionados das estações: 32; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
 - **Acima de 7 dias: 6** — atenção:
-  - 道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町) (dificeis.json (estações)) — 11 dia(s), motivo OUTRO, desde 2026-12-04.
-  - 道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市) (dificeis.json (estações)) — 8 dia(s), motivo OUTRO, desde 2026-12-07.
-  - 道の駅 いわいずみ (岩手県下閉伊郡岩泉町) (dificeis.json (estações)) — 9 dia(s), motivo SITE_FORA, desde 2026-12-06.
-  - 道の駅 いまべつ (青森県東津軽郡今別町) (dificeis.json (estações)) — 11 dia(s), motivo OUTRO, desde 2026-12-04.
-  - 道の駅 こどまり (青森県北津軽郡中泊町) (dificeis.json (estações)) — 10 dia(s), motivo OUTRO, desde 2026-12-05.
-  - 道の駅 ふかうら (青森県西津軽郡深浦町) (dificeis.json (estações)) — 8 dia(s), motivo SITE_FORA, desde 2026-12-07.
+  - 道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町) (dificeis.json (estações)) — 12 dia(s), motivo OUTRO, desde 2026-12-04.
+  - 道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市) (dificeis.json (estações)) — 9 dia(s), motivo OUTRO, desde 2026-12-07.
+  - 道の駅 いわいずみ (岩手県下閉伊郡岩泉町) (dificeis.json (estações)) — 10 dia(s), motivo SITE_FORA, desde 2026-12-06.
+  - 道の駅 いまべつ (青森県東津軽郡今別町) (dificeis.json (estações)) — 12 dia(s), motivo OUTRO, desde 2026-12-04.
+  - 道の駅 こどまり (青森県北津軽郡中泊町) (dificeis.json (estações)) — 11 dia(s), motivo OUTRO, desde 2026-12-05.
+  - 道の駅 ふかうら (青森県西津軽郡深浦町) (dificeis.json (estações)) — 9 dia(s), motivo SITE_FORA, desde 2026-12-07.
 - Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 0 linha(s).
 
 ## Fila de releitura
 
-- Pendentes: **71** · resolvidos acumulados: 117 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
+- Pendentes: **70** · resolvidos acumulados: 118 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
   - [impacto] 六合 · flip de veredito gravado pelo vigia (六合): status: nao → nao_diz · desde 2026-12-03
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
@@ -62,7 +62,6 @@ _Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineir
   - [impacto] https://www.gltjp.com/ja/directory/item/17364/ · flip de veredito gravado pelo vigia (道の駅おがわら湖 湖遊館 - 見どころ、アクセスGOOD LUCK TRIPhttps://www.gltjp.com>...>青森 : 道の駅&観光案内所): closed: nao_diz → nao · desde 2026-12-13
   - [impacto] 道の駅　パレットピアおおの · flip de veredito gravado pelo vigia (道の駅　パレットピアおおの): closed: nao → nao_diz · desde 2026-12-13
   - [impacto] のだ · flip de veredito gravado pelo vigia (のだ): onsen: sim → nao_diz · desde 2026-12-13
-  - [impacto] 釜石仙人峠 · flip de veredito gravado pelo vigia (釜石仙人峠): onsen: nao_diz → sim · desde 2026-12-13
   - [impacto] 釜石仙人峠 · flip de veredito gravado pelo vigia (釜石仙人峠): onsen: nao_diz → sim · desde 2026-12-13
   - [impacto] https://www.nap-camp.com/mag/spot/95657 · flip de veredito gravado pelo vigia (nao_diz): closed: nao_diz → nao · desde 2026-12-13
   - [impacto] https://www.nap-camp.com/mag/spot/96400 · flip de veredito gravado pelo vigia (道の駅 はやちねのアクセス・営業時間・料金情報 - なっぷなっぷhttps://www.nap-camp.com>...>北海道・東北>岩手): closed: nao_diz → nao · desde 2026-12-13
@@ -126,7 +125,6 @@ _Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineir
 
 | rodada | quebradas | pedidos impacto | fila pendente | órfãos | divergências |
 |---|---|---|---|---|---|
-| 2026-12-03T21:30 | 8 | 17 | 25 | 1 | 0 |
 | 2026-12-03T22:31 | 0 | 21 | 21 | 1 | 0 |
 | 2026-12-05T10:10 | 5 | 21 | 26 | 1 | 0 |
 | 2026-12-07T09:59 | 8 | 59 | 66 | 1 | 0 |
@@ -134,3 +132,4 @@ _Rodada de 2026-12-15 10:25 JST — robô determinístico, zero olho. O faxineir
 | 2026-12-11T10:23 | 7 | 60 | 66 | 1 | 0 |
 | 2026-12-13T10:31 | 4 | 63 | 66 | 1 | 0 |
 | 2026-12-15T10:25 | 4 | 67 | 71 | 1 | 0 |
+| 2026-12-16T09:06 | 4 | 67 | 70 | 1 | 0 |
