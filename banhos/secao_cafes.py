@@ -20,7 +20,7 @@ engate na montagem ser mínimo e sem import circular.
 import html
 from urllib.parse import quote as _quote
 
-PREFS = [("新潟県", "Niigata"), ("長野県", "Nagano")]
+PREFS = [("山形県", "Yamagata"), ("新潟県", "Niigata"), ("長野県", "Nagano")]
 PT_OF = dict(PREFS)
 
 CAMPOS = ("chuveiro", "preco_chuveiro", "preco_pacote",
