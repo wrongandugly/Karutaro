@@ -62,3 +62,7 @@
 - **L-24bd1f** (2026-12-01T23:56:29+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
   - Lição: Confirme que a citação refere‑se ao próprio ponto, não apenas à cidade ou região circundante.
   - Prova: 温泉も湧いており、それぞれ特徴ある入浴施設を巡るという楽しみ方もできる町です。 <https://www.tohokukanko.jp/attractions/detail_1003929.html>
+
+- **L-281ff2** (2026-12-01T23:42:24+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
+  - Lição: Não aceite a menção genérica de um termo como prova de existência; a evidência deve conter obrigatoriamente o valor ou a confirmação explícita de que o serviço está disponível na unidade específica.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18920>
