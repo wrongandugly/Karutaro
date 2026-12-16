@@ -1,6 +1,8 @@
-# Sonda da fachada — 2026-12-16 03:48 JST
+# Sonda da fachada — 2026-12-16 18:46 JST
 
-**Tudo verde.**
+**1 problema(s).**
+
+- banhos lidos: letreiro × diretório de banhos: DIVERGE 118 × 145
 
 ## Páginas no ar (200 + marcador)
 - 🟢 casa: 200 com marcador
@@ -14,6 +16,6 @@
 ## Números cruzados (letreiro × fonte)
 - 🟢 estações lidas: letreiro da casa × diretório de estações: 812 = 812
 - 🟢 total de estações: letreiro × diretório: 1234 = 1234
-- 🟢 banhos lidos: letreiro × diretório de banhos: 118 = 118
+- 🔴 banhos lidos: letreiro × diretório de banhos: 118 × 145 DIVERGE
 - 🟢 fatos verificados: letreiro × dados/metricas.json: 6787 = 6787
 - 🟢 letreiro conferido em 2026-12-16
