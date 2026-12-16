@@ -57,11 +57,19 @@ jobs:
           python-version: '3.12'
       - name: Suite das linguas do diretorio (vigia EN/JP)
         run: python3 -m diretorio.teste_linguas
+      # Ordem importa (defeito 2026-12-16, montagem vermelha 2x no
+      # vigia das estacoes): o tradutor le a pagina PT, entao ele
+      # roda DEPOIS da primeira montagem (que traz o dado novo da
+      # caca pra pagina) e a montagem roda de novo pra embutir a
+      # traducao em EN/JP. Traduzir antes lia a pagina velha, ja
+      # toda traduzida, e o texto novo entrava em portugues.
+      - name: Monta o diretorio a partir do banco
+        run: python3 montagem.py
       - name: Traduz nota nova das estacoes (olho gratuito, dado publico)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 -m diretorio.traduzir_notas
-      - name: Monta o diretorio a partir do banco
+      - name: Remonta o diretorio com as traducoes novas
         run: python3 montagem.py
       - name: Menu v3 e SEO nas paginas regeneradas
         run: |
