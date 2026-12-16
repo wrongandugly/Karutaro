@@ -30,7 +30,7 @@ residuos = ["Adicionar minha carta", "sem valor conferido",
             "NÃO DIZ", "Catálogo", "Buscar na minha", "Salvar na minha",
             "Testar com carta de exemplo", "Abrir pack (5 cartas)",
             "Valor da coleção", "Identificar no aparelho",
-            "Estado A", "Na mesma loja", "Room in Portuguese", "部屋は現在ポルトガル語です"]
+            "Estado A", "Na mesma loja", "Sem foto ainda", "SEM FOTO", "Lista compacta", "Room in Portuguese", "部屋は現在ポルトガル語です"]
 base = {c["id"]: c for c in dados(pt)}
 for lang, marcas in marcadores.items():
     html = ler(f"casa/{lang}/cards/index.html")
@@ -61,6 +61,14 @@ for lang in ("en", "ja"):
     confere('href="cards/"' in casa, f"casa {lang} porta COLLECT IT abre na língua certa")
     confere('../cards/' not in casa.split("COLLECT IT")[0][-200:],
             f"casa {lang} porta COLLECT IT não aponta pro PT")
+
+import shutil
+if shutil.which("node"):
+    r = subprocess.run(["node", os.path.join(RAIZ, "casa/teste_collect_pack.mjs")],
+                       capture_output=True, text=True)
+    confere(r.returncode == 0, "detector de pack: 5 cartas = 5 caixas, mesa vazia = 0")
+else:
+    print("aviso: node ausente, detector de pack nao testado")
 
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
