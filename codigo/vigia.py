@@ -32,7 +32,13 @@ Jarbas. 100% determinístico (zero LLM, zero olho). O vigia:
      tentativa próprio (pull --rebase / git fetch) — a Faxina
      gravava assim e morreu em corrida em 2026-12-16 03:10 JST,
      atropelada por três robôs que publicaram durante a ronda
-     (mesma classe do robô de visão e do caçador).
+     (mesma classe do robô de visão e do caçador);
+  7. vigia a classe "tradutor lê página velha": workflow que roda
+     diretorio.traduzir_notas (ele lê a página PT publicada) sem
+     montar o diretório antes E remontar depois — a montagem
+     vermelha de 2026-12-16 (2x no vigia das estações): tradutor
+     antes da montagem lia a página antiga, já traduzida, e o
+     texto novo da caça entrava em português em EN/JP.
 
 Regras de ouro:
   - o vigia NUNCA conserta código alheio (v1): aponta o vermelho
@@ -326,6 +332,51 @@ def verificar_gravacao_workflows(raiz):
     return falhas
 
 
+# ------------------------------------------------- portão ordem do tradutor
+
+def verificar_ordem_tradutor_workflows(raiz):
+    """Tradutor de notas sem montar antes e remontar depois.
+
+    diretorio.traduzir_notas lê a página PT para achar texto sem
+    tradução. Se ele roda antes de `python3 montagem.py`, lê a
+    página antiga (já traduzida) e o texto novo que a montagem
+    traz do banco entra sem tradução em EN/JP — o vigia das
+    estações barra e a montagem morre (2026-12-16, 2x seguidas).
+    Ordem sã: montagem.py -> traduzir_notas -> montagem.py.
+    Devolve lista de falhas [{arquivo, motivo}].
+    """
+    pasta = raiz / ".github" / "workflows"
+    arquivos = sorted(list(pasta.glob("*.yml")) + list(pasta.glob("*.yaml"))) \
+        if pasta.exists() else []
+    falhas = []
+    for caminho in arquivos:
+        try:
+            texto = caminho.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        comandos = [ln.strip() for ln in texto.splitlines()
+                    if not ln.lstrip().startswith("#")]
+        pos_tradutor = [i for i, ln in enumerate(comandos)
+                        if "diretorio.traduzir_notas" in ln]
+        if not pos_tradutor:
+            continue
+        pos_montagem = [i for i, ln in enumerate(comandos)
+                        if "python3 montagem.py" in ln]
+        t = pos_tradutor[0]
+        antes = any(i < t for i in pos_montagem)
+        depois = any(i > t for i in pos_montagem)
+        if not (antes and depois):
+            falhas.append({
+                "arquivo": str(caminho.relative_to(raiz)),
+                "motivo": ("roda diretorio.traduzir_notas sem montar "
+                           "antes e remontar depois (montagem.py -> "
+                           "traduzir_notas -> montagem.py) — tradutor "
+                           "lê página velha e texto novo entra sem "
+                           "tradução em EN/JP"),
+            })
+    return falhas
+
+
 # ---------------------------------------------------------------- portão import
 
 _PROBE_CARREGADOR = (
@@ -450,6 +501,7 @@ def executar_ronda(raiz):
     total_yaml, falhas_yaml = verificar_yamls(raiz)
     falhas_ferramentas = verificar_ferramentas_workflows(raiz)
     falhas_gravacao = verificar_gravacao_workflows(raiz)
+    falhas_ordem = verificar_ordem_tradutor_workflows(raiz)
     achados_cod = verificar_codificacao(raiz, familias)
 
     placar_familias = {}
@@ -517,10 +569,12 @@ def executar_ronda(raiz):
             "achados_codificacao": sum(len(v) for v in achados_cod.values()),
             "ferramentas_falhas": len(falhas_ferramentas),
             "gravacao_falhas": len(falhas_gravacao),
+            "ordem_tradutor_falhas": len(falhas_ordem),
         },
         "yaml_falhas": falhas_yaml,
         "ferramentas_falhas": falhas_ferramentas,
         "gravacao_falhas": falhas_gravacao,
+        "ordem_tradutor_falhas": falhas_ordem,
         "familias": placar_familias,
     }
 
@@ -552,6 +606,8 @@ def gerar_relatorio(placar):
         f"{r.get('ferramentas_falhas', 0)}**",
         f"- **Workflows com gravação crua (push sem salva.py/retry): "
         f"{r.get('gravacao_falhas', 0)}**",
+        f"- **Workflows com tradutor fora de ordem (lê página velha): "
+        f"{r.get('ordem_tradutor_falhas', 0)}**",
         "",
         "Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há "
         "achado de codificação ou a família não tem suíte · 🔴 import ou "
@@ -569,6 +625,10 @@ def gerar_relatorio(placar):
     if placar.get("gravacao_falhas"):
         linhas += ["", "## 🔴 Workflow com gravação crua", ""]
         for falha in placar["gravacao_falhas"]:
+            linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
+    if placar.get("ordem_tradutor_falhas"):
+        linhas += ["", "## 🔴 Workflow com tradutor fora de ordem", ""]
+        for falha in placar["ordem_tradutor_falhas"]:
             linhas.append(f"- `{falha['arquivo']}` — {falha['motivo']}")
     linhas += ["", "## Por família", ""]
     for nome in sorted(placar["familias"]):
