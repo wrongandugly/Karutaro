@@ -1,40 +1,16 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-16** (corte de produção: 2026-12-15). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-16** (corte de produção: 2026-12-16). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **267**
-- Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
-- Leituras de fonte: 21 · chamadas de olho: 0 (teto 0)
-- **Concordância: 71.4%** (5 concordam · 2 viraram dúvida · 17 sem conferência)
+- Candidatos na produção desde o corte: **0**
+- Amostra revisada: **0** (alto risco: 0 · teto da rodada: 24)
+- Leituras de fonte: 0 · chamadas de olho: 0 (teto 0)
+- **Concordância: —** (0 concordam · 0 viraram dúvida · 0 sem conferência)
 
 ## A amostra, item a item
 
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Cachorro pode entrar ou tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅くろほね「やまびこ」 (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Estação fechada ou em reforma?) (citação não confere verbatim na fonte relida)
-- · sem conferência — ficha — 道の駅くろほね「やまびこ」 (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen na estação ou em prédio anexo? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — Warner Bros. Studio Tour Tokyo – The Making of Harry Potter Official Website (Quais são as regras de entrada (criança, carrinho, bolsas)?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅白沢 (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅を探す (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 空と風のネットアスレチック HANETTA (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 旅サラダPLUS (Estação fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — KAWABA ONLINE STORE (Há regras sobre dormir no carro (車中泊)?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 清流茶屋　かわはら (鳥取県鳥取市) (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 くめなん (岡山県久米郡久米南町) (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅「水紀行館」 (A estação está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 旅サラダPLUS (Cachorro pode entrar? Dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — Warner Bros. Japan LLC (Quanto tempo dura a visita completa?) (campo sem marcador determinístico nesta v1)
-- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Permite pernoitar no carro?) (citação não confere verbatim na fonte relida)
-- · sem conferência — ficha — 道の駅 清流茶屋　かわはら (鳥取県鳥取市) (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 川場田園プラザ (A estação está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 笠岡ベイファーム (岡山県笠岡市) (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 くに (A estação está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 上州・村の駅 (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅おのこ (Cachorro pode entrar? Dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 風の家 (岡山県真庭市) (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 
 ## Dúvidas abertas (24)
 
@@ -236,6 +212,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-15 | 0 | 0 | 0 | 0 | — |
 | 2026-12-15 | 24 | 11 | 2 | 11 | 84.6% |
 | 2026-12-16 | 24 | 5 | 2 | 17 | 71.4% |
+| 2026-12-16 | 0 | 0 | 0 | 0 | — |
 
 ## Limites declarados
 
