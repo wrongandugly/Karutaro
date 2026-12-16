@@ -94,6 +94,17 @@ def montar_fixture(raiz):
              "name: com-retry\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n"
              "      - run: git pull --rebase && git push\n")
+    _escreve(raiz, ".github/workflows/tradutor-fora-ordem.yml",
+             "name: tradutor-fora-ordem\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: python3 -m diretorio.traduzir_notas\n"
+             "      - run: python3 montagem.py\n")
+    _escreve(raiz, ".github/workflows/tradutor-na-ordem.yml",
+             "name: tradutor-na-ordem\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: python3 montagem.py\n"
+             "      - run: python3 -m diretorio.traduzir_notas\n"
+             "      - run: python3 montagem.py\n")
     _escreve(raiz, ".github/workflows/quebrado.yml",
              "name: quebrado\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n"
@@ -115,7 +126,7 @@ def main():
         placar = vigia.executar_ronda(raiz)
 
         # Portão YAML: 1 válido, 1 inválido — e o inválido é o do incidente.
-        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 8,
+        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 10,
                  str(placar["resumo"]))
         verifica("YAML: inválido detectado",
                  len(placar["yaml_falhas"]) == 1
@@ -145,6 +156,18 @@ def main():
                  str(placar["gravacao_falhas"]))
         verifica("gravação: resumo conta as falhas",
                  placar["resumo"]["gravacao_falhas"] == 2,
+                 str(placar["resumo"]))
+
+        # Portão ordem do tradutor: traduzir antes de montar reprova;
+        # montar -> traduzir -> remontar passa (classe da montagem
+        # vermelha, 2026-12-16).
+        verifica("ordem: tradutor fora de ordem detectado",
+                 len(placar["ordem_tradutor_falhas"]) == 1
+                 and placar["ordem_tradutor_falhas"][0]["arquivo"].endswith(
+                     "tradutor-fora-ordem.yml"),
+                 str(placar["ordem_tradutor_falhas"]))
+        verifica("ordem: resumo conta a falha",
+                 placar["resumo"]["ordem_tradutor_falhas"] == 1,
                  str(placar["resumo"]))
 
         boa = placar["familias"]["boa"]
