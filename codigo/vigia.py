@@ -302,10 +302,20 @@ def verificar_gravacao_workflows(raiz):
         comandos = "\n".join(
             ln for ln in texto.splitlines()
             if not ln.lstrip().startswith("#"))
+        if "salva.py" in comandos:
+            # salva.py commita: sem identidade do git configurada o
+            # commit morre no runner (Faxina, 2026-12-16 09:04 JST).
+            if "git config user.email" not in comandos:
+                falhas.append({
+                    "arquivo": str(caminho.relative_to(raiz)),
+                    "motivo": ("usa salva.py sem configurar identidade "
+                               "do git (git config user.email) — o "
+                               "commit morre no runner"),
+                })
+            continue
         if "git push" not in comandos:
             continue
-        if ("salva.py" in comandos or "pull --rebase" in comandos
-                or "git fetch" in comandos):
+        if "pull --rebase" in comandos or "git fetch" in comandos:
             continue
         falhas.append({
             "arquivo": str(caminho.relative_to(raiz)),

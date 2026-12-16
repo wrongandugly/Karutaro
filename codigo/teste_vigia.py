@@ -84,6 +84,11 @@ def montar_fixture(raiz):
     _escreve(raiz, ".github/workflows/com-salva.yml",
              "name: com-salva\non: workflow_dispatch\njobs:\n  x:\n"
              "    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: git config user.email bot@againdex\n"
+             "      - run: python3 salva.py \"msg\" saida.json\n")
+    _escreve(raiz, ".github/workflows/salva-sem-identidade.yml",
+             "name: salva-sem-identidade\non: workflow_dispatch\njobs:\n  x:\n"
+             "    runs-on: ubuntu-latest\n    steps:\n"
              "      - run: python3 salva.py \"msg\" saida.json\n")
     _escreve(raiz, ".github/workflows/com-retry.yml",
              "name: com-retry\non: workflow_dispatch\njobs:\n  x:\n"
@@ -110,7 +115,7 @@ def main():
         placar = vigia.executar_ronda(raiz)
 
         # Portão YAML: 1 válido, 1 inválido — e o inválido é o do incidente.
-        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 7,
+        verifica("YAML: total contado", placar["resumo"]["yamls_total"] == 8,
                  str(placar["resumo"]))
         verifica("YAML: inválido detectado",
                  len(placar["yaml_falhas"]) == 1
@@ -131,13 +136,15 @@ def main():
         # Portão gravação crua: push cru reprova; salva.py e laço
         # próprio de nova tentativa passam (classe da Faxina,
         # 2026-12-16).
-        verifica("gravação: workflow com push cru detectado",
-                 len(placar["gravacao_falhas"]) == 1
-                 and placar["gravacao_falhas"][0]["arquivo"].endswith(
-                     "push-cru.yml"),
+        verifica("gravação: push cru e salva sem identidade detectados",
+                 len(placar["gravacao_falhas"]) == 2
+                 and any(f["arquivo"].endswith("push-cru.yml")
+                         for f in placar["gravacao_falhas"])
+                 and any(f["arquivo"].endswith("salva-sem-identidade.yml")
+                         for f in placar["gravacao_falhas"]),
                  str(placar["gravacao_falhas"]))
-        verifica("gravação: resumo conta a falha",
-                 placar["resumo"]["gravacao_falhas"] == 1,
+        verifica("gravação: resumo conta as falhas",
+                 placar["resumo"]["gravacao_falhas"] == 2,
                  str(placar["resumo"]))
 
         boa = placar["familias"]["boa"]

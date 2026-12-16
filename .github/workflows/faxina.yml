@@ -52,6 +52,10 @@ jobs:
           # em corrida — três robôs publicaram durante a ronda de
           # 03:10 JST e o GitHub recusou a gravação (fetch first).
           # O salva busca o main novo, reaplica e tenta de novo.
+          # Identidade do git é obrigatória: sem ela o commit do
+          # salva morre (rodada de 2026-12-16 09:04 JST).
+          git config user.name "faxina-bot"
+          git config user.email "faxina@againdex"
           python3 salva.py "faxina: relatório da ronda" faxina/RELATORIO.md faxina/quarentena.json faxina/registro.json
       - name: Sobe o banco pro cofre da empresa
         env:
