@@ -79,6 +79,11 @@ ok(not D.entrega_completa({"kind": "fato", "places": [{}],
 ok(not D.entrega_completa({"kind": "fato", "places": [{}],
                            "parcial": True}),
    "parcial nao e completa")
+ok(not D.entrega_completa({"kind": "fato", "places": [
+        {"layer": "artigo", "answers": []},
+        {"layer": "fora_do_assunto", "answers": []}]}),
+   "sem lugar oficial nao e completa (defeito 2026-12-16: "
+   "desestacionava e a ficha pendente sumia da montagem)")
 
 # ---------- pilha: estaciona, conta, refaz pega, completa solta --
 D.estacionar(TMP, 501, "道の駅 テスト (埼玉県テスト市)", "TEMPO",
