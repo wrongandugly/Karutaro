@@ -299,6 +299,40 @@ dialog#packDlg{max-width:980px}
  .packitem .pvalor{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.packitem{transition:none}}
+
+/* ===== Reforma 2026-12-17: vitrine de foto, catalogo compacto ===== */
+.hero{background:#120b06 url(../capas/collect-it.webp) right center/cover no-repeat}
+.heroin{background:linear-gradient(90deg,rgba(10,6,3,.94) 0%,rgba(10,6,3,.86) 52%,rgba(10,6,3,.18) 100%)}
+@media(max-width:640px){.hero{background-position:center top;background-size:100% 168px}.heroin{margin-top:118px;background:linear-gradient(180deg,rgba(10,6,3,.55),#120b06 64px)}}
+.stats{grid-template-columns:2fr 1fr 1fr 1fr}
+.stat.dark b{font-size:40px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat.dark{grid-column:1/-1}.stat.dark b{font-size:34px}}
+.mycard{box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.mycard .ph{background:linear-gradient(160deg,#ececf0,#f7f7f9)}
+.catlist{display:grid;gap:9px}
+.catrow{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:12px 16px 12px 12px;cursor:pointer;text-align:left;font:inherit;width:100%}
+.catrow:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.catrow:focus-visible{outline:3px solid #e60012;outline-offset:2px}
+.catthumb{width:54px;height:76px;border-radius:8px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.25;overflow:hidden}
+.catthumb span:last-child{font-size:13px}
+.catrow .nome{margin:5px 0 1px;font-size:16px}
+.catrow .fonte{margin-top:3px}
+.catpreco{text-align:right;white-space:nowrap}
+.catpreco .preco{margin-top:0;font-size:21px}
+.catpreco .naodiz{margin-top:0;font-size:15px}
+@media(max-width:640px){.catrow{grid-template-columns:44px 1fr auto;gap:10px;padding:10px 12px 10px 10px;border-radius:14px}
+ .catthumb{width:44px;height:62px}.catrow .nome{font-size:14px;min-height:0}
+ .catrow .fonte{display:block;font-size:10.5px}.catpreco .preco{font-size:16px}.catpreco .var{display:block;font-size:10.5px}}
+.drawer{margin-top:14px;background:#fff;border:1px dashed #c7c7cc;border-radius:16px;padding:4px 16px}
+.drawer summary{cursor:pointer;font-weight:800;padding:13px 2px;list-style:none}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary::after{content:"▾";float:right;color:#6e6e73}
+.drawer[open] summary::after{content:"▴"}
+.drawer .drow{display:flex;gap:10px;align-items:baseline;padding:11px 2px;border-top:1px solid #f0f0f2;cursor:pointer;flex-wrap:wrap}
+.drawer .drow b{font-size:15px}.drawer .drow span{color:#6e6e73;font-size:12.5px}
+.drawer .drow .semfoto{margin-left:auto;font-size:11px;font-weight:800;color:#b45309;background:#fff4e5;border-radius:5px;padding:2px 7px}
+.det .art{min-height:0}
+@media(prefers-reduced-motion:reduce){.catrow{transition:none}}
 </style><style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -345,6 +379,7 @@ dialog#packDlg{max-width:980px}
 <select id="mysort" aria-label="Ordenar minha coleção"><option value="novo">Mais recentes</option><option value="valor">Maior valor</option><option value="nome">Nome</option><option value="jogo">Jogo</option></select>
 </div>
 <div class="mygrid" id="mygrid"></div>
+<div id="mydrawer"></div>
 <p class="priv"><b>Privacidade, sem letra miúda:</b> a foto é cortada aqui no seu aparelho e guardada só nele (IndexedDB do navegador). Nada sobe pra servidor, não precisa de conta. Se limpar os dados do navegador, a coleção some junto — baixe a foto limpa de cada carta se quiser cópia fora daqui.</p>
 <p class="priv" id="favline"></p>
 
@@ -438,8 +473,9 @@ dialog#packDlg{max-width:980px}
 <div class="chips" id="jogos"></div>
 <div class="chips" id="rars"></div>
 
-<div class="sec"><h2>Catálogo</h2><span id="conta"></span></div>
-<div class="grid" id="grid"></div>
+<div class="sec"><h2>Catálogo de referência</h2><span id="conta"></span></div>
+<p class="priv" style="margin:0 0 14px">Lista compacta de propósito: carta sem foto real não ganha vitrine grande. Toque numa linha pra ver preço, fonte, data e histórico.</p>
+<div class="catlist" id="grid"></div>
 
 <div class="sec"><h2>Ranking — mais negociados</h2><span>por vendas registradas na fonte</span></div>
 <div class="rank" id="rank"></div>
@@ -476,13 +512,15 @@ function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v
 function varHtml(c){if(c.var==null)return `<span class="var flat">variação: NÃO DIZ</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
 function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">Foto real entra via quem foi viu — placeholder da casa</div></div>`}
 function cardHtml(c){const fav=favs.has(c.id);
-return `<article class="card" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="Abrir ${c.nome}">${art(c)}<div class="body">
-<button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="Favoritar">${fav?"♥":"♡"}</button>
-<span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
-<div class="nome">${c.nome}</div><div class="ed">${c.ed}</div>
-${c.preco!=null?`<div class="preco">${yen(c.preco)} <small>mercado</small></div>${varHtml(c)}<div class="fonte">${c.fonte} · ${c.data}</div>`
-:`<div class="naodiz">Preço: NÃO DIZ</div><div class="fonte">Sem fonte conferida ainda — não inventamos mercado.</div>`}
-</div></article>`}
+return `<article class="catrow" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="Abrir ${c.nome}">
+<div class="catthumb" style="background:linear-gradient(155deg,${c.cor},#111)"><span>${c.cod}</span><span>${c.rar}</span></div>
+<div><span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
+<div class="nome">${c.nome} <button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="Favoritar">${fav?"♥":"♡"}</button></div>
+<div class="ed">${c.jp} · ${c.ed}</div>
+${c.preco!=null?`<div class="fonte">${c.fonte} · ${c.data}</div>`:`<div class="fonte">Sem fonte conferida ainda — não inventamos mercado.</div>`}
+</div>
+<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}`:`<div class="naodiz">Preço: NÃO DIZ</div>`}</div>
+</article>`}
 function render(){
  chips(document.getElementById("jogos"),["Todos",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
  chips(document.getElementById("rars"),["Todas",...new Set(DADOS.map(c=>c.rar))],rar,v=>{rar=v;render()});
@@ -582,7 +620,8 @@ function renderMinhas(){
  let L=minhas.filter(c=>!q||(c.nome+" "+c.jogo+" "+c.rar+" "+(c.cod||"")+" "+c.cond).toLowerCase().includes(q));
  const s={novo:(a,b)=>b.criado-a.criado,valor:(a,b)=>valorCarta(b)-valorCarta(a),nome:(a,b)=>a.nome.localeCompare(b.nome),jogo:(a,b)=>a.jogo.localeCompare(b.jogo)||a.nome.localeCompare(b.nome)};
  L.sort(s[ord]);
- $("mygrid").innerHTML=L.length?L.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
+ const comFoto=L.filter(c=>c.img),semFoto=L.filter(c=>!c.img);
+ $("mygrid").innerHTML=comFoto.length?comFoto.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
   <article class="mycard" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="Abrir ${esc(c.nome)}"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
@@ -597,6 +636,9 @@ function renderMinhas(){
    <button class="abtn" onclick="abrirEditor()">＋ Adicionar minha carta</button>
    <button class="abtn ghost" onclick="cartaExemplo()">Testar com carta de exemplo</button>
    <button class="abtn ghost" onclick="abrirPack()">🎴 Abrir pack (5 cartas)</button></div>`;
+ $("mydrawer").innerHTML=semFoto.length?`<details class="drawer"><summary>Sem foto ainda · ${semFoto.length} carta(s)</summary>
+  ${semFoto.map(c=>`<div class="drow" onclick="abrirMinha('${c.id}')" tabindex="0" role="button" aria-label="Abrir ${esc(c.nome)}"><b>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</b><span>${esc(c.jogo)}${c.cod?" · "+esc(c.cod):""} · ${esc(c.rar||"—")} · ${c.estimado>0?yen(valorCarta(c)):"sem valor conferido"}</span><span class="semfoto">SEM FOTO</span></div>`).join("")}
+  <p class="priv" style="margin:10px 2px 14px">Carta sem foto fica fora da vitrine pra não poluir a coleção. Toque numa linha e edite pra adicionar a foto.</p></details>`:"";
  const favsList=DADOS.filter(c=>favs.has(c.id));
  $("favline").innerHTML=favsList.length?`<b>Acompanhando do catálogo:</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — estimativa pelos últimos preços com fonte: <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
 }
@@ -608,14 +650,14 @@ async function carregarMinhas(){try{minhas=await idbAll();
    if(ref){c.estimado=ref.valor;c.refFonte=ref.fonte;c.refData=ref.data;mudou=true}}
   if(mudou)try{await idbPut(c)}catch(e){}}
  }catch(e){minhas=[];$("mygrid").innerHTML=`<div class="emptybox"><b>Este navegador não liberou o cofre local (IndexedDB).</b><br>Sem ele a coleção não guarda. Tente fora do modo privado.</div>`;return}renderMinhas()}
-window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+window.baixarMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c||!c.img)return;const a=document.createElement("a");a.href=URL.createObjectURL(c.img);a.download=c.nome.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 /* detalhe da minha carta: toque no cartao abre; acoes moram aqui, nao no cartao */
 let minhaDetUrl=null;
 window.abrirMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
  if(minhaDetUrl)URL.revokeObjectURL(minhaDetUrl);
- minhaDetUrl=URL.createObjectURL(c.img);
+ minhaDetUrl=c.img?URL.createObjectURL(c.img):null;
  $("minhaDet").innerHTML=`
-  <div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>
+  ${minhaDetUrl?`<div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>`:`<div class="ph" style="padding:34px 18px;color:#6e6e73;font-weight:800">Sem foto ainda</div>`}
   <div class="info">
   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond)}</span>
   <h3>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</h3>
@@ -1053,6 +1095,13 @@ function detectarVarias(srcCanvas,maxN){
  const vline=(x,y1,y2)=>(colP[y2*W+x]-colP[y1*W+x])/Math.max(1,y2-y1);
  const hline=(y,x1,x2)=>(rowP[y*(W+1)+x2]-rowP[y*(W+1)+x1])/Math.max(1,x2-x1);
  const all=[...gx,...gy].sort((a,b)=>a-b),scale=all[Math.floor(all.length*.99)]||1;
+ /* conteudo interno: caixa vazia (mesa) e caixa deslocada (terco vazio) morrem.
+    Fixture: foto real de 5 cartas que soltava 8 caixas (2026-12-17). */
+ const intP=new Float64Array((H+1)*(W+1));
+ for(let y=0;y<H;y++){let acc=0;for(let x=0;x<W;x++){acc+=gx[y*W+x]+gy[y*W+x];intP[(y+1)*(W+1)+x+1]=intP[y*(W+1)+x+1]+acc}}
+ const inner=(x1,y1,x2,y2)=>{const mx=((x2-x1)*.12)|0,my=((y2-y1)*.12)|0;
+  const a=x1+mx,b=y1+my,c=x2-mx,e=y2-my;if(c<=a||e<=b)return 0;
+  return (intP[e*(W+1)+c]-intP[b*(W+1)+c]-intP[e*(W+1)+a]+intP[b*(W+1)+a])/((c-a)*(e-b))/scale};
  const yPares=[];
  for(let k=0;k<ys.length;k++)for(let l=k+1;l<ys.length;l++)
   yPares.push([ys[k],ys[l],ys[l]-ys[k]]);
@@ -1066,21 +1115,29 @@ function detectarVarias(srcCanvas,maxN){
    if(area<.015||area>.55)continue;
    const edge=(vline(x1,y1,y2)+vline(x2,y1,y2)+hline(y1,x1,x2)+hline(y2,x1,x2))/4/scale;
    if(edge<.16)continue;
+   const inn=inner(x1,y1,x2,y2);
+   if(inn<.10)continue;
+   const th=((y2-y1)/3)|0;
+   if(Math.min(inner(x1,y1,x2,y1+th),inner(x1,y1+th,x2,y1+2*th),inner(x1,y1+2*th,x2,y2))<.04)continue;
    const aspScore=Math.exp(-(Math.log(asp/.716)**2)/(2*.14*.14));
-   const score=edge*(.3+.7*aspScore)*(.68+.32*Math.min(1,area/.14));
+   const score=edge*(.3+.7*aspScore)*(.68+.32*Math.min(1,area/.14))*(.5+.5*Math.min(1,inn/.25));
    cands.push({score,edge,area,x1,y1,x2,y2});
   }}
  cands.sort((a,b)=>b.score-a.score);
  const escolhidas=[];
  for(const c of cands){
-  if(escolhidas.length>=(maxN||8))break;
+  if(escolhidas.length>=(maxN||5))break;
+  /* cartas do mesmo pack tem tamanho parecido: largura fora da familia nao entra */
+  if(escolhidas.length>=3){
+   const larg=escolhidas.map(e=>e.x2-e.x1).sort((a,b)=>a-b),med=larg[Math.floor(larg.length/2)];
+   if(c.x2-c.x1<med*.80||c.x2-c.x1>med*1.25)continue}
   let conflito=false;
   for(const e of escolhidas){
    const ix=Math.max(0,Math.min(c.x2,e.x2)-Math.max(c.x1,e.x1));
    const iy=Math.max(0,Math.min(c.y2,e.y2)-Math.max(c.y1,e.y1));
    const inter=ix*iy,menor=Math.min((c.x2-c.x1)*(c.y2-c.y1),(e.x2-e.x1)*(e.y2-e.y1));
    const uniao=(c.x2-c.x1)*(c.y2-c.y1)+(e.x2-e.x1)*(e.y2-e.y1)-inter;
-   if(inter/uniao>.16||inter/menor>.32){conflito=true;break}}
+   if(inter/uniao>.08||inter/menor>.15){conflito=true;break}}
   if(!conflito)escolhidas.push(c)}
  /* cartas de um pack tem tamanho parecido: fora sub-retangulos internos */
  if(escolhidas.length>2){
@@ -1296,7 +1353,7 @@ async function carregarPack(file){
  $("packImg").src=cv.toDataURL("image/jpeg",.88);
  $("packDrop").hidden=true;$("packStage").hidden=false;
  $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
- const dets=detectarVarias(cv,8);
+ const dets=detectarVarias(cv,5);
  pack.cartas=dets.map(d=>({pontos:d.pontos,nome:"",jogo:"",rar:"",cod:"",hp:"",
   parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null}));
  await processarPack();
