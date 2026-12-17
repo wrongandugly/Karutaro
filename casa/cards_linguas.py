@@ -71,9 +71,9 @@ T = [
   'If the card matches the house catalog, the reference value comes in with source and date — you can adjust it. With no verified source, it stays “no verified value”, never an invented ¥0.',
   '家のカタログと一致すれば、参考価格が出典と日付付きで入ります。調整もできます。確かめた出典がなければ「確認済みの価格なし」のまま。作り話の0円にはなりません。'),
  ('<b class="tit">Identificar a carta</b>', '<b class="tit">Identify the card</b>', '<b class="tit">カードを読み取る</b>'),
- ('Leitura automática no aparelho: nome, HP, número e raridade da carta cortada. Na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache) — <b>a foto não sai do aparelho</b>. O resultado é sugestão com confiança por campo; você confere e corrige antes de salvar. Carta holográfica com brilho pode ler só parte — aí o campo diz NÃO DIZ em vez de chutar.',
-  'Automatic reading on your device: name, HP, number and rarity from the cropped card. The first time it downloads the reading engine (about 9 MB, then cached) — <b>the photo never leaves your device</b>. The result is a suggestion with confidence per field; you check and fix it before saving. A shiny holographic card may read only in part — then the field says NOT STATED instead of guessing.',
-  '端末の中で自動で読み取ります。切り抜いたカードから名前・HP・番号・レアリティを。初回だけ読み取りエンジンをダウンロードします（約9MB、その後はキャッシュ）— <b>写真が端末の外に出ることはありません</b>。結果は項目ごとの確からしさ付きの提案です。保存前に確認して直してください。キラキラ光るホログラムカードは一部しか読めないことがあります。そのとき項目は当てずっぽうではなく「記載なし」と言います。'),
+ ('Identificação automática no aparelho, <b>pela arte da carta</b>: nome, número, raridade e HP sem ler letra. <b>Por enquanto só o conjunto Ninja Spinner (M4, 120 cartas)</b> — o banco de arte baixa uma vez (uns 0,9 MB) e fica em cache. Sem margem pra afirmar, ela diz NÃO DIZ e tenta a leitura de letras (OCR, uns 9 MB na primeira vez) como reserva. <b>A foto não sai do aparelho.</b> O resultado é sugestão; você confere e corrige antes de salvar.',
+  'Automatic identification on your device, <b>by the card art</b>: name, number, rarity and HP without reading letters. <b>For now only the Ninja Spinner set (M4, 120 cards)</b> — the art bank downloads once (about 0.9 MB) and stays cached. Without the margin to state it, it says NOT STATED and tries letter reading (OCR, about 9 MB the first time) as a fallback — <b>the photo never leaves your device</b>. The result is a suggestion; you check and fix it before saving.',
+  '端末の中で自動で見分けます。<b>カードの絵柄</b>から、文字を読まずに名前・番号・レアリティ・HPを。<b>今のところニンジャスピナー（M4、120枚）だけ</b>です。絵柄のデータは初回だけダウンロードします（約0.9MB、その後はキャッシュ）。言い切れる差がなければ「記載なし」と言い、文字読み取り（OCR、初回約9MB）を予備として試します。<b>写真が端末の外に出ることはありません。</b>結果は提案です。保存前に確認して直してください。'),
  ('🔎 Identificar no aparelho', '🔎 Identify on this device', '🔎 端末で読み取る'),
  ('<label for="fNome">Nome da carta *</label><input id="fNome" placeholder="Ex.: Charizard ex SAR"',
   '<label for="fNome">Card name *</label><input id="fNome" placeholder="E.g.: Charizard ex SAR"',
@@ -113,9 +113,9 @@ T = [
  # pack (fluxo travado: um laco por carta, confirmar/refazer)
  ('aria-label="Abrir pack: foto com várias cartas"', 'aria-label="Open a pack: photo with several cards"', 'aria-label="パックを開ける：複数カードの写真"'),
  ('<h3>🎴 Abrir pack — qual carta vale mais?</h3>', '<h3>🎴 Open a pack — which card is worth most?</h3>', '<h3>🎴 パックを開ける — いちばん価値があるのは？</h3>'),
- ('<b>Um laço por carta, com trava.</b> Desenhe em volta da carta, mesmo torta: a máquina enquadra a carta inteira sozinha, endireita e identifica na hora. Você confirma ou refaz o laço — só então o próximo abre. Sem arrastar canto. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.',
-  '<b>One loop per card, locked in.</b> Draw around the card, crooked is fine: the machine frames the whole card on its own, straightens it and identifies it right away. You confirm or redo the loop — only then does the next one open. No dragging corners. No loop, no card: nothing invented. Value with <b>source and date</b>. The photo never leaves your device.',
-  '<b>カード1枚に囲み1つ、ロック付き。</b>傾いていても大丈夫、カードを囲んでください。機械がカード全体を自分で枠に入れ、まっすぐにして、その場で読み取ります。確認するか、囲みをやり直すか。次の囲みはそのあとで開きます。角をドラッグする必要はありません。囲みがなければカードもありません。作り話はありません。価格には<b>出典と日付</b>付き。写真が端末の外に出ることはありません。'),
+ ('<b>Um laço por carta, com trava.</b> Desenhe em volta da carta, mesmo torta: a máquina enquadra a carta inteira sozinha, endireita e identifica na hora. Você confirma ou refaz o laço — só então o próximo abre. Sem arrastar canto. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho. Identificação <b>pela arte</b> por enquanto só do conjunto <b>Ninja Spinner (M4)</b>; fora dele, leitura de letras como reserva.',
+  '<b>One loop per card, locked in.</b> Draw around the card, crooked is fine: the machine frames the whole card on its own, straightens it and identifies it right away. You confirm or redo the loop — only then does the next one open. No dragging corners. No loop, no card: nothing invented. Value with <b>source and date</b>. The photo never leaves your device. Identification <b>by art</b> is for now only for the <b>Ninja Spinner (M4)</b> set; outside it, letter reading is the fallback.',
+  '<b>カード1枚に囲み1つ、ロック付き。</b>傾いていても大丈夫、カードを囲んでください。機械がカード全体を自分で枠に入れ、まっすぐにして、その場で読み取ります。確認するか、囲みをやり直すか。次の囲みはそのあとで開きます。角をドラッグする必要はありません。囲みがなければカードもありません。作り話はありません。価格には<b>出典と日付</b>付き。写真が端末の外に出ることはありません。<b>絵柄</b>での見分けは今のところ<b>ニンジャスピナー（M4）</b>だけです。それ以外は文字読み取りが予備です。'),
  ('<b>Foto carregada.</b> Carta 1 de 5: desenhe <b>um laço em volta dela</b>. Encaixou, identificou, você confirma.',
   '<b>Photo loaded.</b> Card 1 of 5: draw <b>one loop around it</b>. It fits, it identifies, you confirm.',
   '<b>写真を読み込みました。</b>5枚中の1枚目：<b>そのカードを1回囲んでください</b>。合わせて、読み取って、あなたが確認します。'),
@@ -590,6 +590,37 @@ T += [
   '見積の合計${valeConferir?` · 確認する価値あり${valeConferir}枚`:""}${semRelevante?` · 目立つ価値なし${semRelevante}枚`:""}'),
 ]
 
+T += [
+ # reconhecimento pela arte M4 (2026-12-17)
+ ('Reconhecendo pela arte no aparelho…',
+  'Recognizing by art on your device…',
+  '端末で絵柄から見分けています…'),
+ ('Reconhecida pela <b>arte</b> · Ninja Spinner (M4) ${esc(c.cod)} · margem ${c.arte.bons} contra ${c.arte.segundo}',
+  'Recognized by <b>art</b> · Ninja Spinner (M4) ${esc(c.cod)} · margin ${c.arte.bons} against ${c.arte.segundo}',
+  '<b>絵柄</b>で見分けました · ニンジャスピナー（M4）${esc(c.cod)} · 差 ${c.arte.bons} 対 ${c.arte.segundo}'),
+ ('Reconhecida pela <b>arte</b>, sem ler letra: margem ${arte.topo.bons} contra ${arte.segundo.bons}. Confira contra a carta na mão.',
+  'Recognized by <b>art</b>, without reading letters: margin ${arte.topo.bons} against ${arte.segundo.bons}. Check it against the card in your hand.',
+  '<b>絵柄</b>で見分けました。文字は読んでいません。差は ${arte.topo.bons} 対 ${arte.segundo.bons} です。手元のカードと見比べてください。'),
+ ('A arte sugere <b>${esc(nomeArte(arteSug))}</b> (${esc(arteSug.jp)} · ${esc(codArte(arteSug))} · ${esc(arteSug.rar)}) sem margem pra afirmar — é sugestão, confira na mão:',
+  'The art suggests <b>${esc(nomeArte(arteSug))}</b> (${esc(arteSug.jp)} · ${esc(codArte(arteSug))} · ${esc(arteSug.rar)}) without the margin to state it — it is a suggestion, check it in your hand:',
+  '絵柄は <b>${esc(nomeArte(arteSug))}</b>（${esc(arteSug.jp)} · ${esc(codArte(arteSug))} · ${esc(arteSug.rar)}）を示していますが、言い切れる差はありません。提案として手元で確認してください：'),
+ ('${campoIdent("Nome",nomeArte(m),90,m.jp)}',
+  '${campoIdent("Name",nomeArte(m),90,m.jp)}',
+  '${campoIdent("名前",nomeArte(m),90,m.jp)}'),
+ ('${campoIdent("Jogo","Pokémon",90,"")}',
+  '${campoIdent("Game","Pokémon",90,"")}',
+  '${campoIdent("ゲーム","Pokémon",90,"")}'),
+ ('${campoIdent("Número",codArte(m),90,"Ninja Spinner (M4)")}',
+  '${campoIdent("Number",codArte(m),90,"Ninja Spinner (M4)")}',
+  '${campoIdent("番号",codArte(m),90,"ニンジャスピナー（M4）")}'),
+ ('${campoIdent("Raridade",m.rar,90,"")}',
+  '${campoIdent("Rarity",m.rar,90,"")}',
+  '${campoIdent("レアリティ",m.rar,90,"")}'),
+ ('banco de arte não baixou',
+  'art bank did not download',
+  '絵柄データがダウンロードできませんでした'),
+]
+
 def gerar(lang):
     fonte = open(FONTE, encoding="utf-8").read()
     html = fonte
@@ -607,6 +638,7 @@ def gerar(lang):
     html = html.replace('href="../../casa/"', 'href="../../../casa/"')
     html = html.replace("../../icons/", "../../../icons/")
     html = html.replace("register('../../sw.js')", "register('../../../sw.js')")
+    html = html.replace('"banco-arte-m4.json"', '"../../cards/banco-arte-m4.json"')
     html = html.replace("</head>", '<meta name="agx-build" content="2026-12-12">\n</head>', 1)
     destino = os.path.join(RAIZ, "casa", lang, "cards", "index.html")
     os.makedirs(os.path.dirname(destino), exist_ok=True)
