@@ -5,20 +5,20 @@
 <title>COLLECT IT — 確かめたカード相場 · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -260,9 +260,11 @@ dialog#packDlg{max-width:980px}
 .packwrap .sub{color:#6e6e73;font-size:13.5px;line-height:1.55;margin-bottom:14px;max-width:680px}
 .packstage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:12px}
 .packstage img{display:block;width:100%;height:auto;pointer-events:none}
-.packbox{position:absolute;border:2.5px solid #30d158;border-radius:8px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.packbox b{position:absolute;top:-13px;left:-9px;background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
-.packlaco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.packlaco polyline{fill:rgba(124,58,237,.14);stroke:#7c3aed;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.packpoly{fill:rgba(48,209,88,.10);stroke:#30d158;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px rgba(0,0,0,.45))}
+.packpoly.pendente{fill:rgba(124,58,237,.12);stroke:#7c3aed}
+.packbadge{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px;pointer-events:none;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.packbadge.pendente{background:#7c3aed}
+.packlaco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.packlaco polyline{fill:rgba(124,58,237,.14);stroke:#7c3aed;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .packguia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.packguia i{aspect-ratio:.716;border:2.5px dashed #7c3aed;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#7c3aed;background:rgba(124,58,237,.07);font-size:20px}.packguia i:nth-child(4){grid-column:1}.packmodos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.packmodos .btn{min-height:52px}.packmodos .btn.ativo{outline:3px solid #111;outline-offset:2px}
 .packstatus{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#f5f5f7;color:#1d1d1f}
 .packstatus.warn{border:1px solid #ffd60a;background:#fffbe6}
@@ -290,7 +292,6 @@ dialog#packDlg{max-width:980px}
 .packflow .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .packflow .acts .btn{min-height:52px}
 .packflow .acts .wide{grid-column:1/-1}
-.packbox.pendente{border-color:#7c3aed}.packbox.pendente b{background:#7c3aed}
 #packDlg [hidden]{display:none!important}
 .packbtns .btn{min-height:52px}
 @media(max-width:640px){
@@ -412,16 +413,16 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-ja.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span></span></span></div></header>
 
@@ -525,7 +526,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="abtn ghost" id="btnPackExemplo" type="button">サンプルパックで試す</button>
 <button class="abtn ghost" id="btnPackTrocar" type="button" hidden>写真を変える</button>
 </div>
-<div class="packstage" id="packStage" hidden><img id="packImg" alt="複数カードのパック写真"><svg class="packlaco" id="packLaco" preserveAspectRatio="none" aria-hidden="true"><polyline id="packLacoLinha" points=""/></svg></div>
+<div class="packstage" id="packStage" hidden><img id="packImg" alt="複数カードのパック写真"><svg class="packlaco" id="packLaco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="packMolduras"></g><polyline id="packLacoLinha" points=""/></svg></div>
 <div class="packflow" id="packFlow" hidden>
 <div class="prog" id="packProg">5枚中の1枚目</div>
 <div class="acts">
@@ -1050,6 +1051,47 @@ function confLabel(c){return c>=75?["確かに読めた","certa"]:c>=40?["たぶ
 function campoIdent(rotulo,valor,conf,extra){
  const [txt,cls]=valor?confLabel(Math.max(conf,extra?45:0)):["読めなかった","nao"];
  return `<li><small>${rotulo}</small><b>${valor?esc(valor):"記載なし"}</b><span class="conf ${cls}">${txt}</span>${extra?`<span style="color:#6e6e73;font-size:12.5px">${esc(extra)}</span>`:""}</li>`}
+
+/* Raridade (2026-12-17): simbolo pequeno colado no numero no canto
+   inferior esquerdo (ex. 046/083 C, AR 081/078). Parser aceita colado,
+   antes ou depois do numero, e vota entre passadas. Uma letra so (C/U)
+   so entra colada no numero ou isolada com confianca; sem voto, NAO DIZ. */
+const RAR_SIMBOLOS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","R","C","U"];
+function lerRaridade(leituras){
+ const votos={};
+ const vota=(t,peso,conf)=>{votos[t]=votos[t]||{n:0,peso:0,conf:0};
+  votos[t].n++;votos[t].peso+=peso;votos[t].conf=Math.max(votos[t].conf,conf||0)};
+ for(const r of leituras||[]){
+  const txt=String(r.texto||"").toUpperCase().replace(/[Oo](?=\d)/g,"0");
+  const conf=r.conf||0;
+  for(const t of RAR_SIMBOLOS){
+   const esc=t.replace("-","\\-");
+   if(new RegExp("\\d{1,3}\\s*/\\s*\\d{1,3}\\s*"+esc+"(?![A-Z])").test(txt))vota(t,3,conf);
+   else if(new RegExp("(?:^|[^A-Z])"+esc+"\\s*\\d{1,3}\\s*/\\s*\\d{1,3}").test(txt))vota(t,3,conf);
+  }
+  for(const w of r.palavras||[]){
+   const t=String(w.t||"").replace(/[^A-Za-z-]/g,"").toUpperCase();
+   if(RAR_SIMBOLOS.includes(t)&&!["SA","RC","SP"].includes(t)&&(t.length>1||(w.c||0)>=45))vota(t,t.length>1?2:1,w.c||0);
+  }
+ }
+ let rar="",melhor=0,rarConf=0;
+ for(const t in votos){const v=votos[t];
+  const ok=t.length>1?(v.n>=2||v.conf>=40||v.peso>=3):(v.peso>=3||v.n>=2);
+  if(!ok)continue;
+  const score=v.peso*20+v.conf;
+  if(score>melhor){melhor=score;rar=t;rarConf=Math.min(90,Math.max(v.conf,v.n>=2?60:45))}}
+ return {rar,conf:rarConf};
+}
+async function ocrRaridade(card){
+ const WL="0123456789/ARSHPECU-";
+ const passadas=[
+  await ocrPass("eng",card,[.02,.88,.42,.95],false,7,WL),
+  await ocrPass("eng",card,[.05,.895,.38,.94],false,11,WL,"bw150"),
+  await ocrPass("eng",card,[0,.905,.46,1],false,7,WL),
+  await ocrPass("eng",card,[.02,.88,.42,.95],true,7,WL),
+  await ocrPass("eng",card,[.08,.89,.36,.935],false,7,WL,"bw110")];
+ return passadas;
+}
 $("btnIdent").onclick=async()=>{
  const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
  if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>まず写真を選んでください</b> — 読み取りは、あなたの囲みで枠に入れた切り抜きカードの上で動きます。";return}
@@ -1075,6 +1117,7 @@ $("btnIdent").onclick=async()=>{
   const nomeD=await ocrPass("jpn",card,[.04,0,.82,.17],false,11,"","bw110");
   const nomeE=await ocrPass("jpn",card,[.06,.02,.80,.18],false,11);
   const rodE=await ocrPass("eng",card,REG.rodape,false,6,"0123456789/ARSHPEXIllus.");
+  const rarPass=await ocrRaridade(card);
   window.__identDebug={nomeA,nomeB,nomeC,nomeD,nomeE,numJ,rodJ,rodE,hpE,numE,numEI,hpJ};
 
   /* nome: sequência katakana/kanji/latina mais longa das duas leituras */
@@ -1102,13 +1145,7 @@ $("btnIdent").onclick=async()=>{
    const p=r.texto.match(/\/\s*(\d{2,3})\b/);if(p&&!parcial)parcial="/"+p[1].padStart(3,"0")}
   for(const cand in votosNum){const v=votosNum[cand],score=v.conf+(v.n-1)*25;
    if(score>numConf){numero=cand;numConf=Math.min(90,score)}}
-  const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","EX","GX","R","C","U"];
-  let rar="",rarConf=0;
-  for(const r of textosNum)for(const t of RARS){
-   const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
-   if(w&&w.c>rarConf){rar=t;rarConf=w.c}
-   else if(!rar&&new RegExp("(?:^|[^A-Za-z])"+t+"(?:[^A-Za-z]|$)").test(r.texto.toUpperCase())){rar=t;rarConf=45}}
-  if(rar&&rarConf<40)rarConf=45;
+  const {rar,conf:rarConf}=lerRaridade([...textosNum,...rarPass]);
   /* jogo: pelo formato do código/HP */
   let jogo="",jogoConf=0;
   const tudo=[nomeA,nomeB,nomeC,numJ,rodJ,hpE,numE].map(r=>r.texto).join(" ");
@@ -1482,6 +1519,7 @@ async function identificarCartaPack(card){
  const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
  const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
  const rodE=await ocrPass("eng",card,[0,.90,.58,1],false,11,"0123456789/ARSHPEXCU");
+ const rarPass=await ocrRaridade(card);
  const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
  const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
  let nome="",nomeConf=0;
@@ -1495,7 +1533,7 @@ async function identificarCartaPack(card){
  let hp="";
  for(const m of ((hpE.texto+" "+hpJ.texto).match(/\d{2,3}/g)||[])){const v=+m;
   if(v>=30&&v<=400&&v%10===0)hp=m}
- const textos=[numE,rodJ,rodE];
+ const textos=[numE,rodJ,rodE,...rarPass];
  let numero="",numConf=0,parcial="";const votos={};
  for(const r of textos){
   const m=r.texto.replace(/[Oo]/g,"0").match(/(\d{1,3})\s*\/\s*(\d{1,3})/);
@@ -1506,11 +1544,7 @@ async function identificarCartaPack(card){
  for(const cand in votos){const v=votos[cand],s=v.conf+(v.n-1)*25;
   if(s>numConf){numero=cand;numConf=Math.min(90,s)}}
  if(numConf<40)numero="";
- const RARS=["SEC-P","SR-SP","SAR","CSR","CHR","SSR","QCSE","AR","SR","UR","RR","HR","SEC","SA","RC","SP","R","C","U"];
- let rar="",rarConf=0;
- for(const r of textos)for(const t of RARS){
-  const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
-  if(w&&w.c>rarConf){rar=t;rarConf=w.c}}
+ const {rar,conf:rarConf}=lerRaridade(textos);
  const tudo=[nomeA,nomeB,nomeC,nomeD,nomeE,nomeF,nomeG,nomeH,numE,rodJ,hpE].map(r=>r.texto).join(" ");
  const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
  let jogo="";
@@ -1551,15 +1585,18 @@ function packOrdenadas(){
   .sort((a,b)=>(RAR_RANK[String(b.rar||"").toUpperCase()]||0)-(RAR_RANK[String(a.rar||"").toUpperCase()]||0));
  return {comValor,semValor,ordem:[...comValor,...semValor]}}
 function desenharPackStage(){
- const st=$("packStage");
- st.querySelectorAll(".packbox").forEach(e=>e.remove());
+ const st=$("packStage"),g=$("packMolduras");
+ st.querySelectorAll(".packbadge").forEach(e=>e.remove());
+ if(g)g.innerHTML="";
  pack.cartas.forEach((c,i)=>{
-  const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
-  const b=document.createElement("div");b.className="packbox"+(i===pack.pendente?" pendente":"");
-  b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
-  b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
-  b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
-  b.innerHTML=`<b>${i+1}</b>`;st.appendChild(b)});
+  if(g){const poly=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+   poly.setAttribute("class","packpoly"+(i===pack.pendente?" pendente":""));
+   poly.setAttribute("points",c.pontos.map(p=>`${p.x*100},${p.y*100}`).join(" "));
+   g.appendChild(poly)}
+  const b=document.createElement("div");
+  b.className="packbadge"+(i===pack.pendente?" pendente":"");
+  b.style.left=(c.pontos[0].x*100)+"%";b.style.top=(c.pontos[0].y*100)+"%";
+  b.textContent=i+1;st.appendChild(b)});
 }
 function pontosExpandidos(pontos,fator){
  const cx=pontos.reduce((a,p)=>a+p.x,0)/4,cy=pontos.reduce((a,p)=>a+p.y,0)/4;
@@ -1709,10 +1746,8 @@ let lacoAtual=null;
 function lacoPonto(e){const r=$("packStage").getBoundingClientRect();
  return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),
         y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
-function lacoDesenhar(){const svg=$("packLaco"),linha=$("packLacoLinha");
- const r=$("packStage").getBoundingClientRect();
- svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);
- linha.setAttribute("points",(lacoAtual||[]).map(p=>`${p.x*r.width},${p.y*r.height}`).join(" "))}
+function lacoDesenhar(){const linha=$("packLacoLinha");
+ linha.setAttribute("points",(lacoAtual||[]).map(p=>`${p.x*100},${p.y*100}`).join(" "))}
 $("packStage").addEventListener("pointerdown",e=>{
  if(!pack.src)return;
  if(pack.pendente>=0||pack.identificando){packStatus(`<b>パックのロック：</b>次の囲みの前に、${pack.pendente+1}枚目を確定するかやり直してください。`,"warn");return}
@@ -1936,6 +1971,6 @@ window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。 Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。Againdexでは、公開する事実すべてに出典と日付があります。出典に書かれていなければ、当てずっぽうではなく「書かれていない」と言います。引用にはこのページのアドレスを使ってください。</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
