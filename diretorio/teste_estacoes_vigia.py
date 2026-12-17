@@ -178,5 +178,14 @@ ok(contas["pt"]["identidade"] == contas["en"]["identidade"]
    "PT = EN = JP: mesma identidade e mesma ficha montada "
    "estação a estação")
 
+# ---- regra de classe: ficha publicada nao some (2026-12-17) ----
+# A preservacao da montagem vale pra toda ficha publicada, nao
+# so pendente, e tem teto pra sumico em massa abortar.
+_fonte_montagem = (RAIZ / "montagem.py").read_text(encoding="utf-8")
+ok("TETO_PRESERVACAO" in _fonte_montagem
+   and "SUMIU_DA_ENTRADA" in _fonte_montagem,
+   "CLASSE: montagem preserva ficha publicada sumida com teto "
+   "(defeito 2026-12-17, 811 < piso 812)")
+
 print("FALHAS:", FALHAS if FALHAS else "nenhuma")
 sys.exit(1 if FALHAS else 0)
