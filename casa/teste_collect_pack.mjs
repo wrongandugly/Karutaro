@@ -129,4 +129,21 @@ confere(!html.includes('const dets=detectarVarias(cv,5)'),
   'foto nova nao cai mais no detector automatico');
 
 
+/* Identificacao por especie (2026-12-17): OCR real da foto torta dele
+   leu com ruido; casamento aproximado com 1025 especies resolve.
+   4 automaticas, Zubat vira sugestao tocavel (Golbat empata). */
+const espSrc = html.slice(html.indexOf('/* ESPECIES-INICIO'), html.indexOf('/* ESPECIES-FIM'));
+const sugerirEspecies = eval(espSrc + '; sugerirEspecies');
+const casos = [['ヤジ ロン ツ','Baltoy',0],['ボク レニ','Phantump',1],
+               ['ケン タロ ス 130','Tauros',0],['ホウ オウ','Ho-Oh',0]];
+for (const [lido, esperado, dist] of casos) {
+  const top = sugerirEspecies([lido])[0];
+  confere(top && top.en === esperado && top.dist === dist,
+    `OCR "${lido}" -> ${esperado} (veio ${top && top.en}/${top && top.dist})`);
+}
+const zubat = sugerirEspecies(['ズルバット']);
+confere(zubat.some(s => s.en === 'Zubat'), 'OCR ruidoso de Zubat oferece Zubat tocavel');
+confere(sugerirEspecies(['mesa vazia']).length === 0, 'sem kana -> sem sugestao, nada inventado');
+confere(html.includes('data-sug'), 'sala oferece sugestao tocavel de especie');
+
 process.exit(falhas ? 1 : 0);
