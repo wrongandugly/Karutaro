@@ -135,14 +135,18 @@ confere(!html.includes('const dets=detectarVarias(cv,5)'),
 const espSrc = html.slice(html.indexOf('/* ESPECIES-INICIO'), html.indexOf('/* ESPECIES-FIM'));
 const sugerirEspecies = eval(espSrc + '; sugerirEspecies');
 const casos = [['ヤジ ロン ツ','Baltoy',0],['ボク レニ','Phantump',1],
-               ['ケン タロ ス 130','Tauros',0],['ホウ オウ','Ho-Oh',0]];
+               ['ケン タロ ス 130','Tauros',0],['ホウ オウ','Ho-Oh',0],
+               ['ズバット','Zubat',0],['クレ ー','Phantump',1],
+               ['ホウ','Ho-Oh',2],['ウオ','Ho-Oh',2]];
 for (const [lido, esperado, dist] of casos) {
   const top = sugerirEspecies([lido])[0];
   confere(top && top.en === esperado && top.dist === dist,
     `OCR "${lido}" -> ${esperado} (veio ${top && top.en}/${top && top.dist})`);
 }
-const zubat = sugerirEspecies(['ズルバット']);
+const zubat = sugerirEspecies(['ズル バッ ント']);
 confere(zubat.some(s => s.en === 'Zubat'), 'OCR ruidoso de Zubat oferece Zubat tocavel');
+const baltoy = sugerirEspecies(['ヤセ ジロ ジンジン']);
+confere(baltoy.some(s => s.en === 'Baltoy'), 'OCR ruidoso de Baltoy oferece Baltoy tocavel');
 confere(sugerirEspecies(['mesa vazia']).length === 0, 'sem kana -> sem sugestao, nada inventado');
 confere(html.includes('data-sug'), 'sala oferece sugestao tocavel de especie');
 
@@ -179,3 +183,15 @@ confere(!html.includes('btnPackIdentificar'),
   'botao identificar no fim fora: identificacao e imediata por carta');
 
 process.exit(falhas ? 1 : 0);
+
+/* Enquadramento por laco sem ajuste manual (2026-12-17, desenho dele):
+   laco enquadra sozinho pack e uma so, sem pontos vermelhos. */
+confere(!html.includes('pontos vermelhos') && !html.includes('Ajustar cantos')
+     && !html.includes('btnPackManual') && !html.includes('class="handle"'),
+  'sem pontos vermelhos nem ajuste manual de cantos');
+confere(html.includes('stageLacoLinha') && html.includes('enquadrarUma')
+     && html.includes('encaixarLacoInfo'),
+  'carta unica tambem enquadra por laco');
+confere(html.includes('pontosExpandidos(c.pontos,1.13)')
+     && html.includes('bw110'),
+  'OCR le recorte expandido com variante binarizada');
