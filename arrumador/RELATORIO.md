@@ -1,8 +1,8 @@
 # ARRUMADOR — relatório da corrida
 
-_Corrida de 2026-12-16T09:07:41+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
+_Corrida de 2026-12-17T14:12:39+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
 
-- Pendentes na fila ao abrir: **70** · processados: **25** · consertados: **1** · conferidos sem mudança: **7** · restantes: **62**
+- Pendentes na fila ao abrir: **70** · processados: **25** · consertados: **1** · conferidos sem mudança: **5** · restantes: **64**
 - Leituras de fonte: 24 · chamadas de olho: 0 (teto 0) · teto de itens: 25
 
 ## Consertados
@@ -15,8 +15,6 @@ _Corrida de 2026-12-16T09:07:41+09:00 (JST) — o arrumador executa os consertos
 
 - **とうわ** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
 - **道の駅「とうわ」** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
-- **みやもり** (https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — closed: releitura consistente com 'nao_diz'
-- **道の駅みやもり** (https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — closed: releitura consistente com 'nao_diz'
 - **釜石仙人峠** (https://www.michi-no-eki.jp/stations/views/19822) — onsen: releitura consistente com 'sim'
 - **https://www.nap-camp.com/mag/spot/95657** (https://www.nap-camp.com/mag/spot/95657) — closed: releitura consistente com 'nao'
 - **https://www.nap-camp.com/mag/spot/96400** (https://www.nap-camp.com/mag/spot/96400) — closed: releitura consistente com 'nao'
@@ -36,6 +34,8 @@ _Corrida de 2026-12-16T09:07:41+09:00 (JST) — o arrumador executa os consertos
 - **道の駅「紫波」** (impacto, https://iwatetabi.jp/spots/5936/) — closed: divergência mole ('nao') — registrada, item fica
 - **道後温泉** (impacto, https://tsplus.asahi.co.jp/spot/3500146) — onsen: divergência mole ('sim') — registrada, item fica; closed: releitura consistente com 'nao_diz'
 - **花巻市** (impacto, https://www.city.hanamaki.iwate.jp/kanko/oshirase/1018809.html) — onsen: divergência mole ('sim') — registrada, item fica; closed: releitura consistente com 'nao_diz'
+- **みやもり** (impacto, https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — fonte não respondeu na releitura: HTTP Error 404: Not Found
+- **道の駅みやもり** (impacto, https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — fonte não respondeu na releitura: HTTP Error 404: Not Found
 - **https://www.gltjp.com/ja/directory/item/17364/** (impacto, https://www.gltjp.com/ja/directory/item/17364/) — fonte não respondeu na releitura: HTTP Error 403: Forbidden
 - **道の駅　パレットピアおおの** (impacto, https://www.kankou-gifu.jp/spot/detail_6010.html) — closed: divergência mole ('nao') — registrada, item fica
 - **のだ** (impacto, https://www.michi-no-eki.jp/stations/views/18933) — onsen: divergência mole ('sim') — registrada, item fica
