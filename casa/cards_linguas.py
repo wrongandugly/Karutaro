@@ -374,6 +374,8 @@ T += [
  ('${ehTopo?"👑 A mais valiosa do pack · ":""}Carta ${i+1} · ${pos}',
   '${ehTopo?"👑 Most valuable in the pack · ":""}Card ${i+1} · ${pos}',
   '${ehTopo?"👑 パックでいちばん価値がある · ":""}カード${i+1} · ${pos}'),
+ ('<b>É uma dessas?</b> Toque pra confirmar:', '<b>Is it one of these?</b> Tap to confirm:', '<b>この中のどれかですか？</b>タップして確定：'),
+ ('Nome lido na carta: ', 'Name read on the card: ', 'カードから読んだ名前：'),
  ('${esc(c.nome||"Não identificada ainda")}', '${esc(c.nome||"Not identified yet")}', '${esc(c.nome||"まだ識別できていません")}'),
  ('${esc(c.jogo||"jogo NÃO DIZ")}', '${esc(c.jogo||"game NOT STATED")}', '${esc(c.jogo||"ゲームは記載なし")}'),
  ('" · número parcial "+esc(c.parcial)', '" · partial number "+esc(c.parcial)', '" · 番号の一部 "+esc(c.parcial)'),
