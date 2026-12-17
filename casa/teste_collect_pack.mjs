@@ -182,6 +182,34 @@ confere(html.includes('btnPackConfirmar') && html.includes('btnPackRefazer')
 confere(!html.includes('btnPackIdentificar'),
   'botao identificar no fim fora: identificacao e imediata por carta');
 
+/* Moldura torta + raridade (2026-12-17, foto dele Baltoy): moldura e
+   poligono nos 4 cantos, nunca caixa reta; raridade colada no numero. */
+const drawSrc = html.slice(html.indexOf('function desenharPackStage'),
+                           html.indexOf('function pontosExpandidos'));
+confere(drawSrc.includes('createElementNS') && drawSrc.includes('"polygon"')
+     && drawSrc.includes('c.pontos.map'),
+  'moldura do pack e poligono nos 4 cantos da carta');
+confere(!drawSrc.includes('Math.min(...xs)') && !html.includes('class="packbox"')
+     && !html.includes('.packbox{'),
+  'caixa reta fora: moldura acompanha a inclinacao');
+confere(html.includes('id="packMolduras"') && html.includes('viewBox="0 0 100 100"'),
+  'molduras no mesmo SVG do laco');
+const rarSrc = html.slice(html.indexOf('const RAR_SIMBOLOS'),
+                          html.indexOf('async function ocrRaridade'));
+const lerRaridade = eval(rarSrc + '; lerRaridade');
+const L = (texto, conf=70, palavras=[]) => ({texto, conf, palavras});
+confere(lerRaridade([L('046/083 C')]).rar === 'C', 'raridade colada depois do numero: 046/083 C -> C');
+confere(lerRaridade([L('AR 081/078')]).rar === 'AR', 'raridade antes do numero: AR 081/078 -> AR');
+confere(lerRaridade([L('081/078AR')]).rar === 'AR', 'raridade grudada sem espaco: 081/078AR -> AR');
+confere(lerRaridade([L('067/083 U'), L('067/083 U', 55)]).rar === 'U', 'voto entre passadas: U comum-incomum');
+confere(lerRaridade([L('090/066 SAR')]).rar === 'SAR', 'topo colado: SAR');
+confere(lerRaridade([L('mesa vazia sem carta')]).rar === '', 'sem simbolo -> NAO DIZ, nada inventado');
+confere(lerRaridade([L('HP 130', 80, [{t:'C', c:20}])]).rar === '',
+  'letra solta fraca nao vira raridade');
+confere(html.includes('ocrRaridade(card)') && html.includes('[.02,.88,.42,.95]'),
+  'passadas dedicadas no canto inferior esquerdo');
+
+
 process.exit(falhas ? 1 : 0);
 
 /* Enquadramento por laco sem ajuste manual (2026-12-17, desenho dele):
