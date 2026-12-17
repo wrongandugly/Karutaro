@@ -63,6 +63,7 @@ SAIDA = RAIZ / "diretorio" / "banhos.html"
 # (expansão de 2026-12-09: Yamagata, Fukushima, Toyama e
 # Ishikawa somaram-se a Niigata e Nagano).
 PREFS = [("山形県", "Yamagata"), ("福島県", "Fukushima"),
+         ("茨城県", "Ibaraki"),
          ("新潟県", "Niigata"), ("富山県", "Toyama"),
          ("石川県", "Ishikawa"), ("長野県", "Nagano")]
 PT_OF = dict(PREFS)
