@@ -110,7 +110,7 @@ T = [
  ('Limite honesto do corte: ele procura um retângulo que se destaca do fundo. Funciona melhor com a carta inteira na foto, fundo de outra cor e luz sem reflexo forte. Sleeve brilhando, carta da mesma cor da mesa ou canto cortado na foto podem enganar a detecção — aí os pontos vermelhos são o ajuste fino, e o resultado é o que você aprovar na prévia.',
   'The crop’s honest limit: it looks for a rectangle that stands out from the background. It works best with the whole card in frame, a background of a different color, and light without strong glare. A shiny sleeve, a card the same color as the table, or a corner cut off in the photo can fool the detection — then the red dots are the fine adjustment, and the result is whatever you approve in the preview.',
   '切り抜きの正直な限界：背景から浮き立つ長方形を探します。カード全体が写っていて、背景が違う色で、強い反射のない光だとうまくいきます。光るスリーブ、テーブルと同じ色のカード、写真で切れた角は検出をだますことがあります。そのときは赤い点で微調整を。結果はプレビューであなたが認めたものになります。'),
- # pack
+ # pack (fluxo travado: um laco por carta, confirmar/refazer)
  ('aria-label="Abrir pack: foto com várias cartas"', 'aria-label="Open a pack: photo with several cards"', 'aria-label="パックを開ける：複数カードの写真"'),
  ('<h3>🎴 Abrir pack — qual carta vale mais?</h3>', '<h3>🎴 Open a pack — which card is worth most?</h3>', '<h3>🎴 パックを開ける — いちばん価値があるのは？</h3>'),
  ('<b>Um laço por carta, com trava.</b> Desenhe em volta da carta: a máquina encaixa, recorta e identifica na hora. Você confirma ou refaz — só então o próximo laço abre. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.',
