@@ -480,7 +480,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <div class="sub">Se a carta casar com o catálogo da casa, o valor de referência entra com fonte e data — você pode ajustar. Sem fonte conferida, fica “sem valor conferido”, nunca ¥0 inventado.</div>
 <div class="ident" id="identBox">
 <b class="tit">Identificar a carta</b>
-<p>Leitura automática no aparelho: nome, HP, número e raridade da carta cortada. Na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache) — <b>a foto não sai do aparelho</b>. O resultado é sugestão com confiança por campo; você confere e corrige antes de salvar. Carta holográfica com brilho pode ler só parte — aí o campo diz NÃO DIZ em vez de chutar.</p>
+<p>Identificação automática no aparelho, <b>pela arte da carta</b>: nome, número, raridade e HP sem ler letra. <b>Por enquanto só o conjunto Ninja Spinner (M4, 120 cartas)</b> — o banco de arte baixa uma vez (uns 0,9 MB) e fica em cache. Sem margem pra afirmar, ela diz NÃO DIZ e tenta a leitura de letras (OCR, uns 9 MB na primeira vez) como reserva. <b>A foto não sai do aparelho.</b> O resultado é sugestão; você confere e corrige antes de salvar.</p>
 <button class="btn sell" id="btnIdent" type="button" style="margin:0">🔎 Identificar no aparelho</button>
 <div class="st" id="identSt" hidden></div>
 <div id="identRes" hidden></div>
@@ -518,7 +518,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Fechar">✕</button>
 <div class="packwrap">
 <h3>🎴 Abrir pack — qual carta vale mais?</h3>
-<div class="sub"><b>Um laço por carta, com trava.</b> Desenhe em volta da carta, mesmo torta: a máquina enquadra a carta inteira sozinha, endireita e identifica na hora. Você confirma ou refaz o laço — só então o próximo abre. Sem arrastar canto. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.</div>
+<div class="sub"><b>Um laço por carta, com trava.</b> Desenhe em volta da carta, mesmo torta: a máquina enquadra a carta inteira sozinha, endireita e identifica na hora. Você confirma ou refaz o laço — só então o próximo abre. Sem arrastar canto. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho. Identificação <b>pela arte</b> por enquanto só do conjunto <b>Ninja Spinner (M4)</b>; fora dele, leitura de letras como reserva.</div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Toque pra escolher a foto do pack</b><br>5 cartas lado a lado, inteiras no quadro<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
@@ -1091,6 +1091,20 @@ async function ocrRaridade(card){
   await ocrPass("eng",card,[.08,.89,.36,.935],false,7,WL,"bw110")];
  return passadas;
 }
+function aplicarSugestaoIdent(st){
+ const s=sugestaoIdent;if(!s)return;
+ if(s.nome)$("fNome").value=s.nome;
+ if(s.jogo)$("fJogo").value=s.jogo;
+ if(s.rar)$("fRar").value=s.rar;
+ if(s.cod)$("fCod").value=s.cod;
+ if(s.hp)$("fHp").value=s.hp;
+ mostrarReferencia();
+ const refAuto=referenciaPara(ed.refCat,$("fCond").value);
+ if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
+ st.hidden=false;st.innerHTML="<b>Sugestão aplicada.</b> Confira nome, número e raridade contra a carta na mão antes de salvar — leitura automática erra, principalmente em holográfica."}
+function ligarBotaoUsarIdent(st){
+ const bu=$("btnUsarIdent");
+ if(bu)bu.onclick=()=>aplicarSugestaoIdent(st)}
 $("btnIdent").onclick=async()=>{
  const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
  if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>Suba a foto primeiro</b> — a leitura roda sobre a carta cortada, com a carta enquadrada pelo laço.";return}
@@ -1098,6 +1112,29 @@ $("btnIdent").onclick=async()=>{
  const passo=t=>{st.innerHTML=t};
  try{
   passo("Preparando a carta enquadrada…");
+  /* arte primeiro (M4): margem forte identifica sem baixar o OCR */
+  let arte=null;
+  if(!ed.paisagem){
+   passo("Reconhecendo pela arte no aparelho…");
+   try{arte=await reconhecerArte(planificar(ed.src,ed.pontos,false))}
+   catch(e){arte=null}}
+  if(arte&&arte.veredito==="forte"){
+   const m=arte.topo.carta;
+   sugestaoIdent={nome:nomeArte(m),jogo:"Pokémon",rar:m.rar,
+    cod:codArte(m),hp:m.hp?String(m.hp):"",catId:null};
+   res.innerHTML=`<ul>
+    ${campoIdent("Nome",nomeArte(m),90,m.jp)}
+    ${campoIdent("Jogo","Pokémon",90,"")}
+    ${campoIdent("Número",codArte(m),90,"Ninja Spinner (M4)")}
+    ${campoIdent("Raridade",m.rar,90,"")}
+    ${campoIdent("HP",m.hp?String(m.hp):"",90,"")}
+    </ul>
+    <p style="font-size:13px;margin:6px 0">Reconhecida pela <b>arte</b>, sem ler letra: margem ${arte.topo.bons} contra ${arte.segundo.bons}. Confira contra a carta na mão.</p>
+    <button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>
+    <span style="font-size:12.5px;color:#6e6e73"> preenche os campos — você confere e corrige antes de salvar. Nada é salvo sozinho.</span>`;
+   res.hidden=false;st.hidden=true;
+   ligarBotaoUsarIdent(st);btn.disabled=false;return}
+  const arteSug=arte&&arte.veredito==="sugestao"?arte.topo.carta:null;
   const card=planificar(ed.src,pontosExpandidos(ed.pontos,1.13),ed.paisagem);
   const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
   passo("Baixando o motor de leitura (só na primeira vez, uns 9 MB) e lendo o nome… a foto fica no aparelho.");
@@ -1175,18 +1212,15 @@ $("btnIdent").onclick=async()=>{
    ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>
    <span style="font-size:12.5px;color:#6e6e73"> preenche os campos — você confere e corrige antes de salvar. Nada é salvo sozinho.</span>`
    :`<p style="font-size:13px;margin:6px 0"><b>Não li nada com segurança nesta foto.</b> Brilho holográfico, sleeve e letra pequena são os vilões. Refaça o laço mais justo em volta da carta, sem reflexo forte — ou preencha na mão. Identificação assistida por servidor não está ligada nesta página: nenhum envio acontece aqui, a promessa de privacidade fica intacta.</p>`}`;
+  if(arteSug&&!cat&&!nome){
+   res.innerHTML+=`<p style="font-size:13px;margin:6px 0">A arte sugere <b>${esc(nomeArte(arteSug))}</b> (${esc(arteSug.jp)} · ${esc(codArte(arteSug))} · ${esc(arteSug.rar)}) sem margem pra afirmar — é sugestão, confira na mão:</p>
+   <button class="btn buy" id="btnUsarArteSug" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>`;
+   const ba=$("btnUsarArteSug");
+   if(ba)ba.onclick=()=>{sugestaoIdent={nome:nomeArte(arteSug),jogo:"Pokémon",
+    rar:arteSug.rar,cod:codArte(arteSug),hp:arteSug.hp?String(arteSug.hp):"",catId:null};
+    aplicarSugestaoIdent(st)}}
   res.hidden=false;st.hidden=true;
-  const bu=$("btnUsarIdent");
-  if(bu)bu.onclick=()=>{const s=sugestaoIdent;if(!s)return;
-   if(s.nome)$("fNome").value=s.nome;
-   if(s.jogo)$("fJogo").value=s.jogo;
-   if(s.rar)$("fRar").value=s.rar;
-   if(s.cod)$("fCod").value=s.cod;
-   if(s.hp)$("fHp").value=s.hp;
-   mostrarReferencia();
-   const refAuto=referenciaPara(ed.refCat,$("fCond").value);
-   if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
-   st.hidden=false;st.innerHTML="<b>Sugestão aplicada.</b> Confira nome, número e raridade contra a carta na mão antes de salvar — leitura automática erra, principalmente em holográfica."};
+  ligarBotaoUsarIdent(st);
  }catch(e){
   st.innerHTML="<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher na mão — a foto continua só no aparelho.";
  }finally{btn.disabled=false}
@@ -1502,6 +1536,127 @@ function sugerirEspecies(textos){
    avalia(c.slice(i,i+l))}
  return [...scored.values()].sort((a,b)=>a.score-b.score).slice(0,4)}
 /* ESPECIES-FIM */
+/* ===== Reconhecimento pela arte (2026-12-17): BRIEF proprio no aparelho.
+   Banco de descritores derivados (banco-arte-m4.json, sob demanda, sem
+   imagem de carta) do conjunto M4 Ninja Spinner — por enquanto SO M4,
+   declarado na sala. Casamento: bons por razao (melhor vs 2o vizinho,
+   hamming<=64 e melhor<0,8*2o). Portao de margem: afirma so com topo>=50,
+   topo-2o>=30 e topo>=1,5*2o; abaixo disso e sugestao ou NAO DIZ e o OCR
+   vira reserva. Mesmo algoritmo do gerador casa/gerar_banco_arte_m4.py.
+   Prova 2026-12-17: foto do Fabricio 5/5 (147/81, 132/37, 159/42,
+   160/49, 136/47), scans degradados 120/120. */
+/*ARTE-INICIO*/
+const ARTE_W=320,ARTE_H=448,ARTE_TETO=180,ARTE_LIMIAR=18,ARTE_MARGEM=18;
+const ARTE_PARES=(()=>{let a=0xA6A1;
+ const rnd=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;
+  t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+  return (t^(t>>>14))>>>0};
+ const off=()=>(((rnd()%33)+(rnd()%33))>>1)-16;
+ const p=[];for(let i=0;i<256;i++)p.push([off(),off(),off(),off()]);return p})();
+const ARTE_CIRC=[[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],
+ [0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2],[-1,-3]];
+function arteBlur(g){ /* caixa r=2 via soma integral, borda replicada */
+ const W=ARTE_W,H=ARTE_H,pw=W+4,ph=H+4;
+ const p=new Int32Array(pw*ph);
+ for(let y=0;y<ph;y++){const sy=Math.min(H-1,Math.max(0,y-2));
+  for(let x=0;x<pw;x++){const sx=Math.min(W-1,Math.max(0,x-2));
+   p[y*pw+x]=g[sy*W+sx]}}
+ const ii=new Int32Array((pw+1)*(ph+1));
+ for(let y=0;y<ph;y++){let linha=0;
+  for(let x=0;x<pw;x++){linha+=p[y*pw+x];
+   ii[(y+1)*(pw+1)+x+1]=ii[y*(pw+1)+x+1]+linha}}
+ const b=new Int32Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const x2=x+5,y2=y+5;
+  b[y*W+x]=((ii[y2*(pw+1)+x2]-ii[y*(pw+1)+x2]
+            -ii[y2*(pw+1)+x]+ii[y*(pw+1)+x])/25)|0}
+ return b}
+function descritoresArte(g){ /* g: cinza ARTE_W*ARTE_H -> {palavras,n} */
+ const W=ARTE_W,H=ARTE_H,b=arteBlur(g),score=new Int32Array(W*H);
+ const claro=new Uint8Array(32),escuro=new Uint8Array(32);
+ for(let y=ARTE_MARGEM;y<H-ARTE_MARGEM;y++)
+  for(let x=ARTE_MARGEM;x<W-ARTE_MARGEM;x++){
+   const c=b[y*W+x];let sc=0;
+   for(let k=0;k<16;k++){
+    const v=b[(y+ARTE_CIRC[k][1])*W+x+ARTE_CIRC[k][0]];
+    sc+=Math.abs(v-c);
+    claro[k]=claro[k+16]=v>c+ARTE_LIMIAR?1:0;
+    escuro[k]=escuro[k+16]=v<c-ARTE_LIMIAR?1:0}
+   let arco=0;
+   for(const m of[claro,escuro]){let run=0;
+    for(let k=0;k<32;k++){run=m[k]?run+1:0;if(run>arco)arco=run}}
+   if(arco>=9)score[y*W+x]=sc}
+ const cand=[];
+ for(let y=ARTE_MARGEM;y<H-ARTE_MARGEM;y++)
+  for(let x=ARTE_MARGEM;x<W-ARTE_MARGEM;x++){
+   const s=score[y*W+x];if(!s)continue;let max=true;
+   for(let dy=-1;dy<=1&&max;dy++)for(let dx=-1;dx<=1;dx++)
+    if(score[(y+dy)*W+x+dx]>s){max=false;break}
+   if(max)cand.push([s,x,y])}
+ cand.sort((p,q)=>q[0]-p[0]);
+ const pts=cand.slice(0,ARTE_TETO),bytes=new Uint8Array(pts.length*32);
+ pts.forEach(([,x,y],n)=>{
+  for(let bit=0;bit<256;bit++){const pr=ARTE_PARES[bit];
+   if(b[(y+pr[1])*W+x+pr[0]]<b[(y+pr[3])*W+x+pr[2]])
+    bytes[n*32+(bit>>3)]|=1<<(bit&7)}});
+ return {palavras:new Uint32Array(bytes.buffer),n:pts.length}}
+function artePop32(v){v=v-((v>>1)&0x55555555);
+ v=(v&0x33333333)+((v>>2)&0x33333333);
+ return (((v+(v>>4))&0x0f0f0f0f)*0x01010101)>>24}
+function casamentoArte(q,cartas){ /* q {palavras,n}; cartas [{palavras,n,...}] */
+ const placar=cartas.map(carta=>{
+  let bons=0;
+  for(let i=0;i<q.n;i++){let melhor=999,segundo=999;
+   for(let j=0;j<Math.min(carta.ndesc,ARTE_TETO);j++){let d=0;
+    for(let w=0;w<8;w++){d+=artePop32(q.palavras[i*8+w]^carta.palavras[j*8+w]);
+     if(d>segundo)break}
+    if(d<melhor){segundo=melhor;melhor=d}
+    else if(d<segundo)segundo=d}
+   if(melhor<=64&&melhor<0.8*segundo)bons++}
+  return {carta,bons}});
+ placar.sort((a,b)=>b.bons-a.bons);
+ const topo=placar[0]||{carta:null,bons:0},seg=placar[1]||{carta:null,bons:0};
+ const veredito=topo.bons>=50&&topo.bons-seg.bons>=30&&topo.bons>=1.5*seg.bons
+  ?"forte":(topo.bons>=40&&topo.bons>seg.bons?"sugestao":"nao-diz");
+ return {topo,segundo:seg,veredito}}
+/*ARTE-FIM*/
+const ARTE_BANCO_URL="banco-arte-m4.json";
+let bancoArteCache=null;
+async function carregarBancoArte(){
+ if(bancoArteCache)return bancoArteCache;
+ const r=await fetch(ARTE_BANCO_URL);
+ if(!r.ok)throw new Error("banco de arte não baixou");
+ const banco=await r.json();
+ banco.cartas.forEach(c=>{
+  const bin=atob(c.desc),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  c.palavras=new Uint32Array(bytes.buffer);c.ndesc=bin.length/32;delete c.desc});
+ bancoArteCache=banco;return banco}
+function cinzaArte(cardCanvas,girar180){
+ const cv=document.createElement("canvas");cv.width=ARTE_W;cv.height=ARTE_H;
+ const x=cv.getContext("2d",{willReadFrequently:true});
+ x.fillStyle="#fff";x.fillRect(0,0,ARTE_W,ARTE_H);
+ if(girar180){x.translate(ARTE_W,ARTE_H);x.rotate(Math.PI)}
+ x.drawImage(cardCanvas,0,0,ARTE_W,ARTE_H);
+ const d=x.getImageData(0,0,ARTE_W,ARTE_H).data;
+ const g=new Int32Array(ARTE_W*ARTE_H);
+ for(let i=0,j=0;i<d.length;i+=4,j++)
+  g[j]=(.299*d[i]+.587*d[i+1]+.114*d[i+2])|0;
+ return g}
+async function reconhecerArte(cardCanvas){
+ const banco=await carregarBancoArte();
+ let r=casamentoArte(descritoresArte(cinzaArte(cardCanvas,false)),banco.cartas);
+ if(r.veredito!=="forte"){ /* carta de cabeca pra baixo: tenta girada */
+  const r2=casamentoArte(descritoresArte(cinzaArte(cardCanvas,true)),banco.cartas);
+  if(r2.topo.bons>r.topo.bons)r=r2}
+ return r}
+function nomeArte(carta){ /* JP -> EN pela tabela de especies, se houver */
+ let jp=String(carta.jp||""),prefixo="",sufixo="";
+ if(jp.startsWith("メガ")){prefixo="Mega ";jp=jp.slice(2)}
+ if(/ex$/.test(jp)){sufixo=" ex";jp=jp.slice(0,-2)}
+ const esp=ESPECIES.find(e=>e.jp===jp);
+ return esp?prefixo+esp.en+sufixo:String(carta.jp||"")}
+function codArte(carta){return String(carta.n).padStart(3,"0")+"/083"}
 /* identificacao leve de uma carta ja planificada (mesmas regioes do editor) */
 async function identificarCartaPack(card){
  const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
@@ -1603,6 +1758,7 @@ function pontosExpandidos(pontos,fator){
 function recortarCartaPack(i){
  const c=pack.cartas[i];if(!c||!pack.src)return;
  const card=planificar(pack.src,c.pontos,false);
+ c.cardArte=card;
  c.cardCanvas=planificar(pack.src,pontosExpandidos(c.pontos,1.13),false);
  const final=compor(card,"claro");
  if(c.url)URL.revokeObjectURL(c.url);
@@ -1637,7 +1793,8 @@ function renderPackRank(){
      :`<div class="semvalor">${triagemValor(c).label}</div>
        <div class="fonte">${triagemValor(c).nota} Não casou com o catálogo da casa — fora do ranking de preço, sem chute.</div>`}
     ${c.sugestoes&&c.sugestoes.length?`<div class="fonte"><b>É uma dessas?</b> Toque pra confirmar:</div>
-    <div class="pacts">${c.sugestoes.map(s=>`<button type="button" data-sug="${esc(s.en)}" data-sugjp="${esc(s.jp)}">${esc(s.en)} · ${esc(s.jp)}</button>`).join("")}</div>`:""}
+    <div class="pacts">${c.sugestoes.map(s=>`<button type="button" data-sug="${esc(s.en)}" data-sugjp="${esc(s.jp)}" data-sugcod="${esc(s.cod||"")}" data-sugrar="${esc(s.rar||"")}" data-sughp="${esc(s.hp||"")}">${esc(s.en)} · ${esc(s.jp)}${s.cod?" · "+esc(s.cod):""}</button>`).join("")}</div>`:""}
+    ${c.arte?`<div class="fonte">Reconhecida pela <b>arte</b> · Ninja Spinner (M4) ${esc(c.cod)} · margem ${c.arte.bons} contra ${c.arte.segundo}</div>`:""}
     ${c.nomeJp?`<div class="fonte">Nome lido na carta: ${esc(c.nomeJp)}</div>`:""}
     <div class="pflds">
      <div class="wide"><label>Nome</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="Confira / corrija"></div>
@@ -1659,6 +1816,9 @@ function renderPackRank(){
   el.querySelectorAll("[data-sug]").forEach(b=>{b.onclick=()=>{
     pack.cartas[i].nome=b.dataset.sug;pack.cartas[i].nomeJp=b.dataset.sugjp;
     pack.cartas[i].jogo="Pokémon";pack.cartas[i].sugestoes=[];
+    if(b.dataset.sugcod)pack.cartas[i].cod=b.dataset.sugcod;
+    if(b.dataset.sugrar)pack.cartas[i].rar=b.dataset.sugrar;
+    if(b.dataset.sughp)pack.cartas[i].hp=b.dataset.sughp;
     packRefDe(pack.cartas[i]);renderPackRank()}});
   el.querySelectorAll("[data-pact]").forEach(b=>{
    b.onclick=async()=>{
@@ -1701,11 +1861,27 @@ async function identificarPendente(){
 async function identificarUmaPack(i){
  const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
  c.lendo=true;renderPackRank();
+ /* arte primeiro (M4): margem forte identifica sem OCR; sem margem,
+    OCR e a reserva e a arte fraca vira sugestao tocavel, nunca chute */
+ let arte=null;
+ try{arte=await reconhecerArte(c.cardArte||c.cardCanvas)}catch(e){arte=null}
+ if(arte&&arte.veredito==="forte"){
+  const m=arte.topo.carta;
+  c.nome=nomeArte(m);c.nomeJp=m.jp;c.jogo="Pokémon";c.rar=m.rar;
+  c.cod=codArte(m);c.parcial="";c.hp=m.hp?String(m.hp):"";c.sugestoes=[];
+  c.arte={bons:arte.topo.bons,segundo:arte.segundo.bons};
+  c.identStale=false;c.leituraFalhou=false;c.lendo=false;
+  packRefDe(c);renderPackRank();return}
+ c.arte=null;
  try{
   const id=await identificarCartaPack(c.cardCanvas);
   c.nome=id.nome||c.nome;c.jogo=id.jogo||c.jogo;c.rar=id.rar||c.rar;
   c.cod=id.cod||c.cod;c.parcial=id.parcial;c.hp=id.hp||c.hp;c.cat=id.cat;c.nomeJp=id.nomeJp||"";c.sugestoes=id.sugestoes||[];
   c.identStale=false;c.leituraFalhou=false;
+  if(arte&&arte.veredito==="sugestao"&&!c.nome){
+   const m=arte.topo.carta;
+   c.sugestoes=[{en:nomeArte(m),jp:m.jp,cod:codArte(m),rar:m.rar,
+    hp:m.hp?String(m.hp):""}]}
  }catch(e){c.leituraFalhou=true;packStatus("<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher nome e número na mão — o valor casa pelo catálogo.","warn")}
  c.lendo=false;packRefDe(c);renderPackRank();
 }
