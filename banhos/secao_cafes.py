@@ -21,6 +21,7 @@ import html
 from urllib.parse import quote as _quote
 
 PREFS = [("山形県", "Yamagata"), ("福島県", "Fukushima"),
+         ("茨城県", "Ibaraki"),
          ("新潟県", "Niigata"), ("長野県", "Nagano")]
 PT_OF = dict(PREFS)
 
