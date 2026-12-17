@@ -80,3 +80,5 @@ print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
 
 # backup+visita: teste_collect_backup.mjs ligado acima (2026-12-17)
+
+// triagem por raridade ligada na suite de linguas (2026-12-17c)
