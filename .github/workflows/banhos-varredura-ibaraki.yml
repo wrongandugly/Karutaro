@@ -1,0 +1,49 @@
+name: Banhos — varredura de Ibaraki (lista oficial)
+
+# Descoberta apenas (Fabricio, 2026-12-16): relê as tabelas oficiais
+# de Ibaraki (onsenibaraki.jp) e grava candidatos novos em
+# banhos/fila-ibaraki-oficial.json. O mesclador injeta na fila
+# e o leitor confirma cada fato na página oficial da casa.
+# Mensal (dia 1 19:45 UTC do mês anterior
+# não existe em cron simples: roda dia 1 19:45 UTC = dia 2
+# 04:45 JST, longe dos ciclos dos banhos).
+
+on:
+  push:
+    paths:
+      - 'banhos/varredura_ibaraki.py'
+      - 'banhos/teste_varredura_ibaraki.py'
+      - '.github/workflows/banhos-varredura-ibaraki.yml'
+  schedule:
+    - cron: '45 19 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos-varredura-ibaraki
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite da varredura (extracao pura)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_varredura_ibaraki
+      - name: Varredura le a lista oficial de Ibaraki
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.varredura_ibaraki
+      - name: Grava a fila da varredura se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "banhos: varredura de Ibaraki (descoberta oficial)" banhos/fila-ibaraki-oficial.json
