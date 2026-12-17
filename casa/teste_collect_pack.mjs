@@ -146,4 +146,36 @@ confere(zubat.some(s => s.en === 'Zubat'), 'OCR ruidoso de Zubat oferece Zubat t
 confere(sugerirEspecies(['mesa vazia']).length === 0, 'sem kana -> sem sugestao, nada inventado');
 confere(html.includes('data-sug'), 'sala oferece sugestao tocavel de especie');
 
+
+/* Fluxo travado (2026-12-17): um laco por carta, trava ate confirmar,
+   duplicada barrada, teto 5, gesto duplicado nao cria caixa extra. */
+const coreSrc = html.slice(html.indexOf('/*PACK-CORE-INICIO*/'),
+                           html.indexOf('/*PACK-CORE-FIM*/'));
+const core = eval(coreSrc + '; ({PACK_MAX, sobreposicaoCaixas, packPodeLacar})');
+confere(core.PACK_MAX === 5, 'teto do pack declarado: 5');
+const caixa = (x,y)=>[{x,y},{x:x+.2,y},{x:x+.2,y:y+.3},{x,y:y+.3}];
+confere(core.sobreposicaoCaixas(caixa(.1,.1), caixa(.11,.11)) > .35,
+  'recorte em cima de carta confirmada = duplicada barrada');
+confere(core.sobreposicaoCaixas(caixa(.1,.1), caixa(.6,.1)) === 0,
+  'carta vizinha separada nao e duplicada');
+/* sequencia simulada da foto dele: 5 lacos, trava entre cada um */
+let estado = {src:true, cartas:[], pendente:-1, identificando:false};
+let confirmadas = 0;
+for (let i=0;i<5;i++) {
+  confere(core.packPodeLacar(estado), `carta ${i+1}: laco abre apos confirmar a anterior`);
+  estado.cartas.push({pontos:caixa(.05+i*.18,.1)}); estado.pendente = i;
+  confere(!core.packPodeLacar(estado), `carta ${i+1}: trava fecha o proximo laco`);
+  /* gesto duplicado durante a trava nao cria caixa */
+  if (core.packPodeLacar(estado)) estado.cartas.push({});
+  confere(estado.cartas.length === i+1, `gesto duplicado na carta ${i+1} sem caixa extra`);
+  estado.pendente = -1; confirmadas++;
+}
+confere(confirmadas === 5 && estado.cartas.length === 5, '5 lacos travados -> 5 cartas');
+confere(!core.packPodeLacar(estado), 'pack completo: teto fecha o laco');
+confere(html.includes('btnPackConfirmar') && html.includes('btnPackRefazer')
+     && html.includes('btnPackDesfazer') && html.includes('packProg'),
+  'sala oferece confirmar/refazer/desfazer e progresso');
+confere(!html.includes('btnPackIdentificar'),
+  'botao identificar no fim fora: identificacao e imediata por carta');
+
 process.exit(falhas ? 1 : 0);
