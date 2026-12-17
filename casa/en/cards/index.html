@@ -5,20 +5,20 @@
 <title>COLLECT IT — verified card market · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -413,16 +413,16 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-en.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/cards/">日本語</a></span></span></span></div></header>
 
@@ -481,7 +481,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <div class="sub">If the card matches the house catalog, the reference value comes in with source and date — you can adjust it. With no verified source, it stays “no verified value”, never an invented ¥0.</div>
 <div class="ident" id="identBox">
 <b class="tit">Identify the card</b>
-<p>Automatic reading on your device: name, HP, number and rarity from the cropped card. The first time it downloads the reading engine (about 9 MB, then cached) — <b>the photo never leaves your device</b>. The result is a suggestion with confidence per field; you check and fix it before saving. A shiny holographic card may read only in part — then the field says NOT STATED instead of guessing.</p>
+<p>Automatic identification on your device, <b>by the card art</b>: name, number, rarity and HP without reading letters. <b>For now only the Ninja Spinner set (M4, 120 cards)</b> — the art bank downloads once (about 0.9 MB) and stays cached. Without the margin to state it, it says NOT STATED and tries letter reading (OCR, about 9 MB the first time) as a fallback — <b>the photo never leaves your device</b>. The result is a suggestion; you check and fix it before saving.</p>
 <button class="btn sell" id="btnIdent" type="button" style="margin:0">🔎 Identify on this device</button>
 <div class="st" id="identSt" hidden></div>
 <div id="identRes" hidden></div>
@@ -519,7 +519,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Close">✕</button>
 <div class="packwrap">
 <h3>🎴 Open a pack — which card is worth most?</h3>
-<div class="sub"><b>One loop per card, locked in.</b> Draw around the card, crooked is fine: the machine frames the whole card on its own, straightens it and identifies it right away. You confirm or redo the loop — only then does the next one open. No dragging corners. No loop, no card: nothing invented. Value with <b>source and date</b>. The photo never leaves your device.</div>
+<div class="sub"><b>One loop per card, locked in.</b> Draw around the card, crooked is fine: the machine frames the whole card on its own, straightens it and identifies it right away. You confirm or redo the loop — only then does the next one open. No dragging corners. No loop, no card: nothing invented. Value with <b>source and date</b>. The photo never leaves your device. Identification <b>by art</b> is for now only for the <b>Ninja Spinner (M4)</b> set; outside it, letter reading is the fallback.</div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Tap to choose the pack photo</b><br>5 cards side by side, whole in frame<br><span style="font-size:13px;color:#6e6e73">JPG, PNG or camera photo · stays only on your device</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
@@ -1092,6 +1092,20 @@ async function ocrRaridade(card){
   await ocrPass("eng",card,[.08,.89,.36,.935],false,7,WL,"bw110")];
  return passadas;
 }
+function aplicarSugestaoIdent(st){
+ const s=sugestaoIdent;if(!s)return;
+ if(s.nome)$("fNome").value=s.nome;
+ if(s.jogo)$("fJogo").value=s.jogo;
+ if(s.rar)$("fRar").value=s.rar;
+ if(s.cod)$("fCod").value=s.cod;
+ if(s.hp)$("fHp").value=s.hp;
+ mostrarReferencia();
+ const refAuto=referenciaPara(ed.refCat,$("fCond").value);
+ if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
+ st.hidden=false;st.innerHTML="<b>Suggestion applied.</b> Check name, number and rarity against the card in your hand before saving — automatic reading makes mistakes, especially on holographics."}
+function ligarBotaoUsarIdent(st){
+ const bu=$("btnUsarIdent");
+ if(bu)bu.onclick=()=>aplicarSugestaoIdent(st)}
 $("btnIdent").onclick=async()=>{
  const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
  if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>Add the photo first</b> — reading runs on the cropped card, framed by your loop.";return}
@@ -1099,6 +1113,29 @@ $("btnIdent").onclick=async()=>{
  const passo=t=>{st.innerHTML=t};
  try{
   passo("Preparing the framed card…");
+  /* arte primeiro (M4): margem forte identifica sem baixar o OCR */
+  let arte=null;
+  if(!ed.paisagem){
+   passo("Recognizing by art on your device…");
+   try{arte=await reconhecerArte(planificar(ed.src,ed.pontos,false))}
+   catch(e){arte=null}}
+  if(arte&&arte.veredito==="forte"){
+   const m=arte.topo.carta;
+   sugestaoIdent={nome:nomeArte(m),jogo:"Pokémon",rar:m.rar,
+    cod:codArte(m),hp:m.hp?String(m.hp):"",catId:null};
+   res.innerHTML=`<ul>
+    ${campoIdent("Name",nomeArte(m),90,m.jp)}
+    ${campoIdent("Game","Pokémon",90,"")}
+    ${campoIdent("Number",codArte(m),90,"Ninja Spinner (M4)")}
+    ${campoIdent("Rarity",m.rar,90,"")}
+    ${campoIdent("HP",m.hp?String(m.hp):"",90,"")}
+    </ul>
+    <p style="font-size:13px;margin:6px 0">Recognized by <b>art</b>, without reading letters: margin ${arte.topo.bons} against ${arte.segundo.bons}. Check it against the card in your hand.</p>
+    <button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Use this suggestion</button>
+    <span style="font-size:12.5px;color:#6e6e73"> fills the fields — you check and fix before saving. Nothing saves on its own.</span>`;
+   res.hidden=false;st.hidden=true;
+   ligarBotaoUsarIdent(st);btn.disabled=false;return}
+  const arteSug=arte&&arte.veredito==="sugestao"?arte.topo.carta:null;
   const card=planificar(ed.src,pontosExpandidos(ed.pontos,1.13),ed.paisagem);
   const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
   passo("Downloading the reading engine (first time only, about 9 MB) and reading the name… the photo stays on your device.");
@@ -1176,18 +1213,15 @@ $("btnIdent").onclick=async()=>{
    ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Use this suggestion</button>
    <span style="font-size:12.5px;color:#6e6e73"> fills the fields — you check and fix before saving. Nothing saves on its own.</span>`
    :`<p style="font-size:13px;margin:6px 0"><b>I couldn’t read anything reliably in this photo.</b> Holographic shine, sleeves and small print are the villains. Redo the loop tighter around the card, without strong glare — or fill it in by hand. Server-assisted identification is not switched on on this page: nothing is sent anywhere here, the privacy promise stays intact.</p>`}`;
+  if(arteSug&&!cat&&!nome){
+   res.innerHTML+=`<p style="font-size:13px;margin:6px 0">The art suggests <b>${esc(nomeArte(arteSug))}</b> (${esc(arteSug.jp)} · ${esc(codArte(arteSug))} · ${esc(arteSug.rar)}) without the margin to state it — it is a suggestion, check it in your hand:</p>
+   <button class="btn buy" id="btnUsarArteSug" type="button" style="width:auto;padding:11px 16px;font-size:14px">Use this suggestion</button>`;
+   const ba=$("btnUsarArteSug");
+   if(ba)ba.onclick=()=>{sugestaoIdent={nome:nomeArte(arteSug),jogo:"Pokémon",
+    rar:arteSug.rar,cod:codArte(arteSug),hp:arteSug.hp?String(arteSug.hp):"",catId:null};
+    aplicarSugestaoIdent(st)}}
   res.hidden=false;st.hidden=true;
-  const bu=$("btnUsarIdent");
-  if(bu)bu.onclick=()=>{const s=sugestaoIdent;if(!s)return;
-   if(s.nome)$("fNome").value=s.nome;
-   if(s.jogo)$("fJogo").value=s.jogo;
-   if(s.rar)$("fRar").value=s.rar;
-   if(s.cod)$("fCod").value=s.cod;
-   if(s.hp)$("fHp").value=s.hp;
-   mostrarReferencia();
-   const refAuto=referenciaPara(ed.refCat,$("fCond").value);
-   if(refAuto&&!($("fEst").value>0)){$("fEst").value=refAuto.valor;ed.refUsada=refAuto}
-   st.hidden=false;st.innerHTML="<b>Suggestion applied.</b> Check name, number and rarity against the card in your hand before saving — automatic reading makes mistakes, especially on holographics."};
+  ligarBotaoUsarIdent(st);
  }catch(e){
   st.innerHTML="<b>The reading didn’t run:</b> "+esc(e.message||"error")+". With no network the first time, the engine can’t download; after that it stays cached. You can fill it in by hand — the photo stays only on your device.";
  }finally{btn.disabled=false}
@@ -1503,6 +1537,127 @@ function sugerirEspecies(textos){
    avalia(c.slice(i,i+l))}
  return [...scored.values()].sort((a,b)=>a.score-b.score).slice(0,4)}
 /* ESPECIES-FIM */
+/* ===== Reconhecimento pela arte (2026-12-17): BRIEF proprio no aparelho.
+   Banco de descritores derivados (banco-arte-m4.json, sob demanda, sem
+   imagem de carta) do conjunto M4 Ninja Spinner — por enquanto SO M4,
+   declarado na sala. Casamento: bons por razao (melhor vs 2o vizinho,
+   hamming<=64 e melhor<0,8*2o). Portao de margem: afirma so com topo>=50,
+   topo-2o>=30 e topo>=1,5*2o; abaixo disso e sugestao ou NAO DIZ e o OCR
+   vira reserva. Mesmo algoritmo do gerador casa/gerar_banco_arte_m4.py.
+   Prova 2026-12-17: foto do Fabricio 5/5 (147/81, 132/37, 159/42,
+   160/49, 136/47), scans degradados 120/120. */
+/*ARTE-INICIO*/
+const ARTE_W=320,ARTE_H=448,ARTE_TETO=180,ARTE_LIMIAR=18,ARTE_MARGEM=18;
+const ARTE_PARES=(()=>{let a=0xA6A1;
+ const rnd=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;
+  t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+  return (t^(t>>>14))>>>0};
+ const off=()=>(((rnd()%33)+(rnd()%33))>>1)-16;
+ const p=[];for(let i=0;i<256;i++)p.push([off(),off(),off(),off()]);return p})();
+const ARTE_CIRC=[[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],
+ [0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2],[-1,-3]];
+function arteBlur(g){ /* caixa r=2 via soma integral, borda replicada */
+ const W=ARTE_W,H=ARTE_H,pw=W+4,ph=H+4;
+ const p=new Int32Array(pw*ph);
+ for(let y=0;y<ph;y++){const sy=Math.min(H-1,Math.max(0,y-2));
+  for(let x=0;x<pw;x++){const sx=Math.min(W-1,Math.max(0,x-2));
+   p[y*pw+x]=g[sy*W+sx]}}
+ const ii=new Int32Array((pw+1)*(ph+1));
+ for(let y=0;y<ph;y++){let linha=0;
+  for(let x=0;x<pw;x++){linha+=p[y*pw+x];
+   ii[(y+1)*(pw+1)+x+1]=ii[y*(pw+1)+x+1]+linha}}
+ const b=new Int32Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const x2=x+5,y2=y+5;
+  b[y*W+x]=((ii[y2*(pw+1)+x2]-ii[y*(pw+1)+x2]
+            -ii[y2*(pw+1)+x]+ii[y*(pw+1)+x])/25)|0}
+ return b}
+function descritoresArte(g){ /* g: cinza ARTE_W*ARTE_H -> {palavras,n} */
+ const W=ARTE_W,H=ARTE_H,b=arteBlur(g),score=new Int32Array(W*H);
+ const claro=new Uint8Array(32),escuro=new Uint8Array(32);
+ for(let y=ARTE_MARGEM;y<H-ARTE_MARGEM;y++)
+  for(let x=ARTE_MARGEM;x<W-ARTE_MARGEM;x++){
+   const c=b[y*W+x];let sc=0;
+   for(let k=0;k<16;k++){
+    const v=b[(y+ARTE_CIRC[k][1])*W+x+ARTE_CIRC[k][0]];
+    sc+=Math.abs(v-c);
+    claro[k]=claro[k+16]=v>c+ARTE_LIMIAR?1:0;
+    escuro[k]=escuro[k+16]=v<c-ARTE_LIMIAR?1:0}
+   let arco=0;
+   for(const m of[claro,escuro]){let run=0;
+    for(let k=0;k<32;k++){run=m[k]?run+1:0;if(run>arco)arco=run}}
+   if(arco>=9)score[y*W+x]=sc}
+ const cand=[];
+ for(let y=ARTE_MARGEM;y<H-ARTE_MARGEM;y++)
+  for(let x=ARTE_MARGEM;x<W-ARTE_MARGEM;x++){
+   const s=score[y*W+x];if(!s)continue;let max=true;
+   for(let dy=-1;dy<=1&&max;dy++)for(let dx=-1;dx<=1;dx++)
+    if(score[(y+dy)*W+x+dx]>s){max=false;break}
+   if(max)cand.push([s,x,y])}
+ cand.sort((p,q)=>q[0]-p[0]);
+ const pts=cand.slice(0,ARTE_TETO),bytes=new Uint8Array(pts.length*32);
+ pts.forEach(([,x,y],n)=>{
+  for(let bit=0;bit<256;bit++){const pr=ARTE_PARES[bit];
+   if(b[(y+pr[1])*W+x+pr[0]]<b[(y+pr[3])*W+x+pr[2]])
+    bytes[n*32+(bit>>3)]|=1<<(bit&7)}});
+ return {palavras:new Uint32Array(bytes.buffer),n:pts.length}}
+function artePop32(v){v=v-((v>>1)&0x55555555);
+ v=(v&0x33333333)+((v>>2)&0x33333333);
+ return (((v+(v>>4))&0x0f0f0f0f)*0x01010101)>>24}
+function casamentoArte(q,cartas){ /* q {palavras,n}; cartas [{palavras,n,...}] */
+ const placar=cartas.map(carta=>{
+  let bons=0;
+  for(let i=0;i<q.n;i++){let melhor=999,segundo=999;
+   for(let j=0;j<Math.min(carta.ndesc,ARTE_TETO);j++){let d=0;
+    for(let w=0;w<8;w++){d+=artePop32(q.palavras[i*8+w]^carta.palavras[j*8+w]);
+     if(d>segundo)break}
+    if(d<melhor){segundo=melhor;melhor=d}
+    else if(d<segundo)segundo=d}
+   if(melhor<=64&&melhor<0.8*segundo)bons++}
+  return {carta,bons}});
+ placar.sort((a,b)=>b.bons-a.bons);
+ const topo=placar[0]||{carta:null,bons:0},seg=placar[1]||{carta:null,bons:0};
+ const veredito=topo.bons>=50&&topo.bons-seg.bons>=30&&topo.bons>=1.5*seg.bons
+  ?"forte":(topo.bons>=40&&topo.bons>seg.bons?"sugestao":"nao-diz");
+ return {topo,segundo:seg,veredito}}
+/*ARTE-FIM*/
+const ARTE_BANCO_URL="../../cards/banco-arte-m4.json";
+let bancoArteCache=null;
+async function carregarBancoArte(){
+ if(bancoArteCache)return bancoArteCache;
+ const r=await fetch(ARTE_BANCO_URL);
+ if(!r.ok)throw new Error("art bank did not download");
+ const banco=await r.json();
+ banco.cartas.forEach(c=>{
+  const bin=atob(c.desc),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  c.palavras=new Uint32Array(bytes.buffer);c.ndesc=bin.length/32;delete c.desc});
+ bancoArteCache=banco;return banco}
+function cinzaArte(cardCanvas,girar180){
+ const cv=document.createElement("canvas");cv.width=ARTE_W;cv.height=ARTE_H;
+ const x=cv.getContext("2d",{willReadFrequently:true});
+ x.fillStyle="#fff";x.fillRect(0,0,ARTE_W,ARTE_H);
+ if(girar180){x.translate(ARTE_W,ARTE_H);x.rotate(Math.PI)}
+ x.drawImage(cardCanvas,0,0,ARTE_W,ARTE_H);
+ const d=x.getImageData(0,0,ARTE_W,ARTE_H).data;
+ const g=new Int32Array(ARTE_W*ARTE_H);
+ for(let i=0,j=0;i<d.length;i+=4,j++)
+  g[j]=(.299*d[i]+.587*d[i+1]+.114*d[i+2])|0;
+ return g}
+async function reconhecerArte(cardCanvas){
+ const banco=await carregarBancoArte();
+ let r=casamentoArte(descritoresArte(cinzaArte(cardCanvas,false)),banco.cartas);
+ if(r.veredito!=="forte"){ /* carta de cabeca pra baixo: tenta girada */
+  const r2=casamentoArte(descritoresArte(cinzaArte(cardCanvas,true)),banco.cartas);
+  if(r2.topo.bons>r.topo.bons)r=r2}
+ return r}
+function nomeArte(carta){ /* JP -> EN pela tabela de especies, se houver */
+ let jp=String(carta.jp||""),prefixo="",sufixo="";
+ if(jp.startsWith("メガ")){prefixo="Mega ";jp=jp.slice(2)}
+ if(/ex$/.test(jp)){sufixo=" ex";jp=jp.slice(0,-2)}
+ const esp=ESPECIES.find(e=>e.jp===jp);
+ return esp?prefixo+esp.en+sufixo:String(carta.jp||"")}
+function codArte(carta){return String(carta.n).padStart(3,"0")+"/083"}
 /* identificacao leve de uma carta ja planificada (mesmas regioes do editor) */
 async function identificarCartaPack(card){
  const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
@@ -1604,6 +1759,7 @@ function pontosExpandidos(pontos,fator){
 function recortarCartaPack(i){
  const c=pack.cartas[i];if(!c||!pack.src)return;
  const card=planificar(pack.src,c.pontos,false);
+ c.cardArte=card;
  c.cardCanvas=planificar(pack.src,pontosExpandidos(c.pontos,1.13),false);
  const final=compor(card,"claro");
  if(c.url)URL.revokeObjectURL(c.url);
@@ -1638,7 +1794,8 @@ function renderPackRank(){
      :`<div class="semvalor">${triagemValor(c).label}</div>
        <div class="fonte">${triagemValor(c).nota} No match in the house catalog — out of the price ranking, no guessing.</div>`}
     ${c.sugestoes&&c.sugestoes.length?`<div class="fonte"><b>Is it one of these?</b> Tap to confirm:</div>
-    <div class="pacts">${c.sugestoes.map(s=>`<button type="button" data-sug="${esc(s.en)}" data-sugjp="${esc(s.jp)}">${esc(s.en)} · ${esc(s.jp)}</button>`).join("")}</div>`:""}
+    <div class="pacts">${c.sugestoes.map(s=>`<button type="button" data-sug="${esc(s.en)}" data-sugjp="${esc(s.jp)}" data-sugcod="${esc(s.cod||"")}" data-sugrar="${esc(s.rar||"")}" data-sughp="${esc(s.hp||"")}">${esc(s.en)} · ${esc(s.jp)}${s.cod?" · "+esc(s.cod):""}</button>`).join("")}</div>`:""}
+    ${c.arte?`<div class="fonte">Recognized by <b>art</b> · Ninja Spinner (M4) ${esc(c.cod)} · margin ${c.arte.bons} against ${c.arte.segundo}</div>`:""}
     ${c.nomeJp?`<div class="fonte">Name read on the card: ${esc(c.nomeJp)}</div>`:""}
     <div class="pflds">
      <div class="wide"><label>Name</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="Check / fix"></div>
@@ -1660,6 +1817,9 @@ function renderPackRank(){
   el.querySelectorAll("[data-sug]").forEach(b=>{b.onclick=()=>{
     pack.cartas[i].nome=b.dataset.sug;pack.cartas[i].nomeJp=b.dataset.sugjp;
     pack.cartas[i].jogo="Pokémon";pack.cartas[i].sugestoes=[];
+    if(b.dataset.sugcod)pack.cartas[i].cod=b.dataset.sugcod;
+    if(b.dataset.sugrar)pack.cartas[i].rar=b.dataset.sugrar;
+    if(b.dataset.sughp)pack.cartas[i].hp=b.dataset.sughp;
     packRefDe(pack.cartas[i]);renderPackRank()}});
   el.querySelectorAll("[data-pact]").forEach(b=>{
    b.onclick=async()=>{
@@ -1702,11 +1862,27 @@ async function identificarPendente(){
 async function identificarUmaPack(i){
  const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
  c.lendo=true;renderPackRank();
+ /* arte primeiro (M4): margem forte identifica sem OCR; sem margem,
+    OCR e a reserva e a arte fraca vira sugestao tocavel, nunca chute */
+ let arte=null;
+ try{arte=await reconhecerArte(c.cardArte||c.cardCanvas)}catch(e){arte=null}
+ if(arte&&arte.veredito==="forte"){
+  const m=arte.topo.carta;
+  c.nome=nomeArte(m);c.nomeJp=m.jp;c.jogo="Pokémon";c.rar=m.rar;
+  c.cod=codArte(m);c.parcial="";c.hp=m.hp?String(m.hp):"";c.sugestoes=[];
+  c.arte={bons:arte.topo.bons,segundo:arte.segundo.bons};
+  c.identStale=false;c.leituraFalhou=false;c.lendo=false;
+  packRefDe(c);renderPackRank();return}
+ c.arte=null;
  try{
   const id=await identificarCartaPack(c.cardCanvas);
   c.nome=id.nome||c.nome;c.jogo=id.jogo||c.jogo;c.rar=id.rar||c.rar;
   c.cod=id.cod||c.cod;c.parcial=id.parcial;c.hp=id.hp||c.hp;c.cat=id.cat;c.nomeJp=id.nomeJp||"";c.sugestoes=id.sugestoes||[];
   c.identStale=false;c.leituraFalhou=false;
+  if(arte&&arte.veredito==="sugestao"&&!c.nome){
+   const m=arte.topo.carta;
+   c.sugestoes=[{en:nomeArte(m),jp:m.jp,cod:codArte(m),rar:m.rar,
+    hp:m.hp?String(m.hp):""}]}
  }catch(e){c.leituraFalhou=true;packStatus("<b>The reading didn’t run:</b> "+esc(e.message||"error")+". With no network the first time, the engine can’t download; after that it stays cached. You can fill in name and number by hand — the value matches through the catalog.","warn")}
  c.lendo=false;packRefDe(c);renderPackRank();
 }
@@ -1971,6 +2147,6 @@ window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source doesn&#x27;t say, the page says so instead of guessing. To cite, use this page&#x27;s address.</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source does not say, the page says so instead of guessing. To cite it, use this page’s address.</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
