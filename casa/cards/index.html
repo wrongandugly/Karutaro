@@ -333,6 +333,37 @@ dialog#packDlg{max-width:980px}
 .drawer .drow .semfoto{margin-left:auto;font-size:11px;font-weight:800;color:#b45309;background:#fff4e5;border-radius:5px;padding:2px 7px}
 .det .art{min-height:0}
 @media(prefers-reduced-motion:reduce){.catrow{transition:none}}
+
+/* ===== Reforma 2026-12-17b: colecionador, backup, visita ===== */
+body{background:#faf6ef}
+.sec h2{font-size:26px}.kicker2{color:#b45309;font-weight:800;letter-spacing:.13em;font-size:11.5px;text-transform:uppercase}
+.hotlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hot{background:linear-gradient(160deg,#1c1208,#3a2410);color:#fff;border-radius:18px;padding:18px;cursor:pointer;border:1px solid #5b3a17;text-align:left;font:inherit;width:100%}
+.hot .pos{color:#f5b301;font-weight:800;font-size:12px;letter-spacing:.1em}
+.hot .nome{font-size:19px;margin:7px 0 2px;min-height:0}
+.hot .ed{color:#d6c7b2}.hot .preco{color:#fff;font-size:26px}
+.hot .bs{display:flex;gap:16px;margin-top:10px;font-size:13px;color:#e8dcc8}.hot .bs b{display:block;font-size:16px;color:#fff}
+.hot .fonte{color:#cbb99e}
+.catpreco .bs{font-size:11.5px;color:#6e6e73;margin-top:4px;line-height:1.5}
+.safebox{background:#fff8ec;border:1px solid #f0d9ae;border-radius:16px;padding:16px 18px;margin-top:14px;line-height:1.6;font-size:14px;color:#5b4322}
+.safebox b{color:#1d1d1f}
+.visitbox{background:#120b06;color:#fff;border-radius:20px;padding:24px;margin-bottom:8px}
+.visitbox h2{font-size:28px;letter-spacing:-.01em;margin:6px 0}
+.visitbox p{color:#d6c7b2;line-height:1.6;max-width:640px}
+.visitbox .vtotal{font-size:36px;font-weight:800;margin-top:12px}
+.visitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+@media(max-width:560px){.visitgrid{grid-template-columns:repeat(2,1fr);gap:10px}.visitbox{padding:18px}.visitbox h2{font-size:23px}}
+.vcard{background:#fff;color:#1d1d1f;border-radius:16px;overflow:hidden}
+.vcard.destaque{outline:3px solid #f5b301}
+.vcard img{width:100%;aspect-ratio:72/101;object-fit:cover;display:block;background:#f4f4f6}
+.vcard .bd{padding:11px 13px 13px}
+dialog#visitaDlg{max-width:560px}
+.vform{padding:24px}.vform h3{font-size:21px;margin-bottom:6px}
+.vform p{color:#6e6e73;font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.vform label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:12px 0 6px}
+.vform input[type=text]{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px;font-size:16px}
+.vform .chk{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.vform textarea{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:11px;font-size:12.5px;min-height:74px;margin-top:12px}
 </style><style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -367,6 +398,7 @@ dialog#packDlg{max-width:980px}
 </div></section>
 
 <main class="wrap">
+<div id="visitaSec"></div>
 
 <div class="sec" id="minha"><h2>Minha coleção</h2><span>suas cartas, com sua foto — guardadas só neste aparelho</span></div>
 <div class="stats" id="mystats"></div>
@@ -374,13 +406,17 @@ dialog#packDlg{max-width:980px}
 <button class="abtn" id="btnAdd">＋ Adicionar minha carta</button>
 <button class="abtn ghost" id="btnExemplo">Testar com carta de exemplo</button>
 <button class="abtn ghost" id="btnPack">🎴 Abrir pack (5 cartas)</button>
+<button class="abtn ghost" id="btnBackup">⬇ Guardar backup</button>
+<button class="abtn ghost" id="btnRestaurar">⬆ Restaurar backup</button>
+<button class="abtn ghost" id="btnVisita">👀 Visitar / compartilhar</button>
+<input type="file" id="backupFile" accept="application/json,.json" hidden>
 <span class="sp"></span>
 <input type="search" id="myq" placeholder="Buscar na minha coleção…" aria-label="Buscar na minha coleção">
 <select id="mysort" aria-label="Ordenar minha coleção"><option value="novo">Mais recentes</option><option value="valor">Maior valor</option><option value="nome">Nome</option><option value="jogo">Jogo</option></select>
 </div>
 <div class="mygrid" id="mygrid"></div>
 <div id="mydrawer"></div>
-<p class="priv"><b>Privacidade, sem letra miúda:</b> a foto é cortada aqui no seu aparelho e guardada só nele (IndexedDB do navegador). Nada sobe pra servidor, não precisa de conta. Se limpar os dados do navegador, a coleção some junto — baixe a foto limpa de cada carta se quiser cópia fora daqui.</p>
+<div class="safebox"><b>Sua coleção mora neste aparelho — proteja ela.</b> Nada sobe pra servidor e não precisa de conta, mas limpar o navegador ou trocar de celular apaga a coleção. Toque em <b>Guardar backup</b> e guarde o arquivo num lugar seu; pra voltar, <b>Restaurar backup</b> recompõe cartas e fotos. Pra mostrar pra um amigo, <b>Visitar / compartilhar</b> gera um link de vitrine somente leitura, sem servidor guardando sua coleção.</div>
 <p class="priv" id="favline"></p>
 
 <dialog id="editor" aria-label="Adicionar carta à minha coleção">
@@ -465,6 +501,10 @@ dialog#packDlg{max-width:980px}
 </div>
 </dialog>
 
+<div class="sec"><div><div class="kicker2">Mercado · com fonte e data</div><h2>Cartas quentes agora</h2></div><span>mais negociadas na fonte, preço de venda e de compra quando a fonte diz</span></div>
+<div class="hotlist" id="hotlist"></div>
+<p class="priv">Compra e venda aqui são leitura da fonte citada em cada carta, com data — mercado muda todo dia. Onde a fonte não diz, fica NÃO DIZ.</p>
+
 <div class="search">
 <input type="search" id="q" placeholder="Buscar card, edição, código… (ex.: Charizard, OP01-120)" aria-label="Buscar">
 <select id="ord" aria-label="Ordenar"><option value="vendas">Mais negociados</option><option value="maior">Maior preço</option><option value="menor">Menor preço</option><option value="var">Maior variação</option></select>
@@ -493,6 +533,21 @@ dialog#packDlg{max-width:980px}
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Fechar">✕</button><div class="det" id="det"></div></dialog>
 
 
+<dialog id="visitaDlg" aria-label="Compartilhar visita à coleção">
+<button class="close" id="visitaClose" aria-label="Fechar">✕</button>
+<div class="vform">
+<h3>👀 Visitar minha coleção</h3>
+<p>Gera um link de vitrine somente leitura, estilo visitar o armário: grade de foto, carta de maior valor em destaque e preço com fonte e data. A coleção viaja dentro do próprio link, reduzida pra caber — nenhum servidor guarda sua coleção e quem abre não consegue mexer. Carta sem foto fica fora da vitrine. Coleção grande gera link grande; se ficar pesado demais, a página avisa em vez de quebrar.</p>
+<label for="vNome">Nome na vitrine</label>
+<input type="text" id="vNome" placeholder="Ex.: Coleção do Fabricio" maxlength="60">
+<label class="chk"><input type="checkbox" id="vValor" checked> Mostrar valor total da coleção</label>
+<button class="btn buy" id="btnGerarVisita" style="margin-top:14px">Gerar link de visita</button>
+<textarea id="vLink" readonly hidden aria-label="Link de visita"></textarea>
+<button class="btn sell" id="btnCopiarVisita" hidden>Copiar link</button>
+<p id="vMsg" style="margin-top:10px"></p>
+</div>
+</dialog>
+
 <dialog id="minhaDlg" aria-label="Detalhe da minha carta">
 <button class="close" id="minhaClose" aria-label="Voltar">✕</button>
 <div class="mydet" id="minhaDet"></div>
@@ -519,7 +574,7 @@ return `<article class="catrow" onclick="abrir('${c.id}')" onkeydown="if(event.k
 <div class="ed">${c.jp} · ${c.ed}</div>
 ${c.preco!=null?`<div class="fonte">${c.fonte} · ${c.data}</div>`:`<div class="fonte">Sem fonte conferida ainda — não inventamos mercado.</div>`}
 </div>
-<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}`:`<div class="naodiz">Preço: NÃO DIZ</div>`}</div>
+<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}<div class="bs">Venda ${c.ask!=null?yen(c.ask):"NÃO DIZ"}<br>Compra ${c.bid!=null?yen(c.bid):"NÃO DIZ"}</div>`:`<div class="naodiz">Preço: NÃO DIZ</div>`}</div>
 </article>`}
 function render(){
  chips(document.getElementById("jogos"),["Todos",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
@@ -1466,6 +1521,99 @@ window.cartaExemplo=()=>{
  cv.toBlob(b=>{carregarFoto(new File([b],"carta-exemplo.jpg",{type:"image/jpeg"}));
   $("fNome").value="Carta exemplo AGAINDEX";$("fRar").value="EX";$("fEst").value=1000},"image/jpeg",.92)};
 $("btnExemplo").onclick=cartaExemplo;
+
+/* ===== Backup, visita e cartas quentes (2026-12-17b) ===== */
+/*BACKUP-CORE-INICIO*/
+function montarBackup(cartas,agora){return {tipo:"againdex-collect-it-backup",versao:1,geradoEm:agora||new Date().toISOString(),total:cartas.length,cartas}}
+function lerBackup(obj){if(!obj||obj.tipo!=="againdex-collect-it-backup"||!Array.isArray(obj.cartas))throw new Error("arquivo nao e backup da Collect It");
+ return obj.cartas.filter(c=>c&&c.id&&c.nome)}
+function montarVisita(cartas,op){const comFoto=cartas.filter(c=>c.foto);
+ return {tipo:"againdex-collect-it-visita",versao:1,nome:(op&&op.nome)||"",mostrarValor:!!(op&&op.mostrarValor),
+  total:comFoto.reduce((t,c)=>t+(c.estimado>0?c.estimado*(c.qtd||1):0),0),cartas:comFoto}}
+function codificarVisita(v){const bytes=new TextEncoder().encode(JSON.stringify(v));let bin="";
+ bytes.forEach(b=>bin+=String.fromCharCode(b));
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodificarVisita(s){s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");
+ while(s.length%4)s+="=";const bin=atob(s),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const v=JSON.parse(new TextDecoder().decode(bytes));
+ if(!v||v.tipo!=="againdex-collect-it-visita"||!Array.isArray(v.cartas))throw new Error("link de visita invalido");
+ return v}
+/*BACKUP-CORE-FIM*/
+const blobParaDataUrl=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+async function dataUrlParaBlob(u){const r=await fetch(u);return r.blob()}
+async function fotoReduzida(blob,largura){try{const bmp=await createImageBitmap(blob);
+ const esc=Math.min(1,largura/bmp.width),cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc);cv.height=Math.round(bmp.height*esc);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ return cv.toDataURL("image/jpeg",.72)}catch(e){return blobParaDataUrl(blob)}}
+async function guardarBackup(){if(!minhas.length){alert("Sua coleção está vazia neste aparelho — nada pra guardar ainda.");return}
+ const cartas=[];for(const c of minhas){const {img,...resto}=c;
+  cartas.push({...resto,foto:img?await blobParaDataUrl(img):null})}
+ const blob=new Blob([JSON.stringify(montarBackup(cartas))],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="collect-it-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ alert("Backup gerado com "+cartas.length+" carta(s). Guarde o arquivo num lugar seu — ele é a cópia da sua coleção fora deste aparelho.")}
+async function restaurarBackup(file){let cartas;
+ try{cartas=lerBackup(JSON.parse(await file.text()))}
+ catch(e){alert("Esse arquivo não é um backup da Collect It. Nada foi mexido na sua coleção.");return}
+ if(!cartas.length){alert("Backup vazio: nenhuma carta dentro. Nada foi mexido.");return}
+ if(!confirm("Restaurar "+cartas.length+" carta(s) do backup? Carta com mesmo código interno é substituída; as outras da coleção atual ficam."))return;
+ let ok=0;for(const c of cartas){const {foto,...resto}=c;
+  try{await idbPut({...resto,img:foto?await dataUrlParaBlob(foto):null});ok++}catch(e){}}
+ await carregarMinhas();
+ alert("Backup restaurado: "+ok+" de "+cartas.length+" carta(s) entraram na coleção deste aparelho.")}
+async function gerarVisita(){const comFoto=minhas.filter(c=>c.img);
+ if(!comFoto.length){$("vMsg").textContent="Nenhuma carta com foto ainda — a vitrine vive de foto. Adicione uma carta com foto primeiro.";return}
+ const cartas=[];for(const c of comFoto)cartas.push({nome:c.nome,jogo:c.jogo,rar:c.rar||"",cod:c.cod||"",
+  cond:c.cond,qtd:c.qtd||1,estimado:c.estimado||0,refFonte:c.refFonte||"",refData:c.refData||"",
+  foto:await fotoReduzida(c.img,300)});
+ const v=montarVisita(cartas,{nome:$("vNome").value.trim(),mostrarValor:$("vValor").checked});
+ const link=location.origin+location.pathname+"#visita="+codificarVisita(v);
+ if(link.length>180000){$("vMsg").textContent="Sua coleção gerou um link grande demais pra compartilhar com segurança ("+Math.round(link.length/1024)+" KB). Guarde o backup em arquivo e compartilhe esse arquivo — a vitrine por link volta quando a coleção couber.";return}
+ $("vLink").hidden=false;$("vLink").value=link;$("btnCopiarVisita").hidden=false;
+ $("vMsg").textContent="Link pronto com "+cartas.length+" carta(s) com foto. Quem abrir vê a vitrine; ninguém mexe na sua coleção."}
+function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/);if(!m)return;
+ let v;try{v=decodificarVisita(m[1])}catch(e){return}
+ const cartas=[...v.cartas].sort((a,b)=>((b.estimado||0)*(b.qtd||1))-((a.estimado||0)*(a.qtd||1)));
+ $("visitaSec").innerHTML=`<section class="visitbox">
+  <div class="kicker2">Visita à coleção · somente leitura</div>
+  <h2>${esc(v.nome||"Coleção de um amigo")}</h2>
+  <p>Você está visitando a vitrine de outra pessoa. As cartas moram no aparelho dela; este link é só a foto da prateleira. Preço com fonte e data, ou sem valor conferido — nunca inventado.</p>
+  ${v.mostrarValor&&v.total>0?`<div class="vtotal">${yen(v.total)}</div><p>valor total estimado da vitrine</p>`:""}
+  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard${i===0&&c.estimado>0?" destaque":""}">
+   <img src="${c.foto}" alt="${esc(c.nome)}"><div class="bd">
+   ${i===0&&c.estimado>0?`<div class="kicker2">★ Destaque da prateleira</div>`:""}
+   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
+   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div>
+   <div class="ed">${esc(c.jogo||"")}${c.cod?" · "+esc(c.cod):""}</div>
+   ${c.estimado>0?`<div class="preco">${yen(c.estimado*(c.qtd||1))}</div>
+   <div class="fonte">${c.refFonte?`referência: ${esc(c.refFonte)} · ${esc(c.refData||"")}`:"estimado do dono, sem fonte de mercado"}</div>`
+   :`<div class="preco" style="color:#6e6e73">Sem valor conferido</div>`}
+   </div></article>`).join("")}</div>
+  <p style="margin-top:16px"><a href="${location.pathname}" style="text-decoration:underline;font-weight:700">Montar minha própria coleção ›</a></p>
+ </section>`;
+ $("visitaSec").scrollIntoView()}
+function renderQuentes(){const L=DADOS.filter(c=>c.preco!=null&&c.vendas!=null)
+ .sort((a,b)=>b.vendas-a.vendas).slice(0,3);
+ $("hotlist").innerHTML=L.map((c,i)=>`<button class="hot" onclick="abrir('${c.id}')">
+  <div class="pos">#${i+1} · ${c.vendas} vendas na fonte</div>
+  <div class="nome">${c.nome}</div><div class="ed">${c.jp} · ${c.cod} · ${c.cond}</div>
+  <div class="preco">${yen(c.preco)}</div>
+  <div class="bs"><span>Venda<b>${c.ask!=null?yen(c.ask):"NÃO DIZ"}</b></span><span>Compra<b>${c.bid!=null?yen(c.bid):"NÃO DIZ"}</b></span></div>
+  <div class="fonte">${c.fonte} · ${c.data}</div></button>`).join("")}
+$("btnBackup").onclick=guardarBackup;
+$("btnRestaurar").onclick=()=>$("backupFile").click();
+$("backupFile").onchange=e=>{if(e.target.files[0])restaurarBackup(e.target.files[0]);e.target.value=""};
+$("btnVisita").onclick=()=>$("visitaDlg").showModal();
+$("visitaClose").onclick=()=>$("visitaDlg").close();
+$("btnGerarVisita").onclick=gerarVisita;
+$("btnCopiarVisita").onclick=async()=>{try{await navigator.clipboard.writeText($("vLink").value);
+ $("vMsg").textContent="Link copiado. Manda pra quem você quer deixar visitar."}
+ catch(e){$("vLink").select();$("vMsg").textContent="Selecione e copie o link acima."}};
+renderQuentes();mostrarVisita();
+
 window.__colecaoPronta=true;
 carregarMinhas();
 
