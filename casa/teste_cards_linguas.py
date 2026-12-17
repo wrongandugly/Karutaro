@@ -22,15 +22,15 @@ confere('href="../en/cards/"' in pt and 'href="../ja/cards/"' in pt,
 
 marcadores = {
  "ja": ["本物のカードに", "マイコレクション", "確認済みの価格なし", "記載なし",
-        "写真が端末の外に出ることはありません", "パックを開ける", "サンプルカードで試す"],
+        "写真が端末の外に出ることはありません", "パックを開ける", "サンプルカードで試す", "バックアップを保存", "今熱いカード"],
  "en": ["Real cards.", "My collection", "No verified value", "NOT STATED",
-        "the photo never leaves your device", "Open a pack", "Try a sample card"],
+        "the photo never leaves your device", "Open a pack", "Try a sample card", "Save backup", "Hot cards right now"],
 }
 residuos = ["Adicionar minha carta", "sem valor conferido",
             "NÃO DIZ", "Catálogo", "Buscar na minha", "Salvar na minha",
             "Testar com carta de exemplo", "Abrir pack (5 cartas)",
             "Valor da coleção", "Identificar no aparelho",
-            "Estado A", "Na mesma loja", "Sem foto ainda", "SEM FOTO", "Lista compacta", "Room in Portuguese", "部屋は現在ポルトガル語です"]
+            "Estado A", "Na mesma loja", "Sem foto ainda", "SEM FOTO", "Lista compacta", "Guardar backup", "Cartas quentes agora", "Visita à coleção", "Room in Portuguese", "部屋は現在ポルトガル語です"]
 base = {c["id"]: c for c in dados(pt)}
 for lang, marcas in marcadores.items():
     html = ler(f"casa/{lang}/cards/index.html")
@@ -67,6 +67,9 @@ if shutil.which("node"):
     r = subprocess.run(["node", os.path.join(RAIZ, "casa/teste_collect_pack.mjs")],
                        capture_output=True, text=True)
     confere(r.returncode == 0, "detector de pack: 5 cartas = 5 caixas, mesa vazia = 0")
+    r = subprocess.run(["node", os.path.join(RAIZ, "casa/teste_collect_backup.mjs")],
+                       capture_output=True, text=True)
+    confere(r.returncode == 0, "backup ida-e-volta + link de visita sem coleção local")
 else:
     print("aviso: node ausente, detector de pack nao testado")
 
