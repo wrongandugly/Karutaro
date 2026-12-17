@@ -76,4 +76,28 @@ confere(vazia.length === 0, `mesa vazia -> 0 caixas, nunca inventa (veio ${vazia
 const uma = detectarVarias(cena([[400, 240]]), 5);
 confere(uma.length === 1, `1 carta -> 1 caixa (veio ${uma.length})`);
 
+/* Guia + toque (2026-12-17, foto torta do Fabricio: 5 cartas, 4 caixas erradas).
+   Guia recorta por posicao; toque nasce onde ele toca. Foto real fora do repo. */
+const fnGT = html.slice(html.indexOf('function guiaPontos'), html.indexOf('function detectarVarias'));
+const { guiaPontos, toquePontos } = eval(fnGT + '; ({guiaPontos, toquePontos})');
+const guia = guiaPontos();
+confere(guia.length === 5, `guia tem 5 lugares (veio ${guia.length})`);
+confere(guia.every(q => q.every(pt => pt.x >= 0 && pt.x <= 1 && pt.y >= 0 && pt.y <= 1)),
+  'guia inteira dentro da foto');
+/* centros aproximados das 5 cartas da foto torta dele */
+const toques = [[.30,.55],[.68,.58],[.26,.75],[.54,.79],[.82,.79]];
+const caixas = toques.map(([x,y]) => toquePontos(x, y, .75));
+confere(caixas.length === 5, '5 toques -> 5 recortes, sem caixa inventada');
+caixas.forEach((q,i) => {
+  const [cx,cy] = toques[i];
+  confere(q[0].x <= cx && cx <= q[2].x && q[0].y <= cy && cy <= q[2].y,
+    `recorte ${i+1} contem o toque`);
+  const prop = (q[2].x-q[0].x) / ((q[2].y-q[0].y) / .75);
+  confere(Math.abs(prop - .716) < .02, `recorte ${i+1} com proporcao de carta (${prop.toFixed(3)})`);
+});
+confere(html.includes('btnPackGuia') && html.includes('btnPackToque'),
+  'sala oferece guia e toque');
+confere(!html.includes('const dets=detectarVarias(cv,5)'),
+  'foto nova nao cai mais no detector automatico');
+
 process.exit(falhas ? 1 : 0);
