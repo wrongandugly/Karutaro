@@ -5,20 +5,20 @@
 <title>COLLECT IT — 確かめたカード相場 · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -364,6 +364,37 @@ dialog#visitaDlg{max-width:560px}
 .vform input[type=text]{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px;font-size:16px}
 .vform .chk{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
 .vform textarea{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:11px;font-size:12.5px;min-height:74px;margin-top:12px}
+
+/* ===== Reforma 2026-12-17c: site de colecao, cor e raridade ===== */
+body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
+.hero{background:linear-gradient(115deg,#2b0a3d 0%,#7c1d3f 42%,#c2410c 78%,#f59e0b 130%)}
+.heroin{background:radial-gradient(560px 260px at 88% 0%,rgba(245,179,1,.38),transparent 62%),linear-gradient(90deg,rgba(20,4,28,.72),rgba(20,4,28,.08) 72%)}
+.hero h1{font-size:clamp(38px,7vw,68px);text-transform:uppercase}
+.hero .kicker{color:#ffd60a}
+.badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.sec h2{position:relative;padding-left:16px}
+.sec h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:3px;background:linear-gradient(180deg,#e60012,#f59e0b,#7c3aed)}
+.stat{border-top:5px solid #f59e0b}.stat:nth-child(3){border-top-color:#0ea5e9}.stat:nth-child(4){border-top-color:#7c3aed}
+.stat.dark{background:linear-gradient(140deg,#1c0b2e,#4c1d95 58%,#9a3412);border-color:transparent}
+.mycard{border-top:5px solid #d2d2d7}
+.mycard.rar-rara{border-top-color:#7c3aed}.mycard.rar-topo{border-top-color:#f5b301;box-shadow:0 10px 28px rgba(245,179,1,.22)}
+.rar.rar-comum{background:#eef0f3;color:#5b6470}
+.rar.rar-rara{background:#ede9fe;color:#5b21b6}
+.rar.rar-topo{background:linear-gradient(90deg,#f5b301,#ffd60a);color:#4a2c00}
+.rar.rar-desconhecida{background:#fff4e5;color:#b45309}
+.preco.vale{color:#5b21b6}.preco.comum{color:#6e6e73;font-size:16px}
+.hotlist{align-items:stretch}
+.hot{position:relative;overflow:hidden;border-top:8px solid #c0c6ce}
+.hot::after{content:"";position:absolute;inset:auto -30% -55% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.35),transparent 65%)}
+.hot>*{position:relative;z-index:1}
+.hot:first-child{border-top-color:#f5b301;background:linear-gradient(160deg,#2a1602,#6b3a08 62%,#3a2410)}
+.hot:nth-child(2){border-top-color:#c0c6ce}.hot:nth-child(3){border-top-color:#cd7f32}
+.hot .pos{font-size:14px}
+.vcard.rar-topo{outline:3px solid #f5b301}.vcard.rar-rara{outline:2px solid #c4b5fd}
+.toolbar .abtn{background:linear-gradient(90deg,#e60012,#c2410c)}
+.fab{background:linear-gradient(90deg,#7c3aed,#e60012)}
+@media(max-width:640px){.hero h1{font-size:40px}.hot:first-child{order:-1}}
+@media(prefers-reduced-motion:reduce){.hot,.mycard{transition:none}}
 </style><style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -377,16 +408,16 @@ dialog#visitaDlg{max-width:560px}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-ja.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span></span></span></div></header>
 
@@ -395,7 +426,7 @@ dialog#visitaDlg{max-width:560px}
 <h1>本物のカードに、<br>本物の相場を。</h1>
 <p>実在するコレクションカードのカタログ。ポケモン、ワンピース、遊戯王、スポーツまで。相場価格・状態・価格の推移・検品を載せ、どの価格にも<b style="color:#fff">出典と日付</b>があります。出典に書かれていなければ、このページは<b style="color:#fff">「記載なし」</b>と言います。相場を作り話にすることはありません。</p>
 <div><button class="cta" onclick="abrirEditor()">＋ マイカードを追加</button><button class="cta2" onclick="document.getElementById('minha').scrollIntoView({behavior:'smooth'})">マイコレクションを見る</button></div>
-<div class="badges"><span class="badge">✓ 発送前に<b>検品</b></span><span class="badge">状態 <b>A〜D · PSA</b></span><span class="badge">価格の推移は<b>出典付き</b></span><span class="badge">購入手数料 <b>0円</b>*</span></div>
+<div class="badges"><span class="badge">★ <b>レアリティ</b>が価格を仕分ける</span><span class="badge">状態 <b>A〜D · PSA</b></span><span class="badge">価格の推移は<b>出典付き</b></span><span class="badge">購入手数料 <b>0円</b>*</span></div>
 </div></section>
 
 <main class="wrap">
@@ -506,29 +537,6 @@ dialog#visitaDlg{max-width:560px}
 <div class="hotlist" id="hotlist"></div>
 <p class="priv">ここの買いと売りは、各カードに引用した出典の読み取りで、日付付きです。相場は毎日変わります。出典に書かれていなければ「記載なし」のままです。記載なし.</p>
 
-<div class="search">
-<input type="search" id="q" placeholder="カード・弾・コードを検索…（例：リザードン、OP01-120）" aria-label="検索">
-<select id="ord" aria-label="並び替え"><option value="vendas">取引が多い順</option><option value="maior">価格が高い順</option><option value="menor">価格が安い順</option><option value="var">変動が大きい順</option></select>
-<select id="preco" aria-label="価格帯"><option value="0">価格を問わない</option><option value="10000">1万円まで</option><option value="50000">5万円まで</option><option value="200000">20万円まで</option><option value="99999999">20万円超</option></select>
-</div>
-<div class="chips" id="jogos"></div>
-<div class="chips" id="rars"></div>
-
-<div class="sec"><h2>参考カタログ</h2><span id="conta"></span></div>
-<p class="priv" style="margin:0 0 14px">あえてコンパクトなリストです。本物の写真がないカードに大きな棚はあげません。行をタップすると価格・出典・日付・推移が見えます。</p>
-<div class="catlist" id="grid"></div>
-
-<div class="sec"><h2>ランキング — 取引が多い順</h2><span>出典に記録された成約数で</span></div>
-<div class="rank" id="rank"></div>
-
-
-<div class="sec"><h2>検品の仕組み</h2><span>日本で実証済みのやり方</span></div>
-<div class="how">
-<article><div class="passo">ステップ1</div><h3>売り手が家へ送る</h3>カードは買い手へ直接は行きません。まず検品を通ります。日本最大のカードマーケットプレイスのやり方で、この部屋の設計も同じです。</article>
-<article><div class="passo">ステップ2</div><h3>本物かどうか＋状態</h3>公開の物差しで本物かどうかと状態を確かめます。<b>A</b> すばらしい · <b>B</b> 軽い傷 · <b>C</b> 目立つ傷 · <b>D</b> 大きな傷。鑑定済みカード（PSA/BGS/ARS）はケースの中のまま、証明書番号と一緒に確かめます。</article>
-<article><div class="passo">ステップ3</div><h3>そのあとで、買い手へ</h3>通れば印付きで進みます。通らなければ取引は成立せず、お金は戻ります。このページの印は仕組みの説明です。本当の取引はまだここでは動きません。</article>
-<article><div class="passo">家のルール</div><h3>出典＋日付、なければ記載なし</h3>確かめた出典のない価格は相場として入りません。確かめた価格のないカードは<b>「記載なし」</b>と出ます。この版の売買の申し出は<b>表示付きのシミュレーション</b>です。</article>
-</div>
 </main>
 
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="閉じる">✕</button><div class="det" id="det"></div></dialog>
@@ -562,36 +570,11 @@ dialog#visitaDlg{max-width:560px}
 <script>
 const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — PSA10の直近の成約", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — PSA10の直近の成約", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — PSA10の成約", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK — 一般相場、11月25日のランキング", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "状態Aの平均 ¥60,561 — PSA10は2.52倍"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "状態Aの平均 ¥96,669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "状態A ¥1,318 → PSA10は19.27倍"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — PSA10の平均（1〜9月）", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK — 一般相場、11月25日", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "blastoise-ar", "jogo": "Pokémon", "nome": "カメックス", "jp": "カメックス AR", "cod": "M7 081/078", "ed": "Aura Seeker (ハドウシーカー)", "rar": "AR", "cond": "A (美品)", "preco": 1380, "var": 27.8, "fonte": "Card Rush（Tokyo Card Report経由）— 日本の店の販売価格、税込、状態タグなしの標準出品、在庫1", "data": "2026-12-11", "cor": "#2563eb", "hist": [["2026-11-27", 1080], ["2026-12-11", 1380]], "ask": 1380, "bid": null, "vendas": null, "nota": "同じ店では発売時（11月27日）に¥1,080でした。日本の店頭価格です。海外では同じカードがドルでもっと高く取引されています。"}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "スポーツ", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
 const yen=v=>v==null?"—":"¥"+v.toLocaleString("ja-JP");
-let jogo="すべて",rar="すべて",favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
-const grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
-function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${v}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));}
+let favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
+const dlg=document.getElementById("dlg");
 function varHtml(c){if(c.var==null)return `<span class="var flat">変動：記載なし</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
 function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">本物の写真は見た人から — 家のプレースホルダー</div></div>`}
-function cardHtml(c){const fav=favs.has(c.id);
-return `<article class="catrow" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="${c.nome}を開く">
-<div class="catthumb" style="background:linear-gradient(155deg,${c.cor},#111)"><span>${c.cod}</span><span>${c.rar}</span></div>
-<div><span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
-<div class="nome">${c.nome} <button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="お気に入り">${fav?"♥":"♡"}</button></div>
-<div class="ed">${c.jp} · ${c.ed}</div>
-${c.preco!=null?`<div class="fonte">${c.fonte} · ${c.data}</div>`:`<div class="fonte">確かめた出典がまだありません。相場は作り話にしません。</div>`}
-</div>
-<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}<div class="bs">売り ${c.ask!=null?yen(c.ask):"記載なし"}<br>買い ${c.bid!=null?yen(c.bid):"記載なし"}</div>`:`<div class="naodiz">価格：「記載なし」</div>`}</div>
-</article>`}
-function render(){
- chips(document.getElementById("jogos"),["すべて",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
- chips(document.getElementById("rars"),["すべて",...new Set(DADOS.map(c=>c.rar))],rar,v=>{rar=v;render()});
- const q=document.getElementById("q").value.toLowerCase(),ord=document.getElementById("ord").value,pf=+document.getElementById("preco").value;
- let L=DADOS.filter(c=>(jogo==="すべて"||c.jogo===jogo)&&(rar==="すべて"||c.rar===rar)
-   &&(!q||(c.nome+" "+c.jp+" "+c.cod+" "+c.ed).toLowerCase().includes(q))
-   &&(!pf||(c.preco!=null&&(pf>9000000?c.preco>200000:c.preco<=pf))));
- const s={vendas:(a,b)=>(b.vendas||0)-(a.vendas||0),maior:(a,b)=>(b.preco||0)-(a.preco||0),menor:(a,b)=>(a.preco??1e12)-(b.preco??1e12),var:(a,b)=>Math.abs(b.var||0)-Math.abs(a.var||0)};
- L.sort(s[ord]);
- grid.innerHTML=L.length?L.map(cardHtml).join(""):`<div class="empty">その条件のカードはありません。<b>「記載なし」</b>も答えのひとつです。</div>`;
- document.getElementById("conta").textContent=`${DADOS.length}枚中${L.length}枚 · 価格と出典があるのは${DADOS.filter(c=>c.preco!=null).length}枚`;
- const R=[...DADOS].filter(c=>c.vendas).sort((a,b)=>b.vendas-a.vendas).slice(0,6);
- document.getElementById("rank").innerHTML=R.map((c,i)=>`<div onclick="abrir('${c.id}')"><span class="n">${i+1}</span><div class="t"><b>${c.nome}</b><span>${c.cod} · ${c.cond} · 出典で${c.vendas}件の成約</span></div><b>${yen(c.preco)}</b></div>`).join("");
- if(window.__colecaoPronta)renderMinhas();
-}
+function render(){if(window.__colecaoPronta)renderMinhas()}
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("collect-favs",JSON.stringify([...favs]));render();}
 function chart(c){
  if(!c.hist||c.hist.length<2)return `<p class="sim">価格の推移：${c.hist&&c.hist.length?"出典にあるのは1点だけ（"+c.hist[0][0]+"、"+yen(c.hist[0][1])+"）。グラフには系列が必要です。今は記載なし。":"確かめた系列はありません。記載なし。"}</p>`;
@@ -621,7 +604,6 @@ function abrir(id){const c=DADOS.find(x=>x.id===id),fav=favs.has(id);
  <p class="sim">Bid/askは出典のある直近価格から出したもので、体験を見せるためだけです。本当の申し出ではありません。</p>
  </div>`;
  dlg.showModal();}
-["q","ord","preco"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
 
@@ -660,15 +642,29 @@ function referenciaPara(cat,cond){
  if(cat&&cat.preco!=null&&precos[cond]!=null)
   return {valor:precos[cond],fonte:cat.fonte,data:cat.data,cond,catId:cat.id};
  return null}
+
+/* TRIAGEM-RARIDADE-INICIO */
+function nivelRaridade(r){const t=String(r||"").toUpperCase().replace(/[^A-Z]/g,"");
+ if(!t)return "desconhecida";
+ if(["C","U","COMUM","COMMON","UNCOMMON","INCOMUM"].includes(t))return "comum";
+ if(["SAR","UR","MUR","SEC","SECP","QCSE","HR","SSR","CSR","CHR","SA","SP","SRSP","LP"].includes(t))return "topo";
+ if(["R","RR","AR","SR","HOLO","HOLOGRAPHIC","RC","P","PROMO"].includes(t))return "rara";
+ return "desconhecida"}
+function rarClasse(r){return "rar-"+nivelRaridade(r)}
+function triagemValor(c){const n=nivelRaridade(c&&c.rar);
+ if(n==="comum")return {nivel:n,label:"目立つ価値なし",nota:"コモンのレアリティ — 価格はあえて確認せず、合計の外です。見積を入れたければ編集してください。"};
+ if(n==="rara"||n==="topo")return {nivel:n,label:"確認する価値あり",nota:"確認する価値のあるレアリティですが、出典のある価格はまだありません。確認できるまで合計の外です。作り話はありません。"};
+ return {nivel:n,label:"確認済みの価格なし",nota:"レアリティが読めていません。合計の外です。仕分けできるようレアリティを入れてください。"}}
+/* TRIAGEM-RARIDADE-FIM */
 const valorCarta=c=>(c.estimado>0?c.estimado:0)*(c.qtd||1);
 function renderMinhas(){
  myUrls.forEach(u=>URL.revokeObjectURL(u));myUrls=[];
  const tot=minhas.reduce((t,c)=>t+valorCarta(c),0),pago=minhas.reduce((t,c)=>t+(c.pago||0)*(c.qtd||1),0);
- const semValor=minhas.filter(c=>!(c.estimado>0)).length;
+ const semValor=minhas.filter(c=>!(c.estimado>0));const valeConferir=semValor.filter(c=>["rara","topo"].includes(nivelRaridade(c.rar))).length;const semRelevante=semValor.filter(c=>nivelRaridade(c.rar)==="comum").length;
  const n=minhas.reduce((t,c)=>t+(c.qtd||1),0),jogos=new Set(minhas.map(c=>c.jogo)).size;
  const dif=tot-pago;
  $("mystats").innerHTML=`
-  <div class="stat dark"><small>コレクションの価値</small><b>${tot>0?yen(tot):"確認済みの価格なし"}</b><span>見積の合計${semValor?` · 確認済みの価格がないカード${semValor}枚は合計の外`:""}</span></div>
+  <div class="stat dark"><small>コレクションの価値</small><b>${tot>0?yen(tot):"確認済みの価格なし"}</b><span>見積の合計${valeConferir?` · 確認する価値あり${valeConferir}枚`:""}${semRelevante?` · 目立つ価値なし${semRelevante}枚`:""}</span></div>
   <div class="stat"><small>カード</small><b>${n}</b><span>${jogos}ゲーム · ${minhas.length}件の記録</span></div>
   <div class="stat"><small>払った合計</small><b>${yen(pago)}</b><span>あなたの数字で</span></div>
   <div class="stat"><small>見積 − 支払い</small><b class="${dif>0?"down":dif<0?"up":""}">${tot>0&&pago>0?(dif>0?"+":"")+yen(dif):"—"}</b><span>${tot>0&&pago>0?"上の数字で":"見積と支払いが必要です"}</span></div>`;
@@ -678,13 +674,13 @@ function renderMinhas(){
  L.sort(s[ord]);
  const comFoto=L.filter(c=>c.img),semFoto=L.filter(c=>!c.img);
  $("mygrid").innerHTML=comFoto.length?comFoto.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
-  <article class="mycard" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="${esc(c.nome)}を開く"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
-  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <article class="mycard ${rarClasse(c.rar)}" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="${esc(c.nome)}を開く"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
+  <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
   ${c.estimado>0?`<div class="preco">${yen(valorCarta(c))} <small>見積${c.qtd>1?"合計":""}</small></div>
   <div class="fonte">${c.refFonte?`参考：${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"あなたの見積、相場の出典なし"}${c.pago?` · 支払い ${yen(c.pago*(c.qtd||1))}`:""}</div>`
-  :`<div class="preco" style="color:#6e6e73">確認済みの価格なし</div>
-  <div class="fonte">コレクションの合計の外です。カードをタップして編集し、見積を入れてください${c.pago?` · 支払い ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
+  :`<div class="preco ${triagemValor(c).nivel==="comum"?"comum":"vale"}">${triagemValor(c).label}</div>
+  <div class="fonte">${triagemValor(c).nota}${c.pago?` Pago ${yen(c.pago*(c.qtd||1))}.`:""}</div>`}
   <div class="toque">タップで開く ›</div>
   </div></article>`}).join("")
  :`<div class="emptybox"><b>${minhas.length?"その検索では何もありません。":"コレクションは1枚の写真から始まります。"}</b><br>
@@ -693,7 +689,7 @@ function renderMinhas(){
    <button class="abtn ghost" onclick="cartaExemplo()">サンプルカードで試す</button>
    <button class="abtn ghost" onclick="abrirPack()">🎴 パックを開ける（5枚）</button></div>`;
  $("mydrawer").innerHTML=semFoto.length?`<details class="drawer"><summary>写真はまだ · ${semFoto.length}枚</summary>
-  ${semFoto.map(c=>`<div class="drow" onclick="abrirMinha('${c.id}')" tabindex="0" role="button" aria-label="${esc(c.nome)}を開く"><b>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</b><span>${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""} · ${esc(c.rar||"—")} · ${c.estimado>0?yen(valorCarta(c)):"確認済みの価格なし"}</span><span class="semfoto">写真なし</span></div>`).join("")}
+  ${semFoto.map(c=>`<div class="drow" onclick="abrirMinha('${c.id}')" tabindex="0" role="button" aria-label="${esc(c.nome)}を開く"><b>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</b><span>${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""} · ${esc(c.rar||"—")} · ${c.estimado>0?yen(valorCarta(c)):triagemValor(c).label}</span><span class="semfoto">写真なし</span></div>`).join("")}
   <p class="priv" style="margin:10px 2px 14px">写真のないカードは棚の外に置きます。コレクションが散らからないためです。行をタップして編集し、写真を追加してください。</p></details>`:"";
  const favsList=DADOS.filter(c=>favs.has(c.id));
  $("favline").innerHTML=favsList.length?`<b>カタログで追跡中：</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — 出典のある直近価格での見積： <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
@@ -715,13 +711,13 @@ window.abrirMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
  $("minhaDet").innerHTML=`
   ${minhaDetUrl?`<div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>`:`<div class="ph" style="padding:34px 18px;color:#6e6e73;font-weight:800">写真はまだありません</div>`}
   <div class="info">
-  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
   <h3>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</h3>
   <div class="sub" style="color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}<br>状態：${esc(condLabel(c.cond))}${c.qtd>1?` · 枚数：${c.qtd}`:""}</div>
   ${c.estimado>0?`<div class="bigpreco">${yen(valorCarta(c))}</div>
   <div class="fonte" style="font-size:12.5px">${c.qtd>1?`見積合計（1枚 ${yen(c.estimado)}）· `:"見積 · "}${c.refFonte?`参考：${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"あなたの見積、相場の出典なし"}</div>`
-  :`<div class="bigpreco" style="color:#6e6e73;font-size:24px">確認済みの価格なし</div>
-  <div class="fonte" style="font-size:12.5px">コレクションの合計の外です。編集して見積を入れるか、カードを読み取ってカタログの参考価格を引いてください。</div>`}
+  :`<div class="bigpreco" style="color:#5b21b6;font-size:24px">${triagemValor(c).label}</div>
+  <div class="fonte" style="font-size:12.5px">${triagemValor(c).nota}</div>`}
   <table><tr><th>買った価格</th><td>${c.pago?yen(c.pago*(c.qtd||1)):"未入力"}</td></tr>
   <tr><th>写真</th><td>あなたのもの、この端末で切り抜き</td></tr></table>
   <div class="acts">
@@ -1335,8 +1331,8 @@ function renderPackRank(){
        <div class="fonte">カタログと一致しました（${esc(limparNome(c.cat.nome))} · ${esc(c.cat.cod)}）が、価格は記載なしです。確かめた出典がありません。</div>`
      :c.cat?`<div class="semvalor">状態Aの確認済み価格なし</div>
        <div class="fonte">カタログには別の状態の価格があります（${esc(c.cat.cond)}：${yen(c.cat.preco)} · ${esc(c.cat.fonte)} · ${esc(c.cat.data)}）。パックの生カードは鑑定済みではないので、ランキングには入りません。</div>`
-     :`<div class="semvalor">確認済みの価格なし</div>
-       <div class="fonte">家のカタログと一致しません。価格ランキングの外です。当てずっぽうなしで。</div>`}
+     :`<div class="semvalor">${triagemValor(c).label}</div>
+       <div class="fonte">${triagemValor(c).nota} 家のカタログと一致しません。価格ランキングの外です。当てずっぽうなしで。</div>`}
     ${c.identStale?`<div class="fonte"><b>角を調整しました。</b>このカードを読み直すには、もう一度読み取るをタップしてください。</div>`:""}
     <div class="pflds">
      <div class="wide"><label>名前</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="確認／修正"></div>
@@ -1583,15 +1579,15 @@ function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/
   <h2>${esc(v.nome||"友だちのコレクション")}</h2>
   <p>他の人の棚を訪ねています。カードはその人の端末の中に住んでいます。このリンクは棚の写真だけです。価格には出典と日付があるか、確認済みの価格がないか。作り話にはなりません。確認済みの価格なし — nunca inventado.</p>
   ${v.mostrarValor&&v.total>0?`<div class="vtotal">${yen(v.total)}</div><p>棚の見積合計価値</p>`:""}
-  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard${i===0&&c.estimado>0?" destaque":""}">
+  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard ${rarClasse(c.rar)}${i===0&&c.estimado>0?" destaque":""}">
    <img src="${c.foto}" alt="${esc(c.nome)}"><div class="bd">
    ${i===0&&c.estimado>0?`<div class="kicker2">★ 棚の特集</div>`:""}
-   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
+   <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
    <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div>
    <div class="ed">${esc(c.jogo||"")}${c.cod?" · "+esc(c.cod):""}</div>
    ${c.estimado>0?`<div class="preco">${yen(c.estimado*(c.qtd||1))}</div>
    <div class="fonte">${c.refFonte?`referência: ${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"持ち主の見積、相場の出典なし"}</div>`
-   :`<div class="preco" style="color:#6e6e73">確認済みの価格なし</div>`}
+   :`<div class="preco vale">${triagemValor(c).label}</div><div class="fonte">${triagemValor(c).nota}</div>`}
    </div></article>`).join("")}</div>
   <p style="margin-top:16px"><a href="${location.pathname}" style="text-decoration:underline;font-weight:700">自分のコレクションを作る ›</a></p>
  </section>`;
@@ -1599,7 +1595,7 @@ function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/
 function renderQuentes(){const L=DADOS.filter(c=>c.preco!=null&&c.vendas!=null)
  .sort((a,b)=>b.vendas-a.vendas).slice(0,3);
  $("hotlist").innerHTML=L.map((c,i)=>`<button class="hot" onclick="abrir('${c.id}')">
-  <div class="pos">#${i+1} · 出典で${c.vendas}件の成約</div>
+  <div class="pos">${["🥇","🥈","🥉"][i]} #${i+1} · 出典で${c.vendas}件の成約</div><span class="rar ${rarClasse(c.rar)}">${c.rar}</span>
   <div class="nome">${c.nome}</div><div class="ed">${c.jp} · ${c.cod} · ${c.cond}</div>
   <div class="preco">${yen(c.preco)}</div>
   <div class="bs"><span>売り<b>${c.ask!=null?yen(c.ask):"記載なし"}</b></span><span>買い<b>${c.bid!=null?yen(c.bid):"記載なし"}</b></span></div>
@@ -1619,6 +1615,6 @@ window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。 Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。Againdexでは、公開する事実すべてに出典と日付があります。出典に書かれていなければ、当てずっぽうではなく「書かれていない」と言います。引用にはこのページのアドレスを使ってください。</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
