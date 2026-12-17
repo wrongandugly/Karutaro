@@ -1,40 +1,40 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-17** (corte de produção: 2026-12-16). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-17** (corte de produção: 2026-12-17). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **1636**
-- Amostra revisada: **24** (alto risco: 1 · teto da rodada: 24)
+- Candidatos na produção desde o corte: **427**
+- Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
 - Leituras de fonte: 22 · chamadas de olho: 0 (teto 0)
-- **Concordância: 100.0%** (6 concordam · 0 viraram dúvida · 18 sem conferência)
+- **Concordância: 100.0%** (10 concordam · 0 viraram dúvida · 14 sem conferência)
 
 ## A amostra, item a item
 
-- ✓ concorda — correção impacto — シートピアなあど (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 占冠村 (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 道の駅 燕趙園 (鳥取県東伯郡湯梨浜町) (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 新郷村ふるさと活性公社 | まるまる新郷 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 草津運動茶屋公園 (Pode levar cachorro? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅東松島 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 豊平どんぐり村 (広島県山県郡北広島町) (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅三本木　やまなみ (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Pode levar cachorro? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 山田町役場 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 十和田湖国立公園協会 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅 厚岸グルメパーク (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 山田町役場 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅 赤城の恵 (Pode pernoitar no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 応徳温泉くつろぎの湯 (Cachorro pode entrar? Tem dog run?) (fonte_nao_respondeu: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ftp.kurumatabi.com'. (_ssl.c:1011)>)
-- ✓ concorda — ficha — みやこ (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅ひない とっと館 (Estação está fechada?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
-- · sem conferência — ficha — 道の駅ひろさき サンフェスタいしかわ (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 「道の駅」やまびこ館 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 - · sem conferência — ficha — 道の駅よしおか温泉 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 十和田市役所 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅東松島 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 森町 道の駅YOU・遊・もり (Cachorro pode entrar e tem área própria?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 岩手県宮古市 (Estação está fechada?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — Warner Bros. Studio Tour (Horários e dias de fechamento) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 羽後町観光物産協会 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅いわて北三陸 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅奥入瀬 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — アユ躍る清流と甲子柿の里　道の駅釜石仙人峠 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 道の駅よしおか温泉 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 道の駅三田貝分校 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 思川 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 道の駅 ぐりーんふらわー牧場・大胡 (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- · sem conferência — ficha — 道の駅 上野 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 赤城の風が、ぼくらを自由にする (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- · sem conferência — ficha — 道の駅かづの あんとらあ (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 国道292号線沿い（応徳温泉くつろぎの湯・お宿 花まめ） (Tem banho ou onsen? Quanto custa?) (fonte_nao_respondeu: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ftp.kurumatabi.com'. (_ssl.c:1011)>)
+- ✓ concorda — ficha — 岩手県宮古市 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅おが (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — HeadlineLogic News Portal (Tem banho ou onsen?) (fonte_nao_respondeu: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
+- · sem conferência — ficha — 「道の駅」やまびこ館 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 一関市内の「道の駅」 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅　いかりがせき　「津軽関の庄」 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 
 ## Dúvidas abertas (24)
 
@@ -239,6 +239,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-16 | 0 | 0 | 0 | 0 | — |
 | 2026-12-16 | 1 | 1 | 0 | 0 | 100.0% |
 | 2026-12-17 | 24 | 6 | 0 | 18 | 100.0% |
+| 2026-12-17 | 24 | 10 | 0 | 14 | 100.0% |
 
 ## Limites declarados
 
