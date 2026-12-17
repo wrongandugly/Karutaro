@@ -266,6 +266,7 @@ dialog#packDlg{max-width:980px}
 .packbox.sel{border-color:#e60012}
 .packbox b{position:absolute;top:-13px;left:-9px;background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .packbox.sel b{background:#e60012}
+.packguia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.packguia i{aspect-ratio:.716;border:2.5px dashed #7c3aed;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#7c3aed;background:rgba(124,58,237,.07);font-size:20px}.packguia i:nth-child(4){grid-column:1}.packmodos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.packmodos .btn{min-height:52px}.packmodos .btn.ativo{outline:3px solid #111;outline-offset:2px}
 .packstatus{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#f5f5f7;color:#1d1d1f}
 .packstatus.warn{border:1px solid #ffd60a;background:#fffbe6}
 .packstatus.ok{border:1px solid #30d158;background:#f2fbf5}
@@ -513,7 +514,8 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Fechar">✕</button>
 <div class="packwrap">
 <h3>🎴 Abrir pack — qual carta vale mais?</h3>
-<div class="sub">Tire uma foto das cartas do pack <b>lado a lado, sem sobrepor</b>, sobre uma mesa de cor diferente. A página acha cada carta, corta, identifica no aparelho e ordena pelo <b>valor de referência conferido</b> do catálogo da casa — com fonte e data. Carta sem valor conferido fica fora do ranking de preço: nunca ¥0, nunca chute. A foto não sai do aparelho.</div>
+<div class="sub"><b>Guia primeiro:</b> ponha as 5 cartas como o desenho, 3 em cima e 2 embaixo, sem sobrepor, e fotografe de frente. A página recorta pelas posições da guia, sem adivinhar. Foto antiga ou torta? Use o <b>toque</b>: toque em cada carta e ela recorta ao redor do toque. Depois identifica no aparelho e ordena pelo <b>valor de referência conferido</b>, com fonte e data. A foto não sai do aparelho.</div>
+<div class="packguia" aria-label="Guia de posição das 5 cartas"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Toque pra escolher a foto do pack</b><br>5 cartas lado a lado, inteiras no quadro<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
@@ -521,7 +523,12 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="abtn ghost" id="btnPackManual" type="button" hidden>＋ Carta que faltou</button>
 <button class="abtn ghost" id="btnPackTrocar" type="button" hidden>Trocar foto</button>
 </div>
+<div class="packmodos" id="packModos" hidden>
+<button class="btn buy" id="btnPackGuia" type="button">Recortar pela guia · 5 cartas</button>
+<button class="btn sell" id="btnPackToque" type="button">Tocar nas cartas</button>
+</div>
 <div class="packstage" id="packStage" hidden><img id="packImg" alt="Foto do pack com várias cartas"></div>
+<div class="packbtns" id="packIdentBtns" hidden><button class="btn buy" id="btnPackIdentificar" type="button">Identificar as cartas recortadas</button></div>
 <div class="packstatus" id="packStatus" hidden></div>
 <div class="packrank" id="packRank"></div>
 <div class="packbtns" id="packBtns" hidden>
@@ -1122,6 +1129,16 @@ $("btnIdent").onclick=async()=>{
 /* ===== Modo pack: varias cartas numa foto, ranking por valor conferido =====
    Deteccao multipla (retangulos em pe, sem sobreposicao), corte e OCR
    reaproveitando planificar/ocrPass/buscarReferencia. Tudo no aparelho. */
+/* Guia 3+2: recorte por posicao, sem detector adivinhando (2026-12-17).
+   Toque de reserva: sem toque, sem carta; caixa nasce no toque com
+   proporcao de carta e fica ajustavel pelos pontos vermelhos. */
+function guiaPontos(){
+ const slot=(x,y)=>{const w=.30,h=.42;return[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}]};
+ return [slot(.03,.04),slot(.35,.04),slot(.67,.04),slot(.18,.52),slot(.52,.52)]}
+function toquePontos(cx,cy,aspecto){
+ const w=.28,h=Math.min(.94,w*aspecto*1.397);
+ const x=Math.min(1-w,Math.max(0,cx-w/2)),y=Math.min(1-h,Math.max(0,cy-h/2));
+ return[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}]}
 function detectarVarias(srcCanvas,maxN){
  const W=560,H=Math.max(120,Math.round(srcCanvas.height*W/srcCanvas.width));
  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -1257,7 +1274,7 @@ async function identificarCartaPack(card){
   conf:{nome:nomeConf,numero:numConf,rar:rarConf}};
 }
 const RAR_RANK={"SEC-P":100,"SR-SP":95,"SAR":90,"CSR":85,"CHR":82,"SSR":80,"QCSE":78,"SEC":75,"UR":72,"HR":70,"SR":65,"AR":60,"SA":58,"RR":55,"SP":50,"RC":45,"R":30,"U":20,"C":10};
-let pack={src:null,cartas:[],sel:-1,rodando:false};
+let pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
 function packStatus(txt,cls){const s=$("packStatus");s.hidden=false;
  s.className="packstatus "+(cls||"");s.innerHTML=txt}
 function packRefDe(c){
@@ -1400,18 +1417,17 @@ async function carregarPack(file){
  const cv=document.createElement("canvas");
  cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
- pack={src:cv,cartas:[],sel:-1,rodando:false};
+ pack={src:cv,cartas:[],sel:-1,rodando:false,modo:""};
  $("packImg").src=cv.toDataURL("image/jpeg",.88);
- $("packDrop").hidden=true;$("packStage").hidden=false;
+ $("packDrop").hidden=true;$("packStage").hidden=false;$("packModos").hidden=false;
+ $("packIdentBtns").hidden=true;$("packRank").innerHTML="";$("packBtns").hidden=true;
  $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
- const dets=detectarVarias(cv,5);
- pack.cartas=dets.map(d=>({pontos:d.pontos,nome:"",jogo:"",rar:"",cod:"",hp:"",
-  parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null}));
- await processarPack();
+ desenharPackStage();
+ packStatus("<b>Foto carregada.</b> Se as cartas estão como o desenho da guia, toque em <b>Recortar pela guia</b>. Se a foto está torta, toque em <b>Tocar nas cartas</b> e toque em cada carta, uma por uma.");
 }
 window.abrirPack=()=>{
- pack={src:null,cartas:[],sel:-1,rodando:false};
- $("packDrop").hidden=false;$("packStage").hidden=true;
+ pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
+ $("packDrop").hidden=false;$("packStage").hidden=true;$("packModos").hidden=true;$("packIdentBtns").hidden=true;
  $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
  $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
  const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
@@ -1420,6 +1436,30 @@ $("packDlg").addEventListener("click",e=>{if(e.target===$("packDlg"))$("packDlg"
 $("packDrop").onclick=()=>$("packFile").click();
 $("packDrop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("packFile").click()}};
 $("btnPackTrocar").onclick=()=>$("packFile").click();
+function novaCartaPack(pontos){return{pontos,nome:"",jogo:"",rar:"",cod:"",hp:"",
+ parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null}}
+$("btnPackGuia").onclick=()=>{
+ if(!pack.src)return;pack.modo="guia";
+ pack.cartas=guiaPontos().map(novaCartaPack);pack.sel=-1;
+ desenharPackStage();pack.cartas.forEach((c,i)=>recortarCartaPack(i));renderPackRank();
+ $("packIdentBtns").hidden=false;
+ packStatus("<b>5 recortes pela guia.</b> Confira as caixas verdes: se alguma carta ficou fora do lugar, arraste os cantos em <b>Ajustar cantos</b>. Depois toque em Identificar.")};
+$("btnPackToque").onclick=()=>{
+ if(!pack.src)return;pack.modo="toque";pack.cartas=[];pack.sel=-1;
+ desenharPackStage();renderPackRank();$("packIdentBtns").hidden=true;$("packBtns").hidden=true;
+ packStatus("<b>Toque em cada carta, uma por uma.</b> Cada toque cria um recorte com proporção de carta. Sem toque, sem carta — nada inventado.")};
+$("packStage").addEventListener("click",e=>{
+ if(pack.modo!=="toque"||!pack.src||e.target.closest(".handle"))return;
+ if(pack.cartas.length>=5){packStatus("<b>Já são 5 cartas.</b> Remova uma se tocou errado, ou toque em Identificar.","warn");return}
+ const r=$("packStage").getBoundingClientRect();
+ const cx=(e.clientX-r.left)/r.width,cy=(e.clientY-r.top)/r.height;
+ pack.cartas.push(novaCartaPack(toquePontos(cx,cy,pack.src.width/pack.src.height)));
+ pack.sel=pack.cartas.length-1;
+ desenharPackStage();recortarCartaPack(pack.sel);renderPackRank();
+ $("packIdentBtns").hidden=false;
+ packStatus(`<b>${pack.cartas.length} de 5 cartas marcadas.</b> Toque na próxima, ou ajuste os cantos da última se o recorte ficou torto.`)});
+$("btnPackIdentificar").onclick=async()=>{
+ if(!pack.cartas.length)return;$("packIdentBtns").hidden=true;await processarPack()};
 $("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile").files[0])};
 ["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
  $("packDrop").classList.toggle("over",ev==="dragover");
