@@ -156,8 +156,6 @@ dialog#editor{max-width:980px}
 .stage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage img{display:block;width:100%;height:auto;pointer-events:none}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.handle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(230,0,18,.92);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab;touch-action:none;padding:0;z-index:3}
-.handle:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
 .edbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .edbtns button{border:1px solid #48484a;background:#1c1c1e;color:#fff;border-radius:999px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
 .detectmsg{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#1c1c1e;color:#e5e5ea}
@@ -263,9 +261,7 @@ dialog#packDlg{max-width:980px}
 .packstage{position:relative;border-radius:14px;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:12px}
 .packstage img{display:block;width:100%;height:auto;pointer-events:none}
 .packbox{position:absolute;border:2.5px solid #30d158;border-radius:8px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.packbox.sel{border-color:#e60012}
 .packbox b{position:absolute;top:-13px;left:-9px;background:#30d158;color:#fff;font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
-.packbox.sel b{background:#e60012}
 .packlaco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.packlaco polyline{fill:rgba(124,58,237,.14);stroke:#7c3aed;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .packguia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.packguia i{aspect-ratio:.716;border:2.5px dashed #7c3aed;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#7c3aed;background:rgba(124,58,237,.07);font-size:20px}.packguia i:nth-child(4){grid-column:1}.packmodos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.packmodos .btn{min-height:52px}.packmodos .btn.ativo{outline:3px solid #111;outline-offset:2px}
 .packstatus{margin-top:12px;font-size:13.5px;line-height:1.55;border-radius:12px;padding:11px 13px;background:#f5f5f7;color:#1d1d1f}
@@ -463,15 +459,15 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <div class="edgrid">
 <div class="edleft">
 <h3>1 · Foto e corte</h3>
-<p>Suba a foto da carta. A página tenta achar os 4 cantos e planificar a carta sobre fundo limpo, estilo foto de produto. Se errar, arraste os pontos vermelhos até os cantos de verdade.</p>
+<p>Suba a foto da carta e <b>desenhe um laço em volta dela</b> — pode estar torta. A máquina enquadra a carta inteira sozinha, endireita e identifica. Sem arrastar canto: se não enquadrar com confiança, ela diz NÃO DIZ e pede um laço mais justo.</p>
 <div class="drop" id="drop" role="button" tabindex="0"><b>Toque pra escolher a foto</b><br>ou arraste a imagem pra cá<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
 <input type="file" id="file" accept="image/*" hidden>
 <div class="stage" id="stage" hidden>
 <img id="stageImg" alt="Foto da sua carta">
-<svg id="stageSvg" preserveAspectRatio="none"><polygon id="stagePoly" fill="rgba(230,0,18,.14)" stroke="#e60012" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<svg id="stageSvg" preserveAspectRatio="none"><polygon id="stagePoly" fill="rgba(48,209,88,.14)" stroke="#30d158" stroke-width="2" vector-effect="non-scaling-stroke"/><polyline id="stageLacoLinha" fill="rgba(124,58,237,.14)" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points=""/></svg>
 </div>
 <div class="edbtns" id="edBtns" hidden>
-<button id="btnDetect" type="button">◎ Detectar cantos de novo</button>
+<button id="btnDetect" type="button">◎ Enquadrar sozinho de novo</button>
 <button id="btnTrocar" type="button">Trocar foto</button>
 <button id="btnInteira" type="button">Usar foto inteira</button>
 <button id="btnGirar" type="button">⟳ Girar 90°</button>
@@ -511,7 +507,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <div class="err" id="edErr"></div>
 <button class="btn buy" id="btnSalvar">Salvar na minha coleção</button>
 <button class="btn favb" id="btnBaixar" type="button">Baixar a foto limpa (JPG)</button>
-<p class="sim">Limite honesto do corte: ele procura um retângulo que se destaca do fundo. Funciona melhor com a carta inteira na foto, fundo de outra cor e luz sem reflexo forte. Sleeve brilhando, carta da mesma cor da mesa ou canto cortado na foto podem enganar a detecção — aí os pontos vermelhos são o ajuste fino, e o resultado é o que você aprovar na prévia.</p>
+<p class="sim">Limite honesto do enquadramento: ele segue as bordas retas da carta dentro do seu laço. Funciona melhor com a carta inteira na foto e luz sem reflexo forte. Sleeve brilhando, carta da mesma cor da mesa ou canto cortado na foto podem enganar — aí a página diz NÃO DIZ e pede um laço mais justo, em vez de entregar recorte torto.</p>
 </div>
 </div>
 </dialog>
@@ -521,12 +517,11 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Fechar">✕</button>
 <div class="packwrap">
 <h3>🎴 Abrir pack — qual carta vale mais?</h3>
-<div class="sub"><b>Um laço por carta, com trava.</b> Desenhe em volta da carta: a máquina encaixa, recorta e identifica na hora. Você confirma ou refaz — só então o próximo laço abre. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.</div>
+<div class="sub"><b>Um laço por carta, com trava.</b> Desenhe em volta da carta, mesmo torta: a máquina enquadra a carta inteira sozinha, endireita e identifica na hora. Você confirma ou refaz o laço — só então o próximo abre. Sem arrastar canto. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.</div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Toque pra escolher a foto do pack</b><br>5 cartas lado a lado, inteiras no quadro<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
 <button class="abtn ghost" id="btnPackExemplo" type="button">Testar com pack de exemplo</button>
-<button class="abtn ghost" id="btnPackManual" type="button" hidden>＋ Carta que faltou</button>
 <button class="abtn ghost" id="btnPackTrocar" type="button" hidden>Trocar foto</button>
 </div>
 <div class="packstage" id="packStage" hidden><img id="packImg" alt="Foto do pack com várias cartas"><svg class="packlaco" id="packLaco" preserveAspectRatio="none" aria-hidden="true"><polyline id="packLacoLinha" points=""/></svg></div>
@@ -543,7 +538,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="btn buy" id="btnPackSalvarTodas" type="button">Salvar todas na coleção</button>
 <button class="btn sell" id="btnPackSalvarTopo" type="button">Salvar só a destacada</button>
 </div>
-<p class="sim">Limite honesto: cartas sobrepostas, sleeve brilhando, foto torta ou mesa da mesma cor da carta podem enganar a detecção e a leitura. Se um quadro verde errar, toque em <b>Ajustar cantos</b> na carta e arraste os pontos vermelhos. O valor é referência de mercado com fonte e data — não promessa de venda — e vale pra condição A (美品); carta danificada vale menos.</p>
+<p class="sim">Limite honesto: cartas sobrepostas, sleeve brilhando ou mesa da mesma cor da carta podem enganar o enquadramento e a leitura. Se não enquadrar com confiança, a página diz NÃO DIZ — refaça o laço mais justo em volta da carta, sem pegar a vizinha. O valor é referência de mercado com fonte e data — não promessa de venda — e vale pra condição A (美品); carta danificada vale menos.</p>
 </div>
 </dialog>
 
@@ -845,30 +840,10 @@ function compor(cardCanvas,fundo){
 /* ----- editor ----- */
 let ed={id:null,src:null,pontos:null,paisagem:false,blobAtual:null,editandoSemFotoNova:false};
 function msgDetect(txt,cls){const m=$("detectMsg");m.hidden=false;m.className="detectmsg "+(cls||"");m.innerHTML=txt}
-function desenharStage(){
- const st=$("stage");st.querySelectorAll(".handle").forEach(e=>e.remove());
- if(!ed.pontos)return;
- const nomes=["canto superior esquerdo","canto superior direito","canto inferior direito","canto inferior esquerdo"];
- ed.pontos.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="handle";
-  b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";b.setAttribute("aria-label","Arrastar "+nomes[i]);
-  b.addEventListener("pointerdown",ev=>{ev.preventDefault();b.setPointerCapture(ev.pointerId);
-   const move=e=>{const r=st.getBoundingClientRect();
-    p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-    p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
-    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()};
-   const up=()=>{b.removeEventListener("pointermove",move);b.removeEventListener("pointerup",up)};
-   b.addEventListener("pointermove",move);b.addEventListener("pointerup",up)});
-  b.addEventListener("keydown",ev=>{const s=ev.shiftKey?.01:.003;let usado=true;
-   if(ev.key==="ArrowLeft")p.x-=s;else if(ev.key==="ArrowRight")p.x+=s;
-   else if(ev.key==="ArrowUp")p.y-=s;else if(ev.key==="ArrowDown")p.y+=s;else usado=false;
-   if(usado){ev.preventDefault();p.x=Math.min(1,Math.max(0,p.x));p.y=Math.min(1,Math.max(0,p.y));
-    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";desenharPoly();atualizarPrevia()}});
-  st.appendChild(b)});
- desenharPoly();
-}
+function desenharStage(){desenharPoly()}
 function desenharPoly(){const svg=$("stageSvg"),img=$("stageImg");
  svg.setAttribute("viewBox",`0 0 ${img.naturalWidth||100} ${img.naturalHeight||100}`);
- $("stagePoly").setAttribute("points",ed.pontos.map(p=>`${p.x*(img.naturalWidth||100)},${p.y*(img.naturalHeight||100)}`).join(" "))}
+ $("stagePoly").setAttribute("points",ed.pontos?ed.pontos.map(p=>`${p.x*(img.naturalWidth||100)},${p.y*(img.naturalHeight||100)}`).join(" "):"")}
 let previaTimer=null;
 function atualizarPrevia(){clearTimeout(previaTimer);previaTimer=setTimeout(()=>{
  if(!ed.src||!ed.pontos)return;
@@ -878,14 +853,51 @@ function atualizarPrevia(){clearTimeout(previaTimer);previaTimer=setTimeout(()=>
  $("prevImg").src=final.toDataURL("image/jpeg",.85);
  final.toBlob(b=>{ed.blobAtual=b},"image/jpeg",.92);
 },60)}
-function rodarDeteccao(){
- const r=detectarCantos(ed.src);
- if(r){ed.pontos=r.pontos;ed.paisagem=r.paisagem;
-  msgDetect(`<b>Cantos encontrados automaticamente.</b> Confira os pontos vermelhos: se algum estiver fora do canto da carta, arraste. A prévia ao lado é o resultado.`,"ok")}
- else{ed.pontos=[{x:.14,y:.08},{x:.86,y:.08},{x:.86,y:.92},{x:.14,y:.92}];
-  msgDetect(`<b>Não achei os cantos sozinho nesta foto.</b> Arraste os 4 pontos vermelhos até os cantos da carta — a prévia atualiza na hora. Fundo de cor bem diferente da carta ajuda a detecção.`,"warn")}
+function lacoFotoInteira(){const pts=[];
+ for(let i=0;i<48;i++){const a=i/48*Math.PI*2;
+  pts.push({x:.5+Math.cos(a)*.47,y:.5+Math.sin(a)*.47})}return pts}
+function enquadrarUma(laco){
+ const ctx=ed.src.getContext("2d",{willReadFrequently:true});
+ const dados=ctx.getImageData(0,0,ed.src.width,ed.src.height);
+ const r=encaixarLacoInfo(dados.data,ed.src.width,ed.src.height,laco);
+ if(!r)return null;
+ ed.pontos=r.pontos;
+ const w=Math.abs(ed.pontos[1].x-ed.pontos[0].x)*ed.src.width;
+ const h=Math.abs(ed.pontos[3].y-ed.pontos[0].y)*ed.src.height;
+ ed.paisagem=w>h*1.05;
  desenharStage();atualizarPrevia();
+ return r}
+function rodarDeteccao(){
+ const r=enquadrarUma(lacoFotoInteira());
+ if(r){msgDetect(`<b>Carta enquadrada sozinha.</b> Confira a prévia: é a carta inteira, endireitada. Se pegou a carta errada, desenhe um laço em volta da certa.`,"ok");
+  identificarUmaAuto()}
+ else{ed.pontos=null;desenharPoly();
+  msgDetect(`<b>Não enquadrei com confiança — NÃO DIZ.</b> Desenhe um laço em volta da carta, mesmo torta: a máquina enquadra sozinha.`,"warn")}
 }
+/* laco na carta unica: mesmo gesto do pack, sem arrastar canto */
+let lacoUma=null;
+function lacoUmaPonto(e){const r=$("stage").getBoundingClientRect();
+ return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),
+        y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+function lacoUmaDesenhar(){const img=$("stageImg"),linha=$("stageLacoLinha");
+ if(!linha)return;
+ linha.setAttribute("points",(lacoUma||[]).map(p=>`${p.x*(img.naturalWidth||100)},${p.y*(img.naturalHeight||100)}`).join(" "))}
+document.addEventListener("DOMContentLoaded",()=>{
+ const st=$("stage");if(!st)return;
+ st.addEventListener("pointerdown",e=>{
+  if(!ed.src)return;e.preventDefault();st.setPointerCapture(e.pointerId);
+  lacoUma=[lacoUmaPonto(e)];lacoUmaDesenhar()});
+ st.addEventListener("pointermove",e=>{
+  if(!lacoUma)return;const p=lacoUmaPonto(e),u=lacoUma[lacoUma.length-1];
+  if(Math.hypot(p.x-u.x,p.y-u.y)>.004){lacoUma.push(p);lacoUmaDesenhar()}});
+ st.addEventListener("pointerup",()=>{
+  if(!lacoUma)return;const laco=lacoUma;lacoUma=null;lacoUmaDesenhar();
+  if(laco.length<8){msgDetect("<b>Laço curto demais.</b> Desenhe em volta da carta inteira, fechando o círculo.","warn");return}
+  const r=enquadrarUma(laco);
+  if(!r){msgDetect("<b>Não achei a carta dentro desse laço — NÃO DIZ.</b> Tente um laço mais justo em volta da carta inteira.","warn");return}
+  msgDetect("<b>Carta enquadrada pelo seu laço.</b> Identificando no aparelho…","ok");
+  identificarUmaAuto()});
+});
 async function carregarFoto(file){
  let bmp;
  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
@@ -985,6 +997,9 @@ $("btnSalvar").onclick=async()=>{
  document.getElementById("minha").scrollIntoView({behavior:"smooth"})};
 ["myq","mysort"].forEach(i=>$(i).addEventListener("input",renderMinhas));
 
+function identificarUmaAuto(){
+ const btn=$("btnIdent");
+ if(btn&&!btn.disabled)btn.click()}
 /* ----- identificação da carta: OCR no aparelho (Tesseract.js, jpn+eng) -----
    O motor baixa uma vez do CDN e fica em cache; a foto nunca sai do aparelho.
    Resultado é sugestão com confiança por campo — nada salva sem ele conferir. */
@@ -1004,7 +1019,7 @@ async function ocrWorker(lang){
  const w=await Tesseract.createWorker([lang],1,{workerPath:cfg.worker,corePath:cfg.core,
   langPath:lang==="jpn"?cfg.jpnLang:cfg.engLang,gzip:true});
  ocrWorkerCache[lang]=w;return w}
-function recorteOCR(card,reg,inv){
+function recorteOCR(card,reg,inv,modo){
  const [x0,y0,x1,y1]=reg,W=card.width,H=card.height;
  const sw=Math.max(8,Math.round(W*(x1-x0))),sh=Math.max(8,Math.round(H*(y1-y0)));
  const esc=3,pad=14,cv=document.createElement("canvas");
@@ -1017,15 +1032,17 @@ function recorteOCR(card,reg,inv){
  for(let i=0,j=0;i<d.length;i+=4,j++){const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];cinza[j]=g;if(g<mn)mn=g;if(g>mx)mx=g}
  const amp=Math.max(1,mx-mn);
  for(let i=0,j=0;i<d.length;i+=4,j++){let g=(cinza[j]-mn)*255/amp;if(inv)g=255-g;
+  if(modo&&modo.startsWith("bw"))g=cinza[j]>(+modo.slice(2)||150)?255:0;
+  if(modo==="sat"){const sat=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);g=sat>45?0:255}
   d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}
  x.putImageData(img,0,0);
  const out=document.createElement("canvas");out.width=cv.width+pad*2;out.height=cv.height+pad*2;
  const ox=out.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,out.width,out.height);
  ox.drawImage(cv,pad,pad);return out}
-async function ocrPass(lang,card,reg,inv,psm,whitelist){
+async function ocrPass(lang,card,reg,inv,psm,whitelist,modo){
  const w=await ocrWorker(lang);
  await w.setParameters({tessedit_pageseg_mode:String(psm||7),tessedit_char_whitelist:whitelist||""});
- const {data}=await w.recognize(recorteOCR(card,reg,inv));
+ const {data}=await w.recognize(recorteOCR(card,reg,inv,modo));
  return {texto:(data.text||"").replace(/\s+/g," ").trim(),conf:data.confidence||0,
   palavras:(data.words||[]).map(p=>({t:p.text,c:p.confidence}))}}
 function confLabel(c){return c>=75?["lido com certeza","certa"]:c>=40?["provável","prov"]:["não lido","nao"]}
@@ -1034,12 +1051,12 @@ function campoIdent(rotulo,valor,conf,extra){
  return `<li><small>${rotulo}</small><b>${valor?esc(valor):"NÃO DIZ"}</b><span class="conf ${cls}">${txt}</span>${extra?`<span style="color:#6e6e73;font-size:12.5px">${esc(extra)}</span>`:""}</li>`}
 $("btnIdent").onclick=async()=>{
  const st=$("identSt"),res=$("identRes"),btn=$("btnIdent");
- if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>Suba a foto primeiro</b> — a leitura roda sobre a carta cortada, com os cantos conferidos.";return}
+ if(!ed.src||!ed.pontos){st.hidden=false;st.innerHTML="<b>Suba a foto primeiro</b> — a leitura roda sobre a carta cortada, com a carta enquadrada pelo laço.";return}
  btn.disabled=true;res.hidden=true;st.hidden=false;
  const passo=t=>{st.innerHTML=t};
  try{
-  passo("Preparando a carta cortada…");
-  const card=planificar(ed.src,ed.pontos,ed.paisagem);
+  passo("Preparando a carta enquadrada…");
+  const card=planificar(ed.src,pontosExpandidos(ed.pontos,1.13),ed.paisagem);
   const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
   passo("Baixando o motor de leitura (só na primeira vez, uns 9 MB) e lendo o nome… a foto fica no aparelho.");
   const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
@@ -1053,13 +1070,15 @@ $("btnIdent").onclick=async()=>{
   const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
   const numEI=await ocrPass("eng",card,REG.numero,true,7,"0123456789/ARSHPEX");
   const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
-  const nomeC=await ocrPass("jpn",card,[.05,0,.78,.125],true,6);
+  const nomeC=await ocrPass("jpn",card,[0,0,1,.20],false,11);
+  const nomeD=await ocrPass("jpn",card,[.04,0,.82,.17],false,11,"","bw110");
+  const nomeE=await ocrPass("jpn",card,[.06,.02,.80,.18],false,11);
   const rodE=await ocrPass("eng",card,REG.rodape,false,6,"0123456789/ARSHPEXIllus.");
-  window.__identDebug={nomeA,nomeB,nomeC,numJ,rodJ,rodE,hpE,numE,numEI,hpJ};
+  window.__identDebug={nomeA,nomeB,nomeC,nomeD,nomeE,numJ,rodJ,rodE,hpE,numE,numEI,hpJ};
 
   /* nome: sequência katakana/kanji/latina mais longa das duas leituras */
   let nome="",nomeConf=0;
-  for(const r of [nomeA,nomeB,nomeC]){
+  for(const r of [nomeA,nomeB,nomeC,nomeD,nomeE]){
    const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]);
    const junto=kata.join("");
    if(junto.length>=2&&junto.length>=nome.length){
@@ -1099,6 +1118,9 @@ $("btnIdent").onclick=async()=>{
   let cat=null;
   if(numero)cat=DADOS.find(c=>(c.cod||"").includes(numero))||null;
   if(!cat&&nome.length>=3)cat=DADOS.find(c=>(c.jp||"").includes(nome))||null;
+  const sugEsp=sugerirEspecies([nomeA.texto,nomeB.texto,nomeC.texto,nomeD.texto,nomeE.texto]);
+  const especie=!cat&&sugEsp.length&&sugEsp[0].score<=-8&&(!sugEsp[1]||sugEsp[1].score>=sugEsp[0].score+4)?sugEsp[0]:null;
+  if(especie){nome=especie.en;nomeConf=85;if(!jogo){jogo="Pokémon";jogoConf=70}}
   if(numConf<40)numero="";
   const nomeSug=limparNome(cat?cat.nome:nome);
   sugestaoIdent={nome:nomeSug,jogo:cat?cat.jogo:jogo,rar:cat?cat.rar:rar,
@@ -1115,7 +1137,7 @@ $("btnIdent").onclick=async()=>{
    ${cat?`<p style="font-size:13px;margin:6px 0">Casou com o catálogo da casa: <b>${esc(cat.nome)}</b> (${esc(cat.cod)}). Confira se é a mesma carta.</p>`:""}
    ${temAlgo?`<button class="btn buy" id="btnUsarIdent" type="button" style="width:auto;padding:11px 16px;font-size:14px">Usar esta sugestão</button>
    <span style="font-size:12.5px;color:#6e6e73"> preenche os campos — você confere e corrige antes de salvar. Nada é salvo sozinho.</span>`
-   :`<p style="font-size:13px;margin:6px 0"><b>Não li nada com segurança nesta foto.</b> Brilho holográfico, sleeve e letra pequena são os vilões. Tente foto mais reta, sem reflexo, carta maior no quadro — ou preencha na mão. Identificação assistida por servidor não está ligada nesta página: nenhum envio acontece aqui, a promessa de privacidade fica intacta.</p>`}`;
+   :`<p style="font-size:13px;margin:6px 0"><b>Não li nada com segurança nesta foto.</b> Brilho holográfico, sleeve e letra pequena são os vilões. Refaça o laço mais justo em volta da carta, sem reflexo forte — ou preencha na mão. Identificação assistida por servidor não está ligada nesta página: nenhum envio acontece aqui, a promessa de privacidade fica intacta.</p>`}`;
   res.hidden=false;st.hidden=true;
   const bu=$("btnUsarIdent");
   if(bu)bu.onclick=()=>{const s=sugestaoIdent;if(!s)return;
@@ -1137,92 +1159,192 @@ $("btnIdent").onclick=async()=>{
 /* ===== Modo pack: varias cartas numa foto, ranking por valor conferido =====
    Deteccao multipla (retangulos em pe, sem sobreposicao), corte e OCR
    reaproveitando planificar/ocrPass/buscarReferencia. Tudo no aparelho. */
-/* Laco que encaixa (2026-12-17, ideia do Fabricio): dedo desenha em
-   volta da carta, maquina encaixa quadrilatero nas bordas dentro do
-   laco. Algoritmo puro no aparelho, sem olho de IA: separa carta da
-   mesa pela cor da borda do laco, maior mancha, fecho convexo,
-   menor retangulo girado. Laco vazio ou so mesa = null (NAO DIZ). */
-function encaixarLaco(rgba,W,H,laco){
+/* Laco que enquadra (2026-12-17, desenho do Fabricio): dedo desenha
+   em volta da carta, mesmo torta, maquina enquadra a carta inteira
+   sozinha. Algoritmo puro no aparelho, sem olho de IA: bordas retas
+   longas dentro do laco (Hough), dois pares de lados paralelos com
+   proporcao de carta, cobertura de borda e contraste dentro/fora.
+   Sem confianca = null (NAO DIZ), nunca recorte torto como bom.
+   Vale pack inteiro e foto de uma so. Sem arrastar canto. */
+function encaixarLacoInfo(rgba,W,H,laco){
  if(!laco||laco.length<8)return null;
  const xs=laco.map(p=>p.x),ys=laco.map(p=>p.y);
  const bx1=Math.max(0,Math.min(...xs)),bx2=Math.min(1,Math.max(...xs));
  const by1=Math.max(0,Math.min(...ys)),by2=Math.min(1,Math.max(...ys));
- if(bx2-bx1<.06||by2-by1<.06)return null;
+ const bw=(bx2-bx1)*W,bh=(by2-by1)*H;
+ if(bw<50||bh<50)return null;
  const dentro=(x,y)=>{let c=false;
   for(let i=0,j=laco.length-1;i<laco.length;j=i++){
    const xi=laco[i].x,yi=laco[i].y,xj=laco[j].x,yj=laco[j].y;
    if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}
   return c};
- /* cor da mesa: mediana dos pixels perto da borda do laco */
- const borda=[];
- for(const p of laco){const x=Math.min(W-1,Math.max(0,Math.round(p.x*W)));
-  const y=Math.min(H-1,Math.max(0,Math.round(p.y*H)));
-  const o=(y*W+x)*4;borda.push([rgba[o],rgba[o+1],rgba[o+2]])}
- const med=c=>borda.map(v=>v[c]).sort((a,b)=>a-b)[borda.length>>1];
- const mesa=[med(0),med(1),med(2)];
- const passo=Math.max(1,Math.round(Math.min(W,H)/420));
- const gw=Math.ceil(W/passo),gh=Math.ceil(H/passo);
- const mask=new Uint8Array(gw*gh);
- let total=0;
- for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
-  const x=gx*passo/W,y=gy*passo/H;
-  if(x<bx1||x>bx2||y<by1||y>by2||!dentro(x,y))continue;
-  const o=((gy*passo)*W+gx*passo)*4;
-  const d=Math.hypot(rgba[o]-mesa[0],rgba[o+1]-mesa[1],rgba[o+2]-mesa[2]);
-  if(d>34){mask[gy*gw+gx]=1;total++}}
- if(total<40)return null;
- /* maior mancha ligada */
- const visto=new Uint8Array(gw*gh);let melhor=null;
- for(let i=0;i<gw*gh;i++){if(!mask[i]||visto[i])continue;
-  const pilha=[i],pts=[];visto[i]=1;
-  while(pilha.length){const k=pilha.pop();pts.push(k);
-   const kx=k%gw,ky=(k/gw)|0;
-   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-    const nx=kx+dx,ny=ky+dy;
-    if(nx<0||ny<0||nx>=gw||ny>=gh)continue;
-    const nk=ny*gw+nx;
-    if(mask[nk]&&!visto[nk]){visto[nk]=1;pilha.push(nk)}}}
-  if(!melhor||pts.length>melhor.length)melhor=pts}
- if(!melhor||melhor.length<total*.45)return null;
- const pts=melhor.map(k=>({x:(k%gw)*passo/W,y:(((k/gw)|0)*passo)/H}));
- /* fecho convexo (monotone chain), em pixels pra proporcao real */
- const P=pts.map(p=>({x:p.x*W,y:p.y*H})).sort((a,b)=>a.x-b.x||a.y-b.y);
- const cruz=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
- const baixo=[],cima=[];
- for(const p of P){while(baixo.length>=2&&cruz(baixo[baixo.length-2],baixo[baixo.length-1],p)<=0)baixo.pop();baixo.push(p)}
- for(let i=P.length-1;i>=0;i--){const p=P[i];
-  while(cima.length>=2&&cruz(cima[cima.length-2],cima[cima.length-1],p)<=0)cima.pop();cima.push(p)}
- const fecho=baixo.slice(0,-1).concat(cima.slice(0,-1));
- if(fecho.length<4)return null;
- /* menor retangulo girado sobre o fecho */
+ // grayscale + sobel, sampled
+ const passo=Math.max(1,Math.round(Math.min(W,H)/560));
+ const gw=Math.floor(W/passo),gh=Math.floor(H/passo);
+ const gray=new Float32Array(gw*gh);
+ for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){
+  const o=((y*passo)*W+x*passo)*4;
+  gray[y*gw+x]=.299*rgba[o]+.587*rgba[o+1]+.114*rgba[o+2];}
+ const mag=new Float32Array(gw*gh),ang=new Float32Array(gw*gh);
+ const mags=[];
+ for(let y=1;y<gh-1;y++)for(let x=1;x<gw-1;x++){
+  const gx=-gray[(y-1)*gw+x-1]-2*gray[y*gw+x-1]-gray[(y+1)*gw+x-1]
+           +gray[(y-1)*gw+x+1]+2*gray[y*gw+x+1]+gray[(y+1)*gw+x+1];
+  const gy=-gray[(y-1)*gw+x-1]-2*gray[(y-1)*gw+x]-gray[(y-1)*gw+x+1]
+           +gray[(y+1)*gw+x-1]+2*gray[(y+1)*gw+x]+gray[(y+1)*gw+x+1];
+  const m=Math.hypot(gx,gy);mag[y*gw+x]=m;
+  let a=Math.atan2(gy,gx);if(a<0)a+=Math.PI;ang[y*gw+x]=a;
+  const nx=x*passo/W,ny=y*passo/H;
+  if(nx>=bx1&&nx<=bx2&&ny>=by1&&ny<=by2&&dentro(nx,ny))mags.push(m);
+ }
+ if(mags.length<200)return null;
+ mags.sort((a,b)=>a-b);
+ const limiar=Math.max(38,mags[Math.floor(mags.length*.86)]||38);
+ const escala=mags[Math.floor(mags.length*.99)]||limiar;
+ // Hough: theta = normal direction, rho in grid px
+ const NT=180,diag=Math.ceil(Math.hypot(gw,gh)),NR=diag*2+1;
+ const acc=new Float32Array(NT*NR),cnt=new Uint16Array(NT*NR);
+ const cosT=[],sinT=[];
+ for(let t=0;t<NT;t++){const a=t*Math.PI/NT;cosT.push(Math.cos(a));sinT.push(Math.sin(a));}
+ const x0=Math.floor(bx1*W/passo),x1=Math.ceil(bx2*W/passo);
+ const y0=Math.floor(by1*H/passo),y1=Math.ceil(by2*H/passo);
+ for(let y=Math.max(1,y0);y<Math.min(gh-1,y1);y++)
+ for(let x=Math.max(1,x0);x<Math.min(gw-1,x1);x++){
+  const m=mag[y*gw+x];if(m<limiar)continue;
+  const nx=x*passo/W,ny=y*passo/H;
+  if(!dentro(nx,ny))continue;
+  const a=ang[y*gw+x],t0=Math.round(a*180/Math.PI)%NT;
+  for(let dt=-3;dt<=3;dt++){
+   const t=(t0+dt+NT)%NT;
+   const rho=Math.round(x*cosT[t]+y*sinT[t])+diag;
+   if(rho<0||rho>=NR)continue;
+   const w=m*(1-Math.abs(dt)/5);
+   acc[t*NR+rho]+=w;cnt[t*NR+rho]++;
+  }
+ }
+ // peaks with NMS
+ const celulas=[];
+ for(let t=0;t<NT;t++)for(let r=0;r<NR;r++){
+  const v=acc[t*NR+r];if(v>0)celulas.push([v,t,r-diag,cnt[t*NR+r]]);}
+ celulas.sort((a,b)=>b[0]-a[0]);
+ const linhas=[];
+ for(const [v,t,rho,c] of celulas){
+  if(linhas.length>=95)break;
+  let perto=false;
+  for(const L of linhas){
+   let dt=Math.abs(L.t-t);dt=Math.min(dt,NT-dt);
+   // same line: theta close and rho close (sign flip when theta wraps)
+   const rhoCmp=(Math.abs(L.t-t)>NT/2)?-rho:rho;
+   if(dt<=5&&Math.abs(L.rho-rhoCmp)<=7){perto=true;break;}
+  }
+  if(!perto)linhas.push({v,t,rho,c,theta:t*Math.PI/NT});
+ }
+ if(linhas.length<4)return null;
+ const cxL=(bx1+bx2)/2*W/passo,cyL=(by1+by2)/2*H/passo;
+ const intersec=(A,B)=>{
+  const c1=Math.cos(A.theta),s1=Math.sin(A.theta),c2=Math.cos(B.theta),s2=Math.sin(B.theta);
+  const det=c1*s2-c2*s1;if(Math.abs(det)<.25)return null;
+  return{x:(A.rho*s2-B.rho*s1)/det,y:(c1*B.rho-c2*A.rho)/det};};
+ const difAng=(a,b)=>{let d=Math.abs(a-b)%Math.PI;return Math.min(d,Math.PI-d);};
+ // candidate parallel pairs
+ const pares=[];
+ for(let i=0;i<linhas.length;i++)for(let j=i+1;j<linhas.length;j++){
+  const A=linhas[i],B=linhas[j];
+  if(difAng(A.theta,B.theta)>.21)continue; // ~12deg
+  // distance between lines approx: project center
+  const th=(A.theta+B.theta)/2;
+  // normalize rho sign to th
+  const rhoA=A.rho*Math.cos(A.theta-th)>=0?A.rho:-A.rho;
+  const rhoB=B.rho*Math.cos(B.theta-th)>=0?B.rho:-B.rho;
+  const dist=Math.abs(rhoA-rhoB);
+  if(dist<40)continue;
+  pares.push({A,B,th,dist,score:(A.v+B.v)});
+ }
+ const prelim=[];
+ for(let i=0;i<pares.length;i++)for(let j=0;j<pares.length;j++){
+  if(i===j)continue;
+  const P=pares[i],Q=pares[j];
+  if(Math.abs(difAng(P.th,Q.th)-Math.PI/2)>.24)continue;
+  const w=P.dist,h=Q.dist;
+  const prop=Math.min(w,h)/Math.max(w,h);
+  if(prop<.55||prop>.92)continue;
+  const area=w*h*passo*passo;
+  const areaLaco=bw*bh;
+  if(area<areaLaco*.22||area>areaLaco*1.25)continue;
+  const cantos=[intersec(P.A,Q.A),intersec(P.A,Q.B),intersec(P.B,Q.B),intersec(P.B,Q.A)];
+  if(cantos.some(c=>!c))continue;
+  const cx=cantos.reduce((a,c)=>a+c.x,0)/4,cy=cantos.reduce((a,c)=>a+c.y,0)/4;
+  const dc=Math.hypot(cx-cxL,cy-cyL);
+  if(dc>Math.max(bw,bh)/passo*.42)continue;
+  // corners should be inside/near lasso bbox
+  let fora=0;
+  for(const c of cantos){
+   const nx=c.x*passo/W,ny=c.y*passo/H;
+   if(nx<bx1-.06||nx>bx2+.06||ny<by1-.06||ny>by2+.06)fora++;
+  }
+  if(fora>1)continue;
+  const propScore=Math.exp(-(Math.log(prop/.716)**2)/(2*.13*.13));
+  const ladoScore=(P.score+Q.score)/Math.sqrt(Math.max(w,h));
+  const centroScore=Math.max(0,1-dc/(Math.max(bw,bh)/passo*.5));
+  const areaScore=Math.min(1,area/(areaLaco*.62));
+  const score=ladoScore*(.35+.65*propScore)*(.45+.55*centroScore)*Math.pow(area/areaLaco,2.6);
+  prelim.push({score,cantos,prop,area,w,h});
+ }
+
+ prelim.sort((a,b)=>b.score-a.score);
  let best=null;
- for(let i=0;i<fecho.length;i++){
-  const a=fecho[i],b=fecho[(i+1)%fecho.length];
-  const ang=Math.atan2(b.y-a.y,b.x-a.x),cos=Math.cos(-ang),sin=Math.sin(-ang);
-  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
-  for(const p of fecho){const rx=p.x*cos-p.y*sin,ry=p.x*sin+p.y*cos;
-   mnx=Math.min(mnx,rx);mxx=Math.max(mxx,rx);mny=Math.min(mny,ry);mxy=Math.max(mxy,ry)}
-  const area=(mxx-mnx)*(mxy-mny);
-  if(!best||area<best.area)best={area,ang,mnx,mxx,mny,mxy}}
- const w=best.mxx-best.mnx,h=best.mxy-best.mny;
- const prop=Math.min(w,h)/Math.max(w,h);
- if(prop<.52||prop>.95)return null;
- const areaLaco=(bx2-bx1)*W*(by2-by1)*H;
- if(best.area<areaLaco*.30)return null;
- const cos=Math.cos(best.ang),sin=Math.sin(best.ang);
- let cantos=[[best.mnx,best.mny],[best.mxx,best.mny],[best.mxx,best.mxy],[best.mnx,best.mxy]]
-  .map(([rx,ry])=>({x:(rx*cos-ry*sin)/W,y:(rx*sin+ry*cos)/H}));
- /* ordena TL TR BR BL; carta em pe: lado curto em cima */
+ const corEm=(x,y)=>{const gx=Math.min(gw-1,Math.max(0,Math.round(x))),gy=Math.min(gh-1,Math.max(0,Math.round(y)));
+  const o=((gy*passo)*W+gx*passo)*4;return[rgba[o],rgba[o+1],rgba[o+2]]};
+ for(const cand of prelim.slice(0,240)){
+  const cs=cand.cantos;
+  const ccx=cs.reduce((a,c)=>a+c.x,0)/4,ccy=cs.reduce((a,c)=>a+c.y,0)/4;
+  let cob=0,contraste=0,nLados=0;
+  // order around centroid for sides
+  const ord=[...cs].sort((a,b)=>Math.atan2(a.y-ccy,a.x-ccx)-Math.atan2(b.y-ccy,b.x-ccx));
+  for(let i=0;i<4;i++){
+   const A=ord[i],B=ord[(i+1)%4];
+   const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy);if(len<20)continue;
+   let nx=-dy/len,ny=dx/len;
+   const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+   if((mx-ccx)*nx+(my-ccy)*ny<0){nx=-nx;ny=-ny} // outward
+   let hits=0,cont=0;const N=28;
+   for(let k=0;k<N;k++){
+    const t=.06+.88*k/(N-1),x=A.x+dx*t,y=A.y+dy*t;
+    const gx=Math.min(gw-1,Math.max(0,Math.round(x))),gy=Math.min(gh-1,Math.max(0,Math.round(y)));
+    if(mag[gy*gw+gx]>limiar*.5)hits++;
+    const ci=corEm(x-nx*5,y-ny*5),co=corEm(x+nx*5,y+ny*5);
+    cont+=Math.hypot(ci[0]-co[0],ci[1]-co[1],ci[2]-co[2]);
+   }
+   cob+=hits/N;contraste+=cont/N;nLados++;
+  }
+  if(!nLados)continue;
+  cob/=nLados;contraste/=nLados;
+  const score=cand.score*(.25+.75*cob)*(.45+.55*Math.min(1,contraste/70));
+  if(!best||score>best.score)best={...cand,score,cob,contraste};
+ }
+ if(!best)return null;
+ // order TL TR BR BL by diagonal extremes (tilt < 45deg)
+ let cantos=best.cantos.map(c=>({x:c.x*passo/W,y:c.y*passo/H}));
  const cx=cantos.reduce((a,p)=>a+p.x,0)/4,cy=cantos.reduce((a,p)=>a+p.y,0)/4;
- cantos.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
- let ini=0;for(let i=1;i<4;i++)
-  if(cantos[i].x+cantos[i].y<cantos[ini].x+cantos[ini].y)ini=i;
- cantos=cantos.slice(ini).concat(cantos.slice(0,ini));
+ const porSoma=[...cantos].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ const porDif=[...cantos].sort((a,b)=>(a.x-a.y)-(b.x-b.y));
+ cantos=[porSoma[0],porDif[3],porSoma[3],porDif[0]];
  const lado=(a,b)=>Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
- if(lado(cantos[0],cantos[1])>lado(cantos[1],cantos[2]))
-  cantos=[cantos[1],cantos[2],cantos[3],cantos[0]];
- return cantos.map(p=>({x:Math.min(1,Math.max(0,p.x)),y:Math.min(1,Math.max(0,p.y))}));
+ let melhorRot=cantos,melhorNota=1e9;
+ for(let r=0;r<4;r++){const rot=cantos.slice(r).concat(cantos.slice(0,r));
+  const topo=lado(rot[0],rot[1]),ladoE=lado(rot[1],rot[2]);
+  const angTopo=Math.abs(Math.atan2((rot[1].y-rot[0].y)*H,(rot[1].x-rot[0].x)*W));
+  const nota=angTopo+Math.max(0,topo/Math.max(1,ladoE)-1)*.8+(rot[0].y>cy?.6:0);
+  if(nota<melhorNota){melhorNota=nota;melhorRot=rot}}
+ cantos=melhorRot;
+ // expand 1.2% outward to include border
+ cantos=cantos.map(p=>({x:Math.min(1,Math.max(0,cx+(p.x-cx)*1.012)),
+                         y:Math.min(1,Math.max(0,cy+(p.y-cy)*1.012))}));
+ if(best.cob<.30||best.contraste<22)return null;
+ return {pontos:cantos,confianca:best.score,prop:best.prop,cobertura:best.cob,contraste:best.contraste};
 }
+function encaixarLaco(rgba,W,H,laco){
+ const r=encaixarLacoInfo(rgba,W,H,laco);return r?r.pontos:null}
 function detectarVarias(srcCanvas,maxN){
  const W=560,H=Math.max(120,Math.round(srcCanvas.height*W/srcCanvas.width));
  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -1322,35 +1444,47 @@ function distEd(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;
  return ant[n]}
 function sugerirEspecies(textos){
  const seqs=[];
- for(const t of textos||[])for(const m of String(t||"").match(/[ァ-ヶー]{2,}/g)||[])seqs.push(normKana(m));
+ for(const t of textos||[])for(const m of String(t||"").match(/[ァ-ヶー]+/g)||[])seqs.push(normKana(m));
  const cands=new Set(seqs);
  if(seqs.length)cands.add(seqs.join(""));
- for(const t of textos||[]){const tudo=normKana(t);if(tudo.length>=2)cands.add(tudo)}
  for(let i=0;i+1<seqs.length;i++)cands.add(seqs[i]+seqs[i+1]);
  const scored=new Map();
- const avalia=(cand)=>{if(cand.length<2)return;
-  for(const e of ESPECIES){const d=distEd(cand,e.jp);
-   const lim=e.jp.length<=3?1:2;
-   if(d<=lim){const score=d*10-e.jp.length;
-    if(!scored.has(e.en)||score<scored.get(e.en).score)scored.set(e.en,{en:e.en,jp:e.jp,score,dist:d,lido:cand})}}};
+ const avalia=cand=>{
+  if(cand.length<2)return;
+  for(const e of ESPECIES){const jp=normKana(e.jp);let score,dist;
+   if(jp.includes(cand)){dist=jp.length-cand.length;
+    score=dist*12-cand.length*4-jp.length}
+   else if(cand.includes(jp)&&jp.length>=3){dist=cand.length-jp.length;
+    score=dist*12-cand.length*2-jp.length}
+   else{dist=distEd(cand,jp);const lim=jp.length<=3?1:2;
+    if(dist>lim)continue;score=dist*12-cand.length*4-jp.length}
+   if(!scored.has(e.en)||score<scored.get(e.en).score)
+    scored.set(e.en,{en:e.en,jp:e.jp,score,dist,lido:cand})}};
  for(const c of cands){avalia(c);
-  for(let i=0;i<c.length;i++)for(let l=3;l<=Math.min(9,c.length-i);l++)avalia(c.slice(i,i+l))}
- return [...scored.values()].sort((a,b)=>a.score-b.score).slice(0,3)}
+  for(let i=0;i<c.length;i++)for(let l=2;l<=Math.min(9,c.length-i);l++)
+   avalia(c.slice(i,i+l))}
+ return [...scored.values()].sort((a,b)=>a.score-b.score).slice(0,4)}
 /* ESPECIES-FIM */
 /* identificacao leve de uma carta ja planificada (mesmas regioes do editor) */
 async function identificarCartaPack(card){
  const REG={nome:[.17,.015,.67,.10],hp:[.62,.01,.99,.105],numero:[.11,.93,.42,.99],rodape:[0,.875,1,1]};
  const nomeA=await ocrPass("jpn",card,REG.nome,false,7);
  const nomeB=await ocrPass("jpn",card,REG.nome,true,7);
- const nomeC=await ocrPass("jpn",card,[0,0,1,.135],false,11);
- const nomeD=await ocrPass("jpn",card,[.04,0,.82,.12],false,11);
+ const nomeC=await ocrPass("jpn",card,[0,0,1,.20],false,11);
+ const nomeD=await ocrPass("jpn",card,[.04,0,.82,.17],false,11,"","bw110");
+ const nomeE=await ocrPass("jpn",card,[.06,.02,.80,.18],false,11);
+ const nomeF=await ocrPass("jpn",card,[0,0,1,.20],false,6,"","bw150");
+ const nomeG=await ocrPass("jpn",card,[.16,.03,.66,.15],false,11,"","bw110");
+ const nomeH=await ocrPass("jpn",card,[.16,.03,.66,.15],false,7,"","bw110");
+ const nomeI=await ocrPass("jpn",card,[.16,.035,.62,.13],false,11,"","sat");
+ const nomeJ=await ocrPass("jpn",card,[.16,.035,.62,.13],false,7,"","sat");
  const numE=await ocrPass("eng",card,REG.numero,false,7,"0123456789/ARSHPEX");
  const rodJ=await ocrPass("jpn",card,REG.rodape,false,6);
  const rodE=await ocrPass("eng",card,[0,.90,.58,1],false,11,"0123456789/ARSHPEXCU");
  const hpE=await ocrPass("eng",card,REG.hp,false,7,"HP0123456789");
  const hpJ=await ocrPass("jpn",card,REG.hp,true,7);
  let nome="",nomeConf=0;
- for(const r of [nomeA,nomeB,nomeC,nomeD]){
+ for(const r of [nomeA,nomeB,nomeC,nomeD,nomeE,nomeF,nomeG,nomeH,nomeI,nomeJ]){
   const kata=(r.texto.match(/[ァ-ヶー]{2,}/g)||[]).join("");
   if(kata.length>=2&&kata.length>=nome.length){
    nome=kata.replace(/^ー+/,"").replace(/[ーッ]+$/,"");
@@ -1376,13 +1510,13 @@ async function identificarCartaPack(card){
  for(const r of textos)for(const t of RARS){
   const w=r.palavras.find(p=>p.t.replace(/[^A-Za-z-]/g,"").toUpperCase()===t);
   if(w&&w.c>rarConf){rar=t;rarConf=w.c}}
- const tudo=[nomeA,nomeB,nomeC,nomeD,numE,rodJ,hpE].map(r=>r.texto).join(" ");
+ const tudo=[nomeA,nomeB,nomeC,nomeD,nomeE,nomeF,nomeG,nomeH,numE,rodJ,hpE].map(r=>r.texto).join(" ");
  const mOP=tudo.match(/OP\d{2}\s*-\s*\d{3}/i);
  let jogo="";
  if(mOP){jogo="One Piece";if(!numero)numero=mOP[0].toUpperCase().replace(/\s/g,"")}
  else if(numero||parcial||hp)jogo="Pokémon";
- const sugestoes=sugerirEspecies([nomeA.texto,nomeB.texto,nomeC.texto,nomeD.texto]);
- const especie=sugestoes.length&&(sugestoes[0].dist===0||(sugestoes[0].dist===1&&(!sugestoes[1]||sugestoes[1].score>sugestoes[0].score+9)))?sugestoes[0]:null;
+ const sugestoes=sugerirEspecies([nomeA.texto,nomeB.texto,nomeC.texto,nomeD.texto,nomeE.texto,nomeF.texto,nomeG.texto,nomeH.texto,nomeI.texto,nomeJ.texto]);
+ const especie=sugestoes.length&&((sugestoes[0].score<=-8&&(!sugestoes[1]||sugestoes[1].score>=sugestoes[0].score+4))||(sugestoes[0].dist===1&&sugestoes[0].lido.length>=3&&(!sugestoes[1]||sugestoes[1].score>sugestoes[0].score+9)))?sugestoes[0]:null;
  const nomeFinal=especie?especie.en:nome;
  const cat=buscarReferencia(nomeFinal,numero,rar)||buscarReferencia(nome,numero,rar);
  return {nome:limparNome(cat?cat.nome:nomeFinal),nomeLido:nome,nomeJp:especie?especie.jp:"",
@@ -1417,36 +1551,22 @@ function packOrdenadas(){
  return {comValor,semValor,ordem:[...comValor,...semValor]}}
 function desenharPackStage(){
  const st=$("packStage");
- st.querySelectorAll(".packbox,.handle").forEach(e=>e.remove());
+ st.querySelectorAll(".packbox").forEach(e=>e.remove());
  pack.cartas.forEach((c,i)=>{
   const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
-  const b=document.createElement("div");b.className="packbox"+(i===pack.pendente?" pendente":i===pack.sel?" sel":"");
+  const b=document.createElement("div");b.className="packbox"+(i===pack.pendente?" pendente":"");
   b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
   b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
   b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
   b.innerHTML=`<b>${i+1}</b>`;st.appendChild(b)});
- if(pack.sel>=0&&pack.cartas[pack.sel]){
-  const c=pack.cartas[pack.sel];
-  c.pontos.forEach((p,pi)=>{
-   const h=document.createElement("button");h.type="button";h.className="handle";
-   h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";
-   h.setAttribute("aria-label","Arrastar canto "+(pi+1)+" da carta "+(pack.sel+1));
-   h.addEventListener("pointerdown",ev=>{ev.preventDefault();h.setPointerCapture(ev.pointerId);
-    const move=e=>{const r=st.getBoundingClientRect();
-     p.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-     p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
-     h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";desenharPackStage()};
-    const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);
-     recortarCartaPack(pack.sel);
-     if(pack.pendente===pack.sel){identificarPendente()}
-     else{c.identStale=true;renderPackRank()}};
-    h.addEventListener("pointermove",move);h.addEventListener("pointerup",up)});
-   st.appendChild(h)})}
 }
+function pontosExpandidos(pontos,fator){
+ const cx=pontos.reduce((a,p)=>a+p.x,0)/4,cy=pontos.reduce((a,p)=>a+p.y,0)/4;
+ return pontos.map(p=>({x:cx+(p.x-cx)*fator,y:cy+(p.y-cy)*fator}))}
 function recortarCartaPack(i){
  const c=pack.cartas[i];if(!c||!pack.src)return;
  const card=planificar(pack.src,c.pontos,false);
- c.cardCanvas=card;
+ c.cardCanvas=planificar(pack.src,pontosExpandidos(c.pontos,1.13),false);
  const final=compor(card,"claro");
  if(c.url)URL.revokeObjectURL(c.url);
  final.toBlob(b=>{c.blob=b;if(c.url)URL.revokeObjectURL(c.url);
@@ -1479,7 +1599,6 @@ function renderPackRank(){
        <div class="fonte">O catálogo tem preço em outra condição (${esc(c.cat.cond)}: ${yen(c.cat.preco)} · ${esc(c.cat.fonte)} · ${esc(c.cat.data)}) — carta solta do pack não é graduada, então não entra no ranking.</div>`
      :`<div class="semvalor">${triagemValor(c).label}</div>
        <div class="fonte">${triagemValor(c).nota} Não casou com o catálogo da casa — fora do ranking de preço, sem chute.</div>`}
-    ${c.identStale?`<div class="fonte"><b>Cantos ajustados.</b> Toque em Identificar de novo pra reler esta carta.</div>`:""}
     ${c.sugestoes&&c.sugestoes.length?`<div class="fonte"><b>É uma dessas?</b> Toque pra confirmar:</div>
     <div class="pacts">${c.sugestoes.map(s=>`<button type="button" data-sug="${esc(s.en)}" data-sugjp="${esc(s.jp)}">${esc(s.en)} · ${esc(s.jp)}</button>`).join("")}</div>`:""}
     ${c.nomeJp?`<div class="fonte">Nome lido na carta: ${esc(c.nomeJp)}</div>`:""}
@@ -1489,7 +1608,6 @@ function renderPackRank(){
      <div><label>Raridade</label><input data-pf="rar" value="${esc(c.rar||"")}" placeholder="AR, SAR…"></div>
     </div>
     <div class="pacts">
-     <button type="button" data-pact="ajustar">◎ Ajustar cantos</button>
      <button type="button" data-pact="ident">🔎 Identificar de novo</button>
      <button type="button" class="del" data-pact="remover">Remover</button>
     </div>
@@ -1507,15 +1625,13 @@ function renderPackRank(){
     packRefDe(pack.cartas[i]);renderPackRank()}});
   el.querySelectorAll("[data-pact]").forEach(b=>{
    b.onclick=async()=>{
-    if(b.dataset.pact==="ajustar"){pack.sel=pack.sel===i?-1:i;desenharPackStage();renderPackRank();
-     if(pack.sel===i)$("packStage").scrollIntoView({behavior:"smooth",block:"center"})}
-    else if(b.dataset.pact==="remover"){
+    if(b.dataset.pact==="remover"){
      pack.cartas.splice(i,1);if(pack.pendente===i)pack.pendente=-1;else if(pack.pendente>i)pack.pendente--;pack.sel=-1;desenharPackStage();renderPackRank();atualizarPackFlow();packResumo()}
     else if(b.dataset.pact==="ident"){await identificarUmaPack(i)}}})});
 }
 function packResumo(){
  const {comValor,semValor}=packOrdenadas();
- if(!pack.cartas.length){packStatus("<b>Nenhuma carta detectada.</b> Tente foto mais reta, cartas inteiras e separadas, mesa de cor bem diferente. Ou adicione a carta que faltou e ajuste os cantos na mão.","warn");return}
+ if(!pack.cartas.length){packStatus("<b>Nenhuma carta detectada.</b> Tente foto mais reta, cartas inteiras e separadas, mesa de cor bem diferente. Desenhe um laço em volta de cada carta.","warn");return}
  if(comValor.length){
   const t=comValor[0];
   packStatus(`<b>${pack.cartas.length} carta(s) no pack.</b> A mais valiosa pelos valores conferidos é <b>${esc(t.nome||"carta "+(pack.cartas.indexOf(t)+1))}</b> — <b>${yen(t.ref.valor)}</b> de referência (${esc(t.ref.fonte)} · ${esc(t.ref.data)}).${semValor.length?` ${semValor.length} carta(s) sem valor conferido ficaram fora do ranking de preço.`:""}`,"ok")}
@@ -1542,8 +1658,8 @@ async function identificarPendente(){
  pack.identificando=false;atualizarPackFlow();
  const c=pack.cartas[i];
  if(c)packStatus(c.sugestoes&&c.sugestoes.length
-  ?`<b>Carta ${i+1} recortada.</b> Toque numa sugestão abaixo se for ela, depois confirme. Se o recorte ficou torto, refaça o laço.`
-  :`<b>Carta ${i+1} recortada${c.nome?": "+esc(c.nome):""}.</b> Confirme pra abrir o próximo laço, ou refaça se ficou torto.`,"ok");
+  ?`<b>Carta ${i+1} recortada.</b> Toque numa sugestão abaixo se for ela, depois confirme. Se o enquadramento errou, refaça o laço.`
+  :`<b>Carta ${i+1} recortada${c.nome?": "+esc(c.nome):""}.</b> Confirme pra abrir o próximo laço, ou refaça o laço se enquadrou errado.`,"ok");
 }
 async function identificarUmaPack(i){
  const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
@@ -1570,7 +1686,7 @@ async function carregarPack(file){
  $("packImg").src=cv.toDataURL("image/jpeg",.88);
  $("packDrop").hidden=true;$("packStage").hidden=false;
  atualizarPackFlow();$("packRank").innerHTML="";$("packBtns").hidden=true;
- $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
+ $("btnPackTrocar").hidden=false;
  desenharPackStage();
  packStatus("<b>Foto carregada.</b> Carta 1 de 5: desenhe <b>um laço em volta dela</b>. Encaixou, identificou, você confirma.");atualizarPackFlow();
 }
@@ -1578,7 +1694,7 @@ window.abrirPack=()=>{
  pack={src:null,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
  $("packDrop").hidden=false;$("packStage").hidden=true;$("packFlow").hidden=true;
  $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
- $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
+ $("btnPackTrocar").hidden=true;$("packFile").value="";
  const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
 $("packClose").onclick=()=>$("packDlg").close();
 $("packDlg").addEventListener("click",e=>{if(e.target===$("packDlg"))$("packDlg").close()});
@@ -1597,7 +1713,7 @@ function lacoDesenhar(){const svg=$("packLaco"),linha=$("packLacoLinha");
  svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);
  linha.setAttribute("points",(lacoAtual||[]).map(p=>`${p.x*r.width},${p.y*r.height}`).join(" "))}
 $("packStage").addEventListener("pointerdown",e=>{
- if(!pack.src||e.target.closest(".handle"))return;
+ if(!pack.src)return;
  if(pack.pendente>=0||pack.identificando){packStatus(`<b>Trava do pack:</b> confirme ou refaça a carta ${pack.pendente+1} antes do próximo laço.`,"warn");return}
  if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack completo: 5 de 5 cartas.</b> Desfaça a última se laçou errado.","warn");return}
  e.preventDefault();$("packStage").setPointerCapture(e.pointerId);
@@ -1638,17 +1754,6 @@ $("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile")
 ["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
  $("packDrop").classList.toggle("over",ev==="dragover");
  if(ev==="drop"&&e.dataTransfer.files[0])carregarPack(e.dataTransfer.files[0])}));
-$("btnPackManual").onclick=()=>{
- if(!pack.src)return;
- if(pack.pendente>=0||pack.identificando){packStatus(`<b>Trava do pack:</b> confirme ou refaça a carta ${pack.pendente+1} antes de adicionar outra.`,"warn");return}
- if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack completo: 5 de 5 cartas.</b> Desfaça a última se errou.","warn");return}
- const n=pack.cartas.length,off=Math.min(.6,.08*n);
- pack.cartas.push({pontos:[{x:off,y:.12},{x:off+.17,y:.12},{x:off+.17,y:.88},{x:off,y:.88}],
-  nome:"",jogo:"",rar:"",cod:"",hp:"",parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null});
- pack.sel=pack.pendente=pack.cartas.length-1;
- recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();atualizarPackFlow();
- packStatus("<b>Carta adicionada na mão.</b> Arraste os 4 pontos vermelhos até os cantos dela: ao soltar, ela identifica e a trava pede sua confirmação.","warn");
- $("packStage").scrollIntoView({behavior:"smooth",block:"center"})};
 async function salvarCartasPack(lista){
  if(!lista.length)return;
  let salvas=0;
