@@ -714,13 +714,21 @@ def montar():
             records[i] = _registro_pendente(estacoes[i], item)
             prov[i] = {'lido_em': None, 'origem': 'dificeis.json'}
 
-    # ---- 2c2) ficha pendente publicada nao some em silencio ----
+    # ---- 2c2) ficha publicada nao some em silencio ----
     # Defeito 2026-12-16: 5 estacionadas sairam da pilha com
     # entrega sem lugar oficial (a montagem so monta camada
     # oficial), a ficha minima pendente sumiu e o piso abortou
-    # 807 < 812 em toda rodada. Regra: ficha pendente ja
-    # publicada so sai quando leitura oficial entra no lugar;
-    # sem substituta, ela fica, marcada LEITURA PENDENTE.
+    # 807 < 812 em toda rodada. Regra: ficha ja publicada so
+    # sai quando leitura oficial entra no lugar; sem
+    # substituta, ela fica, marcada LEITURA PENDENTE.
+    # Defeito 2026-12-17: o mesmo sumico atingiu ficha NAO
+    # pendente (novas 439 -> 438 apos entrega da caca, 811 <
+    # piso 812, 49 rodadas vermelhas) e a preservacao so de
+    # pendentes nao pegou. A regra vale pra TODA ficha
+    # publicada (v presente), nao so pendente. Teto de
+    # preservacao: sumico em massa e entrada incompleta
+    # (797 -> 386), nao se preserva em silencio — aborta.
+    TETO_PRESERVACAO = 20
     resumo['pendentes_preservadas'] = 0
     preservadas = []
     try:
@@ -730,28 +738,35 @@ def montar():
         _data = json.loads(_m.group(1)) if _m else {}
     except Exception:
         _data = {}
+    _sumidas = []
     for _pref in _data.get('prefs') or []:
         for _s in _pref.get('stations') or []:
-            _pend = (_s.get('v') or {}).get('pend')
-            if not _pend:
+            if not _s.get('v'):
                 continue
             i = _casa(_pref.get('jp'), _s.get('m'), _s.get('n'))
             if i is None or i in records:
                 continue
-            records[i] = _registro_pendente(estacoes[i], {
-                'motivo': _pend.get('motivo') or 'OUTRO',
-                'estacionada_em': _pend.get('desde') or '',
-                'tentativas': _pend.get('tentativas') or 1,
-                'want_number': None})
-            prov[i] = {'lido_em': None,
-                       'origem': 'ficha pendente publicada '
-                                 'preservada'}
-            resumo['pendentes'] += 1
-            resumo['pendentes_preservadas'] += 1
-            preservadas.append(_s.get('n'))
+            _sumidas.append((i, _s))
+    if len(_sumidas) > TETO_PRESERVACAO:
+        raise RuntimeError(
+            f'{len(_sumidas)} fichas publicadas sumiram da '
+            f'entrada (teto de preservacao {TETO_PRESERVACAO}): '
+            'entrada incompleta, abortada sem publicar')
+    for i, _s in _sumidas:
+        _pend = (_s.get('v') or {}).get('pend') or {}
+        records[i] = _registro_pendente(estacoes[i], {
+            'motivo': _pend.get('motivo') or 'SUMIU_DA_ENTRADA',
+            'estacionada_em': _pend.get('desde') or '',
+            'tentativas': _pend.get('tentativas') or 1,
+            'want_number': None})
+        prov[i] = {'lido_em': None,
+                   'origem': 'ficha publicada preservada'}
+        resumo['pendentes'] += 1
+        resumo['pendentes_preservadas'] += 1
+        preservadas.append(_s.get('n'))
     if preservadas:
-        print('montagem: fichas pendentes preservadas (sairam '
-              'da pilha sem leitura oficial): '
+        print('montagem: fichas publicadas preservadas '
+              '(sumiram da entrada sem leitura oficial): '
               + ', '.join(str(p) for p in preservadas))
 
     # ---- 2d) camada de pictogramas (visto em foto, sem veredito)
