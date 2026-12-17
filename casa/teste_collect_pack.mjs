@@ -76,28 +76,57 @@ confere(vazia.length === 0, `mesa vazia -> 0 caixas, nunca inventa (veio ${vazia
 const uma = detectarVarias(cena([[400, 240]]), 5);
 confere(uma.length === 1, `1 carta -> 1 caixa (veio ${uma.length})`);
 
-/* Guia + toque (2026-12-17, foto torta do Fabricio: 5 cartas, 4 caixas erradas).
-   Guia recorta por posicao; toque nasce onde ele toca. Foto real fora do repo. */
-const fnGT = html.slice(html.indexOf('function guiaPontos'), html.indexOf('function detectarVarias'));
-const { guiaPontos, toquePontos } = eval(fnGT + '; ({guiaPontos, toquePontos})');
-const guia = guiaPontos();
-confere(guia.length === 5, `guia tem 5 lugares (veio ${guia.length})`);
-confere(guia.every(q => q.every(pt => pt.x >= 0 && pt.x <= 1 && pt.y >= 0 && pt.y <= 1)),
-  'guia inteira dentro da foto');
-/* centros aproximados das 5 cartas da foto torta dele */
-const toques = [[.30,.55],[.68,.58],[.26,.75],[.54,.79],[.82,.79]];
-const caixas = toques.map(([x,y]) => toquePontos(x, y, .75));
-confere(caixas.length === 5, '5 toques -> 5 recortes, sem caixa inventada');
-caixas.forEach((q,i) => {
-  const [cx,cy] = toques[i];
-  confere(q[0].x <= cx && cx <= q[2].x && q[0].y <= cy && cy <= q[2].y,
-    `recorte ${i+1} contem o toque`);
-  const prop = (q[2].x-q[0].x) / ((q[2].y-q[0].y) / .75);
-  confere(Math.abs(prop - .716) < .02, `recorte ${i+1} com proporcao de carta (${prop.toFixed(3)})`);
-});
-confere(html.includes('btnPackGuia') && html.includes('btnPackToque'),
-  'sala oferece guia e toque');
+/* Laco que encaixa (2026-12-17, ideia do Fabricio; guia/toque horríveis
+   na foto torta dele). Cena com cartas tortas: laco em volta de cada
+   uma -> recorte encaixado; laco so mesa -> null (NAO DIZ). */
+const fnLaco = html.slice(html.indexOf('function encaixarLaco'),
+                          html.indexOf('function detectarVarias'));
+const encaixarLaco = eval(fnLaco + '; encaixarLaco');
+function cenaTorta() {
+  const W = 1000, H = 760, rgba = new Uint8ClampedArray(W * H * 4);
+  for (let i = 0; i < W * H; i++) { rgba[i*4]=238; rgba[i*4+1]=236; rgba[i*4+2]=230; rgba[i*4+3]=255; }
+  const cores = [[190,60,90],[40,120,200],[240,170,30],[70,170,90],[130,70,190]];
+  const cartas = [[200,190,-.16],[500,180,.12],[800,195,-.08],[330,520,.18],[660,530,-.13]];
+  for (const [cx,cy,ang] of cartas) {
+    const k = cartas.indexOf(cartas.find(c=>c[0]===cx&&c[1]===cy));
+    const [r,g,b] = cores[k % cores.length], w=180, h=252;
+    const cos=Math.cos(ang), sin=Math.sin(ang);
+    for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
+      const dx=x-cx, dy=y-cy, lx=dx*cos+dy*sin, ly=-dx*sin+dy*cos;
+      if (Math.abs(lx)<=w/2 && Math.abs(ly)<=h/2) {
+        const o=(y*W+x)*4, n=((x*31+y*17)%23)/23;
+        rgba[o]=r*(.55+.45*n); rgba[o+1]=g*(.55+.45*n); rgba[o+2]=b*(.55+.45*n);
+      }
+    }
+  }
+  return { W, H, rgba, cartas };
+}
+const ct = cenaTorta();
+const lacoEmVolta = (cx, cy, rw, rh) => {
+  const pts=[]; for (let i=0;i<40;i++){const a=i/40*Math.PI*2;
+    pts.push({x:(cx+Math.cos(a)*rw)/ct.W, y:(cy+Math.sin(a)*rh)/ct.H});} return pts; };
+let encaixadas = 0;
+for (const [cx,cy] of ct.cartas) {
+  const cantos = encaixarLaco(ct.rgba, ct.W, ct.H, lacoEmVolta(cx, cy, 125, 165));
+  confere(!!cantos, `laco na carta (${cx},${cy}) encaixa`);
+  if (cantos) {
+    encaixadas++;
+    const lado=(a,b)=>Math.hypot((a.x-b.x)*ct.W,(a.y-b.y)*ct.H);
+    const prop=lado(cantos[0],cantos[1])/lado(cantos[1],cantos[2]);
+    confere(prop>.55&&prop<.9, `recorte com proporcao de carta (${prop.toFixed(2)})`);
+    const mx=cantos.reduce((a,p)=>a+p.x,0)/4*ct.W, my=cantos.reduce((a,p)=>a+p.y,0)/4*ct.H;
+    confere(Math.hypot(mx-cx,my-cy)<45, `recorte centrado na carta (desvio ${Math.hypot(mx-cx,my-cy).toFixed(0)}px)`);
+  }
+}
+confere(encaixadas===5, `5 lacos -> 5 recortes (veio ${encaixadas})`);
+const vazio = encaixarLaco(ct.rgba, ct.W, ct.H, lacoEmVolta(80, 700, 60, 45));
+confere(vazio===null, 'laco so mesa -> null, NAO DIZ, nada inventado');
+confere(html.includes('packLaco') && html.includes('encaixarLaco'),
+  'sala oferece laco');
+confere(!html.includes('btnPackGuia') && !html.includes('btnPackToque'),
+  'guia e toque fora da sala');
 confere(!html.includes('const dets=detectarVarias(cv,5)'),
   'foto nova nao cai mais no detector automatico');
+
 
 process.exit(falhas ? 1 : 0);
