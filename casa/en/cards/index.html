@@ -5,20 +5,20 @@
 <title>COLLECT IT — verified card market · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -289,6 +289,12 @@ dialog#packDlg{max-width:980px}
 .packitem .pacts button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
 .packitem .pacts button.del{color:#c81e1e}
 .packbtns{display:grid;gap:9px;margin-top:16px}
+.packflow{margin-top:12px;border:2px solid #111;border-radius:16px;padding:13px;background:#fff}
+.packflow .prog{font-weight:900;font-size:16px;margin-bottom:9px}
+.packflow .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.packflow .acts .btn{min-height:52px}
+.packflow .acts .wide{grid-column:1/-1}
+.packbox.pendente{border-color:#7c3aed}.packbox.pendente b{background:#7c3aed}
 #packDlg [hidden]{display:none!important}
 .packbtns .btn{min-height:52px}
 @media(max-width:640px){
@@ -410,16 +416,16 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-en.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/cards/">日本語</a></span></span></span></div></header>
 
@@ -516,7 +522,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Close">✕</button>
 <div class="packwrap">
 <h3>🎴 Open a pack — which card is worth most?</h3>
-<div class="sub"><b>Draw a loop around each card</b> with your finger, one by one. The machine fits the crop to the card edges inside your loop — crooked cards work the same. No loop, no card: nothing invented. Then it identifies on your device and ranks by the <b>verified reference value</b>, with source and date. The photo never leaves your device.</div>
+<div class="sub"><b>One loop per card, locked in.</b> Draw around the card: the machine fits, crops and identifies it right away. You confirm or redo — only then does the next loop open. No loop, no card: nothing invented. Value with <b>source and date</b>. The photo never leaves your device.</div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Tap to choose the pack photo</b><br>5 cards side by side, whole in frame<br><span style="font-size:13px;color:#6e6e73">JPG, PNG or camera photo · stays only on your device</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
@@ -525,7 +531,13 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="abtn ghost" id="btnPackTrocar" type="button" hidden>Change photo</button>
 </div>
 <div class="packstage" id="packStage" hidden><img id="packImg" alt="Photo of the pack with several cards"><svg class="packlaco" id="packLaco" preserveAspectRatio="none" aria-hidden="true"><polyline id="packLacoLinha" points=""/></svg></div>
-<div class="packbtns" id="packIdentBtns" hidden><button class="btn buy" id="btnPackIdentificar" type="button">Identify the cropped cards</button></div>
+<div class="packflow" id="packFlow" hidden>
+<div class="prog" id="packProg">Card 1 of 5</div>
+<div class="acts">
+<button class="btn buy wide" id="btnPackConfirmar" type="button" hidden>✓ Confirm this card</button>
+<button class="btn sell" id="btnPackRefazer" type="button" hidden>↩ Redo the loop</button>
+<button class="btn sell" id="btnPackDesfazer" type="button" hidden>Undo the last one</button>
+</div></div>
 <div class="packstatus" id="packStatus" hidden></div>
 <div class="packrank" id="packRank"></div>
 <div class="packbtns" id="packBtns" hidden>
@@ -1380,7 +1392,18 @@ async function identificarCartaPack(card){
   conf:{nome:especie?85:nomeConf,numero:numConf,rar:rarConf}};
 }
 const RAR_RANK={"SEC-P":100,"SR-SP":95,"SAR":90,"CSR":85,"CHR":82,"SSR":80,"QCSE":78,"SEC":75,"UR":72,"HR":70,"SR":65,"AR":60,"SA":58,"RR":55,"SP":50,"RC":45,"R":30,"U":20,"C":10};
-let pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
+/*PACK-CORE-INICIO*/
+const PACK_MAX=5;
+function caixaDe(pontos){const xs=pontos.map(p=>p.x),ys=pontos.map(p=>p.y);
+ return{x1:Math.min(...xs),y1:Math.min(...ys),x2:Math.max(...xs),y2:Math.max(...ys)}}
+function sobreposicaoCaixas(a,b){const A=caixaDe(a),B=caixaDe(b);
+ const ix=Math.max(0,Math.min(A.x2,B.x2)-Math.max(A.x1,B.x1));
+ const iy=Math.max(0,Math.min(A.y2,B.y2)-Math.max(A.y1,B.y1));
+ const inter=ix*iy,menor=Math.min((A.x2-A.x1)*(A.y2-A.y1),(B.x2-B.x1)*(B.y2-B.y1));
+ return menor>0?inter/menor:0}
+function packPodeLacar(estado){return !!estado.src&&estado.pendente<0&&!estado.identificando&&estado.cartas.length<PACK_MAX}
+/*PACK-CORE-FIM*/
+let pack={src:null,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
 function packStatus(txt,cls){const s=$("packStatus");s.hidden=false;
  s.className="packstatus "+(cls||"");s.innerHTML=txt}
 function packRefDe(c){
@@ -1398,7 +1421,7 @@ function desenharPackStage(){
  st.querySelectorAll(".packbox,.handle").forEach(e=>e.remove());
  pack.cartas.forEach((c,i)=>{
   const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
-  const b=document.createElement("div");b.className="packbox"+(i===pack.sel?" sel":"");
+  const b=document.createElement("div");b.className="packbox"+(i===pack.pendente?" pendente":i===pack.sel?" sel":"");
   b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
   b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
   b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
@@ -1415,7 +1438,9 @@ function desenharPackStage(){
      p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
      h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";desenharPackStage()};
     const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);
-     recortarCartaPack(pack.sel);c.identStale=true;renderPackRank()};
+     recortarCartaPack(pack.sel);
+     if(pack.pendente===pack.sel){identificarPendente()}
+     else{c.identStale=true;renderPackRank()}};
     h.addEventListener("pointermove",move);h.addEventListener("pointerup",up)});
    st.appendChild(h)})}
 }
@@ -1438,7 +1463,7 @@ function renderPackRank(){
  $("packRank").innerHTML=ordem.map(c=>{
   const i=pack.cartas.indexOf(c);
   const ehTopo=topo&&c===topo;
-  const pos=comValor.includes(c)?(comValor.indexOf(c)+1)+" in value"
+  const pos=i===pack.pendente?"waiting for your confirmation":comValor.includes(c)?(comValor.indexOf(c)+1)+" in value"
    :(comValor.length?"out of the price ranking":"rarity read");
   return `<article class="packitem${ehTopo?" topo":""}" data-pack="${i}">
    <div class="ph">${c.thumb?`<img src="${c.thumb}" alt="Card ${i+1} cropped">`:""}</div>
@@ -1486,7 +1511,7 @@ function renderPackRank(){
     if(b.dataset.pact==="ajustar"){pack.sel=pack.sel===i?-1:i;desenharPackStage();renderPackRank();
      if(pack.sel===i)$("packStage").scrollIntoView({behavior:"smooth",block:"center"})}
     else if(b.dataset.pact==="remover"){
-     pack.cartas.splice(i,1);pack.sel=-1;desenharPackStage();renderPackRank();packResumo()}
+     pack.cartas.splice(i,1);if(pack.pendente===i)pack.pendente=-1;else if(pack.pendente>i)pack.pendente--;pack.sel=-1;desenharPackStage();renderPackRank();atualizarPackFlow();packResumo()}
     else if(b.dataset.pact==="ident"){await identificarUmaPack(i)}}})});
 }
 function packResumo(){
@@ -1499,6 +1524,28 @@ function packResumo(){
   packStatus(`<b>${pack.cartas.length} card(s) detected, but the reading didn’t run</b> (the OCR engine didn’t download — no network the first time). Fill in name and number by hand: the value matches through the catalog with source and date.`,"warn");
  else packStatus(`<b>${pack.cartas.length} card(s) in the pack, none with a verified value.</b> I sorted by the rarity read — that’s rarity, not value. Check each name/number: if it matches the catalog, the value comes in with source and date.`,"warn");
 }
+function atualizarPackFlow(){
+ const flow=$("packFlow");if(!flow)return;
+ flow.hidden=!pack.src;
+ const n=pack.cartas.length,pend=pack.pendente>=0;
+ $("packProg").textContent=pend?`Card ${pack.pendente+1} of ${PACK_MAX} — check and confirm`
+  :n>=PACK_MAX?`Pack complete: ${PACK_MAX} of ${PACK_MAX} cards`
+  :`Card ${n+1} of ${PACK_MAX} — draw the loop`;
+ $("btnPackConfirmar").hidden=!pend||pack.identificando;
+ $("btnPackRefazer").hidden=!pend||pack.identificando;
+ $("btnPackDesfazer").hidden=pend||!n||pack.identificando;
+}
+async function identificarPendente(){
+ const i=pack.pendente;if(i<0)return;
+ pack.identificando=true;atualizarPackFlow();
+ packStatus(`<b>Loop fitted.</b> Identifying card ${i+1} of ${PACK_MAX} on your device…`);
+ await identificarUmaPack(i);
+ pack.identificando=false;atualizarPackFlow();
+ const c=pack.cartas[i];
+ if(c)packStatus(c.sugestoes&&c.sugestoes.length
+  ?`<b>Card ${i+1} cropped.</b> Tap a suggestion below if that is it, then confirm. If the crop came out crooked, redo the loop.`
+  :`<b>Card ${i+1} cropped${c.nome?": "+esc(c.nome):""}.</b> Confirm to open the next loop, or redo it if it came out crooked.`,"ok");
+}
 async function identificarUmaPack(i){
  const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
  c.lendo=true;renderPackRank();
@@ -1510,17 +1557,7 @@ async function identificarUmaPack(i){
  }catch(e){c.leituraFalhou=true;packStatus("<b>The reading didn’t run:</b> "+esc(e.message||"error")+". With no network the first time, the engine can’t download; after that it stays cached. You can fill in name and number by hand — the value matches through the catalog.","warn")}
  c.lendo=false;packRefDe(c);renderPackRank();
 }
-async function processarPack(){
- desenharPackStage();
- pack.cartas.forEach((c,i)=>recortarCartaPack(i));
- renderPackRank();
- if(!pack.cartas.length){packResumo();return}
- packStatus(`<b>${pack.cartas.length} card(s) detected.</b> Identifying one by one on your device — the first time it downloads the reading engine (about 9 MB, then cached). The photo never leaves here.`);
- for(let i=0;i<pack.cartas.length;i++){
-  packStatus(`Identifying card ${i+1} of ${pack.cartas.length} on your device…`);
-  await identificarUmaPack(i)}
- packResumo();renderPackRank();
-}
+async function processarPack(){desenharPackStage();renderPackRank();atualizarPackFlow();packResumo()}
 async function carregarPack(file){
  let bmp;
  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
@@ -1530,17 +1567,17 @@ async function carregarPack(file){
  const cv=document.createElement("canvas");
  cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
- pack={src:cv,cartas:[],sel:-1,rodando:false,modo:""};
+ pack={src:cv,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
  $("packImg").src=cv.toDataURL("image/jpeg",.88);
  $("packDrop").hidden=true;$("packStage").hidden=false;
- $("packIdentBtns").hidden=true;$("packRank").innerHTML="";$("packBtns").hidden=true;
+ atualizarPackFlow();$("packRank").innerHTML="";$("packBtns").hidden=true;
  $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
  desenharPackStage();
- packStatus("<b>Photo loaded.</b> Draw a <b>loop around each card</b>, one by one. The machine fits the crop to the edges.");
+ packStatus("<b>Photo loaded.</b> Card 1 of 5: draw <b>one loop around it</b>. It fits, it identifies, you confirm.");atualizarPackFlow();
 }
 window.abrirPack=()=>{
- pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
- $("packDrop").hidden=false;$("packStage").hidden=true;$("packIdentBtns").hidden=true;
+ pack={src:null,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
+ $("packDrop").hidden=false;$("packStage").hidden=true;$("packFlow").hidden=true;
  $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
  $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
  const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
@@ -1562,7 +1599,8 @@ function lacoDesenhar(){const svg=$("packLaco"),linha=$("packLacoLinha");
  linha.setAttribute("points",(lacoAtual||[]).map(p=>`${p.x*r.width},${p.y*r.height}`).join(" "))}
 $("packStage").addEventListener("pointerdown",e=>{
  if(!pack.src||e.target.closest(".handle"))return;
- if(pack.cartas.length>=10){packStatus("<b>That is already 10 cards.</b> Remove one if you looped wrong, or tap Identify.","warn");return}
+ if(pack.pendente>=0||pack.identificando){packStatus(`<b>Pack lock:</b> confirm or redo card ${pack.pendente+1} before the next loop.`,"warn");return}
+ if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack complete: 5 of 5 cards.</b> Undo the last one if you looped wrong.","warn");return}
  e.preventDefault();$("packStage").setPointerCapture(e.pointerId);
  lacoAtual=[lacoPonto(e)];lacoDesenhar()});
 $("packStage").addEventListener("pointermove",e=>{
@@ -1575,25 +1613,42 @@ $("packStage").addEventListener("pointerup",e=>{
  const dados=ctx.getImageData(0,0,pack.src.width,pack.src.height);
  const cantos=encaixarLaco(dados.data,pack.src.width,pack.src.height,laco);
  if(!cantos){packStatus("<b>No card found inside that loop — NOT STATED.</b> Try a tighter loop around the card, without catching its neighbor.","warn");return}
+ const dup=pack.cartas.findIndex(c=>sobreposicaoCaixas(c.pontos,cantos)>.35);
+ if(dup>=0){packStatus(`<b>Duplicate loop blocked:</b> that crop lands on card ${dup+1}, already confirmed. Loop a new card.`,"warn");return}
  pack.cartas.push(novaCartaPack(cantos));
- pack.sel=pack.cartas.length-1;
- desenharPackStage();recortarCartaPack(pack.sel);renderPackRank();
- $("packIdentBtns").hidden=false;
- packStatus(`<b>${pack.cartas.length} card(s) looped.</b> Draw the loop for the next one, or adjust the corners if the fit came out crooked.`)});
-$("btnPackIdentificar").onclick=async()=>{
- if(!pack.cartas.length)return;$("packIdentBtns").hidden=true;await processarPack()};
+ pack.sel=pack.pendente=pack.cartas.length-1;
+ desenharPackStage();recortarCartaPack(pack.sel);renderPackRank();atualizarPackFlow();
+ identificarPendente()});
+$("btnPackConfirmar").onclick=()=>{
+ if(pack.pendente<0||pack.identificando)return;
+ const i=pack.pendente;pack.pendente=-1;pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ if(pack.cartas.length>=PACK_MAX)packResumo();
+ else packStatus(`<b>Card ${i+1} confirmed.</b> Card ${pack.cartas.length+1} of ${PACK_MAX}: draw its loop.`,"ok")};
+$("btnPackRefazer").onclick=()=>{
+ if(pack.pendente<0||pack.identificando)return;
+ pack.cartas.splice(pack.pendente,1);pack.pendente=-1;pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus(`<b>Loop erased.</b> Card ${pack.cartas.length+1} of ${PACK_MAX}: draw again, around the whole card.`,"warn")};
+$("btnPackDesfazer").onclick=()=>{
+ if(pack.pendente>=0||!pack.cartas.length)return;
+ pack.cartas.pop();pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus(`<b>Last card undone.</b> Card ${pack.cartas.length+1} of ${PACK_MAX}: draw its loop.`,"warn")};
 $("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile").files[0])};
 ["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
  $("packDrop").classList.toggle("over",ev==="dragover");
  if(ev==="drop"&&e.dataTransfer.files[0])carregarPack(e.dataTransfer.files[0])}));
 $("btnPackManual").onclick=()=>{
  if(!pack.src)return;
+ if(pack.pendente>=0||pack.identificando){packStatus(`<b>Pack lock:</b> confirm or redo card ${pack.pendente+1} before adding another.`,"warn");return}
+ if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack complete: 5 of 5 cards.</b> Undo the last one if you made a mistake.","warn");return}
  const n=pack.cartas.length,off=Math.min(.6,.08*n);
  pack.cartas.push({pontos:[{x:off,y:.12},{x:off+.17,y:.12},{x:off+.17,y:.88},{x:off,y:.88}],
   nome:"",jogo:"",rar:"",cod:"",hp:"",parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null});
- pack.sel=pack.cartas.length-1;
- recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();
- packStatus("<b>Card added by hand.</b> Drag the 4 red dots onto its corners in the photo, then tap Identify again.","warn");
+ pack.sel=pack.pendente=pack.cartas.length-1;
+ recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus("<b>Card added by hand.</b> Drag the 4 red dots onto its corners: when you let go, it identifies and the lock asks for your confirmation.","warn");
  $("packStage").scrollIntoView({behavior:"smooth",block:"center"})};
 async function salvarCartasPack(lista){
  if(!lista.length)return;
@@ -1776,6 +1831,6 @@ window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source doesn&#x27;t say, the page says so instead of guessing. To cite, use this page&#x27;s address.</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source does not say, the page says so instead of guessing. To cite it, use this page’s address.</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
