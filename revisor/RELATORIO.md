@@ -4,39 +4,39 @@ Rodada de **2026-12-17** (corte de produção: 2026-12-17). O revisor é o segun
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **427**
+- Candidatos na produção desde o corte: **865**
 - Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
-- Leituras de fonte: 22 · chamadas de olho: 0 (teto 0)
-- **Concordância: 100.0%** (10 concordam · 0 viraram dúvida · 14 sem conferência)
+- Leituras de fonte: 23 · chamadas de olho: 0 (teto 0)
+- **Concordância: 90.0%** (9 concordam · 1 viraram dúvida · 14 sem conferência)
 
 ## A amostra, item a item
 
+- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Pode dormir no carro?) (citação não confere verbatim na fonte relida)
 - · sem conferência — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅こもち (Tem regras sobre pernoitar no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 一般社団法人 岩泉町観光協会 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 「道の駅」やまびこ館 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅香りの里たきのうえ (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 草津運動茶屋公園 高山植物園 (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — あやめ亭 (Pode dormir no carro?) (fonte_nao_respondeu: HTTP Error 403: Forbidden)
 - · sem conferência — ficha — 道の駅よしおか温泉 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 岩手県宮古市 (Estação está fechada?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 栗原市花山字本沢北ノ前112-1 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 森町の『道の駅』 (Cachorro pode entrar e tem área própria?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅厚岸グルメパーク（厚岸味覚ターミナル・コンキリエ） (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — Warner Bros. Studio Tour (Horários e dias de fechamento) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 羽後町観光物産協会 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅いわて北三陸 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅奥入瀬 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅 川場田園プラザ (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
 - · sem conferência — ficha — アユ躍る清流と甲子柿の里　道の駅釜石仙人峠 (Pode dormir no carro?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅きらら289 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 - · sem conferência — ficha — 道の駅よしおか温泉 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 道の駅三田貝分校 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 思川 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- ✓ concorda — ficha — 道の駅 ぐりーんふらわー牧場・大胡 (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Cachorro pode entrar ou tem área própria?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 知床・らうす (Cachorro pode entrar e tem área para cães?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 - · sem conferência — ficha — 道の駅 上野 (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 赤城の風が、ぼくらを自由にする (Está fechado ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — 道の駅かづの あんとらあ (Cachorro pode entrar?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 国道292号線沿い（応徳温泉くつろぎの湯・お宿 花まめ） (Tem banho ou onsen? Quanto custa?) (fonte_nao_respondeu: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ftp.kurumatabi.com'. (_ssl.c:1011)>)
-- ✓ concorda — ficha — 岩手県宮古市 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅おが (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — HeadlineLogic News Portal (Tem banho ou onsen?) (fonte_nao_respondeu: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
-- · sem conferência — ficha — 「道の駅」やまびこ館 (Cachorro pode entrar?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- · sem conferência — ficha — 一関市内の「道の駅」 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅　いかりがせき　「津軽関の庄」 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- · sem conferência — ficha — 滝上町役場 (Cachorro pode entrar e tem área para cães?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅よしおか温泉 (Pode pernoitar no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅米山「ふる里センターY.Y」 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
 
-## Dúvidas abertas (24)
+## Dúvidas abertas (25)
 
 ### 1. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
 
@@ -210,6 +210,13 @@ RVパークには給電設備がついており、エンジンを切っても車
 ＜利用可能時間＞AM11:00～翌AM9:00まで ＜車室数＞2車室
 - **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
 
+### 25. [citacao_nao_confere] ficha — 道の駅よしおか温泉 (Pode dormir no carro?)
+
+- Aberta em 2026-12-17 · campo: car_sleep · fonte: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=8
+- **No banco:** veredito `sim` · citação: RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン
+インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
 ## Histórico de rodadas
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
@@ -240,6 +247,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-16 | 1 | 1 | 0 | 0 | 100.0% |
 | 2026-12-17 | 24 | 6 | 0 | 18 | 100.0% |
 | 2026-12-17 | 24 | 10 | 0 | 14 | 100.0% |
+| 2026-12-17 | 24 | 9 | 1 | 14 | 90.0% |
 
 ## Limites declarados
 
