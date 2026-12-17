@@ -5,20 +5,20 @@
 <title>COLLECT IT — 確かめたカード相場 · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — 確かめたカード相場 · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -333,6 +333,37 @@ dialog#packDlg{max-width:980px}
 .drawer .drow .semfoto{margin-left:auto;font-size:11px;font-weight:800;color:#b45309;background:#fff4e5;border-radius:5px;padding:2px 7px}
 .det .art{min-height:0}
 @media(prefers-reduced-motion:reduce){.catrow{transition:none}}
+
+/* ===== Reforma 2026-12-17b: colecionador, backup, visita ===== */
+body{background:#faf6ef}
+.sec h2{font-size:26px}.kicker2{color:#b45309;font-weight:800;letter-spacing:.13em;font-size:11.5px;text-transform:uppercase}
+.hotlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hot{background:linear-gradient(160deg,#1c1208,#3a2410);color:#fff;border-radius:18px;padding:18px;cursor:pointer;border:1px solid #5b3a17;text-align:left;font:inherit;width:100%}
+.hot .pos{color:#f5b301;font-weight:800;font-size:12px;letter-spacing:.1em}
+.hot .nome{font-size:19px;margin:7px 0 2px;min-height:0}
+.hot .ed{color:#d6c7b2}.hot .preco{color:#fff;font-size:26px}
+.hot .bs{display:flex;gap:16px;margin-top:10px;font-size:13px;color:#e8dcc8}.hot .bs b{display:block;font-size:16px;color:#fff}
+.hot .fonte{color:#cbb99e}
+.catpreco .bs{font-size:11.5px;color:#6e6e73;margin-top:4px;line-height:1.5}
+.safebox{background:#fff8ec;border:1px solid #f0d9ae;border-radius:16px;padding:16px 18px;margin-top:14px;line-height:1.6;font-size:14px;color:#5b4322}
+.safebox b{color:#1d1d1f}
+.visitbox{background:#120b06;color:#fff;border-radius:20px;padding:24px;margin-bottom:8px}
+.visitbox h2{font-size:28px;letter-spacing:-.01em;margin:6px 0}
+.visitbox p{color:#d6c7b2;line-height:1.6;max-width:640px}
+.visitbox .vtotal{font-size:36px;font-weight:800;margin-top:12px}
+.visitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+@media(max-width:560px){.visitgrid{grid-template-columns:repeat(2,1fr);gap:10px}.visitbox{padding:18px}.visitbox h2{font-size:23px}}
+.vcard{background:#fff;color:#1d1d1f;border-radius:16px;overflow:hidden}
+.vcard.destaque{outline:3px solid #f5b301}
+.vcard img{width:100%;aspect-ratio:72/101;object-fit:cover;display:block;background:#f4f4f6}
+.vcard .bd{padding:11px 13px 13px}
+dialog#visitaDlg{max-width:560px}
+.vform{padding:24px}.vform h3{font-size:21px;margin-bottom:6px}
+.vform p{color:#6e6e73;font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.vform label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:12px 0 6px}
+.vform input[type=text]{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px;font-size:16px}
+.vform .chk{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.vform textarea{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:11px;font-size:12.5px;min-height:74px;margin-top:12px}
 </style><style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -346,16 +377,16 @@ dialog#packDlg{max-width:980px}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-ja.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="../../en/cards/">EN</a><a href="./" aria-current="true">日本語</a></span></span></span></div></header>
 
@@ -368,6 +399,7 @@ dialog#packDlg{max-width:980px}
 </div></section>
 
 <main class="wrap">
+<div id="visitaSec"></div>
 
 <div class="sec" id="minha"><h2>マイコレクション</h2><span>あなたのカード、あなたの写真。この端末の中だけに保存</span></div>
 <div class="stats" id="mystats"></div>
@@ -375,13 +407,17 @@ dialog#packDlg{max-width:980px}
 <button class="abtn" id="btnAdd">＋ マイカードを追加</button>
 <button class="abtn ghost" id="btnExemplo">サンプルカードで試す</button>
 <button class="abtn ghost" id="btnPack">🎴 パックを開ける（5枚）</button>
+<button class="abtn ghost" id="btnBackup">⬇ バックアップを保存</button>
+<button class="abtn ghost" id="btnRestaurar">⬆ バックアップを復元</button>
+<button class="abtn ghost" id="btnVisita">👀 訪問／共有</button>
+<input type="file" id="backupFile" accept="application/json,.json" hidden>
 <span class="sp"></span>
 <input type="search" id="myq" placeholder="マイコレクションを検索…" aria-label="マイコレクションを検索">
 <select id="mysort" aria-label="マイコレクションの並び替え"><option value="novo">新しい順</option><option value="valor">価値の高い順</option><option value="nome">名前</option><option value="jogo">ゲーム</option></select>
 </div>
 <div class="mygrid" id="mygrid"></div>
 <div id="mydrawer"></div>
-<p class="priv"><b>プライバシー、小さな文字なしで：</b>写真はこの端末の中で切り抜かれ、この端末の中だけに保存されます（ブラウザのIndexedDB）。サーバーへのアップロードはなく、アカウントも不要です。ブラウザのデータを消すとコレクションも一緒に消えます。手元にコピーがほしいときは、各カードの綺麗な写真をダウンロードしてください。</p>
+<div class="safebox"><b>コレクションはこの端末の中に住んでいます — 守ってください。</b>サーバーへのアップロードはなく、アカウントも不要ですが、ブラウザを消したりスマホを替えたりするとコレクションは消えます。<b>バックアップを保存</b>をタップして、ファイルを自分の場所に保管してください。戻すときは<b>バックアップを復元</b>でカードと写真が戻ります。友だちに見せるには、<b>訪問／共有</b>で読み取り専用の棚リンクを作れます。サーバーがコレクションを預かることはありません。</div>
 <p class="priv" id="favline"></p>
 
 <dialog id="editor" aria-label="マイコレクションにカードを追加">
@@ -466,6 +502,10 @@ dialog#packDlg{max-width:980px}
 </div>
 </dialog>
 
+<div class="sec"><div><div class="kicker2">相場 · 出典と日付付き</div><h2>今熱いカード</h2></div><span>出典で取引が多い順。売りと買いの価格は出典に書かれているときだけ</span></div>
+<div class="hotlist" id="hotlist"></div>
+<p class="priv">ここの買いと売りは、各カードに引用した出典の読み取りで、日付付きです。相場は毎日変わります。出典に書かれていなければ「記載なし」のままです。記載なし.</p>
+
 <div class="search">
 <input type="search" id="q" placeholder="カード・弾・コードを検索…（例：リザードン、OP01-120）" aria-label="検索">
 <select id="ord" aria-label="並び替え"><option value="vendas">取引が多い順</option><option value="maior">価格が高い順</option><option value="menor">価格が安い順</option><option value="var">変動が大きい順</option></select>
@@ -494,6 +534,21 @@ dialog#packDlg{max-width:980px}
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="閉じる">✕</button><div class="det" id="det"></div></dialog>
 
 
+<dialog id="visitaDlg" aria-label="コレクション訪問を共有">
+<button class="close" id="visitaClose" aria-label="閉じる">✕</button>
+<div class="vform">
+<h3>👀 マイコレクションへの訪問</h3>
+<p>読み取り専用の棚リンクを作ります。クローゼットを訪ねるような感じです。写真のグリッド、いちばん価値の高いカードの特集、出典と日付のある価格。コレクションはリンク自体の中を、収まるように縮んで旅します。サーバーが預かることはなく、開いた人は何も変えられません。写真のないカードは棚の外です。大きなコレクションは大きなリンクになります。重くなりすぎたら、壊れる代わりにページが知らせます。</p>
+<label for="vNome">棚の名前</label>
+<input type="text" id="vNome" placeholder="例：ファブリシオのコレクション" maxlength="60">
+<label class="chk"><input type="checkbox" id="vValor" checked> コレクションの合計価値を見せる</label>
+<button class="btn buy" id="btnGerarVisita" style="margin-top:14px">訪問リンクを作る</button>
+<textarea id="vLink" readonly hidden aria-label="訪問リンク"></textarea>
+<button class="btn sell" id="btnCopiarVisita" hidden>リンクをコピー</button>
+<p id="vMsg" style="margin-top:10px"></p>
+</div>
+</dialog>
+
 <dialog id="minhaDlg" aria-label="マイカードの詳細">
 <button class="close" id="minhaClose" aria-label="戻る">✕</button>
 <div class="mydet" id="minhaDet"></div>
@@ -520,7 +575,7 @@ return `<article class="catrow" onclick="abrir('${c.id}')" onkeydown="if(event.k
 <div class="ed">${c.jp} · ${c.ed}</div>
 ${c.preco!=null?`<div class="fonte">${c.fonte} · ${c.data}</div>`:`<div class="fonte">確かめた出典がまだありません。相場は作り話にしません。</div>`}
 </div>
-<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}`:`<div class="naodiz">価格：「記載なし」</div>`}</div>
+<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}<div class="bs">売り ${c.ask!=null?yen(c.ask):"記載なし"}<br>買い ${c.bid!=null?yen(c.bid):"記載なし"}</div>`:`<div class="naodiz">価格：「記載なし」</div>`}</div>
 </article>`}
 function render(){
  chips(document.getElementById("jogos"),["すべて",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
@@ -1467,10 +1522,103 @@ window.cartaExemplo=()=>{
  cv.toBlob(b=>{carregarFoto(new File([b],"carta-exemplo.jpg",{type:"image/jpeg"}));
   $("fNome").value="AGAINDEX サンプルカード";$("fRar").value="EX";$("fEst").value=1000},"image/jpeg",.92)};
 $("btnExemplo").onclick=cartaExemplo;
+
+/* ===== Backup, visita e cartas quentes (2026-12-17b) ===== */
+/*BACKUP-CORE-INICIO*/
+function montarBackup(cartas,agora){return {tipo:"againdex-collect-it-backup",versao:1,geradoEm:agora||new Date().toISOString(),total:cartas.length,cartas}}
+function lerBackup(obj){if(!obj||obj.tipo!=="againdex-collect-it-backup"||!Array.isArray(obj.cartas))throw new Error("arquivo nao e backup da Collect It");
+ return obj.cartas.filter(c=>c&&c.id&&c.nome)}
+function montarVisita(cartas,op){const comFoto=cartas.filter(c=>c.foto);
+ return {tipo:"againdex-collect-it-visita",versao:1,nome:(op&&op.nome)||"",mostrarValor:!!(op&&op.mostrarValor),
+  total:comFoto.reduce((t,c)=>t+(c.estimado>0?c.estimado*(c.qtd||1):0),0),cartas:comFoto}}
+function codificarVisita(v){const bytes=new TextEncoder().encode(JSON.stringify(v));let bin="";
+ bytes.forEach(b=>bin+=String.fromCharCode(b));
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodificarVisita(s){s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");
+ while(s.length%4)s+="=";const bin=atob(s),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const v=JSON.parse(new TextDecoder().decode(bytes));
+ if(!v||v.tipo!=="againdex-collect-it-visita"||!Array.isArray(v.cartas))throw new Error("link de visita invalido");
+ return v}
+/*BACKUP-CORE-FIM*/
+const blobParaDataUrl=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+async function dataUrlParaBlob(u){const r=await fetch(u);return r.blob()}
+async function fotoReduzida(blob,largura){try{const bmp=await createImageBitmap(blob);
+ const esc=Math.min(1,largura/bmp.width),cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*esc);cv.height=Math.round(bmp.height*esc);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ return cv.toDataURL("image/jpeg",.72)}catch(e){return blobParaDataUrl(blob)}}
+async function guardarBackup(){if(!minhas.length){alert("この端末のコレクションは空です。まだ保存するものがありません。");return}
+ const cartas=[];for(const c of minhas){const {img,...resto}=c;
+  cartas.push({...resto,foto:img?await blobParaDataUrl(img):null})}
+ const blob=new Blob([JSON.stringify(montarBackup(cartas))],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="collect-it-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ alert("カード"+cartas.length+"枚のバックアップを作りました。ファイルを自分の場所に保管してください。この端末の外にあるコレクションのコピーです。")}
+async function restaurarBackup(file){let cartas;
+ try{cartas=lerBackup(JSON.parse(await file.text()))}
+ catch(e){alert("そのファイルはCollect Itのバックアップではありません。コレクションには何も触れていません。");return}
+ if(!cartas.length){alert("空のバックアップです。中にカードがありません。何も触れていません。");return}
+ if(!confirm("バックアップからカード"+cartas.length+"枚を復元しますか？同じ内部コードのカードは置き換わり、今のコレクションの他は残ります。"))return;
+ let ok=0;for(const c of cartas){const {foto,...resto}=c;
+  try{await idbPut({...resto,img:foto?await dataUrlParaBlob(foto):null});ok++}catch(e){}}
+ await carregarMinhas();
+ alert("バックアップを復元しました：カード"+cartas.length+"枚中"+ok+"枚がこの端末のコレクションに入りました。")}
+async function gerarVisita(){const comFoto=minhas.filter(c=>c.img);
+ if(!comFoto.length){$("vMsg").textContent="写真のあるカードがまだありません。棚は写真で生きています。まず写真のあるカードを追加してください。";return}
+ const cartas=[];for(const c of comFoto)cartas.push({nome:c.nome,jogo:c.jogo,rar:c.rar||"",cod:c.cod||"",
+  cond:c.cond,qtd:c.qtd||1,estimado:c.estimado||0,refFonte:c.refFonte||"",refData:c.refData||"",
+  foto:await fotoReduzida(c.img,300)});
+ const v=montarVisita(cartas,{nome:$("vNome").value.trim(),mostrarValor:$("vValor").checked});
+ const link=location.origin+location.pathname+"#visita="+codificarVisita(v);
+ if(link.length>180000){$("vMsg").textContent="コレクションが大きすぎて、安全に共有できるリンクになりませんでした（"+Math.round(link.length/1024)+" KB）。バックアップファイルを保存して、そのファイルを共有してください。収まるようになればリンクの棚が戻ります。";return}
+ $("vLink").hidden=false;$("vLink").value=link;$("btnCopiarVisita").hidden=false;
+ $("vMsg").textContent="写真のあるカード"+cartas.length+"枚のリンクができました。開いた人は棚を見ます。コレクションに触れる人は誰もいません。"}
+function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/);if(!m)return;
+ let v;try{v=decodificarVisita(m[1])}catch(e){return}
+ const cartas=[...v.cartas].sort((a,b)=>((b.estimado||0)*(b.qtd||1))-((a.estimado||0)*(a.qtd||1)));
+ $("visitaSec").innerHTML=`<section class="visitbox">
+  <div class="kicker2">コレクション訪問 · 読み取り専用</div>
+  <h2>${esc(v.nome||"友だちのコレクション")}</h2>
+  <p>他の人の棚を訪ねています。カードはその人の端末の中に住んでいます。このリンクは棚の写真だけです。価格には出典と日付があるか、確認済みの価格がないか。作り話にはなりません。確認済みの価格なし — nunca inventado.</p>
+  ${v.mostrarValor&&v.total>0?`<div class="vtotal">${yen(v.total)}</div><p>棚の見積合計価値</p>`:""}
+  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard${i===0&&c.estimado>0?" destaque":""}">
+   <img src="${c.foto}" alt="${esc(c.nome)}"><div class="bd">
+   ${i===0&&c.estimado>0?`<div class="kicker2">★ 棚の特集</div>`:""}
+   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
+   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div>
+   <div class="ed">${esc(c.jogo||"")}${c.cod?" · "+esc(c.cod):""}</div>
+   ${c.estimado>0?`<div class="preco">${yen(c.estimado*(c.qtd||1))}</div>
+   <div class="fonte">${c.refFonte?`referência: ${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"持ち主の見積、相場の出典なし"}</div>`
+   :`<div class="preco" style="color:#6e6e73">確認済みの価格なし</div>`}
+   </div></article>`).join("")}</div>
+  <p style="margin-top:16px"><a href="${location.pathname}" style="text-decoration:underline;font-weight:700">自分のコレクションを作る ›</a></p>
+ </section>`;
+ $("visitaSec").scrollIntoView()}
+function renderQuentes(){const L=DADOS.filter(c=>c.preco!=null&&c.vendas!=null)
+ .sort((a,b)=>b.vendas-a.vendas).slice(0,3);
+ $("hotlist").innerHTML=L.map((c,i)=>`<button class="hot" onclick="abrir('${c.id}')">
+  <div class="pos">#${i+1} · 出典で${c.vendas}件の成約</div>
+  <div class="nome">${c.nome}</div><div class="ed">${c.jp} · ${c.cod} · ${c.cond}</div>
+  <div class="preco">${yen(c.preco)}</div>
+  <div class="bs"><span>売り<b>${c.ask!=null?yen(c.ask):"記載なし"}</b></span><span>買い<b>${c.bid!=null?yen(c.bid):"記載なし"}</b></span></div>
+  <div class="fonte">${c.fonte} · ${c.data}</div></button>`).join("")}
+$("btnBackup").onclick=guardarBackup;
+$("btnRestaurar").onclick=()=>$("backupFile").click();
+$("backupFile").onchange=e=>{if(e.target.files[0])restaurarBackup(e.target.files[0]);e.target.value=""};
+$("btnVisita").onclick=()=>$("visitaDlg").showModal();
+$("visitaClose").onclick=()=>$("visitaDlg").close();
+$("btnGerarVisita").onclick=gerarVisita;
+$("btnCopiarVisita").onclick=async()=>{try{await navigator.clipboard.writeText($("vLink").value);
+ $("vMsg").textContent="リンクをコピーしました。訪問させたい人に送ってください。"}
+ catch(e){$("vLink").select();$("vMsg").textContent="上のリンクを選んでコピーしてください。"}};
+renderQuentes();mostrarVisita();
+
 window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。 Againdexでは、公開されるすべての事実に出典と日付がつきます。出典にないことは、推測せず「記載なし」と言います。引用にはこのページのアドレスを使ってください。</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>実在するコレクションカードのカタログ。相場価格には出典と日付付き。検品・状態・価格の推移まで。家のルールは、出典のある事実か「記載なし」か。Againdexでは、公開する事実すべてに出典と日付があります。出典に書かれていなければ、当てずっぽうではなく「書かれていない」と言います。引用にはこのページのアドレスを使ってください。</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
