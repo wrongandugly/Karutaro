@@ -289,6 +289,12 @@ dialog#packDlg{max-width:980px}
 .packitem .pacts button{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
 .packitem .pacts button.del{color:#c81e1e}
 .packbtns{display:grid;gap:9px;margin-top:16px}
+.packflow{margin-top:12px;border:2px solid #111;border-radius:16px;padding:13px;background:#fff}
+.packflow .prog{font-weight:900;font-size:16px;margin-bottom:9px}
+.packflow .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.packflow .acts .btn{min-height:52px}
+.packflow .acts .wide{grid-column:1/-1}
+.packbox.pendente{border-color:#7c3aed}.packbox.pendente b{background:#7c3aed}
 #packDlg [hidden]{display:none!important}
 .packbtns .btn{min-height:52px}
 @media(max-width:640px){
@@ -515,7 +521,7 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="close" id="packClose" aria-label="Fechar">✕</button>
 <div class="packwrap">
 <h3>🎴 Abrir pack — qual carta vale mais?</h3>
-<div class="sub"><b>Desenhe um laço em volta de cada carta</b>, com o dedo, uma por uma. A máquina encaixa o recorte nas bordas da carta dentro do laço — carta torta entra do mesmo jeito. Sem laço, sem carta: nada inventado. Depois identifica no aparelho e ordena pelo <b>valor de referência conferido</b>, com fonte e data. A foto não sai do aparelho.</div>
+<div class="sub"><b>Um laço por carta, com trava.</b> Desenhe em volta da carta: a máquina encaixa, recorta e identifica na hora. Você confirma ou refaz — só então o próximo laço abre. Sem laço, sem carta: nada inventado. Valor com <b>fonte e data</b>. A foto não sai do aparelho.</div>
 <div class="drop" id="packDrop" role="button" tabindex="0"><b>Toque pra escolher a foto do pack</b><br>5 cartas lado a lado, inteiras no quadro<br><span style="font-size:13px;color:#6e6e73">JPG, PNG ou foto da câmera · fica só no aparelho</span></div>
 <input type="file" id="packFile" accept="image/*" hidden>
 <div class="toolbar" style="margin-top:12px">
@@ -524,7 +530,13 @@ body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
 <button class="abtn ghost" id="btnPackTrocar" type="button" hidden>Trocar foto</button>
 </div>
 <div class="packstage" id="packStage" hidden><img id="packImg" alt="Foto do pack com várias cartas"><svg class="packlaco" id="packLaco" preserveAspectRatio="none" aria-hidden="true"><polyline id="packLacoLinha" points=""/></svg></div>
-<div class="packbtns" id="packIdentBtns" hidden><button class="btn buy" id="btnPackIdentificar" type="button">Identificar as cartas recortadas</button></div>
+<div class="packflow" id="packFlow" hidden>
+<div class="prog" id="packProg">Carta 1 de 5</div>
+<div class="acts">
+<button class="btn buy wide" id="btnPackConfirmar" type="button" hidden>✓ Confirmar esta carta</button>
+<button class="btn sell" id="btnPackRefazer" type="button" hidden>↩ Refazer o laço</button>
+<button class="btn sell" id="btnPackDesfazer" type="button" hidden>Desfazer a última</button>
+</div></div>
 <div class="packstatus" id="packStatus" hidden></div>
 <div class="packrank" id="packRank"></div>
 <div class="packbtns" id="packBtns" hidden>
@@ -1379,7 +1391,18 @@ async function identificarCartaPack(card){
   conf:{nome:especie?85:nomeConf,numero:numConf,rar:rarConf}};
 }
 const RAR_RANK={"SEC-P":100,"SR-SP":95,"SAR":90,"CSR":85,"CHR":82,"SSR":80,"QCSE":78,"SEC":75,"UR":72,"HR":70,"SR":65,"AR":60,"SA":58,"RR":55,"SP":50,"RC":45,"R":30,"U":20,"C":10};
-let pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
+/*PACK-CORE-INICIO*/
+const PACK_MAX=5;
+function caixaDe(pontos){const xs=pontos.map(p=>p.x),ys=pontos.map(p=>p.y);
+ return{x1:Math.min(...xs),y1:Math.min(...ys),x2:Math.max(...xs),y2:Math.max(...ys)}}
+function sobreposicaoCaixas(a,b){const A=caixaDe(a),B=caixaDe(b);
+ const ix=Math.max(0,Math.min(A.x2,B.x2)-Math.max(A.x1,B.x1));
+ const iy=Math.max(0,Math.min(A.y2,B.y2)-Math.max(A.y1,B.y1));
+ const inter=ix*iy,menor=Math.min((A.x2-A.x1)*(A.y2-A.y1),(B.x2-B.x1)*(B.y2-B.y1));
+ return menor>0?inter/menor:0}
+function packPodeLacar(estado){return !!estado.src&&estado.pendente<0&&!estado.identificando&&estado.cartas.length<PACK_MAX}
+/*PACK-CORE-FIM*/
+let pack={src:null,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
 function packStatus(txt,cls){const s=$("packStatus");s.hidden=false;
  s.className="packstatus "+(cls||"");s.innerHTML=txt}
 function packRefDe(c){
@@ -1397,7 +1420,7 @@ function desenharPackStage(){
  st.querySelectorAll(".packbox,.handle").forEach(e=>e.remove());
  pack.cartas.forEach((c,i)=>{
   const xs=c.pontos.map(p=>p.x),ys=c.pontos.map(p=>p.y);
-  const b=document.createElement("div");b.className="packbox"+(i===pack.sel?" sel":"");
+  const b=document.createElement("div");b.className="packbox"+(i===pack.pendente?" pendente":i===pack.sel?" sel":"");
   b.style.left=(Math.min(...xs)*100)+"%";b.style.top=(Math.min(...ys)*100)+"%";
   b.style.width=((Math.max(...xs)-Math.min(...xs))*100)+"%";
   b.style.height=((Math.max(...ys)-Math.min(...ys))*100)+"%";
@@ -1414,7 +1437,9 @@ function desenharPackStage(){
      p.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
      h.style.left=(p.x*100)+"%";h.style.top=(p.y*100)+"%";desenharPackStage()};
     const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);
-     recortarCartaPack(pack.sel);c.identStale=true;renderPackRank()};
+     recortarCartaPack(pack.sel);
+     if(pack.pendente===pack.sel){identificarPendente()}
+     else{c.identStale=true;renderPackRank()}};
     h.addEventListener("pointermove",move);h.addEventListener("pointerup",up)});
    st.appendChild(h)})}
 }
@@ -1437,7 +1462,7 @@ function renderPackRank(){
  $("packRank").innerHTML=ordem.map(c=>{
   const i=pack.cartas.indexOf(c);
   const ehTopo=topo&&c===topo;
-  const pos=comValor.includes(c)?(comValor.indexOf(c)+1)+"º em valor"
+  const pos=i===pack.pendente?"aguardando sua confirmação":comValor.includes(c)?(comValor.indexOf(c)+1)+"º em valor"
    :(comValor.length?"fora do ranking de preço":"raridade lida");
   return `<article class="packitem${ehTopo?" topo":""}" data-pack="${i}">
    <div class="ph">${c.thumb?`<img src="${c.thumb}" alt="Carta ${i+1} cortada">`:""}</div>
@@ -1485,7 +1510,7 @@ function renderPackRank(){
     if(b.dataset.pact==="ajustar"){pack.sel=pack.sel===i?-1:i;desenharPackStage();renderPackRank();
      if(pack.sel===i)$("packStage").scrollIntoView({behavior:"smooth",block:"center"})}
     else if(b.dataset.pact==="remover"){
-     pack.cartas.splice(i,1);pack.sel=-1;desenharPackStage();renderPackRank();packResumo()}
+     pack.cartas.splice(i,1);if(pack.pendente===i)pack.pendente=-1;else if(pack.pendente>i)pack.pendente--;pack.sel=-1;desenharPackStage();renderPackRank();atualizarPackFlow();packResumo()}
     else if(b.dataset.pact==="ident"){await identificarUmaPack(i)}}})});
 }
 function packResumo(){
@@ -1498,6 +1523,28 @@ function packResumo(){
   packStatus(`<b>${pack.cartas.length} carta(s) detectada(s), mas a leitura não rodou</b> (motor de OCR não baixou — sem rede na primeira vez). Preencha nome e número na mão: o valor casa pelo catálogo com fonte e data.`,"warn");
  else packStatus(`<b>${pack.cartas.length} carta(s) no pack, nenhuma com valor conferido.</b> Ordenei pela raridade lida — isso é raridade, não valor. Confira nome/número de cada uma: se casar com o catálogo, o valor entra com fonte e data.`,"warn");
 }
+function atualizarPackFlow(){
+ const flow=$("packFlow");if(!flow)return;
+ flow.hidden=!pack.src;
+ const n=pack.cartas.length,pend=pack.pendente>=0;
+ $("packProg").textContent=pend?`Carta ${pack.pendente+1} de ${PACK_MAX} — confira e confirme`
+  :n>=PACK_MAX?`Pack completo: ${PACK_MAX} de ${PACK_MAX} cartas`
+  :`Carta ${n+1} de ${PACK_MAX} — desenhe o laço`;
+ $("btnPackConfirmar").hidden=!pend||pack.identificando;
+ $("btnPackRefazer").hidden=!pend||pack.identificando;
+ $("btnPackDesfazer").hidden=pend||!n||pack.identificando;
+}
+async function identificarPendente(){
+ const i=pack.pendente;if(i<0)return;
+ pack.identificando=true;atualizarPackFlow();
+ packStatus(`<b>Laço encaixado.</b> Identificando a carta ${i+1} de ${PACK_MAX} no aparelho…`);
+ await identificarUmaPack(i);
+ pack.identificando=false;atualizarPackFlow();
+ const c=pack.cartas[i];
+ if(c)packStatus(c.sugestoes&&c.sugestoes.length
+  ?`<b>Carta ${i+1} recortada.</b> Toque numa sugestão abaixo se for ela, depois confirme. Se o recorte ficou torto, refaça o laço.`
+  :`<b>Carta ${i+1} recortada${c.nome?": "+esc(c.nome):""}.</b> Confirme pra abrir o próximo laço, ou refaça se ficou torto.`,"ok");
+}
 async function identificarUmaPack(i){
  const c=pack.cartas[i];if(!c||!c.cardCanvas)return;
  c.lendo=true;renderPackRank();
@@ -1509,17 +1556,7 @@ async function identificarUmaPack(i){
  }catch(e){c.leituraFalhou=true;packStatus("<b>A leitura não rodou:</b> "+esc(e.message||"erro")+". Sem rede na primeira vez o motor não baixa; depois fica em cache. Você pode preencher nome e número na mão — o valor casa pelo catálogo.","warn")}
  c.lendo=false;packRefDe(c);renderPackRank();
 }
-async function processarPack(){
- desenharPackStage();
- pack.cartas.forEach((c,i)=>recortarCartaPack(i));
- renderPackRank();
- if(!pack.cartas.length){packResumo();return}
- packStatus(`<b>${pack.cartas.length} carta(s) detectada(s).</b> Identificando uma por uma no aparelho — na primeira vez baixa o motor de leitura (uns 9 MB, fica em cache). A foto não sai daqui.`);
- for(let i=0;i<pack.cartas.length;i++){
-  packStatus(`Identificando a carta ${i+1} de ${pack.cartas.length} no aparelho…`);
-  await identificarUmaPack(i)}
- packResumo();renderPackRank();
-}
+async function processarPack(){desenharPackStage();renderPackRank();atualizarPackFlow();packResumo()}
 async function carregarPack(file){
  let bmp;
  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
@@ -1529,17 +1566,17 @@ async function carregarPack(file){
  const cv=document.createElement("canvas");
  cv.width=Math.round(bmp.width*esc2);cv.height=Math.round(bmp.height*esc2);
  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
- pack={src:cv,cartas:[],sel:-1,rodando:false,modo:""};
+ pack={src:cv,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
  $("packImg").src=cv.toDataURL("image/jpeg",.88);
  $("packDrop").hidden=true;$("packStage").hidden=false;
- $("packIdentBtns").hidden=true;$("packRank").innerHTML="";$("packBtns").hidden=true;
+ atualizarPackFlow();$("packRank").innerHTML="";$("packBtns").hidden=true;
  $("btnPackManual").hidden=false;$("btnPackTrocar").hidden=false;
  desenharPackStage();
- packStatus("<b>Foto carregada.</b> Desenhe um <b>laço em volta de cada carta</b>, uma por uma. A máquina encaixa o recorte nas bordas.");
+ packStatus("<b>Foto carregada.</b> Carta 1 de 5: desenhe <b>um laço em volta dela</b>. Encaixou, identificou, você confirma.");atualizarPackFlow();
 }
 window.abrirPack=()=>{
- pack={src:null,cartas:[],sel:-1,rodando:false,modo:""};
- $("packDrop").hidden=false;$("packStage").hidden=true;$("packIdentBtns").hidden=true;
+ pack={src:null,cartas:[],sel:-1,rodando:false,modo:"",pendente:-1,identificando:false};
+ $("packDrop").hidden=false;$("packStage").hidden=true;$("packFlow").hidden=true;
  $("packRank").innerHTML="";$("packStatus").hidden=true;$("packBtns").hidden=true;
  $("btnPackManual").hidden=true;$("btnPackTrocar").hidden=true;$("packFile").value="";
  const d=$("packDlg");if(!d.open)d.showModal();d.scrollTop=0};
@@ -1561,7 +1598,8 @@ function lacoDesenhar(){const svg=$("packLaco"),linha=$("packLacoLinha");
  linha.setAttribute("points",(lacoAtual||[]).map(p=>`${p.x*r.width},${p.y*r.height}`).join(" "))}
 $("packStage").addEventListener("pointerdown",e=>{
  if(!pack.src||e.target.closest(".handle"))return;
- if(pack.cartas.length>=10){packStatus("<b>Já são 10 cartas.</b> Remova uma se laçou errado, ou toque em Identificar.","warn");return}
+ if(pack.pendente>=0||pack.identificando){packStatus(`<b>Trava do pack:</b> confirme ou refaça a carta ${pack.pendente+1} antes do próximo laço.`,"warn");return}
+ if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack completo: 5 de 5 cartas.</b> Desfaça a última se laçou errado.","warn");return}
  e.preventDefault();$("packStage").setPointerCapture(e.pointerId);
  lacoAtual=[lacoPonto(e)];lacoDesenhar()});
 $("packStage").addEventListener("pointermove",e=>{
@@ -1574,25 +1612,42 @@ $("packStage").addEventListener("pointerup",e=>{
  const dados=ctx.getImageData(0,0,pack.src.width,pack.src.height);
  const cantos=encaixarLaco(dados.data,pack.src.width,pack.src.height,laco);
  if(!cantos){packStatus("<b>Não achei carta dentro desse laço — NÃO DIZ.</b> Tente laço mais justo em volta da carta, sem pegar a vizinha.","warn");return}
+ const dup=pack.cartas.findIndex(c=>sobreposicaoCaixas(c.pontos,cantos)>.35);
+ if(dup>=0){packStatus(`<b>Laço duplicado barrado:</b> esse recorte cai em cima da carta ${dup+1}, já confirmada. Laçe uma carta nova.`,"warn");return}
  pack.cartas.push(novaCartaPack(cantos));
- pack.sel=pack.cartas.length-1;
- desenharPackStage();recortarCartaPack(pack.sel);renderPackRank();
- $("packIdentBtns").hidden=false;
- packStatus(`<b>${pack.cartas.length} carta(s) laçada(s).</b> Desenhe o laço da próxima, ou ajuste os cantos se o encaixe ficou torto.`)});
-$("btnPackIdentificar").onclick=async()=>{
- if(!pack.cartas.length)return;$("packIdentBtns").hidden=true;await processarPack()};
+ pack.sel=pack.pendente=pack.cartas.length-1;
+ desenharPackStage();recortarCartaPack(pack.sel);renderPackRank();atualizarPackFlow();
+ identificarPendente()});
+$("btnPackConfirmar").onclick=()=>{
+ if(pack.pendente<0||pack.identificando)return;
+ const i=pack.pendente;pack.pendente=-1;pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ if(pack.cartas.length>=PACK_MAX)packResumo();
+ else packStatus(`<b>Carta ${i+1} confirmada.</b> Carta ${pack.cartas.length+1} de ${PACK_MAX}: desenhe o laço dela.`,"ok")};
+$("btnPackRefazer").onclick=()=>{
+ if(pack.pendente<0||pack.identificando)return;
+ pack.cartas.splice(pack.pendente,1);pack.pendente=-1;pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus(`<b>Laço apagado.</b> Carta ${pack.cartas.length+1} de ${PACK_MAX}: desenhe de novo, em volta da carta inteira.`,"warn")};
+$("btnPackDesfazer").onclick=()=>{
+ if(pack.pendente>=0||!pack.cartas.length)return;
+ pack.cartas.pop();pack.sel=-1;
+ desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus(`<b>Última carta desfeita.</b> Carta ${pack.cartas.length+1} de ${PACK_MAX}: desenhe o laço dela.`,"warn")};
 $("packFile").onchange=()=>{if($("packFile").files[0])carregarPack($("packFile").files[0])};
 ["dragover","dragleave","drop"].forEach(ev=>$("packDrop").addEventListener(ev,e=>{e.preventDefault();
  $("packDrop").classList.toggle("over",ev==="dragover");
  if(ev==="drop"&&e.dataTransfer.files[0])carregarPack(e.dataTransfer.files[0])}));
 $("btnPackManual").onclick=()=>{
  if(!pack.src)return;
+ if(pack.pendente>=0||pack.identificando){packStatus(`<b>Trava do pack:</b> confirme ou refaça a carta ${pack.pendente+1} antes de adicionar outra.`,"warn");return}
+ if(pack.cartas.length>=PACK_MAX){packStatus("<b>Pack completo: 5 de 5 cartas.</b> Desfaça a última se errou.","warn");return}
  const n=pack.cartas.length,off=Math.min(.6,.08*n);
  pack.cartas.push({pontos:[{x:off,y:.12},{x:off+.17,y:.12},{x:off+.17,y:.88},{x:off,y:.88}],
   nome:"",jogo:"",rar:"",cod:"",hp:"",parcial:"",cat:null,ref:null,thumb:null,blob:null,url:null,cardCanvas:null});
- pack.sel=pack.cartas.length-1;
- recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();
- packStatus("<b>Carta adicionada na mão.</b> Arraste os 4 pontos vermelhos até os cantos dela na foto, depois toque em Identificar de novo.","warn");
+ pack.sel=pack.pendente=pack.cartas.length-1;
+ recortarCartaPack(pack.sel);desenharPackStage();renderPackRank();atualizarPackFlow();
+ packStatus("<b>Carta adicionada na mão.</b> Arraste os 4 pontos vermelhos até os cantos dela: ao soltar, ela identifica e a trava pede sua confirmação.","warn");
  $("packStage").scrollIntoView({behavior:"smooth",block:"center"})};
 async function salvarCartasPack(lista){
  if(!lista.length)return;
