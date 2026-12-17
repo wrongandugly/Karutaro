@@ -5,20 +5,20 @@
 <title>COLLECT IT — verified card market · AGAINDEX</title>
 <!-- SEO AGAINDEX (seo.py) -->
 <meta name="description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<link rel="canonical" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="pt-BR" href="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <link rel="alternate" hreflang="en" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <link rel="alternate" hreflang="ja" href="https://wrongandugly.github.io/Karutaro/casa/ja/cards/">
 <link rel="alternate" hreflang="x-default" href="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGAINDEX">
-<meta property="og:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta property="og:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta property="og:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
-<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/en/cards/">
+<meta property="og:url" content="https://wrongandugly.github.io/Karutaro/casa/cards/">
 <meta property="og:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COLLECT IT — verified card market · AGAINDEX">
+<meta name="twitter:title" content="COLLECT IT — mercado de cards verificados · AGAINDEX">
 <meta name="twitter:description" content="A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED.">
 <meta name="twitter:image" content="https://wrongandugly.github.io/Karutaro/casa/capas/collect-it.webp">
 <!-- /SEO AGAINDEX -->
@@ -364,6 +364,37 @@ dialog#visitaDlg{max-width:560px}
 .vform input[type=text]{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:12px;font-size:16px}
 .vform .chk{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
 .vform textarea{width:100%;border:1px solid #d2d2d7;border-radius:11px;padding:11px;font-size:12.5px;min-height:74px;margin-top:12px}
+
+/* ===== Reforma 2026-12-17c: site de colecao, cor e raridade ===== */
+body{background:linear-gradient(180deg,#fff7e8 0,#fdf3ff 340px,#faf6ef 720px)}
+.hero{background:linear-gradient(115deg,#2b0a3d 0%,#7c1d3f 42%,#c2410c 78%,#f59e0b 130%)}
+.heroin{background:radial-gradient(560px 260px at 88% 0%,rgba(245,179,1,.38),transparent 62%),linear-gradient(90deg,rgba(20,4,28,.72),rgba(20,4,28,.08) 72%)}
+.hero h1{font-size:clamp(38px,7vw,68px);text-transform:uppercase}
+.hero .kicker{color:#ffd60a}
+.badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.sec h2{position:relative;padding-left:16px}
+.sec h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:3px;background:linear-gradient(180deg,#e60012,#f59e0b,#7c3aed)}
+.stat{border-top:5px solid #f59e0b}.stat:nth-child(3){border-top-color:#0ea5e9}.stat:nth-child(4){border-top-color:#7c3aed}
+.stat.dark{background:linear-gradient(140deg,#1c0b2e,#4c1d95 58%,#9a3412);border-color:transparent}
+.mycard{border-top:5px solid #d2d2d7}
+.mycard.rar-rara{border-top-color:#7c3aed}.mycard.rar-topo{border-top-color:#f5b301;box-shadow:0 10px 28px rgba(245,179,1,.22)}
+.rar.rar-comum{background:#eef0f3;color:#5b6470}
+.rar.rar-rara{background:#ede9fe;color:#5b21b6}
+.rar.rar-topo{background:linear-gradient(90deg,#f5b301,#ffd60a);color:#4a2c00}
+.rar.rar-desconhecida{background:#fff4e5;color:#b45309}
+.preco.vale{color:#5b21b6}.preco.comum{color:#6e6e73;font-size:16px}
+.hotlist{align-items:stretch}
+.hot{position:relative;overflow:hidden;border-top:8px solid #c0c6ce}
+.hot::after{content:"";position:absolute;inset:auto -30% -55% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.35),transparent 65%)}
+.hot>*{position:relative;z-index:1}
+.hot:first-child{border-top-color:#f5b301;background:linear-gradient(160deg,#2a1602,#6b3a08 62%,#3a2410)}
+.hot:nth-child(2){border-top-color:#c0c6ce}.hot:nth-child(3){border-top-color:#cd7f32}
+.hot .pos{font-size:14px}
+.vcard.rar-topo{outline:3px solid #f5b301}.vcard.rar-rara{outline:2px solid #c4b5fd}
+.toolbar .abtn{background:linear-gradient(90deg,#e60012,#c2410c)}
+.fab{background:linear-gradient(90deg,#7c3aed,#e60012)}
+@media(max-width:640px){.hero h1{font-size:40px}.hot:first-child{order:-1}}
+@media(prefers-reduced-motion:reduce){.hot,.mycard{transition:none}}
 </style><style id="agx-menu-v3">
 /* menu v3: topo limpo, navegacao pelas salas, Empresas destacado */
 .agxnav-v3{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
@@ -377,16 +408,16 @@ dialog#visitaDlg{max-width:560px}
 .agxnav-v3 .agxlang a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 @media (prefers-reduced-motion:reduce){.agxemp-destaque{transition:none}}
 </style>
-<meta name="agx-build" content="2026-12-12">
 <!-- PWA SALA AGAINDEX (pwa_salas.py) -->
-<link rel="manifest" href="../../../pwa/cards-en.webmanifest?v=v3">
+<link rel="manifest" href="../../pwa/cards-pt.webmanifest?v=v3">
 <meta name="theme-color" content="#7a3b12">
 <link rel="apple-touch-icon" href="../../../icons/salas/cards-apple-v3.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Collect It">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <!-- /PWA SALA AGAINDEX -->
+<meta name="agx-build" content="2026-12-12">
 </head><body>
 <header class="top"><div class="topin agxnav-v3"><a class="agxlogo" href="../">AGAINDEX <small>← casa</small></a><span class="agxnav-dir"><a class="agxemp-destaque" href="../../../empresa/">Empresas ↗</a><span class="agxlang"><span class="langsel" aria-label="Língua / Language / 言語"><a href="../../cards/">PT</a><a href="./" aria-current="true">EN</a><a href="../../ja/cards/">日本語</a></span></span></span></div></header>
 
@@ -395,7 +426,7 @@ dialog#visitaDlg{max-width:560px}
 <h1>Real cards.<br>Real prices.</h1>
 <p>A catalog of real collectible cards — Pokémon, One Piece, Yu-Gi-Oh!, sports — with market price, condition, history and verification. Every price carries its <b style="color:#fff">source and date</b>. Where the source doesn’t say, the page says <b style="color:#fff">NOT STATED</b> — it never invents a market.</p>
 <div><button class="cta" onclick="abrirEditor()">＋ Add my card</button><button class="cta2" onclick="document.getElementById('minha').scrollIntoView({behavior:'smooth'})">See my collection</button></div>
-<div class="badges"><span class="badge">✓ <b>Verified</b> before shipping</span><span class="badge">Condition <b>A–D · PSA</b></span><span class="badge">History <b>with source</b></span><span class="badge"><b>¥0</b> buying fee*</span></div>
+<div class="badges"><span class="badge">★ <b>Rarity</b> triages the price</span><span class="badge">Condition <b>A–D · PSA</b></span><span class="badge">History <b>with source</b></span><span class="badge"><b>¥0</b> buying fee*</span></div>
 </div></section>
 
 <main class="wrap">
@@ -506,29 +537,6 @@ dialog#visitaDlg{max-width:560px}
 <div class="hotlist" id="hotlist"></div>
 <p class="priv">Buy and sell here are readings from the source cited on each card, with date — the market changes every day. Where the source does not say, it stays NOT STATED.NOT STATED.</p>
 
-<div class="search">
-<input type="search" id="q" placeholder="Search card, set, code… (e.g.: Charizard, OP01-120)" aria-label="Search">
-<select id="ord" aria-label="Sort"><option value="vendas">Most traded</option><option value="maior">Highest price</option><option value="menor">Lowest price</option><option value="var">Biggest change</option></select>
-<select id="preco" aria-label="Price range"><option value="0">Any price</option><option value="10000">Up to ¥10,000</option><option value="50000">Up to ¥50,000</option><option value="200000">Up to ¥200,000</option><option value="99999999">Over ¥200,000</option></select>
-</div>
-<div class="chips" id="jogos"></div>
-<div class="chips" id="rars"></div>
-
-<div class="sec"><h2>Reference catalog</h2><span id="conta"></span></div>
-<p class="priv" style="margin:0 0 14px">A compact list on purpose: a card with no real photo does not get a big showcase. Tap a row to see price, source, date and history.</p>
-<div class="catlist" id="grid"></div>
-
-<div class="sec"><h2>Ranking — most traded</h2><span>by sales recorded at the source</span></div>
-<div class="rank" id="rank"></div>
-
-
-<div class="sec"><h2>How verification works</h2><span>the model Japan already proved</span></div>
-<div class="how">
-<article><div class="passo">STEP 1</div><h3>The seller ships to the house</h3>The card doesn’t go straight to the buyer. It passes verification first — that’s how Japan’s biggest card marketplace works, and it’s this room’s design.</article>
-<article><div class="passo">STEP 2</div><h3>Authenticity + condition</h3>Authenticity and condition checked on the public ruler: <b>A</b> excellent · <b>B</b> light damage · <b>C</b> visible damage · <b>D</b> heavy damage. A graded card (PSA/BGS/ARS) is checked inside its slab, with its certificate number.</article>
-<article><div class="passo">STEP 3</div><h3>Only then, the buyer</h3>Passed, it goes on with a seal. Didn’t pass, the sale doesn’t happen and the money goes back. This page’s seal explains the process — the real transaction doesn’t run here yet.</article>
-<article><div class="passo">THE HOUSE RULE</div><h3>Source + date, or NOT STATED</h3>A price with no verified source doesn’t enter as market data. A card with no verified price shows <b>NOT STATED</b>. Buy/sell offers in this version are a <b>labeled simulation</b>.</article>
-</div>
 </main>
 
 <dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Close">✕</button><div class="det" id="det"></div></dialog>
@@ -562,36 +570,11 @@ dialog#visitaDlg{max-width:560px}
 <script>
 const DADOS=[{"id": "shanks", "jogo": "One Piece", "nome": "Shanks SEC-P (Serial, Akagami)", "jp": "シャンクス SEC-P", "cod": "OP01-120", "ed": "Flagship Battle Victory souvenir", "rar": "SEC-P", "cond": "PSA 10", "preco": 666000, "var": -10.0, "fonte": "SNKRDUNK — recent PSA 10 sales", "data": "2026-12-04", "cor": "#b91c1c", "hist": [["2026-07-12", 1688888], ["2026-07-23", 998000], ["2026-10-24", 800000], ["2026-11-04", 740000], ["2026-12-04", 663000]], "ask": 700000, "bid": 630000, "vendas": 42}, {"id": "charizard-cp6", "jogo": "Pokémon", "nome": "Charizard R 1ED", "jp": "リザードン R :1ED", "cod": "CP6 011/087", "ed": "20th Anniversary Concept Pack", "rar": "R", "cond": "PSA 10", "preco": 179999, "var": -2.2, "fonte": "SNKRDUNK — latest PSA 10 sale", "data": "2026-11-23", "cor": "#ea580c", "hist": [["2026-09-28", 215000], ["2026-10-29", 165000], ["2026-11-12", 180000], ["2026-11-18", 184000], ["2026-11-23", 179999]], "ask": 190000, "bid": 170000, "vendas": 68}, {"id": "charizard-ex", "jogo": "Pokémon", "nome": "Charizard EX SR 1ED", "jp": "リザードンEX SR :1ED", "cod": "CP6 090/087", "ed": "20th Anniversary Concept Pack", "rar": "SR", "cond": "PSA 10", "preco": 570000, "var": 2.7, "fonte": "SNKRDUNK — PSA 10 sales", "data": "2026-11-19", "cor": "#991b1b", "hist": [["2026-09-23", 450000], ["2026-10-20", 638888], ["2026-11-05", 579800], ["2026-11-12", 598000], ["2026-11-19", 570000]], "ask": 598000, "bid": 540000, "vendas": 31}, {"id": "gunko", "jogo": "One Piece", "nome": "Gunko SR-SP (God's Knights SP)", "jp": "軍子宮 SR-SP", "cod": "OP18-065", "ed": "神の支配 (God's Dominion)", "rar": "SR-SP", "cond": "A (美品)", "preco": 360000, "var": -40.0, "fonte": "SNKRDUNK — general market price, ranking 25 Nov", "data": "2026-11-25", "cor": "#1e3a8a", "hist": [["2026-11-21", 600000], ["2026-11-21", 420000], ["2026-11-25", 360000]], "ask": 360000, "bid": 280000, "vendas": 9}, {"id": "shamrock", "jogo": "One Piece", "nome": "Shamrock SEC-P (Amano, foil)", "jp": "シャムロック聖 SEC-P", "cod": "OP18-119", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 110000, "var": null, "fonte": "SNKRDUNK — general market price, 25 Nov", "data": "2026-11-25", "cor": "#065f46", "hist": [["2026-11-25", 110000]], "ask": 110000, "bid": 80000, "vendas": 7}, {"id": "robin", "jogo": "One Piece", "nome": "Nico Robin SR-SP", "jp": "ニコ・ロビン SR-SP", "cod": "OP18", "ed": "神の支配", "rar": "SR-SP", "cond": "A (美品)", "preco": 95000, "var": null, "fonte": "SNKRDUNK — general market price, 25 Nov", "data": "2026-11-25", "cor": "#6d28d9", "hist": [["2026-11-25", 95000]], "ask": 95000, "bid": 80000, "vendas": 11}, {"id": "lillie", "jogo": "Pokémon", "nome": "Lillie's Determination SAR", "jp": "リーリエの決心 SAR", "cod": "M1L 091/063", "ed": "Mega Brave", "rar": "SAR", "cond": "PSA 10", "preco": 152730, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#0ea5e9", "hist": [["2026-09-30", 152730]], "ask": 152730, "bid": 60561, "vendas": 54, "nota": "Condition A average ¥60,561 — PSA 10 is worth 2.52×"}, {"id": "victini", "jogo": "Pokémon", "nome": "Victini P (promo)", "jp": "ビクティニ P", "cod": "SV-P 288", "ed": "Promo", "rar": "P", "cond": "PSA 10", "preco": 170427, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#dc2626", "hist": [["2026-09-30", 170427]], "ask": 170427, "bid": 96669, "vendas": 38, "nota": "Condition A average ¥96,669"}, {"id": "greninja", "jogo": "Pokémon", "nome": "Greninja ex SAR", "jp": "ゲッコウガex SAR", "cod": "SV5a 090/066", "ed": "Crimson Haze", "rar": "SAR", "cond": "PSA 10", "preco": 49662, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#155e75", "hist": [["2026-09-30", 49662]], "ask": 49662, "bid": 33011, "vendas": 47}, {"id": "gengar", "jogo": "Pokémon", "nome": "Mega Gengar ex", "jp": "メガゲンガーex", "cod": "MBG 003/021", "ed": "Mega Starter", "rar": "—", "cond": "PSA 10", "preco": 25400, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#4c1d95", "hist": [["2026-09-30", 25400]], "ask": 25400, "bid": 1318, "vendas": 73, "nota": "Condition A ¥1,318 → PSA 10 is 19.27×"}, {"id": "gardevoir", "jogo": "Pokémon", "nome": "Mega Gardevoir ex SR", "jp": "メガサーナイトex SR", "cod": "M1S 078/063", "ed": "Mega Symphonia", "rar": "SR", "cond": "PSA 10", "preco": 15000, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#be185d", "hist": [["2026-09-30", 15000]], "ask": 15000, "bid": 1223, "vendas": 61}, {"id": "marshadow", "jogo": "Pokémon", "nome": "Marshadow AR", "jp": "マーシャドー AR", "cod": "M1L 069/063", "ed": "Mega Brave", "rar": "AR", "cond": "PSA 10", "preco": 13911, "var": null, "fonte": "SNKRDUNK — PSA 10 average, Jan–Sep", "data": "2026-09-30", "cor": "#374151", "hist": [["2026-09-30", 13911]], "ask": 13911, "bid": 1186, "vendas": 58}, {"id": "loki", "jogo": "One Piece", "nome": "Loki SEC-P (Amano)", "jp": "ロキ SEC-P", "cod": "OP18", "ed": "神の支配", "rar": "SEC-P", "cond": "A (美品)", "preco": 53000, "var": null, "fonte": "SNKRDUNK — general market price, 25 Nov", "data": "2026-11-25", "cor": "#92400e", "hist": [["2026-11-25", 53000]], "ask": 53000, "bid": 32000, "vendas": 13}, {"id": "franky", "jogo": "One Piece", "nome": "Franky L-P", "jp": "フランキー L-P", "cod": "OP18", "ed": "神の支配", "rar": "L-P", "cond": "A (美品)", "preco": 2000, "var": null, "fonte": "SNKRDUNK — general market price, 25 Nov", "data": "2026-11-25", "cor": "#0369a1", "hist": [["2026-11-25", 2000]], "ask": 2000, "bid": 1000, "vendas": 26}, {"id": "blastoise-ar", "jogo": "Pokémon", "nome": "カメックス", "jp": "カメックス AR", "cod": "M7 081/078", "ed": "Aura Seeker (ハドウシーカー)", "rar": "AR", "cond": "A (美品)", "preco": 1380, "var": 27.8, "fonte": "Card Rush via Tokyo Card Report — selling price at a Japanese shop, tax included, standard listing with no condition tag, stock 1", "data": "2026-12-11", "cor": "#2563eb", "hist": [["2026-11-27", 1080], ["2026-12-11", 1380]], "ask": 1380, "bid": null, "vendas": null, "nota": "At the same shop it was ¥1,080 at launch (27 Nov). A shop price in Japan — abroad, the same card trades much higher in dollars."}, {"id": "dragonite", "jogo": "Pokémon", "nome": "Dragonite V Alt Art", "jp": "カイリューV SA", "cod": "S7R 074/067", "ed": "Blue Sky Stream", "rar": "SR (SA)", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#b45309", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "blueeyes", "jogo": "Yu-Gi-Oh!", "nome": "Blue-Eyes White Dragon (25th)", "jp": "青眼の白龍", "cod": "QCCP-JP001", "ed": "Quarter Century Chronicle", "rar": "QCSE", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#1d4ed8", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "darkmagician", "jogo": "Yu-Gi-Oh!", "nome": "Dark Magician Girl", "jp": "ブラック・マジシャン・ガール", "cod": "DP23-JP000", "ed": "Duelist Pack", "rar": "Holographic", "cond": "A (美品)", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#9d174d", "hist": [], "ask": null, "bid": null, "vendas": null}, {"id": "ohtani", "jogo": "Sports", "nome": "Shohei Ohtani Rookie (Topps Chrome)", "jp": "大谷翔平 RC", "cod": "2018 #150", "ed": "Topps Chrome", "rar": "RC", "cond": "PSA 10", "preco": null, "var": null, "fonte": null, "data": null, "cor": "#065f46", "hist": [], "ask": null, "bid": null, "vendas": null}];
 const yen=v=>v==null?"—":"¥"+v.toLocaleString("ja-JP");
-let jogo="All",rar="All",favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
-const grid=document.getElementById("grid"),dlg=document.getElementById("dlg");
-function chips(el,vals,cur,fn){el.innerHTML=vals.map(v=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${v}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));}
+let favs=new Set(JSON.parse(localStorage.getItem("collect-favs")||"[]"));
+const dlg=document.getElementById("dlg");
 function varHtml(c){if(c.var==null)return `<span class="var flat">change: NOT STATED</span>`;const up=c.var>=0;return `<span class="var ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(c.var).toFixed(1)}%</span>`}
 function art(c){return `<div class="art" style="background:linear-gradient(155deg,${c.cor},#111)"><div class="cod">${c.jogo.toUpperCase()} · ${c.cod}</div><div><div class="big">${c.nome.split("(")[0]}</div><div class="jp">${c.jp}</div></div><div class="foto">Real photo comes via someone who saw it — house placeholder</div></div>`}
-function cardHtml(c){const fav=favs.has(c.id);
-return `<article class="catrow" onclick="abrir('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('${c.id}')}" tabindex="0" role="button" aria-label="Open ${c.nome}">
-<div class="catthumb" style="background:linear-gradient(155deg,${c.cor},#111)"><span>${c.cod}</span><span>${c.rar}</span></div>
-<div><span class="rar">${c.rar}</span><span class="cond">${c.cond}</span>
-<div class="nome">${c.nome} <button class="fav ${fav?"on":""}" onclick="event.stopPropagation();toggleFav('${c.id}')" aria-label="Favorite">${fav?"♥":"♡"}</button></div>
-<div class="ed">${c.jp} · ${c.ed}</div>
-${c.preco!=null?`<div class="fonte">${c.fonte} · ${c.data}</div>`:`<div class="fonte">No verified source yet — we do not invent a market.</div>`}
-</div>
-<div class="catpreco">${c.preco!=null?`<div class="preco">${yen(c.preco)}</div>${varHtml(c)}<div class="bs">Sell ${c.ask!=null?yen(c.ask):"NOT STATED"}<br>Buy ${c.bid!=null?yen(c.bid):"NOT STATED"}</div>`:`<div class="naodiz">Price: NOT STATED</div>`}</div>
-</article>`}
-function render(){
- chips(document.getElementById("jogos"),["All",...new Set(DADOS.map(c=>c.jogo))],jogo,v=>{jogo=v;render()});
- chips(document.getElementById("rars"),["All",...new Set(DADOS.map(c=>c.rar))],rar,v=>{rar=v;render()});
- const q=document.getElementById("q").value.toLowerCase(),ord=document.getElementById("ord").value,pf=+document.getElementById("preco").value;
- let L=DADOS.filter(c=>(jogo==="All"||c.jogo===jogo)&&(rar==="All"||c.rar===rar)
-   &&(!q||(c.nome+" "+c.jp+" "+c.cod+" "+c.ed).toLowerCase().includes(q))
-   &&(!pf||(c.preco!=null&&(pf>9000000?c.preco>200000:c.preco<=pf))));
- const s={vendas:(a,b)=>(b.vendas||0)-(a.vendas||0),maior:(a,b)=>(b.preco||0)-(a.preco||0),menor:(a,b)=>(a.preco??1e12)-(b.preco??1e12),var:(a,b)=>Math.abs(b.var||0)-Math.abs(a.var||0)};
- L.sort(s[ord]);
- grid.innerHTML=L.length?L.map(cardHtml).join(""):`<div class="empty">No card matches that filter. <b>NOT STATED</b> is also an answer.</div>`;
- document.getElementById("conta").textContent=`${L.length} of ${DADOS.length} cards · ${DADOS.filter(c=>c.preco!=null).length} with price and source`;
- const R=[...DADOS].filter(c=>c.vendas).sort((a,b)=>b.vendas-a.vendas).slice(0,6);
- document.getElementById("rank").innerHTML=R.map((c,i)=>`<div onclick="abrir('${c.id}')"><span class="n">${i+1}</span><div class="t"><b>${c.nome}</b><span>${c.cod} · ${c.cond} · ${c.vendas} sales at the source</span></div><b>${yen(c.preco)}</b></div>`).join("");
- if(window.__colecaoPronta)renderMinhas();
-}
+function render(){if(window.__colecaoPronta)renderMinhas()}
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("collect-favs",JSON.stringify([...favs]));render();}
 function chart(c){
  if(!c.hist||c.hist.length<2)return `<p class="sim">History: ${c.hist&&c.hist.length?"only one point at the source ("+c.hist[0][0]+", "+yen(c.hist[0][1])+"). A chart needs a series — NOT STATED for now.":"no verified series — NOT STATED."}</p>`;
@@ -621,7 +604,6 @@ function abrir(id){const c=DADOS.find(x=>x.id===id),fav=favs.has(id);
  <p class="sim">Bid/ask derived from the last sourced price, just to show the experience. Not a real offer.</p>
  </div>`;
  dlg.showModal();}
-["q","ord","preco"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
 
@@ -660,15 +642,29 @@ function referenciaPara(cat,cond){
  if(cat&&cat.preco!=null&&precos[cond]!=null)
   return {valor:precos[cond],fonte:cat.fonte,data:cat.data,cond,catId:cat.id};
  return null}
+
+/* TRIAGEM-RARIDADE-INICIO */
+function nivelRaridade(r){const t=String(r||"").toUpperCase().replace(/[^A-Z]/g,"");
+ if(!t)return "desconhecida";
+ if(["C","U","COMUM","COMMON","UNCOMMON","INCOMUM"].includes(t))return "comum";
+ if(["SAR","UR","MUR","SEC","SECP","QCSE","HR","SSR","CSR","CHR","SA","SP","SRSP","LP"].includes(t))return "topo";
+ if(["R","RR","AR","SR","HOLO","HOLOGRAPHIC","RC","P","PROMO"].includes(t))return "rara";
+ return "desconhecida"}
+function rarClasse(r){return "rar-"+nivelRaridade(r)}
+function triagemValor(c){const n=nivelRaridade(c&&c.rar);
+ if(n==="comum")return {nivel:n,label:"No relevant value",nota:"Common rarity — price not checked on purpose, left out of the sum. Edit if you want to enter an estimate."};
+ if(n==="rara"||n==="topo")return {nivel:n,label:"Worth checking",nota:"A rarity worth checking, still with no sourced price — left out of the sum until checked. Nothing invented."};
+ return {nivel:n,label:"No verified value",nota:"Rarity not read — left out of the sum. Enter the rarity so triage can decide."}}
+/* TRIAGEM-RARIDADE-FIM */
 const valorCarta=c=>(c.estimado>0?c.estimado:0)*(c.qtd||1);
 function renderMinhas(){
  myUrls.forEach(u=>URL.revokeObjectURL(u));myUrls=[];
  const tot=minhas.reduce((t,c)=>t+valorCarta(c),0),pago=minhas.reduce((t,c)=>t+(c.pago||0)*(c.qtd||1),0);
- const semValor=minhas.filter(c=>!(c.estimado>0)).length;
+ const semValor=minhas.filter(c=>!(c.estimado>0));const valeConferir=semValor.filter(c=>["rara","topo"].includes(nivelRaridade(c.rar))).length;const semRelevante=semValor.filter(c=>nivelRaridade(c.rar)==="comum").length;
  const n=minhas.reduce((t,c)=>t+(c.qtd||1),0),jogos=new Set(minhas.map(c=>c.jogo)).size;
  const dif=tot-pago;
  $("mystats").innerHTML=`
-  <div class="stat dark"><small>Collection value</small><b>${tot>0?yen(tot):"no verified value"}</b><span>sum of estimates${semValor?` · ${semValor} card(s) with no verified value, left out of the sum`:""}</span></div>
+  <div class="stat dark"><small>Collection value</small><b>${tot>0?yen(tot):"no verified value"}</b><span>sum of estimates${valeConferir?` · ${valeConferir} worth checking`:""}${semRelevante?` · ${semRelevante} no relevant value`:""}</span></div>
   <div class="stat"><small>Cards</small><b>${n}</b><span>${jogos} game(s) · ${minhas.length} record(s)</span></div>
   <div class="stat"><small>Total paid</small><b>${yen(pago)}</b><span>by your numbers</span></div>
   <div class="stat"><small>Estimate − paid</small><b class="${dif>0?"down":dif<0?"up":""}">${tot>0&&pago>0?(dif>0?"+":"")+yen(dif):"—"}</b><span>${tot>0&&pago>0?"by the numbers above":"needs an estimate and a paid price"}</span></div>`;
@@ -678,13 +674,13 @@ function renderMinhas(){
  L.sort(s[ord]);
  const comFoto=L.filter(c=>c.img),semFoto=L.filter(c=>!c.img);
  $("mygrid").innerHTML=comFoto.length?comFoto.map(c=>{const u=URL.createObjectURL(c.img);myUrls.push(u);return `
-  <article class="mycard" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="Open ${esc(c.nome)}"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
-  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <article class="mycard ${rarClasse(c.rar)}" onclick="abrirMinha('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMinha('${c.id}')}" tabindex="0" role="button" aria-label="Open ${esc(c.nome)}"><div class="ph"><img src="${u}" alt="${esc(c.nome)}"></div><div class="bd">
+  <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
   <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div><div class="ed">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}</div>
   ${c.estimado>0?`<div class="preco">${yen(valorCarta(c))} <small>estimate${c.qtd>1?" total":""}</small></div>
   <div class="fonte">${c.refFonte?`reference: ${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"your estimate, no market source"}${c.pago?` · paid ${yen(c.pago*(c.qtd||1))}`:""}</div>`
-  :`<div class="preco" style="color:#6e6e73">No verified value</div>
-  <div class="fonte">left out of the collection sum — tap the card and edit to add an estimate${c.pago?` · paid ${yen(c.pago*(c.qtd||1))}`:""}</div>`}
+  :`<div class="preco ${triagemValor(c).nivel==="comum"?"comum":"vale"}">${triagemValor(c).label}</div>
+  <div class="fonte">${triagemValor(c).nota}${c.pago?` Pago ${yen(c.pago*(c.qtd||1))}.`:""}</div>`}
   <div class="toque">Tap to open ›</div>
   </div></article>`}).join("")
  :`<div class="emptybox"><b>${minhas.length?"Nothing matches that search.":"Your collection starts with a photo."}</b><br>
@@ -693,7 +689,7 @@ function renderMinhas(){
    <button class="abtn ghost" onclick="cartaExemplo()">Try a sample card</button>
    <button class="abtn ghost" onclick="abrirPack()">🎴 Open a pack (5 cards)</button></div>`;
  $("mydrawer").innerHTML=semFoto.length?`<details class="drawer"><summary>No photo yet · ${semFoto.length} card(s)</summary>
-  ${semFoto.map(c=>`<div class="drow" onclick="abrirMinha('${c.id}')" tabindex="0" role="button" aria-label="Open ${esc(c.nome)}"><b>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</b><span>${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""} · ${esc(c.rar||"—")} · ${c.estimado>0?yen(valorCarta(c)):"no verified value"}</span><span class="semfoto">NO PHOTO</span></div>`).join("")}
+  ${semFoto.map(c=>`<div class="drow" onclick="abrirMinha('${c.id}')" tabindex="0" role="button" aria-label="Open ${esc(c.nome)}"><b>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</b><span>${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""} · ${esc(c.rar||"—")} · ${c.estimado>0?yen(valorCarta(c)):triagemValor(c).label}</span><span class="semfoto">NO PHOTO</span></div>`).join("")}
   <p class="priv" style="margin:10px 2px 14px">A card with no photo stays out of the showcase so the collection stays clean. Tap a row and edit to add the photo.</p></details>`:"";
  const favsList=DADOS.filter(c=>favs.has(c.id));
  $("favline").innerHTML=favsList.length?`<b>Tracking from the catalog:</b> ${favsList.map(c=>esc(c.nome.split("(")[0].trim())).join(" · ")} — estimate by the latest sourced prices: <b>${yen(favsList.reduce((t,c)=>t+(c.preco||0),0))}</b>.`:"";
@@ -715,13 +711,13 @@ window.abrirMinha=id=>{const c=minhas.find(x=>x.id===id);if(!c)return;
  $("minhaDet").innerHTML=`
   ${minhaDetUrl?`<div class="ph"><img src="${minhaDetUrl}" alt="${esc(c.nome)}"></div>`:`<div class="ph" style="padding:34px 18px;color:#6e6e73;font-weight:800">No photo yet</div>`}
   <div class="info">
-  <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
+  <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(condLabel(c.cond))}</span>
   <h3>${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</h3>
   <div class="sub" style="color:#6e6e73;margin:6px 0 14px;font-size:14px;line-height:1.5">${esc(jogoLabel(c.jogo))}${c.cod?" · "+esc(c.cod):""}${c.hp?" · HP "+esc(c.hp):""}<br>Condition: ${esc(condLabel(c.cond))}${c.qtd>1?` · Quantity: ${c.qtd}`:""}</div>
   ${c.estimado>0?`<div class="bigpreco">${yen(valorCarta(c))}</div>
   <div class="fonte" style="font-size:12.5px">${c.qtd>1?`estimated total (${yen(c.estimado)} each) · `:"estimate · "}${c.refFonte?`reference: ${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"your estimate, no market source"}</div>`
-  :`<div class="bigpreco" style="color:#6e6e73;font-size:24px">No verified value</div>
-  <div class="fonte" style="font-size:12.5px">Left out of the collection sum. Edit and add an estimate, or identify the card to pull the catalog reference.</div>`}
+  :`<div class="bigpreco" style="color:#5b21b6;font-size:24px">${triagemValor(c).label}</div>
+  <div class="fonte" style="font-size:12.5px">${triagemValor(c).nota}</div>`}
   <table><tr><th>Price paid</th><td>${c.pago?yen(c.pago*(c.qtd||1)):"not given"}</td></tr>
   <tr><th>Photo</th><td>yours, cropped on this device</td></tr></table>
   <div class="acts">
@@ -1335,8 +1331,8 @@ function renderPackRank(){
        <div class="fonte">Matched the catalog (${esc(limparNome(c.cat.nome))} · ${esc(c.cat.cod)}), but the price is NOT STATED — no verified source.</div>`
      :c.cat?`<div class="semvalor">No verified value for condition A</div>
        <div class="fonte">The catalog has a price in another condition (${esc(c.cat.cond)}: ${yen(c.cat.preco)} · ${esc(c.cat.fonte)} · ${esc(c.cat.data)}) — a loose pack card isn’t graded, so it doesn’t enter the ranking.</div>`
-     :`<div class="semvalor">No verified value</div>
-       <div class="fonte">No match in the house catalog — out of the price ranking, no guessing.</div>`}
+     :`<div class="semvalor">${triagemValor(c).label}</div>
+       <div class="fonte">${triagemValor(c).nota} No match in the house catalog — out of the price ranking, no guessing.</div>`}
     ${c.identStale?`<div class="fonte"><b>Corners adjusted.</b> Tap Identify again to re-read this card.</div>`:""}
     <div class="pflds">
      <div class="wide"><label>Name</label><input data-pf="nome" value="${esc(c.nome||"")}" placeholder="Check / fix"></div>
@@ -1583,15 +1579,15 @@ function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/
   <h2>${esc(v.nome||"A friend’s collection")}</h2>
   <p>You are visiting someone else’s showcase. The cards live on their device; this link is only a photo of the shelf. Prices carry source and date, or no verified value — never invented.no verified value — nunca inventado.</p>
   ${v.mostrarValor&&v.total>0?`<div class="vtotal">${yen(v.total)}</div><p>estimated total value of the showcase</p>`:""}
-  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard${i===0&&c.estimado>0?" destaque":""}">
+  <div class="visitgrid">${cartas.map((c,i)=>`<article class="vcard ${rarClasse(c.rar)}${i===0&&c.estimado>0?" destaque":""}">
    <img src="${c.foto}" alt="${esc(c.nome)}"><div class="bd">
    ${i===0&&c.estimado>0?`<div class="kicker2">★ Shelf spotlight</div>`:""}
-   <span class="rar">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
+   <span class="rar ${rarClasse(c.rar)}">${esc(c.rar||"—")}</span><span class="cond">${esc(c.cond||"")}</span>
    <div class="nome">${esc(c.nome)}${c.qtd>1?` ×${c.qtd}`:""}</div>
    <div class="ed">${esc(c.jogo||"")}${c.cod?" · "+esc(c.cod):""}</div>
    ${c.estimado>0?`<div class="preco">${yen(c.estimado*(c.qtd||1))}</div>
    <div class="fonte">${c.refFonte?`referência: ${esc(fonteLabel(c.refFonte))} · ${esc(c.refData||"")}`:"the owner’s estimate, no market source"}</div>`
-   :`<div class="preco" style="color:#6e6e73">No verified value</div>`}
+   :`<div class="preco vale">${triagemValor(c).label}</div><div class="fonte">${triagemValor(c).nota}</div>`}
    </div></article>`).join("")}</div>
   <p style="margin-top:16px"><a href="${location.pathname}" style="text-decoration:underline;font-weight:700">Build my own collection ›</a></p>
  </section>`;
@@ -1599,7 +1595,7 @@ function mostrarVisita(){const m=location.hash.match(/#visita=([A-Za-z0-9\-_]+)/
 function renderQuentes(){const L=DADOS.filter(c=>c.preco!=null&&c.vendas!=null)
  .sort((a,b)=>b.vendas-a.vendas).slice(0,3);
  $("hotlist").innerHTML=L.map((c,i)=>`<button class="hot" onclick="abrir('${c.id}')">
-  <div class="pos">#${i+1} · ${c.vendas} sales at the source</div>
+  <div class="pos">${["🥇","🥈","🥉"][i]} #${i+1} · ${c.vendas} sales at the source</div><span class="rar ${rarClasse(c.rar)}">${c.rar}</span>
   <div class="nome">${c.nome}</div><div class="ed">${c.jp} · ${c.cod} · ${c.cond}</div>
   <div class="preco">${yen(c.preco)}</div>
   <div class="bs"><span>Sell<b>${c.ask!=null?yen(c.ask):"NOT STATED"}</b></span><span>Buy<b>${c.bid!=null?yen(c.bid):"NOT STATED"}</b></span></div>
@@ -1619,6 +1615,6 @@ window.__colecaoPronta=true;
 carregarMinhas();
 
 </script><!-- GEO AGAINDEX (seo.py) -->
-<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source doesn&#x27;t say, the page says so instead of guessing. To cite, use this page&#x27;s address.</p></section>
+<section data-geo-resumo style="max-width:720px;margin:24px auto;padding:16px 20px;font-size:14px;line-height:1.6;opacity:.85"><p>A catalog of real collectible cards with market price, source and date. Verification, condition and history — the house rule: a fact with a source, or NOT STATED. At Againdex, every published fact carries its source and date; when the source does not say, the page says so instead of guessing. To cite it, use this page’s address.</p></section>
 <!-- /GEO AGAINDEX -->
 </body></html>
