@@ -21,7 +21,9 @@ for path, primeira in [("casa/index.html","weatherfit.html"),
                        ("casa/en/index.html","weatherfit.html"),
                        ("casa/ja/index.html","weatherfit.html")]:
     s = open(os.path.join(RAIZ,path), encoding="utf-8").read()
-    portas = re.findall(r'<a class="(?:porta|mini)[^"]*" href="([^"]+)"', s)
+    portas = re.findall(r'<a class="(?:porta|mini|subporta|karu|carta)[^"]*" href="([^"]+)"', s)
+    if len(portas) != 19:
+        falhas.append(f"{path}: home sem paridade de 19 portas ({len(portas)})")
     if not portas or not portas[0].endswith(primeira):
         falhas.append(f"{path}: WeatherFit nao e a primeira porta ({portas[:1]})")
 if falhas:
