@@ -48,7 +48,7 @@ label{display:block;font-weight:700;margin:18px 0 6px}input,select{width:100%;pa
 table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px 6px;border-bottom:1px solid #ddd;text-align:left}
 .chip{padding:10px 14px;border:1.5px solid #111;border-radius:999px;background:#fff;cursor:pointer;font-size:1rem;margin:0 6px 8px 0}
 .miudo{color:#555;font-size:.92rem;line-height:1.5}a{color:#111}"""
-JS = """
+JS = r"""
 var CAT=[],DADOS={modelos:{}},sel=null;
 var $=function(id){return document.getElementById(id)};
 function yen(v){return '¥'+Math.round(v/1000)*1000 .toLocaleString('en-US').replace(/,/g,'.')}
