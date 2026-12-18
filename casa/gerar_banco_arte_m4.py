@@ -13,8 +13,16 @@ Uso: python3 casa/gerar_banco_arte_m4.py
 Cache fora do repo: /tmp/m4scans (scans) e /tmp/arte/tcgdex-m4.json.
 """
 import base64, datetime, json, os, time, urllib.request
-import numpy as np
-from PIL import Image
+# numpy/Pillow sao dependencia so de quem GERA o banco (maquina do
+# dono), nao de quem importa o modulo: o vigia de codigo importa
+# tudo num ambiente sem numpy e a familia casa ficava vermelha
+# (2026-12-18). Import preguicoso com erro claro na hora de gerar.
+try:
+    import numpy as np
+    from PIL import Image
+except ImportError:
+    np = None
+    Image = None
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, "casa", "cards", "banco-arte-m4.json")
@@ -131,6 +139,8 @@ def metadados():
 
 
 def main():
+    if np is None or Image is None:
+        raise SystemExit("gerar o banco precisa de numpy e Pillow: pip install numpy pillow")
     meta = metadados()
     os.makedirs(SCANS, exist_ok=True)
     cartas = []
