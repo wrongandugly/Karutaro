@@ -199,7 +199,7 @@ class TestB19(VarreduraBase):
         self.assertEqual(estado["tentativas"].get(DS), 1)
 
         def monta_ok(ds):
-            (self.edicoes / f"{ds}.html").write_text("<html/>")
+            (self.edicoes / f"{ds}.html").write_text("<html/>", encoding="utf-8")
             return True
         self.roda_main(sb_de_linhas([{"data_nasc": DS}],
                                     patch_resp=[{"data_nasc": DS}]),
@@ -231,7 +231,7 @@ class TestB19(VarreduraBase):
     def test_patch_falhando_tem_saida_distinta(self):
         """B19b: PATCH de pronto falhando -> saida 3 (distinta
         de ok e de fila ilegivel), logada como PARCIAL."""
-        (self.edicoes / f"{DS}.html").write_text("<html/>")
+        (self.edicoes / f"{DS}.html").write_text("<html/>", encoding="utf-8")
         sb = sb_de_linhas([{"data_nasc": DS}],
                           patch_erro=RuntimeError("patch recusado"))
         rc, logtxt, _ = self.roda_main(sb, mock.Mock())
@@ -284,7 +284,7 @@ class TestB35(VarreduraBase):
     def test_marcadas_conta_linhas_nao_datas(self):
         """B35a: duas LINHAS pendentes da mesma data; o PATCH
         marca as duas -> o log diz 2 pedidos marcados, nao 1."""
-        (self.edicoes / f"{DS}.html").write_text("<html/>")
+        (self.edicoes / f"{DS}.html").write_text("<html/>", encoding="utf-8")
         sb = sb_de_linhas(
             [{"data_nasc": DS}, {"data_nasc": DS}],
             patch_resp=[{"data_nasc": DS}, {"data_nasc": DS}])
