@@ -74,6 +74,11 @@ def main():
     for path in seo.PAGINAS:
         confere(f"<loc>{seo.url_de(path)}</loc>" in sm,
                 f"sitemap sem {path}")
+    for path, destino in seo.REDIRECIONA.items():
+        stub = open(os.path.join(RAIZ, path), encoding="utf-8").read()
+        lang = "en" if "/en/" in path else "ja" if "/ja/" in path else "pt-BR"
+        confere(f'lang="{lang}"' in stub, f"{path}: stub na língua errada")
+        confere('name="viewport"' in stub, f"{path}: stub sem viewport")
     robots = open(os.path.join(RAIZ, "robots.txt"), encoding="utf-8").read()
     confere("sitemap.xml" in robots, "robots.txt não aponta o sitemap")
     confere(robots == seo.robots(), "robots.txt diverge do registro seo.py")
