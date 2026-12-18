@@ -16,11 +16,11 @@ with tempfile.TemporaryDirectory() as td:
     (raiz / "casa").mkdir(); (raiz / "dados").mkdir(); (raiz / "diretorio").mkdir()
     (raiz / "banhos/fichas").mkdir(parents=True)
     for i in range(3):
-        (raiz / f"banhos/fichas/f{i}.json").write_text("{}")
+        (raiz / f"banhos/fichas/f{i}.json").write_text("{}", encoding="utf-8")
     (raiz / "dados/metricas.json").write_text(json.dumps(
-        {"total_fatos": 6798, "com_citacao_verbatim": 2926, "nao_diz": {"total": 3834}}))
-    (raiz / "diretorio/resumo.json").write_text(json.dumps({"montadas": 771, "registro": 1234}))
-    (raiz / "casa/alvo.html").write_text('<h1 id="topo">oi</h1>')
+        {"total_fatos": 6798, "com_citacao_verbatim": 2926, "nao_diz": {"total": 3834}}), encoding="utf-8")
+    (raiz / "diretorio/resumo.json").write_text(json.dumps({"montadas": 771, "registro": 1234}), encoding="utf-8")
+    (raiz / "casa/alvo.html").write_text('<h1 id="topo">oi</h1>', encoding="utf-8")
     (raiz / "casa/index.html").write_text("""<html><body>
       <a href="alvo.html#topo">ok</a>
       <a href="alvo.html#sumiu">ancora morta</a>
@@ -32,8 +32,8 @@ with tempfile.TemporaryDirectory() as td:
       <a href="mailto:x@y.z">ignora</a>
       <p>Temos 6.798 fatos e 771 de 1.234 estações de estrada, mas 999 banhos e 5.000 fatos velhos.</p>
       <script>var x = "12345 fatos";</script>
-    </body></html>""")
-    (raiz / "jornal.html").write_text('<a href="morto.html">fora do escopo</a>')
+    </body></html>""", encoding="utf-8")
+    (raiz / "jornal.html").write_text('<a href="morto.html">fora do escopo</a>', encoding="utf-8")
 
     falso = lambda url: (("ok", "200") if url.endswith("vivo") else
                          ("inconclusivo", "HTTP 403") if url.endswith("bloqueado")
