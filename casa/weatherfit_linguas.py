@@ -579,7 +579,7 @@ JS = {
 },
 }
 
-PAGINA = Template("""<!DOCTYPE html>
+PAGINA = Template(r"""<!DOCTYPE html>
 <html lang="$lang">
 <head>
 <meta charset="utf-8">
