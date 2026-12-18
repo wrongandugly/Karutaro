@@ -244,14 +244,20 @@ def aplicar_html(html, path):
     return html.replace("</head>", novo + "\n</head>", 1)
 
 
-def pagina_redireciona(destino_rel):
+def pagina_redireciona(destino_rel, path=""):
     url = BASE + destino_rel
-    return ("<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n"
-            f"<title>AGAINDEX — mudou de endereço</title>\n"
+    lang = "en" if "/en/" in path else "ja" if "/ja/" in path else "pt-BR"
+    titulo = {"en": "AGAINDEX — this room moved",
+              "ja": "AGAINDEX — この部屋は引っ越しました"}.get(lang, "AGAINDEX — mudou de endereço")
+    texto = {"en": "This room moved:",
+             "ja": "この部屋は引っ越しました："}.get(lang, "Esta sala mudou de endereço:")
+    return (f"<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            f"<title>{titulo}</title>\n"
             f"<link rel=\"canonical\" href=\"{url}\">\n"
             f"<meta http-equiv=\"refresh\" content=\"0; url={url}\">\n"
             "<meta name=\"robots\" content=\"noindex\">\n</head>\n<body>\n"
-            f"<p>Esta sala mudou de endereço: <a href=\"{url}\">{url}</a></p>\n"
+            f"<p>{texto} <a href=\"{url}\">{url}</a></p>\n"
             "</body>\n</html>\n")
 
 
@@ -389,7 +395,7 @@ def main():
                 open(full, "w", encoding="utf-8").write(novo)
     for path, destino in REDIRECIONA.items():
         full = os.path.join(RAIZ, path)
-        novo = pagina_redireciona(destino)
+        novo = pagina_redireciona(destino, path)
         atual = open(full, encoding="utf-8").read() if os.path.exists(full) else ""
         if novo != atual:
             mudou.append(path + " (redireciona)")
