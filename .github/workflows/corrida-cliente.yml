@@ -35,7 +35,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
           SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
-        run: python3 -m dados.cofre --baixar dados/benchmark-${{ inputs.leva }}.jsonl
+          LEVA: ${{ inputs.leva }}
+        run: |
+          case "$LEVA" in *[!a-zA-Z0-9_-]*|"") echo "leva invalida: $LEVA"; exit 1;; esac
+          python3 -m dados.cofre --baixar "dados/benchmark-${LEVA}.jsonl"
       - name: Busca a chave do cliente e roda a prova
         env:
           PYTHONDONTWRITEBYTECODE: "1"
