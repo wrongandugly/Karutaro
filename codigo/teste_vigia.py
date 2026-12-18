@@ -44,7 +44,9 @@ def _escreve(raiz, relativo, conteudo):
 def montar_fixture(raiz):
     _escreve(raiz, "boa/__init__.py", "")
     _escreve(raiz, "boa/modulo.py",
-             '"""Módulo são."""\n\n\ndef soma(a, b):\n    return a + b\n')
+             '"""Módulo são."""\n\n\ndef soma(a, b):\n    return a + b\n\n\n'
+             'def le(p):\n    return p.read_text("utf-8")\n\n\n'
+             'def grava(p, dados):\n    p.write_text(dados, "utf-8")\n')
     _escreve(raiz, "boa/teste_boa.py",
              "from boa.modulo import soma\n"
              "assert soma(2, 3) == 5\n"
