@@ -483,6 +483,15 @@ def verificar_codificacao(raiz, familias):
                 continue
             if any(kw.arg == "encoding" for kw in no.keywords):
                 continue
+            # Encoding POSICIONAL tambem declara: read_text("utf-8"),
+            # write_text(dados, "utf-8"), open(p, "w", -1, "utf-8").
+            # Sem isto o vigia acusava 15 falsos achados (2026-12-18:
+            # avaliacao/documentos/jornal amarelos sem defeito).
+            pos = {"read_text()": 0, "write_text()": 1,
+                   "open()": 3, "io.open()": 3}[tipo]
+            if len(no.args) > pos and isinstance(no.args[pos], ast.Constant) \
+                    and isinstance(no.args[pos].value, str):
+                continue
             if tipo in ("open()", "io.open()") and not _modo_texto(no):
                 continue
             relativo = str(caminho.relative_to(raiz))
