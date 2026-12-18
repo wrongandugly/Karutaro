@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Suíte SUNDAY LETTER JP/EN: vigia, nº 2 nativa PT/EN/JP (atrasada declarando),
-nº 1 datada intacta no arquivo, sem promessa vencida, sem promessa de e-mail."""
+nº 1 nativa EN/JP no arquivo, mesmos números, sem promessa vencida, sem promessa de e-mail."""
 import os, re, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -14,7 +14,7 @@ def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 pt = ler("casa/carta/index.html")
 paginas = {"ja": ler("casa/ja/sunday-letter/index.html"), "en": ler("casa/en/sunday-letter/index.html")}
 marcadores = {'ja': ['日曜の手紙', '手紙 第2号', 'この手紙は遅れました', 'メールを送っていません', 'この端末に保存'], 'en': ['SUNDAY LETTER', 'LETTER No. 2', 'this letter is late', 'does not send email', 'Save on this device']}
-residuos = ['RECEBER TODA SEMANA', 'Guardar neste aparelho', 'PRÓXIMA CARTA', 'Abrir a carta</button>', 'esta carta atrasou', 'O mundo em três notícias']
+residuos = ['RECEBER TODA SEMANA', 'Guardar neste aparelho', 'PRÓXIMA CARTA', 'Abrir a carta</button>', 'esta carta atrasou', 'O mundo em três notícias','Esta é a primeira carta','Prezado leitor,','a casa cresceu esta semana','original Portuguese','ポルトガル語の原文']
 for lang, html in paginas.items():
     confere(f'lang="{lang}"' in html, f"carta/{lang} lang certo")
     for m in marcadores[lang]:
@@ -39,10 +39,13 @@ for nome, html in [("pt", pt)] + list(paginas.items()):
 r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "casa/teste_carta_promessa.py")],
                     capture_output=True, text=True)
 confere(r2.returncode == 0, "vigia da promessa: nenhuma promessa vencida no ar")
-# edição nº 1 intacta: números antigos e texto da carta nas três línguas
+# edição nº 1 nativa: mesmos números/datas, corpo na língua da página
+nativos = {'en': ["6,250 facts", "3,492 are DOESN'T SAY", "December 11, 2026",
+                  "Dear reader,", "¥2,740", "This is the first letter"],
+           'ja': ["6,250件", "3,492件が「言っていない」", "2026年12月11日",
+                  "読者のみなさまへ", "¥2,740", "これは最初の手紙です"]}
 for lang, html in paginas.items():
-    for c in ["6.250 fatos", "3.492 são NÃO DIZ", "11 de dezembro de 2026",
-              "Prezado leitor,", "¥2.740"]:
-        confere(c in html, f"carta/{lang} edição intacta {c!r}")
+    for c in nativos[lang]:
+        confere(c in html, f"carta/{lang} nº 1 nativa {c!r}")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
