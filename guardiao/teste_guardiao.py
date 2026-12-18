@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Suíte do guardião — roda com: python3 -m guardiao.teste_guardiao"""
+"""Suíte do guardião — roda com: python3 -m guardiao.teste_guardiao
+(ou direto: python3 guardiao/teste_guardiao.py)"""
 import json
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 
-from guardiao.guardiao import (classificar, cruzar, idade_do_banco,
-                               montar_relatorio, varrer_workflows)
+try:
+    from guardiao.guardiao import (classificar, cruzar, idade_do_banco,
+                                   montar_relatorio, varrer_workflows)
+except ModuleNotFoundError:  # rodado direto, sem -m
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from guardiao import (classificar, cruzar, idade_do_banco,
+                          montar_relatorio, varrer_workflows)
 
 HOJE = date(2026, 12, 11)
 
@@ -30,7 +37,7 @@ class TesteVarreduraECruzamento(unittest.TestCase):
         (raiz / ".github" / "workflows").mkdir(parents=True)
         (raiz / ".github" / "workflows" / "a.yml").write_text(
             "env:\n  X: ${{ secrets.FOO_KEY }}\n"
-            "  Y: ${{ secrets.BAR_TOKEN }}\n")
+            "  Y: ${{ secrets.BAR_TOKEN }}\n", encoding="utf-8")
         return raiz
 
     def test_varre_nomes(self):
@@ -87,7 +94,7 @@ class TesteIdadeDoBanco(unittest.TestCase):
                 "fato_mais_antigo": {"categoria": "preco_datado",
                                      "data_verificacao": "2026-11-01",
                                      "idade_dias": 40},
-                "fila_revisita": [1], "por_categoria": {}}))
+                "fila_revisita": [1], "por_categoria": {}}), encoding="utf-8")
             banco = idade_do_banco(raiz)
             self.assertTrue(banco["disponivel"])
             self.assertEqual(banco["vencido"], 1)
