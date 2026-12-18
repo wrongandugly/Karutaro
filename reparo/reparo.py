@@ -106,13 +106,13 @@ def restaurar_git(raiz):
 def main():
     raiz = os.getcwd()
     estado_path = os.path.join(raiz, "reparo/estado.json")
-    estado = json.load(open(estado_path)) if os.path.exists(estado_path) else {}
+    estado = json.load(open(estado_path, encoding="utf-8")) if os.path.exists(estado_path) else {}
     head = subprocess.run(["git", "-C", raiz, "rev-parse", "HEAD"],
                           capture_output=True, text=True)
     estado["commit_atual"] = head.stdout.strip() or None
     rel = reparar(raiz, estado, restaurar_git(raiz))
-    json.dump(estado, open(estado_path, "w"), ensure_ascii=False, indent=1)
-    json.dump(rel, open(os.path.join(raiz, "reparo/relatorio.json"), "w"),
+    json.dump(estado, open(estado_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(rel, open(os.path.join(raiz, "reparo/relatorio.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     linhas = [f"# Reparo padrao — {rel['quando']}", "",
               f"Saudaveis: {len(rel['saudaveis'])} · Reparados: {len(rel['reparados'])}"
@@ -121,7 +121,7 @@ def main():
         linhas.append(f"- REPARADO {e['path']}: {e['tipo']} — {e['acao']}. Causa provavel: {e['causa_provavel']}.")
     for e in rel["chamar_humano"]:
         linhas.append(f"- HUMANO {e['path']}: {e['tipo']} — {e['acao']}. Causa provavel: {e['causa_provavel']}.")
-    open(os.path.join(raiz, "reparo/relatorio.md"), "w").write("\n".join(linhas) + "\n")
+    open(os.path.join(raiz, "reparo/relatorio.md"), "w", encoding="utf-8").write("\n".join(linhas) + "\n")
     print("\n".join(linhas))
     return 0 if rel["verde"] else 1
 
