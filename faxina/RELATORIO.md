@@ -1,21 +1,22 @@
 # FAXINA — relatório da ronda
 
-_Rodada de 2026-12-17 14:11 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
+_Rodada de 2026-12-19 13:30 JST — robô determinístico, zero olho. O faxineiro NUNCA apaga nada: quarentena marcada, fila e relatório. Deleção é decisão humana._
 
 ## 1 · Texto quebrado (mojibake)
 
-- Citações varridas: **3243** em 34 arquivo(s).
-- Citações quebradas achadas nesta ronda: **4** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
+- Citações varridas: **3219** em 34 arquivo(s).
+- Citações quebradas achadas nesta ronda: **5** — foram para a quarentena (faxina/quarentena.json) e geraram pedido de releitura. Os fatos de origem NÃO foram alterados.
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
   - `facts.json` · MICHINOEKI KAMINOKUNI MONJU · caractere_de_substituicao · “10:00�`19:30(4�`10��)/10:00�`18:30(11�`3��)”
-  - `facts.json` · 道の駅木更津 うまくたの里 · caractere_de_substituicao · “12/28��1/5�ޤǤ��̿�����ˤ����������ȯ����̳�Ϥ��٤ߤȤʤ�ޤ���”
-  - `facts.json` · Ayame · caractere_de_substituicao · “�c�Ǝ���  ���`���@9�F00�`16�F00”
-- Em quarentena agora: **4** item(ns).
+  - `facts.json` · Joubon no sato · caractere_de_substituicao · “�c�Ǝ��ԁ^9:00�`19:00  �{�̖�؁A�ʕ����A���Y���A�юY���A���H�i����̔�”
+  - `facts.json` · Maginotai Green Park · caractere_de_substituicao · “ǯ��ǯ�ϵٶȤΤ��Τ餻��2019ǯ12��27����2020ǯ1��5��”
+  - `facts.json` · 道の駅木更津 うまくたの里 · caractere_de_substituicao · “���˾���ʤ���12/28��1/5�ޤǤ��̿�����ˤ����������ȯ����̳�Ϥ��٤ߤȤʤ�ޤ��� ������Τ���ʸʬ�䤪�䤤�”
+- Em quarentena agora: **5** item(ns).
 
 ## 2 · Órfãos (torre de controle)
 
 - Órfãos atuais: **1** (idade medida pelo histórico do faxineiro):
-  - `dados/relatorio-impacto.json` (produtor: impacto) — 14 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
+  - `dados/relatorio-impacto.json` (produtor: impacto) — 16 dia(s) na lista. produzido a cada corrida e lido por nenhum robô — hoje só olho humano (Jarbas no chat) consome este arquivo
 
 ## 3 · Impacto com leitor
 
@@ -30,20 +31,21 @@ _Rodada de 2026-12-17 14:11 JST — robô determinístico, zero olho. O faxineir
 
 ## 5 · Pilha velha e duplicatas
 
-- Estacionados das estações: 22; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
-- **Acima de 7 dias: 2** — atenção:
-  - 道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町) (dificeis.json (estações)) — 13 dia(s), motivo OUTRO, desde 2026-12-04.
-  - 道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市) (dificeis.json (estações)) — 10 dia(s), motivo OUTRO, desde 2026-12-07.
+- Estacionados das estações: 37; de procedimentos: 21 (destes, 21 sem data gravada — idade não calculável, declarado).
+- **Acima de 7 dias: 3** — atenção:
+  - 道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町) (dificeis.json (estações)) — 15 dia(s), motivo OUTRO, desde 2026-12-04.
+  - 道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市) (dificeis.json (estações)) — 12 dia(s), motivo OUTRO, desde 2026-12-07.
+  - Onsen em Nagano (dificeis.json (estações)) — 8 dia(s), motivo TEMPO, desde 2026-12-11.
 - Duplicatas no dataset (chave (fato, url) do empacotador): **0** chave(s) repetida(s) em 0 linha(s).
 
 ## Fila de releitura
 
-- Pendentes: **70** · resolvidos acumulados: 118 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
+- Pendentes: **71** · resolvidos acumulados: 118 (lista completa em faxina/fila-releitura.json — as ondas não a consomem automaticamente; quem enfileira é o Jarbas).
+  - [mojibake] Joubon no sato · citacao_quebrada:caractere_de_substituicao · desde 2026-12-03
   - [impacto] 六合 · flip de veredito gravado pelo vigia (六合): status: nao → nao_diz · desde 2026-12-03
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] MICHINOEKI KAMINOKUNI MONJU · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
   - [mojibake] 道の駅木更津 うまくたの里 · citacao_quebrada:caractere_de_substituicao · desde 2026-12-05
-  - [mojibake] Ayame · citacao_quebrada:caractere_de_substituicao · desde 2026-12-11
   - [impacto] 花と緑と安らぎの湯　東和温泉 · flip de veredito gravado pelo vigia (花と緑と安らぎの湯　東和温泉): onsen: sim → nao_diz; closed: nao → nao_diz · desde 2026-12-13
   - [impacto] yamase dofukan · flip de veredito gravado pelo vigia (yamase dofukan): closed: nao → nao_diz · desde 2026-12-13
   - [impacto] ふれあい宿舎　グリーンテージ · flip de veredito gravado pelo vigia (ふれあい宿舎　グリーンテージ): closed: nao → nao_diz · desde 2026-12-13
@@ -109,6 +111,7 @@ _Rodada de 2026-12-17 14:11 JST — robô determinístico, zero olho. O faxineir
   - [impacto] https://www.thr.mlit.go.jp/noshiro/douro/mitinoeki/minehama/minehama.htm · flip de veredito gravado pelo vigia (道の駅): closed: nao → nao_diz · desde 2026-12-15
   - [impacto] 観光施設　道の駅みねはま・おらほの館 · flip de veredito gravado pelo vigia (観光施設　道の駅みねはま・おらほの館): closed: nao_diz → nao · desde 2026-12-15
   - [impacto] ラ・フランス温泉館 · flip de veredito gravado pelo vigia (ラ・フランス温泉館ホテルゆらら天然温泉): closed: nao → nao_diz · desde 2026-12-15
+  - [mojibake] Maginotai Green Park · citacao_quebrada:caractere_de_substituicao · desde 2026-12-19
 
 ## 6 · Lugares mantidos por decisão
 
@@ -123,7 +126,6 @@ _Rodada de 2026-12-17 14:11 JST — robô determinístico, zero olho. O faxineir
 
 | rodada | quebradas | pedidos impacto | fila pendente | órfãos | divergências |
 |---|---|---|---|---|---|
-| 2026-12-05T10:10 | 5 | 21 | 26 | 1 | 0 |
 | 2026-12-07T09:59 | 8 | 59 | 66 | 1 | 0 |
 | 2026-12-09T10:11 | 8 | 60 | 66 | 1 | 0 |
 | 2026-12-11T10:23 | 7 | 60 | 66 | 1 | 0 |
@@ -131,3 +133,4 @@ _Rodada de 2026-12-17 14:11 JST — robô determinístico, zero olho. O faxineir
 | 2026-12-15T10:25 | 4 | 67 | 71 | 1 | 0 |
 | 2026-12-16T09:06 | 4 | 67 | 70 | 1 | 0 |
 | 2026-12-17T14:11 | 4 | 67 | 70 | 1 | 2 |
+| 2026-12-19T13:30 | 5 | 67 | 71 | 1 | 2 |
