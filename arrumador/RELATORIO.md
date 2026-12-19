@@ -1,21 +1,31 @@
 # ARRUMADOR — relatório da corrida
 
-_Corrida de 2026-12-17T18:24:03+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
+_Corrida de 2026-12-19T13:32:03+09:00 (JST) — o arrumador executa os consertos da fila do faxineiro (`faxina/fila-releitura.json`). Regras de ouro: nunca apaga; correção é fato novo com procedência ou estado novo na fila; citação quebrada só se resolve relendo a fonte._
 
-- Pendentes na fila ao abrir: **64** · processados: **25** · consertados: **0** · conferidos sem mudança: **2** · restantes: **62**
+- Pendentes na fila ao abrir: **71** · processados: **25** · consertados: **1** · conferidos sem mudança: **5** · restantes: **65**
 - Leituras de fonte: 24 · chamadas de olho: 0 (teto 0) · teto de itens: 25
+
+## Consertados
+
+- **シートピアなあど** (impacto, https://oasis385.jp/)
+  - antes: `flip de veredito gravado pelo vigia (シートピアなあど): closed: sim → nao`
+  - depois: `closed: marcador literal diz 'sim' contra o registrado 'nao' — fato novo em correcoes.json`
 
 ## Conferidos sem mudança
 
-- **六戸町** (https://www.town.rokunohe.aomori.jp/) — closed: releitura consistente com 'nao_diz'
-- **道の駅岩城　アキタウミヨコ** (https://activityjapan.com/publish/feature/9231) — closed: releitura consistente com 'nao'
+- **とうわ** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
+- **道の駅「とうわ」** (https://iwatetabi.jp/spots/5906/) — closed: releitura consistente com 'nao_diz'
+- **釜石仙人峠** (https://www.michi-no-eki.jp/stations/views/19822) — onsen: releitura consistente com 'sim'
+- **https://www.nap-camp.com/mag/spot/95657** (https://www.nap-camp.com/mag/spot/95657) — closed: releitura consistente com 'nao'
+- **https://www.nap-camp.com/mag/spot/96400** (https://www.nap-camp.com/mag/spot/96400) — closed: releitura consistente com 'nao'
 
 ## Os que ficam (com o motivo)
 
+- **Joubon no sato** (mojibake, facts.json) — releitura sem evidência válida do critério (sem horário nem marcador de fechamento)
 - **MICHINOEKI KAMINOKUNI MONJU** (mojibake, facts.json) — releitura sem evidência válida do critério (sem horário nem marcador de fechamento)
 - **MICHINOEKI KAMINOKUNI MONJU** (mojibake, facts.json) — releitura sem evidência válida do critério (sem horário nem marcador de fechamento)
 - **道の駅木更津 うまくたの里** (mojibake, facts.json) — releitura sem evidência válida do critério (sem horário nem marcador de fechamento)
-- **Ayame** (mojibake, facts.json) — fonte não respondeu na releitura: HTTP Error 403: Forbidden
+- **Maginotai Green Park** (mojibake, facts.json) — releitura sem evidência válida do critério (sem horário nem marcador de fechamento)
 - **六合** (impacto, https://michikeru.com/kuni/) — status: divergência mole ('nao') — registrada, item fica
 - **花と緑と安らぎの湯　東和温泉** (impacto, http://www.towa-spa.co.jp/) — onsen: divergência mole ('sim') — registrada, item fica; closed: divergência mole ('nao') — registrada, item fica
 - **yamase dofukan** (impacto, https://dofukan.com/) — closed: divergência mole ('nao') — registrada, item fica
@@ -24,17 +34,19 @@ _Corrida de 2026-12-17T18:24:03+09:00 (JST) — o arrumador executa os consertos
 - **道の駅「のだ」** (impacto, https://iwatetabi.jp/spots/5934/) — car_sleep: releitura sem evidência pro veredito 'sim' — inconclusivo
 - **道の駅「紫波」** (impacto, https://iwatetabi.jp/spots/5936/) — closed: divergência mole ('nao') — registrada, item fica
 - **道後温泉** (impacto, https://tsplus.asahi.co.jp/spot/3500146) — onsen: divergência mole ('sim') — registrada, item fica; closed: releitura consistente com 'nao_diz'
-- **花巻市** (impacto, https://www.city.hanamaki.iwate.jp/kanko/oshirase/1018809.html) — onsen: divergência mole ('sim') — registrada, item fica; closed: releitura consistente com 'nao_diz'
+- **花巻市** (impacto, https://www.city.hanamaki.iwate.jp/kanko/oshirase/1018809.html) — fonte não respondeu na releitura: The read operation timed out
 - **みやもり** (impacto, https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — fonte não respondeu na releitura: HTTP Error 404: Not Found
 - **道の駅みやもり** (impacto, https://www.city.tono.iwate.jp/handlers/printcontent.cfm?GroupID=46&ContentID=58387&ThisPageURL=https%3A%2F%2Fwww%2Ecity%2Etono%2Eiwate%2Ejp%2Findex%2Ecfm%2F46%2C58387%2C295%2C586%2Chtml&EntryCode=3811) — fonte não respondeu na releitura: HTTP Error 404: Not Found
 - **https://www.gltjp.com/ja/directory/item/17364/** (impacto, https://www.gltjp.com/ja/directory/item/17364/) — fonte não respondeu na releitura: HTTP Error 403: Forbidden
 - **道の駅　パレットピアおおの** (impacto, https://www.kankou-gifu.jp/spot/detail_6010.html) — closed: divergência mole ('nao') — registrada, item fica
 - **のだ** (impacto, https://www.michi-no-eki.jp/stations/views/18933) — onsen: divergência mole ('sim') — registrada, item fica
-- **おおの** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/04_oono.html) — onsen: releitura consistente com 'sim'; closed: releitura sem evidência pro veredito 'nao' — inconclusivo
-- **おおの** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/04_oono.html) — onsen: releitura consistente com 'sim'; closed: releitura sem evidência pro veredito 'nao' — inconclusivo
-- **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — onsen: divergência mole ('sim') — registrada, item fica
-- **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — onsen: divergência mole ('sim') — registrada, item fica
-- **道の駅 美郷** (impacto, http://akita-misato.com/gantaro/) — closed: divergência mole ('nao') — registrada, item fica
+- **おおの** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/04_oono.html) — teto de itens da corrida — fica pra próxima
+- **おおの** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/04_oono.html) — teto de itens da corrida — fica pra próxima
+- **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — teto de itens da corrida — fica pra próxima
+- **厳美渓** (impacto, https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html) — teto de itens da corrida — fica pra próxima
+- **六戸町** (impacto, https://www.town.rokunohe.aomori.jp/) — teto de itens da corrida — fica pra próxima
+- **道の駅 美郷** (impacto, http://akita-misato.com/gantaro/) — teto de itens da corrida — fica pra próxima
+- **道の駅岩城　アキタウミヨコ** (impacto, https://activityjapan.com/publish/feature/9231) — teto de itens da corrida — fica pra próxima
 - **かみこあに** (impacto, https://akita-fun.jp/spots/274) — teto de itens da corrida — fica pra próxima
 - **かみこあに観光物産株式会社** (impacto, https://akita-fun.jp/spots/274) — teto de itens da corrida — fica pra próxima
 - **アキタファン** (impacto, https://akita-fun.jp/spots/455) — teto de itens da corrida — fica pra próxima
