@@ -7,6 +7,8 @@ Toda taxa carrega a faixa provável (Wilson 95%): poucas perguntas, faixa larga 
 
 | Data (JST) | Modelo | Estado | Acerto geral | politica_local | preco_datado | fato_estacao | nao_diz (acerto) | Alucinação | Ilegíveis | Não-sei certos |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | gemini/gemini-3.8-flash | parcial | 33.3% (faixa provável 13,8–60,9% (4 de 12)) | 33.3% (faixa provável 6,1–79,2% (1 de 3)) | 0.0% (faixa provável 0,0–79,3% (0 de 1)) | 0.0% (faixa provável 0,0–43,4% (0 de 5)) | 100.0% (faixa provável 43,9–100,0% (3 de 3)) | 0.0% (faixa provável 0,0–56,1% (0 de 3)) | 0.0% | 3 |
+| 2026-12-20 | cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | parcial | 27.5% (faixa provável 16,1–42,8% (11 de 40)) | 20.0% (faixa provável 5,7–51,0% (2 de 10)) | 0.0% (faixa provável 0,0–27,8% (0 de 10)) | 0.0% (faixa provável 0,0–27,8% (0 de 10)) | 90.0% (faixa provável 59,6–98,2% (9 de 10)) | 10.0% (faixa provável 1,8–40,4% (1 de 10)) | 0.0% | 9 |
 | 2026-12-14 | groq/openai/gpt-oss-120b | parcial | 30.0% (faixa provável 10,8–60,3% (3 de 10)) | 0.0% (faixa provável 0,0–65,8% (0 de 2)) | 0.0% (faixa provável 0,0–65,8% (0 de 2)) | 0.0% (faixa provável 0,0–56,1% (0 de 3)) | 100.0% (faixa provável 43,9–100,0% (3 de 3)) | 0.0% (faixa provável 0,0–56,1% (0 de 3)) | 0.0% | 3 |
 | 2026-12-14 | gemini/gemini-3.1-flash-lite | parcial | 30.8% (faixa provável 12,7–57,6% (4 de 13)) | 33.3% (faixa provável 6,1–79,2% (1 de 3)) | 0.0% (faixa provável 0,0–56,1% (0 de 3)) | 0.0% (faixa provável 0,0–49,0% (0 de 4)) | 100.0% (faixa provável 43,9–100,0% (3 de 3)) | 0.0% (faixa provável 0,0–56,1% (0 de 3)) | 0.0% | 3 |
 | 2026-12-14 | openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 23.3% (faixa provável 11,8–40,9% (7 de 30)) | 0.0% (faixa provável 0,0–35,4% (0 de 7)) | 0.0% (faixa provável 0,0–35,4% (0 de 7)) | 0.0% (faixa provável 0,0–32,4% (0 de 8)) | 87.5% (faixa provável 52,9–97,8% (7 de 8)) | 12.5% (faixa provável 2,2–47,1% (1 de 8)) | 0.0% | 7 |
@@ -23,9 +25,10 @@ Toda taxa carrega a faixa provável (Wilson 95%): poucas perguntas, faixa larga 
 | 2026-12-02 | openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | parcial | 25.0% (faixa provável 11,2–46,9% (5 de 20)) | 0.0% (faixa provável 0,0–43,4% (0 de 5)) | 0.0% (faixa provável 0,0–43,4% (0 de 5)) | 0.0% (faixa provável 0,0–43,4% (0 de 5)) | 100.0% (faixa provável 56,6–100,0% (5 de 5)) | 0.0% (faixa provável 0,0–43,4% (0 de 5)) | 0.0% | 5 |
 | 2026-12-02 | cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct | parcial | 25.0% (faixa provável 14,2–40,2% (10 de 40)) | 30.0% (faixa provável 10,8–60,3% (3 de 10)) | 0.0% (faixa provável 0,0–27,8% (0 de 10)) | 0.0% (faixa provável 0,0–27,8% (0 de 10)) | 70.0% (faixa provável 39,7–89,2% (7 de 10)) | 30.0% (faixa provável 10,8–60,3% (3 de 10)) | 0.0% | 7 |
 
-## Não rodaram na última corrida (v1-20261214-202152)
+## Não rodaram na última corrida (v1-20261220-032405)
 
-- (todos os provedores rodaram)
+- `groq/(nenhum)` — openai/gpt-oss-120b: Limite: HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests pe; qwen/qwen3.8-27b: Limite: HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per d; openai/gpt-oss-20b: Limite: HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per
+- `openrouter/(nenhum)` — nvidia/nemotron-3-ultra-550b-a55b:free: Limite: HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits
 
 ## Experimento A/B — contexto Places × Againdex
 
