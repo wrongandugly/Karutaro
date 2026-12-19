@@ -18,7 +18,12 @@ e céu (gelado e ensolarado), chuva manda sem enfeite; cada aba lê
 o céu e secar roupa lê sol, umidade, vento e hora de recolher.
 Neve de verdade (20/12): weather_code WMO de neve e snowfall
 lidos — ícone, veredito da hora, dica de cada aba, tile/chip;
-neve disfarçada de chuva não volta."""
+neve disfarçada de chuva não volta.
+Segunda fonte + divergência (20/12): modelo ECMWF via Open-Meteo
+lido ao lado; discordância neve/chuva nomeia as duas fontes;
+fronteira precipitação até 2°C avisa pode virar neve sem
+inventar. Ícone de neve é floco grande sozinho, sem nuvem —
+não confunde com nublado."""
 import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 falhas = []
@@ -32,9 +37,9 @@ def ler(p): return open(os.path.join(RAIZ, p), encoding="utf-8").read()
 paginas = {"pt": ler("casa/weatherfit.html"), "en": ler("casa/en/weatherfit.html"),
            "ja": ler("casa/ja/weatherfit.html")}
 marcadores = {
- "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "DICA DE AGORA", "Vai de blusa e casaco fechado, heim", "Lido às {h}", "muda quando o tempo muda", "Esfria depois: sensação cai pra {s}°C às {h}", "Escurece às {h}.", "segunda-feira", "HOJE E PRÓXIMOS 5 DIAS", "Toque num dia para ver a página dele", "amanhã", "VEREDITO DE {dia}", "DICA DESSE DIA", "gelado", "ameno", "ensolarado", "sol entre nuvens", "nublado", "céu limpo", "Gelado, mas ensolarado", "Sol bom em {n} das próximas horas", "céu: {ceu}", "talvez chuva", "Guarda-chuva na mão.", "neve forte", "Vai nevar: casaco, gorro e luva", "Neve: hoje não vai de bike", "NEVE · 12 H", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
- "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "TIP FOR RIGHT NOW", "Read at {h}", "it changes when the weather changes", "It cools down later: feels-like drops to {s}°C at {h}", "Dark at {h}.", "TODAY AND NEXT 5 DAYS", "Tap a day to see its page", "tomorrow", "VERDICT FOR {dia}", "TIP FOR THAT DAY", "freezing", "mild", "sunny", "sun between clouds", "cloudy", "clear sky", "Freezing but sunny", "Good sun in {n} of the next hours", "sky: {ceu}", "maybe rain", "Umbrella in hand.", "heavy snow", "Snow coming: coat, hat and gloves", "Snow: skip the bike today", "SNOW · 12 H", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
- "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "今のヒント", "天気が変われば変わります", "あとで冷えます。{h}には体感{s}°Cまで下がります", "{h}に暗くなります。", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今日と今後5日間", "日をタップするとその日のページに", "明日", "{dia}の判定", "その日のヒント", "凍える", "穏やか", "晴れ", "晴れ時々曇り", "曇り", "快晴", "凍えるけど晴れ", "今後{n}時間はいい日差し", "空：{ceu}", "雨かも", "傘を手に。", "大雪", "雪が降ります：コート、帽子、手袋を", "雪：今日は自転車をやめて", "雪・12時間"],
+ "pt": ["sensação", "umidade", "Bicicleta", "Cuidado: está ventando", "Cachorro", "Pesca de rio e lago", "Secar roupa", "Gyoda, Saitama (padrão da casa)", "janela seca", "DICA DE AGORA", "Vai de blusa e casaco fechado, heim", "Lido às {h}", "muda quando o tempo muda", "Esfria depois: sensação cai pra {s}°C às {h}", "Escurece às {h}.", "segunda-feira", "HOJE E PRÓXIMOS 5 DIAS", "Toque num dia para ver a página dele", "amanhã", "VEREDITO DE {dia}", "DICA DESSE DIA", "gelado", "ameno", "ensolarado", "sol entre nuvens", "nublado", "céu limpo", "Gelado, mas ensolarado", "Sol bom em {n} das próximas horas", "céu: {ceu}", "talvez chuva", "Guarda-chuva na mão.", "neve forte", "Vai nevar: casaco, gorro e luva", "Neve: hoje não vai de bike", "NEVE · 12 H", "Fontes discordam", "pode virar neve", "Leitura de {dia}, {d} de {mes} de {ano}, às {h}"],
+ "en": ["feels like", "humidity", "Bike", "Careful: it's windy", "Dog", "River and lake fishing", "Drying laundry", "Gyoda, Saitama (house default)", "dry window", "TIP FOR RIGHT NOW", "Read at {h}", "it changes when the weather changes", "It cools down later: feels-like drops to {s}°C at {h}", "Dark at {h}.", "TODAY AND NEXT 5 DAYS", "Tap a day to see its page", "tomorrow", "VERDICT FOR {dia}", "TIP FOR THAT DAY", "freezing", "mild", "sunny", "sun between clouds", "cloudy", "clear sky", "Freezing but sunny", "Good sun in {n} of the next hours", "sky: {ceu}", "maybe rain", "Umbrella in hand.", "heavy snow", "Snow coming: coat, hat and gloves", "Snow: skip the bike today", "SNOW · 12 H", "Sources disagree", "may turn to snow", "Reading from {dia}, {mes} {d}, {ano}, at {h}"],
+ "ja": ["体感", "湿度", "自転車", "注意：風が強い", "犬", "川と湖の釣り", "洗濯物を干す", "行田・埼玉（家の初期値）", "乾いた時間帯", "今のヒント", "天気が変われば変わります", "あとで冷えます。{h}には体感{s}°Cまで下がります", "{h}に暗くなります。", "{ano}年{mes}{d}日（{dia}）{h}の読み取り", "今日と今後5日間", "日をタップするとその日のページに", "明日", "{dia}の判定", "その日のヒント", "凍える", "穏やか", "晴れ", "晴れ時々曇り", "曇り", "快晴", "凍えるけど晴れ", "今後{n}時間はいい日差し", "空：{ceu}", "雨かも", "傘を手に。", "大雪", "雪が降ります：コート、帽子、手袋を", "雪：今日は自転車をやめて", "雪・12時間", "情報源が割れています", "雪に変わるかも"],
 }
 for lang, html in paginas.items():
     for m in marcadores[lang]:
@@ -56,7 +61,7 @@ for lang, html in paginas.items():
     confere("visibilitychange" in html and "15 * 60 * 1000" in html,
             f"weatherfit/{lang} atualiza ao voltar e a cada 15 min")
     confere("geocoding-api.open-meteo.com" in html, f"weatherfit/{lang} busca manual de lugar")
-    confere("agx-build" in html and "2026-12-20-weatherfit-neve" in html,
+    confere("agx-build" in html and "2026-12-20-weatherfit-fonte2" in html,
             f"weatherfit/{lang} carimbo")
     confere("geral.slice(refGeral, refGeral + 12)" in html
             and "atravessando a meia-noite" in html,
@@ -85,6 +90,14 @@ for lang, html in paginas.items():
             and "correr_dica_neve" in html and "roupa_dica_neve" in html
             and "🌨️" in html,
             f"weatherfit/{lang} neve de verdade: código WMO, snowfall, ícone, abas, tile")
+    confere("models=ecmwf_ifs025" in html and "avisoFonte2" in html
+            and "fonte2_diverge_neve" in html and "fonte2_diverge_chuva" in html
+            and "fonte2_fronteira" in html and 'id="v-fonte2"' in html
+            and "tFria <= 2" in html,
+            f"weatherfit/{lang} segunda fonte ECMWF, divergência nomeada, fronteira sem inventar")
+    confere('if (ehNeve(codigo, neveCm)) return "❄️";' in html
+            and "🌨️" not in html.split("function iconeCeu")[1].split("}")[0],
+            f"weatherfit/{lang} ícone neve floco grande sozinho, sem nuvem")
     confere("vereditoHora" in html and "resumoHoras" in html and 'class="hv"' in html,
             f"weatherfit/{lang} veredito hora em hora, não genérico do dia")
     confere("dica_base_dia" in html and "cal_dia" in html and "rot_dia" in html,
