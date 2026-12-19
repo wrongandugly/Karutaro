@@ -42,6 +42,13 @@ Neve de verdade (palavra do Fabricio, 20/12): weather_code WMO
 71/73/75/77/85/86 e snowfall hourly/daily lidos — ícone, veredito
 da hora, dica de cada aba e tile/chip de neve quando nevar; neve
 não se disfarça mais de chuva.
+Segunda fonte + divergência (20/12): modelo ECMWF via Open-Meteo
+(models=ecmwf_ifs025) lido ao lado da fonte principal; quando as
+duas discordam neve/chuva nas próximas 12h, a sala nomeia as duas.
+Regra de fronteira: precipitação com temperatura até 2°C ganha
+aviso de chuva gelada que pode virar neve, sem inventar neve.
+Ícone de neve é floco grande sozinho, sem nuvem, pra não
+confundir com nublado.
 Uso: python3 casa/weatherfit_linguas.py [--check]
 --check falha se as páginas geradas divergem do gerador (vigia de
 versão velha; nunca traduz sozinho — quem revisa é gente).
@@ -187,7 +194,7 @@ L = {
  "lendo":"Lendo o céu…","buscando":"Buscando a previsão (Open-Meteo). Se não responder, a casa diz NÃO DIZ — não inventa.",
  "cartoes":[("tempo","TEMPO"),("ceu","CÉU"),("cal","CALENDÁRIO"),("temp","TEMPORADA")],
  "dica":"DICA DE AGORA","detalhes":"DETALHES","horas_label":"Hora a hora","abas_label":"Atividades","voltar":'<a href="index.html">← voltar pra casa</a> · AGAINDEX',
- "fonte_rodape":"Tempo e céu: Open-Meteo, buscados no seu aparelho. A página busca de novo a cada 15 minutos e ao voltar pra aba.",
+ "fonte_rodape":"Tempo e céu: Open-Meteo e modelo ECMWF via Open-Meteo, buscados no seu aparelho. A página busca de novo a cada 15 minutos e ao voltar pra aba.",
 },
 "en": {
  "lang":"en","geo":"en","titulo":"WeatherFit — today's verdict · AGAINDEX",
@@ -204,7 +211,7 @@ L = {
  "lendo":"Reading the sky…","buscando":"Fetching the forecast (Open-Meteo). If it doesn't answer, the house says NOT STATED — it doesn't invent.",
  "cartoes":[("tempo","WEATHER"),("ceu","SKY"),("cal","CALENDAR"),("temp","SEASON")],
  "dica":"TIP FOR RIGHT NOW","detalhes":"DETAILS","horas_label":"Hour by hour","abas_label":"Activities","voltar":'<a href="./">← back to the house</a> · AGAINDEX',
- "fonte_rodape":"Weather and sky: Open-Meteo, fetched on your device. The page refetches every 15 minutes and when you return to the tab.",
+ "fonte_rodape":"Weather and sky: Open-Meteo and the ECMWF model via Open-Meteo, fetched on your device. The page refetches every 15 minutes and when you return to the tab.",
 },
 "ja": {
  "lang":"ja","geo":"ja","titulo":"WeatherFit — 今日の判定 · AGAINDEX",
@@ -221,7 +228,7 @@ L = {
  "lendo":"空を読んでいます…","buscando":"予報を取得しています（Open-Meteo）。応答がなければ「記載なし」と言います。作り話はしません。",
  "cartoes":[("tempo","天気"),("ceu","空"),("cal","カレンダー"),("temp","季節")],
  "dica":"今のヒント","detalhes":"詳細","horas_label":"時間ごと","abas_label":"活動","voltar":'<a href="./">← 家に戻る</a> · AGAINDEX',
- "fonte_rodape":"天気と空：Open-Meteo、この端末で取得。15分ごとと、タブに戻ったときに取り直します。",
+ "fonte_rodape":"天気と空：Open-Meteoと、Open-Meteo経由のECMWFモデル。この端末で取得。15分ごとと、タブに戻ったときに取り直します。",
 },
 }
 
@@ -341,6 +348,9 @@ JS = {
  "d_calor":'Esquenta: água e sombra.',"d_frio":'Gela: casaco de verdade.',
  "d_vento":'Ventando: segura o chapéu.',"d_bom":'Dia a seu favor.',
  "tile_sensacao":"SENSAÇÃO","tile_umidade":"UMIDADE","tile_vento":"VENTO","tile_uv":"ÍNDICE UV","tile_pressao":"PRESSÃO","tile_nuvens":"NUVENS","tile_chuva":"CHUVA · 12 H","tile_sol":"SOL","tile_neve":"NEVE · 12 H","neve_nota":"Neve prevista nas próximas 12 horas.",
+ "fonte2_diverge_neve":"⚠️ Fontes discordam: Open-Meteo diz chuva, modelo ECMWF diz neve a partir das {h} ({cm} cm em 12 h). Prepare-se pra neve sem descartar chuva.",
+ "fonte2_diverge_chuva":"⚠️ Fontes discordam: Open-Meteo diz neve, modelo ECMWF diz só chuva nas próximas 12 h. Neve é possível, não certa.",
+ "fonte2_fronteira":"🌨️ Chuva gelada, pode virar neve: precipitação com {t}°C a partir das {h} nas duas fontes (Open-Meteo e modelo ECMWF). Nenhuma afirma neve — dia de fronteira.",
  "uv_baixo":"Baixo. Sem pressa com protetor.","uv_moderado":"Moderado. Protetor se for ficar no sol.","uv_alto":"Alto. Protetor, chapéu e sombra.","uv_muito":"Muito alto. Evite o sol do meio-dia.",
  "vento_nota":"Rajadas até {r} km/h.","pressao_nota":"{tend} nas próximas 3 horas.","nuvens_nota":"Céu: {ceu}.","chuva_nota":"Volume previsto nas próximas 12 horas.","sol_nota":"Nasce às {nasce} · põe-se às {poe}.","umidade_nota":"Média de {um}% nas próximas 6 horas.","sensacao_nota":"Termômetro em {t}°C.",
  "prox_falhou":'NÃO DIZ — sem previsão dos próximos dias agora.',
@@ -459,6 +469,9 @@ JS = {
  "d_calor":'Hot: water and shade.',"d_frio":'Freezing: a real coat.',
  "d_vento":'Windy: hold your hat.',"d_bom":'Day on your side.',
  "tile_sensacao":"FEELS LIKE","tile_umidade":"HUMIDITY","tile_vento":"WIND","tile_uv":"UV INDEX","tile_pressao":"PRESSURE","tile_nuvens":"CLOUD COVER","tile_chuva":"RAIN · 12 H","tile_sol":"SUN","tile_neve":"SNOW · 12 H","neve_nota":"Snow forecast over the next 12 hours.",
+ "fonte2_diverge_neve":"⚠️ Sources disagree: Open-Meteo says rain, the ECMWF model says snow from {h} ({cm} cm in 12 h). Be ready for snow without ruling out rain.",
+ "fonte2_diverge_chuva":"⚠️ Sources disagree: Open-Meteo says snow, the ECMWF model says rain only over the next 12 h. Snow is possible, not certain.",
+ "fonte2_fronteira":"🌨️ Icy rain that may turn to snow: precipitation at {t}°C from {h} in both sources (Open-Meteo and the ECMWF model). Neither states snow — a borderline day.",
  "uv_baixo":"Low. No rush for sunscreen.","uv_moderado":"Moderate. Sunscreen if you stay in the sun.","uv_alto":"High. Sunscreen, hat and shade.","uv_muito":"Very high. Avoid the midday sun.",
  "vento_nota":"Gusts up to {r} km/h.","pressao_nota":"{tend} over the next 3 hours.","nuvens_nota":"Sky: {ceu}.","chuva_nota":"Expected volume over the next 12 hours.","sol_nota":"Sunrise {nasce} · sunset {poe}.","umidade_nota":"Averaging {um}% over the next 6 hours.","sensacao_nota":"Thermometer at {t}°C.",
  "prox_falhou":'NOT STATED — no forecast for the coming days right now.',
@@ -577,6 +590,9 @@ JS = {
  "d_calor":'暑い：水と日陰を。',"d_frio":'凍える：本物のコートを。',
  "d_vento":'風が強い：帽子を押さえて。',"d_bom":'味方の日です。',
  "tile_sensacao":"体感温度","tile_umidade":"湿度","tile_vento":"風","tile_uv":"UV指数","tile_pressao":"気圧","tile_nuvens":"雲量","tile_chuva":"雨・12時間","tile_sol":"日差し","tile_neve":"雪・12時間","neve_nota":"今後12時間の降雪予報。",
+ "fonte2_diverge_neve":"⚠️ 情報源が割れています：Open-Meteoは雨、ECMWFモデルは{h}から雪（12時間で{cm}cm）。雨の可能性も残して、雪の準備を。",
+ "fonte2_diverge_chuva":"⚠️ 情報源が割れています：Open-Meteoは雪、ECMWFモデルは今後12時間は雨だけ。雪は可能性で、確実ではありません。",
+ "fonte2_fronteira":"🌨️ 冷たい雨、雪に変わるかも：{h}から{t}°Cで降水、両方の情報源（Open-MeteoとECMWFモデル）とも。どちらも雪とは言っていません。境目の日です。",
  "uv_baixo":"弱い。日焼け止めは急がなくて大丈夫。","uv_moderado":"中程度。日なたにいるなら日焼け止めを。","uv_alto":"強い。日焼け止め、帽子、日陰を。","uv_muito":"非常に強い。真昼の日差しを避けて。",
  "vento_nota":"突風は最大{r} km/h。","pressao_nota":"今後3時間で{tend}。","nuvens_nota":"空：{ceu}。","chuva_nota":"今後12時間の予想雨量。","sol_nota":"日の出{nasce}・日の入り{poe}。","umidade_nota":"今後6時間の平均{um}%。","sensacao_nota":"気温は{t}°C。",
  "prox_falhou":'記載なし — 今後数日の予報がいまありません。',
@@ -588,7 +604,7 @@ PAGINA = Template(r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="agx-build" content="2026-12-20-weatherfit-neve">
+<meta name="agx-build" content="2026-12-20-weatherfit-fonte2">
 <link rel="manifest" href="${prefixo}pwa/weatherfit-${geo}.webmanifest?v=$versao_icone"><meta name="theme-color" content="#1d6f8e"><link rel="apple-touch-icon" href="${prefixo}icons/salas/weatherfit-apple-$versao_icone.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WeatherFit"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('${prefixo}sw.js').catch(function(){});</script>
 <title>$titulo</title>
 $seo
@@ -616,6 +632,7 @@ $seo
     <div class="grande" id="v-grande">$lendo</div>
     <div class="linha" id="v-linha">$buscando</div>
     <div class="linha" id="v-chuva"></div>
+    <div class="linha" id="v-fonte2" aria-live="polite"></div>
     <div class="linha" id="v-idade"></div>
   </section>
   <div class="secao">$horas_label</div><div class="horas" id="horas" aria-label="$horas_label"></div>
@@ -638,7 +655,7 @@ var GEO_LANG = "$geo";
   function ehNeve(codigo, neveCm){ return CODIGOS_NEVE.indexOf(codigo) >= 0 || (neveCm || 0) > 0; }
   function neveForte(codigo, neveCm){ return codigo === 75 || codigo === 86 || (neveCm || 0) >= 1; }
   function iconeCeu(chuva, nuvem, diaSol, codigo, neveCm){
-    if (ehNeve(codigo, neveCm)) return neveForte(codigo, neveCm) ? "❄️" : "🌨️";
+    if (ehNeve(codigo, neveCm)) return "❄️";  // floco grande sozinho, sem nuvem: não confunde com nublado/chuva
     if (chuva >= 50) return "🌧️";
     if (chuva >= 30) return "🌦️";
     if (!diaSol) return (nuvem != null && nuvem <= 25) ? "🌙" : "☁️";
@@ -658,7 +675,7 @@ var GEO_LANG = "$geo";
   mostraData(hoje, true);
 
   var PADRAO = { lat:36.139, lon:139.455, nome:"$padrao" };
-  var lugar = PADRAO, tempo = null, abaAtual = "sair", lidoEm = null, dadosBrutos = null, diaSel = 0;
+  var lugar = PADRAO, tempo = null, abaAtual = "sair", lidoEm = null, dadosBrutos = null, dadosFonte2 = null, diaSel = 0;
   try {
     var salvo = JSON.parse(localStorage.getItem("agx-wf-lugar") || "null");
     if (salvo && salvo.lat && salvo.nome) lugar = salvo;
@@ -872,6 +889,7 @@ var GEO_LANG = "$geo";
     if (tempo) return;  // leitura velha declarada vale mais que apagar
     el("v-grande").textContent = T.falhou_g;
     el("v-linha").textContent = T.falhou_l;
+    el("v-fonte2").textContent = avisoFonte2(horas);
     el("c-tempo").textContent = T.falhou_t;
     el("c-ceu").textContent = T.falhou_c;
     el("dias").innerHTML = '<div class="dia"><div class="dver">' + T.prox_falhou + '</div></div>';
@@ -934,6 +952,35 @@ var GEO_LANG = "$geo";
           rajada >= 50 ? T.d_vento : T.d_bom });
     }
     return out;
+  }
+  function avisoFonte2(horas){
+    // segunda fonte: modelo ECMWF via Open-Meteo; divergência nomeada,
+    // fronteira sem inventar neve. Sem segunda leitura, silêncio.
+    if (!dadosFonte2 || !dadosFonte2.hourly) return "";
+    var j = {}, neveJma = 0, primeiraNeveJma = null;
+    for (var i = 0; i < dadosFonte2.hourly.time.length; i++)
+      j[dadosFonte2.hourly.time[i]] = { codigo:dadosFonte2.hourly.weather_code ? dadosFonte2.hourly.weather_code[i] : null,
+        cm:dadosFonte2.hourly.snowfall ? (dadosFonte2.hourly.snowfall[i] || 0) : 0,
+        t:dadosFonte2.hourly.temperature_2m ? dadosFonte2.hourly.temperature_2m[i] : null,
+        mm:dadosFonte2.hourly.precipitation ? (dadosFonte2.hourly.precipitation[i] || 0) : 0 };
+    var nevePrincipal = horas.some(function(h){ return h.neve; });
+    horas.forEach(function(h){
+      var e = j[h.hora]; if (!e) return;
+      if (ehNeve(e.codigo, e.cm)) { neveJma += e.cm; if (!primeiraNeveJma) primeiraNeveJma = h.hora; }
+    });
+    if (!nevePrincipal && primeiraNeveJma)
+      return fmt(T.fonte2_diverge_neve, {h:hh(primeiraNeveJma), cm:Math.round(neveJma * 10) / 10});
+    if (nevePrincipal && !primeiraNeveJma) return T.fonte2_diverge_chuva;
+    if (!nevePrincipal && !primeiraNeveJma) {
+      for (var k2 = 0; k2 < horas.length; k2++) {
+        var h2 = horas[k2], e2 = j[h2.hora];
+        var precipita = h2.mm > 0 || h2.chuva >= 50 || (e2 && e2.mm > 0);
+        var tFria = Math.min(h2.t, e2 && e2.t != null ? e2.t : h2.t);
+        if (precipita && tFria <= 2)
+          return fmt(T.fonte2_fronteira, {t:Math.round(tFria * 10) / 10, h:hh(h2.hora)});
+      }
+    }
+    return "";
   }
   function renderiza(){
     var d = dadosBrutos; if (!d) return;
@@ -1079,6 +1126,11 @@ var GEO_LANG = "$geo";
       "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,snowfall,uv_index,wind_speed_10m,wind_gusts_10m,surface_pressure,cloud_cover,is_day,weather_code" +
       "&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,snowfall_sum,weather_code" +
       "&timezone=auto&forecast_days=6";
+    var url2 = "https://api.open-meteo.com/v1/forecast?latitude=" + lugar.lat + "&longitude=" + lugar.lon +
+      "&hourly=temperature_2m,precipitation,snowfall,weather_code&models=ecmwf_ifs025&timezone=auto&forecast_days=6";
+    fetch(url2).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d2){ dadosFonte2 = d2; if (dadosBrutos) renderiza(); })
+      .catch(function(){ dadosFonte2 = null; });
     fetch(url).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
       lidoEm = Date.now(); dadosBrutos = d; renderiza();
     }).catch(falhou);
