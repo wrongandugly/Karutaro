@@ -1,4 +1,4 @@
-# Sentinela — 2026-12-19 10:51 JST
+# Sentinela — 2026-12-20 10:39 JST
 
 **Tudo verde.**
 
@@ -6,10 +6,10 @@
 - 🟢 caçada (hunt): último sinal há 0.0 dias
 - 🟢 banhos: último sinal há 0.4 dias
 - 🟢 diretório estações: último sinal há 0.0 dias
-- 🟢 braço de dados: último sinal há 3.3 dias
-- 🟢 carteiro JVGT: último sinal há 0.1 dias
-- 🟢 coleta da cesta: último sinal há 5.0 dias
-- 🟢 faxina: último sinal há 1.9 dias
+- 🟢 braço de dados: último sinal há 4.3 dias
+- 🟢 carteiro JVGT: último sinal há 0.0 dias
+- 🟢 coleta da cesta: último sinal há 6.0 dias
+- 🟢 faxina: último sinal há 0.9 dias
 - 🟢 reparo: último sinal há 0.0 dias
 
 ## Fachada (páginas no ar)
@@ -20,5 +20,5 @@
 - 🟢 karutaro: 200 com marcador
 
 ## Validades
-- 🟢 PAT GitHub do Jarbas: vence em 2027-02-19 (62 dias)
-- 🟢 token Supabase do Jarbas: vence em 2027-02-28 (71 dias)
+- 🟢 PAT GitHub do Jarbas: vence em 2027-02-19 (61 dias)
+- 🟢 token Supabase do Jarbas: vence em 2027-02-28 (70 dias)
