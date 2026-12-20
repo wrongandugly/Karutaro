@@ -66,3 +66,7 @@
 - **L-281ff2** (2026-12-01T23:42:24+09:00) — nao curou o caso-alvo em 3 tentativas do gabarito — Jarbas decide (reformular ou descartar)
   - Lição: Não aceite a menção genérica de um termo como prova de existência; a evidência deve conter obrigatoriamente o valor ou a confirmação explícita de que o serviço está disponível na unidade específica.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18920>
+
+- **L-a429e4** (2026-12-21T06:10:57+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Sempre verifique se o texto afirma explicitamente a existência e o preço da instalação; menções genéricas não são prova suficiente.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19929>
