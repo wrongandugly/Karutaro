@@ -1,4 +1,4 @@
-# Painel semanal dos algoritmos — retrato de 2026-12-14
+# Painel semanal dos algoritmos — retrato de 2026-12-21
 
 Código puro × olho, chamadas por tarefa e divergência código×olho,
 só de evidência gravada no repo. Fonte ausente ou denominador zero
@@ -30,12 +30,12 @@ só de evidência gravada no repo. Fonte ausente ou denominador zero
 ## Chamadas de olho por tarefa
 
 - Leitor (por estação, 28 estações, 2026-12-03T22:16:33+09:00): base **201 chamadas (7.18/estação)**; texto-primeiro estimado 198 (7.07/estação), economia estimada 1.5%. Concordância código×olho: **NÃO DIZ** (ambos responderam em 0 critérios — % gravada sem denominador não vale).
-- Visão (fotos): **764 evidências gravadas** em 241 estações (3.17/estação), por olho_usado: {'cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct': 447, 'gemini/gemini-3.1-flash-lite': 285, 'gemini/gemini-3.8-flash': 13, 'zai/glm-4.6v-flash': 19}. Chamadas: **NÃO DIZ** (evidência gravada não é chamada: o arquivo não conta chamadas, só evidências que sobreviveram; chamadas = NÃO DIZ). Atualizado em 2026-12-14T10:07:20+09:00.
+- Visão (fotos): **971 evidências gravadas** em 301 estações (3.23/estação), por olho_usado: {'cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct': 560, 'gemini/gemini-3.1-flash-lite': 374, 'gemini/gemini-3.8-flash': 18, 'zai/glm-4.6v-flash': 19}. Chamadas: **NÃO DIZ** (evidência gravada não é chamada: o arquivo não conta chamadas, só evidências que sobreviveram; chamadas = NÃO DIZ). Atualizado em 2026-12-20T21:19:23+09:00.
 - Demais tarefas: **NÃO DIZ** — sem contador gravado no repo.
 
 ## Contexto
 
-- Dataset: 6545 fatos, 43.0% com citação verbatim (`dados/metricas.json`; não mede código × olho).
+- Dataset: 6787 fatos, 41.5% com citação verbatim (`dados/metricas.json`; não mede código × olho).
 
 ## Limites honestos
 
