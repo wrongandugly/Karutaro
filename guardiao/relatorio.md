@@ -1,4 +1,4 @@
-# Guardião — expirações e idade do banco (2026-12-18)
+# Guardião — expirações e idade do banco (2026-12-21)
 
 Sem alerta acionável: nada vencido, nada vencendo em 30 dias, nenhuma deriva de inventário.
 
