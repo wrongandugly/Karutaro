@@ -1,0 +1,49 @@
+name: Banhos — varredura de Gunma (lista oficial)
+
+# Descoberta apenas (Fabricio, 2026-12-21): relê a categoria
+# 温泉 dos spots oficiais de Gunma (gunma-kanko.jp) e grava
+# candidatos novos em banhos/fila-gunma-oficial.json. O
+# mesclador injeta na fila e o leitor confirma cada fato na
+# página oficial da casa. Mensal: dia 1 20:45 UTC = dia 2
+# 05:45 JST, longe dos ciclos dos banhos e das outras
+# varreduras.
+
+on:
+  push:
+    paths:
+      - 'banhos/varredura_gunma.py'
+      - 'banhos/teste_varredura_gunma.py'
+      - '.github/workflows/banhos-varredura-gunma.yml'
+  schedule:
+    - cron: '45 20 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos-varredura-gunma
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite da varredura (extracao pura)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_varredura_gunma
+      - name: Varredura le a lista oficial de Gunma
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.varredura_gunma
+      - name: Grava a fila da varredura se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "banhos: varredura de Gunma (descoberta oficial)" banhos/fila-gunma-oficial.json
