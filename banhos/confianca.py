@@ -65,6 +65,16 @@ CONTEXTOS_PRECO = (
     ("outro_servico", ("打席", "レンタル料金", "貸出料金")),
 )
 
+# Marcadores que só valem colados no valor: "大人850円（入湯税150円
+# 含む）" é entrada com imposto dentro; "入湯税大人150円" é só o
+# imposto. Idem escalda-pés: "足湯利用料 大人100円" não é entrada
+# (defeito 2026-12-22, zaospa: ¥100 de 足湯 virou adulto e travou
+# o leitor; 入湯税 ¥150 idem em 8 fichas).
+CONTEXTOS_PRECO_COLADOS = (
+    ("imposto_banho", ("入湯税",)),
+    ("escalda_pes", ("足湯",)),
+)
+
 
 def host_de(url):
     return urlparse(url or "").netloc.lower()
@@ -92,6 +102,14 @@ def contexto_preco(trecho, valor=None):
     for nome, marcadores in CONTEXTOS_PRECO:
         if any(m in t for m in marcadores):
             return nome
+    if valor is not None:
+        for m in re.finditer(rf"(?:{valor:,}|{valor})\s*円", t):
+            # só o trecho desde o preço anterior: marcador de
+            # outro preço não contamina este
+            janela = t[max(0, m.start() - 25):m.start()].rsplit("円", 1)[-1]
+            for nome, marcadores in CONTEXTOS_PRECO_COLADOS:
+                if any(mk in janela for mk in marcadores):
+                    return nome
     if valor is not None and "会員" in t:
         m = re.search(rf"{valor:,}\s*円\s*[（(][^）)]*会員", t) or \
             re.search(rf"{valor}\s*円\s*[（(][^）)]*会員", t)
