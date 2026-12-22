@@ -161,8 +161,30 @@ def aplicar_empresa(html, lingua, v, hoje):
     return html
 
 
+def nao_regride(valores, casa_html):
+    """Letreiro nunca anda pra tras (2026-12-23): quem publica
+    numero (banhos, montagem) sincroniza o letreiro na mesma
+    corrida, mas o checkout pode trazer fonte mais velha que o
+    letreiro ja publicado por outra corrida — vale o maior."""
+    m = re.search(r"<b><i>([\d.,]+)</i> de [\d.,]+</b>", casa_html)
+    if m:
+        valores["estacoes_lidas"] = max(
+            valores["estacoes_lidas"] or 0, _num(m.group(1)) or 0)
+    m = re.search(r"(<b><i>)([\d.,]+)(</i></b><small>banhos lidos)",
+                  casa_html)
+    if m:
+        valores["banhos_lidos"] = max(
+            valores["banhos_lidos"] or 0, _num(m.group(2)) or 0)
+    return valores
+
+
 def main():
     valores = ler_fontes()
+    casa_pt = RAIZ / "casa/index.html"
+    if casa_pt.exists():
+        valores = nao_regride(
+            valores, casa_pt.read_text(encoding="utf-8",
+                                       errors="ignore"))
     faltando = [k for k, v in valores.items() if v is None]
     if faltando:
         print(f"NAO DIZ: fonte ilegivel {faltando}; nada escrito",
