@@ -537,6 +537,8 @@ FRASES = [
     ("taxa noturna", "night surcharge", "深夜料金"),
     ("ingresso de esqui", "ski lift ticket", "リフト券"),
     ("outro serviço/membro", "other service/member", "その他のサービス・会員"),
+    ("imposto do banho", "bath tax", "入湯税"),
+    ("escalda-pés", "foot bath", "足湯"),
     ("): ¥", "): ¥", "）：¥"),
     (" (não é a entrada).", " (not the entry price).", "（入浴料金ではありません）。"),
     (" Campos [AGREGADOR] vieram de portal que lista muitas casas, não da página da casa.",
