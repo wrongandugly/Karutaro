@@ -140,8 +140,21 @@ def subir(raiz=RAIZ):
                 "POST",
                 f"/storage/v1/object/{BUCKET}/{caminho_cofre(rel)}",
                 data=dados)
+            # Conferencia (2026-12-23, auditoria das rotas de
+            # subida): upsert cego nao pode apagar em silencio.
+            # Se o cofre nao guarda o que subimos, outro turno
+            # escreveu no meio — falha alto, nunca sobrescreve
+            # de volta sem mescla (gabarito nao tem mescla).
+            _, conferido = _req(
+                "GET",
+                f"/storage/v1/object/{BUCKET}/{caminho_cofre(rel)}")
         except urllib.error.HTTPError as e:
             log(f"FALHOU {rel}: HTTP {e.code}")
+            return 1
+        if conferido != dados:
+            log(f"FALHOU {rel}: cofre nao guarda o que subimos "
+                f"(outro turno escreveu no meio) — subida nao "
+                f"confirmada, nada sobrescrito de volta")
             return 1
         log(f"subiu {rel} -> {caminho_cofre(rel)} "
             f"({len(dados)} bytes, HTTP {status})")
