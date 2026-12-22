@@ -43,6 +43,24 @@ def main():
         == "outro_servico", "rebatida de membro não é adulto")
     ok(confianca.contexto_preco("大人650円、小中学生300円です。", 650)
         == "entrada", "entrada de adulto continua entrada")
+    # classe 2026-12-22: imposto e escalda-pés não são entrada,
+    # mas entrada com imposto dentro continua entrada
+    ok(confianca.contexto_preco("入湯税大人150円別途頂きます。", 150)
+       == "imposto_banho", "入湯税 ¥150 é imposto, não adulto")
+    ok(confianca.contexto_preco(
+        "入浴料金：大人850円 （入湯税150円含む）", 850) == "entrada",
+       "entrada com imposto dentro continua entrada")
+    ok(confianca.contexto_preco("足湯利用料大人100円（税込）", 100)
+       == "escalda_pes", "足湯 ¥100 é escalda-pés, não adulto")
+    fato, _ = leitor._extrai_preco([("https://zaospa.co.jp/", [
+        "料金", "お湯処", "大人……………1,000円（税込）",
+        "足湯利用料", "大人……………100円（税込）"])])
+    ok(fato["valor"] == 1000
+       and fato["precos_contexto"]["escalda_pes"]["valor"] == 100,
+       "zaospa: entrada ¥1.000, escalda-pés ¥100 à parte")
+    ok("100円" not in leitor._texto_de_html(
+        "<p>大人1,000円</p><!-- 足湯 大人100円 -->"),
+       "preço em comentário HTML não vira fato")
     fato, _ = leitor._extrai_preco(
         [("https://exemplo.jp/", ["入浴料金 【深夜料金】大人+100円"])])
     ok(fato["veredito"] == "NAO_DIZ"
