@@ -8,6 +8,7 @@ leve é subconjunto sem o arquivo pesado, e o hash local bate.
 """
 import hashlib
 import importlib.util
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -57,5 +58,34 @@ with tempfile.TemporaryDirectory() as tmp:
                   True)
     finally:
         mod.RAIZ = raiz_velha
+
+# Mescla na subida (2026-12-23, onda de Tokushima apagada por
+# turno velho): remoto ganhou QUEROs novos durante o turno, o
+# local mexeu num QUERO antigo — o fundido guarda os dois.
+_base = json.dumps([{"number": 1, "what": "a", "active": True},
+                    {"number": 2, "what": "b", "active": True}]).encode()
+_remoto = json.dumps([{"number": 1, "what": "a", "active": True},
+                      {"number": 2, "what": "b", "active": True},
+                      {"number": 3, "what": "onda nova",
+                       "active": True}]).encode()
+_local = json.dumps([{"number": 1, "what": "a", "active": False},
+                     {"number": 2, "what": "b", "active": True}]).encode()
+_fundido = {w["number"]: w for w in json.loads(
+    mod.mesclar_caderno("wants.json", _base, _remoto, _local))}
+checa("mescla wants: onda nova do remoto sobrevive",
+      3 in _fundido and _fundido[3]["what"] == "onda nova")
+checa("mescla wants: mudanca local sobrevive",
+      _fundido[1]["active"] is False)
+checa("mescla wants: sem base, onda nova sobrevive igual",
+      3 in {w["number"] for w in json.loads(
+          mod.mesclar_caderno("wants.json", None, _remoto, _local))})
+# Fila leve: remoto enfileirou numeros novos, local deu baixa num
+# entregue — uniao 3 vias guarda os novos e respeita a baixa.
+_fundido_leve = json.loads(mod.mesclar_caderno(
+    "leve.json", b"[10, 11]", b"[10, 11, 12, 13]", b"[11]"))
+checa("mescla leve: numeros novos do remoto sobrevivem",
+      12 in _fundido_leve and 13 in _fundido_leve)
+checa("mescla leve: baixa local respeitada",
+      10 not in _fundido_leve and 11 in _fundido_leve)
 
 sys.exit(1 if falhas else 0)
