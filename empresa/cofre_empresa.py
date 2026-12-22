@@ -219,7 +219,15 @@ def subir(rel):
         item = _subir_bytes(rel, dados)
         # Outro turno pode ter subido entre a nossa leitura e a
         # nossa escrita: confere e, se o cofre não guarda o que
-        # subimos, mescla com o que lá estiver agora.
+        # subimos, mescla com o que lá estiver agora. Nos cadernos
+        # e filas a conferencia espera e rele: sem a pausa, dois
+        # turnos no mesmo segundo conferem a propria escrita e o
+        # segundo apaga o primeiro em silencio (corrida provada
+        # em simulacao, 2026-12-23 — a caca das 01:45 JST, com
+        # codigo anterior a mescla, apagou a onda de Tokushima
+        # as 02:25; rota nenhuma pode voltar a ser cega).
+        if rel in COM_SNAPSHOT or rel == "banhos/fila.json":
+            time.sleep(2)
         conferencia = _remoto_bytes(rel)
         if conferencia == dados:
             _snapshot_gravar(rel, dados)
@@ -306,6 +314,55 @@ def baixar_resultados():
     _gravar_baixado(mapa)
     return itens
 
+def mesclar_manifesto(remoto_itens, novos):
+    """Uniao de manifestos por arquivo: o novo vence no seu
+    arquivo, o remoto conserva o resto — manifesto de turno
+    parcial nunca encolhe o do outro (2026-12-23)."""
+    mapa = {i["arquivo"]: i for i in remoto_itens}
+    mapa.update({i["arquivo"]: i for i in novos})
+    return [mapa[k] for k in sorted(mapa)]
+
+
+def _postar_manifesto(rel_manifesto, novos):
+    """Posta o manifesto mesclado e CONFERE: se outro turno
+    postou no meio e os nossos itens sumiram, mescla de novo
+    (ate 3 voltas). Post cego apagava arquivo alheio do indice
+    — o arquivo ficava no bucket, invisivel pra descida."""
+    for volta in range(3):
+        if rel_manifesto == MANIFESTO_LIMPEZA:
+            remoto = list(_manifesto_remoto().values())
+        else:
+            st, body = _req(
+                "GET", f"/storage/v1/object/{BUCKET}/{rel_manifesto}")
+            remoto = json.loads(body).get("itens", []) \
+                if st == 200 else []
+        man = {"quando": datetime.now(timezone.utc).isoformat(),
+               "itens": mesclar_manifesto(remoto, novos)}
+        st, body = _req(
+            "POST", f"/storage/v1/object/{BUCKET}/{rel_manifesto}",
+            json.dumps(man, indent=1).encode(), "application/json")
+        if st not in (200, 201):
+            raise SystemExit(
+                f"cofre-empresa: manifesto {rel_manifesto} HTTP {st}")
+        time.sleep(1)
+        if rel_manifesto == MANIFESTO_LIMPEZA:
+            conferido = _manifesto_remoto()
+        else:
+            st, body = _req(
+                "GET", f"/storage/v1/object/{BUCKET}/{rel_manifesto}")
+            conferido = {i["arquivo"]: i for i in
+                         json.loads(body).get("itens", [])} \
+                if st == 200 else {}
+        if all(conferido.get(i["arquivo"], {}).get("sha256")
+               == i["sha256"] for i in novos):
+            return man
+        print(f"cofre-empresa: manifesto {rel_manifesto} "
+              f"sobrescrito no meio (volta {volta + 1}) — "
+              f"mesclando de novo")
+    raise SystemExit(f"cofre-empresa: manifesto {rel_manifesto} "
+                     f"nao estabilizou em 3 voltas")
+
+
 def subir_limpeza(forcar=False):
     """Sobe so o que mudou desde a descida (sem manifesto local,
     sobe tudo: e a migracao). Manifesto remoto e mesclado, nunca
@@ -324,14 +381,7 @@ def subir_limpeza(forcar=False):
         alvos = [rel for rel in locais if baixado.get(rel) != _hash(rel)]
     with ThreadPoolExecutor(max_workers=4) as ex:
         itens = list(ex.map(subir, alvos))
-    remoto = _manifesto_remoto()
-    remoto.update({i["arquivo"]: i for i in itens})
-    man = {"quando": datetime.now(timezone.utc).isoformat(),
-           "itens": [remoto[k] for k in sorted(remoto)]}
-    st, body = _req("POST", f"/storage/v1/object/{BUCKET}/{MANIFESTO_LIMPEZA}",
-                    json.dumps(man, indent=1).encode(), "application/json")
-    if st not in (200, 201):
-        raise SystemExit(f"cofre-empresa: manifesto limpeza HTTP {st}")
+    man = _postar_manifesto(MANIFESTO_LIMPEZA, itens)
     mapa = _ler_baixado()
     mapa.update({i["arquivo"]: i["sha256"] for i in itens})
     _gravar_baixado(mapa)
@@ -385,9 +435,7 @@ def main():
         garantir_bucket()
         itens = [subir(c) for c in CADERNOS]
         subir_limpeza()
-        man = {"quando": datetime.now(timezone.utc).isoformat(), "itens": itens}
-        _req("POST", f"/storage/v1/object/{BUCKET}/banco/manifesto.json",
-             json.dumps(man, indent=1).encode(), "application/json")
+        man = _postar_manifesto("banco/manifesto.json", itens)
         (RAIZ / "empresa/resultado-migracao.json").write_text(
             json.dumps({"destino": f"{BUCKET}/banco/", **man},
                        ensure_ascii=False, indent=1), encoding="utf-8")
