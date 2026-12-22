@@ -191,7 +191,10 @@ def fonte_secundaria_aprovada(fonte_lista):
 
 def _texto_de_html(html_txt):
     """HTML -> texto corrido (sem script/style), entidades abertas."""
-    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html_txt)
+    # comentário HTML não é página publicada: preço comentado
+    # (zaospa 足湯 ¥100, 2026-12-22) nunca vira fato
+    t = re.sub(r"(?s)<!--.*?-->", " ", html_txt)
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", t)
     t = re.sub(r"(?i)<br\s*/?>", "\n", t)
     t = re.sub(r"(?i)</(p|div|tr|li|h\d|section|article)>", "\n", t)
     t = re.sub(r"(?i)</t[dh]>", "", t)  # células colam: "一般650円" fica contíguo
@@ -301,7 +304,10 @@ def _extrai_preco(paginas, ctx=None):
             # contexto: o fragmento e o anterior (o cabeçalho da
             # tabela — '料金' — costuma vir na linha de cima),
             # comparados sem espaços ('料 金' também casa).
-            contexto_kw = (fr + (frags[i - 1] if i else "")).replace(" ", "")
+            # janela de 2 pra trás: "料金 / お湯処 / 大人1,000円" —
+            # o cabeçalho pode estar duas linhas acima (zaospa)
+            janela = "".join(frags[max(0, i - 2):i]) + fr
+            contexto_kw = janela.replace(" ", "")
             if not any(k in contexto_kw for k in
                        ("入浴", "入館", "料金", "利用料", "入湯")):
                 continue
@@ -315,7 +321,7 @@ def _extrai_preco(paginas, ctx=None):
                 # preço por contexto (2026-12-14): taxa noturna,
                 # ingresso de esqui e outro serviço/membro têm
                 # campo próprio, nunca viram entrada de adulto
-                ctx_preco = confianca.contexto_preco(fr, valor)
+                ctx_preco = confianca.contexto_preco(janela, valor)
                 if ctx_preco != "entrada":
                     contextos.setdefault(ctx_preco, {
                         "valor": valor, "trecho": fr,
