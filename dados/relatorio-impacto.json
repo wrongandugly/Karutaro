@@ -1,6 +1,6 @@
 {
  "robo": "impacto",
- "gerado_em": "2026-12-21T12:19:29+09:00",
+ "gerado_em": "2026-12-23T08:51:42+09:00",
  "regra": "Impacto só a partir de sinal gravado (página detectada alterada pelo robô de validade, flip de veredito gravado pelo vigia ou URL passada por argumento) e de ligação por campo gravado do índice de genealogia. Sem sinal, o relatório sai vazio com a declaração — impacto não se fabrica.",
  "sinais": {
   "validade_paginas_alteradas": 0,
@@ -146,8 +146,6 @@
     "facts.json::道の駅つる"
    ],
    "datasets_que_incluem": [
-    "dados/amostra-50.jsonl",
-    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -177,12 +175,8 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em つる?"
-    ],
-    "amostra": [
-     "Segundo a fonte oficial, qual é a regra sobre cachorro (pet) em つる?"
-    ]
+    "benchmark": [],
+    "amostra": []
    }
   },
   {
@@ -321,6 +315,7 @@
     "facts.json::道の駅どうし"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -350,7 +345,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em 道の駅どうし?"
+    ],
     "amostra": []
    }
   },
@@ -463,65 +460,6 @@
    }
   },
   {
-   "url": "https://michinoeki-kiyokawa.jp/",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅 清川): closed: nao_diz → nao"
-    }
-   ],
-   "fatos_da_pagina": [
-    "清川 — cachorro (pet): a fonte oficial não diz",
-    "清川 — dormir no carro (pernoite): a fonte oficial não diz",
-    "清川 — fechamento definitivo: NÃO FECHOU (segue aberto)",
-    "道の駅 清川 — cachorro no local: a fonte oficial não diz",
-    "道の駅 清川 — dormir no carro (pernoite): a fonte oficial não diz",
-    "道の駅 清川 — fechamento: NÃO FECHOU (segue aberto)",
-    "道の駅 清川 — onsen no local: a fonte oficial não diz"
-   ],
-   "fichas_que_usam": [
-    "diretorio/wave-kanagawa.json::清川",
-    "facts.json::道の駅 清川"
-   ],
-   "datasets_que_incluem": [
-    "dados/benchmark-v1.jsonl",
-    "dados/dataset-v1.jsonl"
-   ],
-   "relatorios_a_reconstruir": [
-    "dados/dataset-v1.jsonl (empacotador)",
-    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
-    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
-    "dados/validade.json (robô de validade)",
-    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
-   ],
-   "metricas_do_painel_a_reconstruir": [
-    "Citação verbatim por categoria (%)",
-    "Fato verificado mais recente",
-    "Fatos com cadeia de procedência completa (%)",
-    "Fatos com citação verbatim (%)",
-    "Fatos dentro da validade (%)",
-    "Fatos sem ligação na genealogia",
-    "Fatos vencidos — precisam revisitar",
-    "Fatos verificados no dataset",
-    "Fila de revisita",
-    "Linhas em quarentena (nome-lixo)",
-    "Participação do NÃO DIZ (%)",
-    "Perguntas do benchmark Japan Ground Truth",
-    "Perguntas na amostra grátis",
-    "URLs-fonte indexadas na genealogia",
-    "Vereditos excluídos por falta de citação",
-    "Verificação mais antiga do banco",
-    "Versão do dataset"
-   ],
-   "avaliacoes_afetadas": {
-    "benchmark": [
-     "Segundo a fonte oficial, qual é a regra sobre onsen no local em 道の駅 清川?"
-    ],
-    "amostra": []
-   }
-  },
-  {
    "url": "https://michinoeki-toyotomi.com/",
    "sinais": [
     {
@@ -594,6 +532,449 @@
    ],
    "fichas_que_usam": [
     "facts.json::道の駅　甘楽"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/aichi/aichi01.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (茶臼山高原): closed: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "茶臼山高原 — cachorro no local: a fonte oficial não diz",
+    "茶臼山高原 — dormir no carro (pernoite): a fonte oficial não diz",
+    "茶臼山高原 — fechamento: NÃO FECHOU (segue aberto)",
+    "茶臼山高原 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "facts.json::茶臼山高原"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/aichi/aichi02.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (鳳来三河三石): onsen: nao_diz → sim"
+    }
+   ],
+   "fatos_da_pagina": [
+    "鳳来三河三石 — cachorro (pet): a fonte oficial não diz",
+    "鳳来三河三石 — cachorro no local: a fonte oficial não diz",
+    "鳳来三河三石 — dormir no carro (pernoite): a fonte oficial não diz",
+    "鳳来三河三石 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "鳳来三河三石 — fechamento: NÃO FECHOU (segue aberto)",
+    "鳳来三河三石 — onsen no local: TEM onsen"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-aichi.json::鳳来三河三石",
+    "facts.json::鳳来三河三石"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/aichi/aichi08.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-22",
+     "detalhe": "flip de veredito gravado pelo vigia (デンパーク安城): closed: sim → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "デンパーク安城 — cachorro (pet): a fonte oficial não diz",
+    "デンパーク安城 — cachorro no local: a fonte oficial não diz",
+    "デンパーク安城 — dormir no carro (pernoite): a fonte oficial não diz",
+    "デンパーク安城 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "デンパーク安城 — fechamento: NÃO FECHOU (segue aberto)",
+    "デンパーク安城 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-aichi.json::デンパーク安城",
+    "facts.json::デンパーク安城"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/aichi/aichi14.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-22",
+     "detalhe": "flip de veredito gravado pelo vigia (道の駅瀬戸しなの): closed: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "瀬戸しなの — cachorro (pet): a fonte oficial não diz",
+    "瀬戸しなの — dormir no carro (pernoite): a fonte oficial não diz",
+    "瀬戸しなの — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "道の駅瀬戸しなの — cachorro no local: a fonte oficial não diz",
+    "道の駅瀬戸しなの — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅瀬戸しなの — fechamento: NÃO FECHOU (segue aberto)",
+    "道の駅瀬戸しなの — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-aichi.json::瀬戸しなの",
+    "facts.json::道の駅瀬戸しなの"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/aichi/aichi19.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-22",
+     "detalhe": "flip de veredito gravado pelo vigia (マチテラス日進): closed: nao → nao_diz"
+    }
+   ],
+   "fatos_da_pagina": [
+    "マチテラス日進 — cachorro (pet): a fonte oficial não diz",
+    "マチテラス日進 — cachorro no local: a fonte oficial não diz",
+    "マチテラス日進 — dormir no carro (pernoite): a fonte oficial não diz",
+    "マチテラス日進 — fechamento definitivo: a fonte oficial não diz",
+    "マチテラス日進 — fechamento: a fonte oficial não diz",
+    "マチテラス日進 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-aichi.json::マチテラス日進",
+    "facts.json::マチテラス日進"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/mie/mie01.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-22",
+     "detalhe": "flip de veredito gravado pelo vigia (飯高駅): car_sleep: nao_diz → sim"
+    }
+   ],
+   "fatos_da_pagina": [
+    "飯高駅 — cachorro (pet): PODE",
+    "飯高駅 — cachorro no local: PODE (ver citação)",
+    "飯高駅 — dormir no carro (pernoite): PODE",
+    "飯高駅 — dormir no carro (pernoite): PODE (ver citação)",
+    "飯高駅 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "飯高駅 — fechamento: NÃO FECHOU (segue aberto)",
+    "飯高駅 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-mie.json::飯高駅",
+    "facts.json::飯高駅"
+   ],
+   "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre cachorro no local em 飯高駅?"
+    ],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/mie/mie04.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-22",
+     "detalhe": "flip de veredito gravado pelo vigia (パーク七里御浜): closed: nao_diz → nao"
+    }
+   ],
+   "fatos_da_pagina": [
+    "パーク七里御浜 — cachorro (pet): a fonte oficial não diz",
+    "パーク七里御浜 — cachorro no local: a fonte oficial não diz",
+    "パーク七里御浜 — dormir no carro (pernoite): a fonte oficial não diz",
+    "パーク七里御浜 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "パーク七里御浜 — fechamento: NÃO FECHOU (segue aberto)",
+    "パーク七里御浜 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-mie.json::パーク七里御浜",
+    "facts.json::パーク七里御浜"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
+   "avaliacoes_afetadas": {
+    "benchmark": [],
+    "amostra": []
+   }
+  },
+  {
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/mie/mie12.html",
+   "sinais": [
+    {
+     "origem": "vigia",
+     "em": "2026-12-23",
+     "detalhe": "flip de veredito gravado pelo vigia (道の駅 伊勢志摩): closed: nao → nao_diz"
+    }
+   ],
+   "fatos_da_pagina": [
+    "伊勢志摩 — cachorro (pet): a fonte oficial não diz",
+    "伊勢志摩 — dormir no carro (pernoite): a fonte oficial não diz",
+    "伊勢志摩 — fechamento definitivo: a fonte oficial não diz",
+    "道の駅 伊勢志摩 — cachorro no local: a fonte oficial não diz",
+    "道の駅 伊勢志摩 — dormir no carro (pernoite): a fonte oficial não diz",
+    "道の駅 伊勢志摩 — fechamento: a fonte oficial não diz",
+    "道の駅 伊勢志摩 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-mie.json::伊勢志摩",
+    "facts.json::道の駅 伊勢志摩"
    ],
    "datasets_que_incluem": [
     "dados/dataset-v1.jsonl"
@@ -848,172 +1229,170 @@
    }
   },
   {
-   "url": "https://www.kanto-michinoeki.jp/archives/category/all/12chiba/%E3%81%BF%E3%81%AE%E3%82%8A%E3%81%AE%E9%83%B7%E6%9D%B1%E9%87%91/page/18",
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka22.html",
    "sinais": [
     {
      "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz"
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (風のマルシェ御前崎): closed: nao_diz → nao"
     }
    ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
+   "fatos_da_pagina": [
+    "風のマルシェ　御前崎 — cachorro (pet): a fonte oficial não diz",
+    "風のマルシェ　御前崎 — dormir no carro (pernoite): a fonte oficial não diz",
+    "風のマルシェ　御前崎 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "風のマルシェ御前崎 — cachorro no local: a fonte oficial não diz",
+    "風のマルシェ御前崎 — dormir no carro (pernoite): a fonte oficial não diz",
+    "風のマルシェ御前崎 — fechamento: NÃO FECHOU (segue aberto)",
+    "風のマルシェ御前崎 — onsen no local: a fonte oficial não diz"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-shizuoka.json::風のマルシェ　御前崎",
+    "facts.json::風のマルシェ御前崎"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
    "avaliacoes_afetadas": {
     "benchmark": [],
     "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
+   }
   },
   {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=23",
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka23.html",
    "sinais": [
     {
      "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz"
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (くるら戸田): onsen: nao_diz → sim"
     }
    ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
+   "fatos_da_pagina": [
+    "くるら戸田 — cachorro (pet): a fonte oficial não diz",
+    "くるら戸田 — cachorro no local: a fonte oficial não diz",
+    "くるら戸田 — dormir no carro (pernoite): a fonte oficial não diz",
+    "くるら戸田 — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "くるら戸田 — fechamento: NÃO FECHOU (segue aberto)",
+    "くるら戸田 — onsen no local: TEM onsen"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-shizuoka.json::くるら戸田",
+    "facts.json::くるら戸田"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
    "avaliacoes_afetadas": {
     "benchmark": [],
     "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
+   }
   },
   {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=24",
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/shizuoka/shizuoka27.html",
    "sinais": [
     {
      "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): car_sleep: sim → nao_diz; closed: nao → nao_diz"
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (ゆとりえせとや): onsen: nao_diz → sim"
     }
    ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
+   "fatos_da_pagina": [
+    "ゆとりえせとや — cachorro (pet): a fonte oficial não diz",
+    "ゆとりえせとや — cachorro no local: a fonte oficial não diz",
+    "ゆとりえせとや — dormir no carro (pernoite): a fonte oficial não diz",
+    "ゆとりえせとや — fechamento definitivo: NÃO FECHOU (segue aberto)",
+    "ゆとりえせとや — fechamento: NÃO FECHOU (segue aberto)",
+    "ゆとりえせとや — onsen no local: TEM onsen"
+   ],
+   "fichas_que_usam": [
+    "diretorio/wave-shizuoka.json::ゆとりえせとや",
+    "facts.json::ゆとりえせとや"
+   ],
+   "datasets_que_incluem": [
+    "dados/dataset-v1.jsonl"
+   ],
+   "relatorios_a_reconstruir": [
+    "dados/dataset-v1.jsonl (empacotador)",
+    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
+    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
+    "dados/validade.json (robô de validade)",
+    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
+   ],
+   "metricas_do_painel_a_reconstruir": [
+    "Citação verbatim por categoria (%)",
+    "Fato verificado mais recente",
+    "Fatos com cadeia de procedência completa (%)",
+    "Fatos com citação verbatim (%)",
+    "Fatos dentro da validade (%)",
+    "Fatos sem ligação na genealogia",
+    "Fatos vencidos — precisam revisitar",
+    "Fatos verificados no dataset",
+    "Fila de revisita",
+    "Linhas em quarentena (nome-lixo)",
+    "Participação do NÃO DIZ (%)",
+    "Perguntas do benchmark Japan Ground Truth",
+    "Perguntas na amostra grátis",
+    "URLs-fonte indexadas na genealogia",
+    "Vereditos excluídos por falta de citação",
+    "Verificação mais antiga do banco",
+    "Versão do dataset"
+   ],
    "avaliacoes_afetadas": {
     "benchmark": [],
     "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
-  },
-  {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=26",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; car_sleep: sim → nao_diz; closed: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
-  },
-  {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=27",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; car_sleep: sim → nao_diz; closed: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
-  },
-  {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=4&single_name=28",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; car_sleep: sim → nao_diz; closed: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
-  },
-  {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=0",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; closed: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
-  },
-  {
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=1",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅よしおか温泉): onsen: nao_diz → sim; car_sleep: sim → nao_diz; closed: nao → nao_diz"
-    }
-   ],
-   "no_indice": true,
-   "fatos_da_pagina": [],
-   "fichas_que_usam": [],
-   "datasets_que_incluem": [],
-   "relatorios_a_reconstruir": [],
-   "metricas_do_painel_a_reconstruir": [],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   },
-   "nota": "URL com sinal de mudança, mas fora do índice de genealogia: nenhum fato do dataset carrega esta url — nada a reconstruir a partir dela neste retrato do banco."
+   }
   },
   {
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=3",
@@ -1408,118 +1787,6 @@
    }
   },
   {
-   "url": "https://www.michi-no-eki.jp/stations/views/19827",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅 保田小学校): onsen: nao_diz → sim"
-    }
-   ],
-   "fatos_da_pagina": [
-    "保田小学校 — cachorro (pet): PODE",
-    "保田小学校 — dormir no carro (pernoite): a fonte oficial não diz",
-    "保田小学校 — fechamento definitivo: NÃO FECHOU (segue aberto)",
-    "道の駅 保田小学校 — cachorro no local: a fonte oficial não diz",
-    "道の駅 保田小学校 — dormir no carro (pernoite): a fonte oficial não diz",
-    "道の駅 保田小学校 — fechamento: NÃO FECHOU (segue aberto)",
-    "道の駅 保田小学校 — onsen no local: TEM onsen"
-   ],
-   "fichas_que_usam": [
-    "diretorio/wave-chiba.json::保田小学校",
-    "facts.json::道の駅 保田小学校"
-   ],
-   "datasets_que_incluem": [
-    "dados/dataset-v1.jsonl"
-   ],
-   "relatorios_a_reconstruir": [
-    "dados/dataset-v1.jsonl (empacotador)",
-    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
-    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
-    "dados/validade.json (robô de validade)",
-    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
-   ],
-   "metricas_do_painel_a_reconstruir": [
-    "Citação verbatim por categoria (%)",
-    "Fato verificado mais recente",
-    "Fatos com cadeia de procedência completa (%)",
-    "Fatos com citação verbatim (%)",
-    "Fatos dentro da validade (%)",
-    "Fatos sem ligação na genealogia",
-    "Fatos vencidos — precisam revisitar",
-    "Fatos verificados no dataset",
-    "Fila de revisita",
-    "Linhas em quarentena (nome-lixo)",
-    "Participação do NÃO DIZ (%)",
-    "Perguntas do benchmark Japan Ground Truth",
-    "Perguntas na amostra grátis",
-    "URLs-fonte indexadas na genealogia",
-    "Vereditos excluídos por falta de citação",
-    "Verificação mais antiga do banco",
-    "Versão do dataset"
-   ],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   }
-  },
-  {
-   "url": "https://www.michinoeki-ashigara.com/",
-   "sinais": [
-    {
-     "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅「足柄・金太郎のふるさと」): car_sleep: nao_diz → nao; dog: nao → sim; closed: nao_diz → nao"
-    }
-   ],
-   "fatos_da_pagina": [
-    "足柄・金太郎のふるさと — cachorro (pet): PODE",
-    "足柄・金太郎のふるさと — dormir no carro (pernoite): NÃO PODE",
-    "足柄・金太郎のふるさと — fechamento definitivo: NÃO FECHOU (segue aberto)",
-    "道の駅「足柄・金太郎のふるさと」 — cachorro no local: PODE (ver citação)",
-    "道の駅「足柄・金太郎のふるさと」 — dormir no carro (pernoite): NÃO PODE (ver citação)",
-    "道の駅「足柄・金太郎のふるさと」 — fechamento: NÃO FECHOU (segue aberto)",
-    "道の駅「足柄・金太郎のふるさと」 — onsen no local: a fonte oficial não diz"
-   ],
-   "fichas_que_usam": [
-    "diretorio/wave-kanagawa.json::足柄・金太郎のふるさと",
-    "facts.json::道の駅「足柄・金太郎のふるさと」"
-   ],
-   "datasets_que_incluem": [
-    "dados/dataset-v1.jsonl"
-   ],
-   "relatorios_a_reconstruir": [
-    "dados/dataset-v1.jsonl (empacotador)",
-    "dados/benchmark-v1.jsonl e dados/amostra-50.jsonl (gerador)",
-    "dados/painel-qualidade.json e dados/PAINEL.md (painel)",
-    "dados/validade.json (robô de validade)",
-    "dados/genealogia.json e dados/relatorio-impacto.json (genealogia)"
-   ],
-   "metricas_do_painel_a_reconstruir": [
-    "Citação verbatim por categoria (%)",
-    "Fato verificado mais recente",
-    "Fatos com cadeia de procedência completa (%)",
-    "Fatos com citação verbatim (%)",
-    "Fatos dentro da validade (%)",
-    "Fatos sem ligação na genealogia",
-    "Fatos vencidos — precisam revisitar",
-    "Fatos verificados no dataset",
-    "Fila de revisita",
-    "Linhas em quarentena (nome-lixo)",
-    "Participação do NÃO DIZ (%)",
-    "Perguntas do benchmark Japan Ground Truth",
-    "Perguntas na amostra grátis",
-    "URLs-fonte indexadas na genealogia",
-    "Vereditos excluídos por falta de citação",
-    "Verificação mais antiga do banco",
-    "Versão do dataset"
-   ],
-   "avaliacoes_afetadas": {
-    "benchmark": [],
-    "amostra": []
-   }
-  },
-  {
    "url": "https://www.michinoeki-shimobe.jp/",
    "sinais": [
     {
@@ -1542,6 +1809,7 @@
     "facts.json::道の駅しもべ［下部農村文化公園］"
    ],
    "datasets_que_incluem": [
+    "dados/benchmark-v1.jsonl",
     "dados/dataset-v1.jsonl"
    ],
    "relatorios_a_reconstruir": [
@@ -1571,7 +1839,9 @@
     "Versão do dataset"
    ],
    "avaliacoes_afetadas": {
-    "benchmark": [],
+    "benchmark": [
+     "Segundo a fonte oficial, qual é a regra sobre dormir no carro (pernoite) em しもべ?"
+    ],
     "amostra": []
    }
   },
@@ -1689,26 +1959,22 @@
    }
   },
   {
-   "url": "https://www.yamakita.net/shopping/detail.php?id=15",
+   "url": "https://www.tabirai.net/localinfo/article/article-36497/",
    "sinais": [
     {
      "origem": "vigia",
-     "em": "2026-12-19",
-     "detalhe": "flip de veredito gravado pelo vigia (道の駅「山北」（みちのえき「やまきた」）): closed: nao_diz → nao"
+     "em": "2026-12-21",
+     "detalhe": "flip de veredito gravado pelo vigia (道の駅 甘楽): status: nao_diz → nao"
     }
    ],
    "fatos_da_pagina": [
-    "山北 — cachorro (pet): a fonte oficial não diz",
-    "山北 — dormir no carro (pernoite): a fonte oficial não diz",
-    "山北 — fechamento definitivo: NÃO FECHOU (segue aberto)",
-    "道の駅「山北」（みちのえき「やまきた」） — cachorro no local: a fonte oficial não diz",
-    "道の駅「山北」（みちのえき「やまきた」） — dormir no carro (pernoite): a fonte oficial não diz",
-    "道の駅「山北」（みちのえき「やまきた」） — fechamento: NÃO FECHOU (segue aberto)",
-    "道の駅「山北」（みちのえき「やまきた」） — onsen no local: a fonte oficial não diz"
+    "道の駅 甘楽 — cachorro no local: a fonte consultada não diz",
+    "道の駅 甘楽 — dormir no carro (pernoite): a fonte consultada não diz",
+    "道の駅 甘楽 — funcionamento: NÃO (ver citação)",
+    "道の駅 甘楽 — onsen no local: a fonte consultada não diz"
    ],
    "fichas_que_usam": [
-    "diretorio/wave-kanagawa.json::山北",
-    "facts.json::道の駅「山北」（みちのえき「やまきた」）"
+    "facts.json::道の駅 甘楽"
    ],
    "datasets_que_incluem": [
     "dados/dataset-v1.jsonl"
