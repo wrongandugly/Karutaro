@@ -88,4 +88,59 @@ checa("mescla leve: numeros novos do remoto sobrevivem",
 checa("mescla leve: baixa local respeitada",
       10 not in _fundido_leve and 11 in _fundido_leve)
 
+# Corrida de subida (2026-12-23): dois turnos sobem wants ao
+# mesmo tempo a partir da mesma base — um enfileirou onda nova,
+# o outro mexeu num QUERO antigo. Nenhum apaga o outro, mesmo
+# com a escrita do segundo caindo entre a escrita e a
+# conferencia do primeiro (loja falsa, sem rede).
+import time as _time
+_time.sleep = lambda *_: None  # pausa da conferencia nao e o teste
+with tempfile.TemporaryDirectory() as tmp:
+    raiz_velha = mod.RAIZ
+    mod.RAIZ = Path(tmp)
+    loja = {}
+    base = json.dumps([{"number": 1, "what": "a", "active": True}])
+    loja["wants.json"] = base.encode()
+    (Path(tmp) / "wants.json").write_text(json.dumps(
+        [{"number": 1, "what": "a", "active": True},
+         {"number": 2, "what": "onda Tokushima", "active": True}]),
+        encoding="utf-8")
+    mod._snapshot_gravar("wants.json", base.encode())
+    _remoto_real, _subir_real = mod._remoto_bytes, mod._subir_bytes
+    escritas = {"n": 0}
+
+    def _subir_falso(rel, dados):
+        escritas["n"] += 1
+        loja[rel] = dados
+        if escritas["n"] == 1:
+            # o outro turno (copia velha, mexeu no QUERO 1) escreve
+            # por cima logo depois da nossa primeira escrita
+            loja[rel] = json.dumps(
+                [{"number": 1, "what": "a", "active": False}]).encode()
+        return {"arquivo": rel, "bytes": len(dados),
+                "sha256": hashlib.sha256(dados).hexdigest()}
+
+    mod._remoto_bytes = lambda rel: loja.get(rel)
+    mod._subir_bytes = _subir_falso
+    try:
+        mod.subir("wants.json")
+    finally:
+        mod._remoto_bytes, mod._subir_bytes = _remoto_real, _subir_real
+        mod.RAIZ = raiz_velha
+    final = {w["number"]: w for w in json.loads(loja["wants.json"])}
+    checa("corrida: onda nova sobrevive a subida alheia",
+          2 in final)
+    checa("corrida: mudanca do outro turno sobrevive",
+          final[1]["active"] is False)
+
+# Manifesto: turno parcial nao encolhe o indice do outro.
+_man = mod.mesclar_manifesto(
+    [{"arquivo": "a.json", "sha256": "1"},
+     {"arquivo": "b.json", "sha256": "2"}],
+    [{"arquivo": "b.json", "sha256": "3"}])
+checa("manifesto mesclado conserva arquivo alheio",
+      {i["arquivo"]: i["sha256"] for i in _man}
+      == {"a.json": "1", "b.json": "3"})
+
+
 sys.exit(1 if falhas else 0)
