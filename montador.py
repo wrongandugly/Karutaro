@@ -332,9 +332,14 @@ def montar(base, dry_run=False, limite=LIMITE_FILA):
               "nunca_lidas": 0}
     print(f"[montador] profundidade da fila PROFUNDA: {len(fila)} "
           f"(limite {limite}; fila leve pendente: {len(leve)})")
-    if len(fila) >= limite:
-        print("[montador] fila profunda cheia — nada a montar.")
-        return resumo
+    # Província zerada não espera a fila profunda (2026-12-23):
+    # o portão de profundidade segurava a próxima província
+    # nunca lida enquanto a profunda (releitura/segunda passada)
+    # estivesse cheia — estações paradas em 835 com Tokushima
+    # zerada. A passada leve é barata e vai PRIMEIRO na caça;
+    # com a leve vazia, a onda nova entra mesmo com a profunda
+    # cheia. O portão só segura onda nova se já há leve pendente,
+    # e a segunda passada continua esperando a vez dela.
 
     passadas_res = passadas_dos_resultados(base)
     regs_prof, regs_leve = registros_cobertura_niveis(
@@ -366,6 +371,11 @@ def montar(base, dry_run=False, limite=LIMITE_FILA):
         if faltam:
             proxima = pref
             break
+    if proxima and leve and len(fila) >= limite:
+        print(f"[montador] {proxima} nunca lida espera: ja ha "
+              f"{len(leve)} na fila leve e a profunda esta cheia "
+              f"({len(fila)} >= {limite}).")
+        return resumo
     if proxima:
         numero = max((w.get("number") or 0 for w in wants), default=0)
         # Dedup na entrada (limpeza do quadro, 2026-12-14): mesmo
@@ -430,6 +440,10 @@ def montar(base, dry_run=False, limite=LIMITE_FILA):
     # os numeros das estacoes so-leves da provincia so-leve mais
     # antiga da ordem (uma por execucao, idempotente).
     print("[montador] nenhuma provincia nunca lida resta na ordem.")
+    if len(fila) >= limite:
+        print("[montador] fila profunda cheia — segunda passada "
+              "espera a profunda baixar.")
+        return resumo
     if leve:
         print(f"[montador] fila leve ainda tem {len(leve)} "
               "pendente(s) — segunda passada espera ela esvaziar.")
