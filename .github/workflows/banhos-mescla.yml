@@ -12,6 +12,7 @@ on:
     paths:
       - "banhos/fila-*.json"
       - "banhos/mescla.py"
+      - "banhos/teste_mescla.py"
       - ".github/workflows/banhos-mescla.yml"
   workflow_dispatch:
 
@@ -36,6 +37,8 @@ jobs:
           python-version: "3.12"
       - name: Importa o mesclador
         run: python3 -c "import banhos.mescla"
+      - name: Suite da mescla (dedup nunca derruba casa distinta)
+        run: python3 -m banhos.teste_mescla
       - name: Mescla candidatos na fila de leitura
         run: python3 -m banhos.mescla
       - name: Publica a fila se mudou
