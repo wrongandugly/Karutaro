@@ -246,6 +246,8 @@ _ROTULO_CONTEXTO = {
     "taxa_noturna": "taxa noturna",
     "ingresso_esqui": "ingresso de esqui",
     "outro_servico": "outro serviço/membro",
+    "imposto_banho": "imposto do banho",
+    "escalda_pes": "escalda-pés",
 }
 
 
@@ -255,7 +257,7 @@ def _resp_preco(fato, consultou=False):
     contextos = fato.get("precos_contexto") or {}
     extra = ""
     for nome_ctx in ("taxa_noturna", "ingresso_esqui",
-                     "outro_servico"):
+                     "outro_servico", "imposto_banho", "escalda_pes"):
         item = contextos.get(nome_ctx) or {}
         if item.get("valor"):
             extra += (f" Preço à parte ({_ROTULO_CONTEXTO[nome_ctx]}): "
