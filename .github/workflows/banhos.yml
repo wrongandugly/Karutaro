@@ -138,6 +138,12 @@ jobs:
         run: |
           python3 menu.py aplicar
           python3 seo.py aplicar
+      # Letreiro sincroniza com quem publica o numero (2026-12-23):
+      # era so a sonda diaria das 07:00 — casa mostrava 563 com
+      # 692 fichas publicadas. Sonda continua conferindo.
+      - name: Letreiro da casa a partir das fontes
+        if: always()
+        run: python3 sonda-fachada/letreiro_atualiza.py
       - name: Sobe o banco menor pro cofre da empresa
         if: always()
         env:
@@ -148,4 +154,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html diretorio/en/banhos.html diretorio/ja/banhos.html
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html diretorio/en/banhos.html diretorio/ja/banhos.html casa/index.html casa/en/index.html casa/ja/index.html empresa/index.html empresa/ja/index.html
