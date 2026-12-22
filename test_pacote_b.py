@@ -265,6 +265,28 @@ r4 = M.montar(str(tmp2))
 ok(r4["adicionados"] == 0,
    "montador: segunda passada e idempotente")
 
+# Provincia zerada nao espera fila profunda cheia (2026-12-23,
+# estacoes paradas em 835): profunda >= limite, leve vazia e
+# provincia nunca lida na ordem -> a onda leve entra mesmo assim.
+tmp3 = Path(tempfile.mkdtemp(prefix="pacote-b-zerada-"))
+(tmp3 / "cadastro-michi.json").write_text(
+    json.dumps(cad, ensure_ascii=False), encoding="utf-8")
+_wants_cheios = [{"number": 100 + i, "what": f"velho {i}",
+                  "kind": "fato", "active": True}
+                 for i in range(M.LIMITE_FILA + 5)]
+(tmp3 / "wants.json").write_text(
+    json.dumps(_wants_cheios, ensure_ascii=False), encoding="utf-8")
+(tmp3 / "facts.json").write_text("[]", encoding="utf-8")
+(tmp3 / "leve.json").write_text("[]", encoding="utf-8")
+r5 = M.montar(str(tmp3))
+ok(r5["profundidade"] >= M.LIMITE_FILA and r5["modo"] == "leve"
+   and r5["adicionados"] == 3 and r5["provincia"] == "茨城県",
+   "montador: profunda cheia + leve vazia enfileira provincia zerada")
+# Com leve pendente e profunda cheia, a proxima provincia espera.
+r6 = M.montar(str(tmp3))
+ok(r6["adicionados"] == 0,
+   "montador: leve pendente + profunda cheia segura a proxima")
+
 # ---------- (iv) estado CONGELADO do repo: fila cheia nao monta ----------
 # Ate 2026-12-04 esta secao lia os arquivos VIVOS da raiz
 # (wants/facts/cadastro/leve/results-*.json). As ondas da manha
@@ -292,9 +314,13 @@ if (_fix / "wants.json").exists() \
     _r = M.montar(str(_fix), dry_run=True)
     ok(_r["profundidade"] == len(_prof),
        f"montador fixture: profundidade profunda = {len(_prof)}")
-    if len(_prof) >= M.LIMITE_FILA:
+    if len(_prof) >= M.LIMITE_FILA and _leve_fix:
         ok(_r["adicionados"] == 0 and _r["modo"] is None,
-           "montador fixture: fila funda cheia NAO enfileira nada")
+           "montador fixture: funda cheia + leve pendente nao enfileira")
+    if len(_prof) >= M.LIMITE_FILA and not _leve_fix \
+            and _r["nunca_lidas"]:
+        ok(_r["modo"] == "leve" and _r["adicionados"] > 0,
+           "montador fixture: funda cheia + leve vazia enfileira zerada")
 
 print()
 if FALHAS:
