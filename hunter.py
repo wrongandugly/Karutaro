@@ -6322,6 +6322,34 @@ def _fila_da_caca(wants):
     return fila
 
 
+def _nunca_lidos_na_fila(wants):
+    """Quantos QUEROs de fato da fila ainda NUNCA foram lidos
+    (na fila leve, sem entrega, ou entrega vazia/com erro).
+    Enquanto houver um, a cota do olho é dele: revisita da
+    memória viva e releitura por idade PAUSAM (2026-12-23 —
+    estações paradas em 835 com província zerada esperando e o
+    olho gasto relendo o que já tinha ficha)."""
+    leve = set(_leve_numeros())
+    conta = 0
+    for w in _fila_da_caca(wants):
+        if w.get("kind") != "fato":
+            continue
+        if w.get("number") in leve:
+            conta += 1
+            continue
+        pf = BASE / f"results-{w.get('number')}.json"
+        prev = None
+        if pf.exists():
+            try:
+                prev = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                prev = None
+        if not prev or prev.get("eye_error") \
+                or not prev.get("places"):
+            conta += 1
+    return conta
+
+
 def main():
     import hashlib
     # Limite macio do turno (auditoria de velocidade 2026-11-30):
@@ -6366,11 +6394,21 @@ def main():
                 "— a cacada segue no modo de sempre")
     _heartbeat()
     _ETAPA["nome"] = "revisita (memoria viva)"
+    # Nunca-lida primeiro (2026-12-23): com estação nunca lida na
+    # fila, revisita e releitura por idade pausam — a cota do
+    # olho do turno é reservada pra quem ainda não tem ficha.
+    _nunca_lidos = _nunca_lidos_na_fila(wants)
+    if _nunca_lidos:
+        log(f"nunca-lidas na fila: {_nunca_lidos} — revisita e "
+            f"releitura por idade pausadas neste turno (cota do "
+            f"olho reservada pra primeira leitura)")
     if os.environ.get("DIFICEIS_REFAZ"):
         # Passada de refazer = SO a pilha: sem revisita da
         # memoria viva (a cota do turno e das dificeis).
         log("passada de REFAZER: revisita da memoria viva "
             "desligada — o turno e so da pilha")
+        changes = []
+    elif _nunca_lidos:
         changes = []
     else:
         changes = revisit_facts()
@@ -6585,6 +6623,9 @@ def main():
     if os.environ.get("DIFICEIS_REFAZ"):
         log("passada de REFAZER: releitura por idade desligada "
             "— o turno e so da pilha")
+    elif _nunca_lidos_na_fila(wants):
+        log("releitura por idade pausada: ainda ha estacao "
+            "nunca lida na fila (cota reservada pra ela)")
     elif (datetime.now(JST) - proc_start).total_seconds() > SOFT_LIMIT_S:
         log("turno: limite macio — releitura por idade fica pro "
             "proximo turno")
