@@ -77,6 +77,19 @@ LIMPEZA_LEVE = [p for p in LIMPEZA
                 if not p.startswith(ARQUIVO)]
 MANIFESTO_LIMPEZA = "banco/manifesto-limpeza.json"
 BAIXADO = RAIZ / ".cofre-baixado.json"
+# Mescla na subida (2026-12-23, estações paradas em 835): a subida
+# era upsert cego. O montador enfileirou a onda de Tokushima
+# (wants.json 720.273 -> 737.694 bytes às 23:38 JST de 22/12) e a
+# caça seguinte, que tinha baixado o banco ANTES da onda, subiu o
+# wants velho por cima (737.694 -> 720.273 às 23:49 JST) — a onda
+# sumiu sem erro nenhum. Cada workflow tem sua concurrency própria,
+# então baixar->trabalhar->subir de workflows sobrepostos apaga o
+# trabalho um do outro. Cura: na descida, guarda a cópia-base dos
+# cadernos e das filas; na subida, relê o remoto e, se ele andou
+# desde a descida, MESCLA em 3 vias (base x remoto x local) em vez
+# de sobrescrever. Onda nova nunca mais é apagada por turno velho.
+BASE_SNAPSHOT = RAIZ / ".cofre-base"
+COM_SNAPSHOT = CADERNOS + ["leve.json", "profundos.json"]
 
 def _req(method, path, data=None, ctype="application/octet-stream"):
     if not SECRET:
@@ -110,13 +123,112 @@ def garantir_bucket():
         return "ja existia"
     raise SystemExit(f"cofre-empresa: bucket falhou HTTP {st}: {body[:200]!r}")
 
-def subir(rel):
-    dados = (RAIZ / rel).read_bytes()
+def _subir_bytes(rel, dados):
     st, body = _req("POST", f"/storage/v1/object/{BUCKET}/banco/{rel}", dados, "application/json")
     if st not in (200, 201):
         raise SystemExit(f"cofre-empresa: subir {rel} HTTP {st}: {body[:200]!r}")
     return {"arquivo": rel, "bytes": len(dados),
             "sha256": hashlib.sha256(dados).hexdigest()}
+
+def _remoto_bytes(rel):
+    st, body = _req("GET", f"/storage/v1/object/{BUCKET}/banco/{rel}")
+    return body if st == 200 else None
+
+def _snapshot_gravar(rel, dados):
+    if rel not in COM_SNAPSHOT:
+        return
+    destino = BASE_SNAPSHOT / rel
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(dados)
+
+def _snapshot_ler(rel):
+    caminho = BASE_SNAPSHOT / rel
+    return caminho.read_bytes() if caminho.exists() else None
+
+def mesclar_caderno(rel, base_b, remoto_b, local_b):
+    """Mescla 3 vias de um caderno/fila JSON. Devolve bytes.
+    facts.json pela mescla canônica do hunter; o resto pela união
+    3 vias do salva.py (listas por chave natural — wants por
+    'number', filas de números por identidade). Sem base (turno
+    que não baixou), a união ainda conserva o que só o remoto tem:
+    onda nova sobrevive mesmo assim."""
+    remoto = json.loads(remoto_b)
+    local = json.loads(local_b)
+    if isinstance(remoto, list) and isinstance(local, list) \
+            and all(isinstance(n, int) for n in remoto + local):
+        # Fila de números (leve/profundos): 3 vias por conjunto —
+        # número novo de qualquer lado entra, baixa de qualquer
+        # lado sai. União simples ressuscitaria número entregue.
+        base = set(json.loads(base_b)) if base_b else set()
+        fica = (set(local) & set(remoto)) | (set(local) - base) \
+            | (set(remoto) - base)
+        fundido = [n for n in local if n in fica] + \
+            [n for n in remoto if n in fica and n not in local]
+        return json.dumps(fundido, ensure_ascii=False).encode()
+    if rel == "facts.json" and isinstance(remoto, list) \
+            and isinstance(local, list):
+        try:
+            sys.path.insert(0, str(RAIZ))
+            import hunter
+            fundido = hunter._fatos_mesclar(remoto, local)
+            return json.dumps(fundido, ensure_ascii=False,
+                              indent=1).encode()
+        except Exception:
+            pass  # cai na união genérica abaixo
+    sys.path.insert(0, str(RAIZ))
+    import salva
+    base = json.loads(base_b) if base_b else None
+    fundido = salva._uniao_json(base, remoto, local)
+    return json.dumps(fundido, ensure_ascii=False,
+                      indent=1).encode()
+
+def subir(rel):
+    """Sobe um arquivo SEM apagar trabalho alheio: se o remoto
+    andou desde a descida deste turno, mescla antes de subir e
+    grava o fundido também no disco local. Verifica depois da
+    subida; se outro turno subiu no meio, mescla de novo (até 3
+    voltas). Mescla impossível = falha alto, nunca sobrescreve."""
+    local_b = (RAIZ / rel).read_bytes()
+    if not rel.endswith(".json"):
+        return _subir_bytes(rel, local_b)
+    base_b = _snapshot_ler(rel)
+    for volta in range(3):
+        remoto_b = _remoto_bytes(rel)
+        if remoto_b is None or remoto_b == local_b:
+            dados = local_b
+        elif base_b is not None and remoto_b == base_b:
+            dados = local_b  # remoto parado desde a descida
+        elif base_b is None and rel not in COM_SNAPSHOT \
+                and _ler_baixado().get(rel) == \
+                hashlib.sha256(remoto_b).hexdigest():
+            dados = local_b  # limpeza: remoto = o que baixamos
+        else:
+            try:
+                dados = mesclar_caderno(rel, base_b, remoto_b,
+                                        local_b)
+            except Exception as e:
+                raise SystemExit(
+                    f"cofre-empresa: {rel} andou no cofre durante "
+                    f"o turno e a mescla falhou ({type(e).__name__}: "
+                    f"{e}) — subida recusada pra nao apagar trabalho "
+                    f"alheio")
+            print(f"cofre-empresa: {rel} andou durante o turno — "
+                  f"mesclado (remoto {len(remoto_b)} + local "
+                  f"{len(local_b)} -> {len(dados)} bytes)")
+            (RAIZ / rel).write_bytes(dados)
+        item = _subir_bytes(rel, dados)
+        # Outro turno pode ter subido entre a nossa leitura e a
+        # nossa escrita: confere e, se o cofre não guarda o que
+        # subimos, mescla com o que lá estiver agora.
+        conferencia = _remoto_bytes(rel)
+        if conferencia == dados:
+            _snapshot_gravar(rel, dados)
+            return item
+        base_b, local_b = dados, dados
+        print(f"cofre-empresa: {rel} foi sobrescrito no meio da "
+              f"subida (volta {volta + 1}) — mesclando de novo")
+    raise SystemExit(f"cofre-empresa: {rel} nao estabilizou em 3 "
+                     f"voltas de mescla — subida nao confirmada")
 
 def baixar(rel):
     st, body = _req("GET", f"/storage/v1/object/{BUCKET}/banco/{rel}")
@@ -127,6 +239,7 @@ def baixar(rel):
     destino = RAIZ / rel
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(body)
+    _snapshot_gravar(rel, body)
     return {"arquivo": rel, "bytes": len(body),
             "sha256": hashlib.sha256(body).hexdigest()}
 
