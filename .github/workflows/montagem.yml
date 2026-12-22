@@ -78,6 +78,10 @@ jobs:
           python3 teste_menu.py
       - name: Vigia das estacoes (residuo de lingua no dado e piso de cobertura)
         run: python3 -m diretorio.teste_estacoes_vigia
+      # Letreiro sincroniza com quem publica o numero (2026-12-23),
+      # sem regredir (letreiro_atualiza.nao_regride).
+      - name: Letreiro da casa a partir das fontes
+        run: python3 sonda-fachada/letreiro_atualiza.py
       - name: Sobe o banco pro cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
@@ -86,4 +90,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "montagem automatica do diretorio michi-no-eki" diretorio prioridades-povo.json casa sitemap.xml robots.txt llms.txt index.html
+          python3 salva.py "montagem automatica do diretorio michi-no-eki" diretorio prioridades-povo.json casa sitemap.xml robots.txt llms.txt index.html empresa/index.html empresa/ja/index.html
