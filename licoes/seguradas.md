@@ -70,3 +70,7 @@
 - **L-a429e4** (2026-12-21T06:10:57+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Sempre verifique se o texto afirma explicitamente a existência e o preço da instalação; menções genéricas não são prova suficiente.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19929>
+
+- **L-e8fead** (2026-12-22T20:31:14+09:00) — afrouxa conceito guardado ('número' perto de 'ignore') — Jarbas decide
+  - Lição: Verifique sempre se a citação menciona explicitamente o recurso solicitado; ignore números ou trechos fora do contexto.
+  - Prova: もみじの湯 <https://senior-wari.com/michinoeki/gunma/myougi/>
