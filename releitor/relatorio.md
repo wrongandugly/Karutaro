@@ -1,4 +1,4 @@
-# Releitor de frescor — propostas (2026-12-22)
+# Releitor de frescor — propostas (2026-12-23)
 
 Modo seguro: este robô **não reescreve o banco**. Cada linha é uma proposta com evidência; aplicar é passo separado, com aval. Dúvida = NÃO DIZ registrado, nunca confirmação.
 
