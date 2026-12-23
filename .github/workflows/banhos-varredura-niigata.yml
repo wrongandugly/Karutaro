@@ -1,0 +1,56 @@
+name: Banhos — varredura de Niigata (lista oficial)
+
+# Descoberta apenas (Fabricio, 2026-12-23, opção B desde o
+# início): relê a categoria 温泉・宿 dos spots oficiais de
+# Niigata (niigata-kankou.or.jp) e acrescenta candidatos novos
+# em banhos/fila-niigata-oficial.json. Casas das áreas famosas
+# entraram por banhos/fila-niigata-areas.json (associação só
+# porta). O mesclador injeta na fila e o leitor confirma cada
+# fato na página oficial da casa. Mensal: dia 1 21:15 UTC =
+# dia 2 06:15 JST, longe dos ciclos dos banhos e das outras
+# varreduras.
+
+on:
+  push:
+    paths:
+      - 'banhos/varredura_niigata.py'
+      - 'banhos/teste_varredura_niigata.py'
+      - 'banhos/varredura_niigata_areas.py'
+      - '.github/workflows/banhos-varredura-niigata.yml'
+  schedule:
+    - cron: '15 21 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banhos-varredura-niigata
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite da varredura (extracao pura)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.teste_varredura_niigata
+      - name: Valida fila das areas (associacao so porta)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.varredura_niigata_areas
+      - name: Varredura le a lista oficial de Niigata
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m banhos.varredura_niigata
+      - name: Grava a fila da varredura se mudou
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 salva.py "banhos: varredura de Niigata (descoberta oficial)" banhos/fila-niigata-oficial.json
