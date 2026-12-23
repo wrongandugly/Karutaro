@@ -1,42 +1,42 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-21** (corte de produção: 2026-12-21). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-23** (corte de produção: 2026-12-21). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
-- Candidatos na produção desde o corte: **647**
+- Candidatos na produção desde o corte: **1175**
 - Amostra revisada: **24** (alto risco: 0 · teto da rodada: 24)
 - Leituras de fonte: 23 · chamadas de olho: 0 (teto 0)
-- **Concordância: 90.0%** (9 concordam · 1 viraram dúvida · 14 sem conferência)
+- **Concordância: 84.6%** (11 concordam · 2 viraram dúvida · 11 sem conferência)
 
 ## A amostra, item a item
 
-- ✓ concorda — ficha — 鳳来三河三石 (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
-- · sem conferência — ficha — あるでぃ〜ば (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 六合 (Cachorro pode entrar? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 月夜野矢瀬親水公園 (Pode dormir no carro?) (campo sem marcador determinístico nesta v1)
-- · sem conferência — ficha — nao_diz (Cachorro pode entrar e tem área própria?) (fonte_nao_respondeu: HTTP Error 429: Too Many Requests)
-- ✓ concorda — ficha — 白沢 (Tem banho ou onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 道の駅・さんさん南三陸 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — ワーナー ブラザース ジャパン合同会社 (Quanto tempo dura a visita completa?) (campo sem marcador determinístico nesta v1)
-- ✓ concorda — ficha — 芦北町立星野富弘美術館 (Está fechada ou em reforma?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅・白沢 (Pode dormir no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅はしかみ (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅 富弘美術館 (Pode pernoitar no carro?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 山口温泉 道の駅きらら289 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- ✓ concorda — ficha — 車中泊ノート (Cachorro pode entrar? Tem dog run?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — あるでぃ〜ば (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- · sem conferência — ficha — 道の駅「水紀行館」 (Cachorro pode entrar? Tem ドッグラン?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅よしおか温泉 (Tem banho ou onsen? Quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 森町　道の駅YOU・遊・もり (Está fechada ou em reforma?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ✓ concorda — ficha — 道の駅甘楽 (Cachorro pode entrar e tem área própria?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — 道の駅うご 端縫いの郷 (Estação está fechada?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
-- ✓ concorda — ficha — 東北「道の駅」連絡会 (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
-- · sem conferência — ficha — Warner Bros. Entertainment Inc. (Quais são as regras de entrada (criança, carrinho, bolsas)?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
-- ⚠ DÚVIDA — ficha — 車中泊まとめWiki (Está fechada ou em reforma?) (fonte traz marcador literal e o banco diz nao_diz)
-- · sem conferência — ficha — 月夜野はーべすと(道の駅月夜野矢瀬親水公園内) (Pode levar cachorro? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — ふじおやま (Estação está fechada?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- · sem conferência — ficha — 道の駅　上野 (Estação está fechada?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — つぐ高原グリーンパーク (Tem banho ou onsen?) (a releitura não alcançou o lugar — o lugar não é o assunto da página relida (a URL pode ter mudado de conteúdo))
+- ✓ concorda — ficha — 道の駅路田里はなやま (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 宮城県庁 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅☆ロマン街道しょさんべつ (A estação está fechada ou em reforma?) (citação verbatim na fonte relida; veredito consistente com a evidência)
+- ✓ concorda — ficha — 伊豆ゲートウェイ函南 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 朝霧高原 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 初山別村役場 (Cachorro pode entrar ou tem área para cães?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — ロマン街道しょさんべつ (Tem banho ou onsen e quanto custa?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 道の駅 東松島 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅「矢瀬親水公園」 (Pode levar cachorro? Tem dog run?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 潮見坂 (Pode dormir no carro?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 宮城県庁 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- · sem conferência — ficha — 長野県 (Pode crianças?) (campo sem marcador determinístico nesta v1)
+- · sem conferência — ficha — non-no (Horário de funcionamento?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — 道の駅路田里はなやま (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- ✓ concorda — ficha — 紀宝町ウミガメ公園 (Tem banho ou onsen?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅 甘楽 (Tem banho ou onsen?) (fonte_nao_respondeu: <urlopen error timed out>)
+- ⚠ DÚVIDA — ficha — 道の駅よしおか温泉 (Tem banho ou onsen?) (citação não confere verbatim na fonte relida)
+- ⚠ DÚVIDA — ficha — 車中泊まとめWiki (Pode dormir no carro?) (fonte traz marcador literal e o banco diz nao_diz)
+- · sem conferência — ficha — 徳田屋旅館 (Banho ou onsen e preço) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
+- ✓ concorda — ficha — あかばねロコステーション (Cachorro pode entrar?) (sem marcador literal na releitura — o nao_diz se sustenta pelo caminho independente)
+- · sem conferência — ficha — 道の駅上野 (Tem banho ou onsen?) (página casca — o texto relido é curto demais pra conferir (o conteúdo é montado por script); requer navegador/olho)
 
-## Dúvidas abertas (33)
+## Dúvidas abertas (35)
 
 ### 1. [correcao_nao_aplicada] correção mojibake — 道の駅そべつ
 
@@ -267,6 +267,18 @@ RVパークには給電設備がついており、エンジンを切っても車
 - **No banco:** veredito `nao_diz` · citação: —
 - **Na releitura:** evidência `sim` · citação: 【静寂😴】奈良市 三陵墓東古墳（※トイレは冬期閉鎖）（奈良県奈良市）車中泊は可能？騒音・トイレ・駐車場・注意点 徹底レビュー · força: literal
 
+### 34. [citacao_nao_confere] ficha — 道の駅よしおか温泉 (Tem banho ou onsen?)
+
+- Aberta em 2026-12-23 · campo: onsen · fonte: https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16
+- **No banco:** veredito `sim` · citação: 複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。
+- **Na releitura:** evidência `None` · citação: — · nota: a citação guardada não aparece verbatim no texto relido da fonte
+
+### 35. [nao_diz_com_marcador] ficha — 車中泊まとめWiki (Pode dormir no carro?)
+
+- Aberta em 2026-12-23 · campo: shachuhaku · fonte: https://syachuhaku.fxtec.info/
+- **No banco:** veredito `nao_diz` · citação: —
+- **Na releitura:** evidência `nao` · citação: 車中泊禁止⛔️の道の駅まとめ · força: literal
+
 ## Histórico de rodadas
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
@@ -304,6 +316,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 | 2026-12-21 | 24 | 12 | 1 | 11 | 92.3% |
 | 2026-12-21 | 24 | 9 | 3 | 12 | 75.0% |
 | 2026-12-21 | 24 | 9 | 1 | 14 | 90.0% |
+| 2026-12-23 | 24 | 11 | 2 | 11 | 84.6% |
 
 ## Limites declarados
 
