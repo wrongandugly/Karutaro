@@ -110,8 +110,8 @@ def main():
         url_spot = (f"https://niigata-kankou.or.jp/spot/"
                     f"detail_{sid}.html")
         try:
-            nome, municipio, oficial = extrair_detalhe(
-                buscar(url_spot))
+            pagina = buscar(url_spot)
+            nome, municipio, oficial = extrair_detalhe(pagina)
         except Exception as e:
             fora.append((f"spot {sid}", f"detalhe fora do ar ({e})"))
             continue
@@ -119,6 +119,13 @@ def main():
         if not nome or not oficial:
             fora.append((nome or f"spot {sid}",
                          "sem site oficial da casa nomeado"))
+            continue
+        # Categoria do spot: área （温泉地） sem casa e só-sauna
+        # ficam fora, igual à varredura manual de 2026-12-23.
+        texto = _texto(pagina)
+        if "日帰り温泉" not in texto \
+                and "温泉宿泊施設" not in texto:
+            fora.append((nome, "área ou só sauna, sem casa"))
             continue
         if "休業" in nome or "休館" in nome or "閉館" in nome \
                 or nome.endswith("足湯"):
