@@ -1,9 +1,11 @@
 name: Banhos — varredura de Niigata (lista oficial)
 
 # Descoberta apenas (Fabricio, 2026-12-23, opção B desde o
-# início): relê a categoria 温泉・宿 dos spots oficiais de
-# Niigata (niigata-kankou.or.jp) e acrescenta candidatos novos
-# em banhos/fila-niigata-oficial.json. Casas das áreas famosas
+# início): valida mensalmente as filas de Niigata. A descoberta
+# oficial (niigata-kankou.or.jp, 175 spots) foi curada em
+# 2026-12-23; releitura automatizada poluiu a fila com área/
+# sauna em 2026-12-23 e foi desligada — candidato novo só em
+# rodada nomeada, com julgamento casa a casa. Casas das áreas famosas
 # entraram por banhos/fila-niigata-areas.json (associação só
 # porta). O mesclador injeta na fila e o leitor confirma cada
 # fato na página oficial da casa. Mensal: dia 1 21:15 UTC =
@@ -45,12 +47,3 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.varredura_niigata_areas
-      - name: Varredura le a lista oficial de Niigata
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -m banhos.varredura_niigata
-      - name: Grava a fila da varredura se mudou
-        run: |
-          git config user.name "karutaro"
-          git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: varredura de Niigata (descoberta oficial)" banhos/fila-niigata-oficial.json
