@@ -26,7 +26,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 DESTINO = RAIZ / "banhos" / "fila-niigata-oficial.json"
 UA = {"User-Agent": "karutaro-banhos/1.0 (varredura Niigata; "
                     "descoberta de banhos)"}
-LISTA = "https://niigata-kankou.or.jp/spot/index_{}_2__12___-___.html"
+LISTA = "https://niigata-kankou.or.jp/spot/index_{}_2__12.html"
 FONTE = {"nome": "にいがた観光ナビ（新潟県観光公式）"}
 SOCIAIS = ("instagram.com", "facebook.com", "x.com",
            "twitter.com", "youtube.com", "line.me")
