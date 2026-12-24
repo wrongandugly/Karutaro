@@ -49,3 +49,17 @@ segredo/gabarito, nada sobe e o turno falha alto.
    zero do que estava no cofre; o que a frota produziu só no ramo
    durante a janela deve ser baixado antes (passo
    `restaurar` + `--subir-banco`) se quiser preservar.
+
+## Semeadura real (2026-12-24, provado)
+Cache do Actions estava quase vazio (~19 KB: turnos degradados
+salvaram cache sem cadernos) e o cofre em 402, entao a semeadura
+foi: historico do repo (commit 0003d19d, 2026-12-13, 797 fichas)
++ complemento reconstruido da pagina publicada (148 fichas com
+leitura fora da cobertura do historico, marcadas
+`_reconstruido`, citacoes vazias declaradas; 242 wants novos pras
+estacoes sem leitura; fila leve de 371). Manifesto no ramo traz
+contagem por arquivo e duplicatas (zero). Primeira montagem sem
+cofre: 900 -> 902 fichas, piso subiu pra 902, vigias verdes.
+Residuo declarado: relatos do povo indisponiveis (Supabase),
+citacoes das 148 reconstruidas vazias ate reconciliar com o
+cofre, letreiro sincroniza no proximo ciclo da sonda.
