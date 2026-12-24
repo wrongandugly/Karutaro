@@ -44,10 +44,32 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Cache do banco (corte de egress do cofre)
+        uses: actions/cache@v4
+        with:
+          path: |
+            facts.json
+            wants.json
+            leve.json
+            profundos.json
+            dificeis.json
+            biblioteca/michi
+          key: cofre-banco-${{ github.run_id }}
+          restore-keys: |
+            cofre-banco-
       - name: Baixa o banco do cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --baixar-banco
+      - name: Cofre restrito? (cota 402 degrada declarado)
+        id: cofre
+        run: |
+          if [ -f .cofre-restrito ]; then
+            echo "restrito=sim" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cofre Supabase restrito por cota (402) — turno degradado, passos do banco pulados"
+          else
+            echo "restrito=nao" >> "$GITHUB_OUTPUT"
+          fi
       - name: Baixa as entregas results do cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
@@ -64,25 +86,31 @@ jobs:
       # traducao em EN/JP. Traduzir antes lia a pagina velha, ja
       # toda traduzida, e o texto novo entrava em portugues.
       - name: Monta o diretorio a partir do banco
+        if: steps.cofre.outputs.restrito != 'sim'
         run: python3 montagem.py
       - name: Traduz nota nova das estacoes (olho gratuito, dado publico)
+        if: steps.cofre.outputs.restrito != 'sim'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 -m diretorio.traduzir_notas
       - name: Remonta o diretorio com as traducoes novas
+        if: steps.cofre.outputs.restrito != 'sim'
         run: python3 montagem.py
       - name: Menu v3 e SEO nas paginas regeneradas
+        if: steps.cofre.outputs.restrito != 'sim'
         run: |
           python3 menu.py aplicar
           python3 seo.py aplicar
           python3 teste_menu.py
       - name: Vigia das estacoes (residuo de lingua no dado e piso de cobertura)
+        if: steps.cofre.outputs.restrito != 'sim'
         run: python3 -m diretorio.teste_estacoes_vigia
       # Letreiro sincroniza com quem publica o numero (2026-12-23),
       # sem regredir (letreiro_atualiza.nao_regride).
       - name: Letreiro da casa a partir das fontes
         run: python3 sonda-fachada/letreiro_atualiza.py
       - name: Sobe o banco pro cofre da empresa
+        if: steps.cofre.outputs.restrito != 'sim'
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --subir-banco
