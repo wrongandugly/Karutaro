@@ -257,10 +257,19 @@ def main():
         try:
             pendentes_sb = [r["data_nasc"] for r in le_fila_sb()]
         except urllib.error.HTTPError as e:
-            fila_ilegivel = True
-            log(f"PARCIAL: ERRO ao ler a fila (HTTP {e.code}) — "
-                "chave recusada? Varredura do banco pulada "
-                "neste turno")
+            if e.code == 402:
+                # Cota da organizacao Supabase (2026-12-24):
+                # nao e chave recusada, e restricao temporaria.
+                # Degrada declarado e sai 0 — a fila de arquivos
+                # roda; vermelho de hora em hora nao conserta cota.
+                log("PARCIAL DEGRADADO: fila do banco HTTP 402 "
+                    "(cota Supabase) — varredura do banco pulada, "
+                    "fila de arquivos segue")
+            else:
+                fila_ilegivel = True
+                log(f"PARCIAL: ERRO ao ler a fila (HTTP {e.code}) — "
+                    "chave recusada? Varredura do banco pulada "
+                    "neste turno")
         except Exception as e:
             fila_ilegivel = True
             log(f"PARCIAL: ERRO ao ler a fila: {e} — varredura "
