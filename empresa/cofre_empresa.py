@@ -89,6 +89,26 @@ BAIXADO = RAIZ / ".cofre-baixado.json"
 # desde a descida, MESCLA em 3 vias (base x remoto x local) em vez
 # de sobrescrever. Onda nova nunca mais é apagada por turno velho.
 BASE_SNAPSHOT = RAIZ / ".cofre-base"
+# Restricao de cota (2026-12-24): a organizacao Supabase estourou
+# o cached egress do plano gratuito (baixar o banco inteiro a
+# cada 15-30 min em varios robos) e TODOS os projetos respondem
+# HTTP 402 exceed_cached_egress_quota ate o ciclo virar ou o
+# plano subir. Classe do conserto: (1) 402 de cota NUNCA vira
+# "manifesto nao existe" nem derruba turno que tem fallback no
+# repo — degrada declarado, marcador .cofre-restrito pro
+# workflow pular o que depende do banco; (2) egress cortado na
+# raiz: arquivo local com hash igual ao manifesto NAO baixa de
+# novo (cache do Actions segura a copia entre turnos) e quem so
+# precisa de um arquivo baixa so ele (--baixar-so).
+RESTRITO = RAIZ / ".cofre-restrito"
+
+class CofreRestrito(Exception):
+    """HTTP 402 de cota: cofre fora do ar ate o ciclo virar."""
+
+def _restrito(e):
+    RESTRITO.write_text(str(e) + "\n", encoding="utf-8")
+    print(f"cofre-empresa: AVISO DEGRADADO — {e}; turno segue "
+          f"com o que o repo tem, nada e sobrescrito")
 COM_SNAPSHOT = CADERNOS + ["leve.json", "profundos.json"]
 
 def _req(method, path, data=None, ctype="application/octet-stream"):
@@ -121,10 +141,14 @@ def garantir_bucket():
         return "criado"
     if st in (400, 409) and b"exist" in body.lower():
         return "ja existia"
+    if st == 402:
+        raise CofreRestrito(f"bucket HTTP 402 cota: {body[:160]!r}")
     raise SystemExit(f"cofre-empresa: bucket falhou HTTP {st}: {body[:200]!r}")
 
 def _subir_bytes(rel, dados):
     st, body = _req("POST", f"/storage/v1/object/{BUCKET}/banco/{rel}", dados, "application/json")
+    if st == 402:
+        raise CofreRestrito(f"subir {rel} HTTP 402 cota")
     if st not in (200, 201):
         raise SystemExit(f"cofre-empresa: subir {rel} HTTP {st}: {body[:200]!r}")
     return {"arquivo": rel, "bytes": len(dados),
@@ -132,6 +156,8 @@ def _subir_bytes(rel, dados):
 
 def _remoto_bytes(rel):
     st, body = _req("GET", f"/storage/v1/object/{BUCKET}/banco/{rel}")
+    if st == 402:
+        raise CofreRestrito(f"ler {rel} HTTP 402 cota")
     return body if st == 200 else None
 
 def _snapshot_gravar(rel, dados):
@@ -238,8 +264,20 @@ def subir(rel):
     raise SystemExit(f"cofre-empresa: {rel} nao estabilizou em 3 "
                      f"voltas de mescla — subida nao confirmada")
 
-def baixar(rel):
+def baixar(rel, sha_esperado=None):
+    # Corte de egress: copia local (cache do Actions) com o hash
+    # do manifesto dispensa a descida — era baixar o banco
+    # inteiro a cada turno que estourou a cota.
+    destino = RAIZ / rel
+    if sha_esperado and destino.is_file() and \
+            hashlib.sha256(destino.read_bytes()).hexdigest() == sha_esperado:
+        dados = destino.read_bytes()
+        _snapshot_gravar(rel, dados)
+        return {"arquivo": rel, "bytes": len(dados),
+                "sha256": sha_esperado, "cache": True}
     st, body = _req("GET", f"/storage/v1/object/{BUCKET}/banco/{rel}")
+    if st == 402:
+        raise CofreRestrito(f"baixar {rel} HTTP 402 cota")
     if st != 200:
         raise SystemExit(f"cofre-empresa: baixar {rel} HTTP {st}")
     if rel.endswith(".json"):
@@ -275,21 +313,34 @@ def _gravar_baixado(mapa):
 
 def _manifesto_remoto():
     st, body = _req("GET", f"/storage/v1/object/{BUCKET}/{MANIFESTO_LIMPEZA}")
+    if st == 402:
+        raise CofreRestrito("manifesto HTTP 402 cota")
     if st != 200:
         return {}
     return {i["arquivo"]: i for i in json.loads(body).get("itens", [])}
 
-def baixar_limpeza(arquivo=False):
-    remoto = _manifesto_remoto()
+def baixar_limpeza(arquivo=False, so=None):
+    try:
+        remoto = _manifesto_remoto()
+    except CofreRestrito as e:
+        _restrito(e)
+        return []
     if not remoto:
         # Antes da primeira migracao o manifesto nao existe e os
         # arquivos ainda moram no repo: avisa e segue, sem fingir.
         print("cofre-empresa: manifesto de limpeza ainda nao existe")
         return []
     alvos = [rel for rel in sorted(remoto)
-             if arquivo or not rel.startswith(ARQUIVO)]
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        itens = list(ex.map(baixar, alvos))
+             if (so is None or rel in so)
+             and (arquivo or not rel.startswith(ARQUIVO))]
+    try:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            itens = list(ex.map(
+                lambda rel: baixar(rel, remoto[rel].get("sha256")),
+                alvos))
+    except CofreRestrito as e:
+        _restrito(e)
+        return []
     mapa = _ler_baixado()
     mapa.update({i["arquivo"]: i["sha256"] for i in itens})
     _gravar_baixado(mapa)
@@ -301,14 +352,24 @@ def baixar_resultados():
     precisa delas: sem results, o portao de entrega da montagem
     reprova tudo e o diretorio encolhe em silencio (regressao
     2026-12-14: 797 -> 386 fichas)."""
-    remoto = _manifesto_remoto()
+    try:
+        remoto = _manifesto_remoto()
+    except CofreRestrito as e:
+        _restrito(e)
+        return []
     if not remoto:
         print("cofre-empresa: manifesto de limpeza ainda nao existe")
         return []
     alvos = [rel for rel in sorted(remoto)
              if rel.startswith("results-") and rel.endswith(".json")]
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        itens = list(ex.map(baixar, alvos))
+    try:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            itens = list(ex.map(
+                lambda rel: baixar(rel, remoto[rel].get("sha256")),
+                alvos))
+    except CofreRestrito as e:
+        _restrito(e)
+        return []
     mapa = _ler_baixado()
     mapa.update({i["arquivo"]: i["sha256"] for i in itens})
     _gravar_baixado(mapa)
@@ -341,6 +402,9 @@ def _postar_manifesto(rel_manifesto, novos):
         st, body = _req(
             "POST", f"/storage/v1/object/{BUCKET}/{rel_manifesto}",
             json.dumps(man, indent=1).encode(), "application/json")
+        if st == 402:
+            raise CofreRestrito(
+                f"manifesto {rel_manifesto} HTTP 402 cota")
         if st not in (200, 201):
             raise SystemExit(
                 f"cofre-empresa: manifesto {rel_manifesto} HTTP {st}")
@@ -409,6 +473,9 @@ def main():
     ap.add_argument("--subir-limpeza", action="store_true")
     ap.add_argument("--baixar-limpeza", action="store_true")
     ap.add_argument("--baixar-resultados", action="store_true")
+    ap.add_argument("--baixar-so", default="",
+                    help="lista separada por virgula: baixa so "
+                         "esses arquivos da limpeza")
     a = ap.parse_args()
     if a.provar:
         r = provar()
@@ -416,7 +483,13 @@ def main():
             json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print("cofre-empresa: chave provada, bucket", r["bucket_estado"])
     elif a.subir_limpeza:
-        itens, man = subir_limpeza(forcar=not BAIXADO.exists())
+        try:
+            itens, man = subir_limpeza(forcar=not BAIXADO.exists())
+        except CofreRestrito as e:
+            _restrito(e)
+            print("cofre-empresa: limpeza NAO subiu (cota) — "
+                  "repo segue sendo a copia viva")
+            return 0
         (RAIZ / "empresa/resultado-limpeza.json").write_text(
             json.dumps({"destino": f"{BUCKET}/banco/",
                         "quando": man["quando"],
@@ -426,22 +499,44 @@ def main():
                        ensure_ascii=False, indent=1), encoding="utf-8")
         print("cofre-empresa: limpeza subiu", len(itens), "arquivos")
     elif a.baixar_limpeza:
-        itens = baixar_limpeza(arquivo=True)
+        so = {s for s in a.baixar_so.split(",") if s} or None
+        itens = baixar_limpeza(arquivo=so is None, so=so)
         print("cofre-empresa: limpeza baixou", len(itens), "arquivos")
     elif a.baixar_resultados:
         itens = baixar_resultados()
         print("cofre-empresa: entregas baixaram", len(itens), "arquivos")
     elif a.subir_banco:
-        garantir_bucket()
-        itens = [subir(c) for c in CADERNOS]
-        subir_limpeza()
+        try:
+            garantir_bucket()
+            itens = [subir(c) for c in CADERNOS]
+            subir_limpeza()
+        except CofreRestrito as e:
+            _restrito(e)
+            print("cofre-empresa: banco NAO subiu (cota)")
+            return 0
         man = _postar_manifesto("banco/manifesto.json", itens)
         (RAIZ / "empresa/resultado-migracao.json").write_text(
             json.dumps({"destino": f"{BUCKET}/banco/", **man},
                        ensure_ascii=False, indent=1), encoding="utf-8")
         print("cofre-empresa: banco subiu", [(i["arquivo"], i["bytes"]) for i in itens])
     elif a.baixar_banco:
-        itens = [baixar(c) for c in CADERNOS]
+        try:
+            # Hash do manifesto dispensa descida do caderno que
+            # o cache ja guarda igual (corte de egress).
+            st, body = _req("GET", f"/storage/v1/object/{BUCKET}/"
+                                   "banco/manifesto.json")
+            if st == 402:
+                raise CofreRestrito("manifesto banco HTTP 402 cota")
+            hashes = {i["arquivo"]: i.get("sha256") for i in
+                      json.loads(body).get("itens", [])} \
+                if st == 200 else {}
+            itens = [baixar(c, hashes.get(c)) for c in CADERNOS]
+        except CofreRestrito as e:
+            _restrito(e)
+            print("cofre-empresa: banco NAO baixou (cota) — "
+                  "turno degradado, workflow pula o que "
+                  "depende do banco")
+            return 0
         mapa = _ler_baixado()
         mapa.update({i["arquivo"]: i["sha256"] for i in itens})
         _gravar_baixado(mapa)
