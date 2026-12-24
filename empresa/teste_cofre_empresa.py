@@ -143,4 +143,36 @@ checa("manifesto mesclado conserva arquivo alheio",
       == {"a.json": "1", "b.json": "3"})
 
 
+
+# Cota 402 (2026-12-24): manifesto restrito degrada declarado,
+# nunca vira "manifesto nao existe"; cache com hash igual
+# dispensa descida (corte de egress na raiz).
+_req_real = mod._req
+mod._req = lambda *a, **k: (402, b"exceed_cached_egress_quota")
+try:
+    try:
+        mod._manifesto_remoto()
+        checa("402 no manifesto levanta CofreRestrito", False)
+    except mod.CofreRestrito:
+        checa("402 no manifesto levanta CofreRestrito", True)
+    checa("baixar_limpeza degrada em 402 sem derrubar",
+          mod.baixar_limpeza() == [])
+finally:
+    mod._req = _req_real
+with tempfile.TemporaryDirectory() as tmp:
+    raiz_velha = mod.RAIZ
+    mod.RAIZ = Path(tmp)
+    dados = b'{"a": 1}'
+    (Path(tmp) / "x.json").write_bytes(dados)
+    sha = hashlib.sha256(dados).hexdigest()
+    mod._req = lambda *a, **k: (_ for _ in ()).throw(
+        AssertionError("baixou apesar do cache"))
+    try:
+        item = mod.baixar("x.json", sha)
+        checa("cache com hash igual dispensa descida",
+              item.get("cache") is True)
+    finally:
+        mod._req = _req_real
+        mod.RAIZ = raiz_velha
+
 sys.exit(1 if falhas else 0)
