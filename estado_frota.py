@@ -541,8 +541,14 @@ SHA_HISTORICO = "0003d19dc4b1a0e691aeb5cd8f7b8d82812ffd02"
 
 
 def semear_historico(sha=SHA_HISTORICO):
-    r = _git("fetch", "origin", sha, ok=(0, 128))
-    if r.returncode != 0:
+    _git("fetch", "--depth=1", "origin", sha, ok=(0, 128))
+    existe = _git("cat-file", "-e", f"{sha}^{{commit}}",
+                  ok=(0, 128))
+    if existe.returncode != 0:
+        _git("fetch", "--unshallow", "origin", ok=(0, 128))
+        existe = _git("cat-file", "-e", f"{sha}^{{commit}}",
+                      ok=(0, 128))
+    if existe.returncode != 0:
         print("estado-frota: historico inacessivel — semeadura "
               "sem ele, declarado")
         return 0
