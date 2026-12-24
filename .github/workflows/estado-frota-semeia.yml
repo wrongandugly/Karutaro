@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 estado_frota.py semear 2>&1 | tee /tmp/semeia.log || { echo "::error::semeadura falhou: $(tail -3 /tmp/semeia.log | tr '\n' ' ')"; exit 1; }
+          set -o pipefail; python3 estado_frota.py semear 2>&1 | tee /tmp/semeia.log || { echo "::error::semeadura falhou: $(tail -3 /tmp/semeia.log | tr '\n' ' ')"; exit 1; }
           python3 estado_frota.py restaurar
           if [ -f .estado-pronto ]; then
             echo "estado pronto: $(cat .estado-pronto)"
