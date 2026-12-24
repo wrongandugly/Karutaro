@@ -519,8 +519,6 @@ def main():
     return 2
 
 
-if __name__ == "__main__":
-    sys.exit(main())
 
 
 # --- Reconstrucao declarada (cofre travado, cache vazio) ---
@@ -738,3 +736,7 @@ def reconstruir_complemento():
         encoding="utf-8")
     print(f"estado-frota: complemento reconstruido {resumo}")
     return resumo
+
+
+if __name__ == "__main__":
+    sys.exit(main())
