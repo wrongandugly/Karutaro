@@ -1,6 +1,6 @@
 # Vigia de código — ronda de saúde do código da frota
 
-Gerado em 2026-12-24 11:48 JST · commit `727732fb32` · determinístico, zero LLM/olho.
+Gerado em 2026-12-24 11:52 JST · commit `2038899c2d` · determinístico, zero LLM/olho.
 
 ## Placar da frota
 
@@ -31,14 +31,14 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 arrumador
 
 - Import-test: 2/2 módulos
-- Suíte `arrumador/teste_arrumador.py`: ✅ (0.06s)
+- Suíte `arrumador/teste_arrumador.py`: ✅ (0.21s)
 
 ### 🟢 avaliacao
 
 - Import-test: 9/9 módulos
 - Suíte `avaliacao/ab/teste_ab.py`: ✅ (0.05s)
-- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.05s)
-- Suíte `avaliacao/teste_corrida_cliente.py`: ✅ (0.05s)
+- Suíte `avaliacao/teste_avaliacao.py`: ✅ (0.06s)
+- Suíte `avaliacao/teste_corrida_cliente.py`: ✅ (0.06s)
 - Suíte `avaliacao/teste_estatistica.py`: ✅ (0.03s)
 - Suíte `avaliacao/teste_relatorio.py`: ✅ (0.03s)
 - Script de entrada (fora do portão de importação, por desenho): `avaliacao/chave_cliente.py`
@@ -47,59 +47,59 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 
 - Import-test: 20/20 módulos
 - Suíte `banhos/teste_banhos.py`: ✅ (0.08s)
-- Suíte `banhos/teste_cafes.py`: ✅ (0.09s)
-- Suíte `banhos/teste_confianca.py`: ✅ (0.21s)
+- Suíte `banhos/teste_cafes.py`: ✅ (0.1s)
+- Suíte `banhos/teste_confianca.py`: ✅ (0.23s)
 - Suíte `banhos/teste_mescla.py`: ✅ (0.03s)
 - Suíte `banhos/teste_montagem.py`: ✅ (0.04s)
-- Suíte `banhos/teste_preco_imagem.py`: ✅ (0.08s)
+- Suíte `banhos/teste_preco_imagem.py`: ✅ (0.09s)
 - Suíte `banhos/teste_preco_imagem_ocr.py`: ✅ (0.09s)
-- Suíte `banhos/teste_preco_json.py`: ✅ (0.08s)
-- Suíte `banhos/teste_radar_osm.py`: ✅ (0.04s)
+- Suíte `banhos/teste_preco_json.py`: ✅ (0.09s)
+- Suíte `banhos/teste_radar_osm.py`: ✅ (0.05s)
 - Suíte `banhos/teste_repescagem.py`: ✅ (0.08s)
-- Suíte `banhos/teste_varredura_fukushima.py`: ✅ (0.04s)
-- Suíte `banhos/teste_varredura_gunma.py`: ✅ (0.04s)
+- Suíte `banhos/teste_varredura_fukushima.py`: ✅ (0.05s)
+- Suíte `banhos/teste_varredura_gunma.py`: ✅ (0.05s)
 - Suíte `banhos/teste_varredura_gunma_areas.py`: ✅ (0.02s)
 - Suíte `banhos/teste_varredura_ibaraki.py`: ✅ (0.04s)
-- Suíte `banhos/teste_varredura_niigata.py`: ✅ (0.04s)
+- Suíte `banhos/teste_varredura_niigata.py`: ✅ (0.05s)
 - Suíte `banhos/teste_varredura_yamagata.py`: ✅ (0.04s)
 
 ### 🟢 cacador-links
 
 - Import-test: 1/1 módulos
-- Suíte `cacador-links/teste_cacador.py`: ✅ (0.06s)
+- Suíte `cacador-links/teste_cacador.py`: ✅ (0.07s)
 
 ### 🔴 casa
 
 - Import-test: 19/19 módulos
-- Suíte `casa/teste_cards_linguas.py`: ✅ (1.28s)
-- Suíte `casa/teste_carta_linguas.py`: 🔴 (0.06s)
+- Suíte `casa/teste_cards_linguas.py`: ✅ (3.74s)
+- Suíte `casa/teste_carta_linguas.py`: 🔴 (0.07s)
   - prova: FALHA vigia da promessa: nenhuma promessa vencida no ar | FALHAS: ['vigia da promessa: nenhuma promessa vencida no ar']
 - Suíte `casa/teste_carta_promessa.py`: 🔴 (0.02s)
-  - prova: FALHA carta: PROMESSA VENCIDA: carta nº 3 era para 2026-12-20T09:00:00+09:00 (JST) e agora é 2026-12-24T11:48:17.647332+09:00 — publicar a edição (declarando o atraso) ou corrigir a promessa pública hoje; não deixar no ar
+  - prova: FALHA carta: PROMESSA VENCIDA: carta nº 3 era para 2026-12-20T09:00:00+09:00 (JST) e agora é 2026-12-24T11:51:46.710703+09:00 — publicar a edição (declarando o atraso) ou corrigir a promessa pública hoje; não deixar no ar
 - Suíte `casa/teste_ceu_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_dinheiro_linguas.py`: ✅ (0.04s)
+- Suíte `casa/teste_dinheiro_linguas.py`: ✅ (0.05s)
 - Suíte `casa/teste_duelo_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_ferramentas_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_garra_linguas.py`: ✅ (0.1s)
-- Suíte `casa/teste_gerar_banco_arte.py`: ✅ (0.04s)
+- Suíte `casa/teste_ferramentas_linguas.py`: ✅ (0.05s)
+- Suíte `casa/teste_garra_linguas.py`: ✅ (0.11s)
+- Suíte `casa/teste_gerar_banco_arte.py`: ✅ (0.05s)
 - Suíte `casa/teste_karutaro_placar_linguas.py`: ✅ (0.04s)
 - Suíte `casa/teste_listas_linguas.py`: ✅ (0.05s)
-- Suíte `casa/teste_pet_linguas.py`: ✅ (0.09s)
-- Suíte `casa/teste_sofar_linguas.py`: ✅ (0.04s)
+- Suíte `casa/teste_pet_linguas.py`: ✅ (0.1s)
+- Suíte `casa/teste_sofar_linguas.py`: ✅ (0.05s)
 - Suíte `casa/teste_survive_tokyo_linguas.py`: ✅ (0.04s)
 - Suíte `casa/teste_this_or_that_linguas.py`: ✅ (0.04s)
-- Suíte `casa/teste_vale.py`: ✅ (0.04s)
-- Suíte `casa/teste_weatherfit_linguas.py`: ✅ (0.07s)
+- Suíte `casa/teste_vale.py`: ✅ (0.05s)
+- Suíte `casa/teste_weatherfit_linguas.py`: ✅ (0.08s)
 
 ### 🟢 chaves
 
 - Import-test: 4/4 módulos
-- Suíte `chaves/teste_chaves.py`: ✅ (0.04s)
+- Suíte `chaves/teste_chaves.py`: ✅ (0.05s)
 
 ### 🟢 codigo
 
 - Import-test: 2/2 módulos
-- Suíte `codigo/teste_vigia.py`: ✅ (0.11s)
+- Suíte `codigo/teste_vigia.py`: ✅ (0.12s)
 
 ### 🟢 construtor
 
@@ -109,14 +109,14 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 dados
 
 - Import-test: 16/16 módulos
-- Suíte `dados/teste_cofre.py`: ✅ (0.04s)
-- Suíte `dados/teste_dados.py`: ✅ (0.04s)
-- Suíte `dados/teste_genealogia.py`: ✅ (0.04s)
+- Suíte `dados/teste_cofre.py`: ✅ (0.05s)
+- Suíte `dados/teste_dados.py`: ✅ (0.05s)
+- Suíte `dados/teste_genealogia.py`: ✅ (0.05s)
 - Suíte `dados/teste_grafo.py`: ✅ (0.05s)
 - Suíte `dados/teste_guarda_mencao.py`: ✅ (0.02s)
 - Suíte `dados/teste_memoria.py`: ✅ (0.05s)
 - Suíte `dados/teste_qualidade.py`: ✅ (0.03s)
-- Suíte `dados/teste_torre.py`: ✅ (0.05s)
+- Suíte `dados/teste_torre.py`: ✅ (0.06s)
 - Suíte `dados/teste_treino.py`: ✅ (0.05s)
 - Suíte `dados/teste_validade.py`: ✅ (0.04s)
 
@@ -128,18 +128,18 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 diretorio
 
 - Import-test: 3/3 módulos
-- Suíte `diretorio/teste_estacoes_vigia.py`: ✅ (0.38s)
-- Suíte `diretorio/teste_linguas.py`: ✅ (0.03s)
+- Suíte `diretorio/teste_estacoes_vigia.py`: ✅ (0.49s)
+- Suíte `diretorio/teste_linguas.py`: ✅ (0.04s)
 
 ### 🟢 documentos
 
 - Import-test: 3/3 módulos
-- Suíte `documentos/teste_documentos.py`: ✅ (0.02s)
+- Suíte `documentos/teste_documentos.py`: ✅ (0.03s)
 
 ### 🟢 empresa
 
 - Import-test: 1/1 módulos
-- Suíte `empresa/teste_cofre_empresa.py`: ✅ (0.06s)
+- Suíte `empresa/teste_cofre_empresa.py`: ✅ (0.07s)
 
 ### 🟢 faxina
 
@@ -150,24 +150,24 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 guardiao
 
 - Import-test: 2/2 módulos
-- Suíte `guardiao/teste_guardiao.py`: ✅ (0.06s)
+- Suíte `guardiao/teste_guardiao.py`: ✅ (0.21s)
 
 ### 🟢 jornal
 
 - Import-test: 2/2 módulos
-- Suíte `jornal/teste_jornal.py`: ✅ (0.18s)
+- Suíte `jornal/teste_jornal.py`: ✅ (0.37s)
 
 ### 🟢 jvgt
 
 - Import-test: 6/6 módulos
-- Suíte `jvgt/teste_carteiro.py`: ✅ (0.04s)
-- Suíte `jvgt/teste_juiz.py`: ✅ (0.1s)
+- Suíte `jvgt/teste_carteiro.py`: ✅ (0.05s)
+- Suíte `jvgt/teste_juiz.py`: ✅ (0.11s)
 - Suíte `jvgt/teste_placar_pagina.py`: ✅ (0.03s)
 
 ### 🟢 leitor
 
 - Import-test: 7/7 módulos
-- Suíte `leitor/teste_leitor.py`: ✅ (0.05s)
+- Suíte `leitor/teste_leitor.py`: ✅ (0.06s)
 - Suíte `leitor/teste_piloto_marcadores.py`: ✅ (0.05s)
 
 ### 🟢 listas-fila
@@ -178,41 +178,41 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 papel
 
 - Import-test: 2/2 módulos
-- Suíte `papel/teste_papel.py`: ✅ (0.79s)
+- Suíte `papel/teste_papel.py`: ✅ (0.68s)
 
 ### 🟢 procedimentos
 
 - Import-test: 8/8 módulos
 - Suíte `procedimentos/teste_fabrica.py`: ✅ (0.03s)
-- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.38s)
-- Suíte `procedimentos/teste_sondas.py`: ✅ (0.05s)
+- Suíte `procedimentos/teste_procedimentos.py`: ✅ (0.48s)
+- Suíte `procedimentos/teste_sondas.py`: ✅ (0.06s)
 - Suíte `procedimentos/teste_toquio.py`: ✅ (0.06s)
 
 ### 🟡 raiz
 
 - Import-test: 35/35 módulos
-- Suíte `test_armadilhas.py`: ✅ (3.82s)
-- Suíte `test_dificeis.py`: ✅ (0.11s)
-- Suíte `test_licoes.py`: ✅ (0.05s)
-- Suíte `test_montagem.py`: ✅ (0.04s)
-- Suíte `test_pacote_b.py`: ✅ (3.71s)
-- Suíte `test_recaca_exclusao.py`: ✅ (0.1s)
-- Suíte `test_vigia_reparos.py`: ✅ (2.56s)
-- Suíte `teste_classificador_anuncio.py`: ✅ (0.09s)
-- Suíte `teste_coletores.py`: ✅ (0.1s)
-- Suíte `teste_estado_frota.py`: ✅ (0.06s)
+- Suíte `test_armadilhas.py`: ✅ (3.83s)
+- Suíte `test_dificeis.py`: ✅ (0.13s)
+- Suíte `test_licoes.py`: ✅ (0.04s)
+- Suíte `test_montagem.py`: ✅ (0.05s)
+- Suíte `test_pacote_b.py`: ✅ (3.72s)
+- Suíte `test_recaca_exclusao.py`: ✅ (0.11s)
+- Suíte `test_vigia_reparos.py`: ✅ (2.59s)
+- Suíte `teste_classificador_anuncio.py`: ✅ (0.11s)
+- Suíte `teste_coletores.py`: ✅ (0.11s)
+- Suíte `teste_estado_frota.py`: ✅ (0.07s)
 - Suíte `teste_gramatica_veredito.py`: ✅ (0.03s)
-- Suíte `teste_leitura_texto.py`: ✅ (0.04s)
+- Suíte `teste_leitura_texto.py`: ✅ (0.05s)
 - Suíte `teste_links_internos.py`: ✅ (0.18s)
-- Suíte `teste_menu.py`: ✅ (0.11s)
-- Suíte `teste_molde.py`: ✅ (0.19s)
-- Suíte `teste_parser.py`: ✅ (0.04s)
-- Suíte `teste_parser_tabela.py`: ✅ (0.04s)
-- Suíte `teste_pwa_salas.py`: ✅ (0.32s)
+- Suíte `teste_menu.py`: ✅ (0.1s)
+- Suíte `teste_molde.py`: ✅ (0.22s)
+- Suíte `teste_parser.py`: ✅ (0.05s)
+- Suíte `teste_parser_tabela.py`: ✅ (0.05s)
+- Suíte `teste_pwa_salas.py`: ✅ (0.38s)
 - Suíte `teste_quadro.py`: ✅ (0.02s)
-- Suíte `teste_salva.py`: ✅ (0.26s)
-- Suíte `teste_seo.py`: ✅ (0.14s)
-- Suíte `teste_veiculo_inteiro.py`: ✅ (0.09s)
+- Suíte `teste_salva.py`: ✅ (0.15s)
+- Suíte `teste_seo.py`: ✅ (0.16s)
+- Suíte `teste_veiculo_inteiro.py`: ✅ (0.1s)
 - 🟡 padrão salva.py: `estado_frota.py:208` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `estado_frota.py:250` — write_text() de texto sem encoding declarado
 - 🟡 padrão salva.py: `estado_frota.py:229` — write_text() de texto sem encoding declarado
@@ -227,7 +227,7 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 reparo
 
 - Import-test: 2/2 módulos
-- Suíte `reparo/teste_reparo.py`: ✅ (0.04s)
+- Suíte `reparo/teste_reparo.py`: ✅ (0.03s)
 
 ### 🟢 revisor
 
@@ -242,18 +242,18 @@ Leitura: 🟢 tudo passa e sem achados · 🟡 portões passam, mas há achado d
 ### 🟢 sentinela
 
 - Import-test: 2/2 módulos
-- Suíte `sentinela/teste_sentinela.py`: ✅ (0.04s)
+- Suíte `sentinela/teste_sentinela.py`: ✅ (0.05s)
 
 ### 🟢 sonda-fachada
 
 - Import-test: 2/2 módulos
-- Suíte `sonda-fachada/teste_sonda.py`: ✅ (0.04s)
+- Suíte `sonda-fachada/teste_sonda.py`: ✅ (0.05s)
 
 ### 🟢 visao
 
 - Import-test: 4/4 módulos
 - Suíte `visao/teste_ativacao_pictogramas.py`: ✅ (0.03s)
-- Suíte `visao/teste_visao.py`: ✅ (0.09s)
+- Suíte `visao/teste_visao.py`: ✅ (0.11s)
 - Suíte `visao/teste_zai.py`: ✅ (0.04s)
 
 ---
