@@ -40,6 +40,10 @@ jobs:
           python-version: '3.12'
       - name: Suite do estado-frota
         run: python3 teste_estado_frota.py
+      - name: Diagnostico do cache (o que a copia viva guarda)
+        run: |
+          ls -la facts.json wants.json leve.json profundos.json dificeis.json 2>/dev/null || echo "sem cadernos no cache"
+          ls biblioteca/michi biblioteca/michi/ondas 2>/dev/null || echo "sem biblioteca michi no cache"
       - name: Restaura estado ja semeado (mescla, nao sobrescreve)
         run: python3 estado_frota.py restaurar
       - name: Se ausente, tenta o cofre (402 degrada declarado)
