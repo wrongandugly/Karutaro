@@ -1,4 +1,4 @@
-# Sonda da fachada — 2026-12-23 11:05 JST
+# Sonda da fachada — 2026-12-24 11:21 JST
 
 **Tudo verde.**
 
@@ -12,8 +12,8 @@
 - 🟢 karutaro (raiz): 200 com marcador
 
 ## Números cruzados (letreiro × fonte)
-- 🟢 estações lidas: letreiro da casa × diretório de estações: 853 = 853
+- 🟢 estações lidas: letreiro da casa × diretório de estações: 900 = 900
 - 🟢 total de estações: letreiro × diretório: 1234 = 1234
-- 🟢 banhos lidos: letreiro × diretório de banhos: 704 = 704
+- 🟢 banhos lidos: letreiro × diretório de banhos: 822 = 822
 - 🟢 fatos verificados: letreiro × dados/metricas.json: 7627 = 7627
-- 🟢 letreiro conferido em 2026-12-23
+- 🟢 letreiro conferido em 2026-12-24
