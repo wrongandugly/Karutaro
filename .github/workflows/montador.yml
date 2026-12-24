@@ -31,6 +31,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Cache do banco (corte de egress do cofre)
+        uses: actions/cache@v4
+        with:
+          path: |
+            facts.json
+            wants.json
+            leve.json
+            profundos.json
+            dificeis.json
+            biblioteca/michi
+          key: cofre-banco-${{ github.run_id }}
+          restore-keys: |
+            cofre-banco-
       - name: Baixa o banco do cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
@@ -39,12 +52,23 @@ jobs:
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --baixar-resultados
+      - name: Cofre restrito? (cota 402 degrada declarado)
+        id: cofre
+        run: |
+          if [ -f .cofre-restrito ]; then
+            echo "restrito=sim" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cofre Supabase restrito por cota (402) — turno degradado, passos do banco pulados"
+          else
+            echo "restrito=nao" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Monta a proxima onda se a fila estiver baixa
+        if: steps.cofre.outputs.restrito != 'sim'
         run: python3 montador.py
       - name: Sobe o banco pro cofre da empresa
+        if: steps.cofre.outputs.restrito != 'sim'
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
         run: python3 empresa/cofre_empresa.py --subir-banco
