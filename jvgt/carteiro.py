@@ -252,4 +252,14 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except urllib.error.HTTPError as e:
+        if e.code == 402:
+            # Cota da organizacao Supabase (2026-12-24): caixa
+            # fica como esta, nada arquivado nem apagado;
+            # degrada declarado em vez de vermelho de hora em hora.
+            log("DEGRADADO: Supabase HTTP 402 (cota) — rodada "
+                "pulada, caixa intacta")
+            sys.exit(0)
+        raise
