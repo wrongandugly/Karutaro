@@ -1,0 +1,63 @@
+name: estado-frota semeadura (opcao A)
+# Semeia o ramo estado-frota com o estado publico da frota a
+# partir do cache do Actions (copia viva pre-402) e, se o cofre
+# responder, do cofre. Auditoria de privacidade dentro do
+# estado_frota.py: achou segredo/gabarito, nada sobe.
+on:
+  push:
+    paths:
+      - 'estado_frota.py'
+      - 'teste_estado_frota.py'
+      - '.github/workflows/estado-frota-semeia.yml'
+  schedule:
+    - cron: '7 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: estado-frota-semeia
+  cancel-in-progress: false
+jobs:
+  semeia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache do banco (copia viva pre-402)
+        uses: actions/cache@v4
+        with:
+          path: |
+            facts.json
+            wants.json
+            leve.json
+            profundos.json
+            dificeis.json
+            biblioteca/michi
+          key: cofre-banco-${{ github.run_id }}
+          restore-keys: |
+            cofre-banco-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Suite do estado-frota
+        run: python3 teste_estado_frota.py
+      - name: Restaura estado ja semeado (mescla, nao sobrescreve)
+        run: python3 estado_frota.py restaurar
+      - name: Se ausente, tenta o cofre (402 degrada declarado)
+        if: hashFiles('.estado-ausente') != ''
+        env:
+          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
+        run: |
+          python3 empresa/cofre_empresa.py --baixar-banco || true
+          python3 empresa/cofre_empresa.py --baixar-resultados || true
+      - name: Semeia o ramo estado-frota (auditado)
+        if: hashFiles('.estado-ausente') != ''
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 estado_frota.py semear
+          python3 estado_frota.py restaurar
+          if [ -f .estado-pronto ]; then
+            echo "estado pronto: $(cat .estado-pronto)"
+          else
+            echo "::warning::estado ainda ausente — cache/cofre sem essenciais, declarado"
+          fi
