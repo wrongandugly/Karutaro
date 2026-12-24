@@ -81,7 +81,7 @@ jobs:
       - name: Baixa o banco menor do cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
-        run: python3 empresa/cofre_empresa.py --baixar-limpeza
+        run: python3 empresa/cofre_empresa.py --baixar-limpeza --baixar-so banhos/fila.json,banhos/fila-cafes.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -93,6 +93,12 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m banhos.teste_preco_imagem
+      - name: Mescla candidatos na fila (repo e a copia viva)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m banhos.teste_mescla
+          python3 -m banhos.mescla
       - name: Leitor roda a fatia de banhos
         env:
           PYTHONDONTWRITEBYTECODE: '1'
