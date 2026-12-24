@@ -1,0 +1,109 @@
+{
+ "kind": "fato",
+ "want_number": 418,
+ "want_what": "道の駅 飯高駅 (三重県松阪市)",
+ "swept_at": "2026-12-05T11:37:35+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 05/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho ou onsen?"
+  },
+  {
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
+  },
+  {
+   "id": "closed",
+   "label": "Estação está fechada?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "飯高駅",
+   "criterio": "dog",
+   "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "RVパーク、ドッグラン、コテージ",
+   "tipo": "fragmento",
+   "acao": "confirmado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "飯高駅",
+   "url": "https://www.cbr.mlit.go.jp/michinoeki/mie/mie01.html",
+   "domain": "www.cbr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "RVパーク、ドッグラン、コテージ"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9：00～18：00（販売所）10：00～20：00（温泉館入湯受付）"
+    }
+   ],
+   "read_at": "2026-12-05T11:37:35+09:00",
+   "read_pages": [
+    "https://www.cbr.mlit.go.jp/michinoeki/mie/mie01.html"
+   ],
+   "endereco": "三重県松阪市飯高町宮前177"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【飯高駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {},
+ "eye_calls": 2,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": false
+ }
+}

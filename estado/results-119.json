@@ -1,0 +1,154 @@
+{
+ "kind": "fato",
+ "want_number": 119,
+ "want_what": "道の駅 Ｒ２９０とちお (新潟県長岡市)",
+ "swept_at": "2026-12-13T20:09:43+09:00",
+ "fits": [],
+ "fits_total": 2,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 2,
+ "rejected": 0,
+ "notes": [
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 13/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  }
+ ],
+ "passada": "completa",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "onsen",
+   "label": "Tem banho/onsen e quanto custa?"
+  },
+  {
+   "id": "shachuu",
+   "label": "Há regras sobre dormir no carro?"
+  },
+  {
+   "id": "dog",
+   "label": "Cachorro pode entrar? Tem dog run?"
+  },
+  {
+   "id": "status",
+   "label": "Está fechada ou em reforma?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "道の駅R290とちお",
+   "criterio": "onsen",
+   "pergunta": "駅内または隣接施設に温泉や浴室はありますか？料金はどのくらいですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅R２９０とちお",
+   "url": "https://r290tochio.jp/",
+   "domain": "r290tochio.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "毎日９時より営業しておりますので是非お立ち寄りくださいね。"
+    }
+   ],
+   "read_at": "2026-12-13T20:09:43+09:00",
+   "read_pages": [
+    "https://r290tochio.jp/"
+   ],
+   "endereco": "】 　〒940-0233　新潟県長岡市栃尾宮沢1764 【無料駐車場】 　普通車74台　大型6台"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅R290とちお",
+   "url": "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html",
+   "domain": "www.city.nagaoka.niigata.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho/onsen e quanto custa?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "shachuu",
+     "label": "Há regras sobre dormir no carro?",
+     "verdict": "sim",
+     "quote": "夜間駐車の際は騒音等迷惑行為はしないでください。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar? Tem dog run?",
+     "verdict": "nao",
+     "quote": "館内へはペットを連れて入場できません。（介助犬等は可）"
+    },
+    {
+     "criterion": "status",
+     "label": "Está fechada ou em reforma?",
+     "verdict": "nao",
+     "quote": "営業時間：午前9時～午後5時（季節により変更あり）"
+    }
+   ],
+   "read_at": "2026-12-13T20:09:43+09:00",
+   "read_pages": [
+    "https://www.city.nagaoka.niigata.jp/shisetsu/kankou/r-tochio.html",
+    "https://www.city.nagaoka.niigata.jp/shisei/cate05/annai.html",
+    "https://www.city.nagaoka.niigata.jp/other/accessibility.html",
+    "https://www.city.nagaoka.niigata.jp/shisei/cate05/ao-re/access.html"
+   ],
+   "endereco": "変更・戸籍届出、マイナンバーカード窓口）"
+  }
+ ],
+ "answered": 2,
+ "verdict": [
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅R２９０とちお】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: NÃO DIZ · Cachorro pode entrar Tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
+  "【道の駅R290とちお】 Tem banho/onsen e quanto custa: NÃO DIZ · Há regras sobre dormir no carro: PODE · Cachorro pode entrar Tem dog run: NÃO PODE · Está fechada ou em reforma: NÃO PODE"
+ ],
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 3,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}
