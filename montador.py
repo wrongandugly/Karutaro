@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Cota Supabase 402 (2026-12-24): turno degradado declarado.
 """Montador de ondas do Karutaro (michi-no-eki).
 
 Mantem a fila de cacadas de fatos (wants.json) alimentada SEM o Jarbas:
