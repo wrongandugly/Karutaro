@@ -38,22 +38,15 @@ jobs:
           key: cofre-banco-${{ github.run_id }}
           restore-keys: |
             cofre-banco-
-      - name: Baixa o banco do cofre da empresa
-        env:
-          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
-        run: python3 empresa/cofre_empresa.py --baixar-banco
-      - name: Baixa o banco menor do cofre da empresa
-        env:
-          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
-        run: python3 empresa/cofre_empresa.py --baixar-limpeza
-      - name: Cofre restrito? (cota 402 degrada declarado)
-        id: cofre
+      - name: Restaura o estado publico do ramo estado-frota (opcao A, sem cofre)
+        id: estado
         run: |
-          if [ -f .cofre-restrito ]; then
-            echo "restrito=sim" >> "$GITHUB_OUTPUT"
-            echo "::warning::Cofre Supabase restrito por cota (402) — turno degradado, passos do banco pulados"
+          python3 estado_frota.py restaurar
+          if [ -f .estado-pronto ]; then
+            echo "pronto=sim" >> "$GITHUB_OUTPUT"
           else
-            echo "restrito=nao" >> "$GITHUB_OUTPUT"
+            echo "pronto=nao" >> "$GITHUB_OUTPUT"
+            echo "::warning::Estado publico ausente/incompleto — turno degradado declarado, passos do banco pulados"
           fi
       - uses: actions/setup-python@v5
         with:
@@ -84,13 +77,14 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: python3 intake.py
-      - name: Intake do banco (Supabase ->)
-        if: steps.cofre.outputs.restrito != 'sim'
+      - name: Intake do banco (Supabase ->, 402 degrada declarado)
+        if: steps.estado.outputs.pronto == 'sim'
+        continue-on-error: true
         env:
           SUPABASE_AGAINDEX_SECRET: ${{ secrets.SUPABASE_AGAINDEX_SECRET }}
         run: python3 intake_sb.py
       - name: A cacada
-        if: steps.cofre.outputs.restrito != 'sim'
+        if: steps.estado.outputs.pronto == 'sim'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -120,11 +114,12 @@ jobs:
           python3 licoes.py refletir
           python3 licoes.py portao
           python3 licoes.py canary
-      - name: Sobe o banco pro cofre da empresa
-        if: steps.cofre.outputs.restrito != 'sim'
-        env:
-          SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}
-        run: python3 empresa/cofre_empresa.py --subir-banco
+      - name: Salva o estado publico no ramo estado-frota (mescla 3 vias)
+        if: steps.estado.outputs.pronto == 'sim'
+        run: |
+          git config user.name "karutaro"
+          git config user.email "karutaro@wrongandugly.local"
+          python3 estado_frota.py salvar "caca: estado publico atualizado"
       - name: Grava o caderno
         if: always()
         run: |
