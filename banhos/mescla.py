@@ -9,6 +9,8 @@ fila.json e fila-cafes.json), tira quem ja esta na fila, quem ja
 tem ficha e quem ja foi lido/estacionado, e acrescenta os novos
 em banhos/fila.json.
 
+Fila reconstruida do repo quando o cofre esta restrito
+(2026-12-24, cota 402): o leitor roda a mescla antes de ler.
 DESCOBERTA apenas: nenhum fato entra aqui — a leitura confirma
 tudo na pagina oficial de cada casa (regra da casa).
 
