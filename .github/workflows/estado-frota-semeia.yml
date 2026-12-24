@@ -65,5 +65,5 @@ jobs:
           if [ -f .estado-pronto ]; then
             echo "estado pronto: $(cat .estado-pronto)"
           else
-            echo "::warning::estado ainda ausente — cache/cofre sem essenciais, declarado"
+            echo "::warning::estado ainda ausente: $(tail -4 /tmp/semeia.log | tr '\n' ' ') | disco: $(ls facts.json wants.json biblioteca/michi/base.json 2>&1 | tr '\n' ' ')"
           fi
