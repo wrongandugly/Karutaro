@@ -116,9 +116,22 @@ def main():
     ok("divergência registrada nesta ficha no campo" in pagina,
        "divergência nomeia o campo")
     ok("[AGREGADOR]" in pagina, "selo AGREGADOR aparece na página")
-    ok("¥100</b> (adulto)" not in pagina
-       and "¥3,500</b> (adulto)" not in pagina,
-       "preço fora de contexto não aparece como adulto")
+    # Escopo (2026-12-24): ¥3.500 virou entrada legitima de
+    # adulto em Niigata (Hotel Fujiya, trecho "大人 3,500 円") e
+    # o teste global derrubou o leitor. O defeito e da ficha
+    # Zuisho (taxa noturna) e Trip7 (ingresso de esqui): nelas,
+    # e so nelas, o valor fora de contexto nao e adulto.
+    for fid, valor in (("zuisho", 100),
+                       ("places-25574637598873345", 3500)):
+        f = next((x for x in fichas.values() if x.get("id") == fid), {})
+        adulto = (f.get("ficha", {}).get("preco_adulto") or {})
+        ok(adulto.get("valor") != valor,
+           f"preço fora de contexto não é adulto em {fid}")
+    fujiya = next((x for x in fichas.values()
+                   if x.get("id") == "niigata-61e02077f5"), {})
+    ok((fujiya.get("ficha", {}).get("preco_adulto") or {})
+       .get("valor") == 3500,
+       "¥3.500 legítimo de adulto continua publicado")
 
     if _falhas:
         print(f"\n{len(_falhas)} FALHA(S) DE CONFIANÇA")
