@@ -335,6 +335,11 @@ def salvar(mensagem):
                 "ramo": RAMO,
                 "arquivos": manifesto,
                 "auditoria_suspeitos": auditoria,
+                "reconstrucao": (json.loads(
+                    (RAIZ / ".estado-reconstrucao.json")
+                    .read_bytes())
+                    if (RAIZ / ".estado-reconstrucao.json")
+                    .is_file() else None),
                 "ficou_no_cofre": (
                     "gabarito JVGT/Ground Truth, banco bruto fora "
                     "da allowlist (procedimentos, avaliacao, "
@@ -479,11 +484,16 @@ def main():
         faltam = [e for e in ESSENCIAIS
                   if not (RAIZ / e).is_file()]
         if faltam:
+            semear_historico()
+            faltam = [e for e in ESSENCIAIS
+                      if not (RAIZ / e).is_file()]
+        if faltam:
             print(f"estado-frota: AVISO DEGRADADO — semeadura "
                   f"sem essenciais {faltam} (cache vazio e cofre "
                   f"travado?); nada sobe, nada inventado")
             return 0
         reconstruir_results()
+        reconstruir_complemento()
         return salvar("estado-frota: semeadura do estado publico "
                       "(opcao A, cofre 402)")
     if cmd == "reconciliar":
@@ -511,3 +521,214 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# --- Reconstrucao declarada (cofre travado, cache vazio) ---
+# Provado 2026-12-24: cache cofre-banco so guarda ~19 KB (turnos
+# degradados salvaram cache quase vazio e os cheios sairam) e o
+# cofre responde 402. O estado real mais novo fora do cofre e o
+# historico do proprio repo: commit pai da limpeza de 14/12
+# (797 fichas montadas; publicadas hoje: 900). Semeadura =
+# historico real + complemento reconstruido da pagina publicada
+# (fichas com leitura que o historico nao cobre, marcadas
+# _reconstruido, citacoes vazias declaradas) + wants/fila pras
+# estacoes ainda nao lidas. Cobertura e residuo vao pro
+# manifesto; quando o cofre voltar, reconciliar mescla sem perda
+# (o estado do cofre, mais novo, entra pela uniao/fatos canonicos
+# e as reconstruidas sao substituidas pela leitura real na
+# proxima montagem que as cobrir).
+SHA_HISTORICO = "0003d19dc4b1a0e691aeb5cd8f7b8d82812ffd02"
+
+
+def semear_historico(sha=SHA_HISTORICO):
+    r = _git("fetch", "origin", sha, ok=(0, 128))
+    if r.returncode != 0:
+        print("estado-frota: historico inacessivel — semeadura "
+              "sem ele, declarado")
+        return 0
+    lista = _git("ls-tree", "-r", "--name-only", sha).stdout
+    extraidos = 0
+    for rel in lista.splitlines():
+        if not permitido(rel) or (RAIZ / rel).is_file():
+            continue
+        dados = subprocess.run(
+            ["git", "show", f"{sha}:{rel}"], cwd=RAIZ,
+            capture_output=True).stdout
+        if not dados:
+            continue
+        destino = RAIZ / rel
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(dados)
+        extraidos += 1
+    print(f"estado-frota: historico {sha[:8]} extraiu "
+          f"{extraidos} arquivos da allowlist")
+    return extraidos
+
+
+def _pagina_data():
+    pagina = RAIZ / "diretorio/michi-no-eki.html"
+    if not pagina.is_file():
+        return None
+    m = re.search(r"const DATA = (\{.*?\});\n",
+                  pagina.read_text(encoding="utf-8"), re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def reconstruir_complemento():
+    data = _pagina_data()
+    if not data:
+        print("estado-frota: pagina sem DATA — complemento "
+              "pulado, declarado")
+        return {}
+    # Cobertura do estado local: ondas + facts oficiais (via wants)
+    cobertas = set()
+    for caminho in glob.glob(
+            str(RAIZ / "biblioteca/michi/ondas/*.json")):
+        if "reconstruidas" in caminho:
+            continue
+        try:
+            onda = json.loads(Path(caminho).read_bytes())
+        except Exception:
+            continue
+        for rec in onda.get("stations") or []:
+            cobertas.add((_norm(rec.get("muni")),
+                          _norm(rec.get("name"))))
+    wants = []
+    if (RAIZ / "wants.json").is_file():
+        wants = json.loads((RAIZ / "wants.json").read_bytes())
+    por_numero = {w.get("number"): w for w in wants
+                  if isinstance(w, dict)}
+    facts_cobertos = set()
+    if (RAIZ / "facts.json").is_file():
+        for it in json.loads((RAIZ / "facts.json").read_bytes()):
+            if isinstance(it, dict) and \
+                    it.get("layer") == "oficial":
+                facts_cobertos.add(it.get("want_number"))
+    for wn in facts_cobertos:
+        w = por_numero.get(wn) or {}
+        mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                      w.get("what") or "")
+        if mm:
+            parens = mm.group(2)
+            muni = re.sub(r"^.{2,3}[都道府県]", "", parens)
+            cobertas.add((_norm(muni), _norm(mm.group(1))))
+    # Fichas publicadas com leitura fora da cobertura -> onda
+    # reconstruida (veredito publicado, citacao vazia declarada)
+    reconstruidas = []
+    publicadas = 0
+    for pref in data.get("prefs") or []:
+        for st in pref.get("stations") or []:
+            if not st.get("v"):
+                continue
+            publicadas += 1
+            if (_norm(st.get("m")), _norm(st.get("n"))) in cobertas:
+                continue
+            v = st["v"]
+            lido = None
+            mm = re.match(r"(\d{2})/(\d{2})/(\d{4})",
+                          v.get("lido") or "")
+            if mm:
+                lido = f"{mm.group(3)}-{mm.group(2)}-{mm.group(1)}"
+            reconstruidas.append({
+                "name": st.get("n"), "muni": st.get("m"),
+                "banho": v.get("b"),
+                "especialidade": v.get("e"),
+                "cenario": v.get("c"), "hours": v.get("h"),
+                "quotes": {"onsen": "", "car_sleep": "",
+                           "dog": "", "status": ""},
+                "rv_park": None,
+                "shachuhaku_proibido": v.get("proib"),
+                "shachuhaku": v.get("shach"),
+                "pet": v.get("pet"), "fechamento": v.get("fech"),
+                "source": v.get("src") or st.get("u") or "",
+                "lido_em": lido, "passada": v.get("passada"),
+                "formato": v.get("formato"),
+                "pendente": v.get("pend"),
+                "_reconstruido": {
+                    "fonte": "diretorio/michi-no-eki.html "
+                             "publicado (veredito sem citacao)",
+                    "motivo": "estado so no cofre 402 e no "
+                              "historico de 2026-12-13 (797/900)",
+                    "em": datetime.now(timezone.utc).isoformat()},
+            })
+    destino = RAIZ / ("biblioteca/michi/ondas/"
+                      "reconstruidas-2026-12-24.json")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(
+        {"gerado_em": datetime.now(timezone.utc).date().isoformat(),
+         "nota_geral": "Fichas reconstruidas da pagina publicada "
+                       "em 2026-12-24 (cofre Supabase 402); "
+                       "veredito publicado, citacoes vazias "
+                       "declaradas ate a reconciliacao com o cofre.",
+         "stations": reconstruidas},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    # Wants pras estacoes do cadastro sem want e sem leitura
+    # publicada + fila leve pras nao cobertas
+    lidas = {(_norm(st.get("m")), _norm(st.get("n")))
+             for pref in data.get("prefs") or []
+             for st in pref.get("stations") or [] if st.get("v")}
+    tem_want = set()
+    for w in wants:
+        mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                      w.get("what") or "")
+        if mm:
+            muni = re.sub(r"^.{2,3}[都道府県]", "", mm.group(2))
+            tem_want.add((_norm(muni), _norm(mm.group(1))))
+    novos_wants = 0
+    proximo = max([w.get("number") or 0 for w in wants],
+                  default=0) + 1
+    cadastro_p = RAIZ / "cadastro-michi.json"
+    if cadastro_p.is_file():
+        for c in json.loads(cadastro_p.read_bytes()):
+            chave = (_norm(c.get("loc")), _norm(c.get("name")))
+            if chave in tem_want or chave in lidas:
+                continue
+            wants.append({
+                "number": proximo,
+                "what": f"道の駅 {c.get('name')} "
+                        f"({c.get('pref')}{c.get('loc')})",
+                "ceiling": None,
+                "details": "Fila reconstruida 2026-12-24 (cofre "
+                           "402): leia a pagina oficial e "
+                           "responda banho/pernoite/pet/"
+                           "fechamento com citacao literal.",
+                "deadline": None, "active": True, "kind": "fato",
+                "origem": "fila-estacoes-reconstruida",
+                "estado": "ativa",
+                "_reconstruido": True})
+            tem_want.add(chave)
+            proximo += 1
+            novos_wants += 1
+        (RAIZ / "wants.json").write_text(
+            json.dumps(wants, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+    leve = []
+    if (RAIZ / "leve.json").is_file():
+        try:
+            leve = json.loads((RAIZ / "leve.json").read_bytes())
+        except Exception:
+            leve = []
+    fila = list(leve)
+    for w in wants:
+        mm = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                      w.get("what") or "")
+        if not mm or w.get("number") in facts_cobertos:
+            continue
+        muni = re.sub(r"^.{2,3}[都道府県]", "", mm.group(2))
+        chave = (_norm(muni), _norm(mm.group(1)))
+        if chave in lidas or chave in cobertas:
+            continue
+        if w.get("number") not in fila:
+            fila.append(w.get("number"))
+    (RAIZ / "leve.json").write_text(json.dumps(fila),
+                                    encoding="utf-8")
+    resumo = {"publicadas_com_leitura": publicadas,
+              "fichas_reconstruidas": len(reconstruidas),
+              "wants_novos_reconstruidos": novos_wants,
+              "fila_leve": len(fila),
+              "fonte_historico": SHA_HISTORICO}
+    (RAIZ / ".estado-reconstrucao.json").write_text(
+        json.dumps(resumo, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    print(f"estado-frota: complemento reconstruido {resumo}")
+    return resumo
