@@ -1,0 +1,100 @@
+{
+ "kind": "fato",
+ "want_number": 782,
+ "want_what": "道の駅 みやま (福岡県みやま市)",
+ "swept_at": "2026-12-25T19:52:37+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "banho",
+   "label": "Existe banho no local?"
+  },
+  {
+   "id": "pernoite",
+   "label": "É permitido pernoitar (車中泊)?"
+  },
+  {
+   "id": "pet",
+   "label": "É permitido entrar com animais de estimação?"
+  },
+  {
+   "id": "fechamento",
+   "label": "Quais são os horários ou dias de fechamento?"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅 みやま",
+   "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/miyama/miyama.html",
+   "domain": "www.qsr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Existe banho no local?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pernoite",
+     "label": "É permitido pernoitar (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "É permitido entrar com animais de estimação?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Quais são os horários ou dias de fechamento?",
+     "verdict": "nao",
+     "quote": "特産品直売所　9：00～18：00\nフードコート　　 9：00～18：00\n休館日 \n1月1日～1月4日"
+    }
+   ],
+   "read_at": "2026-12-25T19:52:37+09:00",
+   "read_pages": [
+    "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/miyama/miyama.html"
+   ],
+   "endereco": "福岡県みやま市瀬高町大江２３２８番地"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅 みやま】 Existe banho no local: NÃO DIZ · É permitido pernoitar (車中泊): NÃO DIZ · É permitido entrar com animais de estimação: NÃO DIZ · Quais são os horários ou dias de fechamento: NÃO PODE"
+ ],
+ "eye_errors": {
+  "gemini": "HTTPError code=503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}",
+  "openrouter": "HTTPError code=404: HTTP Error 404: Not Found"
+ },
+ "eye_calls": 2,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": false
+ }
+}
