@@ -61,17 +61,4 @@ jobs:
         run: |
           git config user.name "codigo-bot"
           git config user.email "codigo@againdex"
-          git add codigo/RELATORIO.md codigo/resultado.json
-          if git diff --cached --quiet; then
-            echo "placar sem mudança"
-            exit 0
-          fi
-          git commit -m "codigo: placar da ronda do vigia"
-          for tentativa in 1 2; do
-            if git push; then
-              exit 0
-            fi
-            git checkout -- .
-            git pull --rebase
-          done
-          git push
+          python3 salva.py "codigo: placar da ronda do vigia" codigo/RELATORIO.md codigo/resultado.json

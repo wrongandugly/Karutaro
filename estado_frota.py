@@ -205,7 +205,7 @@ def restaurar():
     AUSENTE.unlink(missing_ok=True)
     tmp, _ref = _worktree_ramo()
     if tmp is None:
-        AUSENTE.write_text("ramo estado-frota nao existe\n")
+        AUSENTE.write_text("ramo estado-frota nao existe\n", encoding="utf-8")
         print("estado-frota: AVISO DEGRADADO — ramo nao existe; "
               "turno segue sem banco, nada inventado")
         return 0
@@ -228,7 +228,8 @@ def restaurar():
         if faltam or not resultados:
             AUSENTE.write_text(
                 f"essenciais faltando: {faltam}; "
-                f"results: {len(resultados)}\n")
+                f"results: {len(resultados)}\n",
+                encoding="utf-8")
             print(f"estado-frota: AVISO DEGRADADO — estado "
                   f"incompleto (faltam {faltam}, "
                   f"{len(resultados)} results); turno segue sem "
@@ -248,7 +249,8 @@ def restaurar():
             base.parent.mkdir(parents=True, exist_ok=True)
             base.write_bytes(dados)
         PRONTO.write_text(
-            f"{len(rels)} arquivos, {len(resultados)} results\n")
+            f"{len(rels)} arquivos, {len(resultados)} results\n",
+            encoding="utf-8")
         print(f"estado-frota: restaurados {len(rels)} arquivos "
               f"({len(resultados)} results) do ramo {RAMO}")
         return 0

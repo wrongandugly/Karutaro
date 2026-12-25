@@ -41,16 +41,4 @@ jobs:
         run: |
           git config user.name "algoritmos-bot"
           git config user.email "algoritmos@againdex"
-          git add algoritmos/painel.json algoritmos/PAINEL.md algoritmos/retratos/
-          if git diff --cached --quiet; then
-            echo "retrato sem mudanca"
-            exit 0
-          fi
-          git commit -m "algoritmos: retrato semanal do painel codigo puro x olho"
-          for tentativa in 1 2; do
-            if git push; then
-              exit 0
-            fi
-            git pull --rebase
-          done
-          git push
+          python3 salva.py "algoritmos: retrato semanal do painel codigo puro x olho" algoritmos/painel.json algoritmos/PAINEL.md algoritmos/retratos

@@ -510,7 +510,20 @@ def regenera_placar(saida_dir=SAIDA_DIR, destino=PLACAR):
     return destino
 
 
+def sondas_ausentes():
+    """Sondas (gabarito) moram no cofre: sem elas baixadas
+    (cofre degradado/cota), a prova degrada DECLARADA em vez
+    de quebrar com FileNotFound (incidente 2026-12-24)."""
+    return [str(c) for _, c in SONDAS if not c.exists()]
+
+
 def main():
+    ausentes = sondas_ausentes()
+    if ausentes:
+        print("DEGRADADO DECLARADO: sondas nao baixadas do "
+              f"cofre ({', '.join(ausentes)}) — prova nao "
+              "aplicada neste turno, nada sobrescrito")
+        return 0
     ap = argparse.ArgumentParser(
         description="Aplica as sondas de procedimentos")
     ap.add_argument("--modelos", default="",

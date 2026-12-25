@@ -290,12 +290,15 @@ def verificar_gravacao_workflows(raiz):
     """Workflow que grava com push cru, sem padrão da frota nem retry.
 
     Push cru = linha de comando (fora de comentário) com `git push`
-    num workflow que não usa salva.py e não tem laço próprio de nova
-    tentativa (`pull --rebase` ou `git fetch` + reaplicar). Quem
-    grava assim perde a corrida quando outro robô publica no meio:
-    o GitHub recusa (fetch first) e a entrega morre. Devolve lista
-    de falhas [{arquivo, motivo}] nomeando o workflow.
+    num workflow que não usa salva.py. Laço próprio de
+    `pull --rebase` NÃO salva: rebase conflita quando o main tocou
+    o mesmo arquivo e a corrida morre igual (codigo.yml,
+    2026-12-25: placar perdido no conflito). Exceção nomeada:
+    procedimentos/toquio reaplicam saídas com mescla própria de
+    fatos (rebase proibido lá por desenho). Devolve lista de
+    falhas [{arquivo, motivo}] nomeando o workflow.
     """
+    EXCECOES = {"procedimentos.yml", "procedimentos-toquio.yml"}
     pasta = raiz / ".github" / "workflows"
     arquivos = sorted(list(pasta.glob("*.yml")) + list(pasta.glob("*.yaml"))) \
         if pasta.exists() else []
@@ -321,12 +324,12 @@ def verificar_gravacao_workflows(raiz):
             continue
         if "git push" not in comandos:
             continue
-        if "pull --rebase" in comandos or "git fetch" in comandos:
+        if caminho.name in EXCECOES:
             continue
         falhas.append({
             "arquivo": str(caminho.relative_to(raiz)),
             "motivo": ("grava com git push cru, sem salva.py (padrão "
-                       "da frota) e sem nova tentativa — perde a "
+                       "da frota) — laço de rebase na mão não cura "
                        "corrida quando outro robô publica no meio"),
         })
     return falhas

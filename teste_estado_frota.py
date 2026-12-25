@@ -96,7 +96,7 @@ try:
     ], ensure_ascii=False), encoding="utf-8")
     feitos = ef.reconstruir_results()
     checa("reconstrói só publicada com leitura", feitos == 1)
-    res = json.loads((tmp / "results-1.json").read_text())
+    res = json.loads((tmp / "results-1.json").read_text(encoding="utf-8"))
     checa("reconstruido marcado e passa portao",
           res["kind"] == "fato" and res["eye"] == "on"
           and not res["parcial"] and "_reconstruido" in res)

@@ -64,16 +64,4 @@ jobs:
         run: |
           git config user.name "diagnostico-bot"
           git config user.email "diagnostico@againdex"
-          git add diagnostico/RELATORIO.md diagnostico/duvidas.json diagnostico/registro.json analise/teste_reparos.py
-          if git diff --cached --quiet; then
-            echo "nada a gravar"
-            exit 0
-          fi
-          git commit -m "diagnostico: relatório da rodada"
-          for tentativa in 1 2 3 4 5; do
-            if git push; then
-              exit 0
-            fi
-            git pull --rebase
-          done
-          git push
+          python3 salva.py "diagnostico: relatório da rodada" diagnostico/RELATORIO.md diagnostico/duvidas.json diagnostico/registro.json analise/teste_reparos.py

@@ -64,19 +64,7 @@ jobs:
         run: |
           git config user.name "revisor-bot"
           git config user.email "revisor@againdex"
-          git add revisor/RELATORIO.md revisor/duvidas.json
-          if git diff --cached --quiet; then
-            echo "nada a gravar"
-            exit 0
-          fi
-          git commit -m "revisor: relatório da rodada"
-          for tentativa in 1 2 3 4 5; do
-            if git push; then
-              exit 0
-            fi
-            git pull --rebase
-          done
-          git push
+          python3 salva.py "revisor: relatório da rodada" revisor/RELATORIO.md revisor/duvidas.json
       - name: Sobe o banco pro cofre da empresa
         env:
           SUPABASE_EMPRESA_SECRET: ${{ secrets.SUPABASE_EMPRESA_SECRET }}

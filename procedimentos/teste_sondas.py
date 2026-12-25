@@ -300,6 +300,16 @@ def main():
     # sondas (gabarito) moram no cofre desde 14/12: sem elas no repo
     # publico, NAO DIZ declarado em vez de vermelho mudo
     import aplicar_sondas as _ap
+    # classe 2026-12-24: sem sonda baixada, main degrada
+    # declarado (0) em vez de FileNotFound
+    verifica("sondas_ausentes nomeia o que falta",
+             isinstance(_ap.sondas_ausentes(), list))
+    if _ap.sondas_ausentes():
+        verifica("main sem cofre degrada declarado",
+                 _ap.main() == 0)
+    if FALHAS:
+        print(f"\n{len(FALHAS)} FALHA(S): {FALHAS}")
+        return 1
     if any(not Path(c).exists() for _, c in _ap.SONDAS):
         print("NÃO DIZ: sondas no cofre, fora do repo público — "
               "suíte roda onde o cofre é baixado")

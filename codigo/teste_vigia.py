@@ -146,18 +146,20 @@ def main():
                  placar["resumo"]["ferramentas_falhas"] == 1,
                  str(placar["resumo"]))
 
-        # Portão gravação crua: push cru reprova; salva.py e laço
-        # próprio de nova tentativa passam (classe da Faxina,
-        # 2026-12-16).
-        verifica("gravação: push cru e salva sem identidade detectados",
-                 len(placar["gravacao_falhas"]) == 2
+        # Portão gravação crua: push cru reprova; laço próprio de
+        # rebase TAMBÉM reprova (codigo.yml 2026-12-25 perdeu o
+        # placar no conflito de rebase); só salva.py passa.
+        verifica("gravação: push cru, rebase na mão e salva sem identidade detectados",
+                 len(placar["gravacao_falhas"]) == 3
+                 and any(f["arquivo"].endswith("com-retry.yml")
+                         for f in placar["gravacao_falhas"])
                  and any(f["arquivo"].endswith("push-cru.yml")
                          for f in placar["gravacao_falhas"])
                  and any(f["arquivo"].endswith("salva-sem-identidade.yml")
                          for f in placar["gravacao_falhas"]),
                  str(placar["gravacao_falhas"]))
         verifica("gravação: resumo conta as falhas",
-                 placar["resumo"]["gravacao_falhas"] == 2,
+                 placar["resumo"]["gravacao_falhas"] == 3,
                  str(placar["resumo"]))
 
         # Portão ordem do tradutor: traduzir antes de montar reprova;
