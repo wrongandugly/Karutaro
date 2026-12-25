@@ -2,19 +2,19 @@
  "kind": "fato",
  "want_number": 583,
  "want_what": "道の駅 こんだ温泉ぬくもりの郷 (兵庫県丹波篠山市)",
- "swept_at": "2026-12-25T13:47:09+09:00",
+ "swept_at": "2026-12-25T14:17:39+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
  ],
@@ -22,7 +22,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -45,7 +45,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
+ "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
  "armadilha": [
   {
    "lugar": "道の駅「こんだ温泉ぬくもりの郷」",
@@ -54,6 +54,16 @@
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
    "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅 こんだ温泉ぬくもりの郷",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉・足湯",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
@@ -90,7 +100,7 @@
      "quote": "本日営業日"
     }
    ],
-   "read_at": "2026-12-25T13:47:09+09:00",
+   "read_at": "2026-12-25T14:17:39+09:00",
    "read_pages": [
     "https://yume-konda.com/",
     "https://yume-konda.com/faq/",
@@ -130,7 +140,7 @@
      "quote": "オープン予定：令和８年度"
     }
    ],
-   "read_at": "2026-12-25T13:47:09+09:00",
+   "read_at": "2026-12-25T14:17:39+09:00",
    "read_pages": [
     "https://www.kinki-michinoeki.com/news/%E9%81%93%E3%81%AE%E9%A7%85%E3%80%8C-%E3%81%93%E3%82%93%E3%81%A0%E6%B8%A9%E6%B3%89%E3%81%AC%E3%81%8F%E3%82%82%E3%82%8A%E3%81%AE%E9%83%B7-%E3%80%8D%E3%81%8C%E6%96%B0%E3%81%9F%E3%81%AB%E7%99%BB%E9%8C%B2/",
     "https://yume-konda.com/"
@@ -142,6 +152,45 @@
    "name": "道の駅 こんだ温泉ぬくもりの郷",
    "url": "https://michinoeki.netaful.jp/station/konda-onsen-nukumori-no-sato/",
    "domain": "michinoeki.netaful.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "2027年春開業予定 道の駅としての開業前です。現在は温泉施設として営業中で、営業時間・休館日・設備は温泉施設の情報を載せています。"
+    }
+   ],
+   "read_at": "2026-12-25T14:17:39+09:00",
+   "read_pages": [
+    "https://michinoeki.netaful.jp/station/konda-onsen-nukumori-no-sato/",
+    "https://onsen.netaful.jp/"
+   ],
+   "endereco": "📍 兵庫県丹波篠山市今田町今田新田21番地10     営業時間  10:00～21:00    休"
+  },
+  {
+   "layer": "oficial",
+   "name": "こんだ温泉ぬくもりの郷",
+   "url": "https://michikeru.com/kondaonsennukumorinosato/",
+   "domain": "michikeru.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -165,15 +214,14 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "現在は温泉施設として営業中で、営業時間・休館日・設備は温泉施設の情報を載せています。"
+     "quote": "道の駅は未開業"
     }
    ],
-   "read_at": "2026-12-25T13:47:09+09:00",
+   "read_at": "2026-12-25T14:17:39+09:00",
    "read_pages": [
-    "https://michinoeki.netaful.jp/station/konda-onsen-nukumori-no-sato/",
-    "https://onsen.netaful.jp/"
+    "https://michikeru.com/kondaonsennukumorinosato/"
    ],
-   "endereco": "📍 兵庫県丹波篠山市今田町今田新田21番地10     営業時間  10:00～21:00    休"
+   "endereco": "〒669-2153 兵庫県丹波篠山市今田町今田新田21番地10"
   },
   {
    "layer": "oficial",
@@ -202,25 +250,24 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "工事期間 令和8年7月1日～令和9年1月16日"
     }
    ],
-   "read_at": "2026-12-25T13:47:09+09:00",
+   "read_at": "2026-12-25T14:17:39+09:00",
    "read_pages": [
     "https://www.city.tambasasayama.lg.jp/soshikikarasagasu/chiikiseibika/28330.html"
    ]
   }
  ],
- "answered": 3,
+ "answered": 5,
  "verdict": [
-  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【こんだ薬師温泉ぬくもりの郷】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅「こんだ温泉ぬくもりの郷」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅 こんだ温泉ぬくもりの郷】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
  "eye_calls": 7,
