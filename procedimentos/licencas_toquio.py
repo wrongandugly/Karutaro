@@ -75,6 +75,12 @@ def rodar(base, buscar_fn=coleta.buscar, hoje=None):
 
 def main(argv=None):
     base = Path(__file__).resolve().parent
+    # Cofre degradado (402/cota): arquivo do cofre nao baixado
+    # degrada DECLARADO, nunca FileNotFound (classe 2026-12-25).
+    if not (base / "fontes-toquio.json").exists():
+        print("DEGRADADO DECLARADO: cofre nao baixado "
+              "(fontes-toquio.json) — turno nao roda, nada sobrescrito")
+        return 0
     fichas = rodar(base)
     for orgao, e in fichas:
         print(f"licencas-toquio [{orgao}]: "

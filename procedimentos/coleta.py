@@ -430,6 +430,12 @@ def rodar(base, nomes=None, buscar_fn=buscar):
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     base = Path(__file__).resolve().parent
+    # Cofre degradado (402/cota): arquivo do cofre nao baixado
+    # degrada DECLARADO, nunca FileNotFound (classe 2026-12-25).
+    if not (base / "fontes.json").exists():
+        print("DEGRADADO DECLARADO: cofre nao baixado "
+              "(fontes.json) — turno nao roda, nada sobrescrito")
+        return 0
     for plano_nome, stats, estacionados in rodar(
             base, argv or None):
         print(f"procedimentos [{plano_nome}]: {stats['fatos']} "

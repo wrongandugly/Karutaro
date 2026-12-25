@@ -821,6 +821,15 @@ def main(argv=None):
                     help="grava o JSON da comparação (modo "
                          "seco)")
     args = ap.parse_args(argv)
+    # Cofre degradado (402/cota): arquivo do cofre nao baixado
+    # degrada DECLARADO, nunca FileNotFound (classe 2026-12-25).
+    faltam = [n for n in ("fatos.json", "sonda-gyoda.json")
+              if not (AQUI / n).exists()]
+    if faltam:
+        print("DEGRADADO DECLARADO: cofre nao baixado "
+              f"({', '.join(faltam)}) — fabrica nao roda "
+              "neste turno, nada sobrescrito")
+        return 0
     fatos = _fatos()
     sonda_path = AQUI / "sonda-gyoda.json"
     sonda = json.loads(sonda_path.read_text(encoding="utf-8"))

@@ -661,6 +661,12 @@ def rodar(base, buscar_fn=None, buscar_bytes_fn=None, hoje=None):
 
 def main(argv=None):
     base = Path(__file__).resolve().parent
+    # Cofre degradado (402/cota): arquivo do cofre nao baixado
+    # degrada DECLARADO, nunca FileNotFound (classe 2026-12-25).
+    if not (base / "fontes-toquio.json").exists():
+        print("DEGRADADO DECLARADO: cofre nao baixado "
+              "(fontes-toquio.json) — turno nao roda, nada sobrescrito")
+        return 0
     resumo, sonda = rodar(base)
     t = resumo["totais"]
     print(f"procedimentos [toquio]: {t['fatos']} fatos "

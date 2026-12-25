@@ -462,6 +462,19 @@ def teste_licenca_campos_aditivos_nao_quebram():
         "termos_restringem", "nao_diz_licenca")
 
 
+def teste_cofre_degradado():
+    # classe 2026-12-25: sem arquivo do cofre, cada entrada
+    # degrada declarado (0), nunca FileNotFound
+    from pathlib import Path
+    base = Path(__file__).resolve().parent
+    if (base / "fontes.json").exists():
+        return  # cofre baixado: guarda nao dispara
+    import procedimentos.coleta as coleta
+    import procedimentos.licencas as licencas
+    assert coleta.main([]) == 0
+    assert licencas.main([]) == 0
+
+
 def main():
     testes = [teste_esquema, teste_portao_citacao, teste_camadas,
               teste_estaciona_pdf, teste_vencimento_fiscal,
@@ -473,7 +486,8 @@ def main():
               teste_licenca_dado_aberto_sem_licenca_nao_chuta,
               teste_licenca_titulo_nao_eh_citacao,
               teste_licenca_portal_declarado_nao_funde_vereditos,
-              teste_licenca_campos_aditivos_nao_quebram]
+              teste_licenca_campos_aditivos_nao_quebram,
+              teste_cofre_degradado]
     for t in testes:
         t()
         print(f"ok: {t.__name__}")
