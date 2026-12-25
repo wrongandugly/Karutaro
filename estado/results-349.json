@@ -2,20 +2,30 @@
  "kind": "fato",
  "want_number": 349,
  "want_what": "道の駅 やどりきテラス　清流の里 (神奈川県足柄上郡松田町)",
- "swept_at": "2026-12-25T11:21:26+09:00",
+ "swept_at": "2026-12-25T11:47:16+09:00",
  "fits": [],
- "fits_total": 0,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 0,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "ENTREGA PARCIAL: a caça parou no meio deste QUERO — o que já foi lido está aqui, e o robô relê o QUERO inteiro no próximo turno."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
  ],
- "sources": [],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 2
+  }
+ ],
  "passada": "completa",
  "eye": "on",
  "criteria": [
@@ -36,18 +46,30 @@
    "label": "Estação está fechada?"
   }
  ],
+ "places_quarentena": [
+  {
+   "name": "道の駅",
+   "motivo": "nome_generico",
+   "url": "https://town.matsuda.kanagawa.jp/site/kankou-sub/center.html"
+  },
+  {
+   "name": "山里に道の駅、課題も山積「やどりきテラス」、神奈川・松田 ...朝日新聞https://www.asahi.com>articles",
+   "motivo": "url_no_nome",
+   "url": "https://www.asahi.com/articles/ASVCG3V1XVCGULOB00VM.html"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
-   "name": "道の駅",
-   "url": "https://town.matsuda.kanagawa.jp/site/kankou-sub/center.html",
-   "domain": "town.matsuda.kanagawa.jp",
+   "name": "道の駅やどりきテラス 清流の里",
+   "url": "https://area.jaf.or.jp/special/2026/lp/kanto/kanagawa/1709/matsuda",
+   "domain": "area.jaf.or.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "入浴料：町内　500円、町外　1,000円"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -65,20 +87,144 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日 毎週月曜日の午後と火曜日、祝日の翌日 年末年始（12月28日～1月3日）"
+     "quote": "◆定休日 \n毎週月曜日の午後と火曜日、祝日の翌日\n年末年始（12月28日～1月3日）\n◆営業時間　（入浴施設営業時間）\n営業日：土曜日、日曜日、祝日 \n時間：13時00分～16時00分（最終入場：15時30分）"
     }
    ],
-   "read_at": "2026-12-25T11:21:26+09:00",
+   "read_at": "2026-12-25T11:47:16+09:00",
    "read_pages": [
-    "https://town.matsuda.kanagawa.jp/site/kankou-sub/center.html",
-    "https://town.matsuda.kanagawa.jp/site/userguide/",
-    "https://town.matsuda.kanagawa.jp/site/userguide/11.html",
-    "https://town.matsuda.kanagawa.jp/site/kankou-sub/access.html"
+    "https://area.jaf.or.jp/special/2026/lp/kanto/kanagawa/1709/matsuda"
    ],
    "endereco": "神奈川県足柄上郡松田町寄3415"
+  },
+  {
+   "layer": "oficial",
+   "name": "やどりきテラス",
+   "url": "https://yadoriki.com/access/",
+   "domain": "yadoriki.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-25T11:47:16+09:00",
+   "read_pages": [
+    "https://yadoriki.com/access/",
+    "https://yadoriki.com/wp-content/uploads/2026/09/miyama_gr_cautions202609.pdf",
+    "https://yadoriki.com/yadoriki-terrace/spa/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅やどりきテラス清流の里",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%84%E3%81%A9%E3%82%8A%E3%81%8D%E3%83%86%E3%83%A9%E3%82%B9%E6%B8%85%E6%B5%81%E3%81%AE%E9%87%8C",
+   "domain": "ja.wikipedia.org",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "入浴施設 ・ サウナ （一般利用者：土・日・祝日の13:00~16:00、最終入場は15:30）"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間\n9:00~17:00"
+    }
+   ],
+   "read_at": "2026-12-25T11:47:16+09:00",
+   "read_pages": [
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%84%E3%81%A9%E3%82%8A%E3%81%8D%E3%83%86%E3%83%A9%E3%82%B9%E6%B8%85%E6%B5%81%E3%81%AE%E9%87%8C"
+   ],
+   "endereco": "\":{\"wt\":\"[[寄 (松田町)|寄]]3415番地\"},\"座標\":{\"wt\":\"\"},\"国土交"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=5",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
+    }
+   ],
+   "read_at": "2026-12-25T11:47:16+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=6&single_name=5",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒258-0001　神奈川県足柄上郡松田町寄3415番地"
   }
  ],
- "parcial": true,
- "eye_error": "parcial",
- "answered": 1
+ "answered": 1,
+ "verdict": [
+  "Li 2 páginas oficiais — 1 respondeu às suas perguntas.",
+  "【道の駅やどりきテラス 清流の里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+ ],
+ "eye_errors": {
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+ },
+ "eye_calls": 8,
+ "sinais_dificeis": {
+  "fetch_falhas": 1,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
 }
