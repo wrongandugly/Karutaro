@@ -1,0 +1,124 @@
+{
+ "kind": "fato",
+ "want_number": 803,
+ "want_what": "道の駅 遣唐使ふるさと館 (長崎県五島市)",
+ "swept_at": "2026-12-26T00:47:50+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 26/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "banho",
+   "label": "Tem banho disponível?"
+  },
+  {
+   "id": "pernoite",
+   "label": "É possível pernoitar?"
+  },
+  {
+   "id": "pet",
+   "label": "Permite animais de estimação?"
+  },
+  {
+   "id": "fechamento",
+   "label": "Está fechado?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "道の駅 遣唐使ふるさと館",
+   "criterio": "banho",
+   "pergunta": "入浴施設はありますか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅 遣唐使ふるさと館",
+   "criterio": "pernoite",
+   "pergunta": "宿泊は可能ですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado_sem_olho"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅 遣唐使ふるさと館",
+   "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kentoushi/kentoushi.html",
+   "domain": "www.qsr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Tem banho disponível?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "pernoite",
+     "label": "É possível pernoitar?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado_sem_olho"
+    },
+    {
+     "criterion": "pet",
+     "label": "Permite animais de estimação?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Está fechado?",
+     "verdict": "nao",
+     "quote": "12月29日～1月3日"
+    }
+   ],
+   "read_at": "2026-12-26T00:47:50+09:00",
+   "read_pages": [
+    "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kentoushi/kentoushi.html"
+   ],
+   "endereco": "長崎県五島市三井楽町濱ノ畔3150番地1"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅 遣唐使ふるさと館】 Tem banho disponível: NÃO DIZ · É possível pernoitar: NÃO DIZ · Permite animais de estimação: NÃO DIZ · Está fechado: NÃO PODE"
+ ],
+ "eye_errors": {
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+ },
+ "eye_calls": 5,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": false
+ }
+}
