@@ -6771,10 +6771,14 @@ def main():
         f"{(board_want or {}).get('number')} (vitrine: so pessoa)")
     # Alarme de doenca (armadilha preventiva 9): rodada em que
     # TODA entrega de fato veio vazia/com erro = turno falho.
-    if fato_tent and fato_fal >= fato_tent:
+    # Conserto 2026-12-25: turno com 0 lidas OK tambem e falho,
+    # mesmo se uma entrega trouxe lugares e estacionou (o turno
+    # 769 zerou o contador com 0 OK — saude nao pode mentir).
+    if fato_tent and conta_ok == 0:
         _turno_falhou("entregas de fato",
-                      "todas as entregas de fato vieram vazias "
-                      "ou com erro (olho/cota/rede)")
+                      f"nenhuma leitura OK no turno "
+                      f"({fato_fal}/{fato_tent} entregas vazias; "
+                      "olho/cota/rede)")
     else:
         _turno_ok()
     return 0
