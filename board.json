@@ -1,7 +1,7 @@
 {
  "want": {
-  "number": 812,
-  "what": "道の駅 坂本 (熊本県八代市)",
+  "number": 814,
+  "what": "道の駅 有明 (熊本県天草市)",
   "kind": "fato",
   "origem": "pessoa",
   "estado": "ativa",
@@ -17,9 +17,9 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 812,
-  "want_what": "道の駅 坂本 (熊本県八代市)",
-  "swept_at": "2026-12-26T03:17:45+09:00",
+  "want_number": 814,
+  "want_what": "道の駅 有明 (熊本県天草市)",
+  "swept_at": "2026-12-26T03:47:41+09:00",
   "fits": [],
   "fits_total": 1,
   "near": [],
@@ -30,6 +30,7 @@
   "swept": 1,
   "rejected": 0,
   "notes": [
+   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
    "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 26/12/2026."
   ],
@@ -45,67 +46,92 @@
   "criteria": [
    {
     "id": "banho",
-    "label": "Banho?"
+    "label": "Banho disponível?"
    },
    {
     "id": "pernoite",
-    "label": "Pernoite?"
+    "label": "Pernoite permitido?"
    },
    {
     "id": "pet",
-    "label": "Pet?"
+    "label": "Pets permitidos?"
    },
    {
     "id": "fechamento",
-    "label": "Fechamento?"
+    "label": "Fechamento em 2026-12-24?"
+   }
+  ],
+  "armadilha": [
+   {
+    "lugar": "道の駅 有明（リップルランド）",
+    "criterio": "pernoite",
+    "pergunta": "車中泊や宿泊は可能ですか？",
+    "veredito_antigo": "sim",
+    "veredito_novo": "sim",
+    "citacao": "RVパーク",
+    "tipo": "fragmento",
+    "acao": "confirmado"
+   },
+   {
+    "lugar": "道の駅 有明（リップルランド）",
+    "criterio": "fechamento",
+    "pergunta": "2026年12月24日は営業していますか？",
+    "veredito_antigo": "nao",
+    "veredito_novo": "sim",
+    "citacao": "年中無休",
+    "tipo": "fragmento",
+    "acao": "corrigido"
    }
   ],
   "places": [
    {
     "layer": "oficial",
-    "name": "道の駅 坂本",
-    "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sakamoto/sakamoto.html",
+    "name": "道の駅 有明（リップルランド）",
+    "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ariake/ariake.html",
     "domain": "www.qsr.mlit.go.jp",
     "answers": [
      {
       "criterion": "banho",
-      "label": "Banho?",
-      "verdict": "nao_diz",
-      "quote": ""
+      "label": "Banho disponível?",
+      "verdict": "sim",
+      "quote": "温泉　13：00～21：00"
      },
      {
       "criterion": "pernoite",
-      "label": "Pernoite?",
-      "verdict": "nao_diz",
-      "quote": ""
+      "label": "Pernoite permitido?",
+      "verdict": "sim",
+      "quote": "RVパーク"
      },
      {
       "criterion": "pet",
-      "label": "Pet?",
+      "label": "Pets permitidos?",
       "verdict": "nao_diz",
       "quote": ""
      },
      {
       "criterion": "fechamento",
-      "label": "Fechamento?",
+      "label": "Fechamento em 2026-12-24?",
       "verdict": "sim",
-      "quote": "休業中（Ｒ９年頃再開予定)"
+      "quote": "年中無休",
+      "armadilha": "corrigido"
      }
     ],
-    "read_at": "2026-12-26T03:17:45+09:00",
+    "read_at": "2026-12-26T03:47:41+09:00",
     "read_pages": [
-     "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sakamoto/sakamoto.html"
+     "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ariake/ariake.html"
     ],
-    "endereco": "熊本県八代市坂本町荒瀬1239-1"
+    "endereco": "熊本県天草市有明町上津浦1955"
    }
   ],
   "answered": 1,
   "verdict": [
    "Li 1 página oficial — 1 respondeu às suas perguntas.",
-   "【道の駅 坂本】 Banho: NÃO DIZ · Pernoite: NÃO DIZ · Pet: NÃO DIZ · Fechamento: PODE"
+   "【道の駅 有明（リップルランド）】 Banho disponível: PODE · Pernoite permitido: PODE · Pets permitidos: NÃO DIZ · Fechamento em 2026-12-24: PODE"
   ],
-  "eye_errors": {},
-  "eye_calls": 2,
+  "eye_errors": {
+   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+  },
+  "eye_calls": 4,
   "sinais_dificeis": {
    "fetch_falhas": 0,
    "pdf_falhas": 0,
@@ -114,7 +140,7 @@
  },
  "changes": [],
  "quadro": {
-  "gerado_em": "2026-12-26T03:19:13+09:00",
+  "gerado_em": "2026-12-26T03:50:01+09:00",
   "vitrine": [
    {
     "number": 113,
