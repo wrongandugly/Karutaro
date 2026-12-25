@@ -43,14 +43,14 @@ jobs:
         run: python3 -m banhos.mescla
       - name: Publica a fila se mudou
         run: |
-          if git diff --quiet -- banhos/fila.json; then
-            echo "fila sem mudança — nada a publicar"
+          if git diff --quiet -- banhos/fila.json banhos/duplicatas.json && [ -f banhos/duplicatas.json ] && git ls-files --error-unmatch banhos/duplicatas.json >/dev/null 2>&1; then
+            echo "fila e duplicatas sem mudança — nada a publicar"
           else
             # Identidade do git é obrigatória: sem ela o commit do
             # salva morre (classe da Faxina, 2026-12-16).
             git config user.name "karutaro-banhos-mescla"
             git config user.email "banhos-mescla@againdex.local"
-            python3 salva.py "Banhos: mescla automática de candidatos na fila de leitura" banhos/fila.json
+            python3 salva.py "Banhos: mescla automática de candidatos na fila de leitura" banhos/fila.json banhos/duplicatas.json
           fi
       - name: Sobe o banco menor pro cofre da empresa
         if: always()
