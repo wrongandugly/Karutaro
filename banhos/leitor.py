@@ -79,6 +79,7 @@ from banhos import preco_imagem                 # noqa: E402
 FILA = BASE / "fila.json"
 ESTADO = BASE / "estado.json"
 DUVIDAS = BASE / "duvidas.json"
+DUPLICATAS = BASE / "duplicatas.json"  # registro da mescla (2026-12-25)
 FICHAS = BASE / "fichas"
 FONTES_SEC = BASE / "fontes_secundarias.json"
 RESUMO_ESTACOES = RAIZ / "diretorio" / "resumo.json"
@@ -754,9 +755,13 @@ def main():
     f = fase(HOJE, resumo)
     lote = 1 if so_id else f["lote"]
 
+    # Duplicata registrada pela mescla nunca volta pra fila,
+    # mesmo se a fila do cofre ainda trouxer o candidato.
+    duplicatas = _ler_json(DUPLICATAS, {})
     pendentes = [c for c in fila.get("lugares", [])
                  if c["id"] not in estado["feitos"]
-                 and c["id"] not in estado["estacionados"]]
+                 and c["id"] not in estado["estacionados"]
+                 and c["id"] not in duplicatas]
     if so_id:
         pendentes = [c for c in fila.get("lugares", [])
                      if c["id"] == so_id]
