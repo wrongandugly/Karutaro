@@ -27,6 +27,9 @@ on:
   push:
     paths:
       - 'banhos/fila.json'
+      - 'banhos/mescla.py'
+      - 'banhos/teste_mescla.py'
+      - 'banhos/duplicatas.json'
       - 'banhos/leitor.py'
       - 'banhos/confianca.py'
       - 'banhos/teste_confianca.py'
@@ -165,4 +168,4 @@ jobs:
         run: |
           git config user.name "karutaro"
           git config user.email "karutaro@wrongandugly.local"
-          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html diretorio/en/banhos.html diretorio/ja/banhos.html casa/index.html casa/en/index.html casa/ja/index.html empresa/index.html empresa/ja/index.html
+          python3 salva.py "banhos: fichas, estado, duvidas e pagina" banhos/fichas banhos/estado.json banhos/duplicatas.json banhos/duvidas.json banhos/estado-cafes.json banhos/duvidas-cafes.json diretorio/banhos.html diretorio/en/banhos.html diretorio/ja/banhos.html casa/index.html casa/en/index.html casa/ja/index.html empresa/index.html empresa/ja/index.html
