@@ -1,7 +1,7 @@
 {
  "want": {
-  "number": 689,
-  "what": "道の駅 大社ご縁広場 (島根県出雲市)",
+  "number": 715,
+  "what": "道の駅 くめなん (岡山県久米郡久米南町)",
   "kind": "fato",
   "origem": "pessoa",
   "estado": "ativa",
@@ -17,9 +17,9 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 689,
-  "want_what": "道の駅 大社ご縁広場 (島根県出雲市)",
-  "swept_at": "2026-12-25T10:04:48+09:00",
+  "want_number": 715,
+  "want_what": "道の駅 くめなん (岡山県久米郡久米南町)",
+  "swept_at": "2026-12-25T17:46:52+09:00",
   "fits": [],
   "fits_total": 0,
   "near": [],
@@ -27,9 +27,10 @@
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 1,
   "rejected": 0,
   "notes": [
+   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
    "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
    "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
   ],
@@ -45,46 +46,83 @@
   "criteria": [
    {
     "id": "banho",
-    "label": "Há banhos disponíveis?"
+    "label": "Existe banho no local?"
    },
    {
     "id": "pernoite",
-    "label": "É permitido pernoitar (車中泊)?"
+    "label": "É permitido pernoitar (shachuhaku)?"
    },
    {
     "id": "pet",
-    "label": "É permitido trazer animais?"
+    "label": "Animais de estimação são permitidos?"
    },
    {
     "id": "fechamento",
-    "label": "Quais são os horários ou dias de fechamento?"
+    "label": "Quais são os dias de fechamento?"
    }
   ],
-  "places": [],
+  "places": [
+   {
+    "layer": "fora_do_assunto",
+    "name": "道の駅くめなん",
+    "url": "https://www.cgr.mlit.go.jp/douro/Michi-no-Eki/single.html?name=%E3%81%8F%E3%82%81%E3%81%AA%E3%82%93",
+    "domain": "www.cgr.mlit.go.jp",
+    "answers": [
+     {
+      "criterion": "banho",
+      "label": "Existe banho no local?",
+      "verdict": "nao",
+      "quote": "シャワー"
+     },
+     {
+      "criterion": "pernoite",
+      "label": "É permitido pernoitar (shachuhaku)?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "pet",
+      "label": "Animais de estimação são permitidos?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "fechamento",
+      "label": "Quais são os dias de fechamento?",
+      "verdict": "nao_diz",
+      "quote": ""
+     }
+    ],
+    "read_at": "2026-12-25T17:46:52+09:00",
+    "read_pages": [
+     "https://www.cgr.mlit.go.jp/douro/Michi-no-Eki/single.html?name=%E3%81%8F%E3%82%81%E3%81%AA%E3%82%93"
+    ],
+    "endereco": "電話番号"
+   }
+  ],
   "answered": 0,
   "verdict": [
    "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
   ],
   "eye_errors": {
-   "openrouter": "HTTPError code=404: HTTP Error 404: Not Found",
-   "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+   "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+   "gemini": "TimeoutError code=None: The read operation timed out",
+   "openrouter": "HTTPError code=404: HTTP Error 404: Not Found"
   },
-  "eye_calls": 1,
+  "eye_calls": 3,
   "sinais_dificeis": {
-   "fetch_falhas": 0,
+   "fetch_falhas": 1,
    "pdf_falhas": 0,
    "nav_seguida": false
   },
   "estacionada": {
    "motivo": "OUTRO",
    "nota": "leitura não completou (sem lugares lidos)"
-  },
-  "shout": [],
-  "regra_veiculo_inteiro": true
+  }
  },
  "changes": [],
  "quadro": {
-  "gerado_em": "2026-12-25T16:54:09+09:00",
+  "gerado_em": "2026-12-25T17:53:05+09:00",
   "vitrine": [
    {
     "number": 113,
