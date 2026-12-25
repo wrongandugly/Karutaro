@@ -3788,7 +3788,48 @@ def _url_cadastro(want):
         m = re.search(r"https?://[^\s\"'）)]+", det)
         if m:
             return m.group(0)
-    return ""
+    # Conserto 2026-12-25 (15 falhas seguidas): wants reconstruidos
+    # na opcao A vieram sem a URL no details (244 de 339 da fila
+    # leve) e o mapa-sites.json ficou no cofre — a passada leve
+    # tinha 0 candidatos por construcao e o turno inteiro morria
+    # vazio. O cadastro-michi.json mora no repo (1.234 estacoes
+    # com URL do portal): casamento nome+municipio, mesma regra
+    # do montador, sem olho e sem rede.
+    return _url_cadastro_arquivo(want)
+
+
+_CADASTRO_CACHE = [None]
+
+
+def _url_cadastro_arquivo(want):
+    """URL do portal no cadastro-michi.json pelo nome+municipio
+    do QUERO de estacao. Ambiguo ou ausente = "" (NAO DIZ)."""
+    m = re.match(r"道の駅\s*(.+?)\s*\((.+)\)\s*$",
+                 want.get("what") or "")
+    if not m:
+        return ""
+    if _CADASTRO_CACHE[0] is None:
+        try:
+            _CADASTRO_CACHE[0] = json.loads(
+                (BASE / "cadastro-michi.json").read_text(
+                    encoding="utf-8"))
+        except Exception:
+            _CADASTRO_CACHE[0] = []
+    nome, muni = m.group(1), m.group(2)
+    if mapa_sites is not None:
+        norm, bate = mapa_sites.norm_nome, mapa_sites.muni_bate
+    else:
+        norm = lambda t: re.sub(r"[\s　・･\-]", "",
+                                unicodedata.normalize(
+                                    "NFKC", t or "")).lower()
+        bate = lambda a, b: (norm(a) in norm(b)
+                             or norm(b) in norm(a)) or None
+    hits = [c for c in _CADASTRO_CACHE[0]
+            if norm(c.get("name")) == norm(nome) and c.get("url")]
+    if len(hits) > 1:
+        hits = [c for c in hits
+                if bate(c.get("loc"), muni) is True]
+    return hits[0]["url"] if len(hits) == 1 else ""
 
 
 def _reg_domain(host):
@@ -5696,6 +5737,35 @@ def hunt_fact(want):
              else articles).append(cand)
         log(f"passada leve: {len(officials) + len(articles)} "
             f"candidato(s) (site proprio + portal; sem busca)")
+        if not officials and not articles:
+            # Conserto 2026-12-25: leve sem NENHUM candidato nao
+            # pode virar entrega vazia garantida — cai pra busca
+            # da passada completa neste mesmo turno.
+            log("passada leve sem candidato — caio pra busca "
+                "completa (entrega vazia por construcao, nao)")
+            base["passada"] = "completa"
+            candidates, seen_hosts, skipped = [], set(), 0
+            for q in queries:
+                for r in web_search(q):
+                    host = urllib.parse.urlparse(
+                        r["url"]).netloc.lower()
+                    if any(a in host for a in AGGREGATOR_HOSTS):
+                        skipped += 1
+                        continue
+                    if any(x in host for x in SOCIAL_HOSTS):
+                        skipped += 1
+                        continue
+                    if host in seen_hosts:
+                        continue
+                    seen_hosts.add(host)
+                    candidates.append(r)
+                time.sleep(SLEEP_BETWEEN)
+            for cand in candidates:
+                (officials if candidate_layer(cand) == "oficial"
+                 else articles).append(cand)
+            officials, articles = officials[:6], articles[:3]
+            log(f"busca de resgate: {len(officials)} oficial + "
+                f"{len(articles)} artigo(s)")
     else:
         candidates, seen_hosts, skipped = [], set(), 0
         for q in queries:
@@ -6476,6 +6546,7 @@ def main():
         f"Nº{w.get('number')}[{_fila_key(w)}]" for w in active))
     board_want, board_results = None, None
     fato_tent, fato_fal = 0, 0
+    vazias_seguidas = 0
     # Conta do turno (estaciona-e-segue): o Fabricio ve quantas
     # leituras fecharam, quantas fecharam em NAO DIZ e quantas
     # estacionaram, por motivo.
@@ -6531,6 +6602,9 @@ def main():
             fato_tent += 1
             if not results.get("places"):
                 fato_fal += 1
+                vazias_seguidas += 1
+            else:
+                vazias_seguidas = 0
         if results.get("shout"):
             shouts.extend(results["shout"])
         elif results.get("fits_total"):
@@ -6539,6 +6613,19 @@ def main():
                 f"({want.get('what')}): {results['fits_total']} "
                 "fit(s) na entrega de agora")
         _grava_entrega(want, results)
+        if vazias_seguidas >= 8:
+            # Disjuntor 2026-12-25: 8 entregas vazias seguidas =
+            # olho/cota/rede fora do ar. Para o turno declarado
+            # em vez de estacionar centenas de estacoes e queimar
+            # espera/cota a cada 30 min (loop das 15 falhas).
+            log("disjuntor: 8 entregas de fato vazias seguidas "
+                "— turno encerrado degradado declarado; o "
+                "restante da fila fica pro proximo turno")
+            turno_abortado = True
+            motivo_aborto = motivo_aborto or (
+                "disjuntor: 8 entregas vazias seguidas "
+                "(olho/cota/rede)")
+            break
         # Pacote B: entrega boa paga a divida das filas leve e
         # profunda (o numero sai da fila); entrega vazia/com erro
         # nao paga — fica pra proxima passada.
