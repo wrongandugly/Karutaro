@@ -1,0 +1,112 @@
+{
+ "kind": "fato",
+ "want_number": 747,
+ "want_what": "道の駅 南国風良里 (高知県南国市)",
+ "swept_at": "2026-12-25T18:17:58+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "banho",
+   "label": "Existe banho no local?"
+  },
+  {
+   "id": "pernoite",
+   "label": "É permitido pernoitar (車中泊)?"
+  },
+  {
+   "id": "pet",
+   "label": "Animais de estimação são permitidos?"
+  },
+  {
+   "id": "fechamento",
+   "label": "Quais são os horários ou dias de fechamento?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "南国風良里",
+   "criterio": "banho",
+   "pergunta": "道の駅 南国風良里にシャワーや入浴施設はありますか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "温泉　シャワー",
+   "tipo": "fragmento",
+   "acao": "corrigido"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "南国風良里",
+   "url": "https://www.skr.mlit.go.jp/road/rstation/eki/ko06_nankoku.html",
+   "domain": "www.skr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Existe banho no local?",
+     "verdict": "sim",
+     "quote": "温泉　シャワー",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "pernoite",
+     "label": "É permitido pernoitar (車中泊)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "Animais de estimação são permitidos?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Quais são os horários ou dias de fechamento?",
+     "verdict": "nao",
+     "quote": "他の施設：毎週火曜日、12月31日～1月1日"
+    }
+   ],
+   "read_at": "2026-12-25T18:17:58+09:00",
+   "read_pages": [
+    "https://www.skr.mlit.go.jp/road/rstation/eki/ko06_nankoku.html",
+    "https://www.skr.mlit.go.jp/road/rstation/eki/facility/maternityparking.html",
+    "https://www.skr.mlit.go.jp/road/rstation/eki/facility/accessible.html"
+   ]
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【南国風良里】 Existe banho no local: PODE · É permitido pernoitar (車中泊): NÃO DIZ · Animais de estimação são permitidos: NÃO DIZ · Quais são os horários ou dias de fechamento: NÃO PODE"
+ ],
+ "eye_errors": {},
+ "eye_calls": 3,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}

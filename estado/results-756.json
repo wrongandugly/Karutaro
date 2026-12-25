@@ -1,0 +1,110 @@
+{
+ "kind": "fato",
+ "want_number": 756,
+ "want_what": "道の駅 木の香 (高知県吾川郡いの町)",
+ "swept_at": "2026-12-25T18:26:08+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 25/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "banho",
+   "label": "O local possui banho?"
+  },
+  {
+   "id": "pernoite",
+   "label": "É permitido pernoitar (shachuhaku)?"
+  },
+  {
+   "id": "pet",
+   "label": "Animais de estimação são permitidos?"
+  },
+  {
+   "id": "fechamento",
+   "label": "Quais são os dias de fechamento?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "木の香",
+   "criterio": "fechamento",
+   "pergunta": "道の駅木の香の定休日はいつですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "毎週火曜日",
+   "tipo": "fragmento",
+   "acao": "confirmado"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "木の香",
+   "url": "https://www.skr.mlit.go.jp/road/rstation/eki/ko15_konoka.html",
+   "domain": "www.skr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "O local possui banho?",
+     "verdict": "sim",
+     "quote": "併設の宿泊温泉施設 「木の香温泉」では、 新鮮な山の幸や川魚料理、本格的な欧風料理が味わえ"
+    },
+    {
+     "criterion": "pernoite",
+     "label": "É permitido pernoitar (shachuhaku)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "Animais de estimação são permitidos?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Quais são os dias de fechamento?",
+     "verdict": "sim",
+     "quote": "毎週火曜日"
+    }
+   ],
+   "read_at": "2026-12-25T18:26:08+09:00",
+   "read_pages": [
+    "https://www.skr.mlit.go.jp/road/rstation/eki/ko15_konoka.html",
+    "https://www.skr.mlit.go.jp/road/rstation/eki/facility/maternityparking.html",
+    "https://www.skr.mlit.go.jp/road/rstation/eki/facility/accessible.html"
+   ]
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【木の香】 O local possui banho: PODE · É permitido pernoitar (shachuhaku): NÃO DIZ · Animais de estimação são permitidos: NÃO DIZ · Quais são os dias de fechamento: PODE"
+ ],
+ "eye_errors": {},
+ "eye_calls": 4,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": true
+ }
+}
