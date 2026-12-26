@@ -2,19 +2,19 @@
  "kind": "fato",
  "want_number": 844,
  "want_what": "道の駅 ウェルネスあらお (熊本県荒尾市)",
- "swept_at": "2026-12-26T15:17:38+09:00",
+ "swept_at": "2026-12-26T15:47:20+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 2,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 3,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 26/12/2026."
  ],
@@ -22,7 +22,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -42,10 +42,10 @@
   },
   {
    "id": "fechamento",
-   "label": "Fechamento?"
+   "label": "Fechamento em 2026-12-24?"
   }
  ],
- "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
+ "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
  "places": [
   {
    "layer": "oficial",
@@ -73,12 +73,12 @@
     },
     {
      "criterion": "fechamento",
-     "label": "Fechamento?",
-     "verdict": "nao",
+     "label": "Fechamento em 2026-12-24?",
+     "verdict": "sim",
      "quote": "定休日 火曜日（祝日の場合は営業）"
     }
    ],
-   "read_at": "2026-12-26T15:17:38+09:00",
+   "read_at": "2026-12-26T15:47:20+09:00",
    "read_pages": [
     "https://wellness-arao.com/",
     "https://wellness-arao.com/about/",
@@ -111,29 +111,69 @@
     },
     {
      "criterion": "fechamento",
-     "label": "Fechamento?",
+     "label": "Fechamento em 2026-12-24?",
      "verdict": "nao_diz",
      "quote": ""
     }
    ],
-   "read_at": "2026-12-26T15:17:38+09:00",
+   "read_at": "2026-12-26T15:47:20+09:00",
    "read_pages": [
     "https://www.city.arao.lg.jp/shisei/shisaku/wellness/michinoeki/8322.html",
     "https://www.city.arao.lg.jp/faq/",
     "https://www.city.arao.lg.jp/kurashi/koutsu/",
     "https://www.city.arao.lg.jp/kurashi/shisetsu/"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 ウェルネスあらお",
+   "url": "https://kumamoto.guide/spots/detail/20731",
+   "domain": "kumamoto.guide",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Banho disponível?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pernoite",
+     "label": "Pernoite permitido?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "Pets permitidos?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Fechamento em 2026-12-24?",
+     "verdict": "sim",
+     "quote": "利用可能時間 直売所 9:00～18:30"
+    }
+   ],
+   "read_at": "2026-12-26T15:47:20+09:00",
+   "read_pages": [
+    "https://kumamoto.guide/spots/detail/20731",
+    "https://kumamoto.guide/access/",
+    "https://kumamoto.guide/localguide/"
+   ],
+   "endereco": "〒864-0058 荒尾市海陽町2丁目3番地1"
   }
  ],
- "answered": 1,
+ "answered": 2,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅ウェルネスあらお】 Banho disponível: NÃO DIZ · Pernoite permitido: NÃO DIZ · Pets permitidos: NÃO DIZ · Fechamento: NÃO PODE"
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅ウェルネスあらお】 Banho disponível: NÃO DIZ · Pernoite permitido: NÃO DIZ · Pets permitidos: NÃO DIZ · Fechamento em 2026-12-24: PODE",
+  "【道の駅 ウェルネスあらお】 Banho disponível: NÃO DIZ · Pernoite permitido: NÃO DIZ · Pets permitidos: NÃO DIZ · Fechamento em 2026-12-24: PODE"
  ],
  "eye_errors": {
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
- "eye_calls": 9,
+ "eye_calls": 8,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
