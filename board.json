@@ -1,7 +1,7 @@
 {
  "want": {
-  "number": 687,
-  "what": "道の駅 邑南の里 (島根県邑智郡邑南町)",
+  "number": 893,
+  "what": "道の駅 樋脇 (鹿児島県薩摩川内市)",
   "kind": "fato",
   "origem": "pessoa",
   "estado": "ativa",
@@ -17,17 +17,17 @@
  },
  "results": {
   "kind": "fato",
-  "want_number": 687,
-  "want_what": "道の駅 邑南の里 (島根県邑智郡邑南町)",
-  "swept_at": "2026-12-26T16:47:26+09:00",
+  "want_number": 893,
+  "want_what": "道の駅 樋脇 (鹿児島県薩摩川内市)",
+  "swept_at": "2026-12-26T17:52:00+09:00",
   "fits": [],
-  "fits_total": 0,
+  "fits_total": 1,
   "near": [],
   "near_total": 0,
   "unconfirmed": [],
   "unconfirmed_total": 0,
   "examples": [],
-  "swept": 0,
+  "swept": 1,
   "rejected": 0,
   "notes": [
    "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
@@ -37,7 +37,7 @@
    {
     "name": "Páginas oficiais (olho)",
     "status": "ok",
-    "found": 0
+    "found": 1
    }
   ],
   "passada": "leve",
@@ -45,41 +45,79 @@
   "criteria": [
    {
     "id": "banho",
-    "label": "Banho"
+    "label": "Existe banho no local?"
    },
    {
     "id": "pernoite",
-    "label": "Pernoite"
+    "label": "É permitido pernoitar (shachuhaku)?"
    },
    {
     "id": "pet",
-    "label": "Pet"
+    "label": "Animais de estimação são permitidos?"
    },
    {
     "id": "fechamento",
-    "label": "Fechamento"
+    "label": "Quais são os dias de fechamento?"
    }
   ],
-  "places": [],
-  "answered": 0,
-  "verdict": [
-   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
+  "places": [
+   {
+    "layer": "oficial",
+    "name": "道の駅 樋脇",
+    "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/hiwaki/hiwaki.html",
+    "domain": "www.qsr.mlit.go.jp",
+    "answers": [
+     {
+      "criterion": "banho",
+      "label": "Existe banho no local?",
+      "verdict": "sim",
+      "quote": "24時間無料で利用できる足湯（島津の殿様湯）は疲れた体をリフレッシュできると好評。"
+     },
+     {
+      "criterion": "pernoite",
+      "label": "É permitido pernoitar (shachuhaku)?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "pet",
+      "label": "Animais de estimação são permitidos?",
+      "verdict": "nao_diz",
+      "quote": ""
+     },
+     {
+      "criterion": "fechamento",
+      "label": "Quais são os dias de fechamento?",
+      "verdict": "nao",
+      "quote": "毎月第3水曜日（祝日の場合は変更あり） 1月1日・2日"
+     }
+    ],
+    "read_at": "2026-12-26T17:52:00+09:00",
+    "read_pages": [
+     "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/hiwaki/hiwaki.html"
+    ],
+    "endereco": "鹿児島県薩摩川内市樋脇町市比野156"
+   }
   ],
-  "eye_errors": {},
-  "eye_calls": 1,
+  "answered": 1,
+  "verdict": [
+   "Li 1 página oficial — 1 respondeu às suas perguntas.",
+   "【道の駅 樋脇】 Existe banho no local: PODE · É permitido pernoitar (shachuhaku): NÃO DIZ · Animais de estimação são permitidos: NÃO DIZ · Quais são os dias de fechamento: NÃO PODE"
+  ],
+  "eye_errors": {
+   "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 101 (char 441)",
+   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+  },
+  "eye_calls": 2,
   "sinais_dificeis": {
-   "fetch_falhas": 2,
+   "fetch_falhas": 0,
    "pdf_falhas": 0,
    "nav_seguida": false
-  },
-  "estacionada": {
-   "motivo": "SITE_FORA",
-   "nota": "2 página(s) não responderam ou vieram vazias"
   }
  },
  "changes": [],
  "quadro": {
-  "gerado_em": "2026-12-26T17:00:37+09:00",
+  "gerado_em": "2026-12-26T17:52:39+09:00",
   "vitrine": [
    {
     "number": 113,
