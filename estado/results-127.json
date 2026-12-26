@@ -2,27 +2,25 @@
  "kind": "fato",
  "want_number": 127,
  "want_what": "道の駅 香りの里たきのうえ (北海道紋別郡滝上町)",
- "swept_at": "2026-12-13T21:21:56+09:00",
+ "swept_at": "2026-12-27T07:47:19+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 3,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 13/12/2026."
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -33,47 +31,25 @@
    "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
-   "label": "Pode pernoitar no carro?"
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
   },
   {
    "id": "dog",
-   "label": "Cachorro pode entrar e tem área para cães?"
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechada ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
- "armadilha": [
-  {
-   "lugar": "香りの里たきのうえ",
-   "criterio": "onsen",
-   "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅香りの里たきのうえ",
-   "criterio": "onsen",
-   "pergunta": "道の駅の施設内または隣接施設に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "nao",
-   "citacao": "シャワー、温泉 　 なし",
-   "tipo": "fragmento",
-   "acao": "confirmado"
-  }
- ],
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try ag",
  "places": [
   {
-   "layer": "fora_do_assunto",
-   "name": "滝上町役場",
-   "url": "http://town.takinoue.hokkaido.jp/",
-   "domain": "town.takinoue.hokkaido.jp",
+   "layer": "oficial",
+   "name": "香りの里たきのうえ",
+   "url": "https://hokkaido-michinoeki.jp/michinoeki/1016/",
+   "domain": "hokkaido-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -82,30 +58,30 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "開館時間 \n　道の駅　　1F 特産品案内所\n9：00～17：30"
     }
    ],
-   "read_at": "2026-12-13T21:21:56+09:00",
+   "read_at": "2026-12-27T07:47:19+09:00",
    "read_pages": [
-    "http://town.takinoue.hokkaido.jp/",
-    "http://town.takinoue.hokkaido.jp/accessibility.html",
-    "http://town.takinoue.hokkaido.jp/kanko/access/map_jikoku.html"
-   ]
+    "https://hokkaido-michinoeki.jp/michinoeki/1016/",
+    "https://hokkaido-michinoeki.jp/stamprally2026"
+   ],
+   "endereco": "等一覧"
   },
   {
    "layer": "oficial",
@@ -120,25 +96,25 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "開館時間：9時00分～17時30分"
     }
    ],
-   "read_at": "2026-12-13T21:21:56+09:00",
+   "read_at": "2026-12-27T07:47:19+09:00",
    "read_pages": [
     "https://town.takinoue.hokkaido.jp/shokai/shisetsu/kankou/michinoeki.html",
     "https://town.takinoue.hokkaido.jp/accessibility.html",
@@ -156,124 +132,47 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "営業時間 8:30 ～17:00"
     }
    ],
-   "read_at": "2026-12-13T21:21:56+09:00",
+   "read_at": "2026-12-27T07:47:19+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18830"
    ],
    "endereco": "099-5602 北海道紋別郡滝上町旭町"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 香りの里たきのうえ",
-   "url": "https://takinoue.com/universal/universal-516/",
-   "domain": "takinoue.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00~17:30"
-    }
-   ],
-   "read_at": "2026-12-13T21:21:56+09:00",
-   "read_pages": [
-    "https://takinoue.com/universal/universal-516/",
-    "https://takinoue.com/guide/",
-    "https://takinoue.com/access/"
-   ],
-   "endereco": "紋別郡滝上町旭町"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅香りの里たきのうえ",
-   "url": "https://ameblo.jp/george-itagoshi/entry-12898620559.html",
-   "domain": "ameblo.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao",
-     "quote": "シャワー、温泉 　 なし"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar e tem área para cães?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 　 特産品案内所 9：00～17：30 　 レストラン 11：15～14：00、17：00～21：00"
-    }
-   ],
-   "read_at": "2026-12-13T21:21:56+09:00",
-   "read_pages": [
-    "https://ameblo.jp/george-itagoshi/entry-12898620559.html"
-   ],
-   "endereco": "北海道紋別郡滝上町旭町 \t\t \t\t \t\t\t 路線名：国道273号 \t\t \t\t \t\t\t TEL"
   }
  ],
- "answered": 4,
+ "answered": 3,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅 香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem área para cães: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 17 column 23 (char 282)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
- "eye_calls": 8,
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
