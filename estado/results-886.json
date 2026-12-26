@@ -1,0 +1,100 @@
+{
+ "kind": "fato",
+ "want_number": 886,
+ "want_what": "道の駅 つの (宮崎県児湯郡都農町)",
+ "swept_at": "2026-12-26T17:49:44+09:00",
+ "fits": [],
+ "fits_total": 1,
+ "near": [],
+ "near_total": 0,
+ "unconfirmed": [],
+ "unconfirmed_total": 0,
+ "examples": [],
+ "swept": 1,
+ "rejected": 0,
+ "notes": [
+  "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 26/12/2026."
+ ],
+ "sources": [
+  {
+   "name": "Páginas oficiais (olho)",
+   "status": "ok",
+   "found": 1
+  }
+ ],
+ "passada": "leve",
+ "eye": "on",
+ "criteria": [
+  {
+   "id": "banho",
+   "label": "Existe banho no local?"
+  },
+  {
+   "id": "pernoite",
+   "label": "É permitido pernoitar (shachuhaku)?"
+  },
+  {
+   "id": "pet",
+   "label": "É permitido entrar com animais de estimação?"
+  },
+  {
+   "id": "fechamento",
+   "label": "Quais são os dias de fechamento?"
+  }
+ ],
+ "places": [
+  {
+   "layer": "oficial",
+   "name": "道の駅つ",
+   "url": "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tuno/tuno.html",
+   "domain": "www.qsr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Existe banho no local?",
+     "verdict": "nao",
+     "quote": "付帯施設\n授乳室\n\n 物産館（門前市場）\n情報休憩コーナー \n 無線LAN\n防災用トイレ、非常用電源、防災備蓄倉庫\nＥＶ充電器"
+    },
+    {
+     "criterion": "pernoite",
+     "label": "É permitido pernoitar (shachuhaku)?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "É permitido entrar com animais de estimação?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Quais são os dias de fechamento?",
+     "verdict": "nao",
+     "quote": "年中無休"
+    }
+   ],
+   "read_at": "2026-12-26T17:49:44+09:00",
+   "read_pages": [
+    "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tuno/tuno.html"
+   ],
+   "endereco": "宮崎県児湯郡都農町大字川北５１２９"
+  }
+ ],
+ "answered": 1,
+ "verdict": [
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【道の駅つ】 Existe banho no local: NÃO PODE · É permitido pernoitar (shachuhaku): NÃO DIZ · É permitido entrar com animais de estimação: NÃO DIZ · Quais são os dias de fechamento: NÃO PODE"
+ ],
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 101 (char 441)",
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+ },
+ "eye_calls": 2,
+ "sinais_dificeis": {
+  "fetch_falhas": 0,
+  "pdf_falhas": 0,
+  "nav_seguida": false
+ }
+}
