@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 844,
  "want_what": "道の駅 ウェルネスあらお (熊本県荒尾市)",
- "swept_at": "2026-12-26T14:17:11+09:00",
+ "swept_at": "2026-12-26T14:47:37+09:00",
  "fits": [],
  "fits_total": 1,
  "near": [],
@@ -10,11 +10,11 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 3,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "PASSADA LEVE (Pacote B): li no máximo 2 páginas — o site próprio da estação e a página dela no portal regional, sem busca. O que essas páginas não responderam ficou NÃO DIZ; a leitura completa vem numa segunda passada.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 26/12/2026."
  ],
@@ -42,7 +42,7 @@
   },
   {
    "id": "fechamento",
-   "label": "Horários de fechamento"
+   "label": "Informações sobre fechamento"
   }
  ],
  "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
@@ -73,12 +73,12 @@
     },
     {
      "criterion": "fechamento",
-     "label": "Horários de fechamento",
+     "label": "Informações sobre fechamento",
      "verdict": "nao",
-     "quote": "営業時間 9:00～18:30"
+     "quote": "定休日 火曜日（祝日の場合は営業）"
     }
    ],
-   "read_at": "2026-12-26T14:17:11+09:00",
+   "read_at": "2026-12-26T14:47:37+09:00",
    "read_pages": [
     "https://wellness-arao.com/",
     "https://wellness-arao.com/about/",
@@ -111,29 +111,68 @@
     },
     {
      "criterion": "fechamento",
-     "label": "Horários de fechamento",
+     "label": "Informações sobre fechamento",
      "verdict": "nao_diz",
      "quote": ""
     }
    ],
-   "read_at": "2026-12-26T14:17:11+09:00",
+   "read_at": "2026-12-26T14:47:37+09:00",
    "read_pages": [
     "https://www.city.arao.lg.jp/sangyo/mithinoeki/",
     "https://www.city.arao.lg.jp/faq/",
     "https://www.city.arao.lg.jp/kurashi/koutsu/",
     "https://www.city.arao.lg.jp/kurashi/shisetsu/"
    ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "熊本日日新聞社",
+   "url": "https://kumanichi.com/event/2064363",
+   "domain": "kumanichi.com",
+   "answers": [
+    {
+     "criterion": "banho",
+     "label": "Informações sobre o banho",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pernoite",
+     "label": "Informações sobre pernoite",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "pet",
+     "label": "Política para pets",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "fechamento",
+     "label": "Informações sobre fechamento",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-26T14:47:37+09:00",
+   "read_pages": [
+    "https://kumanichi.com/event/2064363",
+    "https://kumanichi.com/userguide",
+    "https://kumanichi.com/theme/kumamoto_traffic",
+    "https://kumanichi.com/series/kumamoto_high_school_guide"
+   ]
   }
  ],
  "answered": 1,
  "verdict": [
   "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【道の駅ウェルネスあらお】 Informações sobre o banho: NÃO DIZ · Informações sobre pernoite: NÃO DIZ · Política para pets: NÃO DIZ · Horários de fechamento: NÃO PODE"
+  "【道の駅ウェルネスあらお】 Informações sobre o banho: NÃO DIZ · Informações sobre pernoite: NÃO DIZ · Política para pets: NÃO DIZ · Informações sobre fechamento: NÃO PODE"
  ],
  "eye_errors": {
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
- "eye_calls": 8,
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
