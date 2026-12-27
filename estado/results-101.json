@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 101,
  "want_what": "道の駅 上野 (群馬県多野郡上野村)",
- "swept_at": "2026-12-27T12:18:12+09:00",
+ "swept_at": "2026-12-27T12:47:38+09:00",
  "fits": [],
  "fits_total": 0,
  "near": [],
@@ -13,8 +13,9 @@
  "swept": 1,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
@@ -45,12 +46,19 @@
   }
  ],
  "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "places_quarentena": [
+  {
+   "name": "道の駅うえの 群馬県上野村michinoeki-ueno.jphttps://www.michinoeki-ueno.jp",
+   "motivo": "url_no_nome",
+   "url": "https://www.michinoeki-ueno.jp/"
+  }
+ ],
  "places": [
   {
    "layer": "fora_do_assunto",
-   "name": "メンテナンス中",
-   "url": "https://www.michinoeki-ueno.jp/",
-   "domain": "www.michinoeki-ueno.jp",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+   "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -73,14 +81,19 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-27T12:18:12+09:00",
+   "read_at": "2026-12-27T12:47:38+09:00",
    "read_pages": [
-    "https://www.michinoeki-ueno.jp/"
-   ]
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=0",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒370-1613　群馬県多野郡上野村大字勝山甲131"
   }
  ],
  "answered": 0,
@@ -88,6 +101,7 @@
   "Li 0 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
  "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
  "eye_calls": 6,
