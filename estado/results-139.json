@@ -2,32 +2,28 @@
  "kind": "fato",
  "want_number": 139,
  "want_what": "道の駅 よしおか温泉 (群馬県北群馬郡吉岡町)",
- "swept_at": "2026-12-12T03:26:25+09:00",
+ "swept_at": "2026-12-27T19:18:30+09:00",
  "fits": [],
- "fits_total": 7,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 8,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 8 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 5 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Parte das respostas foi VISTA EM IMAGENS da página oficial (tabela fotografada): o olho transcreveu a imagem e citou a transcrição — vale menos que citação de texto, e fica marcado como (imagem) nas fichas.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 7
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -35,76 +31,56 @@
  "criteria": [
   {
    "id": "onsen",
-   "label": "Tem onsen e quanto custa?"
+   "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
-   "label": "Pode pernoitar no carro?"
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
   },
   {
-   "id": "dogrun",
-   "label": "Cachorro pode entrar e tem dog run?"
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechado ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
  "armadilha": [
   {
    "lugar": "道の駅よしおか温泉",
    "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "広い湯舟でゆったりと温泉が堪能できます。",
+   "citacao": "足湯",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   },
   {
    "lugar": "道の駅よしおか温泉",
-   "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+   "criterio": "car_sleep",
+   "pergunta": "車中泊は可能ですか？規則や制限はありますか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "広い湯舟でゆったりと温泉が堪能できます。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅よしおか温泉",
-   "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "道の駅よしおか温泉は、お食事もできる温泉施設リバートピア吉岡、ゴルフを中心にスポーツが楽しめる緑地運動公園、特産品が購入できる物産館かざぐるまから成る滞在型の複合施設です。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅よしおか温泉",
-   "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "複数の施設からなる道の駅よしおか温泉は",
-   "tipo": "numero_fora_da_citacao",
+   "citacao": "",
+   "tipo": "fragmento",
    "acao": "rebaixado"
   },
   {
    "lugar": "RVパークsmart 道の駅よしおか温泉",
    "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "敷地内からは、利根川の清流と裾野が長く美しい赤城山を望むことができ、温泉施設・運動公園・物産館・足湯を備え",
+   "citacao": "温泉施設・運動公園・物産館・足湯を備え",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   },
   {
    "lugar": "道の駅 よしおか温泉",
    "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
    "citacao": "疲れた体をリフレッシュできる日帰り温泉「リバートピア吉岡」",
@@ -114,7 +90,7 @@
   {
    "lugar": "道の駅よしおか温泉",
    "criterio": "onsen",
-   "pergunta": "道の駅よしおか温泉に温泉施設はありますか？また、入浴料金はいくらですか？",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
    "citacao": "入浴施設 あり",
@@ -123,68 +99,16 @@
   },
   {
    "lugar": "道の駅よしおか温泉",
-   "criterio": "shachuhaku",
-   "pergunta": "道の駅よしおか温泉で車中泊は可能ですか？",
+   "criterio": "dog",
+   "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
    "veredito_antigo": "sim",
    "veredito_novo": "sim",
-   "citacao": "道の駅よしおか温泉無人車中泊サービスRVパークsmart",
+   "citacao": "ペット リード使用での同伴可",
    "tipo": "fragmento",
    "acao": "confirmado"
-  },
-  {
-   "lugar": "道の駅よしおか温泉",
-   "criterio": "dogrun",
-   "pergunta": "犬の同伴は可能ですか？また、ドッグランはありますか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
-   "citacao": "ペット \n           リード使用での同伴可",
-   "tipo": "fragmento",
-   "acao": "corrigido"
   }
  ],
  "places": [
-  {
-   "layer": "oficial",
-   "name": "道の駅よしおか温泉",
-   "url": "http://www.yoshioka-onsen.jp/",
-   "domain": "www.yoshioka-onsen.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
-    }
-   ],
-   "read_at": "2026-12-12T03:26:25+09:00",
-   "read_pages": [
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.yoshioka-onsen.jp/others/access.html",
-    "https://rvparksmart.jp/",
-    "http://www.yoshioka-onsen.jp/rivertopia/facility.html",
-    "http://www.yoshioka-onsen.jp/rivertopia/fee.html"
-   ],
-   "endereco": "群馬県北群馬郡吉岡町漆原2004番地"
-  },
   {
    "layer": "oficial",
    "name": "道の駅よしおか温泉",
@@ -193,31 +117,34 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
+     "via": "imagem",
      "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "via": "imagem",
+     "armadilha": "rebaixado"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
+     "quote": "営業時間 \n\n10:00～21:00 ＜レストラン「和」＞ 11:00～20:00"
     }
    ],
-   "read_at": "2026-12-12T03:26:25+09:00",
+   "read_at": "2026-12-27T19:18:30+09:00",
    "read_pages": [
     "https://www.yoshioka-onsen.jp/",
     "https://www.yoshioka-onsen.jp/others/access.html",
@@ -229,77 +156,36 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.town.yoshioka.lg.jp/kankou/tourism/001426.html",
-   "domain": "www.town.yoshioka.lg.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
-    }
-   ],
-   "read_at": "2026-12-12T03:26:25+09:00",
-   "read_pages": [
-    "https://www.town.yoshioka.lg.jp/kankou/tourism/001426.html",
-    "http://www.yoshioka-onsen.jp/",
-    "https://www.town.yoshioka.lg.jp/kankou/access/"
-   ],
-   "endereco": "群馬県北群馬郡吉岡町大字漆原2004"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅よしおか温泉",
+   "name": "道の駅 よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。RVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。利用方法等の詳細は、 RVパークsmart公式サイト からご確認ください。＜利用可能時間＞AM11:00～翌AM9:00まで ＜車室数＞2車室"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-12T03:26:25+09:00",
+   "read_at": "2026-12-27T19:18:30+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
     "http://www.yoshioka-onsen.jp/",
@@ -310,6 +196,45 @@
    "endereco": "〒370-3601　群馬県北群馬郡吉岡町大字漆原2004"
   },
   {
+   "layer": "fora_do_assunto",
+   "name": "リバートピア吉岡",
+   "url": "https://www.town.yoshioka.lg.jp/kankou/tourism/001428.html",
+   "domain": "www.town.yoshioka.lg.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "料金 大人：600円 障害者・小人：400円"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 午前10時から午後9時まで 定休日 奇数月　第2水・翌木曜日 偶数月　第2水曜日"
+    }
+   ],
+   "read_at": "2026-12-27T19:18:30+09:00",
+   "read_pages": [
+    "https://www.town.yoshioka.lg.jp/kankou/tourism/001428.html",
+    "http://www.yoshioka-onsen.jp/rivertopia/",
+    "https://www.town.yoshioka.lg.jp/kankou/access/"
+   ],
+   "endereco": "群馬県北群馬郡吉岡町大字漆原1989"
+  },
+  {
    "layer": "oficial",
    "name": "RVパークsmart 道の駅よしおか温泉",
    "url": "https://www.kurumatabi.com/park/rvpark/1075.html",
@@ -317,31 +242,31 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
      "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "一般  1泊/1台 3,500円"
+     "quote": "くるま旅施設は、車中泊可能な駐車場です。"
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "利用可能期間 通年"
+     "quote": "※ 掲載内容は2026年11月26日現在の情報です"
     }
    ],
-   "read_at": "2026-12-12T03:26:25+09:00",
+   "read_at": "2026-12-27T19:18:30+09:00",
    "read_pages": [
     "https://www.kurumatabi.com/park/rvpark/1075.html",
     "https://www.kurumatabi.com/faq/",
@@ -358,76 +283,36 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
      "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "【温泉】10:00～21:00　【物産館】9:00～19:00"
     }
    ],
-   "read_at": "2026-12-12T03:26:25+09:00",
+   "read_at": "2026-12-27T19:18:30+09:00",
    "read_pages": [
     "https://www.dan-b.com/michi_yoshioka/",
     "https://www.dan-b.com/michi_yoshioka/page1_1.html"
    ],
    "endereco": "〒370-3601       群馬県北群馬郡吉岡町漆原2004"
-  },
-  {
-   "layer": "artigo",
-   "name": "RVパークsmart 道の駅よしおか温泉",
-   "url": "https://syachuhaku-blog.fxtec.info/post-3604/",
-   "domain": "syachuhaku-blog.fxtec.info",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
-     "verdict": "sim",
-     "quote": "温泉♨️あり"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
-     "verdict": "sim",
-     "quote": "有料のRVパークあり"
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "有料のRVパークあり"
-    }
-   ],
-   "read_at": "2026-12-12T03:26:25+09:00",
-   "read_pages": [
-    "https://syachuhaku-blog.fxtec.info/post-3604/",
-    "https://www.kurumatabi.com/park/rvpark/1075.html",
-    "https://yuru-to.net/?lat=36.441437531701446&lon=139.034993&z=12&tp=255&ek=1&sp=1&li=1",
-    "https://syachuhaku-blog.fxtec.info/post-31562/",
-    "https://syachuhaku-blog.fxtec.info/post-31560/"
-   ]
   },
   {
    "layer": "oficial",
@@ -437,49 +322,46 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
      "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "道の駅よしおか温泉無人車中泊サービスRVパークsmart"
+     "quote": "『RVパークsmart』は、インターネットで事前にご予約・利用料金のお支払いをお済ませいただき、ご利用日当日に、予約完了後に表示されたQRコードを現地のQR読取機に読み取らせる（チェックインする）ことで、設定された利用時間の間に電気が給電される無人車中泊サービスです。"
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "sim",
-     "quote": "ペット \n           リード使用での同伴可",
-     "armadilha": "corrigido"
+     "quote": "ペット リード使用での同伴可"
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "11月1日（火）午前10時より営業を再開いたします。"
+     "quote": "利用時間 11:00～翌日9:00"
     }
    ],
-   "read_at": "2026-12-12T03:26:25+09:00",
+   "read_at": "2026-12-27T19:18:30+09:00",
    "read_pages": [
-    "https://rvparksmart.jp/rv-smart/yoshioka-onsen.html"
+    "https://rvparksmart.jp/rv-smart/yoshioka-onsen.html",
+    "https://rvparksmart.jp/rvsmart-guide.html"
    ]
   }
  ],
- "answered": 7,
+ "answered": 5,
  "verdict": [
-  "Li 7 páginas oficiais — 7 responderam às suas perguntas.",
-  "【道の駅よしおか温泉】 Tem onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅よしおか温泉】 Tem onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅よしおか温泉】 Tem onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "Contexto (sem selo): 【RVパークsmart 道の駅よしおか温泉】 Tem onsen e quanto custa: PODE · Pode pernoitar no carro: PODE · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "【道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅 よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【RVパークsmart 道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
- },
- "eye_calls": 10,
+ "eye_errors": {},
+ "eye_calls": 8,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

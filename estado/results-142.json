@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 142,
  "want_what": "道の駅 あぐりーむ昭和 (群馬県利根郡昭和村)",
- "swept_at": "2026-12-12T04:59:49+09:00",
+ "swept_at": "2026-12-27T19:33:02+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,15 +13,16 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "9 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 6
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -32,77 +33,31 @@
    "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
+   "id": "car_sleep",
    "label": "Pode dormir no carro?"
   },
   {
-   "id": "dogrun",
-   "label": "Cachorro pode entrar e tem dog run?"
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechado ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
  "armadilha": [
   {
    "lugar": "あぐりーむ昭和",
    "criterio": "onsen",
-   "pergunta": "道の駅あぐりーむ昭和に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
    "citacao": "足湯",
-   "tipo": "fragmento",
-   "acao": "corrigido"
-  },
-  {
-   "lugar": "道の駅あぐりーむ昭和",
-   "criterio": "onsen",
-   "pergunta": "道の駅あぐりーむ昭和に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
-   "citacao": "足湯",
-   "tipo": "fragmento",
-   "acao": "corrigido"
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
-  {
-   "layer": "oficial",
-   "name": "道の駅あぐりーむ昭和",
-   "url": "http://agream-showa.jp/",
-   "domain": "agream-showa.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間 ：4月〜10月 （9:00〜18:00） 冬季 ：11月〜3月 （9:00〜17:00）"
-    }
-   ],
-   "read_at": "2026-12-12T04:59:49+09:00",
-   "read_pages": [
-    "http://agream-showa.jp/"
-   ]
-  },
   {
    "layer": "oficial",
    "name": "道の駅あぐりーむ昭和",
@@ -112,65 +67,66 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "寝転んではいれる天然温泉足湯。\n利用時間 \n\t\t\t\t\t\t\t\t 10:00～17:30（4月～10月）\n10:00～16:30（11月～3月）\n※メンテナンスのため毎月第3火曜日定休\n料金 \n\t\t\t\t\t\t\t\t 無料",
+     "sazonal": ":00~17:30(4月~10月)\n10:00~16"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 ：4月〜10月 （9:00〜18:00） 冬季 ：11月〜3月 （9:00〜17:00）"
+     "quote": "営業時間 \n\t\t\t\t\t\t \n\t\t\t\t\t\t 夏季\n：4月〜10月 （9:00〜18:00）\n冬季 \n\t\t\t\t\t\t ：11月〜3月 （9:00〜17:00）\n定休日 \n\t\t\t\t\t\t ：1月1日～3日、1月第3火曜日"
     }
    ],
-   "read_at": "2026-12-12T04:59:49+09:00",
+   "read_at": "2026-12-27T19:33:02+09:00",
    "read_pages": [
     "https://agream-showa.jp/"
    ]
   },
   {
-   "layer": "oficial",
-   "name": "道の駅あぐりーむ昭和",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-12T04:59:49+09:00",
+   "read_at": "2026-12-27T19:33:02+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
     "http://www.yoshioka-onsen.jp/",
@@ -189,30 +145,30 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "足湯",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "営業時間 9:00～18:00（施設により異なる）"
     }
    ],
-   "read_at": "2026-12-12T04:59:49+09:00",
+   "read_at": "2026-12-27T19:33:02+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19098"
    ],
@@ -220,9 +176,9 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 あぐりーむ昭和",
-   "url": "https://satomono.jp/market/10448/17659/",
-   "domain": "satomono.jp",
+   "name": "道の駅あぐりーむ昭和",
+   "url": "https://gunma-kanko.jp/spots/566",
+   "domain": "gunma-kanko.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -231,82 +187,123 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 4月～10月：9:00～18:00 11月～3月：9:00～17:00"
+     "quote": "営業時間 9：00～18：00（4月～10月） 9：00～17：00（11月～3月）"
     }
    ],
-   "read_at": "2026-12-12T04:59:49+09:00",
+   "read_at": "2026-12-27T19:33:02+09:00",
    "read_pages": [
-    "https://satomono.jp/market/10448/17659/"
+    "https://gunma-kanko.jp/spots/566",
+    "https://gunma-kanko.jp/spots/115",
+    "https://gunma-kanko.jp/spots/934",
+    "https://gunma-kanko.jp/spots/939"
    ],
-   "endereco": "〒379-1204　群馬県利根郡昭和村森下2406-2"
+   "endereco": "昭和村大字森下2406-2"
   },
   {
    "layer": "oficial",
    "name": "道の駅あぐりーむ昭和",
-   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C",
-   "domain": "ja.wikipedia.org",
+   "url": "https://www.vill.showa.gunma.jp/kurashi/kurashi/kokyosshisetsu/2017-0330-1111-1.html",
+   "domain": "www.vill.showa.gunma.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "足湯",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem dog run?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "水曜日（食堂） 12月31日 - 1月4日（農産物直売所、観光案内所）"
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-12T04:59:49+09:00",
+   "read_at": "2026-12-27T19:33:02+09:00",
    "read_pages": [
-    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C"
+    "https://www.vill.showa.gunma.jp/kurashi/kurashi/kokyosshisetsu/2017-0330-1111-1.html",
+    "https://www.vill.showa.gunma.jp/kurashi/sonota/2019-0408-1857-12.html",
+    "https://www.vill.showa.gunma.jp/kurashi/gyousei/about/2017-0403-1954-28.html"
    ],
-   "endereco": "\":{\"wt\":\"大字森下2406-2\"},\"座標\":{\"wt\":\"{{Coord|format=d"
+   "endereco": "昭和村森下2406-2"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 あぐりーむ昭和",
+   "url": "https://www.gunma-gt.jp/experience/%E9%81%93%E3%81%AE%E9%A7%85-%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C/",
+   "domain": "www.gunma-gt.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "4月～10月 9:00～18:00、11月～3月 9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-27T19:33:02+09:00",
+   "read_pages": [
+    "https://www.gunma-gt.jp/experience/%E9%81%93%E3%81%AE%E9%A7%85-%E3%81%82%E3%81%90%E3%82%8A%E3%83%BC%E3%82%80%E6%98%AD%E5%92%8C/",
+    "https://www.gunma-gt.jp/access/",
+    "https://www.gunma-gt.jp/accessibility_guidelines/"
+   ],
+   "endereco": "群馬県利根郡昭和村大字森下2406-2"
   }
  ],
- "answered": 5,
+ "answered": 4,
  "verdict": [
-  "Li 6 páginas oficiais — 5 responderam às suas perguntas.",
-  "【道の駅あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【あぐりーむ昭和】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem dog run: NÃO DIZ · Está fechado ou em reforma: NÃO PODE"
+  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅あぐりーむ昭和】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 7 column 23 (char 117)"
- },
- "eye_calls": 9,
+ "eye_errors": {},
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }

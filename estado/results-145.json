@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 145,
  "want_what": "道の駅 おおた (群馬県太田市)",
- "swept_at": "2026-12-12T17:02:43+09:00",
+ "swept_at": "2026-12-27T19:38:22+09:00",
  "fits": [],
  "fits_total": 4,
  "near": [],
@@ -10,25 +10,20 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -39,28 +34,28 @@
    "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
+   "id": "car_sleep",
    "label": "Pode dormir no carro?"
   },
   {
-   "id": "dogrun",
-   "label": "Cachorro pode entrar e tem área própria?"
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechado ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
  "armadilha": [
   {
    "lugar": "おおた",
    "criterio": "onsen",
-   "pergunta": "道の駅おおたに温泉や入浴施設はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
    "citacao": "温泉施設",
-   "tipo": "fragmento",
-   "acao": "corrigido"
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places_quarentena": [
@@ -74,42 +69,6 @@
   {
    "layer": "oficial",
    "name": "道の駅おおた",
-   "url": "http://michinoeki-ota.com/",
-   "domain": "michinoeki-ota.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "災害による緊急時、一時的に避難できる公共施設として｢道の駅おおた｣は、避難場所として指定されております。"
-    }
-   ],
-   "read_at": "2026-12-12T17:02:43+09:00",
-   "read_pages": [
-    "http://michinoeki-ota.com/"
-   ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅おおた",
    "url": "https://www.michinoeki-ota.com/",
    "domain": "www.michinoeki-ota.com",
    "answers": [
@@ -120,70 +79,29 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "災害による緊急時、一時的に避難できる公共施設として｢道の駅おおた｣は、避難場所として指定されております。"
+     "quote": "店舗営業時間内"
     }
    ],
-   "read_at": "2026-12-12T17:02:43+09:00",
+   "read_at": "2026-12-27T19:38:22+09:00",
    "read_pages": [
     "https://www.michinoeki-ota.com/",
     "https://www.michinoeki-ota.com/blank-7"
    ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 「おおた」",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
-   "domain": "www.kanto-michinoeki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao",
-     "quote": "現在記事を制作中です。"
-    }
-   ],
-   "read_at": "2026-12-12T17:02:43+09:00",
-   "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
-   ],
-   "endereco": "〒370-0421　群馬県太田市粕川町701-1"
   },
   {
    "layer": "oficial",
@@ -194,34 +112,75 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉施設",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "営業時間 9:00～19:00"
     }
    ],
-   "read_at": "2026-12-12T17:02:43+09:00",
+   "read_at": "2026-12-27T19:38:22+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19101"
    ],
    "endereco": "370-0421 群馬県太田市粕川町701-1"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
+    }
+   ],
+   "read_at": "2026-12-27T19:38:22+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=25",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒370-0421　群馬県太田市粕川町701-1"
   },
   {
    "layer": "oficial",
@@ -236,25 +195,25 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "午前9時から午後7時まで営業しております。"
     }
    ],
-   "read_at": "2026-12-12T17:02:43+09:00",
+   "read_at": "2026-12-27T19:38:22+09:00",
    "read_pages": [
     "https://www.city.ota.gunma.jp/page/4609.html",
     "https://www.city.ota.gunma.jp/site/userguide/list122-341.html",
@@ -264,56 +223,55 @@
    "endereco": "〒370-0421　太田市粕川町701-1"
   },
   {
-   "layer": "artigo",
+   "layer": "oficial",
    "name": "道の駅おおた",
-   "url": "https://vanlifer.jp/michinoeki_ota/",
-   "domain": "vanlifer.jp",
+   "url": "https://www.ota-kanko.jp/member/list/michinoeki-ota",
+   "domain": "www.ota-kanko.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao",
-     "quote": "近くの入浴施設 源泉 湯乃庵（車で15分・大人650円・小人400円・休館日第３月曜日。 尾島温泉 利根の湯（車で10分・大人500円・中学生まで300円・毎週火曜日休館） さくら湯（車で9分・昔ながらの銭湯・薪で沸かしているらしい・大人¥400円、小学生までは¥180円・月曜定休）"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "広くてフラットで車中泊に◎。"
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechado ou em reforma?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "広くてフラットで車中泊に◎。"
+     "quote": "営業時間 7：00から19：00"
     }
    ],
-   "read_at": "2026-12-12T17:02:43+09:00",
+   "read_at": "2026-12-27T19:38:22+09:00",
    "read_pages": [
-    "https://vanlifer.jp/michinoeki_ota/",
-    "https://goo.gl/maps/3uMZdk3vHupfPxBq6",
-    "https://vanlifer.jp/michinoeki_udatsu/",
-    "https://vanlifer.jp/michinoeki_kaikokushimodaminato/",
-    "https://vanlifer.jp/category/tochigi-prefecture/%e6%b8%a9%e6%b3%89%e3%83%bb%e5%85%a5%e6%b5%b4%e6%96%bd%e8%a8%ad/"
-   ]
+    "https://www.ota-kanko.jp/member/list/michinoeki-ota",
+    "http://www.ota-kanko.jp/gourmet/g_guide/",
+    "http://www.ota-kanko.jp/guidebook/",
+    "http://www.ota-kanko.jp/access/"
+   ],
+   "endereco": "〒370-0421 太田市粕川町701-1"
   }
  ],
  "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅おおた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅おおた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "【道の駅 「おおた」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechado ou em reforma: NÃO PODE",
-  "Contexto (sem selo): 【道の駅おおた】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: PODE · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechado ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅おおた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【おおた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅おおた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 10,
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
