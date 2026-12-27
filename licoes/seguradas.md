@@ -78,3 +78,8 @@
 - **L-b3ca94** (2026-12-27T14:04:48+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Reforço: A presença de um rótulo de categoria (como '温泉施設') em um diretório não é prova de que o serviço está ativo. Procure sempre por detalhes operacionais (preço, horário, endereço específico da banheira) para validar o 'sim'.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19089>
+
+- **L-d3bfde** (2026-12-28T03:37:34+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Para critérios que pedem detalhes operacionais (como preço), uma menção genérica à existência da instalação ('日帰り温泉施設') sem dados numéricos ou horários específicos é insuficiente para um 'sim' definitivo. Classifique como 'nao_diz' se a prova não responder completamente à pergunta composta.
+  - Prova: ふたごの湯
+道の駅・上品の郷（じょうぼんのさと）に併設する日帰り温泉施設。 <https://www.miyagi-kankou.or.jp/theme/detail.php?id=15928>
