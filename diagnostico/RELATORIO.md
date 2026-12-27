@@ -1,6 +1,6 @@
 # DIAGNÓSTICO — relatório da rodada
 
-Rodada de **2026-12-27** sobre a ronda do vigia gerada em 2026-12-27 08:14 JST (commit `d1949f94c3`). O diagnóstico é o robô que lê os vermelhos do vigia: forma conhecida segue a árvore codificada; forma desconhecida vira dúvida com evidência — **ele só edita a constante do teste no remédio P1**; quem julga as dúvidas é o Jarbas.
+Rodada de **2026-12-28** sobre a ronda do vigia gerada em 2026-12-28 08:24 JST (commit `3fa2d3f9ed`). O diagnóstico é o robô que lê os vermelhos do vigia: forma conhecida segue a árvore codificada; forma desconhecida vira dúvida com evidência — **ele só edita a constante do teste no remédio P1**; quem julga as dúvidas é o Jarbas.
 
 ## A rodada
 
