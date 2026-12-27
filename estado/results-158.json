@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 158,
  "want_what": "道の駅 おおさと (宮城県黒川郡大郷町)",
- "swept_at": "2026-12-28T03:47:30+09:00",
+ "swept_at": "2026-12-28T04:17:09+09:00",
  "fits": [],
  "fits_total": 1,
  "near": [],
@@ -10,10 +10,11 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 3,
  "rejected": 0,
  "notes": [
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 28/12/2026."
  ],
  "sources": [
@@ -43,7 +44,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
  "places": [
   {
    "layer": "oficial",
@@ -73,10 +74,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 物販・産直 09:00〜18:00 フードコート 11:00〜16:00 ＆GELATO 10:00〜17:00 休館日 年末年始"
+     "quote": "営業時間 物販・産直 ： 09:00〜18:00 フードコート ： 11:00〜16:00 ＆GELATO：10:00〜17:00 休館日 年末年始"
     }
    ],
-   "read_at": "2026-12-28T03:47:30+09:00",
+   "read_at": "2026-12-28T04:17:09+09:00",
    "read_pages": [
     "https://oosato-rs.co.jp/",
     "https://oosato-rs.co.jp/contact",
@@ -115,7 +116,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-28T03:47:30+09:00",
+   "read_at": "2026-12-28T04:17:09+09:00",
    "read_pages": [
     "https://www.tohokukanko.jp/attractions/detail_1001611.html",
     "https://www.tohokukanko.jp/faq",
@@ -123,6 +124,46 @@
     "https://www.tohokukanko.jp/transport/index.html"
    ],
    "endereco": "宮城県黒川郡大郷町中村字北浦51-6"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "大郷町",
+   "url": "https://www.town.miyagi-osato.lg.jp/",
+   "domain": "www.town.miyagi-osato.lg.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-28T04:17:09+09:00",
+   "read_pages": [
+    "https://www.town.miyagi-osato.lg.jp/",
+    "https://www.town.miyagi-osato.lg.jp/soshiki/soumu/shisetsu-annai-top.html",
+    "https://www.town.miyagi-osato.lg.jp/site/userguide/",
+    "https://www.town.miyagi-osato.lg.jp/site/userguide/foreign.html"
+   ],
+   "endereco": "施設電話番号"
   }
  ],
  "answered": 1,
@@ -133,7 +174,7 @@
  "eye_errors": {
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
- "eye_calls": 7,
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
