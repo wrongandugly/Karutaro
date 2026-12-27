@@ -74,3 +74,7 @@
 - **L-e8fead** (2026-12-22T20:31:14+09:00) — afrouxa conceito guardado ('número' perto de 'ignore') — Jarbas decide
   - Lição: Verifique sempre se a citação menciona explicitamente o recurso solicitado; ignore números ou trechos fora do contexto.
   - Prova: もみじの湯 <https://senior-wari.com/michinoeki/gunma/myougi/>
+
+- **L-b3ca94** (2026-12-27T14:04:48+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Reforço: A presença de um rótulo de categoria (como '温泉施設') em um diretório não é prova de que o serviço está ativo. Procure sempre por detalhes operacionais (preço, horário, endereço específico da banheira) para validar o 'sim'.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19089>
