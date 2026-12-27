@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 151,
  "want_what": "道の駅 尾瀬かたしな (群馬県利根郡片品村)",
- "swept_at": "2026-12-12T17:22:48+09:00",
+ "swept_at": "2026-12-27T19:55:20+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 6,
  "rejected": 0,
  "notes": [
   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 1
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -50,18 +50,11 @@
    "lugar": "道の駅 尾瀬かたしな",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
+   "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "",
-   "tipo": "fragmento",
+   "citacao": "足湯・展望テラス",
+   "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
-  }
- ],
- "places_quarentena": [
-  {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "https://reserva.be/ozekatashina"
   }
  ],
  "places": [
@@ -76,7 +69,7 @@
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
-     "armadilha": "rebaixado"
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -94,14 +87,51 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日：毎週金曜日（行楽シーズン及び祝日は営業します）"
+     "quote": "インフォメーション：9:00～17:00"
     }
    ],
-   "read_at": "2026-12-12T17:22:48+09:00",
+   "read_at": "2026-12-27T19:55:20+09:00",
    "read_pages": [
     "https://oze-katashina.info/michinoeki/",
     "https://oze-katashina.info/michinoeki/access"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "尾瀬かたしな",
+   "url": "https://www.michi-no-eki.jp/stations/views/19904",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "『展望テラス＆展望足湯』\n尾瀬の麓の雄大な景色を眺めながら、天然温泉100％の足湯に浸かれば、日頃の疲れが吹き飛びます。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 \n                 9:00～17:00（施設により異なります）"
+    }
+   ],
+   "read_at": "2026-12-27T19:55:20+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19904"
+   ],
+   "endereco": "378-0415 群馬県利根郡片品村大字鎌田3967-1"
   },
   {
    "layer": "fora_do_assunto",
@@ -112,8 +142,8 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
     },
     {
      "criterion": "car_sleep",
@@ -131,10 +161,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-12T17:22:48+09:00",
+   "read_at": "2026-12-27T19:55:20+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=31",
     "http://www.yoshioka-onsen.jp/",
@@ -143,15 +173,130 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒378-0415　群馬県利根郡片品村大字鎌田3967-1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 尾瀬かたしな",
+   "url": "https://gunma-kanko.jp/spots/165",
+   "domain": "gunma-kanko.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～18:00"
+    }
+   ],
+   "read_at": "2026-12-27T19:55:20+09:00",
+   "read_pages": [
+    "https://gunma-kanko.jp/spots/165",
+    "https://gunma-kanko.jp/spots/983",
+    "https://gunma-kanko.jp/access"
+   ],
+   "endereco": "利根郡片品村鎌田3967番地1"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅尾瀬かたしな",
+   "url": "https://tamaki.yamap.com/spot/8729/",
+   "domain": "tamaki.yamap.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間          インフォメーション：9時～18時 直売所「かたしな屋」：9時～18時 スナックコーナー：9時～17時 かたしな食堂：11時～15時 村民キッチン：11時～14時（都度ご確認ください）"
+    }
+   ],
+   "read_at": "2026-12-27T19:55:20+09:00",
+   "read_pages": [
+    "https://tamaki.yamap.com/spot/8729/"
+   ],
+   "endereco": "群馬県利根郡片品村大字鎌田3967-1                        サイト"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "片品村役場",
+   "url": "https://www.vill.katashina.gunma.jp/",
+   "domain": "www.vill.katashina.gunma.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "開庁時間：平日8時30分～17時15分"
+    }
+   ],
+   "read_at": "2026-12-27T19:55:20+09:00",
+   "read_pages": [
+    "https://www.vill.katashina.gunma.jp/",
+    "https://www.vill.katashina.gunma.jp/gaiyou/kakuka/soumu/syomu/koutsu/2018-0518-0953-38.html"
+   ]
   }
  ],
- "answered": 1,
+ "answered": 4,
  "verdict": [
-  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【道の駅 尾瀬かたしな】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【尾瀬かたしな】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅 尾瀬かたしな】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 4,
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

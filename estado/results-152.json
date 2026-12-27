@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 152,
  "want_what": "道の駅 まえばし赤城 (群馬県前橋市)",
- "swept_at": "2026-12-12T17:23:33+09:00",
+ "swept_at": "2026-12-27T20:03:01+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -14,7 +14,9 @@
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
@@ -49,10 +51,10 @@
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
-   "veredito_novo": "sim",
-   "citacao": "2階に温浴施設と会議室・調理室",
-   "tipo": "fragmento",
-   "acao": "confirmado"
+   "veredito_novo": "nao_diz",
+   "citacao": "まえばし赤城の湯",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -66,7 +68,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -84,10 +87,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "年末年始営業時間のお知らせ【2026/12/30~2027/1/2】"
+     "quote": "499台の駐車場を備え、観光やドライブ、日帰りのおでかけにも立ち寄りやすい、赤城山麓のゲートウェイです。"
     }
    ],
-   "read_at": "2026-12-12T17:23:33+09:00",
+   "read_at": "2026-12-27T20:03:01+09:00",
    "read_pages": [
     "https://maebashi-akagi.jp/",
     "https://maebashi-akagi.jp/faq/",
@@ -96,49 +99,9 @@
    ]
   },
   {
-   "layer": "oficial",
-   "name": "道の駅まえばし赤城",
-   "url": "https://michinoeki-local.com/maebashi-akagi-facility-guide/",
-   "domain": "michinoeki-local.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "2階に温浴施設と会議室・調理室"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "sim",
-     "quote": "公式図にはふわふわドームやドッグランなども表示されています。"
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "Akagi FarmLife 9:00〜21:00、まえばし赤城の湯 9:00〜22:00（最終入館21:30）、観光案内所 9:00〜18:00など、施設ごとに異なる時間を掲載。"
-    }
-   ],
-   "read_at": "2026-12-12T17:23:33+09:00",
-   "read_pages": [
-    "https://michinoeki-local.com/maebashi-akagi-facility-guide/",
-    "https://michinoeki-local.com/michinoeki-fujikawarakuza-guide/",
-    "https://michinoeki-local.com/michinoeki-shichikashuku-guide/",
-    "https://michinoeki-local.com/michinoeki-takehara-guide/"
-   ],
-   "endereco": "は群馬県前橋市田口町36番地です。施設案内ページには、施設内の店舗番号付き案内図と、駐車場や屋外エリ"
-  },
-  {
    "layer": "fora_do_assunto",
    "name": "道の駅よしおか温泉",
-   "url": "http://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
@@ -151,7 +114,7 @@
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
@@ -163,28 +126,66 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-12T17:23:33+09:00",
+   "read_at": "2026-12-27T20:03:01+09:00",
    "read_pages": [
-    "http://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=32",
     "http://www.yoshioka-onsen.jp/",
     "http://www.ootakionsen.co.jp/",
     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒371-0048　群馬県前橋市田口町36番地"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅まえばし赤城",
+   "url": "https://www.maebashi-cvb.com/spot/8680",
+   "domain": "www.maebashi-cvb.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "敷地内には、飲食店や農産物直売所、温浴施設のほか、子供たちも楽しめるふわふわドームやドッグラン、サイクルステーションを併設した観光案内所などがあります。"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "休業日：年末年始"
+    }
+   ],
+   "read_at": "2026-12-27T20:03:01+09:00",
+   "read_pages": [
+    "https://www.maebashi-cvb.com/spot/8680",
+    "https://www.maebashi-cvb.com/access"
+   ],
+   "endereco": "〒371-0048　群馬県前橋市田口町36    電話番号   027-233-0070     休"
   }
  ],
  "answered": 2,
  "verdict": [
   "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
   "【道の駅まえばし赤城】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅まえばし赤城】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
+  "【道の駅まえばし赤城】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 4,
+ "eye_calls": 3,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
