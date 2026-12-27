@@ -2,29 +2,28 @@
  "kind": "fato",
  "want_number": 110,
  "want_what": "道の駅 くろほね・やまびこ (群馬県桐生市)",
- "swept_at": "2026-12-13T19:01:02+09:00",
+ "swept_at": "2026-12-27T17:42:30+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "3 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "Armadilha da contradição: 1 veredito(s) não combinavam com a própria citação e foram corrigidos/rebaixados antes da entrega (casos no campo 'armadilha').",
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 13/12/2026."
+  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -35,88 +34,38 @@
    "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
+   "id": "car_sleep",
    "label": "Pode dormir no carro?"
   },
   {
    "id": "dog",
-   "label": "Cachorro pode entrar ou tem dog run?"
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechada ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
  "armadilha": [
   {
-   "lugar": "道の駅 くろほね・やまびこ",
-   "criterio": "onsen",
-   "pergunta": "道の駅に温泉や入浴施設はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
-   "citacao": "周辺にはわたらせ渓谷鐵道の水沼駅があり、ホームに温泉施設が併設されています。",
-   "tipo": "afirmacao",
-   "acao": "corrigido"
-  },
-  {
    "lugar": "くろほね・やまびこ",
    "criterio": "onsen",
-   "pergunta": "道の駅に温泉や入浴施設はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
-   "citacao": "温泉施設",
-   "tipo": "fragmento",
-   "acao": "corrigido"
-  },
-  {
-   "lugar": "道の駅 くろほね・やまびこ",
-   "criterio": "onsen",
-   "pergunta": "道の駅に温泉や入浴施設はありますか？料金はいくらですか？",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "周辺にはわたらせ渓谷鐵道の水沼駅があり、ホームに温泉施設が併設されています。",
+   "citacao": "温泉施設",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
  ],
- "places": [
+ "places_quarentena": [
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅霊山たけやま",
-   "url": "http://www15.wind.ne.jp/~kurohone-y/index.html",
-   "domain": "www15.wind.ne.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-13T19:01:02+09:00",
-   "read_pages": [
-    "http://www15.wind.ne.jp/~kurohone-y/index.html",
-    "http://www15.wind.ne.jp/~kurohone-y/access/index.htm"
-   ]
-  },
+   "name": "道の駅 くろほね･やまびこ - 水沼/道の駅 - 食べログ食べログhttps://tabelog.com>...>水沼駅 道の駅",
+   "motivo": "url_no_nome",
+   "url": "https://tabelog.com/gunma/A1002/A100201/10001297/"
+  }
+ ],
+ "places": [
   {
    "layer": "oficial",
    "name": "くろほね・やまびこ",
@@ -126,30 +75,30 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉施設",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2026-12-13T19:01:02+09:00",
+   "read_at": "2026-12-27T17:42:30+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19085"
    ],
@@ -164,29 +113,29 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "sim",
      "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "12月の休館日  9日（水） \n 1月の休館日  １３日（水）１４日（木）"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-13T19:01:02+09:00",
+   "read_at": "2026-12-27T17:42:30+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=9",
     "http://www.yoshioka-onsen.jp/",
@@ -195,43 +144,6 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒376-0144　群馬県桐生市黒保根町下田沢91-4"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅 くろほね・やまびこ",
-   "url": "http://www15.wind.ne.jp/~kurohone-y/shisetsu/index.htm",
-   "domain": "www15.wind.ne.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-13T19:01:02+09:00",
-   "read_pages": [
-    "http://www15.wind.ne.jp/~kurohone-y/shisetsu/index.htm",
-    "http://www15.wind.ne.jp/~kurohone-y/access/index.htm"
-   ]
   },
   {
    "layer": "fora_do_assunto",
@@ -246,25 +158,25 @@
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "【お知らせ】この度、道の駅くろほね・やまびこでは、令和8年3月にトイレの改修工事が終了しました。"
+     "quote": "営業時間  午前9時から午後5時まで"
     }
    ],
-   "read_at": "2026-12-13T19:01:02+09:00",
+   "read_at": "2026-12-27T17:42:30+09:00",
    "read_pages": [
     "https://www.city.kiryu.lg.jp/shisetsu/kankou/1005261.html",
     "https://www.city.kiryu.lg.jp/kankou/annai/index.html",
@@ -275,54 +187,92 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 くろほね・やまびこ",
-   "url": "https://roadside-station.businesshub.trueone.co.jp/station-database/10/kurohone-yamabiko.html",
-   "domain": "roadside-station.businesshub.trueone.co.jp",
+   "name": "道の駅くろほね・やまびこ",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%8F%E3%82%8D%E3%81%BB%E3%81%AD%E3%83%BB%E3%82%84%E3%81%BE%E3%81%B3%E3%81%93",
+   "domain": "ja.wikipedia.org",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "verdict": "nao",
+     "quote": "駅周辺   [   編集   ] わたらせ渓谷鐵道  わたらせ渓谷線   水沼駅 （水沼駅温泉センター）"
     },
     {
-     "criterion": "shachuhaku",
+     "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
      "criterion": "dog",
-     "label": "Cachorro pode entrar ou tem dog run?",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間  9:00〜17:00"
+     "quote": "営業時間  9:00 - 17:00"
     }
    ],
-   "read_at": "2026-12-13T19:01:02+09:00",
+   "read_at": "2026-12-27T17:42:30+09:00",
    "read_pages": [
-    "https://roadside-station.businesshub.trueone.co.jp/station-database/10/kurohone-yamabiko.html",
-    "https://roadside-station.businesshub.trueone.co.jp/partner-rules.html"
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%8F%E3%82%8D%E3%81%BB%E3%81%AD%E3%83%BB%E3%82%84%E3%81%BE%E3%81%B3%E3%81%93"
    ],
-   "endereco": "が黒保根村だったことに由来します。農産物直売所では多くの種類の豆や野菜を扱い、サクラや山椒など黒保根"
+   "endereco": "〒   376-0144  群馬県桐生市   黒保根町下田沢 91-4     座標"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅くろほねやまびこ",
+   "url": "https://we-love.gunma.jp/gourmet/kurohone-yamabiko",
+   "domain": "we-love.gunma.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "車中泊に便利な設備も   \n 国道122号線に面する道の駅くろほねやまびこは駐車場完備！\n普通車33台大型車2台が駐車可能です。\nまた駐車場のあずまやには軽食の自販機もあるので、車中泊にはぴったり。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間：  \n直売所 9：00～17：00\n食堂　11：00～15：00（土日祝日15：30まで）"
+    }
+   ],
+   "read_at": "2026-12-27T17:42:30+09:00",
+   "read_pages": [
+    "https://we-love.gunma.jp/gourmet/kurohone-yamabiko"
+   ],
+   "endereco": "群馬県桐生市黒保根町下田沢91-4"
   }
  ],
- "answered": 2,
+ "answered": 3,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【くろほね・やまびこ】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar ou tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅 くろほね・やまびこ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar ou tem dog run: NÃO DIZ · Está fechada ou em reforma: NÃO PODE"
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【くろほね・やまびこ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅くろほね・やまびこ】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅くろほねやまびこ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 8,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 2,
   "pdf_falhas": 0,
   "nav_seguida": true
  }

@@ -2,32 +2,26 @@
  "kind": "fato",
  "want_number": 111,
  "want_what": "道の駅 ららん藤岡 (群馬県藤岡市)",
- "swept_at": "2026-12-13T19:02:19+09:00",
+ "swept_at": "2026-12-27T17:49:40+09:00",
  "fits": [],
- "fits_total": 6,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 8,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 artigo(s)/blog(s) lidos como CONTEXTO (sem selo): ajudam a achar lugares e contam o clima, mas nunca mudam o veredito — quem manda é a página oficial.",
-  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 13/12/2026."
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 27/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 7
-  },
-  {
-   "name": "Artigos/blogs (contexto, sem selo)",
-   "status": "ok",
-   "found": 1
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -35,144 +29,61 @@
  "criteria": [
   {
    "id": "onsen",
-   "label": "Tem banho ou onsen e quanto custa?"
+   "label": "Tem banho ou onsen?"
   },
   {
-   "id": "shachuhaku",
-   "label": "Pode pernoitar no carro (車中泊)?"
+   "id": "car_sleep",
+   "label": "Pode dormir no carro?"
   },
   {
-   "id": "dogrun",
-   "label": "Cachorro pode entrar e tem área própria?"
+   "id": "dog",
+   "label": "Cachorro pode entrar?"
   },
   {
-   "id": "status",
-   "label": "Está fechada ou em reforma?"
+   "id": "closed",
+   "label": "Estação está fechada?"
   }
  ],
- "armadilha": [
+ "places_quarentena": [
   {
-   "lugar": "ららん藤岡",
-   "criterio": "onsen",
-   "pergunta": "道の駅ららん藤岡に温泉や入浴施設はありますか？また、その料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.laranfujioka.com/"
   }
  ],
  "places": [
   {
-   "layer": "oficial",
-   "name": "道の駅ららん藤岡",
-   "url": "http://www.laranfujioka.com/",
-   "domain": "www.laranfujioka.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "高速道路からも、一般道路からも、立ち寄れる道の駅"
-    }
-   ],
-   "read_at": "2026-12-13T19:02:19+09:00",
-   "read_pages": [
-    "http://www.laranfujioka.com/",
-    "https://www.laranfujioka.com/faq",
-    "https://www.laranfujioka.com/access",
-    "https://www.laranfujioka.com/bus-terminal"
-   ],
-   "endereco": "〒375-0005　群馬県藤岡市中1131-8​"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅ららん藤岡",
-   "url": "https://www.laranfujioka.com/faq",
-   "domain": "www.laranfujioka.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間/定休日 店舗により営業時間が異なります"
-    }
-   ],
-   "read_at": "2026-12-13T19:02:19+09:00",
-   "read_pages": [
-    "https://www.laranfujioka.com/faq",
-    "https://www.laranfujioka.com/access"
-   ],
-   "endereco": "〒375-0005　群馬県藤岡市中1131-8​"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅ららん藤岡",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-13T19:02:19+09:00",
+   "read_at": "2026-12-27T17:49:40+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=10",
     "http://www.yoshioka-onsen.jp/",
@@ -190,31 +101,30 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "営業時間 10:00～20:00"
     }
    ],
-   "read_at": "2026-12-13T19:02:19+09:00",
+   "read_at": "2026-12-27T17:49:40+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19086"
    ],
@@ -228,30 +138,30 @@
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
      "quote": "定休日  無し（店舗により異なります）"
     }
    ],
-   "read_at": "2026-12-13T19:02:19+09:00",
+   "read_at": "2026-12-27T17:49:40+09:00",
    "read_pages": [
     "https://fujioka-kanko.net/spot/lalanfujioka",
     "https://fujioka-kanko.net/access"
@@ -260,127 +170,93 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅「ららん藤岡」",
-   "url": "https://michinoeki-shirube.com/michinoeki/michinoeki-19086/",
-   "domain": "michinoeki-shirube.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
-     "verdict": "nao",
-     "quote": "営業時間  10:00～20:00"
-    }
-   ],
-   "read_at": "2026-12-13T19:02:19+09:00",
-   "read_pages": [
-    "https://michinoeki-shirube.com/michinoeki/michinoeki-19086/",
-    "https://michinoeki-shirube.com/feature/accessible/"
-   ],
-   "endereco": "は群馬県藤岡市中1060-5です。詳細ページのGoogleマップ・ルート検索から位置を確認できます。"
-  },
-  {
-   "layer": "artigo",
    "name": "道の駅ららん藤岡",
-   "url": "https://we-love.gunma.jp/kanko/laranfujioka_gourmet",
-   "domain": "we-love.gunma.jp",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1",
+   "domain": "ja.wikipedia.org",
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao",
-     "quote": "テラス席のあるカフェ・ラスパィユもあり、昼間はワンちゃんとお茶ができるので、愛犬と一緒にドライブ疲れを癒しにほっと一息つくのもいいですね。"
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "年齢性別問わず一日中楽しめる魅力的なスポットが満載なので、おでかけ前に要チェック！"
+     "quote": "営業時間\n9:00 - 18:00（農産物直売所） 9:30 - 17:00 （藤岡市観光案内所）"
     }
    ],
-   "read_at": "2026-12-13T19:02:19+09:00",
+   "read_at": "2026-12-27T17:49:40+09:00",
    "read_pages": [
-    "https://we-love.gunma.jp/kanko/laranfujioka_gourmet"
-   ]
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%82%89%E3%82%89%E3%82%93%E8%97%A4%E5%B2%A1"
+   ],
+   "endereco": "\":{\"wt\":\"中1131番地8\"},\"座標\":{\"wt\":\"{{Coord|format=dms"
   },
   {
    "layer": "oficial",
-   "name": "道の駅ららん藤岡",
-   "url": "https://www.dan-b.com/michi_laran/",
-   "domain": "www.dan-b.com",
+   "name": "ハイウェイオアシスららん藤岡（道の駅ららん藤岡）",
+   "url": "https://gunma-kanko.jp/spots/598",
+   "domain": "gunma-kanko.jp",
    "answers": [
     {
      "criterion": "onsen",
-     "label": "Tem banho ou onsen e quanto custa?",
+     "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "shachuhaku",
-     "label": "Pode pernoitar no carro (車中泊)?",
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
      "quote": ""
     },
     {
-     "criterion": "dogrun",
-     "label": "Cachorro pode entrar e tem área própria?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "私営会員制ドッグランが併設されています。"
     },
     {
-     "criterion": "status",
-     "label": "Está fechada ou em reforma?",
+     "criterion": "closed",
+     "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日 \n     無休（施設内のお店ごとに定休日あり）"
+     "quote": "■営業時間／10：00～21：00　定休日／無休（季節･店舗により異なる）"
     }
    ],
-   "read_at": "2026-12-13T19:02:19+09:00",
+   "read_at": "2026-12-27T17:49:40+09:00",
    "read_pages": [
-    "https://www.dan-b.com/michi_laran/"
-   ]
+    "https://gunma-kanko.jp/spots/598",
+    "https://gunma-kanko.jp/access"
+   ],
+   "endereco": "藤岡市中1131-8"
   }
  ],
- "answered": 6,
+ "answered": 4,
  "verdict": [
-  "Li 7 páginas oficiais — 6 responderam às suas perguntas.",
-  "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "【ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO DIZ · Está fechada ou em reforma: NÃO PODE",
-  "Contexto (sem selo): 【道の駅ららん藤岡】 Tem banho ou onsen e quanto custa: NÃO DIZ · Pode pernoitar no carro (車中泊): NÃO DIZ · Cachorro pode entrar e tem área própria: NÃO PODE · Está fechada ou em reforma: NÃO PODE — dito por artigo/blog; a página oficial não confirmou."
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
+  "【ららん藤岡】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【ららん藤岡】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅ららん藤岡】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 9,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
