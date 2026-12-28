@@ -1,16 +1,16 @@
-# Sentinela — 2026-12-27 11:17 JST
+# Sentinela — 2026-12-28 11:37 JST
 
-**2 problema(s).**
+**1 problema(s).**
 
 ## Famílias (silêncio)
 - 🟢 caçada (hunt): último sinal há 0.0 dias
-- 🟢 banhos: último sinal há 0.5 dias
+- 🟢 banhos: último sinal há 0.0 dias
 - 🟢 diretório estações: último sinal há 0.0 dias
-- 🟢 braço de dados: último sinal há 4.1 dias
-- 🔴 carteiro JVGT: 3.3 dias de silêncio (limite 2)
-- 🟢 coleta da cesta: último sinal há 5.8 dias
-- 🟢 faxina: último sinal há 1.9 dias
-- 🔴 reparo: 0.1 dias de silêncio (limite 0.08333333333333333)
+- 🟢 braço de dados: último sinal há 5.1 dias
+- 🔴 carteiro JVGT: 4.4 dias de silêncio (limite 2)
+- 🟢 coleta da cesta: último sinal há 1.0 dias
+- 🟢 faxina: último sinal há 0.9 dias
+- 🟢 reparo: último sinal há 0.0 dias
 
 ## Fachada (páginas no ar)
 - 🟢 casa: 200 com marcador
@@ -20,5 +20,5 @@
 - 🟢 karutaro: 200 com marcador
 
 ## Validades
-- 🟢 PAT GitHub do Jarbas: vence em 2027-02-19 (54 dias)
-- 🟢 token Supabase do Jarbas: vence em 2027-02-28 (63 dias)
+- 🟢 PAT GitHub do Jarbas: vence em 2027-02-19 (53 dias)
+- 🟢 token Supabase do Jarbas: vence em 2027-02-28 (62 dias)
