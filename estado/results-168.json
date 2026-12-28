@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 168,
  "want_what": "道の駅 おながわ (宮城県牡鹿郡女川町)",
- "swept_at": "2026-12-12T20:11:33+09:00",
+ "swept_at": "2026-12-28T10:09:14+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 2,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 12/12/2026."
+  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 28/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -45,24 +45,15 @@
    "label": "Estação está fechada?"
   }
  ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
  "armadilha": [
   {
-   "lugar": "おながわ",
+   "lugar": "道の駅おながわ",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "女川駅舎内の温浴施設「女川温泉ゆぽっぽ」",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅「おながわ」",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉",
+   "citacao": "温浴施設「女川温泉ゆぽっぽ」",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
@@ -70,7 +61,7 @@
  "places": [
   {
    "layer": "oficial",
-   "name": "おながわ",
+   "name": "道の駅おながわ",
    "url": "https://www.michi-no-eki.jp/stations/views/19965",
    "domain": "www.michi-no-eki.jp",
    "answers": [
@@ -97,20 +88,20 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間や定休日は各施設・店舗に直接お問い合わせください。"
+     "quote": "営業時間 店舗・施設による。"
     }
    ],
-   "read_at": "2026-12-12T20:11:33+09:00",
+   "read_at": "2026-12-28T10:09:14+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19965"
    ],
    "endereco": "986-2265 宮城県牡鹿郡女川町女川二丁目66番地"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅・おながわ",
-   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/224",
-   "domain": "www.michinoeki-tohoku.com",
+   "layer": "fora_do_assunto",
+   "name": "シーパルピア女川",
+   "url": "http://onagawa-mirai.jp/",
+   "domain": "onagawa-mirai.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -134,20 +125,19 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日 \n シーパルピア女川・地元市場ハマテラス \n店舗により異なる"
+     "quote": "地元市場ハマテラス閉館時間のお知らせ"
     }
    ],
-   "read_at": "2026-12-12T20:11:33+09:00",
+   "read_at": "2026-12-28T10:09:14+09:00",
    "read_pages": [
-    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/224"
-   ],
-   "endereco": "宮城県牡鹿郡女川町女川二丁目66番地  MAP"
+    "http://onagawa-mirai.jp/"
+   ]
   },
   {
    "layer": "fora_do_assunto",
-   "name": "道の駅いながわ",
-   "url": "https://michinoeki-inagawa.com/",
-   "domain": "michinoeki-inagawa.com",
+   "name": "Travel to Tohoku",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1011331.html",
+   "domain": "www.tohokukanko.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -171,67 +161,29 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間／9:00〜17:00　定休日／毎週水曜日"
+     "quote": "「女川駅前レンガみち周辺地区」は、2018年度の都市景観大賞の都市空間部門で国土交通大臣賞（大賞）にも選ばれました。"
     }
    ],
-   "read_at": "2026-12-12T20:11:33+09:00",
+   "read_at": "2026-12-28T10:09:14+09:00",
    "read_pages": [
-    "https://michinoeki-inagawa.com/"
+    "https://www.tohokukanko.jp/attractions/detail_1011331.html",
+    "https://www.tohokukanko.jp/faq",
+    "https://www.tohokukanko.jp/areaguide/index.html",
+    "https://www.tohokukanko.jp/transport/index.html"
    ],
-   "endereco": "兵庫県川辺郡猪名川町 万善字竹添70番地1"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅おがわまち",
-   "url": "https://www.michinoeki-ogawamachi.com/",
-   "domain": "www.michinoeki-ogawamachi.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "定休日 [ 物販・飲食棟 ]　年中無休"
-    }
-   ],
-   "read_at": "2026-12-12T20:11:33+09:00",
-   "read_pages": [
-    "https://www.michinoeki-ogawamachi.com/",
-    "https://www.michinoeki-ogawamachi.com/news.php",
-    "https://www.michinoeki-ogawamachi.com/images/nyutaijyou20260508.pdf",
-    "https://www.michinoeki-ogawamachi.com/images/rinzityusyajyou20260508.pdf"
-   ],
-   "endereco": "〒355-0322　 埼玉県比企郡小川町東小川2-22-1(旧上野台中学校)"
+   "endereco": "宮城県牡鹿郡女川町女川2-66"
   },
   {
    "layer": "oficial",
-   "name": "道の駅「おながわ」",
-   "url": "https://michinoeki-shirube.com/michinoeki/michinoeki-19965/",
-   "domain": "michinoeki-shirube.com",
+   "name": "道の駅おながわ",
+   "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=18423",
+   "domain": "www.miyagi-kankou.or.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -249,30 +201,32 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間  店舗・施設による。"
+     "quote": "店舗による ※ハマテラス内トイレ、授乳スペース、情報コーナーは24時間利用可能"
     }
    ],
-   "read_at": "2026-12-12T20:11:33+09:00",
+   "read_at": "2026-12-28T10:09:14+09:00",
    "read_pages": [
-    "https://michinoeki-shirube.com/michinoeki/michinoeki-19965/",
-    "https://michinoeki-shirube.com/feature/accessible/"
+    "https://www.miyagi-kankou.or.jp/theme/detail.php?id=18423",
+    "https://www.miyagi-kankou.or.jp/page/guide/",
+    "https://www.miyagi-kankou.or.jp/page/access_kennai/",
+    "https://www.miyagi-kankou.or.jp/page/access_kengai/"
    ],
-   "endereco": "は宮城県牡鹿郡女川町女川二丁目66番地です。詳細ページのGoogleマップ・ルート検索から位置を確認"
+   "endereco": "宮城県牡鹿郡女川町女川二丁目66番地"
   }
  ],
- "answered": 3,
+ "answered": 2,
  "verdict": [
-  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
-  "【おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅・おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅「おながわ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "【道の駅おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 357)"
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
+  "cloudflare": "JSONDecodeError code=None: Unterminated string starting at: line 32 column 16 (char 546)"
  },
- "eye_calls": 5,
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 2,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
