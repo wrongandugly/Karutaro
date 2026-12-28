@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 168,
  "want_what": "道の駅 おながわ (宮城県牡鹿郡女川町)",
- "swept_at": "2026-12-28T13:47:50+09:00",
+ "swept_at": "2026-12-28T14:30:36+09:00",
  "fits": [],
  "fits_total": 1,
  "near": [],
@@ -10,12 +10,13 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 4,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 28/12/2026."
  ],
  "sources": [
@@ -53,12 +54,48 @@
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "女川駅舎内の温浴施設「女川温泉ゆぽっぽ」",
+   "citacao": "温泉施設",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "fora_do_assunto",
+   "name": "シーパルピア女川",
+   "url": "http://onagawa-mirai.jp/",
+   "domain": "onagawa-mirai.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-28T14:30:36+09:00",
+   "read_pages": [
+    "http://onagawa-mirai.jp/"
+   ]
+  },
   {
    "layer": "oficial",
    "name": "道の駅おながわ",
@@ -88,10 +125,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 店舗・施設による。※ハマテラス内のトイレ、授乳スペース、情報コーナーは24時間利用可能"
+     "quote": "営業時間 \n                 店舗・施設による。"
     }
    ],
-   "read_at": "2026-12-28T13:47:50+09:00",
+   "read_at": "2026-12-28T14:30:36+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19965"
    ],
@@ -128,7 +165,7 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-28T13:47:50+09:00",
+   "read_at": "2026-12-28T14:30:36+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/miyagi/224"
    ],
@@ -136,9 +173,9 @@
   },
   {
    "layer": "fora_do_assunto",
-   "name": "女川駅・女川温泉ゆぽっぽ",
-   "url": "https://www.town.onagawa.miyagi.jp/03_00_02.html",
-   "domain": "www.town.onagawa.miyagi.jp",
+   "name": "道の駅なかがわ",
+   "url": "https://www.nakagawa-showya.com/",
+   "domain": "www.nakagawa-showya.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -161,15 +198,15 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "営業時間 \n             9:00 〜 17:00"
     }
    ],
-   "read_at": "2026-12-28T13:47:50+09:00",
+   "read_at": "2026-12-28T14:30:36+09:00",
    "read_pages": [
-    "https://www.town.onagawa.miyagi.jp/03_00_02.html"
-   ],
-   "endereco": "宮城県牡鹿郡女川町女川2丁目3番地2"
+    "https://www.nakagawa-showya.com/",
+    "https://www.nakagawa-showya.com/access.html"
+   ]
   }
  ],
  "answered": 1,
@@ -178,12 +215,11 @@
   "【道の駅おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
- "eye_calls": 8,
+ "eye_calls": 9,
  "sinais_dificeis": {
-  "fetch_falhas": 4,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
