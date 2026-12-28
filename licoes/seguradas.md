@@ -95,3 +95,7 @@
 - **L-1a8efa** (2026-12-28T13:12:40+09:00) — afrouxa conceito guardado ('camada oficial' perto de 'ignore') — Jarbas decide
   - Lição: Quando a camada oficial indica "nao_diz", ignore afirmações de camadas irmãs sem evidência adicional e mantenha "nao_diz".
   - Prova: 車中泊できる「RVパーク」 <https://mitakido.jp/>
+
+- **L-969ebe** (2026-12-28T21:20:32+09:00) — afrouxa conceito guardado ('número' perto de 'ignore') — Jarbas decide
+  - Lição: Ignore marcadores de número de referência e extraia a afirmação real sobre onsen.
+  - Prova: 吾妻峡温泉「天狗の湯」 道の駅に併設した日帰り温泉施設です。 <https://www.town.higashiagatsuma.gunma.jp/www/contents/1411958876025/index.html>
