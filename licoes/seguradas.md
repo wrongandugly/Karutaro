@@ -83,3 +83,11 @@
   - Lição: Para critérios que pedem detalhes operacionais (como preço), uma menção genérica à existência da instalação ('日帰り温泉施設') sem dados numéricos ou horários específicos é insuficiente para um 'sim' definitivo. Classifique como 'nao_diz' se a prova não responder completamente à pergunta composta.
   - Prova: ふたごの湯
 道の駅・上品の郷（じょうぼんのさと）に併設する日帰り温泉施設。 <https://www.miyagi-kankou.or.jp/theme/detail.php?id=15928>
+
+- **L-c3ac28** (2026-12-28T11:30:35+09:00) — afrouxa conceito guardado ('preço' perto de 'ignore') — Jarbas decide
+  - Lição: Exija evidência explícita de disponibilidade e preço; ignore menções genéricas de "温泉施設".
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18967>
+
+- **L-3135b0** (2026-12-28T11:30:35+09:00) — afrouxa conceito guardado ('preço' perto de 'ignore') — Jarbas decide
+  - Lição: Confirme a existência e preço do onsen com texto explícito; ignore menções genéricas.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19966>
