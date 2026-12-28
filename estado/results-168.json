@@ -2,18 +2,17 @@
  "kind": "fato",
  "want_number": 168,
  "want_what": "道の駅 おながわ (宮城県牡鹿郡女川町)",
- "swept_at": "2026-12-28T10:09:14+09:00",
+ "swept_at": "2026-12-28T10:36:49+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 0,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 1,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 28/12/2026."
@@ -22,7 +21,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -45,7 +44,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
  "armadilha": [
   {
    "lugar": "道の駅おながわ",
@@ -53,7 +52,7 @@
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "温浴施設「女川温泉ゆぽっぽ」",
+   "citacao": "女川駅舎内の温浴施設「女川温泉ゆぽっぽ」",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
@@ -87,146 +86,28 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 店舗・施設による。"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2026-12-28T10:09:14+09:00",
+   "read_at": "2026-12-28T10:36:49+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19965"
    ],
    "endereco": "986-2265 宮城県牡鹿郡女川町女川二丁目66番地"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "シーパルピア女川",
-   "url": "http://onagawa-mirai.jp/",
-   "domain": "onagawa-mirai.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "地元市場ハマテラス閉館時間のお知らせ"
-    }
-   ],
-   "read_at": "2026-12-28T10:09:14+09:00",
-   "read_pages": [
-    "http://onagawa-mirai.jp/"
-   ]
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "Travel to Tohoku",
-   "url": "https://www.tohokukanko.jp/attractions/detail_1011331.html",
-   "domain": "www.tohokukanko.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "「女川駅前レンガみち周辺地区」は、2018年度の都市景観大賞の都市空間部門で国土交通大臣賞（大賞）にも選ばれました。"
-    }
-   ],
-   "read_at": "2026-12-28T10:09:14+09:00",
-   "read_pages": [
-    "https://www.tohokukanko.jp/attractions/detail_1011331.html",
-    "https://www.tohokukanko.jp/faq",
-    "https://www.tohokukanko.jp/areaguide/index.html",
-    "https://www.tohokukanko.jp/transport/index.html"
-   ],
-   "endereco": "宮城県牡鹿郡女川町女川2-66"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅おながわ",
-   "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=18423",
-   "domain": "www.miyagi-kankou.or.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "店舗による ※ハマテラス内トイレ、授乳スペース、情報コーナーは24時間利用可能"
-    }
-   ],
-   "read_at": "2026-12-28T10:09:14+09:00",
-   "read_pages": [
-    "https://www.miyagi-kankou.or.jp/theme/detail.php?id=18423",
-    "https://www.miyagi-kankou.or.jp/page/guide/",
-    "https://www.miyagi-kankou.or.jp/page/access_kennai/",
-    "https://www.miyagi-kankou.or.jp/page/access_kengai/"
-   ],
-   "endereco": "宮城県牡鹿郡女川町女川二丁目66番地"
   }
  ],
- "answered": 2,
+ "answered": 0,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【道の駅おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 1 páginas oficiais e nenhuma respondeu às suas perguntas — sigo vigiando."
  ],
  "eye_errors": {
-  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
-  "cloudflare": "JSONDecodeError code=None: Unterminated string starting at: line 32 column 16 (char 546)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
  "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 1,
+  "fetch_falhas": 2,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
