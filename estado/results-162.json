@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 162,
  "want_what": "道の駅 上品の郷 (宮城県石巻市)",
- "swept_at": "2026-12-29T00:47:22+09:00",
+ "swept_at": "2026-12-29T01:17:28+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,10 +10,10 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "10 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 29/12/2026."
  ],
@@ -45,38 +45,6 @@
   }
  ],
  "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
- "armadilha": [
-  {
-   "lugar": "道の駅 上品の郷",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "ふたごの湯 道の駅・上品の郷（じょうぼんのさと）に併設する日帰り温泉施設。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "上品の郷",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "県内唯一の温泉保養施設を完備した道の駅です。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "道の駅 上品の郷",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉保養施設　「ふたごの湯」",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
  "places": [
   {
    "layer": "oficial",
@@ -88,8 +56,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -110,7 +77,7 @@
      "quote": "年中無休"
     }
    ],
-   "read_at": "2026-12-29T00:47:22+09:00",
+   "read_at": "2026-12-29T01:17:28+09:00",
    "read_pages": [
     "https://joubon.com/",
     "https://www.instagram.com/jyoubon_no_sato/"
@@ -126,9 +93,8 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "verdict": "sim",
+     "quote": "温泉保養施設9:00～21:00（最終受付20:30　毎月第4火曜定休）"
     },
     {
      "criterion": "car_sleep",
@@ -146,10 +112,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 　直売所9:00～19:00　温泉保養施設9:00～21:00（最終受付20:30　毎月第4火曜定休）　フードコート10:00～20:00(LO19:30) 　お郷カフェ10:00～17:00"
+     "quote": "営業時間 直売所9:00～19:00　温泉保養施設9:00～21:00（最終受付20:30　毎月第4火曜定休）"
     }
    ],
-   "read_at": "2026-12-29T00:47:22+09:00",
+   "read_at": "2026-12-29T01:17:28+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18966"
    ],
@@ -164,9 +130,45 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "温泉保養施設　「ふたごの湯」 営業時間 9:00～21:00（受付終了時刻20:30） 料金などはWebサイトよりご確認ください。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-29T01:17:28+09:00",
+   "read_pages": [
+    "https://page.line.me/292xkilp",
+    "https://joubon.com/spa/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "Joubon no sato",
+   "url": "https://www.thr.mlit.go.jp/road/koutsu/roadstation/miyagi/mi10.html",
+   "domain": "www.thr.mlit.go.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -184,13 +186,12 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～21:00（受付終了時刻20:30）"
+     "quote": "�X�܁E���X   ���_�Y���������� �c�Ǝ��ԁ^9:00`19:00"
     }
    ],
-   "read_at": "2026-12-29T00:47:22+09:00",
+   "read_at": "2026-12-29T01:17:28+09:00",
    "read_pages": [
-    "https://page.line.me/292xkilp",
-    "https://joubon.com/spa/"
+    "https://www.thr.mlit.go.jp/road/koutsu/roadstation/miyagi/mi10.html"
    ]
   }
  ],
@@ -198,11 +199,10 @@
  "verdict": [
   "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
   "【道の駅 上品の郷】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【上品の郷】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 上品の郷】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【上品の郷】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅 上品の郷】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO DIZ"
  ],
  "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
  "eye_calls": 6,
