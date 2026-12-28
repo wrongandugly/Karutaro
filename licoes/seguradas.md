@@ -91,3 +91,7 @@
 - **L-3135b0** (2026-12-28T11:30:35+09:00) — afrouxa conceito guardado ('preço' perto de 'ignore') — Jarbas decide
   - Lição: Confirme a existência e preço do onsen com texto explícito; ignore menções genéricas.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19966>
+
+- **L-1a8efa** (2026-12-28T13:12:40+09:00) — afrouxa conceito guardado ('camada oficial' perto de 'ignore') — Jarbas decide
+  - Lição: Quando a camada oficial indica "nao_diz", ignore afirmações de camadas irmãs sem evidência adicional e mantenha "nao_diz".
+  - Prova: 車中泊できる「RVパーク」 <https://mitakido.jp/>
