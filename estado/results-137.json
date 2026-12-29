@@ -2,27 +2,27 @@
  "kind": "fato",
  "want_number": 137,
  "want_what": "道の駅 富弘美術館 (群馬県みどり市)",
- "swept_at": "2026-12-28T19:51:57+09:00",
+ "swept_at": "2026-12-29T19:46:59+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 28/12/2026."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 29/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -43,6 +43,18 @@
   {
    "id": "closed",
    "label": "Estação está fechada?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "富弘美術館",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "sim",
+   "citacao": "温泉施設",
+   "tipo": "fragmento",
+   "acao": "corrigido"
   }
  ],
  "places_quarentena": [
@@ -84,7 +96,7 @@
      "quote": "開館時間 午前9時～午後5時 （入館は午後4時30分まで）"
     }
    ],
-   "read_at": "2026-12-28T19:51:57+09:00",
+   "read_at": "2026-12-29T19:46:59+09:00",
    "read_pages": [
     "https://www.city.midori.gunma.jp/tomihiro/",
     "https://www.city.midori.gunma.jp/tomihiro/1004715/index.html",
@@ -92,8 +104,8 @@
    ]
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "道の駅よしおか温泉",
+   "layer": "oficial",
+   "name": "富弘美術館（とみひろびじゅつかん）",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
@@ -106,8 +118,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "dog",
@@ -119,10 +131,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
+     "quote": "現在記事を制作中です。"
     }
    ],
-   "read_at": "2026-12-28T19:51:57+09:00",
+   "read_at": "2026-12-29T19:46:59+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=16",
     "http://www.yoshioka-onsen.jp/",
@@ -131,6 +143,44 @@
     "https://nozawa-onsen.jp/"
    ],
    "endereco": "〒376-0302　群馬県みどり市東町草木86"
+  },
+  {
+   "layer": "oficial",
+   "name": "富弘美術館",
+   "url": "https://www.michi-no-eki.jp/stations/views/19092",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "温泉施設",
+     "armadilha": "corrigido"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9:00～16:30"
+    }
+   ],
+   "read_at": "2026-12-29T19:46:59+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19092"
+   ],
+   "endereco": "376-0302 群馬県みどり市東町草木86"
   },
   {
    "layer": "oficial",
@@ -163,16 +213,16 @@
      "quote": "２４時間利用可能なお手洗い"
     }
    ],
-   "read_at": "2026-12-28T19:51:57+09:00",
+   "read_at": "2026-12-29T19:46:59+09:00",
    "read_pages": [
     "https://www.dan-b.com/michi_tomihiro/page1_1.html"
    ]
   },
   {
-   "layer": "fora_do_assunto",
-   "name": "芦北町立星野富弘美術館",
-   "url": "http://hoshino-museum.com/",
-   "domain": "hoshino-museum.com",
+   "layer": "oficial",
+   "name": "道の駅 富弘美術館",
+   "url": "https://club.montbell.jp/common/sp/system/link.php?url=https://club.montbell.jp/privilege/fshop/friendareafield/disp.php?friendarea_field_id=0000601",
+   "domain": "club.montbell.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -196,27 +246,27 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "開館時間 \n 9:00～17:00"
+     "quote": "国道122号の休憩場所としても人気。"
     }
    ],
-   "read_at": "2026-12-28T19:51:57+09:00",
+   "read_at": "2026-12-29T19:46:59+09:00",
    "read_pages": [
-    "http://hoshino-museum.com/",
-    "http://hoshino-museum.com/facility/"
+    "https://club.montbell.jp/common/sp/system/link.php?url=https://club.montbell.jp/privilege/fshop/friendareafield/disp.php?friendarea_field_id=0000601"
    ],
-   "endereco": "〒869-5563 熊本県葦北郡芦北町大字湯浦1439-2"
+   "endereco": "群馬県"
   }
  ],
- "answered": 2,
+ "answered": 5,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【富弘美術館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 富弘美術館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【富弘美術館（とみひろびじゅつかん）】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【富弘美術館】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 5,
+ "eye_calls": 8,
  "sinais_dificeis": {
-  "fetch_falhas": 2,
+  "fetch_falhas": 0,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
