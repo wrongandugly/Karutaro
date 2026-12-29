@@ -1,6 +1,6 @@
 # REVISOR — relatório da rodada
 
-Rodada de **2026-12-27** (corte de produção: 2026-12-27). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
+Rodada de **2026-12-29** (corte de produção: 2026-12-29). O revisor é o segundo leitor independente da frota: relê uma amostra da produção por caminho independente e registra dúvidas com os dois lados. **Ele nunca corrige nada** — quem decide é o Jarbas; quem corrige é a família de origem.
 
 ## A rodada
 
@@ -272,7 +272,7 @@ RVパークには給電設備がついており、エンジンを切っても車
 
 | data | amostra | concorda | dúvidas | sem conf. | concordância |
 |---|---|---|---|---|---|
-| 2026-12-27 | 0 | 0 | 0 | 0 | — |
+| 2026-12-29 | 0 | 0 | 0 | 0 | — |
 
 ## Limites declarados
 
