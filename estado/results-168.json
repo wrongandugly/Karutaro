@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 168,
  "want_what": "道の駅 おながわ (宮城県牡鹿郡女川町)",
- "swept_at": "2026-12-30T02:00:36+09:00",
+ "swept_at": "2026-12-30T03:54:47+09:00",
  "fits": [],
  "fits_total": 1,
  "near": [],
@@ -10,10 +10,10 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 2,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/12/2026."
  ],
@@ -44,32 +44,19 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
- "armadilha": [
-  {
-   "lugar": "おながわ",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "女川駅舎内の温浴施設「女川温泉ゆぽっぽ」",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
  "places": [
   {
    "layer": "oficial",
-   "name": "おながわ",
-   "url": "https://www.michi-no-eki.jp/stations/views/19965",
-   "domain": "www.michi-no-eki.jp",
+   "name": "道の駅・おながわ",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/224",
+   "domain": "www.michinoeki-tohoku.com",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -87,25 +74,66 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間や定休日は各施設・店舗に直接お問い合わせください。"
+     "quote": "定休日 \n シーパルピア女川・地元市場ハマテラス \n店舗により異なる"
     }
    ],
-   "read_at": "2026-12-30T02:00:36+09:00",
+   "read_at": "2026-12-30T03:54:47+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/19965"
+    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/224"
    ],
-   "endereco": "986-2265 宮城県牡鹿郡女川町女川二丁目66番地"
+   "endereco": "宮城県牡鹿郡女川町女川二丁目66番地  MAP"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "女川温泉ゆぽっぽ",
+   "url": "https://www.town.onagawa.miyagi.jp/03_00_02.html",
+   "domain": "www.town.onagawa.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "sim",
+     "quote": "ゆぽっぽのお湯は、ph8.8の低張性アルカリ性温泉。"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間：9:00 ～ 21:00 （最終入館は20：30まで）"
+    }
+   ],
+   "read_at": "2026-12-30T03:54:47+09:00",
+   "read_pages": [
+    "https://www.town.onagawa.miyagi.jp/03_00_02.html",
+    "https://www.town.onagawa.miyagi.jp/11_04_01.html",
+    "https://www.town.onagawa.miyagi.jp/03_05_01.html",
+    "http://onagawa-yupoppo.com/",
+    "https://www.town.onagawa.miyagi.jp/pdf/kankou/kaigan_hiroba_guidebook.pdf"
+   ],
+   "endereco": "〒986-2261　宮城県牡鹿郡女川町女川浜字大原1-10  -->"
   }
  ],
  "answered": 1,
  "verdict": [
   "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅・おながわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
   "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
  },
- "eye_calls": 7,
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 1,
   "pdf_falhas": 0,
