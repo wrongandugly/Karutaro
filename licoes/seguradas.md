@@ -99,3 +99,7 @@
 - **L-969ebe** (2026-12-28T21:20:32+09:00) — afrouxa conceito guardado ('número' perto de 'ignore') — Jarbas decide
   - Lição: Ignore marcadores de número de referência e extraia a afirmação real sobre onsen.
   - Prova: 吾妻峡温泉「天狗の湯」 道の駅に併設した日帰り温泉施設です。 <https://www.town.higashiagatsuma.gunma.jp/www/contents/1411958876025/index.html>
+
+- **L-a81fbe** (2026-12-29T09:04:08+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Verifique a presença de termos-chave específicos (como '温泉施設') antes de emitir um 'nao'. A ausência de preço não significa ausência da instalação; a menção da instalação é prova de 'sim' para a existência, mesmo que detalhes faltem.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18961>
