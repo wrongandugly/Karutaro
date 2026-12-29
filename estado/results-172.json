@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 172,
  "want_what": "道の駅 しちのへ (青森県上北郡七戸町)",
- "swept_at": "2026-12-29T02:19:33+09:00",
+ "swept_at": "2026-12-29T09:19:10+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -10,10 +10,13 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "9 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 29/12/2026."
  ],
  "sources": [
@@ -43,7 +46,19 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "しちのへ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -73,10 +88,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 \n 9：00～18：00\n休館日 \n 1月1日、3月31日"
+     "quote": "営業時間 \n 9：00～18：00"
     }
    ],
-   "read_at": "2026-12-29T02:19:33+09:00",
+   "read_at": "2026-12-29T09:19:10+09:00",
    "read_pages": [
     "https://www.shichinohe-kankou.jp/michi/",
     "https://www.shichinohe-kankou.jp/station/post.html"
@@ -88,6 +103,83 @@
    "name": "しちのへ",
    "url": "https://www.michi-no-eki.jp/stations/views/18900",
    "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間  9:00～18:00　＜休　3/31＞"
+    }
+   ],
+   "read_at": "2026-12-29T09:19:10+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18900"
+   ],
+   "endereco": "039-2501 青森県上北郡七戸町字荒熊内67-94"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "Karutaro",
+   "url": "https://www.town.shichinohe.lg.jp/",
+   "domain": "www.town.shichinohe.lg.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-29T09:19:10+09:00",
+   "read_pages": [
+    "https://www.town.shichinohe.lg.jp/",
+    "https://www.town.shichinohe.lg.jp/guide/guide-index.html",
+    "https://www.town.shichinohe.lg.jp/guide/translation.html",
+    "https://www.town.shichinohe.lg.jp/gyosei/syoukai/access/index.html"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅しちのへ",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%97%E3%81%A1%E3%81%AE%E3%81%B8",
+   "domain": "ja.wikipedia.org",
    "answers": [
     {
      "criterion": "onsen",
@@ -111,14 +203,14 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～18:00　＜休　3/31＞"
+     "quote": "営業時間 9:00 - 18:00"
     }
    ],
-   "read_at": "2026-12-29T02:19:33+09:00",
+   "read_at": "2026-12-29T09:19:10+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/18900"
+    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%97%E3%81%A1%E3%81%AE%E3%81%B8"
    ],
-   "endereco": "039-2501 青森県上北郡七戸町字荒熊内67-94"
+   "endereco": "\":{\"wt\":\"字荒熊内67番地94<br/>（物産館・産直七彩館・花き展示館）<br/>字荒熊内"
   }
  ],
  "answered": 2,
@@ -128,11 +220,12 @@
   "【しちのへ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu",
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
  },
- "eye_calls": 6,
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
