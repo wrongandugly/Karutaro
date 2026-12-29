@@ -1,4 +1,4 @@
-# Sonda da fachada — 2026-12-28 10:59 JST
+# Sonda da fachada — 2026-12-29 13:10 JST
 
 **Tudo verde.**
 
@@ -16,4 +16,4 @@
 - 🟢 total de estações: letreiro × diretório: 1234 = 1234
 - 🟢 banhos lidos: letreiro × diretório de banhos: 840 = 840
 - 🟢 fatos verificados: letreiro × dados/metricas.json: 7627 = 7627
-- 🟢 letreiro conferido em 2026-12-28
+- 🟢 letreiro conferido em 2026-12-29
