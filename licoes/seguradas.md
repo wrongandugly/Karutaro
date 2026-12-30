@@ -115,3 +115,7 @@
 - **L-953c9e** (2026-12-30T16:22:37+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Se a página citar um nome específico de banho (ex.: 'Futago no Yu'), horários de funcionamento e indicar onde obter preços, isso confirma a existência do serviço. Não exija o preço numérico na própria citação se a página direcionar para o site oficial para isso; a prova de operação (horários/nome) é suficiente para 'sim'.
   - Prova: 温泉保養施設　「ふたごの湯」           営業時間 9:00～21:00（受付終了時刻20:30）  料金などはWebサイトよりご確認ください。 <https://joubon.com/>
+
+- **L-33f502** (2026-12-31T02:26:16+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Mecanismo de erro: 'Dependência de palavra-chave'. Não aceite a presença de um substantivo genérico como prova de existência. Se a página menciona 'instalação de onsen' mas não fornece detalhes de uso, o veredito deve ser nao_diz.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18957>
