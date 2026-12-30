@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 179,
  "want_what": "道の駅 奥入瀬 (青森県十和田市)",
- "swept_at": "2026-12-30T11:16:55+09:00",
+ "swept_at": "2026-12-30T17:33:17+09:00",
  "fits": [],
  "fits_total": 2,
  "near": [],
@@ -10,9 +10,10 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 4,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
@@ -45,20 +46,97 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Expecting ',' delimiter: line 27 column 29 (char 542)",
  "armadilha": [
   {
-   "lugar": "奥入瀬",
+   "lugar": "奥入瀬渓流ホテル by 星野リゾート",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
+   "citacao": "開放的な窓を設えた半露天風呂からは奥入瀬渓流を望み、八甲田山から湧き出る優しい肌触りの温泉でいつでも湯あみができます。",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "oficial",
+   "name": "奥入瀬渓流ホテル by 星野リゾート",
+   "url": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/",
+   "domain": "hoshinoresorts.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "sim",
+     "quote": "\"petsAllowed\":true"
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "1泊1名  ¥18,500〜"
+    }
+   ],
+   "read_at": "2026-12-30T17:33:17+09:00",
+   "read_pages": [
+    "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/",
+    "https://hoshinoresorts.com/ja/sp/faq/",
+    "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/access/"
+   ]
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "十和田湖国立公園協会",
+   "url": "https://towadako.or.jp/towadako-oirase/",
+   "domain": "towadako.or.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-30T17:33:17+09:00",
+   "read_pages": [
+    "https://towadako.or.jp/towadako-oirase/",
+    "https://towadako.or.jp/towadako-oirase/?page_id=164",
+    "https://towadako.or.jp/guide-tour/",
+    "https://towadako.or.jp/access/"
+   ]
+  },
   {
    "layer": "fora_do_assunto",
    "name": "奥入瀬ろまんパーク",
@@ -87,55 +165,17 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "年末年始(12/31～1/1)は休業いたします。"
+     "quote": "観光物産館　四季彩館  営業時間　9:00～18:00 定休日　年末年始(12/31～1/1)は休業いたします。"
     }
    ],
-   "read_at": "2026-12-30T11:16:55+09:00",
+   "read_at": "2026-12-30T17:33:17+09:00",
    "read_pages": [
     "https://oirase.or.jp/"
    ]
   },
   {
    "layer": "oficial",
-   "name": "奥入瀬",
-   "url": "https://www.michi-no-eki.jp/stations/views/18907",
-   "domain": "www.michi-no-eki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間  9:00～18:00　＜休　12/31～1/1＞"
-    }
-   ],
-   "read_at": "2026-12-30T11:16:55+09:00",
-   "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/18907"
-   ],
-   "endereco": "034-0301 青森県十和田市大字奥瀬字堰道39-1"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅奥入瀬",
+   "name": "道の駅奥入瀬（奥入瀬ろまんパーク）",
    "url": "https://michinoeki-oirase.com/",
    "domain": "michinoeki-oirase.com",
    "answers": [
@@ -161,10 +201,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00-17:00"
+     "quote": "12月の営業カレンダー"
     }
    ],
-   "read_at": "2026-12-30T11:16:55+09:00",
+   "read_at": "2026-12-30T17:33:17+09:00",
    "read_pages": [
     "https://michinoeki-oirase.com/"
    ]
@@ -173,13 +213,13 @@
  "answered": 2,
  "verdict": [
   "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【奥入瀬】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅奥入瀬】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【奥入瀬渓流ホテル by 星野リゾート】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE",
+  "【道の駅奥入瀬（奥入瀬ろまんパーク）】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens"
  },
- "eye_calls": 6,
+ "eye_calls": 5,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
