@@ -103,3 +103,7 @@
 - **L-a81fbe** (2026-12-29T09:04:08+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Verifique a presença de termos-chave específicos (como '温泉施設') antes de emitir um 'nao'. A ausência de preço não significa ausência da instalação; a menção da instalação é prova de 'sim' para a existência, mesmo que detalhes faltem.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18961>
+
+- **L-aa6f78** (2026-12-30T11:37:18+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Ao encontrar termos genéricos como '温泉施設', ignore-os como prova de existência. Busque exclusivamente por tabelas de preços, horários de funcionamento específicos ou links diretos para a página do serviço. Se o preço não estiver explícito, mantenha 'nao_diz'.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18962>
