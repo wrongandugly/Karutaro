@@ -119,3 +119,7 @@
 - **L-33f502** (2026-12-31T02:26:16+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Mecanismo de erro: 'Dependência de palavra-chave'. Não aceite a presença de um substantivo genérico como prova de existência. Se a página menciona 'instalação de onsen' mas não fornece detalhes de uso, o veredito deve ser nao_diz.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18957>
+
+- **L-1f434d** (2026-12-31T05:22:31+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Para 'car_sleep', a existência de um 'RV Park' ou 'Car Camp' é prova de que há um lugar para dormir no veículo, mas verifique se a pergunta se refere a isso. Se a página só menciona RV Park, confirme se isso atende ao critério de 'car_sleep' (geralmente sim, mas atenção a restrições). Se a citação for apenas sobre o sistema de reserva, não é prova direta de permissão geral.
+  - Prova: RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン <https://agatsumakyo.jp/>
