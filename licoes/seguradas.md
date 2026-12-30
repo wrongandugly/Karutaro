@@ -111,3 +111,7 @@
 - **L-953c9e** (2026-12-30T15:52:58+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Mecanismo de erro: Confusão entre 'indicação de serviço' e 'prova de valor'. Quando a fonte cita o nome do serviço mas redireciona a consulta de preços para links externos ou sites terceiros, a leitura deve manter o veredito 'nao_diz', pois a prova do valor não está contida na página lida.
   - Prova: 料金などはWebサイトよりご確認ください。 <https://joubon.com/>
+
+- **L-953c9e** (2026-12-30T16:22:37+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Se a página citar um nome específico de banho (ex.: 'Futago no Yu'), horários de funcionamento e indicar onde obter preços, isso confirma a existência do serviço. Não exija o preço numérico na própria citação se a página direcionar para o site oficial para isso; a prova de operação (horários/nome) é suficiente para 'sim'.
+  - Prova: 温泉保養施設　「ふたごの湯」           営業時間 9:00～21:00（受付終了時刻20:30）  料金などはWebサイトよりご確認ください。 <https://joubon.com/>
