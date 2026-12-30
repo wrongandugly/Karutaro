@@ -107,3 +107,7 @@
 - **L-aa6f78** (2026-12-30T11:37:18+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Ao encontrar termos genéricos como '温泉施設', ignore-os como prova de existência. Busque exclusivamente por tabelas de preços, horários de funcionamento específicos ou links diretos para a página do serviço. Se o preço não estiver explícito, mantenha 'nao_diz'.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18962>
+
+- **L-953c9e** (2026-12-30T15:52:58+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Mecanismo de erro: Confusão entre 'indicação de serviço' e 'prova de valor'. Quando a fonte cita o nome do serviço mas redireciona a consulta de preços para links externos ou sites terceiros, a leitura deve manter o veredito 'nao_diz', pois a prova do valor não está contida na página lida.
+  - Prova: 料金などはWebサイトよりご確認ください。 <https://joubon.com/>
