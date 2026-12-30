@@ -2,25 +2,26 @@
  "kind": "fato",
  "want_number": 159,
  "want_what": "道の駅 米山 (宮城県登米市)",
- "swept_at": "2026-12-31T08:17:01+09:00",
+ "swept_at": "2026-12-31T08:47:39+09:00",
  "fits": [],
- "fits_total": 1,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -43,7 +44,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1211. The request's",
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 296s",
  "quota_abort": true,
  "places": [
   {
@@ -74,14 +75,54 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00~18:30（4月～11月）、9:00~18:00（12月～3月） ＜休　12/31~1/3＞"
+     "quote": "営業時間 \n                 9:00~18:30（4月～11月）、9:00~18:00（12月～3月） ＜休　12/31~1/3＞"
     }
    ],
-   "read_at": "2026-12-31T08:17:01+09:00",
+   "read_at": "2026-12-31T08:47:39+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18963"
    ],
    "endereco": "987-0321 宮城県登米市米山町西野字新遠田67"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅米山 ふる里センターY・Y",
+   "url": "https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/shop_129.html",
+   "domain": "www.city.tome.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 9時00分～18時00分"
+    }
+   ],
+   "read_at": "2026-12-31T08:47:39+09:00",
+   "read_pages": [
+    "https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/shop_129.html",
+    "https://www.city.tome.miyagi.jp/shisetsuannai/index.html",
+    "https://www.city.tome.miyagi.jp/machi/shisejoho/shinogaiyo/shinoshokai/access.html",
+    "https://www.city.tome.miyagi.jp/riyoguide.html"
+   ],
+   "endereco": "を入力して検索ボタンをクリックしてください。目的地は登米市役所の住所になっています。"
   },
   {
    "layer": "oficial",
@@ -110,24 +151,66 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "定休日 12月31日～1月3日"
     }
    ],
-   "read_at": "2026-12-31T08:17:01+09:00",
+   "read_at": "2026-12-31T08:47:39+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/miyagi/194"
    ],
    "endereco": "宮城県登米市米山町西野字新遠田67  MAP"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "宮城県庁",
+   "url": "https://www.pref.miyagi.jp/soshiki/et-tmsgsin-n/cyokubaijyo-t-furusatosentayy.html",
+   "domain": "www.pref.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2026-12-31T08:47:39+09:00",
+   "read_pages": [
+    "https://www.pref.miyagi.jp/soshiki/et-tmsgsin-n/cyokubaijyo-t-furusatosentayy.html",
+    "https://www.pref.miyagi.jp/site/access/index.html",
+    "https://www.pref.miyagi.jp/soshiki/kanzai/sub-c4.html",
+    "https://www.pref.miyagi.jp/soshiki/kohou/accessibility.html"
+   ],
+   "endereco": "】宮城県仙台市青葉区本町3丁目8番1号（郵便番号980-8570）"
   }
  ],
- "answered": 1,
+ "answered": 3,
  "verdict": [
-  "Li 2 páginas oficiais — 1 respondeu às suas perguntas.",
-  "【米山】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "【米山】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅米山 ふる里センターY・Y】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅・米山】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 6,
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
