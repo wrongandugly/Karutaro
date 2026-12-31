@@ -2,26 +2,26 @@
  "kind": "fato",
  "want_number": 165,
  "want_what": "道の駅 三滝堂 (宮城県登米市)",
- "swept_at": "2026-12-29T22:15:56+09:00",
+ "swept_at": "2026-12-31T09:55:03+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 1,
  "rejected": 0,
  "notes": [
   "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 29/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -44,58 +44,30 @@
    "label": "Estação está fechada?"
   }
  ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
  "armadilha": [
   {
    "lugar": "三滝堂",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
    "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "三滝堂",
+   "criterio": "dog",
+   "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "宮城県の道の駅としては初の「ドッグラン」が併設されている",
    "tipo": "fragmento",
-   "acao": "corrigido"
+   "acao": "confirmado"
   }
  ],
  "places": [
-  {
-   "layer": "oficial",
-   "name": "道の駅三滝堂",
-   "url": "https://mitakido.jp/",
-   "domain": "mitakido.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "現在、販売コーナーは午前9時から午後7時まで、レストラン…"
-    }
-   ],
-   "read_at": "2026-12-29T22:15:56+09:00",
-   "read_pages": [
-    "https://mitakido.jp/",
-    "https://mitakido.jp/facility/",
-    "https://mitakido.jp/access/",
-    "https://mitakido.jp/guide/"
-   ]
-  },
   {
    "layer": "oficial",
    "name": "三滝堂",
@@ -105,9 +77,9 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉施設",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -119,7 +91,7 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar?",
      "verdict": "sim",
-     "quote": "宮城県の道の駅としては初の「ドッグラン」が併設されている。"
+     "quote": "宮城県の道の駅としては初の「ドッグラン」が併設されている"
     },
     {
      "criterion": "closed",
@@ -128,21 +100,20 @@
      "quote": "営業時間 9:00～19:00〔施設により異なる〕"
     }
    ],
-   "read_at": "2026-12-29T22:15:56+09:00",
+   "read_at": "2026-12-31T09:55:03+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19842"
    ],
    "endereco": "987-0902 宮城県登米市東和町米谷字福平191-1"
   }
  ],
- "answered": 2,
+ "answered": 1,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
-  "【道の駅三滝堂】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【三滝堂】 Tem banho ou onsen: PODE · Pode dormir no carro: PODE · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【三滝堂】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "openrouter": "RuntimeError code=None: openrouter: nenhum modelo da cadeia respondeu"
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
  },
  "eye_calls": 3,
  "sinais_dificeis": {
