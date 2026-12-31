@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 142,
  "want_what": "道の駅 あぐりーむ昭和 (群馬県利根郡昭和村)",
- "swept_at": "2026-12-30T20:13:17+09:00",
+ "swept_at": "2026-12-31T19:05:38+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -15,8 +15,8 @@
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/12/2026."
+  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
@@ -50,10 +50,10 @@
    "lugar": "あぐりーむ昭和",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
+   "veredito_antigo": "nao",
    "veredito_novo": "nao_diz",
-   "citacao": "足湯",
-   "tipo": "numero_fora_da_citacao",
+   "citacao": "",
+   "tipo": "fragmento",
    "acao": "rebaixado"
   },
   {
@@ -62,12 +62,53 @@
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "天然温泉足湯",
+   "citacao": "あぐりーむ昭和には天然温泉の屋内足湯もあり",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
  ],
  "places": [
+  {
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
+   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
+   "domain": "www.kanto-michinoeki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～21:00"
+    }
+   ],
+   "read_at": "2026-12-31T19:05:38+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒379-1204　群馬県利根郡昭和村大字森下2406-2"
+  },
   {
    "layer": "oficial",
    "name": "道の駅あぐりーむ昭和",
@@ -78,7 +119,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao",
-     "quote": "寝転んではいれる天然温泉足湯。利用時間 10:00～17:30（4月～10月）10:00～16:30（11月～3月）※メンテナンスのため毎月第3火曜日定休 料金 無料"
+     "quote": "寝転んではいれる天然温泉足湯。"
     },
     {
      "criterion": "car_sleep",
@@ -99,89 +140,10 @@
      "quote": "営業時間 ：4月〜10月 （9:00〜18:00） 冬季 ：11月〜3月 （9:00〜17:00）"
     }
    ],
-   "read_at": "2026-12-30T20:13:17+09:00",
+   "read_at": "2026-12-31T19:05:38+09:00",
    "read_pages": [
     "https://agream-showa.jp/"
    ]
-  },
-  {
-   "layer": "oficial",
-   "name": "あぐりーむ昭和",
-   "url": "https://www.michi-no-eki.jp/stations/views/19098",
-   "domain": "www.michi-no-eki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 9:00～18:00（施設により異なる）"
-    }
-   ],
-   "read_at": "2026-12-30T20:13:17+09:00",
-   "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/19098"
-   ],
-   "endereco": "379-1204 群馬県利根郡昭和村大字森下2406-2"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
-   "domain": "www.kanto-michinoeki.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "複数の施設からなる道の駅よしおか温泉は、体力づくりをしたい、のんびり癒されたい、お土産を探したい等、お客様の目的別に1日楽しめます。"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 10:00～21:00 ＜レストラン「和」＞ 11:00～20:00"
-    }
-   ],
-   "read_at": "2026-12-30T20:13:17+09:00",
-   "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=22",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
-   ],
-   "endereco": "〒379-1204　群馬県利根郡昭和村大字森下2406-2"
   },
   {
    "layer": "oficial",
@@ -210,11 +172,11 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "道の駅あぐりーむ昭和"
     }
    ],
-   "read_at": "2026-12-30T20:13:17+09:00",
+   "read_at": "2026-12-31T19:05:38+09:00",
    "read_pages": [
     "https://www.vill.showa.gunma.jp/kurashi/kurashi/kokyosshisetsu/2017-0330-1111-1.html",
     "https://www.vill.showa.gunma.jp/kurashi/sonota/2019-0408-1857-12.html",
@@ -224,16 +186,16 @@
   },
   {
    "layer": "oficial",
-   "name": "道の駅 あぐりーむ昭和",
-   "url": "https://www.michinoeki-journal.com/stations/0376",
-   "domain": "www.michinoeki-journal.com",
+   "name": "あぐりーむ昭和",
+   "url": "https://www.michi-no-eki.jp/stations/views/19098",
+   "domain": "www.michi-no-eki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
      "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "armadilha": "rebaixado"
     },
     {
      "criterion": "car_sleep",
@@ -251,17 +213,14 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間  9:00–18:00  4月-10月は9:00-18:00、11月-3月は9:00-17:00。"
+     "quote": "営業時間 9:00～18:00（施設により異なる）"
     }
    ],
-   "read_at": "2026-12-30T20:13:17+09:00",
+   "read_at": "2026-12-31T19:05:38+09:00",
    "read_pages": [
-    "https://www.michinoeki-journal.com/stations/0376",
-    "https://www.michinoeki-journal.com/en/stations/0376",
-    "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%84%B6%E6%B8%A9%E6%B3%89%E8%B6%B3%E6%B9%AF%2036.612804%2C139.068942",
-    "https://www.michinoeki-journal.com/spots/0376-spot-3"
+    "https://www.michi-no-eki.jp/stations/views/19098"
    ],
-   "endereco": "—  公式情報  公式サイトを確認する  近くの道の駅       群馬県  道の駅 あぐりーむ昭和"
+   "endereco": "379-1204 群馬県利根郡昭和村大字森下2406-2"
   },
   {
    "layer": "oficial",
@@ -294,7 +253,7 @@
      "quote": "営業時間 9：00～18：00（4月～10月） 9：00～17：00（11月～3月）"
     }
    ],
-   "read_at": "2026-12-30T20:13:17+09:00",
+   "read_at": "2026-12-31T19:05:38+09:00",
    "read_pages": [
     "https://gunma-kanko.jp/spots/566",
     "https://gunma-kanko.jp/spots/115",
@@ -302,17 +261,56 @@
     "https://gunma-kanko.jp/spots/939"
    ],
    "endereco": "昭和村大字森下2406-2"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 あぐりーむ昭和",
+   "url": "https://www.dan-b.com/michi_agreem/",
+   "domain": "www.dan-b.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "【4月～10月】9:00～18:00 【11月～3月】9:00～17:00"
+    }
+   ],
+   "read_at": "2026-12-31T19:05:38+09:00",
+   "read_pages": [
+    "https://www.dan-b.com/michi_agreem/",
+    "https://www.dan-b.com/michi_agreem/page1_2.html"
+   ],
+   "endereco": "〒379-1204       群馬県利根郡昭和村森下2406-1"
   }
  ],
- "answered": 4,
+ "answered": 5,
  "verdict": [
-  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅あぐりーむ昭和】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅 あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【あぐりーむ昭和】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 7,
+ "eye_calls": 8,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
