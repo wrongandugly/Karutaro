@@ -2,25 +2,26 @@
  "kind": "fato",
  "want_number": 127,
  "want_what": "道の駅 香りの里たきのうえ (北海道紋別郡滝上町)",
- "swept_at": "2027-01-01T08:21:22+09:00",
+ "swept_at": "2027-01-01T08:47:11+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 3,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 2,
+ "swept": 3,
  "rejected": 0,
  "notes": [
-  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 2
+   "found": 3
   }
  ],
  "passada": "completa",
@@ -43,8 +44,20 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try ag",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again",
  "quota_abort": true,
+ "armadilha": [
+  {
+   "lugar": "香りの里たきのうえ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -74,10 +87,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "開館時間 \n  道の駅  \n　1F 特産品案内所\n9：00～17：30"
+     "quote": "開館時間 \n  道の駅  \n　1F 特産品案内所\n9：00～17：30 \n　2F 観光案内所（オホーツクユニバーサルツーリズムセンター滝上 併設）\n9：00～17：00（土日祝、年末年始休み）\n売店  \n9：00～17：30"
     }
    ],
-   "read_at": "2027-01-01T08:21:22+09:00",
+   "read_at": "2027-01-01T08:47:11+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/1016/",
     "https://hokkaido-michinoeki.jp/stamprally2026"
@@ -115,23 +128,62 @@
      "quote": "開館時間：9時00分～17時30分"
     }
    ],
-   "read_at": "2027-01-01T08:21:22+09:00",
+   "read_at": "2027-01-01T08:47:11+09:00",
    "read_pages": [
     "https://town.takinoue.hokkaido.jp/shokai/shisetsu/kankou/michinoeki.html",
     "https://town.takinoue.hokkaido.jp/accessibility.html",
     "https://town.takinoue.hokkaido.jp/kanko/access/map_jikoku.html"
    ],
    "endereco": "〒099-5602　紋別郡滝上町旭町"
+  },
+  {
+   "layer": "oficial",
+   "name": "香りの里たきのうえ",
+   "url": "https://www.michi-no-eki.jp/stations/views/18830",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 8:30 ～17:00"
+    }
+   ],
+   "read_at": "2027-01-01T08:47:11+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/18830"
+   ],
+   "endereco": "099-5602 北海道紋別郡滝上町旭町"
   }
  ],
- "answered": 2,
+ "answered": 3,
  "verdict": [
-  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
+  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
   "【道の駅「香りの里たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE",
-  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅「香りの里・たきのうえ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 5,
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 1,
   "pdf_falhas": 0,
