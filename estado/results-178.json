@@ -2,25 +2,27 @@
  "kind": "fato",
  "want_number": 178,
  "want_what": "道の駅 ひろさき (青森県弘前市)",
- "swept_at": "2027-01-01T03:47:12+09:00",
+ "swept_at": "2027-01-01T04:17:36+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -43,8 +45,28 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 294s",
- "quota_abort": true,
+ "armadilha": [
+  {
+   "lugar": "ひろさき",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅ひろさき サンフェスタいしかわ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "nao",
+   "veredito_novo": "nao_diz",
+   "citacao": "",
+   "tipo": "fragmento",
+   "acao": "rebaixado_sem_olho"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -77,7 +99,7 @@
      "quote": "【直売所】 ４月～10月　9:00～18:00 11月～３月　9:00～17:30 毎月末日　　9:00～15:00 【食堂】 ※現在時短営業中です。 10:00-14:45 ４月～10月　ラストオーダー　14:30 11月～３月　ラストオーダー　14:30 毎月末日　　ラストオーダー　14:30 【定休日】 12月31日～１月３日"
     }
    ],
-   "read_at": "2027-01-01T03:47:12+09:00",
+   "read_at": "2027-01-01T04:17:36+09:00",
    "read_pages": [
     "https://michinoeki-hirosaki.jp/",
     "https://michinoeki-hirosaki.jp/parking/",
@@ -94,7 +116,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -115,7 +138,7 @@
      "quote": "営業時間 9:00～18:30（4月～10月）、9:00～18:00（11月～3月）"
     }
    ],
-   "read_at": "2027-01-01T03:47:12+09:00",
+   "read_at": "2027-01-01T04:17:36+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18906"
    ],
@@ -152,7 +175,7 @@
      "quote": "営業時間 \n 9:00～18:00（4月～10月）\n9:00～17:30（11月～3月）\n9:00～12:00（8月13日）\n9:00～15:00（毎月末日）\n休業日 \n 12月31日～1月3日"
     }
    ],
-   "read_at": "2027-01-01T03:47:12+09:00",
+   "read_at": "2027-01-01T04:17:36+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_4271.html",
     "https://aomori-tourism.com/faq",
@@ -188,26 +211,104 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "営業期間 通年（12月31日～1月3日休業）"
     }
    ],
-   "read_at": "2027-01-01T03:47:12+09:00",
+   "read_at": "2027-01-01T04:17:36+09:00",
    "read_pages": [
     "https://www.nounavi-aomori.jp/farmer/green-tourism/14163"
    ],
    "endereco": "弘前市石川泉田62-1"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "東北「道の駅」連絡会",
+   "url": "https://www.michinoeki-tohoku.com/michinoeki/aomori",
+   "domain": "www.michinoeki-tohoku.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2027-01-01T04:17:36+09:00",
+   "read_pages": [
+    "https://www.michinoeki-tohoku.com/michinoeki/aomori"
+   ],
+   "endereco": "青森県上北郡七戸町字荒熊内67-94  MAP"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅ひろさき サンフェスタいしかわ",
+   "url": "https://enmusubis.jp/michinoeki-hirosaki/",
+   "domain": "enmusubis.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "rebaixado_sem_olho"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 4月～10月：9:00～18:00 11月～3月：9:00～17:30 毎月末日：9:00〜15:00"
+    }
+   ],
+   "read_at": "2027-01-01T04:17:36+09:00",
+   "read_pages": [
+    "https://enmusubis.jp/michinoeki-hirosaki/",
+    "https://enmusubis.jp/shika-guide/"
+   ],
+   "endereco": "〒036-8124 青森県弘前市石川泉田62-1"
   }
  ],
- "answered": 3,
+ "answered": 5,
  "verdict": [
-  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅ひろさきサンフェスタいしかわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【ひろさき】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅ひろさき「サンフェスタいしかわ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 6,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
