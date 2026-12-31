@@ -139,3 +139,7 @@
 - **L-42da6a** (2026-12-31T17:52:26+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
   - Lição: Use apenas informações dentro da citação; ignore números ou dados externos ao trecho citado
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19081>
+
+- **L-08a204** (2027-01-01T03:01:31+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
+  - Lição: Aceite apenas números ou detalhes que estejam dentro da citação exata; ignore valores fora dela.
+  - Prova: 温泉施設 <http://www.thr.mlit.go.jp/road/koutsu/roadstation/aomori/ao03.html>
