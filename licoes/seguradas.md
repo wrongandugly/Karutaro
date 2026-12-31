@@ -131,3 +131,11 @@
 - **L-0d8f3c** (2026-12-31T17:00:11+09:00) — afrouxa conceito guardado ('preço' perto de 'dispensa') — Jarbas decide
   - Lição: A existência do serviço não dispensa a necessidade de encontrar o preço; se o valor não estiver explícito na página, o veredito deve ser 'nao_diz'.
   - Prova: 温泉がある道の駅です。敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。 <https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/>
+
+- **L-529feb** (2026-12-31T17:52:26+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
+  - Lição: Use apenas informações dentro da citação; ignore números ou dados externos ao trecho citado
+  - Prova: 温泉施設 <https://michikeru.com/joshuonishi/>
+
+- **L-42da6a** (2026-12-31T17:52:26+09:00) — afrouxa conceito guardado ('citação' perto de 'ignore') — Jarbas decide
+  - Lição: Use apenas informações dentro da citação; ignore números ou dados externos ao trecho citado
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19081>
