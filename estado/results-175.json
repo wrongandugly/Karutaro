@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 175,
  "want_what": "道の駅 わきのさわ (青森県むつ市)",
- "swept_at": "2026-12-31T21:17:05+09:00",
+ "swept_at": "2026-12-31T21:47:15+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -14,7 +14,7 @@
  "rejected": 0,
  "notes": [
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
@@ -44,7 +44,7 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try aga",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again",
  "places_quarentena": [
   {
    "name": "道の駅「わきのさわ」の施設が一部休止となります青森県庁ホームページPDFhttps://www.pref.aomori.lg.jp>kendo>doro>files",
@@ -84,7 +84,7 @@
      "quote": "令和８年度４月１日より、道の駅わきのさわ「リフレッシュセンター鱈の里」は売店営業を休止しており、休憩所(旧食堂)のみの開館となっております。"
     }
    ],
-   "read_at": "2026-12-31T21:17:05+09:00",
+   "read_at": "2026-12-31T21:47:15+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_188.html",
     "https://aomori-tourism.com/faq",
@@ -121,10 +121,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "休憩所（旧食堂）のみの開館となります。休憩所（旧食堂）の開館期間・時間 4月～10月 午前9時～午後5時（土日祝も開館） 11月～3月 冬季閉鎖"
+     "quote": "売店営業を休止し、休憩所（旧食堂）のみの開館となります。"
     }
    ],
-   "read_at": "2026-12-31T21:17:05+09:00",
+   "read_at": "2026-12-31T21:47:15+09:00",
    "read_pages": [
     "https://www.city.mutsu.lg.jp/topics/release/20260325_mitinoekiwakinosawakyusi.html",
     "https://www.city.mutsu.lg.jp/government/about/annai/index.html"
@@ -161,7 +161,7 @@
      "quote": "開館期間：4月～10月（11月～3月は冬季閉鎖）"
     }
    ],
-   "read_at": "2026-12-31T21:17:05+09:00",
+   "read_at": "2026-12-31T21:47:15+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18903"
    ],
@@ -175,7 +175,9 @@
   "【道の駅「わきのさわ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【わきのさわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
  "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
