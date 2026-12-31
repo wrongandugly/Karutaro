@@ -2,9 +2,9 @@
  "kind": "fato",
  "want_number": 112,
  "want_what": "道の駅 こもち (群馬県渋川市)",
- "swept_at": "2026-12-30T18:51:29+09:00",
+ "swept_at": "2026-12-31T18:04:58+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
@@ -13,15 +13,17 @@
  "swept": 5,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -44,6 +46,18 @@
    "label": "Estação está fechada?"
   }
  ],
+ "armadilha": [
+  {
+   "lugar": "こもち",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places_quarentena": [
   {
    "name": "nao_diz",
@@ -53,8 +67,8 @@
  ],
  "places": [
   {
-   "layer": "oficial",
-   "name": "道の駅 「こもち」",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=11",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
@@ -67,8 +81,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
     },
     {
      "criterion": "dog",
@@ -80,10 +94,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "駐車場 大型：44台　普通車：124（身障者用2）台"
+     "quote": "＜営業時間＞8:30～17:00"
     }
    ],
-   "read_at": "2026-12-30T18:51:29+09:00",
+   "read_at": "2026-12-31T18:04:58+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=11",
     "http://www.yoshioka-onsen.jp/",
@@ -124,7 +138,7 @@
      "quote": "【ふるさと物産館】 午前９時開店～午後６時閉店"
     }
    ],
-   "read_at": "2026-12-30T18:51:29+09:00",
+   "read_at": "2026-12-31T18:04:58+09:00",
    "read_pages": [
     "https://komochi.com/",
     "https://komochi.com/%e5%9c%b0%e5%9b%b3%e3%83%bb%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/"
@@ -158,10 +172,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日：毎月第3火曜日（祝日の場合は翌日） 、1月1日 、 1月の第3火曜と第3水曜日(連休となります)"
+     "quote": "営業時間： 9:00～19:00（冬季期間の12月～3月は9:00～18:00）"
     }
    ],
-   "read_at": "2026-12-30T18:51:29+09:00",
+   "read_at": "2026-12-31T18:04:58+09:00",
    "read_pages": [
     "https://www.city.shibukawa.lg.jp/kankou-site/kankou/000397/000399/p010562.html",
     "https://www.city.shibukawa.lg.jp/kankou-site/kankou/000357/000358/p000134.html"
@@ -178,7 +192,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -196,10 +211,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "【4月〜11月】9:00～19:00【12月〜3月】9:00〜18:00　現在の営業時間　9:00〜18:00"
+     "quote": "現在の営業時間　9:00〜18:00"
     }
    ],
-   "read_at": "2026-12-30T18:51:29+09:00",
+   "read_at": "2026-12-31T18:04:58+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19087"
    ],
@@ -208,8 +223,8 @@
   {
    "layer": "oficial",
    "name": "道の駅 こもち",
-   "url": "https://note.com/roadsidestation1/n/ned05b5f45d8e",
-   "domain": "note.com",
+   "url": "https://www.dan-b.com/michi_komochi/page1_1.html",
+   "domain": "www.dan-b.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -233,24 +248,25 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "物産館の営業時間：9:00〜18:00"
+     "quote": "24時間利用可能なお手洗い"
     }
    ],
-   "read_at": "2026-12-30T18:51:29+09:00",
+   "read_at": "2026-12-31T18:04:58+09:00",
    "read_pages": [
-    "https://note.com/roadsidestation1/n/ned05b5f45d8e"
-   ],
-   "endereco": "群馬県渋川市白井2318-1    電話番号：0279-60-6600    主な施設：白井宿ふるさ"
+    "https://www.dan-b.com/michi_komochi/page1_1.html"
+   ]
   }
  ],
- "answered": 5,
+ "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
-  "【道の駅 「こもち」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【道の駅こもち】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅こもち】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅こもち】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【こもち】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
  "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 1,

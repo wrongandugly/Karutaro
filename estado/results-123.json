@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 123,
  "want_what": "道の駅 YOU･遊･もり (北海道茅部郡森町)",
- "swept_at": "2026-12-30T19:14:45+09:00",
+ "swept_at": "2026-12-31T18:20:36+09:00",
  "fits": [],
  "fits_total": 6,
  "near": [],
@@ -13,8 +13,10 @@
  "swept": 6,
  "rejected": 0,
  "notes": [
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 30/12/2026."
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
@@ -45,6 +47,16 @@
  ],
  "armadilha": [
   {
+   "lugar": "YOU･遊･もり",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
    "lugar": "道の駅 YOU・遊・もり",
    "criterio": "dog",
    "pergunta": "犬の入場は可能ですか？ドッグランはありますか？",
@@ -53,6 +65,18 @@
    "citacao": "子どもと愛犬も一緒に歩けるスペースが多く",
    "tipo": "fragmento",
    "acao": "confirmado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://tabelog.com/hokkaido/A0105/A010502/1028284/dtlrvwlst/?type=0"
+  },
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://www.instagram.com/N_O_A_3_/"
   }
  ],
  "places": [
@@ -84,10 +108,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "開館時間 \n 9：00～17：30（3月21日～10月20日）\n9：00～17：00（10月21日～3月20日）"
+     "quote": "開館時間 9：00～17：30（3月21日～10月20日） 9：00～17：00（10月21日～3月20日）"
     }
    ],
-   "read_at": "2026-12-30T19:14:45+09:00",
+   "read_at": "2026-12-31T18:20:36+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/641/",
     "https://hokkaido-michinoeki.jp/stamprally2026",
@@ -105,7 +129,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -126,7 +151,7 @@
      "quote": "営業時間 9:00～17:30（3/21～10/20） 9:00～17:00（10/21～3/20）"
     }
    ],
-   "read_at": "2026-12-30T19:14:45+09:00",
+   "read_at": "2026-12-31T18:20:36+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18808"
    ],
@@ -160,10 +185,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "利用時間 9:00～17:30（3月21日～10月20日。それ以外は17:00まで）"
+     "quote": "利用時間 9:00～17:30（3月21日～10月20日。 それ以外は17:00まで）"
     }
    ],
-   "read_at": "2026-12-30T19:14:45+09:00",
+   "read_at": "2026-12-31T18:20:36+09:00",
    "read_pages": [
     "https://www.hakobura.jp/spots/717",
     "https://www.hakobura.jp/tickets",
@@ -203,49 +228,11 @@
      "quote": "駐車台数 119台"
     }
    ],
-   "read_at": "2026-12-30T19:14:45+09:00",
+   "read_at": "2026-12-31T18:20:36+09:00",
    "read_pages": [
     "https://www.hkd.mlit.go.jp/ky/kn/dou_kei/ud49g7000000tjqu.html"
    ],
    "endereco": "茅部郡森町字上台町"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅　ＹＯＵ・遊・もり",
-   "url": "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
-   "domain": "onumakouen.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間: (3月～10月)9:00～18:00、(11月～2月）9:00～17:30"
-    }
-   ],
-   "read_at": "2026-12-30T19:14:45+09:00",
-   "read_pages": [
-    "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
-    "http://onumakouen.com/zh-hant/access/"
-   ],
-   "endereco": "茅部郡森町字上台町326"
   },
   {
    "layer": "oficial",
@@ -278,11 +265,49 @@
      "quote": "開館時間  9：00～17：30（3月21日～10月20日） 9：00～17：00（10月21日～3月20日）"
     }
    ],
-   "read_at": "2026-12-30T19:14:45+09:00",
+   "read_at": "2026-12-31T18:20:36+09:00",
    "read_pages": [
     "https://note.com/tabi_zukai/n/n859840b7e989"
    ],
    "endereco": "・アクセス・営業時間など）   所在地  〒049-2311 茅部郡森町字上台町326-18   開"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅　ＹＯＵ・遊・もり",
+   "url": "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
+   "domain": "onumakouen.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間: (3月～10月)9:00～18:00、(11月～2月）9:00～17:30"
+    }
+   ],
+   "read_at": "2026-12-31T18:20:36+09:00",
+   "read_pages": [
+    "http://onumakouen.com/zh-hant/shopping_mo_area/?ctgr_id=7&item_id=LND0000339",
+    "http://onumakouen.com/zh-hant/access/"
+   ],
+   "endereco": "茅部郡森町字上台町326"
   }
  ],
  "answered": 6,
@@ -292,10 +317,12 @@
   "【YOU･遊･もり】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅 YOU・遊・もり】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 8,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+ },
+ "eye_calls": 9,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
