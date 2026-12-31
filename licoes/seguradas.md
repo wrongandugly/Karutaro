@@ -123,3 +123,11 @@
 - **L-1f434d** (2026-12-31T05:22:31+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
   - Lição: Para 'car_sleep', a existência de um 'RV Park' ou 'Car Camp' é prova de que há um lugar para dormir no veículo, mas verifique se a pergunta se refere a isso. Se a página só menciona RV Park, confirme se isso atende ao critério de 'car_sleep' (geralmente sim, mas atenção a restrições). Se a citação for apenas sobre o sistema de reserva, não é prova direta de permissão geral.
   - Prova: RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン <https://agatsumakyo.jp/>
+
+- **L-d1d50c** (2026-12-31T17:00:11+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Não trate rótulos de categorias ou ícones de facilidades como prova de existência do serviço; busque sempre por descrições detalhadas ou tabelas de preços associadas ao item.
+  - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/18830>
+
+- **L-0d8f3c** (2026-12-31T17:00:11+09:00) — afrouxa conceito guardado ('preço' perto de 'dispensa') — Jarbas decide
+  - Lição: A existência do serviço não dispensa a necessidade de encontrar o preço; se o valor não estiver explícito na página, o veredito deve ser 'nao_diz'.
+  - Prova: 温泉がある道の駅です。敷地内に応徳温泉くつろぎの湯（日帰り温泉）・お宿 花まめ（温泉宿）、温泉足湯があります。 <https://nakanojo-kanko.jp/kuni/shops/%E9%81%93%E3%81%AE%E9%A7%85-%E5%85%AD%E5%90%88/>
