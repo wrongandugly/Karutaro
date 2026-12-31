@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 173,
  "want_what": "道の駅 はしかみ (青森県三戸郡階上町)",
- "swept_at": "2026-12-29T17:22:50+09:00",
+ "swept_at": "2026-12-31T19:57:20+09:00",
  "fits": [],
  "fits_total": 5,
  "near": [],
@@ -14,9 +14,8 @@
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 29/12/2026."
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
   {
@@ -45,18 +44,6 @@
    "label": "Estação está fechada?"
   }
  ],
- "armadilha": [
-  {
-   "lugar": "はしかみ",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "sim",
-   "citacao": "温泉施設",
-   "tipo": "fragmento",
-   "acao": "corrigido"
-  }
- ],
  "places": [
   {
    "layer": "oficial",
@@ -67,9 +54,8 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉施設",
-     "armadilha": "corrigido"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -90,7 +76,7 @@
      "quote": "営業時間 9:00～18:00　＜休12/31～1/1＞"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18901"
    ],
@@ -127,7 +113,7 @@
      "quote": "営業時間 9:00〜18:00"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "http://www.michinoeki-hashikami.jp/",
     "http://www.michinoeki-hashikami.jp/access"
@@ -164,7 +150,7 @@
      "quote": "営業時間 9：00～18：00"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_475.html",
     "https://aomori-tourism.com/faq",
@@ -204,7 +190,7 @@
      "quote": "営業時間 　午前9時から午後6時まで"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "https://www.town.hashikami.lg.jp/index.cfm/10,0,61,html",
     "https://www.town.hashikami.lg.jp/index.cfm/6,0,74,html",
@@ -243,7 +229,7 @@
      "quote": "令和８年１２月、令和９年１月の定休日及び行事予定カレンダー"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "https://aldiva.jp/"
    ]
@@ -279,7 +265,7 @@
      "quote": "営業時間  9:00～18:00  休館日  12月31日、1月1日"
     }
    ],
-   "read_at": "2026-12-29T17:22:50+09:00",
+   "read_at": "2026-12-31T19:57:20+09:00",
    "read_pages": [
     "https://visithachinohe.com/spot/mitinoekihashikami/",
     "https://visithachinohe.com/guide",
@@ -291,12 +277,14 @@
  "answered": 5,
  "verdict": [
   "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
-  "【はしかみ】 Tem banho ou onsen: PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅はしかみ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 7,
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
