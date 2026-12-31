@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 175,
  "want_what": "道の駅 わきのさわ (青森県むつ市)",
- "swept_at": "2026-12-31T20:47:10+09:00",
+ "swept_at": "2026-12-31T21:17:05+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -13,8 +13,8 @@
  "swept": 3,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
  ],
  "sources": [
@@ -44,24 +44,18 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 292s",
- "quota_abort": true,
- "armadilha": [
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try aga",
+ "places_quarentena": [
   {
-   "lugar": "わきのさわ",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
+   "name": "道の駅「わきのさわ」の施設が一部休止となります青森県庁ホームページPDFhttps://www.pref.aomori.lg.jp>kendo>doro>files",
+   "motivo": "url_no_nome",
+   "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/files/20260325michinoeki2.pdf"
   }
  ],
  "places": [
   {
    "layer": "oficial",
-   "name": "道の駅わきのさわ「リフレッシュセンター鱈のさと」",
+   "name": "道の駅わきのさわ「リフレッシュセンター鱈の里」",
    "url": "https://aomori-tourism.com/spot/detail_188.html",
    "domain": "aomori-tourism.com",
    "answers": [
@@ -87,10 +81,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "令和８年度４月１日より、道の駅わきのさわ「リフレッシュセンター鱈のさと」は売店営業を休止しており、休憩所(旧食堂)のみの開館となっております。道の駅「わきのさわ」の施設が一部休止となります"
+     "quote": "令和８年度４月１日より、道の駅わきのさわ「リフレッシュセンター鱈の里」は売店営業を休止しており、休憩所(旧食堂)のみの開館となっております。"
     }
    ],
-   "read_at": "2026-12-31T20:47:10+09:00",
+   "read_at": "2026-12-31T21:17:05+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_188.html",
     "https://aomori-tourism.com/faq",
@@ -127,10 +121,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "休憩所（旧食堂）の開館期間・時間\n4月～10月 \n\t\t\t 午前9時～午後5時（土日祝も開館）"
+     "quote": "休憩所（旧食堂）のみの開館となります。休憩所（旧食堂）の開館期間・時間 4月～10月 午前9時～午後5時（土日祝も開館） 11月～3月 冬季閉鎖"
     }
    ],
-   "read_at": "2026-12-31T20:47:10+09:00",
+   "read_at": "2026-12-31T21:17:05+09:00",
    "read_pages": [
     "https://www.city.mutsu.lg.jp/topics/release/20260325_mitinoekiwakinosawakyusi.html",
     "https://www.city.mutsu.lg.jp/government/about/annai/index.html"
@@ -146,8 +140,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -168,7 +161,7 @@
      "quote": "開館期間：4月～10月（11月～3月は冬季閉鎖）"
     }
    ],
-   "read_at": "2026-12-31T20:47:10+09:00",
+   "read_at": "2026-12-31T21:17:05+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18903"
    ],
@@ -178,12 +171,12 @@
  "answered": 3,
  "verdict": [
   "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
-  "【道の駅わきのさわ「リフレッシュセンター鱈のさと」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅わきのさわ「リフレッシュセンター鱈の里」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅「わきのさわ」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【わきのさわ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 4,
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
