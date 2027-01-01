@@ -2,26 +2,28 @@
  "kind": "fato",
  "want_number": 183,
  "want_what": "道の駅 いまべつ (青森県東津軽郡今別町)",
- "swept_at": "2027-01-01T09:38:18+09:00",
+ "swept_at": "2027-01-01T10:15:24+09:00",
  "fits": [],
- "fits_total": 2,
+ "fits_total": 1,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 4,
  "rejected": 0,
  "notes": [
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "2 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 1
   }
  ],
  "passada": "completa",
@@ -44,7 +46,19 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "JSONDecodeError code=None: Extra data: line 10 column 1 (char 269)",
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "いまべつ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -56,7 +70,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -74,10 +89,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～19:00　≪冬期・営業時間短縮あり≫"
+     "quote": "9:00～19:00　≪冬期・営業時間短縮あり≫"
     }
    ],
-   "read_at": "2027-01-01T09:38:18+09:00",
+   "read_at": "2027-01-01T10:15:24+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18911"
    ],
@@ -114,7 +129,7 @@
      "quote": "定休日 無休（臨時休業あり）"
     }
    ],
-   "read_at": "2027-01-01T09:38:18+09:00",
+   "read_at": "2027-01-01T10:15:24+09:00",
    "read_pages": [
     "https://www.town.imabetsu.lg.jp/sightseeing/tourist/asukuru.html",
     "https://www.town.imabetsu.lg.jp/sightseeing/guide/index.html"
@@ -122,48 +137,8 @@
    "endereco": "〒030-1505　今別町大川平字清川87-16"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅いまべつ半島ぷらざ「アスクル」",
-   "url": "https://aomori-tourism.com/spot/detail_396.html",
-   "domain": "aomori-tourism.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 物産販売コーナー：9:00～19:00（12月～3月は18:00まで） 喫茶コーナー：10:00～16:00 レストラン驛：11:00～16:00 休業日 無休（臨時休業あり）"
-    }
-   ],
-   "read_at": "2027-01-01T09:38:18+09:00",
-   "read_pages": [
-    "https://aomori-tourism.com/spot/detail_396.html",
-    "https://aomori-tourism.com/faq",
-    "https://aomori-tourism.com/access/index.html",
-    "https://aomori-tourism.com/guide/index.html"
-   ],
-   "endereco": "青森県東津軽郡今別町大川平字清川87-16"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅いまべつ半島プラザアスクル",
+   "layer": "fora_do_assunto",
+   "name": "Karutaro",
    "url": "https://www.tohokukanko.jp/attractions/detail_1007266.html",
    "domain": "www.tohokukanko.jp",
    "answers": [
@@ -188,11 +163,11 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "アクセス  北海道新幹線奥津軽いまべつ駅から徒歩すぐ、JR津軽線津軽二股駅から徒歩すぐ"
     }
    ],
-   "read_at": "2027-01-01T09:38:18+09:00",
+   "read_at": "2027-01-01T10:15:24+09:00",
    "read_pages": [
     "https://www.tohokukanko.jp/attractions/detail_1007266.html",
     "https://www.tohokukanko.jp/faq",
@@ -232,7 +207,7 @@
      "quote": "12月16日（水）から12月23日（水）まで、改修工事のためピザ工房のみ臨時休業とさせていただきます。また、年末年始に関しましては大晦日と元旦にお休みをいただき、1月2日から営業の予定です。"
     }
    ],
-   "read_at": "2027-01-01T09:38:18+09:00",
+   "read_at": "2027-01-01T10:15:24+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/",
     "https://hokkaido-michinoeki.jp/stamprally2026",
@@ -242,17 +217,16 @@
    "endereco": "等一覧"
   }
  ],
- "answered": 2,
+ "answered": 1,
  "verdict": [
-  "Li 3 páginas oficiais — 2 responderam às suas perguntas.",
-  "【いまべつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅いまべつ半島ぷらざ「アスクル」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "Li 1 página oficial — 1 respondeu às suas perguntas.",
+  "【いまべつ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "openrouter": "JSONDecodeError code=None: Invalid control character at: line 22 column 23 (char 369)",
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
   "cloudflare": "JSONDecodeError code=None: Extra data: line 10 column 1 (char 269)"
  },
- "eye_calls": 7,
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 1,
   "pdf_falhas": 0,

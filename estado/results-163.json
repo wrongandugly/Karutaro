@@ -2,26 +2,26 @@
  "kind": "fato",
  "want_number": 163,
  "want_what": "道の駅 みなみかた (宮城県登米市)",
- "swept_at": "2026-12-31T09:21:48+09:00",
+ "swept_at": "2027-01-01T10:19:54+09:00",
  "fits": [],
- "fits_total": 5,
+ "fits_total": 4,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -42,6 +42,19 @@
   {
    "id": "closed",
    "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "みなみかた",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -73,10 +86,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間\n直売所　　　9：00～18：00​\n菓音　　　　9：00～17：00（火曜日・金曜日定休）\n桜久楽食堂　11：00～14：00（土日祝は11：00～14：30）"
+     "quote": "営業時間 直売所　　　9：00～18：00​ 菓音　　　　9：00～17：00（火曜日・金曜日定休） 桜久楽食堂　11：00～14：00（土日祝は11：00～14：30）"
     }
    ],
-   "read_at": "2026-12-31T09:21:48+09:00",
+   "read_at": "2027-01-01T10:19:54+09:00",
    "read_pages": [
     "https://mokkorinosato1.wixsite.com/website"
    ]
@@ -91,7 +104,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -109,10 +123,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～18:00（施設により異なる）　＜休　12/31～1/3＞"
+     "quote": "9:00～18:00（施設により異なる）　＜休　12/31～1/3＞"
     }
    ],
-   "read_at": "2026-12-31T09:21:48+09:00",
+   "read_at": "2027-01-01T10:19:54+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18967"
    ],
@@ -146,10 +160,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 (直売所) 9時00分～18時00分 休業日 12月31日～1月3日"
+     "quote": "営業時間 （直売所）9時00分～18時00分 休業日 12月31日～1月3日"
     }
    ],
-   "read_at": "2026-12-31T09:21:48+09:00",
+   "read_at": "2027-01-01T10:19:54+09:00",
    "read_pages": [
     "https://www.city.tome.miyagi.jp/kanko/tourism/chisanchisho/suisinnten/shop_073.html",
     "https://www.city.tome.miyagi.jp/shisetsuannai/index.html",
@@ -157,43 +171,6 @@
     "https://www.city.tome.miyagi.jp/riyoguide.html"
    ],
    "endereco": "を入力して検索ボタンをクリックしてください。目的地は登米市役所の住所になっています。"
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅・みなみかた",
-   "url": "https://www.michinoeki-tohoku.com/michinoeki/miyagi/212",
-   "domain": "www.michinoeki-tohoku.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "定休日 12月31日～1月3日"
-    }
-   ],
-   "read_at": "2026-12-31T09:21:48+09:00",
-   "read_pages": [
-    "https://www.michinoeki-tohoku.com/michinoeki/miyagi/212"
-   ],
-   "endereco": "宮城県登米市南方町新高石浦150-1  MAP"
   },
   {
    "layer": "oficial",
@@ -226,64 +203,27 @@
      "quote": "営業時間    9：00～18：00      定休日    12月31日～1月3日"
     }
    ],
-   "read_at": "2026-12-31T09:21:48+09:00",
+   "read_at": "2027-01-01T10:19:54+09:00",
    "read_pages": [
     "https://www.tome-city.com/pages/161/"
    ],
    "endereco": "宮城県登米市南方町新高石浦150-1      営業時間    9：00～18：00      定休"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "もっこりの里",
-   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%81%AA%E3%81%BF%E3%81%8B%E3%81%9F",
-   "domain": "ja.wikipedia.org",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-31T09:21:48+09:00",
-   "read_pages": [
-    "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%BF%E3%81%AA%E3%81%BF%E3%81%8B%E3%81%9F",
-    "https://ja.wikipedia.org/wiki/Wikipedia:%E5%88%A9%E7%94%A8%E6%A1%88%E5%86%85",
-    "https://ja.wikipedia.org/wiki/駐車場",
-    "https://ja.wikipedia.org/wiki/Category:%E7%99%BB%E7%B1%B3%E5%B8%82%E3%81%AE%E4%BA%A4%E9%80%9A"
-   ],
-   "endereco": "〒   987-0401  宮城県登米市  南方町新高石浦150-1     座標"
   }
  ],
- "answered": 5,
+ "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【道の駅みなみかた もっこりの里】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【みなみかた】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅みなみかた「もっこりの里」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 7,
+ "eye_errors": {
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}",
+  "cloudflare": "JSONDecodeError code=None: Extra data: line 10 column 1 (char 269)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
