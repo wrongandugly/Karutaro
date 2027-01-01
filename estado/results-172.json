@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 172,
  "want_what": "道の駅 しちのへ (青森県上北郡七戸町)",
- "swept_at": "2026-12-31T09:26:42+09:00",
+ "swept_at": "2027-01-01T19:36:09+09:00",
  "fits": [],
  "fits_total": 4,
  "near": [],
@@ -10,18 +10,20 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -42,6 +44,25 @@
   {
    "id": "closed",
    "label": "Estação está fechada?"
+  }
+ ],
+ "armadilha": [
+  {
+   "lugar": "しちのへ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  }
+ ],
+ "places_quarentena": [
+  {
+   "name": "nao_diz",
+   "motivo": "token_interno",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%81%97%E3%81%A1%E3%81%AE%E3%81%B8"
   }
  ],
  "places": [
@@ -73,10 +94,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9：00～18：00 休館日 1月1日、3月31日"
+     "quote": "営業時間 9：00～18：00"
     }
    ],
-   "read_at": "2026-12-31T09:26:42+09:00",
+   "read_at": "2027-01-01T19:36:09+09:00",
    "read_pages": [
     "https://www.shichinohe-kankou.jp/michi/",
     "https://www.shichinohe-kankou.jp/station/post.html"
@@ -93,7 +114,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -111,10 +133,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 9:00～18:00 ＜休 3/31＞"
+     "quote": "営業時間 9:00～18:00　＜休　3/31＞"
     }
    ],
-   "read_at": "2026-12-31T09:26:42+09:00",
+   "read_at": "2027-01-01T19:36:09+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18900"
    ],
@@ -151,7 +173,7 @@
      "quote": "定休日 1月1日、3月31日"
     }
    ],
-   "read_at": "2026-12-31T09:26:42+09:00",
+   "read_at": "2027-01-01T19:36:09+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/aomori/100"
    ],
@@ -166,8 +188,8 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "産直施設や物産館、秋の一大イベントであるしちのへ秋まつりの臨場感を味わえる「山車展示館」、七戸産の切り花や苗木を販売する「花き展示館」なども完備。"
     },
     {
      "criterion": "car_sleep",
@@ -185,10 +207,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 物産館／9:00～18:00(7、8月は18:30まで) レストラン／平日11:00～15:00、土日祝11:00～16:00（ラストオーダー閉店30分前） 美術館／10:00～18:00(最終入館17:30) 休業日 ●道の駅「しちのへ」・レストラン絵馬　12/31、1/1、3/31 ●鷹山宇一記念美術館　月曜日（祝日の場合は翌日）、年末年始、臨時休業あり"
+     "quote": "営業時間 物産館／9:00～18:00(7、8月は18:30まで) レストラン／平日11:00～15:00、土日祝11:00～16:00（ラストオーダー閉店30分前） 美術館／10:00～18:00(最終入館17:30)"
     }
    ],
-   "read_at": "2026-12-31T09:26:42+09:00",
+   "read_at": "2027-01-01T19:36:09+09:00",
    "read_pages": [
     "https://aomori-tourism.com/spot/detail_332.html",
     "https://aomori-tourism.com/faq",
@@ -228,65 +250,28 @@
      "quote": ""
     }
    ],
-   "read_at": "2026-12-31T09:26:42+09:00",
+   "read_at": "2027-01-01T19:36:09+09:00",
    "read_pages": [
     "https://www.town.shichinohe.lg.jp/",
     "https://www.town.shichinohe.lg.jp/guide/guide-index.html",
     "https://www.town.shichinohe.lg.jp/guide/translation.html",
     "https://www.town.shichinohe.lg.jp/gyosei/syoukai/access/index.html"
    ]
-  },
-  {
-   "layer": "oficial",
-   "name": "道の駅 しちのへ",
-   "url": "https://www.walkerplus.com/spot/ar0202s79760/",
-   "domain": "www.walkerplus.com",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-31T09:26:42+09:00",
-   "read_pages": [
-    "https://www.walkerplus.com/spot/ar0202s79760/",
-    "https://www.walkerplus.com/spot/ar0202s79760/price.html",
-    "https://www.walkerplus.com/spot_list/ar0202/ss1002/",
-    "https://www.walkerplus.com/info/rules.html"
-   ]
   }
  ],
  "answered": 4,
  "verdict": [
-  "Li 5 páginas oficiais — 4 responderam às suas perguntas.",
+  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【道の駅しちのへ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【しちのへ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅・しちのへ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 9,
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 358)"
+ },
+ "eye_calls": 7,
  "sinais_dificeis": {
-  "fetch_falhas": 0,
+  "fetch_falhas": 1,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
