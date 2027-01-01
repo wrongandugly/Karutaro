@@ -2,27 +2,28 @@
  "kind": "fato",
  "want_number": 160,
  "want_what": "道の駅 あ・ら・伊達な道の駅 (宮城県大崎市)",
- "swept_at": "2026-12-31T09:57:15+09:00",
+ "swept_at": "2027-01-01T09:45:37+09:00",
  "fits": [],
- "fits_total": 3,
+ "fits_total": 2,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 6,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "1 página(s) oficial(is) de OUTRO município foram retiradas da camada oficial pelo endereço: ficam no registro, sem veredito.",
-  "8 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 31/12/2026."
+  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "9 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 2
   }
  ],
  "passada": "completa",
@@ -43,6 +44,19 @@
   {
    "id": "closed",
    "label": "Estação está fechada?"
+  }
+ ],
+ "eye_error": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)",
+ "armadilha": [
+  {
+   "lugar": "あ・ら・伊達な道の駅",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "温泉施設",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
   }
  ],
  "places": [
@@ -74,13 +88,12 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 3月～11月 9:00～18:00／12月～2月 9:00～17:00"
+     "quote": "年中無休"
     }
    ],
-   "read_at": "2026-12-31T09:57:15+09:00",
+   "read_at": "2027-01-01T09:45:37+09:00",
    "read_pages": [
-    "https://www.ala-date.com/",
-    "https://www.ala-date.com/access.html"
+    "https://www.ala-date.com/"
    ],
    "endereco": "〒989-6405"
   },
@@ -94,7 +107,8 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": ""
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -112,18 +126,18 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 3月～11月 9:00～18:00 12月～2月 9:00～17:00〔施設により異なる〕"
+     "quote": "3月～11月 9:00～18:00  12月～2月 9:00～17:00〔施設により異なる〕"
     }
    ],
-   "read_at": "2026-12-31T09:57:15+09:00",
+   "read_at": "2027-01-01T09:45:37+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18964"
    ],
    "endereco": "989-6405 宮城県大崎市岩出山池月字下宮道下4-1"
   },
   {
-   "layer": "oficial",
-   "name": "あ・ら・伊達な道の駅",
+   "layer": "fora_do_assunto",
+   "name": "みやぎ大崎観光公社",
    "url": "https://www.miyagi-osaki.com/food/ala-date-store.html",
    "domain": "www.miyagi-osaki.com",
    "answers": [
@@ -149,10 +163,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間：■道の駅営業時間 \n　　　　 3月～11月 9:00～18:00 ／ 12月～2月 9:00～17:00\n■農産物直売所 \n　　　　 3月～11月 9:00～18:00／ 12月～2月 9:00～17:00\n※季節により変更あり \n定休日：年中無休（営業時間変更あり）"
+     "quote": "年中無休（営業時間変更あり）"
     }
    ],
-   "read_at": "2026-12-31T09:57:15+09:00",
+   "read_at": "2027-01-01T09:45:37+09:00",
    "read_pages": [
     "https://www.miyagi-osaki.com/food/ala-date-store.html",
     "https://www.miyagi-osaki.com/access/"
@@ -160,7 +174,7 @@
   },
   {
    "layer": "fora_do_assunto",
-   "name": "Travel to Tohoku 観光情報ページ",
+   "name": "Karutaro",
    "url": "https://www.tohokukanko.jp/attractions/detail_1004404.html",
    "domain": "www.tohokukanko.jp",
    "answers": [
@@ -185,11 +199,11 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "nao",
+     "quote": "施設内には、農産物直売所や特産品、姉妹都市の物産販売コーナー、そば、パン、ジェラートなどの食事コーナーもあります。"
     }
    ],
-   "read_at": "2026-12-31T09:57:15+09:00",
+   "read_at": "2027-01-01T09:45:37+09:00",
    "read_pages": [
     "https://www.tohokukanko.jp/attractions/detail_1004404.html",
     "https://www.tohokukanko.jp/faq",
@@ -226,64 +240,29 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日 無休"
+     "quote": "無休"
     }
    ],
-   "read_at": "2026-12-31T09:57:15+09:00",
+   "read_at": "2027-01-01T09:45:37+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/miyagi/196"
    ],
    "endereco": "宮城県大崎市岩出山池月字下宮道下4-1  MAP"
-  },
-  {
-   "layer": "fora_do_assunto",
-   "name": "オンラインショップ",
-   "url": "https://aladate.shop/",
-   "domain": "aladate.shop",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao_diz",
-     "quote": ""
-    }
-   ],
-   "read_at": "2026-12-31T09:57:15+09:00",
-   "read_pages": [
-    "https://aladate.shop/",
-    "https://aladate.shop/view/guide"
-   ]
   }
  ],
- "answered": 3,
+ "answered": 2,
  "verdict": [
-  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
-  "【あ・ら・伊達な道の駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "Li 2 páginas oficiais — 2 responderam às suas perguntas.",
   "【あ・ら・伊達な道の駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【あ・ら・伊達な道の駅】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
- "eye_calls": 9,
+ "eye_errors": {
+  "openrouter": "JSONDecodeError code=None: Invalid control character at: line 22 column 23 (char 369)",
+  "cloudflare": "JSONDecodeError code=None: Expecting value: line 1 column 1 (char 0)"
+ },
+ "eye_calls": 6,
  "sinais_dificeis": {
-  "fetch_falhas": 2,
+  "fetch_falhas": 3,
   "pdf_falhas": 0,
   "nav_seguida": true
  }
