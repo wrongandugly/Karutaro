@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 127,
  "want_what": "道の駅 香りの里たきのうえ (北海道紋別郡滝上町)",
- "swept_at": "2027-01-02T08:17:11+09:00",
+ "swept_at": "2027-01-02T08:47:13+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,11 +10,11 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 3,
+ "swept": 4,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "4 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
  "sources": [
@@ -44,20 +44,8 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try ag",
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 292s",
  "quota_abort": true,
- "armadilha": [
-  {
-   "lugar": "香りの里たきのうえ",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "nao",
-   "veredito_novo": "nao_diz",
-   "citacao": "",
-   "tipo": "fragmento",
-   "acao": "rebaixado_sem_olho"
-  }
- ],
  "places": [
   {
    "layer": "oficial",
@@ -90,7 +78,7 @@
      "quote": "開館時間 \n  道の駅  \n　1F 特産品案内所\n9：00～17：30"
     }
    ],
-   "read_at": "2027-01-02T08:17:11+09:00",
+   "read_at": "2027-01-02T08:47:13+09:00",
    "read_pages": [
     "https://hokkaido-michinoeki.jp/michinoeki/1016/",
     "https://hokkaido-michinoeki.jp/stamprally2026"
@@ -128,7 +116,7 @@
      "quote": "開館時間：9時00分～17時30分"
     }
    ],
-   "read_at": "2027-01-02T08:17:11+09:00",
+   "read_at": "2027-01-02T08:47:13+09:00",
    "read_pages": [
     "https://town.takinoue.hokkaido.jp/shokai/shisetsu/kankou/michinoeki.html",
     "https://town.takinoue.hokkaido.jp/accessibility.html",
@@ -146,8 +134,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "rebaixado_sem_olho"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -168,11 +155,49 @@
      "quote": "営業時間 8:30 ～17:00"
     }
    ],
-   "read_at": "2027-01-02T08:17:11+09:00",
+   "read_at": "2027-01-02T08:47:13+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18830"
    ],
    "endereco": "099-5602 北海道紋別郡滝上町旭町"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "滝上町",
+   "url": "https://takinoue.com/",
+   "domain": "takinoue.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2027-01-02T08:47:13+09:00",
+   "read_pages": [
+    "https://takinoue.com/",
+    "https://takinoue.com/guide/",
+    "https://takinoue.com/access/"
+   ]
   }
  ],
  "answered": 3,
@@ -183,7 +208,7 @@
   "【香りの里たきのうえ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 9,
+ "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 1,
   "pdf_falhas": 0,
