@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 103,
  "want_what": "道の駅 六合 (群馬県吾妻郡中之条町)",
- "swept_at": "2027-01-01T12:17:32+09:00",
+ "swept_at": "2027-01-01T12:46:52+09:00",
  "fits": [],
  "fits_total": 1,
  "near": [],
@@ -10,10 +10,10 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 1,
+ "swept": 2,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
   "2 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
  ],
@@ -44,24 +44,12 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
+ "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try aga",
  "quota_abort": true,
- "armadilha": [
-  {
-   "lugar": "六合（くに）",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "道の駅に併設の温泉\n応徳温泉くつろぎの湯（珍しい黒い湯花が特徴です）",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
  "places": [
   {
-   "layer": "oficial",
-   "name": "六合（くに）",
+   "layer": "fora_do_assunto",
+   "name": "道の駅よしおか温泉",
    "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
@@ -69,8 +57,48 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。\nRVパークには給電設備がついており、エンジンを切っても車内の電化製品が利用できるため、快適に過ごすことができます。\n利用方法等の詳細は、 RVパークsmart公式サイト からご確認ください。\n＜利用可能時間＞AM11:00～翌AM9:00まで ＜車室数＞2車室"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 \n \n10:00～21:00 ＜レストラン「和」＞ 11:00～20:00\n12月31日（木） 営業時間10:00～18:00 レストラン11:00～15:00 ラストオーダー14:00\n1月1日（金） 営業時間10:00～18:00 レストラン営業時間 11:00～15:00 ラストオーダー14:00 1月14日（木）レストランは営業致します 11:00～15:00 ラストオーダー14:00\n12月の休館日  9日（水） \n \n1月の休館日  １３日（水）１４日（木）"
+    }
+   ],
+   "read_at": "2027-01-01T12:46:52+09:00",
+   "read_pages": [
+    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
+    "http://www.yoshioka-onsen.jp/",
+    "http://www.ootakionsen.co.jp/",
+    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
+    "https://nozawa-onsen.jp/"
+   ],
+   "endereco": "〒377-1704　群馬県吾妻郡中之条町大字小雨22"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅六合（くに）",
+   "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+   "domain": "www.town.nakanojo.gunma.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -88,27 +116,26 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "駐車場 \n 大型：1台　普通車：60（身障者用1）台"
+     "quote": "営業時間 9時～17時 \n 定休日 水曜日（年始は休館）"
     }
    ],
-   "read_at": "2027-01-01T12:17:32+09:00",
+   "read_at": "2027-01-01T12:46:52+09:00",
    "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=2",
-    "http://www.yoshioka-onsen.jp/",
-    "http://www.ootakionsen.co.jp/",
-    "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
-    "https://nozawa-onsen.jp/"
+    "https://www.town.nakanojo.gunma.jp/soshiki/12/1360.html",
+    "https://www.town.nakanojo.gunma.jp/site/userguide/",
+    "https://www.town.nakanojo.gunma.jp/site/userguide/list135-174.html",
+    "https://www.town.nakanojo.gunma.jp/life/sub/10"
    ],
-   "endereco": "〒377-1704　群馬県吾妻郡中之条町大字小雨22"
+   "endereco": "群馬県吾妻郡中之条町大字小雨29"
   }
  ],
  "answered": 1,
  "verdict": [
   "Li 1 página oficial — 1 respondeu às suas perguntas.",
-  "【六合（くに）】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【道の駅六合（くに）】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens"
+  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
  },
  "eye_calls": 4,
  "sinais_dificeis": {
