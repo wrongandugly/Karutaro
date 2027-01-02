@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 161,
  "want_what": "道の駅 林林館 (宮城県登米市)",
- "swept_at": "2027-01-02T15:16:58+09:00",
+ "swept_at": "2027-01-02T15:46:57+09:00",
  "fits": [],
  "fits_total": 3,
  "near": [],
@@ -10,11 +10,10 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
   "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
   "7 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
@@ -22,7 +21,7 @@
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 3
+   "found": 4
   }
  ],
  "passada": "completa",
@@ -45,19 +44,8 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try ag",
- "armadilha": [
-  {
-   "lugar": "林林館",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  }
- ],
+ "eye_error": "EyeQuotaAbort code=429: todas as lentes do olho indisponiveis (espera minima: 297s",
+ "quota_abort": true,
  "places": [
   {
    "layer": "fora_do_assunto",
@@ -90,7 +78,7 @@
      "quote": "営業時間 9:00〜17:00 年中無休"
     }
    ],
-   "read_at": "2027-01-02T15:16:58+09:00",
+   "read_at": "2027-01-02T15:46:57+09:00",
    "read_pages": [
     "https://rinrinkan.jp/",
     "https://rinrinkan.jp/access/",
@@ -107,8 +95,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -129,7 +116,7 @@
      "quote": "営業時間 9:00～17:00〔施設により異なる〕"
     }
    ],
-   "read_at": "2027-01-02T15:16:58+09:00",
+   "read_at": "2027-01-02T15:46:57+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/18965"
    ],
@@ -166,7 +153,7 @@
      "quote": "定休日 無休"
     }
    ],
-   "read_at": "2027-01-02T15:16:58+09:00",
+   "read_at": "2027-01-02T15:46:57+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/miyagi/200"
    ],
@@ -200,25 +187,65 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "定休日    年中無休"
+     "quote": "営業時間    9：00～17：00      定休日    年中無休"
     }
    ],
-   "read_at": "2027-01-02T15:16:58+09:00",
+   "read_at": "2027-01-02T15:46:57+09:00",
    "read_pages": [
     "https://www.tome-city.com/pages/158/"
    ],
    "endereco": "宮城県登米市東和町米川字六反33-1      営業時間    9：00～17：00      定休"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅　林林館「森の茶屋」",
+   "url": "https://www.city.tome.miyagi.jp/kanko/tourism/see/tokusan/shop_065.html",
+   "domain": "www.city.tome.miyagi.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2027-01-02T15:46:57+09:00",
+   "read_pages": [
+    "https://www.city.tome.miyagi.jp/kanko/tourism/see/tokusan/shop_065.html",
+    "https://www.city.tome.miyagi.jp/shisetsuannai/index.html",
+    "https://www.city.tome.miyagi.jp/machi/shisejoho/shinogaiyo/shinoshokai/access.html",
+    "https://www.city.tome.miyagi.jp/riyoguide.html"
+   ],
+   "endereco": "を入力して検索ボタンをクリックしてください。目的地は登米市役所の住所になっています。"
   }
  ],
  "answered": 3,
  "verdict": [
-  "Li 3 páginas oficiais — 3 responderam às suas perguntas.",
+  "Li 4 páginas oficiais — 3 responderam às suas perguntas.",
   "【林林館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅・林林館】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅林林館「森の茶屋」】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 8,
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
