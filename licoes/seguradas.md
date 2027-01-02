@@ -147,3 +147,7 @@
 - **L-581d85** (2027-01-01T17:22:44+09:00) — afrouxa conceito guardado ('preço' perto de 'ignore') — Jarbas decide
   - Lição: Busque declaração clara de serviço e preço; ignore menções vagas.
   - Prova: 温泉施設 <https://www.michi-no-eki.jp/stations/views/19087>
+
+- **L-fa38b3** (2027-01-02T20:14:41+09:00) — possivel negacao de licao/regra ativa — Jarbas decide
+  - Lição: Ao encontrar menção a um serviço, não valide a existência se o valor da tarifa não estiver explicitamente listado na mesma seção ou página de detalhes.
+  - Prova: 吾妻峡温泉「天狗の湯」 道の駅に併設した日帰り温泉施設です。 <https://agatsumakyo.jp/>
