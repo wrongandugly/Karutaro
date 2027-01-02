@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 169,
  "want_what": "道の駅 さんさん南三陸 (宮城県本吉郡南三陸町)",
- "swept_at": "2027-01-02T07:47:10+09:00",
+ "swept_at": "2027-01-02T09:19:42+09:00",
  "fits": [],
  "fits_total": 4,
  "near": [],
@@ -10,10 +10,11 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 5,
  "rejected": 0,
  "notes": [
-  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
  "sources": [
@@ -43,7 +44,13 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "HTTPError code=429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8g16wpjedpv8vjd8z89fqvt` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try ag",
+ "places_quarentena": [
+  {
+   "name": "南三陸町 公式サイト",
+   "motivo": "titulo_de_pagina",
+   "url": "https://www.town.minamisanriku.miyagi.jp/index.html"
+  }
+ ],
  "places": [
   {
    "layer": "oficial",
@@ -67,16 +74,16 @@
      "criterion": "dog",
      "label": "Cachorro pode entrar?",
      "verdict": "sim",
-     "quote": "さんさん商店街にお越しの際、ペットのフンはお持ち帰りをお願い...さんさん商店街でペットとお散歩をする際、フンは飼い主が責任を…"
+     "quote": "さんさん商店街にお越しの際、ペットのフンはお持ち帰りをお願い..."
     },
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "2017年3月3日リニューアルオープン"
+     "quote": "お問合せ（9:00～17:00 ※年末年始除く）"
     }
    ],
-   "read_at": "2027-01-02T07:47:10+09:00",
+   "read_at": "2027-01-02T09:19:42+09:00",
    "read_pages": [
     "https://www.sansan-minamisanriku.com/",
     "https://www.sansan-minamisanriku.com/faq",
@@ -105,17 +112,17 @@
     {
      "criterion": "dog",
      "label": "Cachorro pode entrar?",
-     "verdict": "sim",
-     "quote": "犬は、必ずヒモをつけて散歩させ、フンは飼い主がきちんと持ち帰りましょう。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間  –    定休日  –"
+     "quote": "現在29店舗で営業中！"
     }
    ],
-   "read_at": "2027-01-02T07:47:10+09:00",
+   "read_at": "2027-01-02T09:19:42+09:00",
    "read_pages": [
     "https://www.m-kankou.jp/archives/view_spot/michinoeki-sansan-minamisanriku/",
     "https://www.m-kankou.jp/faq/",
@@ -151,10 +158,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 \n                 商店街(店舗による)　伝承館施設(9:00～17:00※冬期12～2月は16:00まで) 　観光案内所(9:00～17:00※冬期12～2月は16:00まで) 　志津川駅(9:00～16:30)"
+     "quote": "商店街(店舗による) 伝承館施設(9:00～17:00※冬期12～2月は16:00まで) 観光案内所(9:00～17:00※冬期12～2月は16:00まで) 志津川駅(9:00～16:30)"
     }
    ],
-   "read_at": "2027-01-02T07:47:10+09:00",
+   "read_at": "2027-01-02T09:19:42+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19966"
    ],
@@ -191,24 +198,61 @@
      "quote": "定休日 施設により異なります 各施設の詳細はHPをご確認ください"
     }
    ],
-   "read_at": "2027-01-02T07:47:10+09:00",
+   "read_at": "2027-01-02T09:19:42+09:00",
    "read_pages": [
     "https://www.michinoeki-tohoku.com/michinoeki/miyagi/226"
    ],
    "endereco": "宮城県本吉郡南三陸町志津川字五日町 200番地1  MAP"
+  },
+  {
+   "layer": "fora_do_assunto",
+   "name": "PR TIMES",
+   "url": "https://prtimes.com/main/html/rd/p/000000144.000032102.html",
+   "domain": "prtimes.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao_diz",
+     "quote": ""
+    }
+   ],
+   "read_at": "2027-01-02T09:19:42+09:00",
+   "read_pages": [
+    "https://prtimes.com/main/html/rd/p/000000144.000032102.html",
+    "https://prtimes.com/common/file/service_guide.pdf",
+    "https://prtimes.com/price"
+   ],
+   "endereco": "宮城県本吉郡南三陸町志津川五日町200番地1  電話番号  0226-47-2550  代表者名"
   }
  ],
  "answered": 4,
  "verdict": [
   "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
   "【南三陸さんさん商店街】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE",
-  "【道の駅さんさん南三陸】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: PODE · Estação está fechada: NÃO PODE",
+  "【道の駅さんさん南三陸】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【さんさん南三陸】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "groq-20b": "HTTPError code=400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
- },
- "eye_calls": 8,
+ "eye_errors": {},
+ "eye_calls": 9,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
