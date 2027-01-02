@@ -2,26 +2,27 @@
  "kind": "fato",
  "want_number": 139,
  "want_what": "道の駅 よしおか温泉 (群馬県北群馬郡吉岡町)",
- "swept_at": "2027-01-01T18:27:30+09:00",
+ "swept_at": "2027-01-02T19:19:25+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 4,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "6 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -57,6 +58,26 @@
   },
   {
    "lugar": "道の駅よしおか温泉",
+   "criterio": "car_sleep",
+   "pergunta": "車中泊は可能ですか？規則や制限はありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "RVパークsmart",
+   "tipo": "fragmento",
+   "acao": "confirmado"
+  },
+  {
+   "lugar": "道の駅 よしおか温泉",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "疲れた体をリフレッシュできる日帰り温泉「リバートピア吉岡」",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅よしおか温泉",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
@@ -64,6 +85,16 @@
    "citacao": "入浴施設 あり",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
+  },
+  {
+   "lugar": "道の駅よしおか温泉",
+   "criterio": "car_sleep",
+   "pergunta": "車中泊は可能ですか？規則や制限はありますか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "sim",
+   "citacao": "無人車中泊サービスRVパークsmart",
+   "tipo": "fragmento",
+   "acao": "confirmado"
   }
  ],
  "places": [
@@ -83,8 +114,8 @@
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "RVパークsmart"
     },
     {
      "criterion": "dog",
@@ -96,10 +127,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
+     "quote": "営業時間"
     }
    ],
-   "read_at": "2027-01-01T18:27:30+09:00",
+   "read_at": "2027-01-02T19:19:25+09:00",
    "read_pages": [
     "https://www.yoshioka-onsen.jp/",
     "https://www.yoshioka-onsen.jp/others/access.html",
@@ -137,10 +168,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
+     "quote": "1月の休館日  １３日（水）１４日（木）"
     }
    ],
-   "read_at": "2027-01-01T18:27:30+09:00",
+   "read_at": "2027-01-02T19:19:25+09:00",
    "read_pages": [
     "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=19",
     "http://www.yoshioka-onsen.jp/",
@@ -151,22 +182,22 @@
    "endereco": "〒370-3601　群馬県北群馬郡吉岡町大字漆原2004"
   },
   {
-   "layer": "oficial",
-   "name": "道の駅よしおか温泉",
-   "url": "https://www.town.yoshioka.lg.jp/kankou-bunka/kankou/71rvsmart.html",
+   "layer": "fora_do_assunto",
+   "name": "リバートピア吉岡",
+   "url": "https://www.town.yoshioka.lg.jp/kankou/tourism/001428.html",
    "domain": "www.town.yoshioka.lg.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao_diz",
-     "quote": ""
+     "verdict": "sim",
+     "quote": "大人：600円 障害者・小人：400円"
     },
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "インターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "dog",
@@ -178,18 +209,95 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "RVパークsmart「道の駅よしおか温泉」"
+     "quote": "営業時間 10:00～21:00"
     }
    ],
-   "read_at": "2027-01-01T18:27:30+09:00",
+   "read_at": "2027-01-02T19:19:25+09:00",
    "read_pages": [
-    "https://www.town.yoshioka.lg.jp/kankou-bunka/kankou/71rvsmart.html",
-    "https://www.town.yoshioka.lg.jp/kurashi/kotsu/",
-    "https://www.town.yoshioka.lg.jp/kurashi/guidebook/",
-    "https://www.town.yoshioka.lg.jp/chousei/access/",
-    "https://rvparksmart.jp/rvsmart-guide.html"
+    "https://www.town.yoshioka.lg.jp/kankou/tourism/001428.html",
+    "http://www.yoshioka-onsen.jp/rivertopia/",
+    "https://www.town.yoshioka.lg.jp/kankou/access/"
    ],
-   "endereco": "〒370-3692 群馬県北群馬郡吉岡町大字下野田560番地"
+   "endereco": "群馬県北群馬郡吉岡町大字漆原1989"
+  },
+  {
+   "layer": "oficial",
+   "name": "RVパークsmart 道の駅よしおか温泉",
+   "url": "https://www.kurumatabi.com/park/rvpark/1075.html",
+   "domain": "www.kurumatabi.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "くるま旅施設は、車中泊可能な駐車場です。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "※ 掲載内容は2026年11月26日現在の情報です"
+    }
+   ],
+   "read_at": "2027-01-02T19:19:25+09:00",
+   "read_pages": [
+    "https://www.kurumatabi.com/park/rvpark/1075.html",
+    "https://www.kurumatabi.com/faq/",
+    "https://www.kurumatabi.com/faq/club.html",
+    "https://www.kurumatabi.com/faq/tsuwamono.html"
+   ],
+   "endereco": "〒370-3601　群馬県北群馬郡吉岡町漆原2004"
+  },
+  {
+   "layer": "oficial",
+   "name": "道の駅 よしおか温泉",
+   "url": "https://www.dan-b.com/michi_yoshioka/",
+   "domain": "www.dan-b.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "【温泉】10:00～21:00　【物産館】9:00～19:00"
+    }
+   ],
+   "read_at": "2027-01-02T19:19:25+09:00",
+   "read_pages": [
+    "https://www.dan-b.com/michi_yoshioka/",
+    "https://www.dan-b.com/michi_yoshioka/page1_1.html"
+   ],
+   "endereco": "〒370-3601       群馬県北群馬郡吉岡町漆原2004"
   },
   {
    "layer": "oficial",
@@ -208,7 +316,7 @@
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "『RVパークsmart』は、インターネットで事前にご予約・利用料金のお支払いをお済ませいただき、ご利用日当日に、予約完了後に表示されたQRコードを現地のQR読取機に読み取らせる（チェックインする）ことで、設定された利用時間の間に電気が給電される無人車中泊サービスです。"
+     "quote": "無人車中泊サービスRVパークsmart"
     },
     {
      "criterion": "dog",
@@ -223,22 +331,22 @@
      "quote": "利用時間 11:00～翌日9:00"
     }
    ],
-   "read_at": "2027-01-01T18:27:30+09:00",
+   "read_at": "2027-01-02T19:19:25+09:00",
    "read_pages": [
     "https://rvparksmart.jp/rv-smart/yoshioka-onsen.html",
     "https://rvparksmart.jp/rvsmart-guide.html"
    ]
   }
  ],
- "answered": 4,
+ "answered": 5,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "【道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【道の駅よしおか温泉】 Tem banho ou onsen: PODE · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【RVパークsmart 道の駅よしおか温泉】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
  "eye_errors": {},
- "eye_calls": 4,
+ "eye_calls": 8,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,
