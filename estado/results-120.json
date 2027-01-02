@@ -2,7 +2,7 @@
  "kind": "fato",
  "want_number": 120,
  "want_what": "道の駅 きらら２８９ (福島県南会津郡南会津町)",
- "swept_at": "2027-01-02T18:24:35+09:00",
+ "swept_at": "2027-01-02T18:32:49+09:00",
  "fits": [],
  "fits_total": 5,
  "near": [],
@@ -10,17 +10,18 @@
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "Armadilhas preventivas: 4 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "Armadilhas preventivas: 3 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "3 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
   "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 5
+   "found": 6
   }
  ],
  "passada": "completa",
@@ -43,15 +44,14 @@
    "label": "Estação está fechada?"
   }
  ],
- "eye_error": "_CfLimite code=429: cloudflare: orcamento diario esgotado",
  "armadilha": [
   {
-   "lugar": "道の駅山口温泉きらら289",
+   "lugar": "道の駅きらら289",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "リンドウの湯・山桜の湯・露天風呂・サウナ",
+   "citacao": "豊富な地場産品を取り揃えた物産館と、日帰り温泉施設です。",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   },
@@ -61,27 +61,17 @@
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "日帰り温泉施設です。",
+   "citacao": "日帰り温泉施設が併設され、渓流を望む露天風呂からは四季折々の景観を楽しむことができます。",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   },
   {
-   "lugar": "山口温泉 道の駅きらら289",
+   "lugar": "北日光奥会津・道の駅きらら289 RVパーク",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
    "veredito_antigo": "sim",
    "veredito_novo": "nao_diz",
-   "citacao": "温泉は露天風呂、サウナ、休憩室を完備しており、癒しとくつろぎのひと時をお過ごしいただけます。",
-   "tipo": "numero_fora_da_citacao",
-   "acao": "rebaixado"
-  },
-  {
-   "lugar": "きらら289",
-   "criterio": "onsen",
-   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
-   "veredito_antigo": "sim",
-   "veredito_novo": "nao_diz",
-   "citacao": "温泉施設",
+   "citacao": "当RVパーク内の温泉施設では、渓流を望む露天風呂や源泉が出る風呂、気泡浴やドライサウナもあり",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
   }
@@ -97,8 +87,7 @@
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -116,15 +105,52 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "月曜日：10：30～13：30\n火曜日：12：00～19：00\n水曜日：10：30～19：00\n木曜日：10：30～19：00\n金曜日：10：30～19：00\n土曜日：10：30～20：00\n日曜日：10：30～19：00"
+     "quote": "リンドウの湯・山桜の湯・露天風呂・サウナ\n月曜日：10：30～13：30\n火曜日：12：00～19：00\n水曜日：10：30～19：00\n木曜日：10：30～19：00\n金曜日：10：30～19：00\n土曜日：10：30～20：00\n日曜日：10：30～19：00 （最終入浴受付30分前）"
     }
    ],
-   "read_at": "2027-01-02T18:24:35+09:00",
+   "read_at": "2027-01-02T18:32:49+09:00",
    "read_pages": [
     "https://www.kirara289.jp/",
     "https://www.kirara289.jp/access/",
     "https://www.facebook.com/aidukirara289"
    ]
+  },
+  {
+   "layer": "oficial",
+   "name": "きらら289",
+   "url": "https://www.michi-no-eki.jp/stations/views/19039",
+   "domain": "www.michi-no-eki.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "営業時間 10:00～20:00（火曜日は10:00～14:00）"
+    }
+   ],
+   "read_at": "2027-01-02T18:32:49+09:00",
+   "read_pages": [
+    "https://www.michi-no-eki.jp/stations/views/19039"
+   ],
+   "endereco": "967-0611 福島県南会津郡南会津町山口字橋尻1"
   },
   {
    "layer": "oficial",
@@ -155,10 +181,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "月）　10：30～13：30（清掃のため、13：30より休止）\n火）　12：00～19：00 \n水曜日〜金曜日　日曜日）　10：30～19：00\n土）　10：30～20：00"
+     "quote": "月）　10：30～13：30（清掃のため、13：30より休止）"
     }
    ],
-   "read_at": "2027-01-02T18:24:35+09:00",
+   "read_at": "2027-01-02T18:32:49+09:00",
    "read_pages": [
     "https://www.kanko-aizu.com/higaeri/91/",
     "https://www.kanko-aizu.com/machinoannainin/",
@@ -168,47 +194,9 @@
   },
   {
    "layer": "oficial",
-   "name": "きらら２８９",
-   "url": "https://goodones.jp/station/kirara-289/",
-   "domain": "goodones.jp",
-   "answers": [
-    {
-     "criterion": "onsen",
-     "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "温泉： あり   （2026-11-08確認）"
-    },
-    {
-     "criterion": "car_sleep",
-     "label": "Pode dormir no carro?",
-     "verdict": "sim",
-     "quote": "車中泊専用施設（RVパークなど）は「あり」と確認されています（2026-11-08確認）。"
-    },
-    {
-     "criterion": "dog",
-     "label": "Cachorro pode entrar?",
-     "verdict": "nao_diz",
-     "quote": ""
-    },
-    {
-     "criterion": "closed",
-     "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "山口温泉：月10:30〜13:30、火12:00〜19:00、水〜金・日10:30〜19:00、土10:30〜20:00（最終受付30分前）"
-    }
-   ],
-   "read_at": "2027-01-02T18:24:35+09:00",
-   "read_pages": [
-    "https://goodones.jp/station/kirara-289/",
-    "https://goodones.jp/guide/"
-   ],
-   "endereco": "福島県南会津郡南会津町山口字橋尻1 確認日：2026-11-08  詳細・出典を確認 ↓     電"
-  },
-  {
-   "layer": "oficial",
-   "name": "山口温泉 道の駅きらら289",
-   "url": "https://www.town.minamiaizu.lg.jp/official/soshikikarasagasu/nangosogoshisho_shinkoka/tomaru/686.html",
-   "domain": "www.town.minamiaizu.lg.jp",
+   "name": "道の駅きらら289",
+   "url": "https://www.tif.ne.jp/jp/entry/article.html?spot=7480",
+   "domain": "www.tif.ne.jp",
    "answers": [
     {
      "criterion": "onsen",
@@ -233,28 +221,26 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "国道289号沿いで日帰り温泉のある駅です。"
+     "quote": "営業時間　9：00～19：00"
     }
    ],
-   "read_at": "2027-01-02T18:24:35+09:00",
+   "read_at": "2027-01-02T18:32:49+09:00",
    "read_pages": [
-    "https://www.town.minamiaizu.lg.jp/official/soshikikarasagasu/nangosogoshisho_shinkoka/tomaru/686.html",
-    "https://www.town.minamiaizu.lg.jp/1415.html",
-    "https://www.kirara289.jp/"
-   ]
+    "https://www.tif.ne.jp/jp/entry/article.html?spot=7480"
+   ],
+   "endereco": "福島県南会津郡南会津町山口字橋尻1"
   },
   {
    "layer": "oficial",
-   "name": "きらら289",
-   "url": "https://www.michi-no-eki.jp/stations/views/19039",
-   "domain": "www.michi-no-eki.jp",
+   "name": "山口温泉きらら289",
+   "url": "https://www.tohokukanko.jp/attractions/detail_1003396.html",
+   "domain": "www.tohokukanko.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
      "verdict": "nao_diz",
-     "quote": "",
-     "armadilha": "numero_fora_da_citacao"
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
@@ -271,28 +257,71 @@
     {
      "criterion": "closed",
      "label": "Estação está fechada?",
-     "verdict": "nao",
-     "quote": "営業時間 10:00～20:00（火曜日は10:00～14:00）"
+     "verdict": "nao_diz",
+     "quote": ""
     }
    ],
-   "read_at": "2027-01-02T18:24:35+09:00",
+   "read_at": "2027-01-02T18:32:49+09:00",
    "read_pages": [
-    "https://www.michi-no-eki.jp/stations/views/19039"
+    "https://www.tohokukanko.jp/attractions/detail_1003396.html",
+    "https://www.tohokukanko.jp/faq",
+    "https://www.tohokukanko.jp/areaguide/index.html",
+    "https://www.tohokukanko.jp/transport/index.html",
+    "http://www.kirara289.jp/"
    ],
-   "endereco": "967-0611 福島県南会津郡南会津町山口字橋尻1"
+   "endereco": "福島県南会津郡南会津町山口字橋尻1"
+  },
+  {
+   "layer": "oficial",
+   "name": "北日光奥会津・道の駅きらら289 RVパーク",
+   "url": "https://www.kurumatabi.com/park/rvpark/1001.html",
+   "domain": "www.kurumatabi.com",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": "",
+     "armadilha": "numero_fora_da_citacao"
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "sim",
+     "quote": "くるま旅施設は、車中泊可能な駐車場です。"
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "掲載内容は2024年02月15日現在の情報です"
+    }
+   ],
+   "read_at": "2027-01-02T18:32:49+09:00",
+   "read_pages": [
+    "https://www.kurumatabi.com/park/rvpark/1001.html",
+    "https://www.kurumatabi.com/faq/",
+    "https://www.kurumatabi.com/faq/club.html",
+    "https://www.kurumatabi.com/faq/tsuwamono.html"
+   ],
+   "endereco": "〒967-0611　福島県南会津郡南会津町山口字橋尻１"
   }
  ],
  "answered": 5,
  "verdict": [
-  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "Li 6 páginas oficiais — 5 responderam às suas perguntas.",
   "【道の駅山口温泉きらら289】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅きらら289】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【きらら２８９】 Tem banho ou onsen: PODE · Pode dormir no carro: PODE · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【きらら289】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "【道の駅きらら289】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {
-  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 21 (char 361)"
- },
- "eye_calls": 6,
+ "eye_errors": {},
+ "eye_calls": 7,
  "sinais_dificeis": {
   "fetch_falhas": 0,
   "pdf_falhas": 0,

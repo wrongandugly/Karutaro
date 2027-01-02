@@ -2,27 +2,28 @@
  "kind": "fato",
  "want_number": 134,
  "want_what": "道の駅 みょうぎ (群馬県富岡市)",
- "swept_at": "2027-01-01T18:19:10+09:00",
+ "swept_at": "2027-01-02T19:03:32+09:00",
  "fits": [],
- "fits_total": 4,
+ "fits_total": 5,
  "near": [],
  "near_total": 0,
  "unconfirmed": [],
  "unconfirmed_total": 0,
  "examples": [],
- "swept": 5,
+ "swept": 6,
  "rejected": 0,
  "notes": [
-  "2 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
-  "Armadilhas preventivas: 1 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
-  "5 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
-  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 01/01/2027."
+  "1 página(s) sobre OUTRO lugar foram retiradas da camada oficial: ficam no registro, sem veredito.",
+  "Armadilhas preventivas: 2 veredito(s) corrigidos/rebaixados/travados antes da entrega (casos no campo 'armadilha').",
+  "1 resultado(s) de agregadores (reservas/guias) foram ignorados — o olho lê a página oficial do lugar.",
+  "Parte das respostas foi VISTA EM IMAGENS da página oficial (tabela fotografada): o olho transcreveu a imagem e citou a transcrição — vale menos que citação de texto, e fica marcado como (imagem) nas fichas.",
+  "Cada veredito só vale com o trecho da página ao lado — sem trecho, o Karutaro marca NÃO DIZ. Leitura de 02/01/2027."
  ],
  "sources": [
   {
    "name": "Páginas oficiais (olho)",
    "status": "ok",
-   "found": 4
+   "found": 5
   }
  ],
  "passada": "completa",
@@ -47,6 +48,16 @@
  ],
  "armadilha": [
   {
+   "lugar": "道の駅みょうぎ",
+   "criterio": "onsen",
+   "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
+   "veredito_antigo": "sim",
+   "veredito_novo": "nao_diz",
+   "citacao": "もみじの湯",
+   "tipo": "numero_fora_da_citacao",
+   "acao": "rebaixado"
+  },
+  {
    "lugar": "みょうぎ",
    "criterio": "onsen",
    "pergunta": "この道の駅または併設施設に入浴施設（温泉・浴場）はありますか？料金はいくらですか？",
@@ -55,13 +66,6 @@
    "citacao": "温泉施設",
    "tipo": "numero_fora_da_citacao",
    "acao": "rebaixado"
-  }
- ],
- "places_quarentena": [
-  {
-   "name": "nao_diz",
-   "motivo": "token_interno",
-   "url": "https://gunma-kanko.jp/spots/584"
   }
  ],
  "places": [
@@ -74,8 +78,10 @@
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "nao",
-     "quote": "道の駅みょうぎは、天下の名峰「妙義山」のふもとに位置し、国指定重要文化財「妙義神社」や日帰り入浴施設「もみじの湯」、世界遺産「富岡製糸場」や国内有数のリゾート「軽井沢」からもアクセスのよい風光明媚な〈道の駅〉です。"
+     "verdict": "nao_diz",
+     "quote": "",
+     "via": "imagem",
+     "armadilha": "numero_fora_da_citacao"
     },
     {
      "criterion": "car_sleep",
@@ -93,10 +99,10 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 午前9:00〜午後5:00 12月・１月・2月は午後4：00まで"
+     "quote": "営業時間 午前9:00〜午後5:00"
     }
    ],
-   "read_at": "2027-01-01T18:19:10+09:00",
+   "read_at": "2027-01-02T19:03:32+09:00",
    "read_pages": [
     "https://www.myogi-bc.jp/"
    ]
@@ -104,20 +110,20 @@
   {
    "layer": "fora_do_assunto",
    "name": "道の駅よしおか温泉",
-   "url": "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+   "url": "http://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
    "domain": "www.kanto-michinoeki.jp",
    "answers": [
     {
      "criterion": "onsen",
      "label": "Tem banho ou onsen?",
-     "verdict": "sim",
-     "quote": "道の駅よしおか温泉"
+     "verdict": "nao_diz",
+     "quote": ""
     },
     {
      "criterion": "car_sleep",
      "label": "Pode dormir no carro?",
      "verdict": "sim",
-     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン"
+     "quote": "RVパークsmart 道の駅よしおか温泉 2022年7月1日オープン\nインターネットで利用予約から利用料金の支払いまでを行い、予約完了時に発行されたバーコードでチェックインができる無人管理の車中泊用スペースです。"
     },
     {
      "criterion": "dog",
@@ -129,12 +135,12 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間 10:00～21:00"
+     "quote": "1月の休館日  １３日（水）１４日（木）\n2月の休館日  10日（水）"
     }
    ],
-   "read_at": "2027-01-01T18:19:10+09:00",
+   "read_at": "2027-01-02T19:03:32+09:00",
    "read_pages": [
-    "https://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
+    "http://www.kanto-michinoeki.jp/map_single.php?id_name=2&single_name=13",
     "http://www.yoshioka-onsen.jp/",
     "http://www.ootakionsen.co.jp/",
     "https://kabushikigaishachiikishoushaogano.jimdosite.com/",
@@ -174,7 +180,7 @@
      "quote": "営業時間 9:00～17:00"
     }
    ],
-   "read_at": "2027-01-01T18:19:10+09:00",
+   "read_at": "2027-01-02T19:03:32+09:00",
    "read_pages": [
     "https://www.michi-no-eki.jp/stations/views/19089"
    ],
@@ -182,8 +188,46 @@
   },
   {
    "layer": "oficial",
+   "name": "みょうぎ",
+   "url": "https://goodones.jp/station/myogi/",
+   "domain": "goodones.jp",
+   "answers": [
+    {
+     "criterion": "onsen",
+     "label": "Tem banho ou onsen?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "car_sleep",
+     "label": "Pode dormir no carro?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "dog",
+     "label": "Cachorro pode entrar?",
+     "verdict": "nao_diz",
+     "quote": ""
+    },
+    {
+     "criterion": "closed",
+     "label": "Estação está fechada?",
+     "verdict": "nao",
+     "quote": "みょうぎ物産センター：9:00〜17:00（12〜2月16:00まで）／定休日：第3水曜日（3・4・10・11月は無休）"
+    }
+   ],
+   "read_at": "2027-01-02T19:03:32+09:00",
+   "read_pages": [
+    "https://goodones.jp/station/myogi/",
+    "https://goodones.jp/guide/"
+   ],
+   "endereco": "群馬県富岡市妙義町岳322-7 確認日：2026-11-06  詳細・出典を確認 ↓     電話番"
+  },
+  {
+   "layer": "oficial",
    "name": "道の駅みょうぎ",
-   "url": "https://www.tomioka-silk.jp/_tomioka-silk-mill/point/Michinoeki-Myogi.html",
+   "url": "https://www.tomioka-silk.jp/_excursion/traffic/detail/Michinoeki-Myogi.html",
    "domain": "www.tomioka-silk.jp",
    "answers": [
     {
@@ -208,12 +252,12 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "道の駅みょうぎ　　　　営業時間　９：００～１７：００"
+     "quote": "営業時間　９：００～１７：００"
     }
    ],
-   "read_at": "2027-01-01T18:19:10+09:00",
+   "read_at": "2027-01-02T19:03:32+09:00",
    "read_pages": [
-    "https://www.tomioka-silk.jp/_tomioka-silk-mill/point/Michinoeki-Myogi.html",
+    "https://www.tomioka-silk.jp/_excursion/traffic/detail/Michinoeki-Myogi.html",
     "https://www.tomioka-silk.jp/_faq/",
     "https://www.tomioka-silk.jp/_tomioka-silk-mill/visit/",
     "https://www.tomioka-silk.jp/_tomioka-silk-mill/access/"
@@ -222,8 +266,8 @@
   {
    "layer": "oficial",
    "name": "道の駅みょうぎ",
-   "url": "https://tamaki.yamap.com/spot/10688/",
-   "domain": "tamaki.yamap.com",
+   "url": "https://www.dan-b.com/sh_mitimyougi/",
+   "domain": "www.dan-b.com",
    "answers": [
     {
      "criterion": "onsen",
@@ -247,24 +291,27 @@
      "criterion": "closed",
      "label": "Estação está fechada?",
      "verdict": "nao",
-     "quote": "営業時間          9:00～17:00（12～2月は16:00まで）                        定休日          4～5月、10～11月は無休。その他の月は第3水曜日が休み"
+     "quote": "営業時間 9:00～17:00 定休日 月曜日 ※祝祭日の場合は翌日/年末"
     }
    ],
-   "read_at": "2027-01-01T18:19:10+09:00",
+   "read_at": "2027-01-02T19:03:32+09:00",
    "read_pages": [
-    "https://tamaki.yamap.com/spot/10688/"
+    "https://www.dan-b.com/sh_mitimyougi/",
+    "https://www.dan-b.com/sh_mitimyougi/page1_1.html"
    ],
-   "endereco": "群馬県富岡市妙義町岳322-7                        サイト"
+   "endereco": "〒379-0201       群馬県富岡市妙義町岳322-7"
   }
  ],
- "answered": 4,
+ "answered": 5,
  "verdict": [
-  "Li 4 páginas oficiais — 4 responderam às suas perguntas.",
-  "【道の駅みょうぎ】 Tem banho ou onsen: NÃO PODE · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
+  "Li 5 páginas oficiais — 5 responderam às suas perguntas.",
+  "【道の駅みょうぎ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
   "【みょうぎ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE",
-  "【道の駅みょうぎ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
+  "【みょうぎ】 Tem banho ou onsen: NÃO DIZ · Pode dormir no carro: NÃO DIZ · Cachorro pode entrar: NÃO DIZ · Estação está fechada: NÃO PODE"
  ],
- "eye_errors": {},
+ "eye_errors": {
+  "gemini": "JSONDecodeError code=None: Invalid control character at: line 22 column 24 (char 407)"
+ },
  "eye_calls": 6,
  "sinais_dificeis": {
   "fetch_falhas": 0,
